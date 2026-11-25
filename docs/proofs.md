@@ -267,7 +267,7 @@ and helpers that type their arguments).
   `multiset` and `multiset_select`.
 - **Numbers** (`Arith.lean`): `eo::to_bin`, `eo::pow`, `eo::div`, `eo::mod`
   (numerals and binaries, with the conventions by zero), `eo::qdiv`; and
-  (`Or.lean`) `eo::or`.
+  (`Or.lean`, `Xor.lean`) `eo::or` and `eo::xor`.
 - **The order** (`Compare.lean`): `eo::cmp` (`builtin_spec_cmp`), from
   `compare_rep_spec` (see "`eo::cmp`").
 - **Strings** (`StrOps.lean`): `eo::to_str` (a numeral that is a code
@@ -278,7 +278,7 @@ and helpers that type their arguments).
 
 They rest only on the specs of `Trusted.lean` that `axioms-allowed.txt`
 allows; `eo::or` brought `bitwise_or_spec` into use (32 assumptions, from
-31). `$eo_typeof` is proved (above, "Large functions: `logos_eq_large`");
+31), and `eo::xor` `bitwise_xor_spec` (33). `$eo_typeof` is proved (above, "Large functions: `logos_eq_large`");
 nine of the programs it had kept from being tried do not build, for the
 reasons of the others (`proofs-cpc/unproved.toml`: a case's spec that
 times out, a `logos_eq` that fails). What still blocks the most programs:

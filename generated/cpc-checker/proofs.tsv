@@ -972,7 +972,7 @@ $re_split_str_to_re	generated
 $re_unflatten	none	it calls $re_unflatten_str, which has no proof
 $re_unflatten_str	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
 $re_unfold_pos_concat_rec	generated	
-$run_evaluate	none	case 6 has a builtin operator (Xor)
+$run_evaluate	none	case 28 has a builtin operator (Concat)
 $run_process_scope	generated	
 $seq_distinct_terms	generated	
 $seq_element_of_unit	generated	
