@@ -127,7 +127,13 @@ elab "valid_hyps" : tactic => withMainContext do
 a nest of `if`s: both made `if c₁ ∧ … ∧ cₖ then … else stuck`, the
 `__eo_eq`s decided from what `Valid` says is not stuck. A nest of many `if`s
 is too much for `split_ifs` and `simp_all`. The other branches (a stuck
-argument, a pattern that fails) by `simp_all`. -/
+argument, a pattern that fails) by `simp_all`, tried first: the conjunction's
+`simp` takes a minute or more on each branch of a large case (the
+bit-vector concat pull-ups, 14 equalities over three proof patterns), and
+the whole proof times out when every branch tries it. That `simp` needs
+more than its default 100,000 steps there (between 100,000 and 200,000 for
+`$eo_prog_bv-and-concat-pullup2`), so it has 1,000,000; heartbeats bound
+it still. -/
 syntax "logos_eq_req" : tactic
 
 /-- `logos_eq` where both sides have a match left after one split (a case
@@ -835,14 +841,14 @@ macro_rules
     `(tactic| (
     split
     all_goals first
-      | (valid_hyps
-         simp (disch := assumption) only [eo_eq_dec, eo_and_bool, requires_ite,
-           Eo.Term.Boolean.injEq, Bool.and_eq_true, decide_eq_true_eq, reduceCtorEq,
-           ite_false, ← ite_and, firstSome_ite, and_assoc]
-         split_ifs <;> first | rfl | contradiction
-         done)
       | (simp_all [HasStuck.stuck]; done)
-      | (split <;> simp_all [HasStuck.stuck]; done)))
+      | (split <;> simp_all [HasStuck.stuck]; done)
+      | (valid_hyps
+         simp (config := { maxSteps := 1000000 }) (disch := assumption) only [eo_eq_dec,
+           eo_and_bool, requires_ite, Eo.Term.Boolean.injEq, Bool.and_eq_true,
+           decide_eq_true_eq, reduceCtorEq, ite_false, ← ite_and, firstSome_ite, and_assoc]
+         split_ifs <;> first | rfl | contradiction
+         done)))
 
 theorem firstSome_append {α : Type} (l₁ l₂ : List (Option α)) (d : α) :
     firstSome (l₁ ++ l₂) d = firstSome l₁ (firstSome l₂ d) := by
