@@ -356,7 +356,8 @@ because two of its terms differ (`hne : ¬x = y`, from `pat_same`). The case's
 function is the pattern made linear, its repeated variables a nest of `if`s
 over `none`; `hne` makes one of them false and `ite_self` the rest `none`.
 `nm_close`'s `simp_all` can run out of steps on such a nest with a large
-context. -/
+context, or time out ordering its terms (`acLt`:
+`$eo_prog_bv-extract-mult-leading-bit`, 16 arguments). -/
 syntax "no_match_ne " term:max ppSpace ident ppSpace ident " in " ident : tactic
 macro_rules
   | `(tactic| no_match_ne $hne $hinv $hG in $cd) =>
@@ -373,6 +374,16 @@ macro_rules
             | (iterate 40 (try injections)
                subst_vars
                simp only [hne, Ne.symm hne, ite_false, ite_true, ite_self]; done)
+            -- the same where `injections` stopped at an equation it cannot
+            -- take apart (`0 = 0` of a literal) and left one of two
+            -- applications whole: by `Apply.injEq`, a conjunction, split;
+            -- the nest's conditions made the same then by `eq_self_iff_true`
+            | (iterate 40 (try injections)
+               (try simp only [Eo.Term.Apply.injEq] at *)
+               (try casesm* _ ∧ _)
+               subst_vars
+               simp only [hne, Ne.symm hne, ite_false, ite_true, ite_self, eq_self_iff_true,
+                 ↓reduceIte]; done)
             | nm_close)
         | (simp_all; done)))
 
