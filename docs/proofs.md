@@ -1313,6 +1313,25 @@ stands for no term of logos's, so proofgen emits the pattern
 variable. This proves `$eo_is_closed_rec`, `$eo_is_closed` and
 `$eo_invoke_assume_list`; CpcMini has no user operators with indices.
 
+**Many repeated variables** (2026-11-28, 994 of 1,103). Two tactics gave
+out on cases that test many repeated variables, which `simp_all` cannot
+take in one go. `logos_eq_req` (a `rust_eq` whose logos case tests its
+repeated variables with one `__eo_requires` of a conjunction) tried the
+conjunction's `simp` first on every branch of logos's match. That `simp`
+needs more than its default 100,000 steps for 14 equalities, and takes
+over a minute on each branch of the bit-vector concat pull-ups, which
+logos#524 makes reachable. Now each branch tries `simp_all` first, and
+the conjunction's `simp` has 1,000,000 steps (4ce77a8). `no_match_ne`
+(the end of a case at a `pat_same` whose handles differ) took the
+pattern's equations apart with `injections`, which stops at an equation
+it cannot take apart (`0 = 0` of a literal) and can leave an
+application's equation whole. `nm_close`'s `simp_all` then timed out
+ordering the context (`acLt`). A route before `nm_close` takes such
+equations apart with `Apply.injEq`, splits the conjunctions and
+substitutes. Together they prove `$eo_prog_bv-extract-mult-leading-bit`
+(16 arguments), whose spec of case 0 takes 12,449,192 heartbeats: its
+`[heartbeats]` entry is 25,000,000.
+
 The CPC crate and its proofs are now generated from logos `bdcbd95f`,
 which has #521, so the selector's type is guarded in both, as in CpcMini.
 They are still not built (stage 5).
