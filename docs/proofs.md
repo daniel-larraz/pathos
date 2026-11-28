@@ -345,7 +345,11 @@ list builtin needs its operator to be a constant (`not_left`). Some
 programs instead take the operator as a parameter `f` and require
 `(eo::or (eo::eq f c1) ... (eo::eq f ck))` to be true. Where the body
 uses `f` as an operator (`needs_pin`), proofgen splits on which constant
-it is (`pin_split`) and proves the rest once per constant. A program
+it is (`pin_cases`) and proves the rest once per constant, with `f = c`
+at hand rather than `f` replaced by it: the requirement's statement,
+which the branches share, is of the body with `f`, and the facts that
+the list builtins take about their operator come from the constant's by
+rewriting (`op_fact`). A program
 whose operator is an argument that every caller passes as one of
 finitely many constants is listed under `[pinned]` in `proofgen.toml`.
 Its spec then takes `Pinned [c1, ..., ck] x` as a hypothesis, and each

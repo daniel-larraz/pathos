@@ -267,6 +267,9 @@ class Lean:
         self.binary_of = {}
         # the constructor of each constant the case builds
         self.ctor_of = {}
+        # a variable that a requirement pins to the constant `ctor_of`
+        # gives it, in one of `pin_cases`'s goals: the hypothesis `x = c`
+        self.pin_eq = {}
         self.ok_state = set()
         self.ok_proof = set()
         self.pf_of = {}
@@ -387,11 +390,14 @@ class Emitter:
         once; of anything else, the tactic in place."""
         c = self.l.ctor_of.get(f)
         lean = self.g.uop_lean.get(c)
+        # a variable pinned to the constant: the fact of the constant,
+        # rewritten with the goal's `x = c` (`pin_cases`)
+        pin = ("rw [" + self.l.pin_eq[f] + "]; ") if f in self.l.pin_eq else ""
         if lean is None:
-            return "(by " + OP_FACTS[kind][1] + ")"
+            return "(by " + pin + OP_FACTS[kind][1] + ")"
         name = "op_" + kind + "_" + ident(c)
         self.g.op_facts[name] = (kind, c, lean)
-        return name
+        return "(by " + pin + "exact " + name + ")" if pin else name
 
     def same(self, a, b):
         self.line("pat_same " + a + " " + b + " with h_" + a + " h_" + b
@@ -932,21 +938,25 @@ class Emitter:
         else:
             # (eo::requires (eo::or (eo::eq f c1) ...) true r): f is one of
             # the constants where it holds, so r is proved once for each,
-            # with f that constant (pin_split, PathosProofsCpc/Pin.lean)
+            # with `h_pin_eq : f = c` (pin_cases, PathosProofsCpc/Pin.lean).
+            # f stays a variable: the requirement's statement, which the
+            # goals share, is of r with f, and a goal that substituted its
+            # constant would make the statement its own
             var, consts = pin
             self.line("have h_pin := (Represents.eq_iff " + o["inv"] + " h_" + a + " h_" + b
                       + ").mp ‹" + a + " = " + b + "›")
-            self.line("pin_split h_pin")
+            self.line("pin_cases h_pin as h_pin_eq")
             inner = l.indent
             keep = dict(store=l.store, facts=list(l.facts), pure=list(l.pure),
                         built=set(l.built), ctor_of=dict(l.ctor_of),
                         ok_state=set(l.ok_state), ok_proof=set(l.ok_proof),
-                        binary_of=dict(l.binary_of))
+                        binary_of=dict(l.binary_of), pin_eq=dict(l.pin_eq))
             for c in consts:
                 l.indent = inner
                 self.line("· skip")
                 l.indent = inner + "  "
                 l.ctor_of[var] = c
+                l.pin_eq[var] = "h_pin_eq"
                 r = self.expr(sub[2])
                 self.line("req_done " + self.inv() + " hG with h_" + r + " using hq_" + a)
                 l.store = keep["store"]
@@ -957,6 +967,7 @@ class Emitter:
                 l.ok_state = set(keep["ok_state"])
                 l.ok_proof = set(keep["ok_proof"])
                 l.binary_of = dict(keep["binary_of"])
+                l.pin_eq = dict(keep["pin_eq"])
             l.lines[-1] += ")"
         l.indent = o["indent"]
         l.facts = list(o["facts"])
@@ -1369,7 +1380,9 @@ class Generator:
                 gl = good_of.get(callee)
                 g = gl[j] if gl is not None and j < len(gl) else ""
                 if g.startswith("Pinned "):
-                    out += " (by simp [Pinned])"
+                    # a constant, or a variable that a requirement pins
+                    # (`h_pin_eq`, pin_cases), substituted here only
+                    out += " (by first | simp [Pinned] | (subst_vars; simp [Pinned]))"
                 elif g:
                     out += " (by good_tac)"
                     if not ok and reason is not None and not reason[0]:

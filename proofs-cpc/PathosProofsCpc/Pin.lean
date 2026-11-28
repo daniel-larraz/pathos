@@ -11,8 +11,9 @@ public import PathosProofs.Tactic
 
 `(eo::requires (eo::or (eo::eq f c1) ... (eo::eq f ck)) true r)`: where
 the requirement holds, `f` is one of the constants. The generated proof
-splits on which (`pin_split`), and proves `r` once for each constant, so
-that the list operators of `f` in `r` are constants there.
+splits on which (`pin_cases`), and proves `r` once for each constant, with
+`f = c` at hand, so that the list operators of `f` in `r` have the facts of
+their constants there.
 -/
 
 @[expose] public section
@@ -45,15 +46,18 @@ theorem pin_eq {x c : Eo.Term} (h : Eo.__eo_eq x c = Eo.Term.Boolean true) : x =
     exact h.symm
 
 /-- Splits a true `eo::or` of `eo::eq`s of a variable and constants into
-one goal for each constant, with the variable replaced by it, left to
-right. Each step checks the hypothesis's shape first and clears what it
-used, so the loop ends. -/
-syntax "pin_split " ident : tactic
+one goal for each constant, left to right, each with `$hc : x = c`. The
+variable stays: where the goal already states a term with it (a
+requirement's result, whose statement the goals share), substituting would
+make one goal's term the statement and the others' fail to match. Each step
+checks the hypothesis's shape first and clears what it used, so the loop
+ends. -/
+syntax "pin_cases " ident " as " ident : tactic
 macro_rules
-  | `(tactic| pin_split $h) =>
+  | `(tactic| pin_cases $h as $hc) =>
     `(tactic| repeat' (first
         | (guard_hyp $h :~ Eo.__eo_or _ _ = _; have hp := pin_or $h; clear $h; rcases hp with $h | $h)
-        | (guard_hyp $h :~ Eo.__eo_eq _ _ = _; have hp := pin_eq $h; clear $h; subst hp)))
+        | (guard_hyp $h :~ Eo.__eo_eq _ _ = _; have $hc := pin_eq $h; clear $h)))
 
 /-- An argument that every call passes one of the constants `cs`
 (`[pinned]` in proofgen.toml): the hypothesis its spec takes. -/
