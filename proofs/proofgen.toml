@@ -124,7 +124,10 @@ ctors = { "and" = "Eo.Term.UOp Eo.UserOp.and" }
 # 842,838, $eo_prog_str-replace-find-base); the others have about twice
 # their most, rounded up to a million and at least 4,000,000, since CI
 # takes more than a local build. The most of each in parentheses, its
-# `rust_eq` or the spec of case 0.
+# `rust_eq` or the spec of case 0. $eo_prog_bv-extract-mult-leading-bit
+# was measured the same way on 2026-11-28, once its spec built (no_match_ne
+# in Tactic.lean): the most is its spec of case 0.
+"$eo_prog_bv-extract-mult-leading-bit" = 25000000  # (12,449,192)
 "$eo_prog_bv-eq-extract-elim1" = 4000000  # (1,842,991)
 "$eo_prog_bv-extract-concat-2" = 4000000  # (1,806,286)
 "$eo_prog_str-update-in-first-concat" = 4000000  # (1,196,026)

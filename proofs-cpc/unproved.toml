@@ -5,4 +5,3 @@
 # (stage 5, milestone 4; docs/proofs.md). Written by hand, from the build's
 # errors.
 
-"$eo_prog_bv-extract-mult-leading-bit" = "the spec of case 0: times out (whnf, 3,210,000 heartbeats, 107 operations) at a pat_same of a program of 16 arguments (no_match_ne), and its rust_eq at 2,000,000 (logos_eq); not the length of the case"

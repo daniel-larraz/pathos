@@ -55,6 +55,7 @@ public import CpcProofs.Part52
 public import CpcProofs.Part53
 public import CpcProofs.Part54
 public import CpcProofs.Part55
+public import CpcProofs.Part56
 public import CpcChecker
 public import Cpc.Logos
 import all Cpc.Logos
@@ -313,6 +314,7 @@ theorem specs (n : Nat) : Specs n := by
       eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d3_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d4_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dextract_spec n ih,
+      eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dnot_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d1_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d2_spec n ih,

@@ -2045,6 +2045,15 @@ def eo__24eo_5fprog_5fbv_2dextract_2dextract.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_extract_extract x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_bv-extract-mult-leading-bit`. -/
+def eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _) (x_a11 : _) (x_a12 : _) (x_a13 : _) (x_a14 : _) (x_a15 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 → Represents.rep s a11 x_a11 → Represents.rep s a12 x_a12 → Represents.rep s a13 x_a13 → Represents.rep s a14 x_a14 → Represents.rep s a15 x_a15 →
+    eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_extract_mult_leading_bit x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10 x_a11 x_a12 x_a13 x_a14 x_a15)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_bv-extract-not`. -/
 def eo__24eo_5fprog_5fbv_2dextract_2dnot.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -9241,6 +9250,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d3 : eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d3.Spec n
   eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d4 : eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d4.Spec n
   eo__24eo_5fprog_5fbv_2dextract_2dextract : eo__24eo_5fprog_5fbv_2dextract_2dextract.Spec n
+  eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit : eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit.Spec n
   eo__24eo_5fprog_5fbv_2dextract_2dnot : eo__24eo_5fprog_5fbv_2dextract_2dnot.Spec n
   eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d1 : eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d1.Spec n
   eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d2 : eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d2.Spec n

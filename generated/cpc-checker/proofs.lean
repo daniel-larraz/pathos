@@ -55,6 +55,7 @@ public import $PROOFS$.Part52
 public import $PROOFS$.Part53
 public import $PROOFS$.Part54
 public import $PROOFS$.Part55
+public import $PROOFS$.Part56
 public import $CHECKER$
 public import $CALC$.Logos
 import all $CALC$.Logos
@@ -313,6 +314,7 @@ theorem specs (n : Nat) : Specs n := by
       eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d3_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d4_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dextract_spec n ih,
+      eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dnot_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d1_spec n ih,
       eo__24eo_5fprog_5fbv_2dextract_2dsign_2dextend_2d2_spec n ih,
