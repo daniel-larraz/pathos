@@ -132,8 +132,12 @@ argument, a pattern that fails) by `simp_all`, tried first: the conjunction's
 bit-vector concat pull-ups, 14 equalities over three proof patterns), and
 the whole proof times out when every branch tries it. That `simp` needs
 more than its default 100,000 steps there (between 100,000 and 200,000 for
-`$eo_prog_bv-and-concat-pullup2`), so it has 1,000,000; heartbeats bound
-it still. -/
+`$eo_prog_bv-and-concat-pullup2`, between 2,000,000 and 4,000,000 for
+`$eo_prog_str-overlap-endpoints-replace`), so it has 10,000,000; heartbeats
+bound it still. `HasStuck.stuck` is unfolded so that the case function's
+`else` is logos's `Term.Stuck`: a requirement in the case's result then
+joins the conjunction on both sides alike (`ite_and`), and the simp closes
+such a goal itself. -/
 syntax "logos_eq_req" : tactic
 
 /-- `logos_eq` where both sides have a match left after one split (a case
@@ -143,10 +147,17 @@ hypothesis of the split: the bitblast steps): every match split, then
 (`absurd_match`). -/
 syntax "logos_eq_split" : tactic
 
+/-- `logos_eq`'s last way: every match split, the connectives simplified,
+and what is left closed by symmetry (a pattern's equation one way round,
+the case's test the other) or by a pattern that did not match
+(`absurd_match`). -/
+syntax "logos_eq_splits" : tactic
+
 /-- Closes the statement that logos's function is what the generated body
 does, after both sides are unfolded: by cases on the function's
-arguments; a function of one body, by its definition; last, a case that
-tests many repeated variables (`logos_eq_req`). -/
+arguments; a function of one body, by its definition; a case that
+tests many repeated variables (`logos_eq_req`); last, every match split
+(`logos_eq_splits`). -/
 macro "logos_eq" : tactic =>
   `(tactic| first
     | (split <;> simp_all [HasStuck.stuck]; done)
@@ -156,7 +167,8 @@ macro "logos_eq" : tactic =>
         simp_all [eo_eq_of_ne, eo_eq_true, eo_logos_eq]; done)
     | rfl
     | logos_eq_req
-    | logos_eq_split)
+    | logos_eq_split
+    | logos_eq_splits)
 
 open Lean Meta Elab Tactic in
 /-- Closes a goal that a hypothesis makes absurd: one of the form
@@ -189,10 +201,9 @@ macro_rules
 helpers unfolded: every match split, the connectives simplified, and what
 is left closed by symmetry or by a pattern that did not match
 (`absurd_match`). -/
-macro "logos_eq_deep" : tactic =>
-  `(tactic| first
-    | logos_eq
-    | (((repeat' split) <;>
+macro_rules
+  | `(tactic| logos_eq_splits) =>
+    `(tactic| (((repeat' split) <;>
         (try simp_all [HasStuck.stuck, requires_ite, eo_eq_of_ne, eo_logos_eq]) <;>
         (try split_ifs) <;> (try simp_all [eo_eq_of_ne, eo_eq_true, eo_logos_eq]) <;>
         (try (intros; simp_all [eq_comm])) <;>
@@ -200,6 +211,11 @@ macro "logos_eq_deep" : tactic =>
         -- let it through
         (try (intros; absurd_match)) <;>
         (try (rename_i hm _; exact absurd hm (by simp)))) <;> done))
+
+/-- `logos_eq` where logos's function falls through to helpers: the same
+tactic since its last way (`logos_eq_splits`) is this one's, which
+`$eo_prog_str-overlap-endpoints-ctn` (no helpers) needs too. -/
+macro "logos_eq_deep" : tactic => `(tactic| logos_eq)
 
 /-- A list operator does not nest to the left (`NotLeftNested`): where no
 constructor does (CpcMini), or by the constructor of the operator constant. -/
@@ -855,10 +871,11 @@ macro_rules
       | (simp_all [HasStuck.stuck]; done)
       | (split <;> simp_all [HasStuck.stuck]; done)
       | (valid_hyps
-         simp (config := { maxSteps := 1000000 }) (disch := assumption) only [eo_eq_dec,
+         simp (config := { maxSteps := 10000000 }) (disch := assumption) only [eo_eq_dec,
            eo_and_bool, requires_ite, Eo.Term.Boolean.injEq, Bool.and_eq_true,
-           decide_eq_true_eq, reduceCtorEq, ite_false, ← ite_and, firstSome_ite, and_assoc]
-         split_ifs <;> first | rfl | contradiction
+           decide_eq_true_eq, reduceCtorEq, ite_false, ← ite_and, firstSome_ite, and_assoc,
+           HasStuck.stuck]
+         all_goals (split_ifs <;> first | rfl | contradiction)
          done)))
 
 theorem firstSome_append {α : Type} (l₁ l₂ : List (Option α)) (d : α) :
