@@ -120,7 +120,7 @@ ARGS_SPECS = {"Eq": "Store.builtin_spec_eq", "Length": "Store.builtin_spec_len",
               "IsOk": "Store.builtin_spec_is_ok", "IsEq": "Store.builtin_spec_is_eq",
               "IsZ": "Store.builtin_spec_is_z", "IsQ": "Store.builtin_spec_is_q",
               "IsBin": "Store.builtin_spec_is_bin", "IsStr": "Store.builtin_spec_is_str",
-              "IsBool": "Store.builtin_spec_is_bool",
+              "IsBool": "Store.builtin_spec_is_bool", "IsVar": "Store.builtin_spec_is_var",
               # arithmetic (proofs-cpc/PathosProofsCpc/Arith.lean), of two
               # arguments
               "Add": "Store.builtin_spec_add", "Mul": "Store.builtin_spec_mul",
