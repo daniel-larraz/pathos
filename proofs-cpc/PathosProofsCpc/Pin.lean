@@ -63,4 +63,10 @@ macro_rules
 (`[pinned]` in proofgen.toml): the hypothesis its spec takes. -/
 def Pinned (cs : List Eo.Term) (x : Eo.Term) : Prop := x ∈ cs
 
+/-- An argument that every call passes as an application `(f a b)` whose
+head `f` is one of the constants `cs` (`[pinned]` with `head = true`):
+the hypothesis its spec takes. -/
+def PinnedHead (cs : List Eo.Term) (x : Eo.Term) : Prop :=
+  ∃ f a b, x = Eo.Term.Apply (Eo.Term.Apply f a) b ∧ f ∈ cs
+
 end pathos_compiled_checker

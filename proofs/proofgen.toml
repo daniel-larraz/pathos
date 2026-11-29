@@ -103,6 +103,28 @@ bytes = 350000
 arg = 0
 ctors = { "re.union" = "Eo.Term.UOp Eo.UserOp.re_union", "re.inter" = "Eo.Term.UOp Eo.UserOp.re_inter" }
 
+# $get_aci_normal_form calls $get_ai_norm and $get_a_norm on terms whose
+# head is one of these operators, and they pass the head on to their _rec
+# programs as the list operator, which the list builtins need to be a
+# constant (head = true: argument 0 is (f x y) with f one of them).
+[pinned."$get_ai_norm"]
+arg = 0
+head = true
+ctors = { "or" = "Eo.Term.UOp Eo.UserOp.or", "and" = "Eo.Term.UOp Eo.UserOp.and", "re.union" = "Eo.Term.UOp Eo.UserOp.re_union", "re.inter" = "Eo.Term.UOp Eo.UserOp.re_inter", "bvor" = "Eo.Term.UOp Eo.UserOp.bvor", "bvand" = "Eo.Term.UOp Eo.UserOp.bvand" }
+
+[pinned."$get_ai_norm_rec"]
+arg = 0
+ctors = { "or" = "Eo.Term.UOp Eo.UserOp.or", "and" = "Eo.Term.UOp Eo.UserOp.and", "re.union" = "Eo.Term.UOp Eo.UserOp.re_union", "re.inter" = "Eo.Term.UOp Eo.UserOp.re_inter", "bvor" = "Eo.Term.UOp Eo.UserOp.bvor", "bvand" = "Eo.Term.UOp Eo.UserOp.bvand" }
+
+[pinned."$get_a_norm"]
+arg = 0
+head = true
+ctors = { "bvxor" = "Eo.Term.UOp Eo.UserOp.bvxor", "str.++" = "Eo.Term.UOp Eo.UserOp.str_concat", "re.++" = "Eo.Term.UOp Eo.UserOp.re_concat", "concat" = "Eo.Term.UOp Eo.UserOp.concat" }
+
+[pinned."$get_a_norm_rec"]
+arg = 0
+ctors = { "bvxor" = "Eo.Term.UOp Eo.UserOp.bvxor", "str.++" = "Eo.Term.UOp Eo.UserOp.str_concat", "re.++" = "Eo.Term.UOp Eo.UserOp.re_concat", "concat" = "Eo.Term.UOp Eo.UserOp.concat" }
+
 # $eo_mk_premise_list's operator is `and` at each of $eo_cmd_step_proven's
 # calls, and eo::cons needs one that does not nest to the left; where none
 # does (CpcMini), its spec needs no pin (left_nested).

@@ -884,11 +884,11 @@ $eval_sets_op	none	case 0 has eo::list_concat of @@TypedList.cons, whose nil tes
 $extract_antec	generated	
 $extract_antec_rec	generated	
 $from_clause	generated	
-$get_a_norm	none	case 0 has eo::list_singleton_elim of an operator that is not a constant
-$get_a_norm_rec	none	case 0 has eo::list_concat of an operator that is not a constant
+$get_a_norm	none	it calls $get_a_norm_rec, which has no proof
+$get_a_norm_rec	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
 $get_aci_normal_form	none	it calls $get_a_norm, which has no proof
-$get_ai_norm	none	case 0 has eo::list_singleton_elim of an operator that is not a constant
-$get_ai_norm_rec	none	case 0 has eo::list_concat of an operator that is not a constant
+$get_ai_norm	none	it calls $get_ai_norm_rec, which has no proof
+$get_ai_norm_rec	none	case 0 has eo::list_concat of bvor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
 $get_arg_list_rec	generated	
 $get_arith_poly_norm	generated	
 $get_bv_poly_norm_rec	generated	

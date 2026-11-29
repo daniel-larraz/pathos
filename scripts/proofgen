@@ -270,6 +270,11 @@ class Lean:
         # a variable that a requirement pins to the constant `ctor_of`
         # gives it, in one of `pin_cases`'s goals: the hypothesis `x = c`
         self.pin_eq = {}
+        # an application this case built of a constant (`head1`), and an
+        # application of one of those (`head2`): the constant, for a call of
+        # a program whose argument's head is `[pinned]` (`head = true`)
+        self.head1 = {}
+        self.head2 = {}
         self.ok_state = set()
         self.ok_proof = set()
         self.pf_of = {}
@@ -348,11 +353,14 @@ class Emitter:
             # `[pinned]` is a promise about every call: one that passes
             # anything but one of the constants is an error, not a program
             # left unproved
-            c = self.l.ctor_of.get(v)
+            c = (self.l.head2 if pin.get("head") else self.l.ctor_of).get(v)
+            what = "an application (f x y) whose head f is" if pin.get("head") else ""
             if c not in pin["ctors"]:
                 raise SystemExit("proofgen: [pinned] %s: a call passes %s as argument %d,"
-                                 " not one of %s" % (callee, c or "a term that is not a"
-                                                     " constant", j, ", ".join(pin["ctors"])))
+                                 " not %s one of %s"
+                                 % (callee, c or ("a term that is not such an application"
+                                                  if what else "a term that is not a constant"),
+                                    j, what, ", ".join(pin["ctors"])))
             ok = True
         return "\x01%s\x02%d\x02%s\x03" % (callee, j, "1" if ok else "0")
 
@@ -429,6 +437,10 @@ class Emitter:
                 self.l.proof_ok.add(self.l.pf_of[x])
         if not self.not_stuck(f) or not self.not_stuck(a):
             self.unsupported("an application of a term that may be stuck")
+        if f in self.l.ctor_of:
+            self.l.head1[v] = self.l.ctor_of[f]
+        elif f in self.l.head1:
+            self.l.head2[v] = self.l.head1[f]
         st, inv = self.st(), self.inv()
         self.l.built.add(v)
         self.store_step("Store.apply_rep " + st + " " + f + " " + a + " _ _ "
@@ -1230,17 +1242,25 @@ class Generator:
         if pin is not None:
             pj = pin["arg"]
             pctors = list(pin["ctors"])
-            proof.good[pj] = "Pinned [" + ", ".join(pin["ctors"][c] for c in pctors) + "]"
+            proof.good[pj] = (("PinnedHead [" if pin.get("head") else "Pinned [")
+                              + ", ".join(pin["ctors"][c] for c in pctors) + "]")
             if proof.loop:
                 proof.why = "a loop with a pinned argument"
         for c, case in enumerate(p["cases"]):
             if pin is None:
                 l, lines = self.case_lines(proof, c, case, None, None)
             else:
-                branches = [self.case_lines(proof, c, case, pj, pc) for pc in pctors]
+                head = bool(pin.get("head"))
+                branches = [self.case_lines(proof, c, case, pj, pc, head) for pc in pctors]
                 l = branches[0][0]
-                lines = ["simp only [Pinned, List.mem_cons, List.not_mem_nil, or_false] at hg_a%d"
-                         % pj, "rcases hg_a%d with " % pj + " | ".join("rfl" for _ in pctors)]
+                # (an argument whose head is pinned: the application's
+                # equation kept, `hph_a<j>`, for after the pattern has taken
+                # the argument apart, its head then a constant like a pinned
+                # argument)
+                lines = (["obtain ⟨_, _, _, hph_a%d, hg_a%d⟩ := hg_a%d" % (pj, pj, pj)]
+                         if head else []) + [
+                    "simp only [Pinned, List.mem_cons, List.not_mem_nil, or_false] at hg_a%d"
+                    % pj, "rcases hg_a%d with " % pj + " | ".join("rfl" for _ in pctors)]
                 for bl, blines in branches:
                     lines.append("· skip")
                     lines += ["  " + x for x in blines]
@@ -1279,9 +1299,10 @@ class Generator:
         proof.define = (l.lines, v, e.inv())
         return proof
 
-    def case_lines(self, proof, c, case, pj, pc):
+    def case_lines(self, proof, c, case, pj, pc, head=False):
         """The proof of case `c` (its state, its lines), with the pinned
-        argument `pj` (if any) the constant `pc`."""
+        argument `pj` (if any) the constant `pc`, or with `head` the
+        argument an application whose head is `pc`."""
         p_lean = proof.lean
         if True:
             l = Lean()
@@ -1293,11 +1314,25 @@ class Generator:
             l.pure = ["hn_a%d" % j for j in proof.stuck]
             l.ok_state = {"a%d" % j for j in range(proof.nargs)
                           if proof.good[j] == "StateOK"}
-            if pc is not None:
+            headvar = None
+            if pc is not None and not head:
                 l.ctor_of["a%d" % pj] = pc
+            elif pc is not None:
+                # the head's variable, where the case's pattern takes the
+                # argument apart as (f x y)
+                pat = case["patterns"][pj]
+                if (pat.get("pat") == "apply" and pat["sub"][0].get("pat") == "apply"
+                        and pat["sub"][0]["sub"][0].get("pat") == "param"):
+                    headvar = pat["sub"][0]["sub"][0]["value"]
+                    l.ctor_of[headvar] = pc
             e = Emitter(self, l)
             for n in case["patterns"]:
                 e.pattern(n)
+            if headvar is not None:
+                # the pattern took the argument apart as (f x y): its head
+                # is the constant, by the application's equation
+                e.line("simp only [Eo.Term.Apply.injEq] at hph_a%d" % pj)
+                e.line("obtain ⟨⟨rfl, -⟩, -⟩ := hph_a%d" % pj)
             if "again" in case:
                 reps = ""
                 goods = 0
@@ -1379,7 +1414,10 @@ class Generator:
                 ok = line[m2 + 1] == "1"
                 gl = good_of.get(callee)
                 g = gl[j] if gl is not None and j < len(gl) else ""
-                if g.startswith("Pinned "):
+                if g.startswith("PinnedHead "):
+                    # an application of a constant that the call builds
+                    out += " ⟨_, _, _, rfl, by simp⟩"
+                elif g.startswith("Pinned "):
                     # a constant, or a variable that a requirement pins
                     # (`h_pin_eq`, pin_cases), substituted here only
                     out += " (by first | simp [Pinned] | (subst_vars; simp [Pinned]))"
