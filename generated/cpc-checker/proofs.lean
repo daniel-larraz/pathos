@@ -56,6 +56,8 @@ public import $PROOFS$.Part53
 public import $PROOFS$.Part54
 public import $PROOFS$.Part55
 public import $PROOFS$.Part56
+public import $PROOFS$.Part57
+public import $PROOFS$.Part58
 public import $CHECKER$
 public import $CALC$.Logos
 import all $CALC$.Logos
@@ -119,8 +121,11 @@ theorem specs (n : Nat) : Specs n := by
       eo__24bv_5fbitblast_5fult_spec n ih,
       eo__24bv_5fbitblast_5fult_5frec_spec n ih,
       eo__24bv_5fbitwidth_spec n ih,
+      eo__24bv_5fconst_5fto_5fbitlist_5frec_spec n ih,
       eo__24bv_5fdiv_5fmod_5fimpl_spec n ih,
+      eo__24bv_5feval_5fconcat_spec n ih,
       eo__24bv_5fget_5ffirst_5fconst_5fchild_spec n ih,
+      eo__24bv_5fmk_5fbitblast_5fstep_spec n ih,
       eo__24bv_5fmk_5fbitblast_5fstep_5fadd_spec n ih,
       eo__24bv_5fmk_5fbitblast_5fstep_5fbitwise_spec n ih,
       eo__24bv_5fmk_5fbitblast_5fstep_5fconcat_spec n ih,
@@ -132,6 +137,7 @@ theorem specs (n : Nat) : Specs n := by
       eo__24bv_5fmk_5fbitblast_5fstep_5fshr_5frec_spec n ih,
       eo__24bv_5fmk_5fbitblast_5fstep_5fshr_5frec_5fstep_spec n ih,
       eo__24bv_5fmk_5fbitblast_5fstep_5fvar_5frec_spec n ih,
+      eo__24bv_5fmk_5fbitwise_5fslicing_spec n ih,
       eo__24bv_5fmk_5fbitwise_5fslicing_5frec_spec n ih,
       eo__24bv_5fripple_5fcarry_5fadder_5f2_spec n ih,
       eo__24bv_5fshift_5fadd_5fmultiplier_spec n ih,
@@ -145,6 +151,7 @@ theorem specs (n : Nat) : Specs n := by
       eo__24chain_5fm_5fresolve_5frec_5fstep_spec n ih,
       eo__24compute_5fcard_spec n ih,
       eo__24contains_5fatomic_5fterm_5flist_5ffree_5frec_spec n ih,
+      eo__24derivative_spec n ih,
       eo__24dt_5farg_5flist_spec n ih,
       eo__24dt_5fcollapse_5fupdater_5frhs_spec n ih,
       eo__24dt_5fdistinct_5fterms_spec n ih,
@@ -299,6 +306,7 @@ theorem specs (n : Nat) : Specs n := by
       eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1_spec n ih,
       eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2_spec n ih,
       eo__24eo_5fprog_5fbv_2dashr_2dzero_spec n ih,
+      eo__24eo_5fprog_5fbv_2dbitwise_2dslicing_spec n ih,
       eo__24eo_5fprog_5fbv_2dcommutative_2dadd_spec n ih,
       eo__24eo_5fprog_5fbv_2dcommutative_2dcomp_spec n ih,
       eo__24eo_5fprog_5fbv_2dcommutative_2dxor_spec n ih,
@@ -413,6 +421,7 @@ theorem specs (n : Nat) : Specs n := by
       eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d1_spec n ih,
       eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d2_spec n ih,
       eo__24eo_5fprog_5fbv_2dzero_2dule_spec n ih,
+      eo__24eo_5fprog_5fbv_5fbitblast_5fstep_spec n ih,
       eo__24eo_5fprog_5fbv_5fpoly_5fnorm_spec n ih,
       eo__24eo_5fprog_5fbv_5fpoly_5fnorm_5feq_spec n ih,
       eo__24eo_5fprog_5fchain_5fm_5fresolution_spec n ih,
@@ -1056,7 +1065,18 @@ theorem specs (n : Nat) : Specs n := by
       eo__24str_5farith_5fentail_5fis_5fapprox_5flen_spec n ih,
       eo__24str_5farith_5fentail_5fsimple_5fpred_spec n ih,
       eo__24str_5farith_5fentail_5fsimple_5frec_spec n ih,
+      eo__24str_5fcase_5fconv_5frec_spec n ih,
+      eo__24str_5fcollect_spec n ih,
+      eo__24str_5fcollect_5fmerge_spec n ih,
+      eo__24str_5feval_5freplace_5fall_5frec_spec n ih,
+      eo__24str_5feval_5freplace_5fre_spec n ih,
+      eo__24str_5feval_5freplace_5fre_5fall_5frec_spec n ih,
+      eo__24str_5feval_5fstr_5fin_5fre_5frec_spec n ih,
+      eo__24str_5ffirst_5fmatch_5frec_spec n ih,
+      eo__24str_5ffirst_5fmatch_5frec_5fsmallest_spec n ih,
       eo__24str_5ffixed_5flen_5fre_spec n ih,
+      eo__24str_5fflatten_5fword_5frec_spec n ih,
+      eo__24str_5ffrom_5fint_5feval_5frec_spec n ih,
       eo__24str_5fis_5fcompatible_spec n ih,
       eo__24str_5fis_5fempty_spec n ih,
       eo__24str_5fis_5fmultiset_5fsubset_5fstrict_spec n ih,
