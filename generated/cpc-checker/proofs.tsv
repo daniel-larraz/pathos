@@ -120,7 +120,7 @@ $eo_nil_bvxor	generated
 $eo_nil_str.++	generated	
 $eo_prog_absorb	generated	
 $eo_prog_aci_norm	none	it calls $aci_norm_eq, which has no proof
-$eo_prog_alpha_equiv	none	it calls $is_var_list, which has no proof
+$eo_prog_alpha_equiv	generated	
 $eo_prog_and_elim	generated	
 $eo_prog_and_intro	generated	
 $eo_prog_arith-abs-eq	generated	
@@ -914,7 +914,7 @@ $is_quant_miniscope_or	generated
 $is_renaming_rec	generated	
 $is_seq_const	generated	
 $is_seq_const_rec	generated	
-$is_var_list	none	case 0 has a builtin operator (IsVar)
+$is_var_list	generated	
 $least_int_gt	generated	
 $lower_not_and	generated	
 $mk_arith_mult_abs_comparison	none	it calls $mk_arith_mult_abs_comparison_rec, which has no proof

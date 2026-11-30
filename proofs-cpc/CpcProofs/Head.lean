@@ -1019,6 +1019,15 @@ def eo__24eo_5fprog_5fabsorb.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_absorb x_a0)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_alpha_equiv`. -/
+def eo__24eo_5fprog_5falpha_5fequiv.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 →
+    eo__24eo_5fprog_5falpha_5fequiv s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_alpha_equiv x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_and_elim`. -/
 def eo__24eo_5fprog_5fand_5felim.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -7571,6 +7580,15 @@ def eo__24is_5fseq_5fconst_5frec.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__is_seq_const_rec x_a0)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$is_var_list`. -/
+def eo__24is_5fvar_5flist.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24is_5fvar_5flist s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__is_var_list x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$least_int_gt`. -/
 def eo__24least_5fint_5fgt.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -9136,6 +9154,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fnil_5fbvxor : eo__24eo_5fnil_5fbvxor.Spec n
   eo__24eo_5fnil_5fstr_2e_2b_2b : eo__24eo_5fnil_5fstr_2e_2b_2b.Spec n
   eo__24eo_5fprog_5fabsorb : eo__24eo_5fprog_5fabsorb.Spec n
+  eo__24eo_5fprog_5falpha_5fequiv : eo__24eo_5fprog_5falpha_5fequiv.Spec n
   eo__24eo_5fprog_5fand_5felim : eo__24eo_5fprog_5fand_5felim.Spec n
   eo__24eo_5fprog_5fand_5fintro : eo__24eo_5fprog_5fand_5fintro.Spec n
   eo__24eo_5fprog_5farith_2dabs_2deq : eo__24eo_5fprog_5farith_2dabs_2deq.Spec n
@@ -9864,6 +9883,7 @@ structure Specs (n : Nat) : Prop where
   eo__24is_5frenaming_5frec : eo__24is_5frenaming_5frec.Spec n
   eo__24is_5fseq_5fconst : eo__24is_5fseq_5fconst.Spec n
   eo__24is_5fseq_5fconst_5frec : eo__24is_5fseq_5fconst_5frec.Spec n
+  eo__24is_5fvar_5flist : eo__24is_5fvar_5flist.Spec n
   eo__24least_5fint_5fgt : eo__24least_5fint_5fgt.Spec n
   eo__24lower_5fnot_5fand : eo__24lower_5fnot_5fand.Spec n
   eo__24mk_5farith_5fmult_5fneg : eo__24mk_5farith_5fmult_5fneg.Spec n
