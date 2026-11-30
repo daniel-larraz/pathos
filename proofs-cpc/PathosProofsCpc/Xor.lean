@@ -224,7 +224,7 @@ theorem Store.builtin_spec_xor (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>

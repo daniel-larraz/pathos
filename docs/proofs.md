@@ -275,14 +275,17 @@ and helpers that type their arguments).
   rational rounded down) and `eo::find` (`EoString::find`'s two loops
   against logos's `native_str_indexof`, by induction on the positions
   left).
+- **Within the limits** (`Extract.lean`, `Concat.lean`): `eo::extract` and
+  `eo::concat` of strings and binaries, whose results past `2^32 - 1`
+  characters or bits are errors in Ethos (`cvc5/ethos#296`, `#297`) and
+  the runtime (`concat_past_limit`).
 
 They rest only on the specs of `Trusted.lean` that `axioms-allowed.txt`
 allows; `eo::or` brought `bitwise_or_spec` into use (32 assumptions, from
 31), and `eo::xor` `bitwise_xor_spec` (33). `$eo_typeof` is proved (above, "Large functions: `logos_eq_large`");
 nine of the programs it had kept from being tried do not build, for the
 reasons of the others (`proofs-cpc/unproved.toml`: a case's spec that
-times out, a `logos_eq` that fails). What still blocks the most programs:
-`eo::concat` and `eo::extract` of binaries (above); the datatype operators
+times out, a `logos_eq` that fails). What still blocks the most programs: the datatype operators
 (the six with no logos function, a decision of milestone 8); and the
 operators with several nils.
 
@@ -323,22 +326,16 @@ costs"). `ubv-to-int-elim` needed
 `req_stuck` to rewrite a stuck requirement whole (`requires_stuck_of`):
 its third argument depends on proofs that the first is not stuck.
 
-`eo::extract` waits on a decision (2026-11-26): on a string of `2^32` code
-points or more, the runtime (as Ethos, which asserts it does not happen)
-takes an index past `2^32` as 0, where logos takes it as it is. Binaries
-agree (the count of bits never wraps, as the upper index is below the
-width).
-
-`eo::to_str`, `eo::log` and `eo::find` have specs (2026-11-26) but bring
-no program yet: each program that uses one also uses `eo::extract` or
-`eo::concat` (`$bv_mk_bitblast_step` calls `$bv_const_to_bitlist_rec`;
-`$str_from_int_eval_rec` and `$str_case_conv_rec` take `eo::concat`;
-`$run_evaluate` takes all of them and `eo::xor`). `eo::concat` waits as
-`eo::extract` does: the runtime adds the widths of two binaries modulo
-`2^32` (`BitVec::concat`), logos exactly, and no call site rules out
-binaries that wide, so a spec of strings only would prove none of them.
-Both wait on a fix in Ethos (`cvc5/ethos#296` and `#297`, an error past
-`u32::MAX`) and a re-pin.
+`eo::extract` and `eo::concat` (2026-11-30, Ethos f25c0f32 with
+`cvc5/ethos#296` and `#297`): past `2^32 - 1` code points or bits, Ethos
+and the runtime now stop with an error, so the store never holds such a
+string or binary and the two builtins have specs (`Extract.lean`,
+`Concat.lean`; see "`eo::concat` and `eo::extract` of binaries" below).
+With `eo::to_str`, `eo::log` and `eo::find` (specified 2026-11-26) they
+brought 18 programs (996 to 1,014), among them `$bv_mk_bitblast_step`,
+`$str_from_int_eval_rec`, `$str_case_conv_rec` and the string evaluation
+of `str.replace_all` and `str.in_re`. `$run_evaluate` stays unproved: it
+calls `$str_flatten`, which has no proof.
 
 **A requirement that pins an operator** (`Pin.lean`, 2026-11-27). A
 list builtin needs its operator to be a constant (`not_left`). Some
@@ -664,10 +661,10 @@ width of 2^32 or more is cheap to reach, since `eo::to_bin` makes a binary
 of any width below 2^32 without its digits: `(eo::concat (eo::to_bin
 4294967295 0) (eo::to_bin 1 0))` has width 0 in Ethos and the runtime,
 and width 2^32 in logos. A store has no binary of that width (`okBv`), so
-`eo::concat` and `eo::extract` of binaries have no spec stating logos's
-result, and the programs calling them stay unproved. The difference is
-logos's against Ethos's, like `eo::list_concat`'s nils, and is for
-Daniel to take to logos.
+`eo::concat` and `eo::extract` of binaries had no spec stating logos's
+result, and the programs calling them stayed unproved. `cvc5/ethos#296`
+and `#297` (Ethos f25c0f32) make a result past `2^32 - 1` an error in
+Ethos and the runtime, so the specs need not state it.
 
 ### Equation lemmas of large functions
 

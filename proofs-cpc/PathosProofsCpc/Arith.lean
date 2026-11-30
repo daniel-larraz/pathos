@@ -356,7 +356,7 @@ theorem Store.builtin_spec_add (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -598,7 +598,7 @@ theorem Store.builtin_spec_mul (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -722,7 +722,7 @@ theorem Store.builtin_spec_to_q (s : Store) (args : Slice Term) {a : Term} {x : 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -853,7 +853,7 @@ theorem Store.builtin_spec_is_neg (s : Store) (args : Slice Term) {a : Term} {x 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -993,7 +993,7 @@ theorem Store.builtin_spec_to_z (s : Store) (args : Slice Term) {a : Term} {x : 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -1126,7 +1126,7 @@ theorem Store.builtin_spec_not (s : Store) (args : Slice Term) {a : Term} {x : E
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -1260,7 +1260,7 @@ theorem Store.builtin_spec_neg (s : Store) (args : Slice Term) {a : Term} {x : E
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -1426,7 +1426,7 @@ theorem Store.builtin_spec_gt (s : Store) (args : Slice Term) {a b : Term} {x y 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -1656,7 +1656,7 @@ theorem Store.builtin_spec_to_bin (s : Store) (args : Slice Term) {a b : Term} {
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -1878,7 +1878,7 @@ theorem Store.builtin_spec_pow (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -2157,7 +2157,7 @@ theorem Store.builtin_spec_int_div (s : Store) (args : Slice Term) {a b : Term} 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -2276,7 +2276,7 @@ theorem Store.builtin_spec_int_mod (s : Store) (args : Slice Term) {a b : Term} 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -2496,7 +2496,7 @@ theorem Store.builtin_spec_rat_div (s : Store) (args : Slice Term) {a b : Term} 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>

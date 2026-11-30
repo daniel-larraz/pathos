@@ -134,7 +134,11 @@ ARGS_SPECS = {"Eq": "Store.builtin_spec_eq", "Length": "Store.builtin_spec_len",
               "Compare": "Store.builtin_spec_cmp",
               # eo::to_str, eo::log and eo::find (proofs-cpc/PathosProofsCpc/StrOps.lean)
               "ToString": "Store.builtin_spec_to_str", "Log": "Store.builtin_spec_log",
-              "Find": "Store.builtin_spec_find"}
+              "Find": "Store.builtin_spec_find",
+              # eo::extract (proofs-cpc/PathosProofsCpc/Extract.lean)
+              "Extract": "Store.builtin_spec_extract",
+              # eo::concat (proofs-cpc/PathosProofsCpc/Concat.lean)
+              "Concat": "Store.builtin_spec_concat"}
 # The builtins whose specs take exactly two arguments.
 # The list builtins whose operator must be a constant (`not_left`): a
 # requirement that pins a parameter used so is split (`needs_pin`)
@@ -143,7 +147,9 @@ PIN_LIST_OPS = {"ListSingletonElim", "ListSingletonIntro", "ListRepeat", "ListLe
                 "ListDiff", "ListInter", "ListMinclude", "ListMeq", "Cons"}
 
 BINARY_SPECS = {"Add", "Mul", "Gt", "ToBin", "Pow", "IntDiv", "IntMod", "RatDiv", "Compare",
-                "Log", "Find"}
+                "Log", "Find", "Concat"}
+# The builtins whose specs take exactly three arguments.
+TERNARY_SPECS = {"Extract"}
 # The builtin operators the proofs have: eo::ite as a conditional,
 # eo::requires as a function of its own, and those with specs.
 SUPPORTED_OPS = {"Requires", "Eq", "IfThenElse", "Length", "And", "Nil", "Cons",
@@ -724,6 +730,8 @@ class Emitter:
         if k in ARGS_SPECS:
             if k in BINARY_SPECS and len(sub) != 2:
                 self.unsupported("eo::" + k.lower() + " of other than two arguments")
+            if k in TERNARY_SPECS and len(sub) != 3:
+                self.unsupported("eo::" + k.lower() + " of other than three arguments")
             vs = [self.expr(s) for s in sub]
             st, inv = self.st(), self.inv()
             self.args_step(ARGS_SPECS[k], st, inv, vs, v)

@@ -58,6 +58,32 @@ theorem lit_clone_eq (l : lit.Lit) : lit.Lit.Insts.CoreCloneClone.clone l = ok l
     num.Rational.clone_spec, bitvec_clone_eq, eostring_clone_eq, lift,
     core.clone.impls.CloneBool.clone]
 
+/-- `builtin_literal` for an operator other than `eo::extract` and
+`eo::concat`, the two whose limits it checks before evaluating: the
+literals, evaluated. -/
+theorem Store.builtin_literal_plain (s : Store) (op : kind.EvalOp) (args : Slice Term)
+    (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) :
+    Store.builtin_literal s op args = (do
+      let o ← Store.literals s args
+      match o with
+      | none =>
+        let t ← Store.stuck s
+        ok (core.result.Result.Ok t, s)
+      | some lits =>
+        let o1 ← lit.Lit.evaluate op (alloc.vec.Vec.deref lits)
+        match o1 with
+        | none =>
+          let t ← Store.stuck s
+          ok (core.result.Result.Ok t, s)
+        | some literal => Store.literal s literal) := by
+  have e1 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Extract = ok false := by
+    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
+  have e2 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Concat = ok false := by
+    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
+  unfold Store.builtin_literal
+  simp only [e1, e2, Std.bind_ok, Bool.false_eq_true, ite_false]
+  rfl
+
 /-- `literal_of` on a handle: its literal, if it is one. -/
 theorem Store.literal_of_eq (s : Store) (t : Term) (hlt : t.val < s.nodes.length) :
     Store.literal_of s t = ok (match s.nodes.val[t.val]! with
@@ -311,7 +337,7 @@ theorem Store.builtin_spec_len (s : Store) (args : Slice Term) {a : Term} {x : E
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -664,7 +690,7 @@ theorem Store.builtin_spec_and (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    unfold Store.builtin_literal
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>
