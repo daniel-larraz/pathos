@@ -291,6 +291,13 @@ def __eo_nameof.case_0 : Term -> Option (Term)
   | (Term.Var s T) => some (s)
   | _ => none
 
+def __eo_is_var_internal.case_0 : Term -> Option (Term)
+  | (Term.Var s T) => some ((Term.Boolean true))
+  | _ => none
+
+def __eo_is_var_internal.case_1 : Term -> Option (Term)
+  | x => some ((Term.Boolean false))
+
 def __eo_dtc_resolve.case_0 : DatatypeCons -> DatatypeDecl -> Option (DatatypeCons)
   | (DatatypeCons.cons (Term.DatatypeTypeRef s) c), dd => some ((DatatypeCons.cons (Term.DatatypeType s dd) (__eo_dtc_resolve c dd)))
   | _, _ => none

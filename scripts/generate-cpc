@@ -79,13 +79,14 @@ source "$root/difftest.env"
 
 # The commit of Ethos the checker is generated from: a commit of
 # cvc5/ethos's main, with the trace of the generated code that
-# scripts/proofgen reads (cvc5/ethos#289) and strict constructors (#290).
-default_rev=842dd163d735489fb137615656a5d3a76b1317ab
+# scripts/proofgen reads (cvc5/ethos#289), strict constructors (#290), and
+# the desugared eo::is_var that matches any variable (#299), as logos pins.
+default_rev=85f6033e9e7c6c34d8b7c09906c5f36c25969c2b
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=842dd163d735489fb137615656a5d3a76b1317ab
-mini_logos_rev=a6b896b544242f5addc81505addb0d2d78504ee8
+mini_default_rev=85f6033e9e7c6c34d8b7c09906c5f36c25969c2b
+mini_logos_rev=8aad6938f7a2907c2949a2589e2c4a413bad4b17
 
 me=generate-cpc
 fail() { echo "scripts/$me: $*" >&2; exit 2; }
