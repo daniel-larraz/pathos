@@ -1337,6 +1337,11 @@ noncomputable def gtLit : lit.Lit → lit.Lit → Option lit.Lit
     else none
   | _, _ => none
 
+-- The linters judge only the successful run of `first`; the `done` and `all_goals`
+-- below are needed for some of the 49 literal-kind pairs (without them: unsolved goals).
+set_option linter.unusedTactic false in
+set_option linter.unreachableTactic false in
+set_option linter.unusedSimpArgs false in
 theorem lit_evaluate_gt (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.val = [l1, l2])
     (ht1 : TermLit l1) (ht2 : TermLit l2) :
     lit.Lit.evaluate kind.EvalOp.Gt args ⦃ o => o = gtLit l1 l2 ⦄ := by
@@ -1994,6 +1999,9 @@ noncomputable def divLit (isDiv : Bool) : lit.Lit → lit.Lit → Option lit.Lit
     else none
   | _, _ => none
 
+-- The linters judge only the successful run of `first`; the `done` and `all_goals`
+-- below are needed for some of the 49 literal-kind pairs (without them: unsolved goals).
+set_option linter.unusedTactic false in
 theorem lit_evaluate_int_div (isDiv : Bool)
     (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.val = [l1, l2])
     (ht1 : TermLit l1) (ht2 : TermLit l2) :
@@ -2382,6 +2390,9 @@ noncomputable def ratDivLit : lit.Lit → lit.Lit → Option lit.Lit
     else some (lit.Lit.Rational (num.Rational.ofRat (a.toRat / b.toRat)))
   | _, _ => none
 
+-- The linters judge only the successful run of `first`; the `done` and `all_goals`
+-- below are needed for some of the 49 literal-kind pairs (without them: unsolved goals).
+set_option linter.unusedTactic false in
 theorem lit_evaluate_rat_div (args : Slice lit.Lit) {l1 l2 : lit.Lit}
     (hargs : args.val = [l1, l2]) (ht1 : TermLit l1) (ht2 : TermLit l2) :
     lit.Lit.evaluate kind.EvalOp.RatDiv args ⦃ o => o = ratDivLit l1 l2 ⦄ := by

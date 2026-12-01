@@ -893,19 +893,24 @@ lemmas that `scripts/proofgen` writes, and `Eunoia/Bridge.lean` from
 `unusedSimpArgs`, `unusedTactic`, `unreachableTactic` and
 `unnecessarySeqFocus`. A generated proof is written the same way for every
 case, so in one case a simp argument or a step can go unused or unreached.
-The hand-written proofs keep them on and are kept free of their warnings,
-which leaves those of Aeneas's library and the ones below. Two cautions when removing what the
+The hand-written proofs keep them on (but for the three theorems below) and
+are kept free of their warnings. Two cautions when removing what the
 linters report:
 - `PathosProofs/` is built twice, for CpcMini and for the CPC, so remove a
   simp argument only if both builds report it unused (`then_of_ne_eq` in
   `Runtime/CompareTerm.lean` is unused for CpcMini, needed for the CPC).
 - The linters are not reliable on `t <;> first | A | B` over many goals.
-  In `Arith.lean`'s `lit_evaluate_gt`, `div` and `ratDiv` proofs (one
-  `first` over the 49 pairs of literal kinds), they report the `done` that
-  ends the first alternative (so that it fails when goals are left, and the
-  next is tried) and the `all_goals` at the end of the second as doing
-  nothing, but the proofs fail without either. Those eight warnings stay;
-  removing them takes a proof per pair of kinds.
+  In `Arith.lean`'s `lit_evaluate_gt`, `lit_evaluate_int_div` and
+  `lit_evaluate_rat_div` (one `first` over the 49 pairs of literal kinds),
+  they report the `done` that ends the first alternative (so that it fails
+  when goals are left, and the next is tried) and the `all_goals` at the end
+  of the second as doing nothing, but the proofs fail without either. Those
+  three theorems, and only they, turn off the linters that fire there
+  (`set_option … in`, with a comment).
+
+What remains: 18 warnings of Aeneas's library, 22 in `Top.lean` (until the
+top-level theorem's branch, which rewrites it, lands) and 1 in
+`Runtime/CompareTerm.lean` (`then_of_ne_eq`, unused for CpcMini only).
 
 ### Aeneas's Lean library
 
