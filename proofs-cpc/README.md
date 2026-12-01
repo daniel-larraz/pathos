@@ -12,7 +12,7 @@ here.
 | `CpcEmbed.lean`, `CpcCtors.lean` and `CpcCtors/`, `CpcCacheSem.lean`, `CpcProofs.lean` and `CpcProofs/` | The embedding of the checker's values, the constructor lemmas, what the cache holds, the proofs about the generated functions (the lemmas and the proofs in parts, for Lean's memory) | `scripts/proofgen`, in the same run |
 | `unproved.toml` | The programs whose generated proof does not build, each with why: proofgen writes none of them (`generated/cpc-checker/proofs.tsv` says why) | by hand, from the build's errors |
 | `PathosProofs/`, `PathosProofs.lean`, `audit/` (not in the repository) | `proofs/PathosProofs`, the hand-written library, with its imports named for CPC (`MiniChecker` → `CpcChecker`, `CpcMini.*` → `Cpc.*`, `Mini*` → `Cpc*`) | `scripts/proofs-instance`, which `scripts/proofs-build --cpc` runs |
-| `excluded.txt` | What the instance leaves out: CpcMini's top-level theorem | by hand |
+| `excluded.txt` | What the instance leaves out: `PathosProofs.Basic`, which imports CpcMini's soundness proof | by hand |
 
 The pins are `proofs/`'s (`proofs/pins.env`); the packages are `proofs/`'s
 too, through a link (`.lake/packages`), so Mathlib, Aeneas's library and
@@ -25,8 +25,14 @@ scripts/generate-cpc            # the generated Lean, with the crate
 scripts/proofs-build --cpc      # the instance, the build, the axiom audit
 ```
 
-**The top-level theorem's scope** (milestone 9, decided 2026-11-23): the
-checker, `check_proof_inner`, as for CpcMini (`proofs/PathosProofs/Top.lean`).
-The front end that builds its input from a proof's text (`pathos-elab`,
-`crates/pathos/src/adapter.rs`, the untranslated `front.rs`) is tested
-against Ethos and logos, not verified.
+**The top-level theorem** (milestone 9, decided 2026-11-23):
+`check_proof_correct` of `proofs/PathosProofs/Top.lean`, about the checker,
+`check_proof_inner`, as for CpcMini. The instance states it for CPC; the
+masks of CPC's rules are `PathosProofsCpc/Masks.lean`, and
+`check_proof_inner_spec` (`PathosProofs.TopCore`, logos's three hypotheses)
+is proved. Its module imports logos's `Cpc.Proofs.Checker`, the proof of
+every rule, which Lake builds as a dependency (over two hours) and which
+does not build at logos `2db2e487` yet (`docs/proofs.md`, "The top-level
+theorem"). The front end that builds its input from a proof's text
+(`pathos-elab`, `crates/pathos/src/adapter.rs`, the untranslated `front.rs`)
+is tested against Ethos and logos, not verified.

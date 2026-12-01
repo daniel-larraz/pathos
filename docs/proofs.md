@@ -401,7 +401,8 @@ it, and sorts every axiom in use into one of two kinds (milestone 32,
 step 5):
 
 - **Assumptions**: axioms whose type is a proposition, and Lean's three.
-  This is the trust. In use today, by 8,741 theorems, are **27**:
+  This is the trust. In use by CpcMini's 9,463 theorems (2026-12-01) are
+  **31**, and by the full CPC's library **33**; the first 27 were:
   `propext`, `Quot.sound`, `Classical.choice` (Lean's; choice is a
   function, `Nonempty α → α`, but it is the axiom of choice); 8 of
   `Trusted.lean` about the numbers themselves: `Integer` is ℤ and
@@ -1456,7 +1457,8 @@ confined to lemma C, which Lean proves per program.
 
 ## The top-level theorem
 
-`proofs/PathosProofs/Top.lean` states and proves, for CpcMini:
+`proofs/PathosProofs/Top.lean` states and proves, for CpcMini (`proofs/`)
+and, through `scripts/proofs-instance`, for the full CPC (`proofs-cpc/`):
 
 ```lean
 theorem check_proof_correct
@@ -1467,105 +1469,139 @@ theorem check_proof_correct
     eo_satisfiability (argListAssumes F) false
 ```
 
-If the compiled checker says `Correct` on handles of the assumptions `F`
-and the proof `pf`, then `F` is unsatisfiable as logos defines it.
+The form to quote is its corollary `check_proof_correct_64`, the same
+theorem with the platform premise `Platform64` (`2 ^ 40 ≤ Usize.max`)
+replaced by `System.Platform.numBits = 64`, from which it follows
+(`platform64_of_numBits`: `Usize.max` is `2 ^ 64 - 1`).
 
-**How.**
-- `check_proof_inner` returns `Correct` only after three things:
+If the compiled checker says `Correct` on handles of the assumptions `F`
+and the proof `pf`, then `F` is unsatisfiable as logos defines it. For CPC
+this is the checker that `pathos` runs (`generated/cpc-checker`), and the
+conclusion is about logos's CPC (`Cpc/Spec.lean`).
+
+**How.** Four modules, one source for both calculi:
+- `PathosProofs.TopCore`: `check_proof_inner` returns `Correct` only after
+  three things, which are the three hypotheses of logos's
+  `correct___eo_is_refutation` (`check_proof_inner_spec`):
   - its refutation (`check_refutation_inner`: `calls = 0`, then
     `$eo_checker_is_refutation`, then `is_native_true`) is true, which is
     `eo_is_refutation F pf`;
-  - the assumptions translate (`arguments_translate`), which is
-    `TranslatableAssumptionList F`;
+  - the assumptions translate (`arguments_translate` with no rule), which
+    is `TranslatableAssumptionList F`;
   - every command passes the loop over the commands, which is
     `CmdListTranslationOk pf`: an `assume_push` formula translates, a
-    step's arguments translate, nothing is asked of the others.
-- `has_translation` is `__smtx_typeof (__eo_to_smt t) ≠ None`, through the
-  proved `$eo_to_smt` and `$smtx_typeof`.
-- logos's `correct___eo_is_refutation` (`CpcMini/Proofs/Checker.lean:865`)
-  takes the three and concludes.
-- No rule of CpcMini has an argument mask, so every argument is checked
-  as a term; the full CPC's masks are not covered.
+    step's arguments meet what its rule's mask asks, nothing is asked of
+    the others.
+- `PathosProofs.TopArgs`: what the checks mean. `has_translation` is
+  `__smtx_typeof (__eo_to_smt t) ≠ None`, through the proved `$eo_to_smt`
+  and `$smtx_typeof`. A rule with a mask has each argument checked as its
+  kind asks (`ArgKind`, `KindOk`): a term (`has_translation`), a type
+  (`$smtx_type_wf` of `$eo_to_smt_type`), a well-formed term, a well-formed
+  container element (`$smtx_type_wf_component`), or a list of logos's
+  whose elements translate (a loop over `unapply`). `RuleMask r` says how
+  the Rust's tables (`mask_len`, `mask_kind`) meet logos's
+  `cmdTranslationOk` on a step of `r`.
+- `PathosProofs.Masks`: `RuleMask` of every rule, and that every rule is
+  stored as a node of its constructor. No rule of CpcMini has a mask. For
+  CPC the instance imports `proofs-cpc/PathosProofsCpc/Masks.lean`, whose
+  `mask_agrees` checks the Rust's tables against logos's
+  `cmdTranslationOk` rule by rule (617 rules, 32 with a mask) by
+  evaluation, in seconds, and turns logos's kinds (`ArgTranslationKind`,
+  `cArgListTranslationOkMask`) into the Rust's.
+- `PathosProofs.Top`: logos's `correct___eo_is_refutation`
+  (`CpcMini/Proofs/Checker.lean:865`, `Cpc/Proofs/Checker.lean:865`)
+  takes the three and concludes. This is the only module that imports
+  logos's soundness proof, which for CPC is the proof of every rule (see
+  "Building it", below).
 
-**It is unconditional** (2026-11-21).
+logos's own executable has a theorem of the same shape,
+`correct___logos_verdict` (`Cpc/ApiCorrect.lean`), about the checks
+`Cpc/ApiChecks.lean` makes on what its parser read. pathos needs neither:
+its checks are proved against the predicates `correct___eo_is_refutation`
+takes, directly.
+
+**It is unconditional** for CpcMini (2026-11-21). For CPC it is stated and
+everything up to logos's theorem is proved (`check_proof_inner_spec`,
+2026-12-01); the composition waits for logos's proof to build (below,
+"Building it").
 - `check_proof_correct_of_spec` is the same theorem from any proof of
   `$eo_checker_is_refutation`'s spec, `CheckerIsRefutationSpec`.
 - `check_proof_correct` gives it the generated one,
-  `fun n => (specs n).eo__24eo_5fchecker_5fis_5frefutation`. That program
-  is proved since cvc5/ethos#286 and cvc5/logos#521.
+  `fun n => (specs n).eo__24eo_5fchecker_5fis_5frefutation`; for CPC,
+  every one of its 1,103 programs is proved.
 - So the theorem has no hypothesis beyond the store's invariant, the
   handles, the platform and the run.
 
 **Its trust base.**
-- **The 27 assumptions of "What is trusted"**, and only those:
-  `#print axioms check_proof_correct` gives Lean's three and the 24 of
-  `Trusted.lean` in use. Its other 47 axioms are declarations of the
-  translation (`num`'s types and functions), which add no trust.
+- **The assumptions of "What is trusted"**, and only those: for CpcMini
+  31 (`scripts/proofs-axioms`, which counts what every theorem of the
+  library uses). For CPC, the library's theorems up to `TopCore` rest on
+  33; `check_proof_correct` itself is audited once it builds.
 - **Charon and Aeneas:** that the Lean of the checker is the Rust's
   meaning.
 - **logos's definitions** (`eo_satisfiability`, the SMT model, the
-  checker's functions) and its proofs, at `bdcbd95f`. Its `correct___eo_is_refutation`
-  rests on Lean's three axioms only.
+  checker's functions) and its proofs, at `2db2e487`. Its
+  `correct___eo_is_refutation` rests on Lean's three axioms only.
 - **The boundary**, unverified:
   - `Store::check_proof` runs `check_proof_inner` on a thread with a
     larger stack (`with_checker_stack`); both are in `front.rs`, which is
     not translated.
-  - CpcMini has no front end: `crates/pathos` builds the full CPC's
-    checker. So the theorem is about any store with the invariant and any
-    handles that stand for some `F` and `pf`. For CPC, the front end
-    (`crates/pathos/src/adapter.rs`) would have to give handles that stand
-    for what the input file means.
+  - The theorem is about any store with the invariant and any handles that
+    stand for some `F` and `pf`. For CPC, the front end (`pathos-elab`,
+    `crates/pathos/src/adapter.rs`, `front.rs`) gives the handles of what
+    the proof file means; it is tested against Ethos and logos, not
+    verified (milestone 9 of stage 5, decided 2026-11-23). CpcMini has no
+    front end.
 - **Partial correctness:** a run that returns `Correct`. Other verdicts,
   errors and runs that do not return are not covered.
-- **`Platform64`** (a 64-bit `usize`) is assumed, as in every spec.
+- **`Platform64`** (`usize` of at least 40 bits) is a premise, as in every
+  spec; `check_proof_correct_64` takes `System.Platform.numBits = 64` instead.
+
+**Building it.** For CPC, `PathosProofs.Top` imports logos's
+`Cpc.Proofs.Checker`, which imports the proof of each of CPC's 617 rules
+(logos's verification package, about 700 modules). Lake builds them on
+demand, as a dependency: no lakefile change. logos says the whole "takes
+over two hours" and builds it one rule at a time to bound memory
+(`scripts/build-all-cpc-rules.sh`); built that way here, under the 8 GiB
+cap. Its largest module, `Cpc/Proofs/Translation/Full.lean`, needs
+8.74 GiB alone (3 min 38 s). Everything else of the CPC instance, `TopCore`
+included, does not need it.
+
+**It does not build at logos `2db2e487`** (found 2026-12-01). cvc5/logos#533
+rewrote logos's proofs for `__eo_list_concat` guarded by its arguments being
+lists and by their nils being equal (three `__eo_requires`); its last
+regeneration (cvc5/ethos#298) left the nils' equality alone, which implies
+the rest, and the proofs, which restate the three guards by `change` and
+unfold to them, were not built again (logos's CI builds a sample of the
+rules only). `Cpc/Proofs/RuleSupport/CnfSupport.lean` is the first module
+that fails. The fix is proof-only (a lemma that the definition equals the
+three guards, used where the proofs unfold it), for logos; until it is in
+and pinned, `PathosProofs.Top` builds for CpcMini only.
 
 ## What is missing for the theorem
 
-1. **The rest of the runtime.** Proved: the table, `intern`, the cache,
-   `view`/`is_stuck`/`unapply`/`apply`, `construct`/`destruct` for data
-   constructors, `literal` and `native_bool` for Booleans, `enter`/
-   `leave`/`tick`. Not proved: the other embeddings of `construct` and
-   `destruct` (literals from native fields, binaries; user operators with
-   indices are proved for `destruct`, `Runtime/UserOps.lean`), the builtin operators (`lit.rs`: arithmetic, strings,
-   bit-vectors, on the trusted numbers), the list operators, `state_nth`
-   with its jump pointers, term comparison and its order, and for CPC the
-   translation checks. (The type cache is now proved, with `$smtx_typeof`.)
-2. **`Rep` for all of `Eo.Term`** and for the other embedded types
-   (datatype declarations, the SMT terms, types and values of
-   `$eo_to_smt`), with `norm` (above).
-3. **Every program**, by generated proofs (7 of CpcMini's 82 so far, see
-   above): CpcMini has 82 functions with 233 case functions; CPC has 1,086 with 2,975 case functions, 66 loops
-   and 190 cached programs.
-4. ~~The specification of `native_literal`~~: not needed, literals are
-   values (above).
-5. **The top**: for CpcMini, done (above, "The top-level theorem"),
-   given `$eo_checker_is_refutation`'s spec. For CPC, `check_proof` with the
-   translation checks against logos's `ApiChecks`, and the composition
-   with `correct___logos_verdict`.
-6. **The "respects `norm`" lemmas** on logos's side, and the answer to
-   whether logos builds a stuck argument from clean inputs.
+For CpcMini, nothing: the theorem is proved, unconditionally, under the
+trust above. For the full CPC, only logos's side: its soundness proof at the
+pinned revision does not build (above), so the composition with
+`correct___eo_is_refutation` waits for logos's fix and a re-pin; pathos's
+side (`check_proof_inner_spec`, which gives logos's three hypotheses) is
+proved. The items this section
+listed (the runtime, `Rep` for every embedded type, every program, the
+`norm` lemmas, the top) are done: every program of both calculi has a
+generated proof whose spec is exact (`Represents.rep` of logos's result,
+with no `norm`), and the runtime that the proofs reach is proved, or
+assumed in `Trusted.lean` and listed in `axioms-allowed.txt`.
+
+What the theorem does not cover is its boundary, by decision: the front
+end (tested, not verified), `front.rs`'s thread, and termination.
 
 ## An estimate
 
-By hand the programs are out of reach: the pilot's nine case functions
-took about 1,500 lines, so CPC's 2,975 would take on the order of 400,000.
-With generated proofs the work is in three places:
-
-- **The runtime, by hand**: the pilot proved roughly a fifth of it (by
-  lines of Rust) in about 2,400 lines of Lean. The rest is larger per line
-  where it computes (the builtin operators over ℤ and ℚ against logos's
-  natives) and comparable where it is bookkeeping. Somewhere between 6,000
-  and 12,000 more lines.
-- **The generator and the tactic**: the step tactic, the emission of a
-  lemma and a proof per case, per body, per loop, per recursive group and
-  per cached program, and the Lean tables (the cache's
-  meanings, `Rep` for every constructor). The pilot's four shapes cover
-  what the generator emits; what is untried is scale: whether 3,000
-  generated proofs elaborate in acceptable time (the Lean of CPC itself
-  takes 15 minutes), and how many fail for a reason that needs a person.
-- **logos's side**: the `norm` lemmas, one per function, and whatever the
-  three unguarded sites turn out to need.
-
-The pilot found no obstacle of principle. The two risks it leaves are the
-scale of generated proofs, and `norm`: if some logos function does not
-respect it, the Rust and logos differ there and one of them has to change.
+What was estimated here (the runtime by hand, the generator and the tactic,
+logos's side) is done. The last piece, the top-level theorem for CPC, was
+estimated at 800 to 1,200 lines and one to four sessions, the spread being
+whether the 617 rules' masks could be checked by enumeration. They could, in
+seconds (`mask_agrees`), and pathos's side took about 1,100 lines
+(`TopArgs`, `Masks`, `TopCore`, `Top`, `PathosProofsCpc/Masks.lean`) and
+one session. What it costs beyond that is machine time: logos's proof of
+CPC's rules, built once per logos revision.

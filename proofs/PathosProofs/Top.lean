@@ -62,4 +62,22 @@ theorem check_proof_correct
   check_proof_correct_of_spec (fun n => (specs n).eo__24eo_5fchecker_5fis_5frefutation)
     s hinv h64 a c F pf hF hpf s' hrun
 
+/-- `Platform64` on a 64-bit platform: `Usize.max` is `2 ^ 64 - 1`. -/
+theorem platform64_of_numBits (h : System.Platform.numBits = 64) : Platform64 := by
+  unfold Platform64
+  rw [Usize.max_def, Usize.numBits_def]
+  simp only [UScalarTy.numBits, h]
+  norm_num
+
+/-- **The top-level theorem, on a 64-bit platform**: `check_proof_correct`
+with its platform premise stated as `System.Platform.numBits = 64`. This is
+the form to quote. -/
+theorem check_proof_correct_64 (h : System.Platform.numBits = 64)
+    (s : Store) (hinv : s.Inv) (a c : Term)
+    (F : Eo.CArgList) (pf : Eo.CCmdList)
+    (hF : Represents.rep s a F) (hpf : Represents.rep s c pf) (s' : Store)
+    (hrun : generated.part0.Store.check_proof_inner s a c = ok (core.result.Result.Ok Verdict.Correct, s')) :
+    eo_satisfiability (argListAssumes F) false :=
+  check_proof_correct s hinv (platform64_of_numBits h) a c F pf hF hpf s' hrun
+
 end pathos_compiled_checker
