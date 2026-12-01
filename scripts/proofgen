@@ -507,7 +507,7 @@ class Emitter:
                 num, den = self.l.lits[v][1]
                 self.line("try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, "
                           "num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]")
-                self.line("try rw [if_neg (by simp)]")
+                self.line("try rw [ite_eq_right (by simp)]")
                 self.store_step("Store.literal_rational_spec " + st + " _ " + inv + " h64", v)
                 self.line("replace h_" + v + " := Represents.rep_of_eq h_" + v
                           + " (y := Eo.Term.Rational (SmtEval.native_mk_rational (%d) (%d))) "
@@ -1472,7 +1472,7 @@ class Generator:
                "Written by Ethos's rust-meta with the functions: for each program, "
                "that its\nRust computes what logos's function of the same name does. "
                "Do not edit.\n-/\n\n")
-        pre = ("set_option linter.unusedVariables false\n"
+        pre = ("set_option linter.unusedVariables false\n" + GENERATED_LINTERS +
                "set_option maxRecDepth 8000\n\n"
                "@[expose] public section\n\nnamespace pathos_compiled_checker\n\n"
                "open Aeneas Aeneas.Std Result\nopen Eo hiding Term\nopen Smtm\n"
@@ -2042,6 +2042,15 @@ class Generator:
 
 # -- the embedding (from lean-meta's table) ----------------------------------
 
+# The style linters, off in the generated files only: a proof is written
+# the same way for every case, so in one case a simp argument or a step it
+# carries can go unused or unreached, and removing it there is not worth a
+# generator that knows. The hand-written proofs keep them on.
+GENERATED_LINTERS = ("set_option linter.unusedSimpArgs false\n"
+                     "set_option linter.unusedTactic false\n"
+                     "set_option linter.unreachableTactic false\n"
+                     "set_option linter.unnecessarySeqFocus false\n")
+
 EMBED_HEADER = """module
 
 public import $CHECKER$
@@ -2073,7 +2082,7 @@ Nothing in logos uses it.
 
 set_option linter.unusedVariables false
 set_option linter.internalConstructors false
-set_option maxHeartbeats 10000000
+""" + GENERATED_LINTERS + """set_option maxHeartbeats 10000000
 
 namespace pathos_compiled_checker.Embed
 
@@ -2116,7 +2125,7 @@ Written by lean-meta with the embedding, for pathos's proofs (its
 
 set_option linter.unusedVariables false
 set_option linter.internalConstructors false
-set_option maxHeartbeats 10000000
+""" + GENERATED_LINTERS + """set_option maxHeartbeats 10000000
 
 namespace pathos_compiled_checker
 

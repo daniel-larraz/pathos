@@ -808,7 +808,7 @@ macro_rules
         | (rw [requires_eq _ _ $hq]; exact $h)
         -- the two sides are equal terms that `req_same` could not
         -- substitute (neither is a variable): by its equation
-        | (rw [requires_ite, if_pos (by assumption), if_neg $hq]; exact $h)))
+        | (rw [requires_ite, ite_eq_left (by assumption), ite_eq_right $hq]; exact $h)))
 
 /-! ## A conditional
 

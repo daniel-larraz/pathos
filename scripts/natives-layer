@@ -207,6 +207,12 @@ these. Do not edit.
 
 @[expose] public section
 
+-- The style linters, off in this generated file only: each native's proof
+-- is written the same way, so in one a step can be unused or unreached.
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+
 namespace pathos_compiled_checker
 
 {chr(10).join(lemmas)}
