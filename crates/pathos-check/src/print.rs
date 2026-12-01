@@ -166,6 +166,13 @@ impl Checker {
     /// `print_dag` option, subterms that occur more than once are printed
     /// once and named with `eo::define`.
     pub fn print(&self, e: Term, os: &mut String) {
+        // After an evaluation's fatal error Ethos has stopped, and what the
+        // command still prints is never seen (the error replaces it). It
+        // could be large: the term that caused the error, a binary of
+        // 2^32 bits written digit by digit.
+        if self.fatal.is_some() {
+            return;
+        }
         let mut cparen = String::new();
         let mut lbind = HashMap::new();
         if self.opts.print_dag {
