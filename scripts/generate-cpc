@@ -81,14 +81,16 @@ source "$root/difftest.env"
 # cvc5/ethos's main, with the trace of the generated code that
 # scripts/proofgen reads (cvc5/ethos#289), strict constructors (#290), and
 # the desugared eo::is_var that matches any variable (#299), as logos pins,
-# and the errors for eo::extract of a string longer than 2^32 - 1
-# characters (#296) and for eo::concat past that width or length (#297).
-default_rev=f25c0f320441d61fbcb1eb67176884024937cb8b
+# the errors for eo::extract of a string longer than 2^32 - 1 characters
+# (#296) and for eo::concat past that width or length (#297), and the
+# desugared list operators of two lists that require both to end in the
+# same nil (#298).
+default_rev=e7fb8c7272d12a45bab7711641e973cd297cfe35
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=f25c0f320441d61fbcb1eb67176884024937cb8b
-mini_logos_rev=8aad6938f7a2907c2949a2589e2c4a413bad4b17
+mini_default_rev=e7fb8c7272d12a45bab7711641e973cd297cfe35
+mini_logos_rev=2db2e4875bc7c435913474b961cc306a7a34fc4f
 
 me=generate-cpc
 fail() { echo "scripts/$me: $*" >&2; exit 2; }

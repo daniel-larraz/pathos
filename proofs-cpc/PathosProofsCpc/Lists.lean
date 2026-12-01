@@ -8,6 +8,7 @@ public import PathosProofs.Runtime.Lists
 public import PathosProofs.Runtime.Numbers
 public import PathosProofs.Runtime.Builtins
 public import PathosProofsCpc.Counts
+public import PathosProofsCpc.ListsLeft
 
 /-!
 # CPC's list builtins (CPC only)
@@ -244,10 +245,30 @@ elab "without_context " t:tactic : tactic => do
   g.assign m
   replaceMainGoal []
 
+/-- `NilSelf` of `str.++`, whose nil test takes `(seq.empty T)` only where
+`T` is not `String` (logos#524 experiment, patch (B)). -/
+theorem nil_self_str_concat : NilSelf (Eo.Term.UOp Eo.UserOp.str_concat) := by
+  intro T hT
+  by_cases hs : ∃ U, T = Eo.Term.Apply (Eo.Term.UOp Eo.UserOp.Seq) U
+  · obtain ⟨U, rfl⟩ := hs
+    by_cases hU : U = Eo.Term.UOp Eo.UserOp.Char
+    · subst hU
+      simp [Eo.__eo_nil, Eo.__eo_nil_str_concat, Eo.__seq_empty, Eo.__eo_is_list_nil,
+        Eo.__eo_is_list_nil_str_concat, Eo.__eo_eq, Eo.native_teq]
+    · have hse : Eo.__seq_empty (Eo.Term.Apply (Eo.Term.UOp Eo.UserOp.Seq) U) =
+          Eo.Term.UOp1 Eo.UserOp1.seq_empty (Eo.Term.Apply (Eo.Term.UOp Eo.UserOp.Seq) U) := by
+        unfold Eo.__seq_empty; split <;> simp_all
+      simp [Eo.__eo_nil, Eo.__eo_nil_str_concat, hse, Eo.__eo_is_list_nil,
+        Eo.__eo_is_list_nil_str_concat, Eo.__eo_not, Eo.__eo_eq, Eo.native_teq,
+        SmtEval.native_not, hU, Ne.symm hU]
+  · exfalso; apply hT
+    unfold Eo.__eo_nil Eo.__eo_nil_str_concat
+    split <;> (try split) <;> simp_all
+
 /-- `NilSelf` of an operator constant, by evaluation, away from the
 context. -/
 macro "nil_self_tac" : tactic =>
-  `(tactic| without_context (intro T hT; revert hT; unfold Eo.__eo_nil; (repeat' split) <;>
+  `(tactic| first | exact nil_self_str_concat | without_context (intro T hT; revert hT; unfold Eo.__eo_nil; (repeat' split) <;>
       (try simp only [Eo.__eo_is_list_nil, eo_list_nil, Eo.__eo_nil_str_concat,
         Eo.__seq_empty]) <;>
       (repeat' split) <;> simp_all))
@@ -485,7 +506,66 @@ theorem concat_rec_eoList {xf xr b : Eo.Term}
     rw [Eo.__eo_list_concat_rec.eq_def]
     simp [ih, Eo.__eo_mk_apply, hb, eoList_ne_stuck hb]
 
-/-- logos's `eo::list_concat` on two lists of `f`, given by their ends. -/
+/-- logos's walk to the nil stops at a nil (here, before `eo::list_concat`). -/
+theorem get_nil_rec_at_nil {xf xr : Eo.Term} (hn : Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true)
+    (hxr : xr ≠ Eo.Term.Stuck) : Eo.__eo_get_nil_rec xf xr = xr := by
+  have hna := is_list_nil_not_apply hn
+  have hxf : xf ≠ Eo.Term.Stuck := by
+    intro h; subst h; revert hn; unfold Eo.__eo_is_list_nil; split <;> simp_all
+  unfold Eo.__eo_get_nil_rec
+  split <;> simp_all [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not]
+
+/-- `eo::eq` of two terms that are not stuck. -/
+theorem eo_eq_of_ne_stuck {x y : Eo.Term} (hx : x ≠ Eo.Term.Stuck) (hy : y ≠ Eo.Term.Stuck) :
+    Eo.__eo_eq x y = Eo.Term.Boolean (decide (x = y)) := by
+  unfold Eo.__eo_eq
+  split <;> simp_all [Eo.native_teq, eq_comm]
+
+/-- A term of `f` that logos's walk to the nil ends at is a list of `f`. -/
+theorem is_list_of_nil_ne {f x : Eo.Term} (h : Eo.__eo_get_nil_rec f x ≠ Eo.Term.Stuck) :
+    Eo.__eo_is_list f x = Eo.Term.Boolean true := by
+  have hf : f ≠ Eo.Term.Stuck := by intro e; subst e; exact h (by unfold Eo.__eo_get_nil_rec; rfl)
+  have hx : x ≠ Eo.Term.Stuck := by
+    intro e; subst e; exact h (by unfold Eo.__eo_get_nil_rec; split <;> simp_all)
+  unfold Eo.__eo_is_list
+  split
+  · exact absurd rfl hf
+  · exact absurd rfl hx
+  · simp [Eo.__eo_is_ok, SmtEval.native_not, Eo.native_teq, h]
+
+/-- One that it does not end at is not. -/
+theorem is_list_of_nil_stuck {f x : Eo.Term} (h : Eo.__eo_get_nil_rec f x = Eo.Term.Stuck) :
+    Eo.__eo_is_list f x ≠ Eo.Term.Boolean true := by
+  unfold Eo.__eo_is_list
+  split
+  · nofun
+  · nofun
+  · simp [Eo.__eo_is_ok, SmtEval.native_not, Eo.native_teq, h]
+
+/-- logos's requirement that two lists of `f` end in one nil (cvc5/logos#533,
+the only one of `eo::list_concat`, `eo::list_diff` and `eo::list_inter`)
+also requires that both are lists of `f`, as these did before. -/
+theorem nil_eq_req (f a b r : Eo.Term) :
+    Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec f a) (Eo.__eo_get_nil_rec f b))
+      (Eo.Term.Boolean true) r =
+    Eo.__eo_requires (Eo.__eo_is_list f a) (Eo.Term.Boolean true)
+      (Eo.__eo_requires (Eo.__eo_is_list f b) (Eo.Term.Boolean true)
+        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec f a) (Eo.__eo_get_nil_rec f b))
+          (Eo.Term.Boolean true) r)) := by
+  have heS : ∀ t, Eo.__eo_eq t Eo.Term.Stuck = Eo.Term.Stuck := by intro t; cases t <;> rfl
+  by_cases ha : Eo.__eo_get_nil_rec f a = Eo.Term.Stuck
+  · have h := is_list_of_nil_stuck ha
+    rw [ha]
+    simp [Eo.__eo_eq, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h]
+  by_cases hb : Eo.__eo_get_nil_rec f b = Eo.Term.Stuck
+  · have h := is_list_of_nil_stuck hb
+    rw [hb, heS]
+    simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h]
+  simp [is_list_of_nil_ne ha, is_list_of_nil_ne hb, Eo.__eo_requires, SmtEval.native_ite,
+    Eo.native_teq, SmtEval.native_not]
+
+/-- logos's `eo::list_concat` on two lists of `f`, given by their ends: the
+lists must end in one nil. -/
 theorem eo_list_concat_eoList {xf xr yr : Eo.Term} (xs ys : List Eo.Term)
     (hnf : xf ≠ Eo.Term.Stuck)
     (hnx : eoList xf xr xs ≠ Eo.Term.Stuck) (hny : eoList xf yr ys ≠ Eo.Term.Stuck)
@@ -493,20 +573,26 @@ theorem eo_list_concat_eoList {xf xr yr : Eo.Term} (xs ys : List Eo.Term)
     (hendy : ∀ a b, yr ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) :
     Eo.__eo_list_concat xf (eoList xf xr xs) (eoList xf yr ys) =
       if Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true ∧
-          Eo.__eo_is_list_nil xf yr = Eo.Term.Boolean true then
+          Eo.__eo_is_list_nil xf yr = Eo.Term.Boolean true ∧ xr = yr then
         eoList xf (eoList xf yr ys) xs
       else Eo.Term.Stuck := by
-  show Eo.__eo_requires (Eo.__eo_is_list xf (eoList xf xr xs)) (Eo.Term.Boolean true)
-    (Eo.__eo_requires (Eo.__eo_is_list xf (eoList xf yr ys)) (Eo.Term.Boolean true)
-      (Eo.__eo_list_concat_rec (eoList xf xr xs) (eoList xf yr ys))) = _
+  rw [show Eo.__eo_list_concat xf (eoList xf xr xs) (eoList xf yr ys) = _ from
+    nil_eq_req xf (eoList xf xr xs) (eoList xf yr ys) _]
   rw [is_list_eoList xs hnf hnx hendx, is_list_eoList ys hnf hny hendy]
   by_cases hx : Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true
   · by_cases hy : Eo.__eo_is_list_nil xf yr = Eo.Term.Boolean true
     · have hxr : xr ≠ Eo.Term.Stuck := by
         intro h; subst h; revert hx; unfold Eo.__eo_is_list_nil; split <;> simp_all
-      rw [concat_rec_eoList (is_list_nil_not_apply hx) hxr hny xs]
-      simp [hx, hy, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not,
-        eoList_ne_stuck hny]
+      have hyr : yr ≠ Eo.Term.Stuck := by
+        intro h; subst h; revert hy; unfold Eo.__eo_is_list_nil; split <;> simp_all
+      rw [get_nil_rec_eoList hnf xr xs, get_nil_rec_eoList hnf yr ys, get_nil_rec_at_nil hx hxr,
+        get_nil_rec_at_nil hy hyr, eo_eq_of_ne_stuck hxr hyr,
+        concat_rec_eoList (is_list_nil_not_apply hx) hxr hny xs]
+      by_cases hxy : xr = yr
+      · simp [hx, hy, hxy, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq,
+          SmtEval.native_not, eoList_ne_stuck hny]
+      · simp [hx, hy, hxy, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq,
+          SmtEval.native_not]
     · simp [hx, hy, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not]
   · simp [hx, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not]
 
@@ -532,7 +618,8 @@ theorem list_pair_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.
       | core.result.Result.Err _ => True ⦄div := by
   have hcat : ∀ y z, Eo.__eo_list_concat xf y z = Eo.__eo_requires (Eo.__eo_is_list xf y)
       (Eo.Term.Boolean true) (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true)
-        (Eo.__eo_list_concat_rec y z)) := fun _ _ => rfl
+        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z))
+          (Eo.Term.Boolean true) (Eo.__eo_list_concat_rec y z))) := fun y z => nil_eq_req xf y z _
   unfold generated.part0.Store.list_pair
   step with list_parts_spec n hnil s hinv h64 hrem hf hx hleft as ⟨r, s1, hinv1, hg1, hr⟩
   cases r with
@@ -598,13 +685,250 @@ theorem list_pair_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.
             have hne : yr ≠ xr := fun h => hq ((Represents.eq_iff hinv2 hyrh hxrh2).mpr h)
             exact hne (huniq _ _ hny hnx)
 
-/-- `eo::list_concat` on handles of an operator with one nil and two terms:
+/-- `list_pair` for `eo::list_concat`: the elements of two lists of `f` that
+end in one nil, and that nil; where they do not, logos's `eo::list_concat`
+is stuck, since it requires the two nils to be one. -/
+theorem list_pair_concat_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.Inv)
+    (h64 : Platform64) (hrem : s.remaining ≤ n) {fh xh yh : Term} {xf xa xb : Eo.Term}
+    (hf : s.Rep fh xf) (hx : s.Rep xh xa) (hy : s.Rep yh xb)
+    (hxf : xf ≠ Eo.Term.Stuck) (hxa : xa ≠ Eo.Term.Stuck) (hxb : xb ≠ Eo.Term.Stuck)
+    (hleft : NotLeftNested xf) :
+    generated.part0.Store.list_pair s fh xh yh ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some (xsh, ysh, nilh)) =>
+        ∃ xs ys xr, List.Forall₂ s'.Rep xsh.val xs ∧ List.Forall₂ s'.Rep ysh.val ys ∧
+          s'.Rep nilh xr ∧ xa = eoList xf xr xs ∧ xb = eoList xf xr ys ∧
+          (∀ a b, xr ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) ∧
+          Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true ∧
+          xsh.val.length < 2 ^ 32 ∧ ysh.val.length < 2 ^ 32
+      | core.result.Result.Ok none => Eo.__eo_list_concat xf xa xb = Eo.Term.Stuck
+      | core.result.Result.Err _ => True ⦄div := by
+  have hcat : ∀ y z, Eo.__eo_list_concat xf y z = Eo.__eo_requires (Eo.__eo_is_list xf y)
+      (Eo.Term.Boolean true) (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true)
+        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z))
+          (Eo.Term.Boolean true) (Eo.__eo_list_concat_rec y z))) := fun y z => nil_eq_req xf y z _
+  unfold generated.part0.Store.list_pair
+  step with list_parts_spec n hnil s hinv h64 hrem hf hx hleft as ⟨r, s1, hinv1, hg1, hr⟩
+  cases r with
+  | Err e =>
+    simp [core.result.Result.Insts.CoreOpsTry.branch,
+      core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+      core.convert.FromSame.from]
+    exact ⟨hinv1, hg1⟩
+  | Ok o =>
+    cases o with
+    | none =>
+      obtain ⟨xs, xr, hxl, hend, hn⟩ := hr
+      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, WP.dspec_ok,
+        WP.uncurry'_pair]
+      refine ⟨hinv1, hg1, ?_⟩
+      have h : Eo.__eo_is_list xf xa ≠ Eo.Term.Boolean true := by
+        rw [hxl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hend]
+        simp [hn]
+      rw [hcat]; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h]
+    | some p =>
+      obtain ⟨xsh, xrh⟩ := p
+      obtain ⟨xs, xr, hxs, hxrh, hxl, hendx, hnx, hszx⟩ := hr
+      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
+      step with list_parts_spec n hnil s1 hinv1 h64 (hg1.rem hrem) (Represents.grows hf hg1)
+        (Represents.grows hy hg1) hleft as ⟨r2, s2, hinv2, hg2, hr2⟩
+      cases r2 with
+      | Err e =>
+        simp [core.result.Result.Insts.CoreOpsTry.branch,
+          core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+          core.convert.FromSame.from]
+        exact ⟨hinv2, hg1.trans hg2⟩
+      | Ok o2 =>
+        have hlx : Eo.__eo_is_list xf xa = Eo.Term.Boolean true := by
+          rw [hxl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hendx]; simp [hnx]
+        cases o2 with
+        | none =>
+          obtain ⟨ys, yr, hyl, hendy, hny⟩ := hr2
+          simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, WP.dspec_ok,
+            WP.uncurry'_pair]
+          refine ⟨hinv2, hg1.trans hg2, ?_⟩
+          have h : Eo.__eo_is_list xf xb ≠ Eo.Term.Boolean true := by
+            rw [hyl, is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hendy]
+            simp [hny]
+          rw [hcat]; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hlx, h]
+        | some p2 =>
+          obtain ⟨ysh, yrh⟩ := p2
+          obtain ⟨ys, yr, hys, hyrh, hyl, hendy, hny, hszy⟩ := hr2
+          simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, term_ne]
+          have hxrh2 := Represents.grows hxrh hg2
+          have hmax := hinv.table.hmax
+          have hmax1 := hinv1.table.hmax
+          have hn0 : s.nodes.val.length ≤ 2 ^ 32 := by scalar_tac
+          have hn1 : s1.nodes.val.length ≤ 2 ^ 32 := by scalar_tac
+          by_cases hq : yrh = xrh
+          · have hxy : yr = xr := (Represents.eq_iff hinv2 hyrh hxrh2).mp hq
+            subst hxy
+            show (if (!decide (yrh = xrh)) = true then ok (core.result.Result.Ok none, s2)
+              else ok (core.result.Result.Ok (some (xsh, ysh, xrh)), s2)) ⦃ r s' => _ ⦄div
+            simp only [hq, decide_true, Bool.not_true, Bool.false_eq_true, ite_false,
+              WP.dspec_ok, WP.uncurry'_pair]
+            refine ⟨hinv2, hg1.trans hg2, xs, ys, yr,
+              hxs.imp (fun {_ _} h => Represents.grows h hg2), hys, hxrh2, hxl, hyl, hendx, hnx,
+              ?_, ?_⟩
+            · simp only [alloc.vec.Vec.length] at hszx; scalar_tac
+            · simp only [alloc.vec.Vec.length] at hszy; scalar_tac
+          · have hne : yr ≠ xr := fun h => hq ((Represents.eq_iff hinv2 hyrh hxrh2).mpr h)
+            show (if (!decide (yrh = xrh)) = true then ok (core.result.Result.Ok none, s2)
+              else ok (core.result.Result.Ok (some (xsh, ysh, xrh)), s2)) ⦃ r s' => _ ⦄div
+            simp only [hq, decide_false, Bool.not_false, ite_true, WP.dspec_ok, WP.uncurry'_pair]
+            refine ⟨hinv2, hg1.trans hg2, ?_⟩
+            rw [hxl, hyl, eo_list_concat_eoList xs ys hxf (by rw [← hxl]; exact hxa)
+              (by rw [← hyl]; exact hxb) hendx hendy]
+            simp [Ne.symm hne]
+
+/-- `list_pair` for `eo::list_meq`: as `list_pair_concat_spec`; where the
+lists do not end in one nil, logos's `eo::list_meq` is stuck, since it
+requires the two nils to be one (logos#533). -/
+theorem list_pair_meq_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.Inv)
+    (h64 : Platform64) (hrem : s.remaining ≤ n) {fh xh yh : Term} {xf xa xb : Eo.Term}
+    (hf : s.Rep fh xf) (hx : s.Rep xh xa) (hy : s.Rep yh xb)
+    (hxf : xf ≠ Eo.Term.Stuck) (hxa : xa ≠ Eo.Term.Stuck) (hxb : xb ≠ Eo.Term.Stuck)
+    (hleft : NotLeftNested xf) :
+    generated.part0.Store.list_pair s fh xh yh ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some (xsh, ysh, nilh)) =>
+        ∃ xs ys xr, List.Forall₂ s'.Rep xsh.val xs ∧ List.Forall₂ s'.Rep ysh.val ys ∧
+          s'.Rep nilh xr ∧ xa = eoList xf xr xs ∧ xb = eoList xf xr ys ∧
+          (∀ a b, xr ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) ∧
+          Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true ∧
+          xsh.val.length < 2 ^ 32 ∧ ysh.val.length < 2 ^ 32
+      | core.result.Result.Ok none => Eo.__eo_list_meq xf xa xb = Eo.Term.Stuck
+      | core.result.Result.Err _ => True ⦄div := by
+  have hgs : ∀ y z, Eo.__eo_get_nil_rec xf y = Eo.Term.Stuck ∨
+      Eo.__eo_get_nil_rec xf z = Eo.Term.Stuck → Eo.__eo_list_meq xf y z = Eo.Term.Stuck := by
+    intro y z h
+    show Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z)) _ _ = _
+    have heS : ∀ a, Eo.__eo_eq a Eo.Term.Stuck = Eo.Term.Stuck := by intro a; cases a <;> rfl
+    have hSe : ∀ a, Eo.__eo_eq Eo.Term.Stuck a = Eo.Term.Stuck := fun _ => rfl
+    rcases h with h | h <;> rw [h] <;> simp [heS, hSe, Eo.__eo_requires, SmtEval.native_ite,
+      Eo.native_teq]
+  unfold generated.part0.Store.list_pair
+  step with list_parts_spec n hnil s hinv h64 hrem hf hx hleft as ⟨r, s1, hinv1, hg1, hr⟩
+  cases r with
+  | Err e =>
+    simp [core.result.Result.Insts.CoreOpsTry.branch,
+      core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+      core.convert.FromSame.from]
+    exact ⟨hinv1, hg1⟩
+  | Ok o =>
+    cases o with
+    | none =>
+      obtain ⟨xs, xr, hxl, hend, hn⟩ := hr
+      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, WP.dspec_ok,
+        WP.uncurry'_pair]
+      refine ⟨hinv1, hg1, ?_⟩
+      apply hgs; left
+      rw [hxl, get_nil_rec_eoList hxf, get_nil_rec_not_nil hxf hend hn]
+    | some p =>
+      obtain ⟨xsh, xrh⟩ := p
+      obtain ⟨xs, xr, hxs, hxrh, hxl, hendx, hnx, hszx⟩ := hr
+      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
+      step with list_parts_spec n hnil s1 hinv1 h64 (hg1.rem hrem) (Represents.grows hf hg1)
+        (Represents.grows hy hg1) hleft as ⟨r2, s2, hinv2, hg2, hr2⟩
+      cases r2 with
+      | Err e =>
+        simp [core.result.Result.Insts.CoreOpsTry.branch,
+          core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+          core.convert.FromSame.from]
+        exact ⟨hinv2, hg1.trans hg2⟩
+      | Ok o2 =>
+        have hlx : Eo.__eo_is_list xf xa = Eo.Term.Boolean true := by
+          rw [hxl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hendx]; simp [hnx]
+        cases o2 with
+        | none =>
+          obtain ⟨ys, yr, hyl, hendy, hny⟩ := hr2
+          simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, WP.dspec_ok,
+            WP.uncurry'_pair]
+          refine ⟨hinv2, hg1.trans hg2, ?_⟩
+          apply hgs; right
+          rw [hyl, get_nil_rec_eoList hxf, get_nil_rec_not_nil hxf hendy hny]
+        | some p2 =>
+          obtain ⟨ysh, yrh⟩ := p2
+          obtain ⟨ys, yr, hys, hyrh, hyl, hendy, hny, hszy⟩ := hr2
+          simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, term_ne]
+          have hxrh2 := Represents.grows hxrh hg2
+          have hmax := hinv.table.hmax
+          have hmax1 := hinv1.table.hmax
+          have hn0 : s.nodes.val.length ≤ 2 ^ 32 := by scalar_tac
+          have hn1 : s1.nodes.val.length ≤ 2 ^ 32 := by scalar_tac
+          by_cases hq : yrh = xrh
+          · have hxy : yr = xr := (Represents.eq_iff hinv2 hyrh hxrh2).mp hq
+            subst hxy
+            show (if (!decide (yrh = xrh)) = true then ok (core.result.Result.Ok none, s2)
+              else ok (core.result.Result.Ok (some (xsh, ysh, xrh)), s2)) ⦃ r s' => _ ⦄div
+            simp only [hq, decide_true, Bool.not_true, Bool.false_eq_true, ite_false,
+              WP.dspec_ok, WP.uncurry'_pair]
+            refine ⟨hinv2, hg1.trans hg2, xs, ys, yr,
+              hxs.imp (fun {_ _} h => Represents.grows h hg2), hys, hxrh2, hxl, hyl, hendx, hnx,
+              ?_, ?_⟩
+            · simp only [alloc.vec.Vec.length] at hszx; scalar_tac
+            · simp only [alloc.vec.Vec.length] at hszy; scalar_tac
+          · have hne : yr ≠ xr := fun h => hq ((Represents.eq_iff hinv2 hyrh hxrh2).mpr h)
+            show (if (!decide (yrh = xrh)) = true then ok (core.result.Result.Ok none, s2)
+              else ok (core.result.Result.Ok (some (xsh, ysh, xrh)), s2)) ⦃ r s' => _ ⦄div
+            simp only [hq, decide_false, Bool.not_false, ite_true, WP.dspec_ok, WP.uncurry'_pair]
+            refine ⟨hinv2, hg1.trans hg2, ?_⟩
+            have hxr : xr ≠ Eo.Term.Stuck := by
+              intro h; subst h; revert hnx; unfold Eo.__eo_is_list_nil; split <;> simp_all
+            have hyr : yr ≠ Eo.Term.Stuck := by
+              intro h; subst h; revert hny; unfold Eo.__eo_is_list_nil; split <;> simp_all
+            show Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf xa)
+              (Eo.__eo_get_nil_rec xf xb)) _ _ = _
+            rw [hxl, hyl, get_nil_rec_eoList hxf, get_nil_rec_eoList hxf, get_nil_rec_at_nil hnx hxr,
+              get_nil_rec_at_nil hny hyr, eo_eq_of_ne_stuck hxr hyr]
+            simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Ne.symm hne]
+
+
+/-- `list_pair_meq_spec` for any operator: one that nests to the left
+(`LeftOp`) has no lists, so no pair of them (`list_pair_left_spec`), and
+`eo::list_meq` of it is stuck (`list_meq_left`). -/
+theorem list_pair_meq_spec' (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.Inv)
+    (h64 : Platform64) (hrem : s.remaining ≤ n) {fh xh yh : Term} {xf xa xb : Eo.Term}
+    (hf : s.Rep fh xf) (hx : s.Rep xh xa) (hy : s.Rep yh xb)
+    (hxf : xf ≠ Eo.Term.Stuck) (hxa : xa ≠ Eo.Term.Stuck) (hxb : xb ≠ Eo.Term.Stuck)
+    (hlo : NotLeftNested xf ∨ LeftOp xf) :
+    generated.part0.Store.list_pair s fh xh yh ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some (xsh, ysh, nilh)) =>
+        NotLeftNested xf ∧
+        ∃ xs ys xr, List.Forall₂ s'.Rep xsh.val xs ∧ List.Forall₂ s'.Rep ysh.val ys ∧
+          s'.Rep nilh xr ∧ xa = eoList xf xr xs ∧ xb = eoList xf xr ys ∧
+          (∀ a b, xr ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) ∧
+          Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true ∧
+          xsh.val.length < 2 ^ 32 ∧ ysh.val.length < 2 ^ 32
+      | core.result.Result.Ok none => Eo.__eo_list_meq xf xa xb = Eo.Term.Stuck
+      | core.result.Result.Err _ => True ⦄div := by
+  rcases hlo with hleft | hL
+  · apply WP.dspec_mono (list_pair_meq_spec n hnil s hinv h64 hrem hf hx hy hxf hxa hxb hleft)
+    rintro ⟨r, s'⟩ ⟨hi, hg, hr⟩
+    refine ⟨hi, hg, ?_⟩
+    match r, hr with
+    | core.result.Result.Ok (some _), h => exact ⟨hleft, h⟩
+    | core.result.Result.Ok none, h => exact h
+    | core.result.Result.Err _, _ => trivial
+  · apply WP.dspec_mono (list_pair_left_spec n hnil s hinv h64 hrem hf hx (yh := yh) hL)
+    rintro ⟨r, s'⟩ ⟨hi, hg, hr⟩
+    refine ⟨hi, hg, ?_⟩
+    match r, hr with
+    | core.result.Result.Ok (some _), h => exact h.elim
+    | core.result.Result.Ok none, _ => exact list_meq_left hL _ _
+    | core.result.Result.Err _, _ => trivial
+
+/-- `eo::list_concat` on handles of an operator and two terms:
 logos's `__eo_list_concat`. -/
 theorem Store.builtin_spec_list_concat (n : Nat) (hnil : IsListNilSpec n) (s : Store)
     (args : Slice Term) {a b c : Term} {xf xa xb : Eo.Term} (hargs : args.val = [a, b, c])
     (ha : s.Rep a xf) (hb : s.Rep b xa) (hc : s.Rep c xb)
     (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n)
-    (hleft : NotLeftNested xf) (huniq : UniqueNil xf) :
+    (hleft : NotLeftNested xf) :
     generated.part0.Store.builtin_list s kind.EvalOp.ListConcat args ⦃ r s' =>
       s'.Inv ∧ s.Grows s' ∧
       match r with
@@ -616,7 +940,8 @@ theorem Store.builtin_spec_list_concat (n : Nat) (hnil : IsListNilSpec n) (s : S
     simp [Store.takes, kind.EvalOp.is_nary]
   have hcat : ∀ y z, Eo.__eo_list_concat xf y z = Eo.__eo_requires (Eo.__eo_is_list xf y)
       (Eo.Term.Boolean true) (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true)
-        (Eo.__eo_list_concat_rec y z)) := fun _ _ => rfl
+        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z))
+          (Eo.Term.Boolean true) (Eo.__eo_list_concat_rec y z))) := fun y z => nil_eq_req xf y z _
   unfold generated.part0.Store.builtin_list
   simp only [hlen, htakes, Std.bind_ok, ite_true]
   unfold Store.check_handles
@@ -667,7 +992,7 @@ theorem Store.builtin_spec_list_concat (n : Nat) (hnil : IsListNilSpec n) (s : S
     unfold generated.part0.Store.list_concat
     have hva : TermValid xa := Store.Rep.valid' hinv hb
     have hvb : TermValid xb := Store.Rep.valid' hinv hc
-    step with list_pair_spec n hnil s hinv h64 hrem ha hb hc hxf hxa hxb hleft huniq
+    step with list_pair_concat_spec n hnil s hinv h64 hrem ha hb hc hxf hxa hxb hleft
       as ⟨r, s2, hinv2, hg2, hr⟩
     cases r with
     | Err e =>
@@ -681,14 +1006,7 @@ theorem Store.builtin_spec_list_concat (n : Nat) (hnil : IsListNilSpec n) (s : S
         simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, Store.stuck_eq,
           WP.dspec_ok, WP.uncurry'_pair]
         refine ⟨hinv2, hg2, ?_⟩
-        have : Eo.__eo_list_concat xf xa xb = Eo.Term.Stuck := by
-          rw [hcat]
-          rcases hr with h | h
-          · simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h]
-          · by_cases h1 : Eo.__eo_is_list xf xa = Eo.Term.Boolean true
-            · simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h, h1]
-            · simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h1]
-        rw [this]; exact hinv2.rep_stuck
+        rw [hr]; exact hinv2.rep_stuck
       | some p =>
         obtain ⟨xsh, ysh, nilh⟩ := p
         obtain ⟨xs, ys, xr, hxs, hys, hnilh, hxl, hyl, hend, hn, hlx', hly'⟩ := hr
@@ -2160,7 +2478,8 @@ theorem Store.builtin_spec_list_diff (n : Nat) (hnil : IsListNilSpec n) (s : Sto
     simp [Store.takes, kind.EvalOp.is_nary]
   have hcat : ∀ y z, Eo.__eo_list_diff xf y z = Eo.__eo_requires (Eo.__eo_is_list xf y)
       (Eo.Term.Boolean true) (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true)
-        (Eo.__eo_list_diff_rec y z)) := fun _ _ => rfl
+        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z))
+          (Eo.Term.Boolean true) (Eo.__eo_list_diff_rec y z))) := fun y z => nil_eq_req xf y z _
   unfold generated.part0.Store.builtin_list
   simp only [hlen, htakes, Std.bind_ok, ite_true]
   unfold Store.check_handles
@@ -2271,7 +2590,9 @@ theorem Store.builtin_spec_list_diff (n : Nat) (hnil : IsListNilSpec n) (s : Sto
               (is_list_nil_not_apply hn) hxr xs ys hnx hny
             simp only [Bool.false_eq_true, ite_false, ite_true] at hrec
             rw [hcat, hxl, hyl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hend,
-              is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hend, hrec]
+              is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hend,
+              get_nil_rec_eoList hxf xr xs, get_nil_rec_eoList hxf xr ys,
+              get_nil_rec_at_nil hn hxr, eo_eq_of_ne_stuck hxr hxr, hrec]
             simp [hn, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not]
           rw [hval]; exact hr3
 
@@ -2293,7 +2614,8 @@ theorem Store.builtin_spec_list_inter (n : Nat) (hnil : IsListNilSpec n) (s : St
     simp [Store.takes, kind.EvalOp.is_nary]
   have hcat : ∀ y z, Eo.__eo_list_inter xf y z = Eo.__eo_requires (Eo.__eo_is_list xf y)
       (Eo.Term.Boolean true) (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true)
-        (Eo.__eo_list_inter_rec y z)) := fun _ _ => rfl
+        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z))
+          (Eo.Term.Boolean true) (Eo.__eo_list_inter_rec y z))) := fun y z => nil_eq_req xf y z _
   unfold generated.part0.Store.builtin_list
   simp only [hlen, htakes, Std.bind_ok, ite_true]
   unfold Store.check_handles
@@ -2404,7 +2726,9 @@ theorem Store.builtin_spec_list_inter (n : Nat) (hnil : IsListNilSpec n) (s : St
               (is_list_nil_not_apply hn) hxr xs ys hnx hny
             simp only [Bool.false_eq_true, ite_false, ite_true] at hrec
             rw [hcat, hxl, hyl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hend,
-              is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hend, hrec]
+              is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hend,
+              get_nil_rec_eoList hxf xr xs, get_nil_rec_eoList hxf xr ys,
+              get_nil_rec_at_nil hn hxr, eo_eq_of_ne_stuck hxr hxr, hrec]
             simp [hn, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not]
           rw [hval]; exact hr3
 
@@ -2531,10 +2855,13 @@ theorem Store.builtin_spec_list_minclude (n : Nat) (hnil : IsListNilSpec n) (s :
     apply UScalar.eq_of_val_eq; simp [Slice.len, hargs]
   have htakes : Store.takes kind.EvalOp.ListMinclude 3#usize = ok true := by
     simp [Store.takes, kind.EvalOp.is_nary]
-  have hcat : ∀ y z, Eo.__eo_list_minclude xf y z = Eo.__eo_list_minclude_rec
+  have hcat : ∀ y z, Eo.__eo_list_minclude xf y z = Eo.__eo_requires (Eo.__eo_is_list xf y)
+      (Eo.Term.Boolean true) (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true)
+        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z))
+          (Eo.Term.Boolean true) (Eo.__eo_list_minclude_rec
       (Eo.__eo_requires (Eo.__eo_is_list xf y) (Eo.Term.Boolean true) (Eo.__eo_get_elements_rec y))
       (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true) (Eo.__eo_get_elements_rec z))
-      (Eo.Term.Boolean true) := fun _ _ => rfl
+      (Eo.Term.Boolean true)))) := fun y z => nil_eq_req xf y z _
   have hreqS : ∀ c y, c ≠ Eo.Term.Boolean true →
       Eo.__eo_requires c (Eo.Term.Boolean true) y = Eo.Term.Stuck := by
     intro c y hc; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hc]
@@ -2552,29 +2879,37 @@ theorem Store.builtin_spec_list_minclude (n : Nat) (hnil : IsListNilSpec n) (s :
     simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
     step with Store.any_stuck_three hargs ha hb hc as ⟨b1, hb1⟩
     subst hb1
+    have hstuck : ∀ {g} y z, (Eo.__eo_get_nil_rec g y = Eo.Term.Stuck ∨
+        Eo.__eo_get_nil_rec g z = Eo.Term.Stuck) → Eo.__eo_list_minclude g y z = Eo.Term.Stuck := by
+      intro g y z h
+      have heS : ∀ t, Eo.__eo_eq t Eo.Term.Stuck = Eo.Term.Stuck := by intro t; cases t <;> rfl
+      have hSe : ∀ t, Eo.__eo_eq Eo.Term.Stuck t = Eo.Term.Stuck := fun _ => rfl
+      show Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec g y) (Eo.__eo_get_nil_rec g z)) _ _ = _
+      rcases h with h | h <;> rw [h] <;>
+        simp [heS, hSe, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq]
     by_cases hxf : xf = Eo.Term.Stuck
     · subst hxf
       simp only [decide_true, Bool.true_or, ite_true, Store.stuck_eq, Std.bind_ok, WP.dspec_ok,
         WP.uncurry'_pair]
       refine ⟨hinv, Store.Grows.refl s, ?_⟩
-      have : Eo.__eo_list_minclude Eo.Term.Stuck xa xb = Eo.Term.Stuck := by
-        rw [hcat]; unfold Eo.__eo_list_minclude_rec; split <;> simp_all [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list]
+      have : Eo.__eo_list_minclude Eo.Term.Stuck xa xb = Eo.Term.Stuck :=
+        hstuck _ _ (Or.inl (by unfold Eo.__eo_get_nil_rec; rfl))
       rw [this]; exact hinv.rep_stuck
     by_cases hxa : xa = Eo.Term.Stuck
     · subst hxa
       simp only [decide_true, Bool.or_true, Bool.true_or, ite_true, Store.stuck_eq, Std.bind_ok,
         WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨hinv, Store.Grows.refl s, ?_⟩
-      have : Eo.__eo_list_minclude xf Eo.Term.Stuck xb = Eo.Term.Stuck := by
-        rw [hcat]; unfold Eo.__eo_list_minclude_rec; split <;> simp_all [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list]
+      have : Eo.__eo_list_minclude xf Eo.Term.Stuck xb = Eo.Term.Stuck :=
+        hstuck _ _ (Or.inl (by unfold Eo.__eo_get_nil_rec; split <;> simp_all))
       rw [this]; exact hinv.rep_stuck
     by_cases hxb : xb = Eo.Term.Stuck
     · subst hxb
       simp only [decide_true, Bool.or_true, ite_true, Store.stuck_eq, Std.bind_ok,
         WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨hinv, Store.Grows.refl s, ?_⟩
-      have : Eo.__eo_list_minclude xf xa Eo.Term.Stuck = Eo.Term.Stuck := by
-        rw [hcat]; unfold Eo.__eo_list_minclude_rec; split <;> simp_all [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list]
+      have : Eo.__eo_list_minclude xf xa Eo.Term.Stuck = Eo.Term.Stuck :=
+        hstuck _ _ (Or.inr (by unfold Eo.__eo_get_nil_rec; split <;> simp_all))
       rw [this]; exact hinv.rep_stuck
     simp only [hxf, hxa, hxb, decide_false, Bool.or_false, Bool.false_eq_true, ite_false]
     unfold generated.part0.Store.list_builtin
@@ -2602,8 +2937,10 @@ theorem Store.builtin_spec_list_minclude (n : Nat) (hnil : IsListNilSpec n) (s :
         have : Eo.__eo_list_minclude xf xa xb = Eo.Term.Stuck := by
           rw [hcat]
           rcases hr with h | h
-          · rw [hreqS _ _ h]; unfold Eo.__eo_list_minclude_rec; simp
-          · rw [hreqS _ _ h]; unfold Eo.__eo_list_minclude_rec; split <;> simp_all
+          · rw [hreqS _ _ h]
+          · by_cases h1 : Eo.__eo_is_list xf xa = Eo.Term.Boolean true
+            · simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h, h1]
+            · rw [hreqS _ _ h1]
         rw [this]; exact hinv2.rep_stuck
       | some p =>
         obtain ⟨xsh, ysh, nilh⟩ := p
@@ -2631,8 +2968,10 @@ theorem Store.builtin_spec_list_minclude (n : Nat) (hnil : IsListNilSpec n) (s :
             rw [hyl, is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hend]; simp [hn]
           have hreqT : ∀ y, Eo.__eo_requires (Eo.Term.Boolean true) (Eo.Term.Boolean true) y = y := by
             intro y; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not]
-          rw [hcat, hlx, hly, hreqT, hreqT, hxl, hyl,
-            get_elements_rec_eoList hxf (is_list_nil_not_apply hn) hxr,
+          rw [hcat, hlx, hly, hxl, hyl, get_nil_rec_eoList hxf xr xs,
+            get_nil_rec_eoList hxf xr ys, get_nil_rec_at_nil hn hxr, eo_eq_of_ne_stuck hxr hxr]
+          simp only [eq_self_iff_true, decide_true, hreqT]
+          rw [get_elements_rec_eoList hxf (is_list_nil_not_apply hn) hxr,
             get_elements_rec_eoList hxf (is_list_nil_not_apply hn) hxr,
             minclude_rec_eoList ys xs hnx hny]
         unfold Store.boolean
@@ -2670,11 +3009,11 @@ theorem eoList_inj2 {xf r r' : Eo.Term} (hr : ∀ a b, r ≠ Eo.Term.Apply (Eo.T
 
 /-- `eo::list_meq` on handles of an operator with one nil and two lists:
 logos's `__eo_list_meq`. -/
-theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Store)
+theorem Store.builtin_spec_list_meq_core (n : Nat) (hnil : IsListNilSpec n) (s : Store)
     (args : Slice Term) {a b c : Term} {xf xa xb : Eo.Term} (hargs : args.val = [a, b, c])
     (ha : s.Rep a xf) (hb : s.Rep b xa) (hc : s.Rep c xb)
     (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n)
-    (hleft : NotLeftNested xf) (huniq : UniqueNil xf) :
+    (hlo : NotLeftNested xf ∨ LeftOp xf) :
     generated.part0.Store.builtin_list s kind.EvalOp.ListMeq args ⦃ r s' =>
       s'.Inv ∧ s.Grows s' ∧
       match r with
@@ -2684,7 +3023,9 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
     apply UScalar.eq_of_val_eq; simp [Slice.len, hargs]
   have htakes : Store.takes kind.EvalOp.ListMeq 3#usize = ok true := by
     simp [Store.takes, kind.EvalOp.is_nary]
-  have hcat : ∀ y z, Eo.__eo_list_meq xf y z = Eo.__eo_and
+  have hcat : ∀ y z, Eo.__eo_list_meq xf y z = Eo.__eo_requires
+      (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z)) (Eo.Term.Boolean true)
+      (Eo.__eo_and
       (Eo.__eo_list_minclude_rec
         (Eo.__eo_requires (Eo.__eo_is_list xf y) (Eo.Term.Boolean true) (Eo.__eo_get_elements_rec y))
         (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true) (Eo.__eo_get_elements_rec z))
@@ -2692,7 +3033,7 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
       (Eo.__eo_list_minclude_rec
         (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true) (Eo.__eo_get_elements_rec z))
         (Eo.__eo_requires (Eo.__eo_is_list xf y) (Eo.Term.Boolean true) (Eo.__eo_get_elements_rec y))
-        (Eo.Term.Boolean true)) := fun _ _ => rfl
+        (Eo.Term.Boolean true))) := fun _ _ => rfl
   have hreqS : ∀ c y, c ≠ Eo.Term.Boolean true →
       Eo.__eo_requires c (Eo.Term.Boolean true) y = Eo.Term.Stuck := by
     intro c y hc; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hc]
@@ -2716,7 +3057,7 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
         WP.uncurry'_pair]
       refine ⟨hinv, Store.Grows.refl s, ?_⟩
       have : Eo.__eo_list_meq Eo.Term.Stuck xa xb = Eo.Term.Stuck := by
-        rw [hcat]; simp [Eo.__eo_list_minclude_rec, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list, Eo.__eo_and]
+        rw [hcat]; simp [Eo.__eo_list_minclude_rec, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list, Eo.__eo_and, Eo.__eo_get_nil_rec, Eo.__eo_eq]
       rw [this]; exact hinv.rep_stuck
     by_cases hxa : xa = Eo.Term.Stuck
     · subst hxa
@@ -2724,7 +3065,7 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
         WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨hinv, Store.Grows.refl s, ?_⟩
       have : Eo.__eo_list_meq xf Eo.Term.Stuck xb = Eo.Term.Stuck := by
-        rw [hcat]; simp [Eo.__eo_list_minclude_rec, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list, Eo.__eo_and]
+        rw [hcat]; simp [Eo.__eo_list_minclude_rec, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list, Eo.__eo_and, Eo.__eo_get_nil_rec, Eo.__eo_eq]
       rw [this]; exact hinv.rep_stuck
     by_cases hxb : xb = Eo.Term.Stuck
     · subst hxb
@@ -2732,7 +3073,7 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
         WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨hinv, Store.Grows.refl s, ?_⟩
       have : Eo.__eo_list_meq xf xa Eo.Term.Stuck = Eo.Term.Stuck := by
-        rw [hcat]; simp [Eo.__eo_list_minclude_rec, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list, Eo.__eo_and]
+        rw [hcat]; simp [Eo.__eo_list_minclude_rec, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, Eo.__eo_is_list, Eo.__eo_and, Eo.__eo_get_nil_rec, Eo.__eo_eq]
       rw [this]; exact hinv.rep_stuck
     simp only [hxf, hxa, hxb, decide_false, Bool.or_false, Bool.false_eq_true, ite_false]
     unfold generated.part0.Store.list_builtin
@@ -2743,7 +3084,7 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
     unfold generated.part0.Store.list_inclusion
     have hva : TermValid xa := Store.Rep.valid' hinv hb
     have hvb : TermValid xb := Store.Rep.valid' hinv hc
-    step with list_pair_spec n hnil s hinv h64 hrem ha hb hc hxf hxa hxb hleft huniq
+    step with list_pair_meq_spec' n hnil s hinv h64 hrem ha hb hc hxf hxa hxb hlo
       as ⟨r, s2, hinv2, hg2, hr⟩
     cases r with
     | Err e =>
@@ -2757,16 +3098,10 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
         simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, Store.stuck_eq,
           WP.dspec_ok, WP.uncurry'_pair]
         refine ⟨hinv2, hg2, ?_⟩
-        have : Eo.__eo_list_meq xf xa xb = Eo.Term.Stuck := by
-          rw [hcat]
-          rcases hr with h | h
-          · rw [hreqS _ _ h]; simp [Eo.__eo_list_minclude_rec, Eo.__eo_and]
-          · rw [hreqS _ _ h]
-            unfold Eo.__eo_and; split <;> simp_all [Eo.__eo_list_minclude_rec]
-        rw [this]; exact hinv2.rep_stuck
+        rw [hr]; exact hinv2.rep_stuck
       | some p =>
         obtain ⟨xsh, ysh, nilh⟩ := p
-        obtain ⟨xs, ys, xr, hxs, hys, hnilh, hxl, hyl, hend, hn, hlx', hly'⟩ := hr
+        obtain ⟨hleft, xs, ys, xr, hxs, hys, hnilh, hxl, hyl, hend, hn, hlx', hly'⟩ := hr
         simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
         step with multiset_inclusion_spec (alloc.vec.Vec.deref xsh) (alloc.vec.Vec.deref ysh)
           (by simp [alloc.vec.Vec.deref, Slice.length]; omega) h64 as ⟨foreign, contained, hfor, hcon⟩
@@ -2797,7 +3132,12 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
             rw [hyl, is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hend]; simp [hn]
           have hreqT : ∀ y, Eo.__eo_requires (Eo.Term.Boolean true) (Eo.Term.Boolean true) y = y := by
             intro y; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not]
-          rw [hcat, hlx, hly, hreqT, hreqT, hxl, hyl,
+          have hgn : Eo.__eo_eq (Eo.__eo_get_nil_rec xf xa) (Eo.__eo_get_nil_rec xf xb) =
+              Eo.Term.Boolean true := by
+            rw [hxl, hyl, get_nil_rec_eoList hxf, get_nil_rec_eoList hxf, get_nil_rec_at_nil hn hxr,
+              eo_eq_of_ne_stuck hxr hxr]
+            simp
+          rw [hcat, hgn, hreqT, hlx, hly, hreqT, hreqT, hxl, hyl,
             get_elements_rec_eoList hxf (is_list_nil_not_apply hn) hxr,
             get_elements_rec_eoList hxf (is_list_nil_not_apply hn) hxr,
             minclude_rec_eoList ys xs hnx hny, minclude_rec_eoList xs ys hny hnx]
@@ -2890,6 +3230,34 @@ theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Stor
 with its guarded application, so a stuck nil makes the list stuck, as in
 the runtime. A count that is no numeral in `[0, 2^32)` is stuck; one past
 the call limit is the runtime's error. -/
+
+
+/-- `eo::list_meq` of an operator that does not nest to the left. -/
+theorem Store.builtin_spec_list_meq (n : Nat) (hnil : IsListNilSpec n) (s : Store)
+    (args : Slice Term) {a b c : Term} {xf xa xb : Eo.Term} (hargs : args.val = [a, b, c])
+    (ha : s.Rep a xf) (hb : s.Rep b xa) (hc : s.Rep c xb)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n)
+    (hleft : NotLeftNested xf) :
+    generated.part0.Store.builtin_list s kind.EvalOp.ListMeq args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => s'.Rep t (Eo.__eo_list_meq xf xa xb)
+      | core.result.Result.Err _ => True ⦄div :=
+  Store.builtin_spec_list_meq_core n hnil s args hargs ha hb hc hinv h64 hrem (Or.inl hleft)
+
+/-- `eo::list_meq` of any operator, a constant or not (`$aci_norm_eq`'s
+`f`): one that nests to the left has no lists (`not_left_or_left_op`). -/
+theorem Store.builtin_spec_list_meq_any (n : Nat) (hnil : IsListNilSpec n) (s : Store)
+    (args : Slice Term) {a b c : Term} {xf xa xb : Eo.Term} (hargs : args.val = [a, b, c])
+    (ha : s.Rep a xf) (hb : s.Rep b xa) (hc : s.Rep c xb)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) :
+    generated.part0.Store.builtin_list s kind.EvalOp.ListMeq args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => s'.Rep t (Eo.__eo_list_meq xf xa xb)
+      | core.result.Result.Err _ => True ⦄div :=
+  Store.builtin_spec_list_meq_core n hnil s args hargs ha hb hc hinv h64 hrem
+    (not_left_or_left_op xf)
 
 theorem list_repeat_rec_zero {xf xa : Eo.Term} (hf : xf ≠ Eo.Term.Stuck)
     (ha : xa ≠ Eo.Term.Stuck) :

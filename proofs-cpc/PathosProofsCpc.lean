@@ -1,6 +1,7 @@
 module
 public import PathosProofsCpc.Testers
 public import PathosProofsCpc.Lists
+public import PathosProofsCpc.ListsLeft
 public import PathosProofsCpc.Arith
 public import PathosProofsCpc.Or
 public import PathosProofsCpc.Xor

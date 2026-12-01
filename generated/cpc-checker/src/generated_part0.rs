@@ -305,10 +305,12 @@ let v1 = match eo__24eo_5fis_5flist_5fnil_5fbvand(s, a1) { Ok(v) => v, Err(e) =>
 Ok(Some(v1))
 }
 pub(super) fn case_0_eo__24eo_5fis_5flist_5fnil_5fbvor(s: &mut Store, a0: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.builtin_core(EvalOp::ToInt, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
-let v1 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.builtin_core(EvalOp::IsEq, &[v0, v1]) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v2))
+let v0 = match s.builtin_core(EvalOp::IsBin, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
+let v1 = match s.builtin_core(EvalOp::ToInt, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
+let v2 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
+let v3 = match s.builtin_core(EvalOp::IsEq, &[v1, v2]) { Ok(v) => v, Err(e) => return Err(e) };
+let v4 = match s.builtin_core(EvalOp::And, &[v0, v3]) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v4))
 }
 pub(super) fn body_eo__24eo_5fis_5flist_5fnil_5fbvor(s: &mut Store, a0: Term) -> CheckResult<Term> {
 let stuck0 = match s.is_stuck(a0) { Ok(v) => v, Err(e) => return Err(e) };
@@ -337,10 +339,12 @@ if let Some(found) = match case_7_eo__24eo_5fis_5flist_5fnil(s, a0, a1) { Ok(v) 
 Ok(None)
 }
 pub(super) fn case_0_eo__24eo_5fis_5flist_5fnil_5fbvxor(s: &mut Store, a0: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.builtin_core(EvalOp::ToInt, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
-let v1 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.builtin_core(EvalOp::IsEq, &[v0, v1]) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v2))
+let v0 = match s.builtin_core(EvalOp::IsBin, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
+let v1 = match s.builtin_core(EvalOp::ToInt, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
+let v2 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
+let v3 = match s.builtin_core(EvalOp::IsEq, &[v1, v2]) { Ok(v) => v, Err(e) => return Err(e) };
+let v4 = match s.builtin_core(EvalOp::And, &[v0, v3]) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v4))
 }
 pub(super) fn body_eo__24eo_5fis_5flist_5fnil_5fbvxor(s: &mut Store, a0: Term) -> CheckResult<Term> {
 let stuck0 = match s.is_stuck(a0) { Ok(v) => v, Err(e) => return Err(e) };
@@ -362,10 +366,12 @@ let v1 = match eo__24eo_5fis_5flist_5fnil_5fbvxor(s, a1) { Ok(v) => v, Err(e) =>
 Ok(Some(v1))
 }
 pub(super) fn case_0_eo__24eo_5fis_5flist_5fnil_5fbvadd(s: &mut Store, a0: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.builtin_core(EvalOp::ToInt, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
-let v1 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.builtin_core(EvalOp::IsEq, &[v0, v1]) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v2))
+let v0 = match s.builtin_core(EvalOp::IsBin, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
+let v1 = match s.builtin_core(EvalOp::ToInt, &[a0]) { Ok(v) => v, Err(e) => return Err(e) };
+let v2 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
+let v3 = match s.builtin_core(EvalOp::IsEq, &[v1, v2]) { Ok(v) => v, Err(e) => return Err(e) };
+let v4 = match s.builtin_core(EvalOp::And, &[v0, v3]) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v4))
 }
 pub(super) fn body_eo__24eo_5fis_5flist_5fnil_5fbvadd(s: &mut Store, a0: Term) -> CheckResult<Term> {
 let stuck0 = match s.is_stuck(a0) { Ok(v) => v, Err(e) => return Err(e) };

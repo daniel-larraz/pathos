@@ -19,10 +19,10 @@
    "type": "git",
    "subDir": "verification",
    "scope": "",
-   "rev": "8aad6938f7a2907c2949a2589e2c4a413bad4b17",
+   "rev": "2db2e4875bc7c435913474b961cc306a7a34fc4f",
    "name": "LogosVerification",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "8aad6938f7a2907c2949a2589e2c4a413bad4b17",
+   "inputRev": "2db2e4875bc7c435913474b961cc306a7a34fc4f",
    "inherited": false,
    "configFile": "lakefile.toml"
   },

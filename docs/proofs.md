@@ -253,10 +253,12 @@ and helpers that type their arguments).
   `list_find`, `list_erase`, `list_setof`, `list_singleton_elim`,
   `list_singleton_intro` (for an operator whose nil passes its own nil test,
   `NilSelf`, which logos requires and the runtime does not test),
-  `list_repeat` (copies onto the nil, stuck where the nil is), and, for an
-  operator with one nil (`UniqueNil`, see "`eo::list_concat` and the nils
-  of an operator"), `list_concat`, `list_diff`, `list_inter` and
-  `list_minclude` and `list_meq`. Each
+  `list_repeat` (copies onto the nil, stuck where the nil is),
+  `list_concat` and `list_meq`, and, for an operator with one nil
+  (`UniqueNil`, see "`eo::list_concat` and the nils of an operator"),
+  `list_diff`, `list_inter` and `list_minclude`. `list_meq` is also
+  proved for the operators that nest to the left (`ListsLeft.lean`),
+  which have no nil, so for an operator that is not a constant. Each
   says the runtime's `list_parts`/`list_pair`, its walk over the handles,
   and `list_build` give logos's function.
 - **The multiset table** (`Counts.lean`): `table::TermCounts`, the
@@ -336,6 +338,17 @@ brought 18 programs (996 to 1,014), among them `$bv_mk_bitblast_step`,
 `$str_from_int_eval_rec`, `$str_case_conv_rec` and the string evaluation
 of `str.replace_all` and `str.in_re`. `$run_evaluate` stays unproved: it
 calls `$str_flatten`, which has no proof.
+
+`eo::list_concat` of an operator with several nils (2026-11-30, logos
+2db2e487 with `cvc5/ethos#298`, Ethos e7fb8c72): logos now requires the
+two lists to end in the same nil, as Ethos does, so
+`builtin_spec_list_concat` needs no `UniqueNil` (see "`eo::list_concat`
+and the nils of an operator"). With `eo::list_meq` of any operator
+(`ListsLeft.lean`, for `$aci_norm_eq`'s `f`), it brought the last 89
+programs (1,014 to 1,103 of 1,103): the calls on `str.++`, the
+bit-vector operators, `*` and `@@TypedList.cons`, among them
+`$str_flatten` and so `$run_evaluate`, `$seq_eval` and `$re_flatten`,
+and the programs that call them.
 
 **A requirement that pins an operator** (`Pin.lean`, 2026-11-27). A
 list builtin needs its operator to be a constant (`not_left`). Some
@@ -619,19 +632,19 @@ line left out, and with `(assume-push @p4 e)` before the `trans` step and
 
 ### `eo::list_concat` and the nils of an operator
 
-logos's `eo::list_concat f a b` asks only that each of `a` and `b` be a
-list of `f`: that each ends in a term logos's `__eo_is_list_nil f` takes
-for a nil. Then it puts the elements of `a` before `b`, whole. Ethos
-takes one nil for the call: the operator's own, or the nil for the type
-of `a` where it depends on a type (`type_checker.cpp`,
-`evaluateNil`). It requires both lists to end in exactly that term. The
-runtime requires the two ends to be the same term (`list_pair`). So
-where the nil test takes several terms, logos concatenates two lists that
-end in different nils, and Ethos and the runtime give the stuck term.
-For example, a `str.++` list ending in `""` and one ending in
+Until `cvc5/ethos#298` (logos 2db2e487, Ethos e7fb8c72), logos's
+`eo::list_concat f a b` asked only that each of `a` and `b` be a list of
+`f`: that each end in a term logos's `__eo_is_list_nil f` takes for a nil.
+Ethos takes one nil for the call: the operator's own, or the nil for the
+type of `a` where it depends on a type (`type_checker.cpp`,
+`evaluateNil`), and requires both lists to end in exactly that term; the
+runtime requires the two ends to be the same term (`list_pair`). So where
+the nil test takes several terms, logos concatenated two lists that end in
+different nils, where Ethos and the runtime give the stuck term: for
+example, a `str.++` list ending in `""` and one ending in
 `(seq.empty String)`.
 
-Operators where this happens, by logos's nil test:
+Operators whose nil test takes several terms:
 - `str.++`: `""` and any `(seq.empty T)`;
 - the bit-vector operators: by the value, so of any width, and the
   integer too;
@@ -641,14 +654,20 @@ Operators where this happens, by logos's nil test:
 The others have one nil: `or`, `and`, `concat`, `re.++`, `re.inter`,
 `re.union`, `$eo_List_cons`, `Tuple`, `tuple`, `@@poly`, `@from_bools`.
 
-`Store.builtin_spec_list_concat` (proofs-cpc/PathosProofsCpc/Lists.lean)
-is proved under `UniqueNil f`: two terms the nil test takes are one.
-proofgen emits it only for an operator constant whose clause of
-`__eo_is_list_nil` is a single closed pattern answering `true`
-(`unique_nil_ops`). The calls on the other operators stay unproved,
-with this as the reason. Daniel's decision (2026-11-24): leave them so,
-and report the difference to logos. The runtime keeps Ethos's
-behaviour.
+Since `#298`, logos's `eo::list_concat`, `list_diff` and `list_inter`
+require `(eo::eq (__eo_get_nil_rec f a) (__eo_get_nil_rec f b))` instead
+of that each be a list (`__eo_is_list f x` is that `__eo_get_nil_rec f x`
+is not stuck), and `list_minclude` requires it besides. So all four agree
+with Ethos on lists that end in different nils. In `Lists.lean`,
+`nil_eq_req` turns the new requirement into the old ones and the equality
+of the nils, so the proofs keep their shape. `Store.builtin_spec_list_concat`
+and `builtin_spec_list_meq` no longer take `UniqueNil f`, and proofgen
+emits them for any operator. `list_diff`, `list_inter` and
+`list_minclude` still take it (two terms the nil test takes are one;
+proofgen's `unique_nil_ops`, an operator constant whose clause of
+`__eo_is_list_nil` is a single closed pattern answering `true`). No
+program of CPC calls them on another operator, so none is left unproved
+by it.
 
 ### `eo::concat` and `eo::extract` of binaries: widths past 2^32
 

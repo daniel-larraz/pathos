@@ -149,7 +149,18 @@ ctors = { "and" = "Eo.Term.UOp Eo.UserOp.and" }
 # `rust_eq` or the spec of case 0. $eo_prog_bv-extract-mult-leading-bit
 # was measured the same way on 2026-11-28, once its spec built (no_match_ne
 # in Tactic.lean): the most is its spec of case 0.
+# $run_evaluate and the six concat pullups were measured the same way on
+# 2026-11-30 (logos 2db2e487, once eo::list_concat of an operator with
+# several nils had a spec): the most is the spec of case 0, and
+# $run_evaluate's its rust_eq.
 "$eo_prog_bv-extract-mult-leading-bit" = 25000000  # (12,449,192)
+"$run_evaluate" = 18000000  # (8,658,423)
+"$eo_prog_bv-and-concat-pullup2" = 4000000  # (1,472,942)
+"$eo_prog_bv-and-concat-pullup3" = 6000000  # (2,664,557)
+"$eo_prog_bv-or-concat-pullup2" = 4000000  # (1,472,995)
+"$eo_prog_bv-or-concat-pullup3" = 6000000  # (2,664,493)
+"$eo_prog_bv-xor-concat-pullup2" = 4000000  # (1,472,951)
+"$eo_prog_bv-xor-concat-pullup3" = 6000000  # (2,664,653)
 "$eo_prog_bv-eq-extract-elim1" = 4000000  # (1,842,991)
 "$eo_prog_bv-extract-concat-2" = 4000000  # (1,806,286)
 "$eo_prog_str-update-in-first-concat" = 4000000  # (1,196,026)

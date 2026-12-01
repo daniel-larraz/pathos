@@ -1038,7 +1038,7 @@ end LogosEqLarge
 by evaluation, taking cases of the variables that the cases match on (see
 above). -/
 elab "logos_eq_large" : tactic =>
-  Lean.Elab.Tactic.liftMetaTactic fun g => do LogosEqLarge.go g 16; return []
+  Lean.Elab.Tactic.liftMetaTactic fun g => do LogosEqLarge.go g 32; return []
 
 /-! ## Groups of cases
 

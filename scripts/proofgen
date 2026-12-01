@@ -840,9 +840,20 @@ class Emitter:
                     "ListMeq": "list_meq"}[k]
             vs = [self.expr(s) for s in sub]
             st, inv, rem = self.st(), self.inv(), self.rem()
+            if k == "ListMeq" and len(vs) == 3 and not self.not_left(vs[0]):
+                # any other operator (`$aci_norm_eq`'s `f`):
+                # Store.builtin_spec_list_meq_any, as one that nests to the
+                # left has no lists, and eo::list_meq of it is stuck
+                # (proofs-cpc/PathosProofsCpc/ListsLeft.lean)
+                self.line("step as ⟨e_" + v + ", he_" + v + "⟩")
+                self.store_step("Store.builtin_spec_list_meq_any n ih." + ident(lists["is_nil"])
+                                + " " + st + " e_" + v + " (by rw [he_" + v + "]; rfl)"
+                                + words("h_" + x for x in vs) + " " + inv + " h64 " + rem, v)
+                self.l.calls.add(lists["is_nil"])
+                return v
             if len(vs) != 3 or not self.not_left(vs[0]):
                 self.unsupported("eo::" + name + " of an operator that is not a constant")
-            elif self.l.ctor_of.get(vs[0]) not in self.g.unique_nil:
+            elif k not in ("ListConcat", "ListMeq") and self.l.ctor_of.get(vs[0]) not in self.g.unique_nil:
                 self.unsupported("eo::" + name + " of " + self.l.ctor_of.get(vs[0])
                                  + ", whose nil test takes more than one term (logos"
                                  " takes lists that end in different nils;"
@@ -852,7 +863,8 @@ class Emitter:
                             + " " + st + " e_" + v + " (by rw [he_" + v + "]; rfl)"
                             + words("h_" + x for x in vs) + " " + inv + " h64 " + rem
                             + " " + self.op_fact("not_left", vs[0])
-                            + " " + self.op_fact("unique_nil", vs[0]), v)
+                            + ("" if k in ("ListConcat", "ListMeq")
+                               else " " + self.op_fact("unique_nil", vs[0])), v)
             self.l.calls.add(lists["is_nil"])
             return v
         if k == "Cons":
