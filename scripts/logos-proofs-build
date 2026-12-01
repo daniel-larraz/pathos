@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Builds logos's soundness proof of CPC (`Cpc.Proofs.Checker`, with the
+# proof of every rule) and of CpcMini (`CpcMini.Proofs.Checker`) in proofs/'s
+# packages, which the top-level theorem's module (PathosProofs.Top) imports.
+#
+#   scripts/logos-proofs-build [--check] [--log FILE]
+#
+#   --check   build nothing: exit 0 if both are built and up to date,
+#             1 if not (a warm cache, in CI)
+#   --log     where the progress goes, one line per lake invocation
+#             (default: target/logos-proofs-build.log)
+#
+# logos's proof of CPC is about 700 modules of its verification package
+# (cvc5/logos, verification/), and over two hours of Lean. As logos's own
+# scripts/build-all-cpc-rules.sh does, this builds it one rule at a time,
+# one `lake build Cpc.Proofs.Rules.<Rule>` each, with LEAN_NUM_THREADS=1,
+# so that one Lean process at a time is resident; then the two checkers.
+# Lake keeps what it built, so an interrupted run resumes where it stopped.
+#
+# Memory: the largest module, Cpc/Proofs/Translation/Full.lean, needs
+# 8.74 GiB alone (measured 2026-12-01; logos 2db2e487). With
+# LOGOS_PROOFS_MEMORY_MAX set (e.g. 14G), each lake invocation is capped
+# with systemd-run where it can be; unset (CI), there is no cap below the
+# machine's.
+#
+# Exits 1 if a step failed (its lake output is kept beside the log, as
+# <log>.<module>.fail). Needs elan (lake); proofs/'s packages are fetched
+# as scripts/proofs-build fetches them.
+
+set -uo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+proofs="$root/proofs"
+check=false
+log="$root/target/logos-proofs-build.log"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --check) check=true; shift ;;
+    --log) log="$2"; shift 2 ;;
+    *) echo "scripts/logos-proofs-build: unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+
+command -v lake >/dev/null 2>&1 || export PATH="$HOME/.elan/bin:$PATH"
+command -v lake >/dev/null 2>&1 || { echo "scripts/logos-proofs-build: lake is needed (install elan)" >&2; exit 2; }
+
+checkers=(Cpc.Proofs.Checker CpcMini.Proofs.Checker)
+cd "$proofs"
+
+if $check; then
+  if lake build --no-build "${checkers[@]}" >/dev/null 2>&1; then
+    echo "logos-proofs-build: ${checkers[*]} are built"
+    exit 0
+  fi
+  echo "logos-proofs-build: ${checkers[*]} are not built (or not up to date)"
+  exit 1
+fi
+
+lake env true || { echo "scripts/logos-proofs-build: lake could not set up proofs/'s packages" >&2; exit 2; }
+[[ -d "$proofs/.lake/packages/mathlib/.lake/build/lib" ]] || lake exe cache get
+
+rules_dir="$proofs/.lake/packages/LogosVerification/Cpc/Proofs/Rules"
+[[ -d "$rules_dir" ]] || { echo "scripts/logos-proofs-build: no $rules_dir" >&2; exit 2; }
+
+capped() {
+  if [[ -n "${LOGOS_PROOFS_MEMORY_MAX:-}" ]] && command -v systemd-run >/dev/null 2>&1 &&
+      systemd-run --user --scope -q true 2>/dev/null; then
+    systemd-run --user --scope -q -E LEAN_NUM_THREADS=1 \
+      -p "MemoryMax=$LOGOS_PROOFS_MEMORY_MAX" -p MemorySwapMax=0 "$@"
+  else
+    LEAN_NUM_THREADS=1 "$@"
+  fi
+}
+
+mkdir -p "$(dirname "$log")"
+: > "$log"
+failed=0
+start=$(date +%s)
+
+step() {
+  local target="$1" n="$2" t0 rc out
+  t0=$(date +%s)
+  out="$log.current"
+  capped lake build "$target" > "$out" 2>&1
+  rc=$?
+  echo "$n $target rc=$rc $(( $(date +%s) - t0 ))s" >> "$log"
+  if [[ $rc -ne 0 ]]; then
+    cp "$out" "$log.$target.fail"
+    failed=$((failed + 1))
+  fi
+}
+
+# Whatever is built already costs one check, not one per rule.
+if lake build --no-build "${checkers[@]}" >/dev/null 2>&1; then
+  echo "logos-proofs-build: ${checkers[*]} are built" | tee -a "$log"
+  exit 0
+fi
+
+n=0
+mapfile -t rules < <(find "$rules_dir" -maxdepth 1 -name '*.lean' -printf '%f\n' | sort)
+for f in "${rules[@]}"; do
+  n=$((n + 1))
+  step "Cpc.Proofs.Rules.${f%.lean}" "$n/${#rules[@]}"
+done
+for c in "${checkers[@]}"; do
+  step "$c" "$c"
+done
+echo "total $(( $(date +%s) - start ))s, $failed failed" >> "$log"
+echo "logos-proofs-build: $(tail -n 1 "$log") (progress: ${log#"$root"/})"
+[[ $failed -eq 0 ]]
