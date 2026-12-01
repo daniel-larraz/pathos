@@ -11241,16 +11241,4 @@ theorem op_not_left_eo_re_2eunion : NotLeftNested (Eo.Term.UOp Eo.UserOp.re_unio
 theorem op_not_left_eo_str_2e_2b_2b : NotLeftNested (Eo.Term.UOp Eo.UserOp.str_concat) := by
   not_left_tac
 
-/-- `or`: `UniqueNil`. -/
-theorem op_unique_nil_eo_or : UniqueNil (Eo.Term.UOp Eo.UserOp.or) := by
-  unique_nil_tac
-
-/-- `re.inter`: `UniqueNil`. -/
-theorem op_unique_nil_eo_re_2einter : UniqueNil (Eo.Term.UOp Eo.UserOp.re_inter) := by
-  unique_nil_tac
-
-/-- `re.union`: `UniqueNil`. -/
-theorem op_unique_nil_eo_re_2eunion : UniqueNil (Eo.Term.UOp Eo.UserOp.re_union) := by
-  unique_nil_tac
-
 end pathos_compiled_checker

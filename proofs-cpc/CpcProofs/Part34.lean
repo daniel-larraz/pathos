@@ -45,7 +45,7 @@ theorem case_0_eo__24eo_5fprog_5freordering_spec (n : Nat) (ih : Specs n) (s : S
   step as ⟨e_v2, he_v2⟩
   store_step with CtorSpec.eo_or.construct s e_v2 (by rw [he_v2]; exact empty_args) hinv h64 as ⟨v2, s1, hinv1, h_v2⟩ growing hG carrying h_a0 h_v1 dropping h_a1 he_v2 e_v2
   step as ⟨e_v3, he_v3⟩
-  store_step with Store.builtin_spec_list_minclude n ih.eo__24eo_5fis_5flist_5fnil s1 e_v3 (by rw [he_v3]; rfl) h_v2 h_a0 h_v1 hinv1 h64 (hG.rem hrem) op_not_left_eo_or op_unique_nil_eo_or as ⟨v3, s2, hinv2, h_v3⟩ growing hG carrying h_a0 dropping h_v1 h_v2 he_v3 hinv1 e_v3 s1 v1 v2
+  store_step with Store.builtin_spec_list_minclude n ih.eo__24eo_5fis_5flist_5fnil s1 e_v3 (by rw [he_v3]; rfl) h_v2 h_a0 h_v1 hinv1 h64 (hG.rem hrem) op_not_left_eo_or as ⟨v3, s2, hinv2, h_v3⟩ growing hG carrying h_a0 dropping h_v1 h_v2 he_v3 hinv1 e_v3 s1 v1 v2
   store_step with Store.literal_boolean_spec s2 true hinv2 h64 as ⟨v4, s3, hinv3, h_v4⟩ growing hG carrying h_a0 h_v3 dropping hinv2 s2
   have h_req_v5 := (show requires_0_eo__24eo_5fprog_5freordering s3 v3 v4 a0 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
     unfold requires_0_eo__24eo_5fprog_5freordering

@@ -510,7 +510,7 @@ theorem case_0_eo__24eo_5fprog_5fchain_5fm_5fresolution_spec (n : Nat) (ih : Spe
       step as ⟨e_v11, he_v11⟩
       store_step with Store.builtin_spec_list_setof n ih.eo__24eo_5fis_5flist_5fnil s8 e_v11 (by rw [he_v11]; rfl) h_v9 h_v10 hinv8 h64 (hG.rem hrem) op_not_left_eo_or as ⟨v11, s9, hinv9, h_v11⟩ growing hG carrying h_a0 h_v8 dropping h_v10 h_v9 he_v11 e_v11 v10 v9
       step as ⟨e_v12, he_v12⟩
-      store_step with Store.builtin_spec_list_minclude n ih.eo__24eo_5fis_5flist_5fnil s9 e_v12 (by rw [he_v12]; rfl) h_v8 h_a0 h_v11 hinv9 h64 (hG.rem hrem) op_not_left_eo_or op_unique_nil_eo_or as ⟨v12, s10, hinv10, h_v12⟩ growing hG carrying h_a0 dropping h_v11 h_v8 he_v12 hinv9 e_v12 s9 v11 v8
+      store_step with Store.builtin_spec_list_minclude n ih.eo__24eo_5fis_5flist_5fnil s9 e_v12 (by rw [he_v12]; rfl) h_v8 h_a0 h_v11 hinv9 h64 (hG.rem hrem) op_not_left_eo_or as ⟨v12, s10, hinv10, h_v12⟩ growing hG carrying h_a0 dropping h_v11 h_v8 he_v12 hinv9 e_v12 s9 v11 v8
       ite_done hinv10 hG with (eo_ite_false_rep _ hx_7 h_v12)
     · ite_branch hbv_7
       ite_stuck hinv5 hG with hx_7)

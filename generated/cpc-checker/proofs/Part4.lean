@@ -290,7 +290,7 @@ theorem case_0_eo__24chain_5fm_5fresolve_5ffinal_spec (n : Nat) (ih : Specs n) (
       store_step with Store.apply_rep s6 v17 v12 _ _ hinv6 h64 h_v17 h_v12 (by ns_tac) (by ns_tac) as ⟨v18, s7, hinv7, h_v18⟩ growing hG carrying h_a0 h_v5 h_v9 h_v15 h_v16 dropping h_v12 h_v17 hinv6 s6 v12 v17
       store_step with Store.apply_rep s7 v18 v9 _ _ hinv7 h64 h_v18 h_v9 (by ns_tac) (by ns_tac) as ⟨v19, s8, hinv8, h_v19⟩ growing hG carrying h_a0 h_v5 h_v15 h_v16 dropping h_v18 h_v9 hinv7 s7 v18 v9
       step as ⟨e_v20, he_v20⟩
-      store_step with Store.builtin_spec_list_diff n ih.eo__24eo_5fis_5flist_5fnil s8 e_v20 (by rw [he_v20]; rfl) h_v16 h_a0 h_v19 hinv8 h64 (hG.rem hrem) op_not_left_eo_or op_unique_nil_eo_or as ⟨v20, s9, hinv9, h_v20⟩ growing hG carrying h_v5 h_v15 dropping h_a0 h_v16 h_v19 he_v20 hinv8 e_v20 s8 v16 v19
+      store_step with Store.builtin_spec_list_diff n ih.eo__24eo_5fis_5flist_5fnil s8 e_v20 (by rw [he_v20]; rfl) h_v16 h_a0 h_v19 hinv8 h64 (hG.rem hrem) op_not_left_eo_or as ⟨v20, s9, hinv9, h_v20⟩ growing hG carrying h_v5 h_v15 dropping h_a0 h_v16 h_v19 he_v20 hinv8 e_v20 s8 v16 v19
       step as ⟨e_v21, he_v21⟩
       store_step with Store.builtin_spec_list_concat n ih.eo__24eo_5fis_5flist_5fnil s9 e_v21 (by rw [he_v21]; rfl) h_v15 h_v20 h_v5 hinv9 h64 (hG.rem hrem) op_not_left_eo_or as ⟨v21, s10, hinv10, h_v21⟩ growing hG carrying dropping h_v15 h_v20 h_v5 he_v21 hinv9 e_v21 s9 v15 v20 v5
       ite_done hinv10 hG with (eo_ite_false_rep _ hx_15 h_v21)
@@ -528,7 +528,7 @@ theorem case_0_eo__24chain_5fm_5fresolve_5frec_5fstep_spec (n : Nat) (ih : Specs
       store_step with Store.apply_mk_rep s8 v23 v26 _ _ hinv8 h64 h_v23 h_v26 as ⟨v27, s9, hinv9, h_v27⟩ growing hG carrying h_a1 h_a2 h_a3 h_v2 h_v5 h_v20 h_v21 h_v22 dropping h_v23 h_v26 hinv8 s8 v23 v26
       store_step with Store.apply_mk_rep s9 v27 v2 _ _ hinv9 h64 h_v27 h_v2 as ⟨v28, s10, hinv10, h_v28⟩ growing hG carrying h_a1 h_a2 h_a3 h_v2 h_v5 h_v20 h_v21 h_v22 dropping h_v27 hinv9 s9 v27
       step as ⟨e_v29, he_v29⟩
-      store_step with Store.builtin_spec_list_diff n ih.eo__24eo_5fis_5flist_5fnil s10 e_v29 (by rw [he_v29]; rfl) h_v22 h_a1 h_v28 hinv10 h64 (hG.rem hrem) op_not_left_eo_or op_unique_nil_eo_or as ⟨v29, s11, hinv11, h_v29⟩ growing hG carrying h_a2 h_a3 h_v2 h_v5 h_v20 h_v21 dropping h_a1 h_v22 h_v28 he_v29 hinv10 e_v29 s10 v22 v28
+      store_step with Store.builtin_spec_list_diff n ih.eo__24eo_5fis_5flist_5fnil s10 e_v29 (by rw [he_v29]; rfl) h_v22 h_a1 h_v28 hinv10 h64 (hG.rem hrem) op_not_left_eo_or as ⟨v29, s11, hinv11, h_v29⟩ growing hG carrying h_a2 h_a3 h_v2 h_v5 h_v20 h_v21 dropping h_a1 h_v22 h_v28 he_v29 hinv10 e_v29 s10 v22 v28
       step as ⟨e_v30, he_v30⟩
       store_step with Store.builtin_spec_list_concat n ih.eo__24eo_5fis_5flist_5fnil s11 e_v30 (by rw [he_v30]; rfl) h_v21 h_v29 h_v5 hinv11 h64 (hG.rem hrem) op_not_left_eo_or as ⟨v30, s12, hinv12, h_v30⟩ growing hG carrying h_a2 h_a3 h_v2 h_v20 dropping h_v21 h_v29 h_v5 he_v30 hinv11 e_v30 s11 v21 v29 v5
       store_step with Store.apply_mk_rep s12 v20 v30 _ _ hinv12 h64 h_v20 h_v30 as ⟨v31, s13, hinv13, h_v31⟩ growing hG carrying h_a2 h_a3 h_v2 dropping h_v20 h_v30 hinv12 s12 v20 v30

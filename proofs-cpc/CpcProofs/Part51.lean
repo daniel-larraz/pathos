@@ -206,7 +206,7 @@ theorem case_0_eo__24get_5funused_5fvars_spec (n : Nat) (ih : Specs n) (s : Stor
   step as ⟨e_v14, he_v14⟩
   store_step with Store.builtin_spec_list_setof n ih.eo__24eo_5fis_5flist_5fnil s2 e_v14 (by rw [he_v14]; rfl) h_v13 h_v5 hinv2 h64 (hG.rem hrem) (by not_left_tac) as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_v5 h_v11 h_v12 dropping h_v13 he_v14 hinv2 e_v14 s2 v13
   step as ⟨e_v15, he_v15⟩
-  store_step with Store.builtin_spec_list_minclude n ih.eo__24eo_5fis_5flist_5fnil s3 e_v15 (by rw [he_v15]; rfl) h_v12 h_v14 h_v11 hinv3 h64 (hG.rem hrem) (by not_left_tac) (by unique_nil_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v5 h_v11 dropping h_v12 h_v14 he_v15 hinv3 e_v15 s3 v12 v14
+  store_step with Store.builtin_spec_list_minclude n ih.eo__24eo_5fis_5flist_5fnil s3 e_v15 (by rw [he_v15]; rfl) h_v12 h_v14 h_v11 hinv3 h64 (hG.rem hrem) (by not_left_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v5 h_v11 dropping h_v12 h_v14 he_v15 hinv3 e_v15 s3 v12 v14
   store_step with Store.literal_boolean_spec s4 true hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v5 h_v11 h_v15 dropping hinv4 s4
   have h_req_v21 := (show requires_0_eo__24get_5funused_5fvars s5 v15 v16 v5 v11 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
     unfold requires_0_eo__24get_5funused_5fvars
@@ -221,7 +221,7 @@ theorem case_0_eo__24get_5funused_5fvars_spec (n : Nat) (ih : Specs n) (s : Stor
     step as ⟨e_v19, he_v19⟩
     store_step with Store.builtin_spec_list_setof n ih.eo__24eo_5fis_5flist_5fnil s7 e_v19 (by rw [he_v19]; rfl) h_v18 h_v5 hinv7 h64 (hG.rem hrem) (by not_left_tac) as ⟨v19, s8, hinv8, h_v19⟩ growing hG carrying h_v11 h_v17 dropping h_v18 h_v5 he_v19 hinv7 e_v19 s7 v18 v5
     step as ⟨e_v20, he_v20⟩
-    store_step with Store.builtin_spec_list_diff n ih.eo__24eo_5fis_5flist_5fnil s8 e_v20 (by rw [he_v20]; rfl) h_v17 h_v19 h_v11 hinv8 h64 (hG.rem hrem) (by not_left_tac) (by unique_nil_tac) as ⟨v20, s9, hinv9, h_v20⟩ growing hG carrying dropping h_v11 h_v17 h_v19 he_v20 hinv8 e_v20 s8 v11 v17 v19
+    store_step with Store.builtin_spec_list_diff n ih.eo__24eo_5fis_5flist_5fnil s8 e_v20 (by rw [he_v20]; rfl) h_v17 h_v19 h_v11 hinv8 h64 (hG.rem hrem) (by not_left_tac) as ⟨v20, s9, hinv9, h_v20⟩ growing hG carrying dropping h_v11 h_v17 h_v19 he_v20 hinv8 e_v20 s8 v11 v17 v19
     req_done hinv9 hG with h_v20 using hq_v15)
   store_step with h_req_v21 as ⟨v21, s10, hinv10, h_v21⟩ growing hG carrying dropping h_req_v21 h_v11 h_v15 h_v16 h_v5 hinv5 s5 v11 v15 v16 v5
   case_done hinv10 hG with h_v21 in EoCases.__get_unused_vars.case_0 using hn_a0 hn_a1 hn_v1 hn_v2 hn_v4 hn_v5 hn_v7 hn_v8 hn_v10 hn_v11
