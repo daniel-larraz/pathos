@@ -20,6 +20,10 @@ Rust computes what logos's function of the same name does. Do not edit.
 
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 set_option maxRecDepth 8000
 
 @[expose] public section
@@ -378,7 +382,7 @@ theorem case_8_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (a
   step as ⟨e_v16, he_v16⟩
   store_step with Store.builtin_spec_to_q s10 e_v16 (by rw [he_v16]; rfl) h_v15 hinv10 h64 as ⟨v16, s11, hinv11, h_v16⟩ growing hG carrying h_v11 dropping h_v15 he_v16 hinv10 e_v16 s10 v15
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s11 _ hinv11 h64 as ⟨v18, s12, hinv12, h_v18⟩ growing hG carrying h_v11 h_v16 dropping hinv11 s11
   replace h_v18 := Represents.rep_of_eq h_v18 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
   step as ⟨e_v19, he_v19⟩
@@ -446,7 +450,7 @@ theorem case_10_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   step as ⟨e_v16, he_v16⟩
   store_step with Store.builtin_spec_to_q s10 e_v16 (by rw [he_v16]; rfl) h_v15 hinv10 h64 as ⟨v16, s11, hinv11, h_v16⟩ growing hG carrying h_v11 dropping h_v15 he_v16 hinv10 e_v16 s10 v15
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s11 _ hinv11 h64 as ⟨v18, s12, hinv12, h_v18⟩ growing hG carrying h_v11 h_v16 dropping hinv11 s11
   replace h_v18 := Represents.rep_of_eq h_v18 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
   step as ⟨e_v19, he_v19⟩
@@ -589,7 +593,7 @@ theorem case_16_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   step as ⟨e_v8, he_v8⟩
   store_step with Store.builtin_spec_to_q s2 e_v8 (by rw [he_v8]; rfl) h_v7 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 he_v8 hinv2 e_v8 s2 v7
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s3 _ hinv3 h64 as ⟨v10, s4, hinv4, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping hinv3 s3
   replace h_v10 := Represents.rep_of_eq h_v10 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
   step as ⟨e_v11, he_v11⟩
@@ -601,7 +605,7 @@ theorem case_16_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
     rcases Store.boolean_value_term h_v11 with ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩
     · ite_branch hbv_12
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-      try rw [if_neg (by simp)]
+      try rw [ite_eq_right (by simp)]
       store_step with Store.literal_rational_spec s5 _ hinv5 h64 as ⟨v13, s6, hinv6, h_v13⟩ growing hG carrying h_v2 h_v5 dropping h_v11 v11
       replace h_v13 := Represents.rep_of_eq h_v13 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
       ite_done hinv6 hG with (eo_ite_true_rep _ hx_12 h_v13)

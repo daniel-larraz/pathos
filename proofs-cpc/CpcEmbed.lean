@@ -29,6 +29,10 @@ Nothing in logos uses it.
 
 set_option linter.unusedVariables false
 set_option linter.internalConstructors false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 set_option maxHeartbeats 10000000
 
 namespace pathos_compiled_checker.Embed

@@ -20,6 +20,10 @@ Rust computes what logos's function of the same name does. Do not edit.
 
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 set_option maxRecDepth 8000
 
 @[expose] public section
@@ -941,7 +945,7 @@ theorem case_1_eo__24arith_5fmk_5fone_spec (n : Nat) (ih : Specs n) (s : Store) 
   store_step with CtorSpec.eo_Real.construct s e_v0 (by rw [he_v0]; exact empty_args) hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 dropping he_v0 e_v0
   pat_same a0 v0 with h_a0 h_v0 using hinv1 else hinv1 hG in EoCases.__arith_mk_one.case_1
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s1 _ hinv1 h64 as ⟨v2, s2, hinv2, h_v2⟩ growing hG carrying dropping h_a0 h_v0 hinv1 s1 v0
   replace h_v2 := Represents.rep_of_eq h_v2 (y := Eo.Term.Rational (SmtEval.native_mk_rational (1) (1))) (by simp [SmtEval.native_mk_rational])
   case_done hinv2 hG with h_v2 in EoCases.__arith_mk_one.case_1 using hn_a0
@@ -1013,7 +1017,7 @@ theorem case_1_eo__24arith_5fmk_5fzero_spec (n : Nat) (ih : Specs n) (s : Store)
   store_step with CtorSpec.eo_Real.construct s e_v0 (by rw [he_v0]; exact empty_args) hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 dropping he_v0 e_v0
   pat_same a0 v0 with h_a0 h_v0 using hinv1 else hinv1 hG in EoCases.__arith_mk_zero.case_1
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s1 _ hinv1 h64 as ⟨v2, s2, hinv2, h_v2⟩ growing hG carrying dropping h_a0 h_v0 hinv1 s1 v0
   replace h_v2 := Represents.rep_of_eq h_v2 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
   case_done hinv2 hG with h_v2 in EoCases.__arith_mk_zero.case_1 using hn_a0
@@ -1195,7 +1199,7 @@ theorem case_0_eo__24arith_5freduction_5fpred_spec (n : Nat) (ih : Specs n) (s :
   step as ⟨e_v22, he_v22⟩
   store_step with CtorSpec.eo__3c_3d.construct s19 e_v22 (by rw [he_v22]; exact empty_args) hinv19 h64 as ⟨v22, s20, hinv20, h_v22⟩ growing hG carrying h_v2 h_v19 h_v20 h_v21 dropping he_v22 hinv19 e_v22 s19
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s20 _ hinv20 h64 as ⟨v24, s21, hinv21, h_v24⟩ growing hG carrying h_v2 h_v19 h_v20 h_v21 h_v22 dropping hinv20 s20
   replace h_v24 := Represents.rep_of_eq h_v24 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
   store_step with Store.apply_rep s21 v22 v24 _ _ hinv21 h64 h_v22 h_v24 (by ns_tac) (by ns_tac) as ⟨v25, s22, hinv22, h_v25⟩ growing hG carrying h_v2 h_v19 h_v20 h_v21 dropping h_v22 h_v24 hinv21 s21 v22 v24
@@ -1233,7 +1237,7 @@ theorem case_0_eo__24arith_5freduction_5fpred_spec (n : Nat) (ih : Specs n) (s :
   store_step with Store.apply_rep s43 v40 v46 _ _ hinv43 h64 h_v40 h_v46 (by ns_tac) (by ns_tac) as ⟨v47, s44, hinv44, h_v47⟩ growing hG carrying h_v19 h_v20 h_v36 h_v37 h_v38 dropping h_v40 h_v46 hinv43 s43 v40 v46
   store_step with Store.apply_rep s44 v38 v47 _ _ hinv44 h64 h_v38 h_v47 (by ns_tac) (by ns_tac) as ⟨v48, s45, hinv45, h_v48⟩ growing hG carrying h_v19 h_v20 h_v36 h_v37 dropping h_v38 h_v47 hinv44 s44 v38 v47
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s45 _ hinv45 h64 as ⟨v50, s46, hinv46, h_v50⟩ growing hG carrying h_v19 h_v20 h_v36 h_v37 h_v48 dropping hinv45 s45
   replace h_v50 := Represents.rep_of_eq h_v50 (y := Eo.Term.Rational (SmtEval.native_mk_rational (1) (1))) (by simp [SmtEval.native_mk_rational])
   store_step with Store.apply_rep s46 v48 v50 _ _ hinv46 h64 h_v48 h_v50 (by ns_tac) (by ns_tac) as ⟨v51, s47, hinv47, h_v51⟩ growing hG carrying h_v19 h_v20 h_v36 h_v37 dropping h_v48 h_v50 hinv46 s46 v48 v50
@@ -1284,7 +1288,7 @@ theorem case_1_eo__24arith_5freduction_5fpred_spec (n : Nat) (ih : Specs n) (s :
   step as ⟨e_v17, he_v17⟩
   store_step with CtorSpec.eo__3c_3d.construct s14 e_v17 (by rw [he_v17]; exact empty_args) hinv14 h64 as ⟨v17, s15, hinv15, h_v17⟩ growing hG carrying h_v2 h_v14 h_v15 h_v16 dropping he_v17 hinv14 e_v17 s14
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s15 _ hinv15 h64 as ⟨v19, s16, hinv16, h_v19⟩ growing hG carrying h_v2 h_v14 h_v15 h_v16 h_v17 dropping hinv15 s15
   replace h_v19 := Represents.rep_of_eq h_v19 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
   store_step with Store.apply_rep s16 v17 v19 _ _ hinv16 h64 h_v17 h_v19 (by ns_tac) (by ns_tac) as ⟨v20, s17, hinv17, h_v20⟩ growing hG carrying h_v2 h_v14 h_v15 h_v16 dropping h_v17 h_v19 hinv16 s16 v17 v19
@@ -1322,7 +1326,7 @@ theorem case_1_eo__24arith_5freduction_5fpred_spec (n : Nat) (ih : Specs n) (s :
   store_step with Store.apply_rep s38 v35 v41 _ _ hinv38 h64 h_v35 h_v41 (by ns_tac) (by ns_tac) as ⟨v42, s39, hinv39, h_v42⟩ growing hG carrying h_v14 h_v15 h_v31 h_v32 h_v33 dropping h_v35 h_v41 hinv38 s38 v35 v41
   store_step with Store.apply_rep s39 v33 v42 _ _ hinv39 h64 h_v33 h_v42 (by ns_tac) (by ns_tac) as ⟨v43, s40, hinv40, h_v43⟩ growing hG carrying h_v14 h_v15 h_v31 h_v32 dropping h_v33 h_v42 hinv39 s39 v33 v42
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s40 _ hinv40 h64 as ⟨v45, s41, hinv41, h_v45⟩ growing hG carrying h_v14 h_v15 h_v31 h_v32 h_v43 dropping hinv40 s40
   replace h_v45 := Represents.rep_of_eq h_v45 (y := Eo.Term.Rational (SmtEval.native_mk_rational (1) (1))) (by simp [SmtEval.native_mk_rational])
   store_step with Store.apply_rep s41 v43 v45 _ _ hinv41 h64 h_v43 h_v45 (by ns_tac) (by ns_tac) as ⟨v46, s42, hinv42, h_v46⟩ growing hG carrying h_v14 h_v15 h_v31 h_v32 dropping h_v43 h_v45 hinv41 s41 v43 v45
@@ -1549,7 +1553,7 @@ theorem case_5_eo__24arith_5freduction_5fpred_spec (n : Nat) (ih : Specs n) (s :
   store_step with h_ite_v29 as ⟨v29, s22, hinv22, h_v29⟩ growing hG carrying h_v2 h_v5 h_v19 h_v20 h_v21 h_v22 h_v23 dropping h_ite_v29 h_v26 hinv21 s21 v26
   store_step with Store.apply_mk_rep s22 v23 v29 _ _ hinv22 h64 h_v23 h_v29 as ⟨v30, s23, hinv23, h_v30⟩ growing hG carrying h_v2 h_v5 h_v19 h_v20 h_v21 h_v22 dropping h_v23 h_v29 hinv22 s22 v23 v29
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s23 _ hinv23 h64 as ⟨v32, s24, hinv24, h_v32⟩ growing hG carrying h_v2 h_v5 h_v19 h_v20 h_v21 h_v22 h_v30 dropping hinv23 s23
   replace h_v32 := Represents.rep_of_eq h_v32 (y := Eo.Term.Rational (SmtEval.native_mk_rational (0) (1))) (by simp [SmtEval.native_mk_rational])
   store_step with Store.apply_mk_rep s24 v30 v32 _ _ hinv24 h64 h_v30 h_v32 as ⟨v33, s25, hinv25, h_v33⟩ growing hG carrying h_v2 h_v5 h_v19 h_v20 h_v21 h_v22 dropping h_v30 h_v32 hinv24 s24 v30 v32

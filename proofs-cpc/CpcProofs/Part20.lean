@@ -20,6 +20,10 @@ Rust computes what logos's function of the same name does. Do not edit.
 
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 set_option maxRecDepth 8000
 
 @[expose] public section
@@ -1813,7 +1817,7 @@ theorem case_0_eo__24eo_5fprog_5farith_5fpoly_5fnorm_5frel_spec (n : Nat) (ih : 
   step as ⟨e_v56, he_v56⟩
   store_step with Store.builtin_spec_to_q s6 e_v56 (by rw [he_v56]; rfl) h_v37 hinv6 h64 as ⟨v56, s7, hinv7, h_v56⟩ growing hG carrying h_v9 h_v11 h_v12 h_v15 h_v18 h_v33 h_v40 h_v47 h_v54 dropping h_v37 h_v51 h_v53 h_v55 he_v56 hinv6 e_v56 s6 v37 v51 v53 v55
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, num.Rational.from_integers_spec, Std.bind_ok]
-  try rw [if_neg (by simp)]
+  try rw [ite_eq_right (by simp)]
   store_step with Store.literal_rational_spec s7 _ hinv7 h64 as ⟨v58, s8, hinv8, h_v58⟩ growing hG carrying h_v9 h_v11 h_v12 h_v15 h_v18 h_v33 h_v40 h_v47 h_v54 h_v56 dropping hinv7 s7
   replace h_v58 := Represents.rep_of_eq h_v58 (y := Eo.Term.Rational (SmtEval.native_mk_rational (1) (1))) (by simp [SmtEval.native_mk_rational])
   have h_req_v83 := (show requires_3_eo__24eo_5fprog_5farith_5fpoly_5fnorm_5frel s8 v56 v58 v11 v33 v47 v12 v9 v40 v18 v15 v54 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
