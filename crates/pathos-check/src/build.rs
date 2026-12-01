@@ -189,8 +189,30 @@ impl Checker {
                         return self.mk_expr(Kind::APPLY_OPAQUE, children);
                     }
                 }
-                // other uses of `as` are not supported: the bogus AS_RETURN
-                // term built below does not type check
+                if children.len() == 2 {
+                    // (as c T), where c is a constant of type T, is c; if c
+                    // is overloaded, the most recently declared overload of
+                    // type T (cvc5/ethos#278)
+                    let (c, ty) = (children[0], children[1]);
+                    let cands = match self.app_info(c) {
+                        Some(cai) if cai.overloaded => {
+                            let name = cai.overload_name.clone();
+                            self.overloads.get(&name).cloned().unwrap_or_default()
+                        }
+                        _ => vec![c],
+                    };
+                    for &cand in cands.iter().rev() {
+                        if self.get_type(cand, None) == Some(ty) {
+                            return cand;
+                        }
+                    }
+                }
+                // Otherwise, e.g. (as f T) where f is a function whose
+                // applications have type T, the AS_RETURN term is built
+                // below; its applications are resolved once the arguments
+                // are known (mk_apply_expr). Other uses do not type check.
+                // The parser requires T to be ground, since these terms are
+                // not resolved once T is instantiated.
             }
             Kind::Node(NodeKind::As) => {
                 if children.len() == 2
@@ -208,6 +230,35 @@ impl Checker {
     /// plain n-ary `APPLY` term.
     fn mk_apply_expr(&mut self, children: &[Term]) -> Option<Term> {
         let hd = children[0];
+        if self.store.kind(hd) == Kind::AS_RETURN && self.store.num_children(hd) == 2 {
+            // ((as f T) t1 ... tn), where f is not ambiguous, is
+            // (f t1 ... tn) if that has type T (SMT-LIB 2.6 qualified
+            // identifiers, cvc5/ethos#278). If f is overloaded, T chooses
+            // the overload. Otherwise the bogus application is built below.
+            let (f, ret_type) = (self.store.child(hd, 0), self.store.child(hd, 1));
+            let mut achildren = children.to_vec();
+            achildren[0] = f;
+            match self.app_info(f) {
+                Some(fai) if fai.overloaded => {
+                    let name = fai.overload_name.clone();
+                    let ov = self.overloads.get(&name).cloned().unwrap_or_default();
+                    if let Some(ret) =
+                        self.get_overload_internal(&ov, &achildren, Some(ret_type), true)
+                    {
+                        return Some(ret);
+                    }
+                }
+                _ => {
+                    if self
+                        .get_overload_internal(&[f], &achildren, Some(ret_type), false)
+                        .is_some()
+                    {
+                        // well typed with type T: built as usual
+                        return Some(self.mk_expr(Kind::APPLY, &achildren));
+                    }
+                }
+            }
+        }
         if let Some(ai) = self.app_info(hd) {
             if let Some(kind) = ai.kind {
                 if kind == Kind::FUNCTION_TYPE {

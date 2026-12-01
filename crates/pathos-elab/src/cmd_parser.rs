@@ -85,7 +85,16 @@ impl Parser<'_> {
     /// input.
     pub fn parse_next_command(&mut self) -> Result<bool> {
         let ret = self.run_next_command();
+        // An evaluation's fatal error ends the run in Ethos, so nothing
+        // after it counts: not the command's own result, nor the plugin's
+        // events (which can evaluate too).
+        if let Some(message) = self.st.ck.take_fatal() {
+            return Err(Error::fatal(message));
+        }
         self.st.flush_plugin_events();
+        if let Some(message) = self.st.ck.take_fatal() {
+            return Err(Error::fatal(message));
+        }
         if let Some(e) = self.st.take_plugin_error() {
             return Err(e);
         }

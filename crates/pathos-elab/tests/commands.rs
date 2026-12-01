@@ -306,6 +306,166 @@ fn extracting_two_to_the_32_bits_gives_the_empty_bit_vector() {
     assert_eq!(r.result, Ok(false));
 }
 
+/// `eo::concat` of binaries whose widths add up past 2^32 - 1 ends the run
+/// (`cvc5/ethos#297`), with the message alone, as Ethos's `EO_FATAL`.
+#[test]
+fn concatenating_past_two_to_the_32_bits_is_fatal() {
+    let r = run(
+        "(declare-const a (eo::requires (eo::len (eo::concat (eo::to_bin 4294967295 0) \
+         (eo::to_bin 1 0))) 0 Bool))",
+    );
+    assert_eq!(
+        r.result,
+        Err(
+            "eo::concat of binaries whose widths add up to 4294967296, more than 4294967295"
+                .to_string()
+        )
+    );
+}
+
+/// A width of 2^32 - 1 is still a width.
+#[test]
+fn concatenating_up_to_two_to_the_32_minus_one_bits_evaluates() {
+    let r = run(
+        "(declare-const a (eo::requires (eo::len (eo::concat (eo::to_bin 4294967294 0) \
+         (eo::to_bin 1 0))) 4294967295 Bool))",
+    );
+    assert_eq!(r.result, Ok(false));
+}
+
+/// Ethos stops at the fatal error: the warning that building the rest of
+/// the term gives, and the command's own outcome, do not happen.
+#[test]
+fn nothing_after_a_fatal_error_counts() {
+    let r = run(
+        "(define a () (eo::not (eo::concat (eo::to_bin 4294967295 0) (eo::to_bin 2 0)) true))
+(define b () (eo::not true false))",
+    );
+    assert_eq!(
+        r.result,
+        Err(
+            "eo::concat of binaries whose widths add up to 4294967297, more than 4294967295"
+                .to_string()
+        )
+    );
+    assert!(r.warnings.is_empty(), "{:?}", r.warnings);
+}
+
+/// The fatal error of an `eo::concat` reached through a program's body and
+/// an `eo::requires` (its arguments known only once the program is
+/// applied), and of one in a branch an `eo::ite` drops: Ethos evaluates
+/// both and stops there.
+#[test]
+fn a_fatal_error_in_a_program_or_a_dropped_branch() {
+    let msg = "eo::concat of binaries whose widths add up to 4294967296, more than 4294967295";
+    let r = run("(program p ((x Bool)) :signature (Bool) Bool
+  (((p x) (eo::requires (eo::len (eo::concat (eo::to_bin 4294967295 x) (eo::to_bin 1 0))) 0 x))))
+(define d () (p 0))");
+    assert_eq!(r.result, Err(msg.to_string()));
+    let r = run(
+        "(define d () (eo::ite false (eo::concat (eo::to_bin 4294967295 0) (eo::to_bin 1 0)) true))",
+    );
+    assert_eq!(r.result, Err(msg.to_string()));
+}
+
+/// The first fatal error is the one reported.
+#[test]
+fn the_first_fatal_error_wins() {
+    let r = run(
+        "(define d () (eo::concat (eo::concat (eo::to_bin 4294967295 0) (eo::to_bin 1 0)) \
+         (eo::concat (eo::to_bin 4294967295 0) (eo::to_bin 2 0))))",
+    );
+    assert_eq!(
+        r.result,
+        Err(
+            "eo::concat of binaries whose widths add up to 4294967296, more than 4294967295"
+                .to_string()
+        )
+    );
+}
+
+const AS_DECLS: &str = "(declare-const Int Type)
+(declare-consts <numeral> Int)
+";
+
+/// `(as c T)` and `((as f T) t)` on a symbol that is not ambiguous are `c`
+/// and `(f t)` when those have type `T` (`cvc5/ethos#278`); among overloads
+/// of that type, the most recently declared.
+#[test]
+fn as_on_a_symbol_that_is_not_ambiguous_takes_the_latest_overload() {
+    let order = |req: &str| {
+        format!(
+            "{AS_DECLS}(declare-const c Int)
+(define c1 () c)
+(declare-const f (-> Int Int))
+(define f1 () f)
+(declare-const c Int)
+(declare-const f (-> Int Int))
+(declare-rule r ((a Int) (b Int)) :args (a b) :requires (((eo::is_eq a b) {req})) :conclusion true)
+(step s1 true :rule r :args ((as c Int) c1))
+(step s2 true :rule r :args (((as f Int) 1) (f1 1)))"
+        )
+    };
+    assert_eq!(run(&order("false")).result, Ok(false));
+    assert_eq!(
+        run(&order("true")).result,
+        Err("Error: t.eo:10.43: A step of rule r failed to check.\n\
+             Evaluation failed: (eo::requires false true true)\n\n"
+            .to_string())
+    );
+    // of the overloads, the one whose application has the type
+    let r = run(&format!(
+        "{AS_DECLS}(declare-const f (-> Int Int))
+(declare-const f (-> Int Bool))
+(define x () ((as f Int) 1) :type Int)
+(define y () ((as f Bool) 1) :type Bool)"
+    ));
+    assert_eq!(r.result, Ok(false));
+}
+
+/// Where no overload has the type, the bogus `as` term is built, which does
+/// not type check: the symbol is not tried as if it had one declaration.
+#[test]
+fn as_with_a_type_no_overload_has_does_not_type_check() {
+    let r = run(&format!(
+        "{AS_DECLS}(declare-const f (-> Int Int))
+(declare-const f (-> Int Bool))
+(define x () ((as f Int) 1 2) :type Int)"
+    ));
+    assert_eq!(
+        r.result,
+        Err("Error: t.eo:5.37: Type checking failed:\n\
+             Expression: (_ (_ (as f Int) 1) 2)\n\
+             Message: Encountered bad type for as\n\n"
+            .to_string())
+    );
+}
+
+/// `as` on a symbol that is not ambiguous needs a ground type where the
+/// term stays an `as` term, inside an application; where it resolves to
+/// the symbol at once, nothing is checked.
+#[test]
+fn as_on_a_symbol_that_is_not_ambiguous_needs_a_ground_type() {
+    let r = run(&format!(
+        "{AS_DECLS}(declare-const f (-> Int Int))
+(program mk ((T Type) (x Int))
+  :signature (Type Int) T
+  (((mk T x) ((as f T) x))))"
+    ));
+    assert_eq!(
+        r.result,
+        Err(
+            "Error: t.eo:6.22: Expected a ground type for as on a symbol that is not \
+             ambiguous\n"
+                .to_string()
+        )
+    );
+    let r = run("(program p ((T Type) (x T))
+  :signature (T) T
+  (((p x) (as x T))))");
+    assert_eq!(r.result, Ok(false));
+}
+
 /// The value of an option is optional.
 #[test]
 fn an_option_without_a_value() {

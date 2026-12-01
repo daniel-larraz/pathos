@@ -599,7 +599,13 @@ impl Checker {
         // values.
         if args.iter().all(|&a| self.store.kind(a).is_literal()) {
             let lits: Vec<&Lit> = args.iter().filter_map(|&a| self.store.lit(a)).collect();
-            let eval = Lit::evaluate(k, &lits)?;
+            let eval = match Lit::try_evaluate(k, &lits) {
+                Ok(eval) => eval?,
+                Err(message) => {
+                    self.set_fatal(message);
+                    return None;
+                }
+            };
             return Some(self.store.mk_lit(eval));
         }
         if !k.is_list_op() {

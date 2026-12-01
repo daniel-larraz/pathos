@@ -146,6 +146,11 @@ pub struct Checker {
     pub(crate) list_cons: Term,
     pub(crate) proof_type: Term,
     pub(crate) neg_one: Option<Term>,
+    /// The error that ended the run in Ethos (an `EO_FATAL` in its
+    /// evaluator), once an evaluation hit one. Evaluation cannot fail, so
+    /// it records the error here and leaves the term unevaluated; the
+    /// parser reports it after the command ([`Checker::take_fatal`]).
+    pub(crate) fatal: Option<String>,
 }
 
 impl Checker {
@@ -185,14 +190,30 @@ impl Checker {
             list_cons,
             proof_type,
             neg_one: None,
+            fatal: None,
         };
         ck.mark_constructor_kind(list_cons, Attr::RightAssocNil, Some(list_nil));
         ck
     }
 
     /// Reports a warning: a line Ethos writes to stderr without stopping.
+    /// None once an evaluation has hit a fatal error, after which Ethos
+    /// writes nothing more.
     pub fn warn(&mut self, msg: &str) {
-        (self.warnings)(msg);
+        if self.fatal.is_none() {
+            (self.warnings)(msg);
+        }
+    }
+
+    /// Records the first fatal error of an evaluation.
+    pub(crate) fn set_fatal(&mut self, message: String) {
+        self.fatal.get_or_insert(message);
+    }
+
+    /// The fatal error an evaluation hit, if any: the run ends with it,
+    /// whatever the command did after it.
+    pub fn take_fatal(&mut self) -> Option<String> {
+        self.fatal.take()
     }
 
     // ---------------------------------------------------------- constants

@@ -186,6 +186,16 @@ impl Parser<'_> {
                     {
                         return Err(self.lex.parse_error("Expected two arguments to eo::var"));
                     }
+                    // (as t T), where t is not ambiguous, is resolved when it
+                    // is built, so T must be ground (cvc5/ethos#278)
+                    if self.st.ck.store.kind(app) == Kind::AS_RETURN
+                        && self.st.ck.store.num_children(app) == 2
+                        && !self.st.ck.store.is_ground(self.st.ck.store.child(app, 1))
+                    {
+                        return Err(self.lex.parse_error(
+                            "Expected a ground type for as on a symbol that is not ambiguous",
+                        ));
+                    }
                     ret = Some(app);
                     for _ in 0..sf.nscopes {
                         self.st.pop_scope()?;

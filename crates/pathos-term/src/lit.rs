@@ -89,9 +89,73 @@ impl Lit {
         }
     }
 
+    /// [`Lit::evaluate`], or `Err` with the message of the error that ends
+    /// the run in Ethos (`EO_FATAL` in `Literal::evaluate`): `eo::concat` of
+    /// binaries or strings past `2^32 - 1` bits or characters, and
+    /// `eo::extract` of a string longer than that (`cvc5/ethos#296`, `#297`).
+    pub fn try_evaluate(op: EvalOp, args: &[&Lit]) -> Result<Option<Lit>, String> {
+        match Lit::past_limit(op, args) {
+            Some(message) => Err(message),
+            None => Ok(Lit::evaluate(op, args)),
+        }
+    }
+
+    /// The fatal error of [`Lit::try_evaluate`], checked where Ethos checks
+    /// it: for `eo::concat`, once all arguments are of the first one's kind;
+    /// for `eo::extract`, once both indices are integers, whatever they are.
+    fn past_limit(op: EvalOp, args: &[&Lit]) -> Option<String> {
+        const MAX: u64 = u32::MAX as u64;
+        let first = *args.first()?;
+        match op {
+            EvalOp::Concat => {
+                if args.iter().any(|a| a.kind() != first.kind()) {
+                    return None;
+                }
+                match first {
+                    Lit::Hex(_) | Lit::Binary(_) => {
+                        let width: u64 = args
+                            .iter()
+                            .map(|a| a.as_bv().map_or(0, |b| u64::from(b.size())))
+                            .sum();
+                        (width > MAX).then(|| {
+                            format!(
+                                "eo::concat of binaries whose widths add up to {width}, more than {MAX}"
+                            )
+                        })
+                    }
+                    Lit::String(_) => {
+                        let length: u64 = args
+                            .iter()
+                            .map(|a| a.as_str().map_or(0, |s| s.len() as u64))
+                            .sum();
+                        (length > MAX).then(|| {
+                            format!(
+                                "eo::concat of strings whose lengths add up to {length}, more than {MAX}"
+                            )
+                        })
+                    }
+                    _ => None,
+                }
+            }
+            EvalOp::Extract => {
+                args.get(1)?.as_int()?;
+                args.get(2)?.as_int()?;
+                match first {
+                    Lit::String(s) if s.len() as u64 > MAX => Some(format!(
+                        "eo::extract of a string longer than {MAX} characters"
+                    )),
+                    _ => None,
+                }
+            }
+            _ => None,
+        }
+    }
+
     /// Applies `op` to literal arguments. Returns `None` when the operator
     /// does not evaluate on them. The caller has checked the arity, and
-    /// handles `eo::is_eq`, `eo::ite` and `eo::requires` itself.
+    /// handles `eo::is_eq`, `eo::ite` and `eo::requires` itself. The
+    /// checker calls [`Lit::try_evaluate`], which also gives Ethos's fatal
+    /// errors.
     pub fn evaluate(op: EvalOp, args: &[&Lit]) -> Option<Lit> {
         let first = *args.first()?;
         // Most operators need all arguments to be of one kind.
@@ -511,6 +575,29 @@ mod tests {
         assert_eq!(
             Lit::evaluate(EvalOp::Pow, &[&num("2"), &num("10")]),
             Some(num("1024"))
+        );
+    }
+
+    #[test]
+    fn concat_past_the_widest_binary_is_fatal() {
+        let wide = |w: u32| Lit::Binary(BitVec::zero(w));
+        assert_eq!(
+            Lit::try_evaluate(EvalOp::Concat, &[&wide(u32::MAX - 1), &wide(1)])
+                .map(|l| l.map(|l| l.as_bv().map(BitVec::size))),
+            Ok(Some(Some(u32::MAX)))
+        );
+        assert_eq!(
+            Lit::try_evaluate(EvalOp::Concat, &[&wide(u32::MAX), &wide(u32::MAX)]),
+            Err(
+                "eo::concat of binaries whose widths add up to 8589934590, more than 4294967295"
+                    .to_string()
+            )
+        );
+        // of two kinds, the operator does not evaluate, and is no error
+        let hex = Lit::Hex(BitVec::zero(u32::MAX));
+        assert_eq!(
+            Lit::try_evaluate(EvalOp::Concat, &[&hex, &wide(1)]),
+            Ok(None)
         );
     }
 
