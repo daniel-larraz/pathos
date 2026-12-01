@@ -39,6 +39,11 @@ fn run(name: &str, input: &str) -> (Output, Duration) {
 
 const BOUND: Duration = Duration::from_secs(10);
 
+/// The text of an output stream, with Windows's line ends as `\n`.
+fn text(bytes: &[u8]) -> String {
+    String::from_utf8_lossy(bytes).replace("\r\n", "\n")
+}
+
 /// tests/concat-width-max.eo of Ethos: a width of 2^32 - 1 is still one.
 #[test]
 fn concatenating_to_the_widest_binary_is_cheap() {
@@ -47,8 +52,8 @@ fn concatenating_to_the_widest_binary_is_cheap() {
         "(declare-const a (eo::requires (eo::len (eo::concat (eo::to_bin 4294967294 0) \
          (eo::to_bin 1 0))) 4294967295 Bool))\n",
     );
-    assert_eq!(String::from_utf8_lossy(&out.stdout), "correct\n");
-    assert_eq!(String::from_utf8_lossy(&out.stderr), "");
+    assert_eq!(text(&out.stdout), "correct\n");
+    assert_eq!(text(&out.stderr), "");
     assert!(out.status.success());
     assert!(elapsed < BOUND, "{elapsed:?}");
 }
@@ -64,7 +69,7 @@ fn concatenating_past_the_widest_binary_fails_cheaply() {
          (eo::to_bin 1 0))) 0 Bool))\n",
     );
     assert_eq!(
-        String::from_utf8_lossy(&out.stderr),
+        text(&out.stderr),
         "eo::concat of binaries whose widths add up to 4294967296, more than 4294967295\n"
     );
     assert_eq!(out.status.code(), Some(1));
