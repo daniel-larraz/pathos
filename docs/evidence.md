@@ -5,11 +5,14 @@ checker in Rust: the `ethos` binary as `pathos-eo`, and `ethos-eoc` with its
 seven compiler stages as `pathos-eoc`. It is meant to replace the C++ if two
 things hold: it is memory safe, and it does what Ethos does. This page says
 what backs each claim and how to check it. The reference is Ethos
-`bde41a79` (cvc5/ethos `main`, 2026-11-23), built in release mode. Its
-checker (`src/`) is that of `e51f527c`, the reference before it; what
-changed since are the compiler stages (#282, #286, #289), which
-`pathos-eoc` mirrors, and `rust-meta` (#280, #287), which pathos does not
-reimplement. The gate figures at `bde41a79` are below the table. The other
+`8d0e4872` (cvc5/ethos `main`, 2026-11-30), built in release mode. The gate
+figures below the table were measured at `bde41a79` (2026-11-23); its
+checker (`src/`) is that of `e51f527c`, and what changed from there to
+`bde41a79` are the compiler stages (#282, #286, #289), which `pathos-eoc`
+mirrors, and `rust-meta` (#280, #287), which pathos does not reimplement.
+From `bde41a79` to `8d0e4872` the checker changed in five places, which
+pathos follows (`docs/ethos-differences.md`): #284, #292, #296, #297 and
+#278. The other
 figures on this page were
 measured against `9217112f`, four commits earlier, unless a section says
 otherwise; those commits fix the bugs pathos used to reproduce, change

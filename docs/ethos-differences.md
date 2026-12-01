@@ -5,8 +5,11 @@ pathos reproduces, because pathos must behave exactly like the reference
 (see [brief.md](brief.md)). The second is where pathos does not behave like
 Ethos.
 
-The reference is Ethos `bde41a79` (cvc5/ethos main, 2026-11-23), whose
-checker (`src/`) is that of `e51f527c`, the reference before it. "Probed"
+The reference is Ethos `8d0e4872` (cvc5/ethos main, 2026-11-30). Its
+checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
+configurable maximum code point), #292 (`define-fun` in reference files),
+#296 and #297 (`eo::concat` and `eo::extract` past `2^32 - 1` characters or
+bits are errors) and #278 (`as` on symbols that are not ambiguous). "Probed"
 means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 
@@ -40,6 +43,12 @@ pathos follows in a milestone of its own.
 
 - pathos does not print the `Fatal failure within <function> at <file>`
   line, does not abort, and exits with status 1 on any error.
+- Where Ethos's evaluator stops the run (`EO_FATAL`: `eo::concat` and
+  `eo::extract` past `2^32 - 1` characters or bits, #296 and #297), pathos
+  leaves the term unevaluated and finishes the command, then reports the
+  first such error in place of the command's outcome. Nothing it would
+  write in between is written: warnings stop at the error, and the
+  plugin's events of that command are dropped.
 - pathos reads each input file into memory before lexing it.
 
 ### Inputs on which Ethos has undefined behaviour or crashes
