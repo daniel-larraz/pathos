@@ -83,12 +83,12 @@ theorem Store.destruct_boolean_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.
       step with Store.raw_bool_spec s b hinv h64 as ⟨r, s1, hinv1, hg1, hr⟩
       cases r with
       | Err e =>
-        simp [core.result.Result.Insts.CoreOpsTry.branch,
+        simp [
           core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
           core.convert.FromSame.from]
         exact ⟨hinv1, hg1⟩
       | Ok f =>
-        simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, lift,
+        simp only [Std.bind_ok,
           WP.dspec_ok, WP.uncurry'_pair]
         exact ⟨hinv1, hg1, f, b, rfl, rfl, hr⟩
     all_goals
@@ -108,11 +108,7 @@ theorem Store.destruct_boolean_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.
     exact ⟨hinv, Store.Grows.refl s, none_ok (fun b h => by cases h)⟩
   | _ =>
     rename_i hd
-    first
-      | (simp only [hd, WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
-         exact ⟨hinv, Store.Grows.refl s, none_ok (fun b h => by cases h)⟩)
-      | (rename_i _ hd'
-         simp only [hd', WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
-         exact ⟨hinv, Store.Grows.refl s, none_ok (fun b h => by cases h)⟩)
+    simp only [hd, WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
+    exact ⟨hinv, Store.Grows.refl s, none_ok (fun b h => by cases h)⟩
 
 end pathos_compiled_checker

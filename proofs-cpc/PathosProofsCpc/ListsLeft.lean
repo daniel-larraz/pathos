@@ -101,7 +101,7 @@ theorem get_nil_rec_left {xf : Eo.Term} (hL : LeftOp xf) (y : Eo.Term) :
        rw [ih]; exact requires_of_stuck _ _)
   · exact get_nil_rec_not_nil hL.ne_stuck (fun a b h => he ⟨a, b, h⟩) (is_list_nil_left hL _)
 termination_by sizeOf y
-decreasing_by all_goals (simp_wf; subst_vars; simp only [Eo.Term.Apply.sizeOf_spec]; omega)
+decreasing_by (subst_vars; simp only [Eo.Term.Apply.sizeOf_spec]; omega)
 
 /-- `eo::list_meq` of one is stuck. -/
 theorem list_meq_left {xf : Eo.Term} (hL : LeftOp xf) (y z : Eo.Term) :

@@ -125,7 +125,7 @@ theorem Store.native_spec_zleq (s : Store) (args : Slice Term) {a b : Term} {x y
     core.cmp.PartialOrd.le.default, core.cmp.PartialOrd.le_body,
     num.Integer.partial_cmp_spec, num.Integer.toInt_ofInt]
   convert Store.native_bool_spec s (Eunoia.native_zleq x y) hinv h64 using 3
-  simp [Eunoia.native_zleq, compare_lt_iff_lt, compare_eq_iff_eq, le_iff_lt_or_eq]
+  simp [Eunoia.native_zleq, compare_lt_iff_lt, le_iff_lt_or_eq]
 
 /-! ## Arithmetic -/
 
@@ -203,7 +203,7 @@ theorem Store.native_spec_int_pow2 (s : Store) (args : Slice Term) {a : Term} {x
       · rw [h] at hsv; omega
     simp only [this, ite_false, num.Integer.fits_u32_spec, num.Integer.toInt_ofInt]
     by_cases hf : 0 ≤ x ∧ x < 2 ^ 32
-    · simp only [hf, decide_true, ite_true, num.Integer.from_u32_spec, Std.bind_ok]
+    · simp only [hf, num.Integer.from_u32_spec, Std.bind_ok]
       obtain ⟨u, hu, huv⟩ := num.Integer.to_u32_spec (num.Integer.ofInt x)
       rw [num.Integer.toInt_ofInt] at huv
       rw [hu]
@@ -332,7 +332,7 @@ theorem Store.native_spec_nateq (s : Store) (args : Slice Term) {a b : Term} {x 
 /-- `nat.to_int` gives its argument's handle: a natural and an integer are
 stored alike (`encNat`, `encInt`). -/
 theorem Store.native_spec_nat_to_int (s : Store) (args : Slice Term) {a : Term} {x : Nat}
-    (hargs : args.val = [a]) (ha : Represents.rep s a x) (hinv : s.Inv) (h64 : Platform64) :
+    (hargs : args.val = [a]) (ha : Represents.rep s a x) (hinv : s.Inv) (_h64 : Platform64) :
     native.Store.native_op s native.NativeOp.NatToInt args ⦃ r s' =>
       s'.Inv ∧ s.Grows s' ∧
       match r with
@@ -410,7 +410,7 @@ theorem Store.native_spec_mk_rational (s : Store) (args : Slice Term) {a b : Ter
     num.Integer.toInt_ofInt]
   by_cases hy : y = 0
   · simp [hy, WP.dspec_ok, Store.Grows.refl, hinv]
-  · simp only [hy, if_false]
+  · simp only [hy, ite_false]
     simp only [Eunoia.native_mk_rational]
     convert Store.raw_rat_spec s ((x : ℚ) / y) hinv h64 using 0
 

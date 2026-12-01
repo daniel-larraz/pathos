@@ -85,11 +85,11 @@ theorem list_step_spec (s : Store) (hinv : s.Inv) {fh lh : Term} {xf xl : Eo.Ter
   rcases Store.Rep.unapply hl with ⟨g, b, xg, xb, rfl, hg, hb, hu⟩ | ⟨hne, hu⟩
   · simp only [hu, Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch]
     rcases Store.Rep.unapply hg with ⟨hd, a, xh, xa, rfl, hh, ha, hu2⟩ | ⟨hne2, hu2⟩
-    · simp [hu2, core.result.Result.Insts.CoreOpsTry.branch, term_ne]
+    · simp [hu2, term_ne]
       have hiff := Represents.eq_iff hinv hf hh
       by_cases hfh : fh = hd
       · have hx : xf = xh := hiff.mp hfh
-        simp only [hfh, decide_true, Bool.not_true, Bool.false_eq_true, ite_false, lift,
+        simp only [hfh, lift,
           Std.bind_ok]
         have hblt := (Store.unapply_lt hinv hu).2
         split_ifs <;> simp [hx, ha, hb, hblt]
@@ -97,7 +97,7 @@ theorem list_step_spec (s : Store) (hinv : s.Inv) {fh lh : Term} {xf xl : Eo.Ter
         have hv : ¬ ((fh.val : Nat) = (hd.val : Nat)) := fun h => hfh (UScalar.eq_of_val_eq h)
         simp [hv]
         exact hx
-    · simp [hu2, core.result.Result.Insts.CoreOpsTry.branch]
+    · simp [hu2]
       intro xa h
       exact hne2 _ _ h
   · simp only [hu, Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch, WP.spec_ok]
@@ -288,8 +288,7 @@ theorem list_cons_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) {fh eh th :
       core.convert.FromSame.from]
     exact ⟨hinv1, hg1⟩
   | Ok g =>
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, Bool.false_eq_true,
-      ite_false]
+    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
     apply WP.dspec_mono (Store.apply_rep s1 g th _ xt hinv1 h64 hr (Represents.grows ht hg1)
       (by intro h; cases h) hnt)
     rintro ⟨r2, s2⟩ ⟨hinv2, hg2, hr2⟩
@@ -506,7 +505,7 @@ theorem append_terms_loop_spec (src : Slice Term) :
       have hd : src.val.drop i.val = src.val[i.val] :: src.val.drop (i.val + 1) :=
         List.drop_eq_getElem_cons hlt''
       rw [hr, hdst1, hi2v, List.append_assoc, hd, ht]
-      simp [Slice.getElem!_Nat_eq, getElem!_eq _ _ hlt'']
+      simp []
     · rename_i hge
       simp only [WP.dspec_ok]
       have : src.val.drop i.val = [] := List.drop_eq_nil_of_le (by scalar_tac)
@@ -646,7 +645,7 @@ theorem Store.builtin_spec_cons (n : Nat) (hnil : IsListNilSpec n) (s : Store)
         rw [is_left_assoc_false s1 (Represents.grows ha hg1) hleft]
         simp only [Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch]
         have hlenE : (Slice.len (alloc.vec.Vec.deref elems2)).val = (xe :: ys).length := by
-          have := hys'.length_eq; simp [Slice.len, Slice.length] at this ⊢; omega
+          have := hys'.length_eq; simp [Slice.len] at this ⊢; omega
         apply WP.dspec_mono (list_build_loop_spec s1 h64 (alloc.vec.Vec.deref elems2) (xe :: ys)
           hys' hxf hny hxr s1 rest (Slice.len (alloc.vec.Vec.deref elems2)) hinv1
           (Store.Grows.refl s1) (Represents.grows ha hg1) (by omega)

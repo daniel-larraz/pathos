@@ -114,7 +114,7 @@ theorem Store.cache_program_spec (s : Store) (hinv : s.Inv) (program : cache.Pro
     (args : Slice Term) (result : Term)
     (hnew : ∀ key : alloc.vec.Vec Term, key.val = args.val →
       EntryOK s.nodes.val { program, args := key, result }) :
-    Store.cache_program s program args result ⦃ r s' =>
+    Store.cache_program s program args result ⦃ _r s' =>
       s'.Inv ∧ s.Grows s' ∧ s'.nodes = s.nodes ⦄div := by
   unfold Store.cache_program
   generalize 0#usize = i
@@ -247,7 +247,7 @@ theorem cache.Caches.type_insert_spec (c : cache.Caches) (k : cache.TypeCacheKin
   unfold cache.Caches.type_insert
   split
   · simp only [lift, Std.bind_ok, alloc.vec.Vec.deref_mut, core.slice.Slice.get_mut,
-      core.slice.index.SliceIndexUsizeSlice, core.slice.index.Usize.get_mut]
+      core.slice.index.Usize.get_mut]
     have hi : ((UScalar.cast UScalarTy.Usize t : Std.Usize) : Nat) = (t.val : Nat) := by simp
     generalize hio : (UScalar.cast UScalarTy.Usize t : Std.Usize) = i at hi ⊢
     have hval : c.types.slice.val = c.types.val := rfl
@@ -346,7 +346,7 @@ terms are untouched and the invariant holds. -/
 theorem Store.cache_type_spec (s : Store) (hinv : s.Inv) (h64 : Platform64)
     (k : cache.TypeCacheKind) (t result : Term)
     (hnew : ProgramSem s.nodes.val (typeSemId k) [t] result) :
-    Store.cache_type s k t result ⦃ r s' =>
+    Store.cache_type s k t result ⦃ _r s' =>
       s'.Inv ∧ s.Grows s' ∧ s'.nodes = s.nodes ⦄div := by
   unfold Store.cache_type
   rw [Store.view_eq]
@@ -369,7 +369,7 @@ theorem Store.cache_type_spec (s : Store) (hinv : s.Inv) (h64 : Platform64)
         ⟨hterms.1, hterms.2, hterms.3⟩, ⟨by rw [hcp]; exact c1, by rw [hcp]; exact c2, hct, hcc⟩,
         hjumps⟩,
         ⟨List.prefix_refl _, rfl, rfl, le_refl _⟩, trivial⟩
-    · simp [hv2, core.result.Result.Insts.CoreOpsTry.branch,
+    · simp [hv2,
         core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
       exact ⟨hinv, Store.Grows.refl s⟩
   · simp [hv, core.result.Result.Insts.CoreOpsTry.branch,

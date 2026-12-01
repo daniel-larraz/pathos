@@ -394,7 +394,7 @@ theorem foldl_firstOccStep {α : Type} [DecidableEq α] :
     rw [List.foldl_cons, foldl_firstOccStep l]
     by_cases hx : x ∈ acc
     · simp only [firstOccStep, hx, ite_true, setofL, List.filter_cons, List.filter_filter]
-      simp [hx]
+      simp []
       congr 1
       funext y
       by_cases hy : y ∈ acc
@@ -402,7 +402,7 @@ theorem foldl_firstOccStep {α : Type} [DecidableEq α] :
       · have : y ≠ x := fun e => hy (e ▸ hx)
         simp [hy, this]
     · simp only [firstOccStep, hx, ite_false, setofL, List.filter_cons, List.filter_filter]
-      simp [hx]
+      simp []
 
 theorem firstOcc_eq_setofL {α : Type} [DecidableEq α] (l : List α) :
     firstOcc l = setofL l := by
@@ -454,7 +454,7 @@ theorem first_occurrences_loop_spec (xs : Slice Term) (hxs : xs.length < 2 ^ 32)
     simp only
     split
     · rename_i hlt
-      have hlt' : i.val < xs.val.length := by simp [Slice.len, Slice.length] at hlt ⊢; scalar_tac
+      have hlt' : i.val < xs.val.length := by simp [Slice.len] at hlt ⊢; scalar_tac
       have htake : xs.val.take (i.val + 1) = xs.val.take i.val ++ [xs.val[i.val]] :=
         List.take_succ_eq_append_getElem hlt'
       have hle1 : i.val + 1 ≤ xs.length := by simp only [Slice.length] at hi ⊢; omega
@@ -464,7 +464,7 @@ theorem first_occurrences_loop_spec (xs : Slice Term) (hxs : xs.length < 2 ^ 32)
       step with entry_spec seen hTC t as ⟨o, ho⟩
       cases o with
       | none =>
-        simp only [Option.isNone_none, ite_true, Std.bind_ok]
+        simp only [Option.isNone_none, ite_true]
         have h32 : (2 : Nat) ^ 32 = 4294967296 := by norm_num
         step with add_spec seen hTC t (by simp only [Slice.length] at hxs; omega)
           (by intro c hc; simp at hc; rw [hc.2]; omega) h64 as ⟨seen2, _, hnew, _⟩
@@ -489,7 +489,7 @@ theorem first_occurrences_loop_spec (xs : Slice Term) (hxs : xs.length < 2 ^ 32)
         simp [firstOccStep, hmem]
     · rename_i hge
       simp only [WP.dspec_ok]
-      have : xs.val.length ≤ i.val := by simp [Slice.len, Slice.length] at hge ⊢; scalar_tac
+      have : xs.val.length ≤ i.val := by simp [Slice.len] at hge ⊢; scalar_tac
       rw [hout, List.take_of_length_le this]
 
 theorem first_occurrences_spec (xs : Slice Term) (hxs : xs.length < 2 ^ 32) (h64 : Platform64) :
@@ -631,7 +631,7 @@ theorem multiset_loop_spec (ys : Slice Term) (hys : ys.length < 2 ^ 32) (h64 : P
     simp only
     split
     · rename_i hlt
-      have hlt' : i.val < ys.val.length := by simp [Slice.len, Slice.length] at hlt ⊢; scalar_tac
+      have hlt' : i.val < ys.val.length := by simp [Slice.len] at hlt ⊢; scalar_tac
       have htake : ys.val.take (i.val + 1) = ys.val.take i.val ++ [ys.val[i.val]] :=
         List.take_succ_eq_append_getElem hlt'
       step as ⟨t, ht⟩
@@ -641,7 +641,7 @@ theorem multiset_loop_spec (ys : Slice Term) (hys : ys.length < 2 ^ 32) (h64 : P
       rw [hi2, htake, ← ht]; exact hc1
     · rename_i hge
       simp only [WP.dspec_ok]
-      have : ys.val.length ≤ i.val := by simp [Slice.len, Slice.length] at hge ⊢; scalar_tac
+      have : ys.val.length ≤ i.val := by simp [Slice.len] at hge ⊢; scalar_tac
       rw [List.take_of_length_le this] at hms; exact hms
 
 theorem multiset_spec (ys : Slice Term) (hys : ys.length < 2 ^ 32) (h64 : Platform64) :
@@ -722,7 +722,7 @@ theorem multiset_select_loop_spec (xs : Slice Term) (paired : Bool) (R0 : List T
     simp only
     split
     · rename_i hlt
-      have hlt' : i.val < xs.val.length := by simp [Slice.len, Slice.length] at hlt ⊢; scalar_tac
+      have hlt' : i.val < xs.val.length := by simp [Slice.len] at hlt ⊢; scalar_tac
       have hdrop : xs.val.drop i.val = xs.val[i.val] :: xs.val.drop (i.val + 1) :=
         List.drop_eq_getElem_cons hlt'
       step as ⟨t, ht⟩
@@ -745,7 +745,7 @@ theorem multiset_select_loop_spec (xs : Slice Term) (paired : Bool) (R0 : List T
         simp [selectL, heq]
     · rename_i hge
       simp only [WP.dspec_ok]
-      have : xs.val.length ≤ i.val := by simp [Slice.len, Slice.length] at hge ⊢; scalar_tac
+      have : xs.val.length ≤ i.val := by simp [Slice.len] at hge ⊢; scalar_tac
       rw [← hinv, List.drop_of_length_le this]
       simp [selectL]
 
@@ -864,7 +864,7 @@ theorem multiset_inclusion_loop_spec (xs : Slice Term) (ys : List Term) :
     simp only
     split
     · rename_i hlt
-      have hlt' : i.val < xs.val.length := by simp [Slice.len, Slice.length] at hlt ⊢; scalar_tac
+      have hlt' : i.val < xs.val.length := by simp [Slice.len] at hlt ⊢; scalar_tac
       have htake : xs.val.take (i.val + 1) = xs.val.take i.val ++ [xs.val[i.val]] :=
         List.take_succ_eq_append_getElem hlt'
       have hea : eraseAll ys (xs.val.take (i.val + 1)) =
@@ -886,7 +886,7 @@ theorem multiset_inclusion_loop_spec (xs : Slice Term) (ys : List Term) :
           symm; rw [decide_eq_true_iff]; exact ⟨t, by simp, htys⟩
       | some pl =>
         obtain ⟨hp, hpt⟩ := ho
-        simp only [Std.bind_ok]
+        simp only []
         step with remove_one_spec tc hTC pl hp as ⟨tc2, _, hTC2⟩
         step as ⟨i2, hi2⟩
         apply ih tc2 foreign i2 (by scalar_tac)
@@ -900,7 +900,7 @@ theorem multiset_inclusion_loop_spec (xs : Slice Term) (ys : List Term) :
           simp [htys]
     · rename_i hge
       simp only [WP.dspec_ok]
-      have : xs.val.length ≤ i.val := by simp [Slice.len, Slice.length] at hge ⊢; scalar_tac
+      have : xs.val.length ≤ i.val := by simp [Slice.len] at hge ⊢; scalar_tac
       rw [List.take_of_length_le this] at hinc hfor
       exact ⟨hinc, hfor⟩
 
@@ -964,7 +964,7 @@ theorem minclL_iff {α : Type} [DecidableEq α] :
       · subst htx
         have h0 : 0 < A.count x := List.count_pos_iff.mpr hx
         rw [List.count_cons_self]; simp at this; omega
-      · rw [List.count_cons]; simp [htx, Ne.symm htx] at this ⊢; omega
+      · rw [List.count_cons]; simp [htx] at this ⊢; omega
     · intro h
       have hx : x ∈ A := by
         have := h x; rw [List.count_cons_self] at this
@@ -974,7 +974,7 @@ theorem minclL_iff {α : Type} [DecidableEq α] :
       rw [List.count_erase, List.count_cons] at *
       by_cases htx : x = t
       · subst htx; simp at *; omega
-      · simp [htx, Ne.symm htx] at *; omega
+      · simp [htx] at *; omega
 
 theorem count_eraseAll {α : Type} [BEq α] [LawfulBEq α] (t : α) :
     ∀ (B A : List α), (eraseAllG B A).count t = B.count t - A.count t
@@ -985,7 +985,7 @@ theorem count_eraseAll {α : Type} [BEq α] [LawfulBEq α] (t : α) :
       count_eraseAll t (B.erase x) A, List.count_erase, List.count_cons]
     by_cases htx : x = t
     · subst htx; simp; omega
-    · simp [htx, Ne.symm htx]
+    · simp [htx]
 
 theorem eraseAll_nil_iff {α : Type} [BEq α] [LawfulBEq α] (B A : List α) :
     eraseAllG B A = [] ↔ ∀ t, B.count t ≤ A.count t := by

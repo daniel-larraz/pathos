@@ -230,7 +230,7 @@ theorem fold_bv_add (args : Slice lit.Lit) (c1 c2 : bitvec.BitVec)
     subst hk
     step as ⟨k2, hk2⟩
     have hk3 : ¬ (k2.val ≤ 1) := by scalar_tac
-    simp [hk3, num.Integer.toInt_ofInt, lit.Lit.bitvec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq,
+    simp [num.Integer.toInt_ofInt, lit.Lit.bitvec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq,
       kind.LitKind.read_discriminant, addLit, hs]
     unfold lit.Lit.fold_bv_loop1
     have hk4 : ¬ k2 < 2#usize := by scalar_tac
@@ -260,8 +260,7 @@ theorem lit_evaluate_add (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.
      simp [hlen, hlt, h1 i1 (by scalar_tac), lit.Lit.kind, litkind_ne]
      step as ⟨i2, hi2⟩
      rw [all_of_kind_loop_exit args _ _ i2 (by scalar_tac)]
-     simp [addLit]
-     done)
+     simp [addLit])
   | (simp [hl2, h0, hlen, lit.Lit.kind, litkind_ne_self']
      step as ⟨i1, hi1⟩
      unfold lit.Lit.all_of_kind_loop
@@ -417,7 +416,7 @@ theorem Store.builtin_spec_add (s : Store) (args : Slice Term) {a b : Term} {x y
                have e1 := Tree.bvW_bvOf w1 n1 hok1
                have e2 := Tree.bvW_bvOf w2 n2 hok2
                simp only [addLit]
-               rw [if_neg]
+               rw [ite_eq_right]
                intro hs; apply hw; unfold Tree.bvW at e1 e2; rw [← e1, ← e2, hs]
              have he : Eo.__eo_add (Eo.Term.Binary w1 n1) (Eo.Term.Binary w2 n2) = Eo.Term.Stuck := by
                simp [Eo.__eo_add, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hw]
@@ -488,7 +487,7 @@ theorem fold_bv_mul (args : Slice lit.Lit) (c1 c2 : bitvec.BitVec)
     subst hk
     step as ⟨k2, hk2⟩
     have hk3 : ¬ (k2.val ≤ 1) := by scalar_tac
-    simp [hk3, num.Integer.toInt_ofInt, lit.Lit.bitvec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq,
+    simp [num.Integer.toInt_ofInt, lit.Lit.bitvec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq,
       kind.LitKind.read_discriminant, mulLit, hs]
     unfold lit.Lit.fold_bv_loop1
     have hk4 : ¬ k2 < 2#usize := by scalar_tac
@@ -518,8 +517,7 @@ theorem lit_evaluate_mul (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.
      simp [hlen, hlt, h1 i1 (by scalar_tac), lit.Lit.kind, litkind_ne]
      step as ⟨i2, hi2⟩
      rw [all_of_kind_loop_exit args _ _ i2 (by scalar_tac)]
-     simp [mulLit]
-     done)
+     simp [mulLit])
   | (simp [hl2, h0, hlen, lit.Lit.kind, litkind_ne_self']
      step as ⟨i1, hi1⟩
      unfold lit.Lit.all_of_kind_loop
@@ -659,7 +657,7 @@ theorem Store.builtin_spec_mul (s : Store) (args : Slice Term) {a b : Term} {x y
                have e1 := Tree.bvW_bvOf w1 n1 hok1
                have e2 := Tree.bvW_bvOf w2 n2 hok2
                simp only [mulLit]
-               rw [if_neg]
+               rw [ite_eq_right]
                intro hs; apply hw; unfold Tree.bvW at e1 e2; rw [← e1, ← e2, hs]
              have he : Eo.__eo_mul (Eo.Term.Binary w1 n1) (Eo.Term.Binary w2 n2) = Eo.Term.Stuck := by
                simp [Eo.__eo_mul, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hw]
@@ -736,7 +734,6 @@ theorem Store.builtin_spec_to_q (s : Store) (args : Slice Term) {a : Term} {x : 
           | (exfalso
              simp only [Embed.embedded_enc_Term, Embed.enc_Term] at hh
              cases hh with | lit _ _ _ hd => exact ho _ hd)
-          | simp_all
       rw [this]; exact hinv.rep_stuck
     | some v =>
       obtain ⟨l, hv, hd⟩ := ho
@@ -867,7 +864,6 @@ theorem Store.builtin_spec_is_neg (s : Store) (args : Slice Term) {a : Term} {x 
           | (exfalso
              simp only [Embed.embedded_enc_Term, Embed.enc_Term] at hh
              cases hh with | lit _ _ _ hd => exact ho _ hd)
-          | simp_all
       rw [this]; exact hinv.rep_stuck
     | some v =>
       obtain ⟨l, hv, hd⟩ := ho
@@ -945,9 +941,9 @@ theorem lit_evaluate_to_z (args : Slice lit.Lit) {l : lit.Lit} (hargs : args.val
         num.Integer.from_u32_spec, num.Integer.one_spec, num.Integer.neg_spec,
         num.Integer.toInt_ofInt, alloc.vec.Vec.deref]
       have h0' : (e.val[0]! : Std.U32) = e.val[0] := by
-        simp [List.getElem!_eq_getElem?_getD, h1]
+        simp [h1]
       have hu : ∀ h, Usize.ofNatCore 1 h = 1#usize := fun _ => rfl
-      by_cases hc : (e.val[0]).val ≤ 196607 <;> simp [hc, h0', hu]
+      by_cases hc : (e.val[0]).val ≤ 196607 <;> simp [hc, hu]
     · have hl : ¬ (alloc.vec.Vec.len e) = 1#usize := by
         intro h; apply h1; have := congrArg UScalar.val h; simpa [alloc.vec.Vec.len] using this
       simp [h1, hl]
@@ -1007,7 +1003,6 @@ theorem Store.builtin_spec_to_z (s : Store) (args : Slice Term) {a : Term} {x : 
           | (exfalso
              simp only [Embed.embedded_enc_Term, Embed.enc_Term] at hh
              cases hh with | lit _ _ _ hd => exact ho _ hd)
-          | simp_all
       rw [this]; exact hinv.rep_stuck
     | some v =>
       obtain ⟨l, hv, hd⟩ := ho
@@ -1140,7 +1135,6 @@ theorem Store.builtin_spec_not (s : Store) (args : Slice Term) {a : Term} {x : E
           | (exfalso
              simp only [Embed.embedded_enc_Term, Embed.enc_Term] at hh
              cases hh with | lit _ _ _ hd => exact ho _ hd)
-          | simp_all
       rw [this]; exact hinv.rep_stuck
     | some v =>
       obtain ⟨l, hv, hd⟩ := ho
@@ -1223,7 +1217,7 @@ theorem lit_evaluate_neg (args : Slice lit.Lit) {l : lit.Lit} (hargs : args.val 
   · simp [hl1, h0, hlen, lit.Lit.kind, litkind_ne_self']
     step as ⟨i1, hi1⟩
     rw [all_of_kind_loop_exit args _ _ i1 (by scalar_tac)]
-    simp [lit.Lit.evaluate_neg, bitvec.BitVec.neg, bitvec.BitVec.not, bitvec.BitVec.add, bitvec.pow2, num.Integer.from_u32_spec, num.Integer.pow_spec, num.Integer.one_spec, num.Integer.add_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, bitvec.BitVec.new, num.Integer.mod_by_pow2_spec, lit.Lit.bitvec, lit.Lit.rational, lit_rat_neg_spec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq, kind.LitKind.read_discriminant, he, bv_neg_emod]
+    simp [lit.Lit.evaluate_neg, bitvec.BitVec.neg, bitvec.BitVec.not, bitvec.BitVec.add, bitvec.pow2, num.Integer.from_u32_spec, num.Integer.pow_spec, num.Integer.one_spec, num.Integer.add_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, bitvec.BitVec.new, num.Integer.mod_by_pow2_spec, lit.Lit.bitvec, lit.Lit.rational, lit_rat_neg_spec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq, kind.LitKind.read_discriminant, he]
 
 theorem Store.builtin_spec_neg (s : Store) (args : Slice Term) {a : Term} {x : Eo.Term}
     (hargs : args.val = [a]) (ha : s.Rep a x) (hinv : s.Inv) (h64 : Platform64) :
@@ -1274,7 +1268,6 @@ theorem Store.builtin_spec_neg (s : Store) (args : Slice Term) {a : Term} {x : E
           | (exfalso
              simp only [Embed.embedded_enc_Term, Embed.enc_Term] at hh
              cases hh with | lit _ _ _ hd => exact ho _ hd)
-          | simp_all
       rw [this]; exact hinv.rep_stuck
     | some v =>
       obtain ⟨l, hv, hd⟩ := ho
@@ -1373,7 +1366,7 @@ theorem lit_evaluate_gt (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.v
      step as ⟨i2, hi2⟩
      rw [all_of_kind_loop_exit args _ _ i2 (by scalar_tac)]
      simp [lit.Lit.evaluate_gt, lit.Lit.arg, hlen, h1 1#usize (by simp), lit.Lit.as_rat,
-       lit.Lit.as_bv, lit_rat_cmp_spec, core.cmp.PartialOrd.gt.trait_default,
+       lit.Lit.as_bv, lit_rat_cmp_spec,
        core.cmp.PartialOrd.gt.default, core.cmp.PartialOrd.gt_body, num.Integer.partial_cmp_spec,
        bitvec.BitVec.impl.size, bitvec.BitVec.impl.value, gtLit, compare_gt_iff_gt]
      all_goals first
@@ -1490,7 +1483,7 @@ theorem Store.builtin_spec_gt (s : Store) (args : Slice Term) {a b : Term} {x y 
                have e1 := Tree.bvW_bvOf w1 n1 hok1
                have e2 := Tree.bvW_bvOf w2 n2 hok2
                simp only [gtLit]
-               rw [if_neg]
+               rw [ite_eq_right]
                intro hs; apply hw; unfold Tree.bvW at e1 e2; rw [← e1, ← e2, hs]
              have he : Eo.__eo_gt (Eo.Term.Binary w1 n1) (Eo.Term.Binary w2 n2) = Eo.Term.Stuck := by
                simp [Eo.__eo_gt, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hw]
@@ -1523,7 +1516,7 @@ theorem lit_evaluate_to_bin (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : ar
   have h0 : Slice.index_usize args 0#usize = ok l1 := by simp [Slice.index_usize, hargs]
   have h1 : Slice.index_usize args 1#usize = ok l2 := by simp [Slice.index_usize, hargs]
   have hne : core.slice.Slice.is_empty args = ok false := by
-    simp [core.slice.Slice.is_empty, Slice.len, hargs]
+    simp [core.slice.Slice.is_empty, hargs]
   unfold lit.Lit.evaluate
   simp only [hne, h0, Std.bind_ok, Bool.false_eq_true, ite_false, ite_true]
   unfold lit.Lit.evaluate_to_bin
@@ -1533,7 +1526,7 @@ theorem lit_evaluate_to_bin (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : ar
   have h32 : (2 : Int) ^ 32 = 4294967296 := by norm_num
   by_cases hw : 0 ≤ w.toInt ∧ w.toInt < 2 ^ 32
   · obtain ⟨r, hr, hrv⟩ := num.Integer.to_u32_spec w
-    rw [if_pos hw] at hrv
+    rw [ite_eq_left hw] at hrv
     have hrw : r = Tree.u32Wrap w.toInt.toNat := by
       apply UScalar.eq_of_val_eq
       rw [Tree.u32Wrap_val _ (by omega)]; omega
@@ -1542,12 +1535,12 @@ theorem lit_evaluate_to_bin (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : ar
     have hpow' : (2 : Int) ^ (Tree.u32Wrap w.toInt.toNat).val = 2 ^ w.toInt.toNat := by
       rw [Tree.u32Wrap_val _ (by omega)]
     have hlt : w.toInt < 4294967296 := by omega
-    simp only [hw, decide_true, ite_true, hr, Std.bind_ok, lit.Lit.arg, hlen, h1]
+    simp only [hw, hr, Std.bind_ok, lit.Lit.arg, hlen, h1]
     cases l2 <;> simp only [TermLit] at ht2 <;>
-      simp [toBinLit, hw, bitvec.BitVec.new, num.Integer.mod_by_pow2_spec,
+      simp [hw, bitvec.BitVec.new, num.Integer.mod_by_pow2_spec,
         bitvec.BitVec.impl.value, Tree.bvOf, hrw, hpow', hlt]
   · rw [h32] at hw
-    cases l2 <;> simp [hw, toBinLit]
+    cases l2 <;> simp [hw]
 
 
 /-- logos's `eo::to_bin` of a width in range and a numeral: the binary of
@@ -1750,7 +1743,7 @@ theorem lit_evaluate_pow (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.
   have h0 : Slice.index_usize args 0#usize = ok l1 := by simp [Slice.index_usize, hargs]
   have h1 : Slice.index_usize args 1#usize = ok l2 := by simp [Slice.index_usize, hargs]
   have hne : core.slice.Slice.is_empty args = ok false := by
-    simp [core.slice.Slice.is_empty, Slice.len, hargs]
+    simp [core.slice.Slice.is_empty, hargs]
   have h32 : (2 : Int) ^ 32 = 4294967296 := by norm_num
   unfold lit.Lit.evaluate
   simp only [hne, h0, Std.bind_ok, Bool.false_eq_true, ite_false, ite_true]
@@ -1763,7 +1756,7 @@ theorem lit_evaluate_pow (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.
     simp only [num.Integer.fits_u32_spec]
     by_cases hw : 0 ≤ e.toInt ∧ e.toInt < 2 ^ 32
     · obtain ⟨r, hr, hrv⟩ := num.Integer.to_u32_spec e
-      rw [if_pos hw] at hrv
+      rw [ite_eq_left hw] at hrv
       have hpow : r.val = e.toInt.toNat := by omega
       rw [h32] at hw
       simp [hw, hr, num.Integer.pow_spec, rat_pow_spec, lit.Lit.rational, hpow,
@@ -2198,7 +2191,7 @@ theorem Store.builtin_spec_int_div (s : Store) (args : Slice Term) {a b : Term} 
            · simp only [divLit, num.Integer.toInt_ofInt, h0, ite_true, Store.stuck_eq, Std.bind_ok,
                WP.dspec_ok, WP.uncurry'_pair]
              exact ⟨hinv, Store.Grows.refl s, hinv.rep_stuck⟩
-           · simp only [divLit, num.Integer.toInt_ofInt, h0, ite_false, Bool.false_eq_true,
+           · simp only [divLit, num.Integer.toInt_ofInt, h0, ite_false,
                ite_true]
              exact Store.literal_numeral_spec s _ hinv h64)
         | (by_cases hw : w1 = w2
@@ -2222,7 +2215,7 @@ theorem Store.builtin_spec_int_div (s : Store) (args : Slice Term) {a b : Term} 
                have e1 := Tree.bvW_bvOf w1 n1 hok1
                have e2 := Tree.bvW_bvOf w2 n2 hok2
                simp only [divLit]
-               rw [if_neg]
+               rw [ite_eq_right]
                intro hs; apply hw; unfold Tree.bvW at e1 e2; rw [← e1, ← e2, hs]
              have he : Eo.__eo_zdiv (Eo.Term.Binary w1 n1) (Eo.Term.Binary w2 n2) = Eo.Term.Stuck := by
                simp [Eo.__eo_zdiv, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hw]
@@ -2317,8 +2310,7 @@ theorem Store.builtin_spec_int_mod (s : Store) (args : Slice Term) {a b : Term} 
            · simp only [divLit, num.Integer.toInt_ofInt, h0, ite_true, Store.stuck_eq, Std.bind_ok,
                WP.dspec_ok, WP.uncurry'_pair]
              exact ⟨hinv, Store.Grows.refl s, hinv.rep_stuck⟩
-           · simp only [divLit, num.Integer.toInt_ofInt, h0, ite_false, Bool.false_eq_true,
-               ite_true]
+           · simp only [divLit, num.Integer.toInt_ofInt, h0, ite_false, Bool.false_eq_true]
              exact Store.literal_numeral_spec s _ hinv h64)
         | (by_cases hw : w1 = w2
            · subst hw
@@ -2341,7 +2333,7 @@ theorem Store.builtin_spec_int_mod (s : Store) (args : Slice Term) {a b : Term} 
                have e1 := Tree.bvW_bvOf w1 n1 hok1
                have e2 := Tree.bvW_bvOf w2 n2 hok2
                simp only [divLit]
-               rw [if_neg]
+               rw [ite_eq_right]
                intro hs; apply hw; unfold Tree.bvW at e1 e2; rw [← e1, ← e2, hs]
              have he : Eo.__eo_zmod (Eo.Term.Binary w1 n1) (Eo.Term.Binary w2 n2) = Eo.Term.Stuck := by
                simp [Eo.__eo_zmod, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hw]

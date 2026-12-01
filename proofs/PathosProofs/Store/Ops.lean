@@ -584,7 +584,7 @@ theorem alloc.vec.CloneVec.clone_terms (v : alloc.vec.Vec Term) :
   unfold alloc.vec.CloneVec.clone
   have h : ∀ x ∈ v.slice.val, Term.Insts.CoreCloneClone.clone x = ok x := fun _ _ => rfl
   obtain ⟨s', hs, heq⟩ := spec_returns (Slice.clone_spec h)
-  simp only [Term.Insts.CoreCloneClone] at hs ⊢
+  simp only [] at hs ⊢
   rw [hs]
   simp [← heq]
 

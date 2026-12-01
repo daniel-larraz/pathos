@@ -58,7 +58,7 @@ theorem lit_evaluate_to_string (args : Slice lit.Lit) {l : lit.Lit} (hargs : arg
       · simp only [hle.mpr hc, hc, ite_true]
         simp [Std.Array.to_slice, alloc.slice.Slice.into_vec, eostring.EoString.from_code_points,
           lift, Tree.strOf, Tree.u32Wrap]
-        rw [dif_pos (by scalar_tac)]
+        rw [dite_eq_left (by scalar_tac)]
         apply alloc.vec.Vec.ext
         simp only [alloc.vec.Vec.from_val]
         show [r] = _
@@ -128,7 +128,6 @@ theorem Store.builtin_spec_to_str (s : Store) (args : Slice Term) {a : Term} {x 
           | (exfalso
              simp only [Embed.embedded_enc_Term, Embed.enc_Term] at hh
              cases hh with | lit _ _ _ hd => exact ho _ hd)
-          | simp_all
       rw [this]; exact hinv.rep_stuck
     | some v =>
       obtain ⟨l, hv, hd⟩ := ho
@@ -193,11 +192,10 @@ theorem integer_le_spec (a b : num.Integer) :
     core.cmp.PartialOrd.le.trait_default num.Integer.Insts.CoreCmpPartialOrdInteger a b =
       ok (decide (a.toInt ≤ b.toInt)) := by
   simp only [core.cmp.PartialOrd.le.trait_default, core.cmp.PartialOrd.le.default,
-    core.cmp.PartialOrd.le_body, num.Integer.partial_cmp_spec, Std.bind_ok]
-  congr 1
+    core.cmp.PartialOrd.le_body, num.Integer.partial_cmp_spec]
   rcases lt_trichotomy a.toInt b.toInt with h | h | h
   · simp [compare_lt_iff_lt.mpr h, h.le]
-  · simp [compare_eq_iff_eq.mpr h, h]
+  · simp [h]
   · simp [compare_gt_iff_gt.mpr h, not_le.mpr h]
 
 /-- logos's count of divisions is `Nat.log` when the fuel is at least the value. -/
@@ -286,7 +284,7 @@ theorem floor_log_spec (base value : num.Integer) :
       have hb2 : 2 ≤ base.toInt.toNat := by omega
       simp only [Eo.native_int_log, show ¬ base.toInt.toNat ≤ 1 by omega,
         show value.toInt.toNat ≠ 0 by omega, decide_false, Bool.false_or, beq_iff_eq,
-        Bool.false_eq_true, ite_false]
+        ite_false]
       rw [log_rec_eq _ hb2 _ _ le_rfl]
       rfl
 
@@ -307,13 +305,13 @@ theorem lit_evaluate_log (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.
   have h0 : Slice.index_usize args 0#usize = ok l1 := by simp [Slice.index_usize, hargs]
   have h1 : Slice.index_usize args 1#usize = ok l2 := by simp [Slice.index_usize, hargs]
   have hne : core.slice.Slice.is_empty args = ok false := by
-    simp [core.slice.Slice.is_empty, Slice.len, hargs]
+    simp [core.slice.Slice.is_empty, hargs]
   unfold lit.Lit.evaluate
   simp only [hne, h0, Std.bind_ok, Bool.false_eq_true, ite_false, ite_true]
   unfold lit.Lit.evaluate_log
   cases l1 <;> simp only [TermLit] at ht1 <;> simp [lit.Lit.kind, lit.Lit.as_int, logLit]
   cases l2 <;> simp only [TermLit] at ht2 <;>
-    simp [logLit, lit.Lit.arg, hlen, h1, floor_log_spec, lit_rat_floor_spec,
+    simp [lit.Lit.arg, hlen, h1, floor_log_spec, lit_rat_floor_spec,
       num.Integer.clone_spec, num.Integer.toInt_ofInt]
 
 /-- `eo::log` on handles of two terms: logos's `__eo_log`. -/
@@ -562,7 +560,7 @@ theorem find_spec (self y : eostring.EoString) :
     · rename_i hemp
       have hy0 : 0 < y.val.length := by
         cases h : y.val with
-        | nil => simp [alloc.vec.Vec.len, h] at hemp
+        | nil => simp [h] at hemp
         | cons _ _ => simp
       step as ⟨last, hl⟩
       apply WP.spec_mono (find_loop_spec self y last (by scalar_tac) hy0 none 0#usize
@@ -599,8 +597,7 @@ theorem lit_evaluate_find (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args
      simp [hlen, hlt, h1 i1 (by scalar_tac), lit.Lit.kind, litkind_ne]
      step as ⟨i2, hi2⟩
      rw [all_of_kind_loop_exit args _ _ i2 (by scalar_tac)]
-     simp [findLit]
-     done)
+     simp [findLit])
   | (simp [hl2, h0, hlen, lit.Lit.kind, litkind_ne_self']
      step as ⟨i1, hi1⟩
      unfold lit.Lit.all_of_kind_loop

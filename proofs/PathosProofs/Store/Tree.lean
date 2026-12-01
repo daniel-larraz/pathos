@@ -232,7 +232,7 @@ def okStr (s : List Nat) : Prop := s.length ≤ Usize.max ∧ ∀ c ∈ s, c < 2
 theorem strTo_strOf (s : List Nat) (h : okStr s) : strTo (strOf s) = s := by
   obtain ⟨hl, hc⟩ := h
   unfold strTo strOf
-  rw [dif_pos hl, alloc.vec.Vec.from_val, List.map_map]
+  rw [dite_eq_left hl, alloc.vec.Vec.from_val, List.map_map]
   conv => rhs; rw [← List.map_id s]
   exact List.map_congr_left (fun c hcs => u32Wrap_val c (hc c hcs))
 
@@ -252,7 +252,7 @@ theorem bvW_bvOf (w n : Int) (h : okBv w n) : bvW (bvOf w n) = w := by
   rw [u32Wrap_val _ hlt]
   omega
 
-theorem bvV_bvOf (w n : Int) (h : okBv w n) : bvV (bvOf w n) = n := by
+theorem bvV_bvOf (w n : Int) (_h : okBv w n) : bvV (bvOf w n) = n := by
   simp [bvV, bvOf, num.Integer.toInt_ofInt]
 
 def encBool (b : Bool) : Tree := native (lit.Lit.Boolean b)

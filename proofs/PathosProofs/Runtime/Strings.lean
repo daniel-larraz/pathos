@@ -83,7 +83,7 @@ theorem Store.native_string_rep {s : Store} {t : Term} {x : List Nat}
 theorem Tree.strOf_val (x : List Nat) (h : Tree.okStr x) :
     (Tree.strOf x).val = x.map Tree.u32Wrap := by
   unfold Tree.strOf
-  rw [dif_pos h.1, alloc.vec.Vec.from_val]
+  rw [dite_eq_left h.1, alloc.vec.Vec.from_val]
 
 theorem Tree.u32Wrap_val_of (x : List Nat) (h : Tree.okStr x) :
     (x.map Tree.u32Wrap).map (fun c => c.val) = x := by
@@ -243,7 +243,7 @@ theorem is_prefix_loop_spec (x y : Slice Std.U32) (hxy : x.length ≤ y.length) 
         simp [List.isPrefixOf]
     · rename_i hge
       have : x.val.drop i.val = [] := List.drop_eq_nil_of_le (by scalar_tac)
-      simp [this, List.isPrefixOf]
+      simp [this]
 
 theorem is_prefix_spec (x y : Slice Std.U32) :
     native.is_prefix x y ⦃ r => r = x.val.isPrefixOf y.val ⦄div := by

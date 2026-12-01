@@ -163,13 +163,9 @@ theorem Store.boolean_value_term {s : Store} {t : Term} {x : Eo.Term} (h : s.Rep
     all_goals (right; right; exact ⟨(fun b h => by cases h), by simp⟩)
   | _ =>
     rename_i hd
-    first
-      | (rw [hd]; right; right
-         refine ⟨fun b h => ?_, by simp⟩
-         subst h; simp [Embed.embedded_enc_Term, Embed.enc_Term] at hx)
-      | (rename_i _ hd'; rw [hd']; right; right
-         refine ⟨fun b h => ?_, by simp⟩
-         subst h; simp [Embed.embedded_enc_Term, Embed.enc_Term] at hx)
+    rw [hd]; right; right
+    refine ⟨fun b h => ?_, by simp⟩
+    subst h; simp [Embed.embedded_enc_Term, Embed.enc_Term] at hx
 
 /-- `boolean_value` on a handle of a native Boolean: that Boolean. -/
 theorem Store.boolean_value_native {s : Store} {t : Term} {x : Bool} (h : Represents.rep s t x) :

@@ -644,7 +644,7 @@ theorem compare_step_spec (s : Store) (hwf : s.Wf) (A : Nat) (hA2 : 2 ≤ A)
               have := hfa p.1 (List.of_mem_zip hp).1
               simp only [List.length_take] at this; omega
             · rw [htags]; simp only [bodyCmp]
-              rw [if_pos (by omega), listCmp_eq_pairsCmp xs ys (by omega)]
+              rw [ite_eq_left (by omega), listCmp_eq_pairsCmp xs ys (by omega)]
           · have hl' : ¬ alloc.vec.Vec.len v = alloc.vec.Vec.len w := by
               intro h; apply hl; have := congrArg UScalar.val h; simpa [alloc.vec.Vec.len] using this
             simp [hl', hle]

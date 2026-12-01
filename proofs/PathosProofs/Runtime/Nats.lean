@@ -139,12 +139,12 @@ theorem Store.native_pattern_succ_spec (s : Store) (t : Term) {x : Nat}
     step with Store.raw_nat_spec s m hinv h64 as ⟨r, s1, hinv1, hg1, hr⟩
     cases r with
     | Err e =>
-      simp [core.result.Result.Insts.CoreOpsTry.branch,
+      simp [
         core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
         core.convert.FromSame.from]
       exact ⟨hinv1, hg1⟩
     | Ok f =>
-      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, lift,
+      simp only [Std.bind_ok, lift,
         WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨hinv1, hg1, f, m, rfl, ?_, hr⟩
       simp [alloc.slice.Slice.into_vec, Std.Array.to_slice, Array.make]

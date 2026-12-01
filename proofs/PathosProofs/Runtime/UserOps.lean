@@ -77,18 +77,18 @@ theorem Store.destruct_user_holds (s : Store) (c : schema.Constructor) (t : Term
       simp only [Std.bind_ok]
       by_cases heq : i1 = n
       · subst heq
-        rw [if_pos rfl, alloc.vec.CloneVec.clone_terms]
+        rw [ite_eq_left rfl, alloc.vec.CloneVec.clone_terms]
         erw [Std.bind_ok]
         have hwfu : (TermData.UserOp d).Wf s.nodes.val := by simp [TermData.Wf]
         step with Store.intern_inv s (TermData.UserOp d) hinv hwfu h64 as ⟨r, s1, hinv1, hext, hres⟩
         cases r with
         | Err e =>
-          simp [core.result.Result.Insts.CoreOpsTry.branch,
+          simp [
             core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
             core.convert.FromSame.from]
           exact ⟨hinv1, hext.grows⟩
         | Ok op =>
-          simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, bind_tc_ok]
+          simp only [Std.bind_ok]
           step as ⟨i3, hi3⟩
           have hwc : (alloc.vec.Vec.with_capacity Term i3).val = [] := by
             simp [alloc.vec.Vec.with_capacity]
@@ -105,7 +105,7 @@ theorem Store.destruct_user_holds (s : Store) (c : schema.Constructor) (t : Term
             (fun _ _ => rfl))
           rw [hcl]
           erw [bind_tc_ok]
-          first | erw [Std.bind_ok] | simp only [Std.bind_ok, bind_tc_ok]
+          erw [Std.bind_ok]
           simp only [WP.dspec_ok, WP.uncurry'_pair]
           refine ⟨hinv1, hext.grows, d, op, v.val, xs, i1, rfl, hb, rfl, ?_, ?_,
             HoldsList.mono hext.1 hl⟩
@@ -113,7 +113,7 @@ theorem Store.destruct_user_holds (s : Store) (c : schema.Constructor) (t : Term
             simp only [alloc.vec.Vec.length] at hi1; omega
           · have ha1' : args1.slice.val = [op] := by simpa [alloc.vec.Vec.val] using ha1
             simp [alloc.vec.Vec.from, alloc.vec.Vec.val, ha1', hl', alloc.vec.Vec.deref]
-      · rw [if_neg heq]
+      · rw [ite_eq_right heq]
         simp only [WP.dspec_ok, WP.uncurry'_pair]
         refine ⟨hinv, Store.Grows.refl s, ?_⟩
         intro d' xs' he _ n' hn'

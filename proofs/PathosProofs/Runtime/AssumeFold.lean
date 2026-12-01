@@ -111,7 +111,7 @@ theorem fold_case0_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) (a0 a1 : T
 
 /-- `tick` keeps the invariant and grows the store. -/
 theorem Store.tick_grows (s : Store) (hinv : s.Inv) :
-    Store.tick s ⦃ r s' => s'.Inv ∧ s.Grows s' ⦄ := by
+    Store.tick s ⦃ _r s' => s'.Inv ∧ s.Grows s' ⦄ := by
   apply WP.spec_mono (Store.tick_spec s)
   rintro ⟨r, s'⟩ ⟨hn, hh, hs, hc, hj, hl, hd, hb, _⟩
   exact ⟨hinv.congr hn hh hs hc hj, ⟨by rw [hn], hl, hd, hb⟩⟩
@@ -429,7 +429,7 @@ theorem invoke_assume_list_spec (n : Nat) (hb : ∀ m < n, IsBoolTypeSpec m)
           simpa [alloc.vec.Vec.deref] using hpend
         have hlenp : (Slice.len (alloc.vec.Vec.deref pending)).val =
             ((cargs x_a1).map (fun F => (assumeGuard F, F))).length := by
-          have := hpend'.length_eq; simp [Slice.len, Slice.length] at this ⊢; omega
+          have := hpend'.length_eq; simp [Slice.len] at this ⊢; omega
         apply WP.dspec_mono (fold_unwind_loop_spec m (hp m hm) h64 s2 (alloc.vec.Vec.deref pending)
           _ hpend' (fun q hq => by
             obtain ⟨F, -, rfl⟩ := List.mem_map.mp hq

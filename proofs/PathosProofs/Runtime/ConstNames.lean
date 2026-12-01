@@ -64,10 +64,10 @@ theorem toDigitsCore_map (f : Nat) :
     rw [digitsRev_eq n]
     split
     · rename_i h0
-      simp [h0, digitChar_toNat _ (Nat.mod_lt _ (by decide))]
+      simp [digitChar_toNat _ (Nat.mod_lt _ (by decide))]
     · rename_i h0
       rw [ih (n / 10) _ (by omega)]
-      simp [h0, digitChar_toNat _ (Nat.mod_lt _ (by decide))]
+      simp [digitChar_toNat _ (Nat.mod_lt _ (by decide))]
 
 /-- The code points of the decimal numeral of `n`. -/
 theorem toString_codes (n : Nat) :
@@ -129,7 +129,7 @@ theorem decimal_digits_loop_spec (ten : num.Integer) (hten : ten = num.Integer.o
       have hem : (k : Int).emod 10 = (k : Int) % 10 := rfl
       simp only [Std.bind_ok, uncurry_apply_pair, hed, hem]
       obtain ⟨u, hu, huv⟩ := num.Integer.to_u32_spec (num.Integer.ofInt ((k : Int) % 10))
-      rw [num.Integer.toInt_ofInt, if_pos (by omega)] at huv
+      rw [num.Integer.toInt_ofInt, ite_eq_left (by omega)] at huv
       rw [hu]
       simp only [Std.bind_ok]
       have hu10 : u.val = k % 10 := by omega
@@ -151,7 +151,7 @@ theorem decimal_digits_loop_spec (ten : num.Integer) (hten : ten = num.Integer.o
           omega
         simp only [WP.dspec_ok]
         refine ⟨?_, by simp only [hd1, List.length_append, List.length_singleton]; omega⟩
-        rw [hcons, digitsRev_eq k, if_pos hq] <;> simp
+        rw [hcons, digitsRev_eq k, ite_eq_left hq]
       · rename_i hz
         have hq : k / 10 ≠ 0 := by
           intro h0
@@ -167,7 +167,7 @@ theorem decimal_digits_loop_spec (ten : num.Integer) (hten : ten = num.Integer.o
         | Ok ds =>
           obtain ⟨h1, h2⟩ := hr
           refine ⟨?_, h2⟩
-          rw [h1, hcons, digitsRev_eq k, if_neg hq]; simp
+          rw [h1, hcons, digitsRev_eq k, ite_eq_right hq]; simp
         | Err _ => trivial
 
 /-- The copy back to front: the first `i` digits pushed, the last first. -/
@@ -290,11 +290,11 @@ theorem Store.native_spec_uconst_id (s : Store) (args : Slice Term) {a : Term} {
   intro r hr
   cases r with
   | Err e =>
-    simp [core.result.Result.Insts.CoreOpsTry.branch,
+    simp [
       core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok es =>
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
+    simp only [Std.bind_ok]
     apply Store.raw_str_vec_spec s es (Eunoia.native_uconst_id x) _ hinv h64
     rw [hr, native_uconst_id_codes]
     rfl
@@ -334,11 +334,11 @@ theorem Store.native_spec_const_id (s : Store) (args : Slice Term) {a : Term} {x
   intro r hr
   cases r with
   | Err e =>
-    simp [core.result.Result.Insts.CoreOpsTry.branch,
+    simp [
       core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok es =>
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
+    simp only [Std.bind_ok]
     apply Store.raw_str_vec_spec s es (Eunoia.native_const_id x) _ hinv h64
     rw [hr, native_const_id_codes]
     rfl

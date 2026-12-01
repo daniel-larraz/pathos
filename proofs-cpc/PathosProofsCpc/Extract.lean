@@ -132,22 +132,20 @@ theorem integer_gt_spec (a b : num.Integer) :
     core.cmp.PartialOrd.gt.trait_default num.Integer.Insts.CoreCmpPartialOrdInteger a b =
       ok (decide (b.toInt < a.toInt)) := by
   simp only [core.cmp.PartialOrd.gt.trait_default, core.cmp.PartialOrd.gt.default,
-    core.cmp.PartialOrd.gt_body, num.Integer.partial_cmp_spec, Std.bind_ok]
-  congr 1
+    core.cmp.PartialOrd.gt_body, num.Integer.partial_cmp_spec]
   rcases lt_trichotomy a.toInt b.toInt with h | h | h
   · simp [compare_lt_iff_lt.mpr h, h.le]
-  · simp [compare_eq_iff_eq.mpr h, h]
+  · simp [h]
   · simp [compare_gt_iff_gt.mpr h, h]
 
 theorem integer_ge_spec (a b : num.Integer) :
     core.cmp.PartialOrd.ge.trait_default num.Integer.Insts.CoreCmpPartialOrdInteger a b =
       ok (decide (b.toInt ≤ a.toInt)) := by
   simp only [core.cmp.PartialOrd.ge.trait_default, core.cmp.PartialOrd.ge.default,
-    core.cmp.PartialOrd.ge_body, num.Integer.partial_cmp_spec, Std.bind_ok]
-  congr 1
+    core.cmp.PartialOrd.ge_body, num.Integer.partial_cmp_spec]
   rcases lt_trichotomy a.toInt b.toInt with h | h | h
   · simp [compare_lt_iff_lt.mpr h, h]
-  · simp [compare_eq_iff_eq.mpr h, h]
+  · simp [h]
   · simp [compare_gt_iff_gt.mpr h, h.le]
 
 /-- The sign of an integer is negative exactly when it is. -/
@@ -188,7 +186,7 @@ theorem substr_loop_spec (self : eostring.EoString) (start len : Std.Usize)
     step with alloc.vec.Vec.push_spec v c (by scalar_tac) as ⟨v1, hv1⟩
     step as ⟨k, hk⟩
     apply ih _ (by scalar_tac) v1 k rfl (by scalar_tac)
-    rw [hv1, hv, show k.val = i.val + 1 by scalar_tac, hc, List.take_succ]
+    rw [hv1, hv, show k.val = i.val + 1 by scalar_tac, hc, List.take_add_one]
     congr 1
     rw [List.getElem?_drop, List.getElem?_eq_getElem (by omega)]
     simp [hj]
@@ -243,7 +241,7 @@ theorem bv_extract_spec (b : bitvec.BitVec) (high low : Std.U32) (hlh : low.val 
   simp only [lift, Std.bind_ok, bitvec_pow2_spec]
   rw [num.Integer.euclidean_qr_spec _ _ (by simp [num.Integer.toInt_ofInt])]
   simp only [Std.bind_ok, bitvec.BitVec.new, num.Integer.mod_by_pow2_spec, num.Integer.toInt_ofInt,
-    Tree.bvOf, hw, WP.spec_ok, bitvec.BitVec.mk.injEq]
+    Tree.bvOf, hw]
   change (ok (bitvec.BitVec.mk (core.num.U32.wrapping_add d 1#u32)
       (num.Integer.ofInt ((num.Integer.ofInt (b.value.toInt.ediv (2 ^ low.val))).toInt.emod
         (2 ^ (high.val - low.val + 1)))))) ⦃ r => r = _ ⦄
@@ -267,9 +265,9 @@ theorem native_str_substr_eq (L : List Nat) (i n : Int) :
   unfold Eo.native_str_substr
   simp only [Eo.native_str_len]
   by_cases h : i < 0 ∨ n ≤ 0 ∨ (L.length : Int) ≤ i
-  · rw [if_pos h, if_pos (by simpa [Int.ofNat_eq_coe, or_assoc] using h)]
+  · rw [ite_eq_left h, ite_eq_left (by simpa [Int.ofNat_eq_natCast, or_assoc] using h)]
     simp
-  · rw [if_neg h, if_neg (by simpa [Int.ofNat_eq_coe, or_assoc] using h)]
+  · rw [ite_eq_right h, ite_eq_right (by simpa [Int.ofNat_eq_natCast, or_assoc] using h)]
     rfl
 
 /-- The stored substring of a stored string's code points. -/
@@ -327,18 +325,18 @@ theorem evaluate_extract_str (st : eostring.EoString) (i j : num.Integer)
   simp only [show ¬ r1 < 0#i32 from fun h => h1 (hr1'.mp h), ite_false]
   by_cases h2 : j.toInt < 0
   · simp only [hr2'.mpr h2, ite_true]
-    exact hgoal _ (by rw [hnew, if_pos (Or.inr (Or.inl (by omega)))]; simp)
+    exact hgoal _ (by rw [hnew, ite_eq_left (Or.inr (Or.inl (by omega)))]; simp)
   simp only [show ¬ r2 < 0#i32 from fun h => h2 (hr2'.mp h), ite_false]
   by_cases h3 : (st.val.length : Int) < i.toInt
   · simp only [h3, decide_true, ite_true]
-    exact hgoal _ (by rw [hnew, if_pos (Or.inr (Or.inr (by omega)))]; simp)
+    exact hgoal _ (by rw [hnew, ite_eq_left (Or.inr (Or.inr (by omega)))]; simp)
   simp only [h3, decide_false, Bool.false_eq_true, ite_false]
   by_cases h4 : st.val.length = 0
   · simp only [show r3 = 0#i32 from hr3'.mpr (by rw [h4]; rfl), ite_true]
-    exact hgoal _ (by rw [hnew, if_pos (Or.inr (Or.inr (by omega)))]; simp)
+    exact hgoal _ (by rw [hnew, ite_eq_left (Or.inr (Or.inr (by omega)))]; simp)
   simp only [show ¬ r3 = 0#i32 from fun h => h4 (by have := hr3'.mp h; omega), ite_false]
   obtain ⟨u1, hu1, hu1v⟩ := num.Integer.to_u32_spec i
-  rw [if_pos ⟨by omega, by omega⟩] at hu1v
+  rw [ite_eq_left ⟨by omega, by omega⟩] at hu1v
   simp only [hu1, Std.bind_ok]
   step as ⟨v1, hv1⟩
   have hv1' : (v1.val : Int) = i.toInt := by scalar_tac
@@ -360,7 +358,7 @@ theorem evaluate_extract_str (st : eostring.EoString) (i j : num.Integer)
         (core.cmp.impls.OrdUsize.min e2 d) (by rw [hmin, hmin]; scalar_tac) as ⟨es, hes⟩
       rw [hmin, hmin] at hes
       apply hval es
-      rw [hes, if_neg (by scalar_tac),
+      rw [hes, ite_eq_right (by scalar_tac),
         show min v1.val (alloc.vec.Vec.len st).val = i.toInt.toNat by scalar_tac]
       congr 1
       scalar_tac
@@ -374,11 +372,11 @@ theorem evaluate_extract_str (st : eostring.EoString) (i j : num.Integer)
         (core.cmp.impls.OrdUsize.min 0#usize d) (by rw [hmin, hmin]; scalar_tac) as ⟨es, hes⟩
       rw [hmin, hmin] at hes
       apply hval es
-      rw [hes, if_pos (Or.inr (Or.inr (by scalar_tac)))]
+      rw [hes, ite_eq_left (Or.inr (Or.inr (by scalar_tac)))]
       simp
   · simp only [h5, decide_false, Bool.false_eq_true, ite_false]
     obtain ⟨u2, hu2, hu2v⟩ := num.Integer.to_u32_spec j
-    rw [if_pos ⟨by omega, by omega⟩] at hu2v
+    rw [ite_eq_left ⟨by omega, by omega⟩] at hu2v
     simp only [hu2, Std.bind_ok]
     split
     · rename_i hge
@@ -395,7 +393,7 @@ theorem evaluate_extract_str (st : eostring.EoString) (i j : num.Integer)
         (core.cmp.impls.OrdUsize.min e2 d) (by rw [hmin, hmin]; scalar_tac) as ⟨es, hes⟩
       rw [hmin, hmin] at hes
       apply hval es
-      rw [hes, if_neg (by scalar_tac),
+      rw [hes, ite_eq_right (by scalar_tac),
         show min v1.val (alloc.vec.Vec.len st).val = i.toInt.toNat by scalar_tac]
       congr 1
       scalar_tac
@@ -411,7 +409,7 @@ theorem evaluate_extract_str (st : eostring.EoString) (i j : num.Integer)
         (core.cmp.impls.OrdUsize.min 0#usize d) (by rw [hmin, hmin]; scalar_tac) as ⟨es, hes⟩
       rw [hmin, hmin] at hes
       apply hval es
-      rw [hes, if_pos (Or.inr (Or.inl (by scalar_tac)))]
+      rw [hes, ite_eq_left (Or.inr (Or.inl (by scalar_tac)))]
       simp
 
 /-- logos's `eo::extract` of a binary of width `w` and value `n`, as the
@@ -439,21 +437,21 @@ theorem evaluate_extract_bin (b : bitvec.BitVec) (i j : num.Integer) :
   rw [num.Integer.toInt_ofInt] at hr3'
   simp only [hr1, hr2, hr3, integer_ge_spec, num.Integer.toInt_ofInt, Std.bind_ok]
   by_cases h1 : i.toInt < 0
-  · simp only [hr1'.mpr h1, ite_true, WP.spec_ok, binExtract, if_pos (Or.inl h1)]
+  · simp only [hr1'.mpr h1, ite_true, WP.spec_ok, binExtract, ite_eq_left (Or.inl h1)]
   simp only [show ¬ r1 < 0#i32 from fun h => h1 (hr1'.mp h), ite_false]
   by_cases h2 : j.toInt < 0
   · simp only [hr2'.mpr h2, ite_true, WP.spec_ok, binExtract]
-    rw [if_pos (Or.inr (by split <;> omega))]
+    rw [ite_eq_left (Or.inr (by split <;> omega))]
   simp only [show ¬ r2 < 0#i32 from fun h => h2 (hr2'.mp h), ite_false]
   by_cases h3 : (b.size.val : Int) ≤ i.toInt
   · simp only [h3, decide_true, ite_true, WP.spec_ok, binExtract]
-    rw [if_pos (Or.inr (by split <;> omega))]
+    rw [ite_eq_left (Or.inr (by split <;> omega))]
   simp only [h3, decide_false, Bool.false_eq_true, ite_false]
   by_cases h4 : b.size.val = 0
   · exfalso; omega
   simp only [show ¬ r3 = 0#i32 from fun h => h4 (by have := hr3'.mp h; omega), ite_false]
   obtain ⟨u1, hu1, hu1v⟩ := num.Integer.to_u32_spec i
-  rw [if_pos ⟨by omega, by omega⟩] at hu1v
+  rw [ite_eq_left ⟨by omega, by omega⟩] at hu1v
   simp only [hu1, Std.bind_ok]
   have hfinal : ∀ v2 : Std.U32,
       (v2.val : Int) = (if j.toInt < b.size.val then j.toInt else b.size.val - 1) →
@@ -465,13 +463,13 @@ theorem evaluate_extract_bin (b : bitvec.BitVec) (i j : num.Integer) :
     intro v2 hv2v
     by_cases h6 : u1 > v2
     · simp only [h6, ite_true, WP.spec_ok, binExtract]
-      rw [if_pos (Or.inr (by rw [← hv2v]; scalar_tac))]
+      rw [ite_eq_left (Or.inr (by rw [← hv2v]; scalar_tac))]
     · simp only [h6, ite_false]
       step with bv_extract_spec b v2 u1 (by scalar_tac) (by split at hv2v <;> scalar_tac)
         as ⟨bv, hbv⟩
-      simp only [Std.bind_ok, WP.spec_ok, Option.some.injEq, lit.Lit.Binary.injEq, hbv,
+      simp only [Option.some.injEq, lit.Lit.Binary.injEq, hbv,
         binExtract]
-      rw [if_neg (by rw [← hv2v]; scalar_tac), ← hv2v]
+      rw [ite_eq_right (by rw [← hv2v]; scalar_tac), ← hv2v]
       have e1 : (v2.val : Int) - u1.val + 1 = (v2.val : Int) - i.toInt + 1 := by omega
       have e3 : v2.val - u1.val + 1 = ((v2.val : Int) - i.toInt + 1).toNat := by scalar_tac
       have e2 : u1.val = i.toInt.toNat := by omega
@@ -479,12 +477,12 @@ theorem evaluate_extract_bin (b : bitvec.BitVec) (i j : num.Integer) :
   by_cases h5 : (b.size.val : Int) ≤ j.toInt
   · simp only [h5, decide_true, ite_true]
     step as ⟨v2, hv2⟩
-    exact hfinal v2 (by rw [if_neg (by omega)]; scalar_tac)
+    exact hfinal v2 (by rw [ite_eq_right (by omega)]; scalar_tac)
   · simp only [h5, decide_false, Bool.false_eq_true, ite_false]
     obtain ⟨u2, hu2, hu2v⟩ := num.Integer.to_u32_spec j
-    rw [if_pos ⟨by omega, by omega⟩] at hu2v
+    rw [ite_eq_left ⟨by omega, by omega⟩] at hu2v
     simp only [hu2, Std.bind_ok]
-    exact hfinal u2 (by rw [if_pos (by omega)]; exact hu2v)
+    exact hfinal u2 (by rw [ite_eq_left (by omega)]; exact hu2v)
 
 /-! ## logos's `__eo_extract` -/
 
@@ -520,21 +518,21 @@ theorem eo_extract_bin {w n : Int} (hok : Tree.okBv w n) (i j : Int) :
           else Eo.Term.Stuck) = Eo.Term.Binary w' n' := by
     intro v1 hv1lt
     by_cases hc : i < 0 ∨ v1 - i < 0
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       refine ⟨0, 0, rfl, ⟨le_rfl, by norm_num, le_rfl, by norm_num⟩, ?_⟩
-      rw [if_pos (by simp; omega)]
-    · rw [if_neg hc]
-      push_neg at hc
+      rw [ite_eq_left (by simp; omega)]
+    · rw [ite_eq_right hc]
+      push Not at hc
       have hpos : (0 : Int) < 2 ^ (v1 - i + 1).toNat := by positivity
       refine ⟨_, _, rfl, ⟨by omega, by omega, Int.emod_nonneg _ hpos.ne',
         Int.emod_lt_of_pos _ hpos⟩, ?_⟩
-      rw [if_neg (by simp; omega)]
+      rw [ite_eq_right (by simp; omega)]
       have hw' : v1 + -i + 1 = v1 - i + 1 := by omega
       have hp1 : SmtEval.native_int_pow2 i = 2 ^ i.toNat := by
         simp [SmtEval.native_int_pow2, SmtEval.native_zexp_total, show ¬ i < 0 by omega]
       have hp2 : SmtEval.native_int_pow2 (v1 - i + 1) = 2 ^ (v1 - i + 1).toNat := by
         simp [SmtEval.native_int_pow2, SmtEval.native_zexp_total, show ¬ (v1 - i + 1) < 0 by omega]
-      rw [hw', if_pos (by simp; omega), hp1, hp2]
+      rw [hw', ite_eq_left (by simp; omega), hp1, hp2]
   unfold binExtract
   simp only [Eo.__eo_extract, Eo.__eo_mk_binary, SmtEval.native_ite, SmtEval.native_or,
     SmtEval.native_zlt, SmtEval.native_zplus, SmtEval.native_zneg, SmtEval.native_zleq,
@@ -554,7 +552,7 @@ theorem extract_past_limit_spec (args : Slice lit.Lit) {l : lit.Lit} {rest : Lis
       | _ => false) := by
   unfold lit.Lit.extract_past_limit
   have hne : core.slice.Slice.is_empty args = ok false := by
-    simp [core.slice.Slice.is_empty, Slice.len, hargs]
+    simp [core.slice.Slice.is_empty, hargs]
   have h0 : Slice.index_usize args 0#usize = ok l := by simp [Slice.index_usize, hargs]
   simp only [hne, h0, Std.bind_ok, Bool.false_eq_true, ite_false]
   cases l <;> simp [eostring.EoString.len, alloc.vec.Vec.len, lift, core.num.U32.MAX]
@@ -611,7 +609,7 @@ theorem lit_evaluate_extract (args : Slice lit.Lit) {l1 l2 l3 : lit.Lit}
   have h1 : Slice.index_usize args 1#usize = ok l2 := by simp [Slice.index_usize, hargs]
   have h2 : Slice.index_usize args 2#usize = ok l3 := by simp [Slice.index_usize, hargs]
   have hne : core.slice.Slice.is_empty args = ok false := by
-    simp [core.slice.Slice.is_empty, Slice.len, hargs]
+    simp [core.slice.Slice.is_empty, hargs]
   unfold lit.Lit.evaluate
   simp only [hne, h0, Std.bind_ok, Bool.false_eq_true, ite_false, ite_true]
   simp only [lit.Lit.int_arg, lit.Lit.arg, hlen, h1, h2, Std.bind_ok,
@@ -620,7 +618,7 @@ theorem lit_evaluate_extract (args : Slice lit.Lit) {l1 l2 l3 : lit.Lit}
   cases l1 <;> simp only [TermLit] at ht1 <;>
     cases l2 <;> simp only [TermLit] at ht2 <;>
     cases l3 <;> simp only [TermLit] at ht3 <;>
-    simp only [lit.Lit.kind, lit.Lit.as_int, num.Integer.clone_spec, Std.bind_ok, extractLit,
+    simp only [lit.Lit.kind, lit.Lit.as_int, Std.bind_ok, extractLit,
       WP.spec_ok] <;>
     first
     | (simp [lit.Lit.evaluate_extract]; done)
@@ -668,7 +666,7 @@ theorem Store.builtin_spec_extract (s : Store) (args : Slice Term) {a b c : Term
       simp only [hd, ite_true, Store.stuck_eq, Std.bind_ok, WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨hinv, Store.Grows.refl s, ?_⟩
       rw [hstuck hany]; exact hinv.rep_stuck
-    push_neg at hany
+    push Not at hany
     obtain ⟨hx, hy, hz⟩ := hany
     simp only [hx, hy, hz, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]

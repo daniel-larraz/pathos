@@ -60,9 +60,8 @@ theorem state_proven_nth_cons_ne (so : Eo.CStateObj) (s : Eo.CState) (n : Int) (
   conv => lhs; unfold Eo.__eo_state_proven_nth
   split
   all_goals first
-    | rfl
     | (exfalso; simp_all; done)
-    | (simp_all; done)
+    | simp_all
 
 theorem state_proven_nth_not_cons (s : Eo.CState) (n : Int)
     (h : ∀ so s', s ≠ Eo.CState.cons so s') : Eo.__eo_state_proven_nth s n = Eo.Term.Boolean true := by
@@ -180,17 +179,12 @@ theorem Store.state_jump_spec (s : Store) (t : Term) :
   by_cases hlt : (t.val : Nat) < s.state_jumps.val.length
   · rw [List.getElem?_eq_getElem hlt]
     step*
-    all_goals
-      have hit : (i.val : Nat) = t.val := by rw [i_post]; scalar_tac
-      have h1 := congrArg Prod.fst i2_post
-      simp only [hit] at h1
-      simp_all
+    have hit : (i.val : Nat) = t.val := by rw [i_post]; scalar_tac
+    have h1 := congrArg Prod.fst i2_post
+    simp only [hit] at h1
+    simp_all
   · rw [List.getElem?_eq_none (by omega)]
     step*
-    all_goals
-      have hit : (i.val : Nat) = t.val := by rw [i_post]; scalar_tac
-      simp_all [alloc.vec.Vec.len, alloc.vec.Vec.length]
-      try scalar_tac
 
 theorem JumpsOK.of_jumpOf {nodes : List TermData} {jumps : List (Std.U32 × Term)}
     (h : JumpsOK nodes jumps) {t : Nat} {e : Std.U32 × Term} (he : jumpOf jumps t = some e) :
@@ -203,7 +197,7 @@ theorem JumpsOK.of_jumpOf {nodes : List TermData} {jumps : List (Std.U32 × Term
     rw [he'] at he
     simp only at he
     by_cases hpos : 0 < e'.1.val
-    · rw [if_pos hpos] at he
+    · rw [ite_eq_left hpos] at he
       simp only [Option.some.injEq] at he; subst he
       exact ⟨hpos, h t _ he' hpos⟩
     · simp [hpos] at he
@@ -276,14 +270,14 @@ theorem Store.state_tail_spec (s : Store) (hinv : s.Inv) (t : Term) :
         · have hl2 : alloc.vec.Vec.len fields ≠ 2#usize := by
             intro h; apply hl; simp [alloc.vec.Vec.len] at h; scalar_tac
           simp only [hl2, ite_false, WP.spec_ok]
-          refine ⟨by first | trivial | exact hlt', fun u ⟨f', _, hd', hl', _⟩ => ?_⟩
+          refine ⟨by trivial, fun u ⟨f', _, hd', hl', _⟩ => ?_⟩
           rw [hd] at hd'; cases hd'; exact hl hl'
       · simp only [hc, ite_false, WP.spec_ok]
-        refine ⟨by first | trivial | exact hlt', fun u ⟨f', _, hd', _, _⟩ => ?_⟩
+        refine ⟨by trivial, fun u ⟨f', _, hd', _, _⟩ => ?_⟩
         rw [hd] at hd'; cases hd'; rw [h1] at h2; exact hc (by simpa using h2)
     | _ =>
       simp only [WP.spec_ok]
-      refine ⟨by first | trivial | exact hlt', fun u ⟨f', _, hd', _, _⟩ => ?_⟩
+      refine ⟨by trivial, fun u ⟨f', _, hd', _, _⟩ => ?_⟩
       rw [hd] at hd'; cases hd'
   · simp [hlt, core.result.Result.Insts.CoreOpsTry.branch,
       core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
@@ -392,7 +386,7 @@ theorem table.PairStack.pop_spec (p : table.PairStack) (h : p.len.val ≤ p.item
   split
   · rename_i h0
     have hz : p.len.val = 0 := by scalar_tac
-    simp [stk, hz, h]
+    simp [stk, hz]
   · rename_i h0
     have hpos : 0 < p.len.val := by
       have : p.len.val ≠ 0 := by intro hz; apply h0; scalar_tac
@@ -400,11 +394,11 @@ theorem table.PairStack.pop_spec (p : table.PairStack) (h : p.len.val ≤ p.item
     step as ⟨i, hi⟩
     step as ⟨q, hq⟩
     have hi' : i.val + 1 = p.len.val := by scalar_tac
-    simp only [WP.spec_ok, WP.uncurry'_pair, stk]
+    simp only [stk]
     refine ⟨by omega, ?_⟩
     rw [← hi', List.take_succ_eq_append_getElem (by omega)]
     congr 2
-    all_goals (rw [hq]; try simp [alloc.vec.Vec.length])
+    rw [hq]
 
 theorem table.PairStack.new_spec :
     table.PairStack.new ⦃ p => p.len.val = 0 ∧ p.items.val = [] ⦄ := by
@@ -420,7 +414,7 @@ theorem table.PairStack.push_spec (p : table.PairStack) (q : Term × Term)
   dsimp only
   split
   · rename_i hlt; simp only [alloc.vec.Vec.len] at hlt; scalar_tac
-  step with alloc.vec.Vec.push_spec p.items q (by first | omega | scalar_tac)
+  step with alloc.vec.Vec.push_spec p.items q (by omega)
     as ⟨v, hv⟩
   step as ⟨i, hi⟩
   refine ⟨hv, ?_⟩
@@ -691,10 +685,7 @@ theorem state_down_spec (h64 : Platform64) (self : Store) (hinv : self.Inv) (t :
       intro base _ upl hupl
       apply WP.dspec_bind hupl
       rintro ⟨s', d⟩ h
-      first
-        | exact h
-        | simpa using h
-        | (simp only [WP.uncurry'_pair] at h; simp only [WP.dspec_ok]; exact h)
+      simpa using h
     step with Store.state_jump_spec as ⟨o, ho⟩
     subst ho
     cases h1 : jumpOf self.state_jumps.val x.val with
@@ -711,10 +702,7 @@ theorem state_down_spec (h64 : Platform64) (self : Store) (hinv : self.Inv) (t :
       | Err e =>
         simp [core.result.Result.Insts.CoreOpsTry.branch,
           core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
-        first
-          | exact ⟨⟨self.state_jumps, rfl⟩, hinv.jumps⟩
-          | exact ⟨⟨self.state_jumps, rfl⟩, hinv.jumps, trivial⟩
-          | exact hinv.jumps
+        exact ⟨⟨self.state_jumps, rfl⟩, hinv.jumps⟩
       | Ok o =>
         simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
         cases o with
@@ -812,7 +800,7 @@ theorem UScalar.saturating_add_val {ty : UScalarTy} (x y : UScalar ty) :
 budget goes down. It stores the saturating sum that it tested, which is at
 least the calls counted before. -/
 theorem Store.charge_spec (s : Store) (count : Std.U64) :
-    Store.charge s count ⦃ r s' => (∃ c, s' = { s with calls := c }) ∧ s'.budget ≤ s.budget ⦄ := by
+    Store.charge s count ⦃ _r s' => (∃ c, s' = { s with calls := c }) ∧ s'.budget ≤ s.budget ⦄ := by
   unfold Store.charge
   step as ⟨sum, hsum⟩
   have hge : s.calls.val ≤ sum.val := by
@@ -942,12 +930,12 @@ theorem index_then (s0 : Store) (S : Eo.CState) (n : Int)
     · rename_i hb
       simp only [decide_eq_true_eq] at hb
       obtain ⟨u, hu, huv⟩ := num.Integer.to_u32_spec (num.Integer.ofInt n)
-      rw [num.Integer.toInt_ofInt, if_pos hb] at huv
+      rw [num.Integer.toInt_ofInt, ite_eq_left hb] at huv
       rw [hu]
       simp only [Std.bind_ok, lift]
       apply h1 _ ?_ hb.1 hb.2
       rw [← huv]
-      first | rfl | simp | (simp [core.convert.num.FromU64U32.from]; done) | scalar_tac
+      rfl
     · rename_i hb
       simp only [decide_eq_true_eq, not_and, not_lt] at hb
       simp only [Std.bind_ok]
@@ -1025,11 +1013,11 @@ theorem Store.state_nth_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) (stat
             D.val state ⟨0, D.val, StateDown.zero _, hr, by omega, by omega⟩ as ⟨r3, hr3⟩
           cases r3 with
           | Err e =>
-            simp [core.result.Result.Insts.CoreOpsTry.branch,
+            simp [
               core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
             exact ⟨hinv2, hG2, trivial⟩
           | Ok y =>
-            simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok] at hr3 ⊢
+            simp only [Std.bind_ok] at hr3 ⊢
             have hky : D.val - tgt.val = k.val := by omega
             rw [hky] at hr3
             have hyrep := Rep.state_down hS hr3

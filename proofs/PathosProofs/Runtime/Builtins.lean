@@ -413,8 +413,7 @@ theorem litkind_ne {k1 k2 : kind.LitKind} (h : k1 ≠ k2) :
   rw [hb]
   cases b
   · exfalso
-    cases k1 <;> cases k2 <;> simp_all [kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq,
-      kind.LitKind.read_discriminant]
+    cases k1 <;> cases k2 <;> simp_all
   · rfl
 
 /-- A literal that stands for a term: neither hexadecimal nor decimal (the
@@ -468,7 +467,7 @@ theorem fold_bv_and (args : Slice lit.Lit) (c1 c2 : bitvec.BitVec)
     subst hk
     step as ⟨k2, hk2⟩
     have hk3 : ¬ (k2.val ≤ 1) := by scalar_tac
-    simp [hk3, num.Integer.toInt_ofInt, lit.Lit.bitvec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq,
+    simp [num.Integer.toInt_ofInt, lit.Lit.bitvec, kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq,
       kind.LitKind.read_discriminant, andLit, hs]
     unfold lit.Lit.fold_bv_loop1
     have hk4 : ¬ k2 < 2#usize := by scalar_tac
@@ -498,8 +497,7 @@ theorem lit_evaluate_and (args : Slice lit.Lit) {l1 l2 : lit.Lit} (hargs : args.
      simp [hlen, hlt, h1 i1 (by scalar_tac), lit.Lit.kind, litkind_ne]
      step as ⟨i2, hi2⟩
      rw [all_of_kind_loop_exit args _ _ i2 (by scalar_tac)]
-     simp [andLit]
-     done)
+     simp [andLit])
   | (simp [hl2, h0, hlen, lit.Lit.kind, litkind_ne_self']
      step as ⟨i1, hi1⟩
      unfold lit.Lit.all_of_kind_loop
@@ -745,7 +743,7 @@ theorem Store.builtin_spec_and (s : Store) (args : Slice Term) {a b : Term} {x y
                have e1 := Tree.bvW_bvOf w1 n1 hok1
                have e2 := Tree.bvW_bvOf w2 n2 hok2
                simp only [andLit]
-               rw [if_neg]
+               rw [ite_eq_right]
                intro hs; apply hw; unfold Tree.bvW at e1 e2; rw [← e1, ← e2, hs]
              have he : Eo.__eo_and (Eo.Term.Binary w1 n1) (Eo.Term.Binary w2 n2) = Eo.Term.Stuck := by
                simp [Eo.__eo_and, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hw]

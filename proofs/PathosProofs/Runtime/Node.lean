@@ -167,7 +167,7 @@ theorem Store.is_node_holds {s : Store} {t : Term} {x : Tree} (c : schema.Constr
 /-- `construct` of the stuck term (`$emb_Stuck`, without fields) gives the
 handle of the stuck term, 0, and leaves the store as it was. -/
 theorem Store.construct_stuck_spec (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
+    (hargs : args.val = []) (hinv : s.Inv) (_h64 : Platform64) :
     Store.construct s schema.Constructor.eo__24emb_5fStuck args ⦃ r s' =>
       s'.Inv ∧ s.Grows s' ∧
       match r with

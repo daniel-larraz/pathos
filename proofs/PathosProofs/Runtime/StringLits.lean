@@ -103,12 +103,12 @@ theorem Store.destruct_string_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.R
       step with Store.raw_str_spec s str he hinv h64 as ⟨r, s1, hinv1, hg1, hr⟩
       cases r with
       | Err e =>
-        simp [core.result.Result.Insts.CoreOpsTry.branch,
+        simp [
           core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
           core.convert.FromSame.from]
         exact ⟨hinv1, hg1⟩
       | Ok f =>
-        simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, lift,
+        simp only [Std.bind_ok, lift,
           WP.dspec_ok, WP.uncurry'_pair]
         exact ⟨hinv1, hg1, f, str, rfl, rfl, hr⟩
     · simp only [Store.destruct_literal_string, Std.bind_ok, WP.dspec_ok, WP.uncurry'_pair]
@@ -127,12 +127,8 @@ theorem Store.destruct_string_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.R
     exact ⟨hinv, Store.Grows.refl s, none_ok (fun i h => by cases h)⟩
   | _ =>
     rename_i hd
-    first
-      | (simp only [hd, WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
-         exact ⟨hinv, Store.Grows.refl s, none_ok (fun i h => by cases h)⟩)
-      | (rename_i _ hd'
-         simp only [hd', WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
-         exact ⟨hinv, Store.Grows.refl s, none_ok (fun i h => by cases h)⟩)
+    simp only [hd, WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
+    exact ⟨hinv, Store.Grows.refl s, none_ok (fun i h => by cases h)⟩
 
 /-! ## Building a string literal from a native string -/
 
@@ -219,10 +215,10 @@ they are below `2^32`, and their number fits a vector. -/
 theorem Tree.strOf_of_vec (v : alloc.vec.Vec Std.U32) :
     Tree.strOf (v.val.map (fun c => c.val)) = v ∧ Tree.okStr (v.val.map (fun c => c.val)) := by
   have hl : (v.val.map (fun c => c.val)).length ≤ Usize.max := by
-    simpa using v.property
+    simp
   refine ⟨?_, hl, ?_⟩
   · unfold Tree.strOf
-    rw [dif_pos hl]
+    rw [dite_eq_left hl]
     apply alloc.vec.Vec.ext
     rw [alloc.vec.Vec.from_val, List.map_map]
     conv => rhs; rw [← List.map_id v.val]
@@ -333,22 +329,22 @@ theorem Store.destruct_binary_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.R
       step with Store.raw_int_spec s w hinv h64 as ⟨r, s1, hinv1, hg1, hr⟩
       cases r with
       | Err e =>
-        simp [core.result.Result.Insts.CoreOpsTry.branch,
+        simp [
           core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
           core.convert.FromSame.from]
         exact ⟨hinv1, hg1⟩
       | Ok f =>
         have hv : (Tree.bvOf w n).value = num.Integer.ofInt n := rfl
-        simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, hv]
+        simp only [Std.bind_ok, hv]
         step with Store.raw_int_spec s1 n hinv1 h64 as ⟨r2, s2, hinv2, hg2, hr2⟩
         cases r2 with
         | Err e =>
-          simp [core.result.Result.Insts.CoreOpsTry.branch,
+          simp [
             core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
             core.convert.FromSame.from]
           exact ⟨hinv2, hg1.trans hg2⟩
         | Ok g =>
-          simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, lift,
+          simp only [Std.bind_ok, lift,
             WP.dspec_ok, WP.uncurry'_pair]
           refine ⟨hinv2, hg1.trans hg2, f, g, w, n, rfl, ?_, Represents.grows hr hg2, hr2⟩
           simp [alloc.slice.Slice.into_vec, Std.Array.to_slice, Array.make]
@@ -367,12 +363,8 @@ theorem Store.destruct_binary_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.R
     exact ⟨hinv, Store.Grows.refl s, none_ok (fun _ _ h => by cases h)⟩
   | _ =>
     rename_i hd
-    first
-      | (simp only [hd, WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
-         exact ⟨hinv, Store.Grows.refl s, none_ok (fun _ _ h => by cases h)⟩)
-      | (rename_i _ hd'
-         simp only [hd', WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
-         exact ⟨hinv, Store.Grows.refl s, none_ok (fun _ _ h => by cases h)⟩)
+    simp only [hd, WP.dspec_ok, WP.uncurry'_pair, Std.bind_ok]
+    exact ⟨hinv, Store.Grows.refl s, none_ok (fun _ _ h => by cases h)⟩
 
 /-! ## Building a binary literal from its width and value -/
 

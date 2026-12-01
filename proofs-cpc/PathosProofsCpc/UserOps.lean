@@ -51,9 +51,8 @@ theorem enc_Term_user_node {x : Eo.Term} {c : schema.Constructor} {ts : List Tre
       ts = [enc_Term x0, enc_Term x1, enc_Term x2]) := by
   cases x <;> simp only [enc_Term, Tree.node.injEq, reduceCtorEq] at h
   all_goals first
-    | exact (not_user_of hu rfl).elim
     | (obtain ⟨rfl, -⟩ := h; exact (not_user_of hu rfl).elim)
-    | (obtain ⟨rfl, rfl⟩ := h; simp; done)
+    | (obtain ⟨rfl, rfl⟩ := h; simp)
 
 open Embed in
 /-- `destruct` with `$emb_UOp1` on a handle of a term: a handle of the

@@ -177,15 +177,14 @@ theorem Store.Rep.apply_ne_stuck {s : Store} {t : Term} {x y : Eo.Term} (hinv : 
   cases h1 with
   | apply _ f a _ _ hlt hd hf ha =>
     have hwf := hinv.terms.data t.val hlt
-    unfold Store.data at hwf
     rw [hd] at hwf
     obtain ⟨_, _, h3, h4⟩ := hwf
     constructor
     · intro hx; subst hx
-      simp only [Embed.embedded_enc_Term, Embed.enc_Term] at hf
+      simp only [Embed.enc_Term] at hf
       cases hf with | stuck _ _ hd' => exact h3 hd'
     · intro hy; subst hy
-      simp only [Embed.embedded_enc_Term, Embed.enc_Term] at ha
+      simp only [Embed.enc_Term] at ha
       cases ha with | stuck _ _ hd' => exact h4 hd'
 
 /-- `apply` on the handles of two terms that are not stuck gives a handle

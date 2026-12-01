@@ -392,7 +392,7 @@ theorem Store.builtin_spec_is_eq (s : Store) (args : Slice Term) {a b : Term} {x
     by_cases hx : x = Eo.Term.Stuck <;> by_cases hy : y = Eo.Term.Stuck <;>
       simp only [hx, hy, decide_true, decide_false, Bool.not_true, Bool.not_false,
         Bool.false_eq_true, Bool.false_and, Bool.true_and, ite_true, ite_false,
-        Std.bind_ok, Bool.and_false, not_false_eq_true] <;>
+        Std.bind_ok, Bool.and_false] <;>
       exact Store.literal_boolean_spec s _ hinv h64
 
 /-- The node of a term that is not a variable has a constructor of the
