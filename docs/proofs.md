@@ -254,9 +254,9 @@ and helpers that type their arguments).
   `list_singleton_intro` (for an operator whose nil passes its own nil test,
   `NilSelf`, which logos requires and the runtime does not test),
   `list_repeat` (copies onto the nil, stuck where the nil is),
-  `list_concat` and `list_meq`, and, for an operator with one nil
-  (`UniqueNil`, see "`eo::list_concat` and the nils of an operator"),
-  `list_diff`, `list_inter` and `list_minclude`. `list_meq` is also
+  `list_concat`, `list_diff`, `list_inter`, `list_minclude` and
+  `list_meq` (see "`eo::list_concat` and the nils of an operator"),
+  for any operator that does not nest to the left. `list_meq` is also
   proved for the operators that nest to the left (`ListsLeft.lean`),
   which have no nil, so for an operator that is not a constant. Each
   says the runtime's `list_parts`/`list_pair`, its walk over the handles,
@@ -660,14 +660,18 @@ of that each be a list (`__eo_is_list f x` is that `__eo_get_nil_rec f x`
 is not stuck), and `list_minclude` requires it besides. So all four agree
 with Ethos on lists that end in different nils. In `Lists.lean`,
 `nil_eq_req` turns the new requirement into the old ones and the equality
-of the nils, so the proofs keep their shape. `Store.builtin_spec_list_concat`
-and `builtin_spec_list_meq` no longer take `UniqueNil f`, and proofgen
-emits them for any operator. `list_diff`, `list_inter` and
-`list_minclude` still take it (two terms the nil test takes are one;
-proofgen's `unique_nil_ops`, an operator constant whose clause of
-`__eo_is_list_nil` is a single closed pattern answering `true`). No
-program of CPC calls them on another operator, so none is left unproved
-by it.
+of the nils, so the proofs keep their shape. None of the five specs takes
+`UniqueNil f` (that two terms the nil test takes are one) any more, and
+proofgen emits them for any operator constant that does not nest to the
+left: `builtin_spec_list_concat` and `builtin_spec_list_meq` since the
+re-pin to logos `2db2e487`, and `list_diff`, `list_inter` and
+`list_minclude` since 2026-12-01. For these three, `list_pair_spec` says
+that where the runtime's `list_pair` finds no two lists ending in one
+nil, logos's requirement fails whatever it guards (`nil_eq_req_not_list`
+where one argument is not a list, the two nils otherwise), which is the
+first thing each of the three asks. `UniqueNil`, its tactic and
+proofgen's `unique_nil_ops` are gone. The count stays 1,103 of 1,103: no
+program of CPC called the three on an operator with several nils.
 
 ### `eo::concat` and `eo::extract` of binaries: widths past 2^32
 
