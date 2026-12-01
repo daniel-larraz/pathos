@@ -143,11 +143,11 @@ attribute [eo_logos_eq]
 
 
 def checker_parts():
-    """The translated checker's generated functions: name -> the part
-    (`generated.part<k>`) that defines it."""
+    """The translated checker's generated functions: name (`Store.<f>` for a
+    method of the store) -> the part (`generated.part<k>`) that defines it."""
     parts = {}
     for path in sorted((DST / "CpcChecker").glob("Part*.lean")):
-        for m in re.finditer(r"^(?:noncomputable |partial )?def (generated\.part\d+)\.(\w+)",
+        for m in re.finditer(r"^(?:noncomputable |partial )?def (generated\.part\d+)\.((?:Store\.)?\w+)",
                              path.read_text(), re.M):
             parts.setdefault(m.group(2), m.group(1))
     return parts
@@ -159,7 +159,7 @@ def requalify_parts(text, parts):
     generated functions into parts by size, and CpcMini's are all in part 0."""
     def fix(m):
         return f"{parts[m.group(2)]}.{m.group(2)}" if m.group(2) in parts else m.group(0)
-    return re.sub(r"\b(generated\.part\d+)\.(\w+)", fix, text)
+    return re.sub(r"\b(generated\.part\d+)\.((?:Store\.)?\w+)", fix, text)
 
 
 def natives_layer():
