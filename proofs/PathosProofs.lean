@@ -42,4 +42,7 @@ public import PathosProofs.Generated
 public import MiniProofs
 public import MiniEmbed
 public import MiniCtors
+public import PathosProofs.TopArgs
+public import PathosProofs.Masks
+public import PathosProofs.TopCore
 public import PathosProofs.Top

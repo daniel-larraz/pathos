@@ -1,7 +1,6 @@
 # The modules of proofs/PathosProofs that scripts/proofs-instance leaves out
 # of the CPC's instance, one per line.
 
-# CpcMini's own: its top-level theorem, and the base module it rests on
-# (stage 5, milestone 9 for CPC).
+# CpcMini's own: a base module that imports CpcMini's soundness proof, which
+# nothing of the library needs.
 PathosProofs.Basic
-PathosProofs.Top

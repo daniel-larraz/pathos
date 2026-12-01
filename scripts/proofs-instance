@@ -211,6 +211,12 @@ def main():
             # the CPC-only specs (proofs-cpc/PathosProofsCpc), for the
             # generated proofs
             files[rel] = files[rel].replace("module\n", "module\npublic import PathosProofsCpc\n", 1)
+        if mod == "PathosProofs.Masks":
+            # the masks of CPC's rules, which CpcMini's rules do not have
+            # (proofs-cpc/PathosProofsCpc/Masks.lean, hand-written)
+            files[rel] = ("module\npublic import PathosProofsCpc.Masks\n\n"
+                          "/-! The masks of the full CPC's rules: "
+                          "proofs-cpc/PathosProofsCpc/Masks.lean. -/\n")
         if mod == "PathosProofs.Eunoia.Bridge":
             files[rel] = natives_layer().bridge_for(
                 "CPC", CALC_LEAN, ["Cpc.Logos", "Cpc.SmtEval", "Cpc.SmtModel"])
