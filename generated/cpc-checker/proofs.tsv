@@ -1,7 +1,7 @@
 source	proof	why
 $abconv_int_to_bv_elim	generated	
 $abconv_ubv_to_int_elim	generated	
-$aci_norm_eq	none	case 2 has eo::list_meq of an operator that is not a constant
+$aci_norm_eq	generated	
 $are_distinct_terms_list	generated	
 $are_distinct_terms_list_rec	generated	
 $are_distinct_terms_type	generated	
@@ -70,9 +70,9 @@ $dt_get_selectors	generated
 $dt_get_selectors_of_app	generated	
 $dt_updater_elim_rhs	generated	
 $eo_StateObj_proven	generated	
-$eo_checker_is_refutation	none	it calls $eo_invoke_cmd_list, which has no proof
+$eo_checker_is_refutation	generated	
 $eo_cmd_step_pop_proven	generated	
-$eo_cmd_step_proven	none	it calls $eo_prog_arith-mod-over-mod, which has no proof
+$eo_cmd_step_proven	generated	
 $eo_datatype_cons_selectors_rec	generated	
 $eo_datatype_constructors_rec	generated	
 $eo_dd_lookup	generated	
@@ -86,9 +86,9 @@ $eo_dt_selectors	generated
 $eo_dt_selectors_main	generated	
 $eo_dtc_resolve	generated	
 $eo_invoke_assume_list	generated	
-$eo_invoke_cmd	none	it calls $eo_cmd_step_proven, which has no proof
+$eo_invoke_cmd	generated	
 $eo_invoke_cmd_check_proven	generated	
-$eo_invoke_cmd_list	none	it calls $eo_invoke_cmd, which has no proof
+$eo_invoke_cmd_list	generated	
 $eo_invoke_cmd_step_pop	generated	
 $eo_is_bool_type	generated	
 $eo_is_closed	generated	
@@ -119,7 +119,7 @@ $eo_nil_bvor	generated
 $eo_nil_bvxor	generated	
 $eo_nil_str.++	generated	
 $eo_prog_absorb	generated	
-$eo_prog_aci_norm	none	it calls $aci_norm_eq, which has no proof
+$eo_prog_aci_norm	generated	
 $eo_prog_alpha_equiv	generated	
 $eo_prog_and_elim	generated	
 $eo_prog_and_intro	generated	
@@ -160,13 +160,13 @@ $eo_prog_arith-max-geq1	generated
 $eo_prog_arith-max-geq2	generated	
 $eo_prog_arith-min-lt1	generated	
 $eo_prog_arith-min-lt2	generated	
-$eo_prog_arith-mod-over-mod	none	case 0 has eo::list_concat of +, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_arith-mod-over-mod	generated	
 $eo_prog_arith-mod-over-mod-1	generated	
-$eo_prog_arith-mod-over-mod-mult	none	case 0 has eo::list_concat of *, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_arith-mod-over-mod-mult	generated	
 $eo_prog_arith-string-pred-entail	generated	
 $eo_prog_arith-string-pred-safe-approx	generated	
 $eo_prog_arith-to-int-elim-to-real	generated	
-$eo_prog_arith_mult_abs_comparison	none	it calls $mk_arith_mult_abs_comparison, which has no proof
+$eo_prog_arith_mult_abs_comparison	generated	
 $eo_prog_arith_mult_neg	generated	
 $eo_prog_arith_mult_pos	generated	
 $eo_prog_arith_mult_sign	generated	
@@ -218,11 +218,11 @@ $eo_prog_bool-xor-false	generated
 $eo_prog_bool-xor-nrefl	generated	
 $eo_prog_bool-xor-refl	generated	
 $eo_prog_bool-xor-true	generated	
-$eo_prog_bv-and-concat-pullup	none	case 0 has eo::list_concat of bvand, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-and-concat-pullup2	none	case 0 has eo::list_concat of bvand, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-and-concat-pullup3	none	case 0 has eo::list_concat of bvand, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-and-simplify-1	none	case 0 has eo::list_concat of bvand, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-and-simplify-2	none	case 0 has eo::list_concat of bvand, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_bv-and-concat-pullup	generated	
+$eo_prog_bv-and-concat-pullup2	generated	
+$eo_prog_bv-and-concat-pullup3	generated	
+$eo_prog_bv-and-simplify-1	generated	
+$eo_prog_bv-and-simplify-2	generated	
 $eo_prog_bv-ashr-by-const-0	generated	
 $eo_prog_bv-ashr-by-const-1	generated	
 $eo_prog_bv-ashr-by-const-2	generated	
@@ -271,8 +271,8 @@ $eo_prog_bv-lshr-zero	generated
 $eo_prog_bv-lt-self	generated	
 $eo_prog_bv-merge-sign-extend-1	generated	
 $eo_prog_bv-merge-sign-extend-2	generated	
-$eo_prog_bv-mult-pow2-1	none	case 0 has eo::list_concat of bvmul, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-mult-pow2-2	none	case 0 has eo::list_concat of bvmul, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_bv-mult-pow2-1	generated	
+$eo_prog_bv-mult-pow2-2	generated	
 $eo_prog_bv-mult-pow2-2b	generated	
 $eo_prog_bv-mult-slt-mult-1	generated	
 $eo_prog_bv-mult-slt-mult-2	generated	
@@ -283,11 +283,11 @@ $eo_prog_bv-not-idemp	generated
 $eo_prog_bv-not-neq	generated	
 $eo_prog_bv-not-ult	generated	
 $eo_prog_bv-not-xor	generated	
-$eo_prog_bv-or-concat-pullup	none	case 0 has eo::list_concat of bvor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-or-concat-pullup2	none	case 0 has eo::list_concat of bvor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-or-concat-pullup3	none	case 0 has eo::list_concat of bvor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-or-simplify-1	none	case 0 has eo::list_concat of bvor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-or-simplify-2	none	case 0 has eo::list_concat of bvor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_bv-or-concat-pullup	generated	
+$eo_prog_bv-or-concat-pullup2	generated	
+$eo_prog_bv-or-concat-pullup3	generated	
+$eo_prog_bv-or-simplify-1	generated	
+$eo_prog_bv-or-simplify-2	generated	
 $eo_prog_bv-redand-eliminate	generated	
 $eo_prog_bv-redor-eliminate	generated	
 $eo_prog_bv-repeat-elim	generated	
@@ -329,7 +329,7 @@ $eo_prog_bv-ule-eliminate	generated
 $eo_prog_bv-ule-max	generated	
 $eo_prog_bv-ule-self	generated	
 $eo_prog_bv-ule-zero	generated	
-$eo_prog_bv-ult-add-one	none	case 0 has eo::list_concat of bvadd, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_bv-ult-add-one	generated	
 $eo_prog_bv-ult-one	generated	
 $eo_prog_bv-ult-ones	generated	
 $eo_prog_bv-ult-self	generated	
@@ -341,15 +341,15 @@ $eo_prog_bv-urem-pow2-not-one	generated
 $eo_prog_bv-urem-self	generated	
 $eo_prog_bv-usubo-eliminate	generated	
 $eo_prog_bv-xnor-eliminate	generated	
-$eo_prog_bv-xor-concat-pullup	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-xor-concat-pullup2	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-xor-concat-pullup3	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_bv-xor-concat-pullup	generated	
+$eo_prog_bv-xor-concat-pullup2	generated	
+$eo_prog_bv-xor-concat-pullup3	generated	
 $eo_prog_bv-xor-duplicate	generated	
 $eo_prog_bv-xor-not	generated	
-$eo_prog_bv-xor-ones	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-xor-simplify-1	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-xor-simplify-2	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_bv-xor-simplify-3	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_bv-xor-ones	generated	
+$eo_prog_bv-xor-simplify-1	generated	
+$eo_prog_bv-xor-simplify-2	generated	
+$eo_prog_bv-xor-simplify-3	generated	
 $eo_prog_bv-zero-extend-eliminate	generated	
 $eo_prog_bv-zero-extend-eliminate-0	generated	
 $eo_prog_bv-zero-extend-eq-const-1	generated	
@@ -383,7 +383,7 @@ $eo_prog_cnf_xor_neg1	generated
 $eo_prog_cnf_xor_neg2	generated	
 $eo_prog_cnf_xor_pos1	generated	
 $eo_prog_cnf_xor_pos2	generated	
-$eo_prog_concat_cprop	none	it calls $str_flatten, which has no proof
+$eo_prog_concat_cprop	generated	
 $eo_prog_concat_csplit	generated	
 $eo_prog_concat_eq	generated	
 $eo_prog_concat_lprop	generated	
@@ -414,7 +414,7 @@ $eo_prog_eq-symm	generated
 $eo_prog_eq_resolve	generated	
 $eo_prog_equiv_elim1	generated	
 $eo_prog_equiv_elim2	generated	
-$eo_prog_evaluate	none	it calls $run_evaluate, which has no proof
+$eo_prog_evaluate	generated	
 $eo_prog_exists-elim	generated	
 $eo_prog_exists_string_length	generated	
 $eo_prog_factoring	generated	
@@ -486,7 +486,7 @@ $eo_prog_re-in-sigma-star	generated
 $eo_prog_re-inter-all	generated	
 $eo_prog_re-inter-cstring	generated	
 $eo_prog_re-inter-cstring-neg	generated	
-$eo_prog_re-inter-inclusion	none	it calls $re_flatten, which has no proof
+$eo_prog_re-inter-inclusion	generated	
 $eo_prog_re-loop-elim	generated	
 $eo_prog_re-loop-neg	generated	
 $eo_prog_re-loop-star	generated	
@@ -504,7 +504,7 @@ $eo_prog_re-star-union-char	generated
 $eo_prog_re-star-union-drop-emp	generated	
 $eo_prog_re-union-all	generated	
 $eo_prog_re-union-const-elim	generated	
-$eo_prog_re-union-inclusion	none	it calls $re_flatten, which has no proof
+$eo_prog_re-union-inclusion	generated	
 $eo_prog_re_concat	generated	
 $eo_prog_re_inter	generated	
 $eo_prog_re_unfold_neg	generated	
@@ -514,18 +514,18 @@ $eo_prog_refl	generated
 $eo_prog_reordering	generated	
 $eo_prog_resolution	generated	
 $eo_prog_scope	generated	
-$eo_prog_seq-eval-op	none	it calls $seq_eval, which has no proof
+$eo_prog_seq-eval-op	generated	
 $eo_prog_seq-len-rev	generated	
 $eo_prog_seq-len-unit	generated	
 $eo_prog_seq-nth-concat-unit	generated	
-$eo_prog_seq-nth-concat-unit-gen	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_seq-nth-concat-unit-gen	generated	
 $eo_prog_seq-nth-unit	generated	
-$eo_prog_seq-rev-concat	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_seq-rev-concat	generated	
 $eo_prog_seq-rev-rev	generated	
 $eo_prog_seq-rev-unit	generated	
 $eo_prog_sets-choose-singleton	generated	
 $eo_prog_sets-eq-singleton-emp	generated	
-$eo_prog_sets-eval-op	none	case 0 has eo::list_meq of @@TypedList.cons, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_sets-eval-op	generated	
 $eo_prog_sets-insert-elim	generated	
 $eo_prog_sets-inter-comm	generated	
 $eo_prog_sets-inter-emp1	generated	
@@ -554,16 +554,16 @@ $eo_prog_skolemize	generated
 $eo_prog_split	generated	
 $eo_prog_str-at-elim	generated	
 $eo_prog_str-concat-clash	generated	
-$eo_prog_str-concat-clash-rev	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-concat-clash-rev	generated	
 $eo_prog_str-concat-clash2	generated	
-$eo_prog_str-concat-clash2-rev	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-concat-clash2-rev	generated	
 $eo_prog_str-concat-unify	generated	
 $eo_prog_str-concat-unify-base	generated	
-$eo_prog_str-concat-unify-base-rev	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_str-concat-unify-rev	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-concat-unify-base-rev	generated	
+$eo_prog_str-concat-unify-rev	generated	
 $eo_prog_str-contains-char	generated	
-$eo_prog_str-contains-concat-find	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_str-contains-concat-find-contra	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-contains-concat-find	generated	
+$eo_prog_str-contains-concat-find-contra	generated	
 $eo_prog_str-contains-emp	generated	
 $eo_prog_str-contains-leq-len-eq	generated	
 $eo_prog_str-contains-refl	generated	
@@ -572,8 +572,8 @@ $eo_prog_str-contains-repl-self	generated
 $eo_prog_str-contains-repl-self-tgt-char	generated	
 $eo_prog_str-contains-repl-tgt	generated	
 $eo_prog_str-contains-split-char	generated	
-$eo_prog_str-ctn-multiset-subset	none	it calls $str_flatten, which has no proof
-$eo_prog_str-eq-ctn-false	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-ctn-multiset-subset	generated	
+$eo_prog_str-eq-ctn-false	generated	
 $eo_prog_str-eq-ctn-full-false1	generated	
 $eo_prog_str-eq-ctn-full-false2	generated	
 $eo_prog_str-eq-len-false	generated	
@@ -586,9 +586,9 @@ $eo_prog_str-eq-repl-self-src	generated
 $eo_prog_str-eq-repl-tgt-eq-len	generated	
 $eo_prog_str-from-int-no-ctn-nondigit	generated	
 $eo_prog_str-in-re-concat-star-char	generated	
-$eo_prog_str-in-re-consume	none	it calls $str_re_consume, which has no proof
+$eo_prog_str-in-re-consume	generated	
 $eo_prog_str-in-re-contains	generated	
-$eo_prog_str-in-re-eval	none	it calls $str_flatten, which has no proof
+$eo_prog_str-in-re-eval	generated	
 $eo_prog_str-in-re-from-int-dig-range	generated	
 $eo_prog_str-in-re-from-int-nemp-dig-range	generated	
 $eo_prog_str-in-re-inter-elim	generated	
@@ -596,7 +596,7 @@ $eo_prog_str-in-re-range-elim	generated
 $eo_prog_str-in-re-sigma	generated	
 $eo_prog_str-in-re-sigma-star	generated	
 $eo_prog_str-in-re-union-elim	generated	
-$eo_prog_str-indexof-contains-concat-pre	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-indexof-contains-concat-pre	generated	
 $eo_prog_str-indexof-contains-pre	generated	
 $eo_prog_str-indexof-eq-irr	generated	
 $eo_prog_str-indexof-find-emp	generated	
@@ -605,9 +605,9 @@ $eo_prog_str-indexof-len-oob2	generated
 $eo_prog_str-indexof-no-contains	generated	
 $eo_prog_str-indexof-oob	generated	
 $eo_prog_str-indexof-oob2	generated	
-$eo_prog_str-indexof-prefix-concat	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-indexof-prefix-concat	generated	
 $eo_prog_str-indexof-re-emp-re	generated	
-$eo_prog_str-indexof-re-eval	none	it calls $str_flatten, which has no proof
+$eo_prog_str-indexof-re-eval	generated	
 $eo_prog_str-indexof-re-none	generated	
 $eo_prog_str-indexof-self	generated	
 $eo_prog_str-is-digit-elim	generated	
@@ -620,15 +620,15 @@ $eo_prog_str-len-substr-in-range	generated
 $eo_prog_str-len-update-inv	generated	
 $eo_prog_str-leq-concat-base-1	generated	
 $eo_prog_str-leq-concat-base-2	generated	
-$eo_prog_str-leq-concat-false	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_str-leq-concat-true	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-leq-concat-false	generated	
+$eo_prog_str-leq-concat-true	generated	
 $eo_prog_str-leq-empty	generated	
 $eo_prog_str-leq-empty-eq	generated	
 $eo_prog_str-lt-elim	generated	
-$eo_prog_str-overlap-endpoints-ctn	none	it calls $str_flatten, which has no proof
-$eo_prog_str-overlap-endpoints-indexof	none	it calls $str_flatten, which has no proof
-$eo_prog_str-overlap-endpoints-replace	none	it calls $str_flatten, which has no proof
-$eo_prog_str-overlap-split-ctn	none	it calls $str_flatten, which has no proof
+$eo_prog_str-overlap-endpoints-ctn	generated	
+$eo_prog_str-overlap-endpoints-indexof	generated	
+$eo_prog_str-overlap-endpoints-replace	generated	
+$eo_prog_str-overlap-split-ctn	generated	
 $eo_prog_str-prefixof-elim	generated	
 $eo_prog_str-prefixof-eq	generated	
 $eo_prog_str-prefixof-one	generated	
@@ -656,15 +656,15 @@ $eo_prog_str-replace-emp-ctn-src	generated
 $eo_prog_str-replace-empty	generated	
 $eo_prog_str-replace-find-base	generated	
 $eo_prog_str-replace-find-first-concat	generated	
-$eo_prog_str-replace-find-pre	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-replace-find-pre	generated	
 $eo_prog_str-replace-id	generated	
 $eo_prog_str-replace-no-contains	generated	
-$eo_prog_str-replace-one-pre	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-replace-one-pre	generated	
 $eo_prog_str-replace-prefix	generated	
-$eo_prog_str-replace-prefix-concat	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$eo_prog_str-replace-re-all-eval	none	it calls $str_flatten, which has no proof
+$eo_prog_str-replace-prefix-concat	generated	
+$eo_prog_str-replace-re-all-eval	generated	
 $eo_prog_str-replace-re-all-none	generated	
-$eo_prog_str-replace-re-eval	none	it calls $str_flatten, which has no proof
+$eo_prog_str-replace-re-eval	generated	
 $eo_prog_str-replace-re-none	generated	
 $eo_prog_str-replace-self	generated	
 $eo_prog_str-replace-self-ctn-simp	generated	
@@ -694,7 +694,7 @@ $eo_prog_str-substr-z-eq-empty-leq	generated
 $eo_prog_str-suffixof-elim	generated	
 $eo_prog_str-suffixof-eq	generated	
 $eo_prog_str-suffixof-one	generated	
-$eo_prog_str-to-int-concat-neg-one	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-to-int-concat-neg-one	generated	
 $eo_prog_str-to-lower-concat	generated	
 $eo_prog_str-to-lower-from-int	generated	
 $eo_prog_str-to-lower-idem	generated	
@@ -705,7 +705,7 @@ $eo_prog_str-to-upper-from-int	generated
 $eo_prog_str-to-upper-idem	generated	
 $eo_prog_str-to-upper-len	generated	
 $eo_prog_str-to-upper-lower	generated	
-$eo_prog_str-update-concat-fit	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eo_prog_str-update-concat-fit	generated	
 $eo_prog_str-update-concat-fit0	generated	
 $eo_prog_str-update-fit	generated	
 $eo_prog_str-update-in-first-concat	generated	
@@ -880,15 +880,15 @@ $eo_typeof_update	generated
 $eo_typeof_zero_extend	generated	
 $eval_sets_inter	generated	
 $eval_sets_minus	generated	
-$eval_sets_op	none	case 0 has eo::list_concat of @@TypedList.cons, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$eval_sets_op	generated	
 $extract_antec	generated	
 $extract_antec_rec	generated	
 $from_clause	generated	
-$get_a_norm	none	it calls $get_a_norm_rec, which has no proof
-$get_a_norm_rec	none	case 0 has eo::list_concat of bvxor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$get_aci_normal_form	none	it calls $get_a_norm, which has no proof
-$get_ai_norm	none	it calls $get_ai_norm_rec, which has no proof
-$get_ai_norm_rec	none	case 0 has eo::list_concat of bvor, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$get_a_norm	generated	
+$get_a_norm_rec	generated	
+$get_aci_normal_form	generated	
+$get_ai_norm	generated	
+$get_ai_norm_rec	generated	
 $get_arg_list_rec	generated	
 $get_arith_poly_norm	generated	
 $get_bv_poly_norm_rec	generated	
@@ -917,8 +917,8 @@ $is_seq_const_rec	generated
 $is_var_list	generated	
 $least_int_gt	generated	
 $lower_not_and	generated	
-$mk_arith_mult_abs_comparison	none	it calls $mk_arith_mult_abs_comparison_rec, which has no proof
-$mk_arith_mult_abs_comparison_rec	none	case 0 has eo::list_concat of *, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$mk_arith_mult_abs_comparison	generated	
+$mk_arith_mult_abs_comparison_rec	generated	
 $mk_arith_mult_neg	generated	
 $mk_arith_mult_pos	generated	
 $mk_arith_mult_sign_sgn	generated	
@@ -963,22 +963,22 @@ $poly_mul_mon	generated
 $poly_neg	generated	
 $re_ac_merge	generated	
 $re_concat_merge	generated	
-$re_flatten	none	it calls $str_flatten, which has no proof
+$re_flatten	generated	
 $re_is_unbound_wildcard	generated	
 $re_nullable	generated	
 $re_rev_comp	generated	
 $re_rev_map_rev	generated	
 $re_split_str_to_re	generated	
-$re_unflatten	none	it calls $re_unflatten_str, which has no proof
-$re_unflatten_str	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$re_unflatten	generated	
+$re_unflatten_str	generated	
 $re_unfold_pos_concat_rec	generated	
-$run_evaluate	none	it calls $str_flatten, which has no proof
+$run_evaluate	generated	
 $run_process_scope	generated	
 $seq_distinct_terms	generated	
 $seq_element_of_unit	generated	
 $seq_empty	generated	
-$seq_eval	none	case 2 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
-$seq_eval_replace_all_rec	none	case 1 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$seq_eval	generated	
+$seq_eval_replace_all_rec	generated	
 $seq_find	generated	
 $seq_is_non_empty	generated	
 $seq_is_prefix	generated	
@@ -1059,7 +1059,7 @@ $str_eval_str_in_re_rec	generated
 $str_first_match_rec	generated	
 $str_first_match_rec_smallest	generated	
 $str_fixed_len_re	generated	
-$str_flatten	none	case 0 has eo::list_concat of str.++, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$str_flatten	generated	
 $str_flatten_word_rec	generated	
 $str_from_int_eval_rec	generated	
 $str_is_compatible	generated	
@@ -1075,19 +1075,19 @@ $str_mk_re_loop_elim_rec	generated
 $str_mk_str_in_re_concat_star_char	generated	
 $str_mk_str_in_re_sigma_rec	generated	
 $str_mk_str_in_re_sigma_star_rec	generated	
-$str_multiset_overapprox	none	case 0 has eo::list_concat of @@TypedList.cons, whose nil test takes more than one term (logos takes lists that end in different nils; Ethos and the runtime do not)
+$str_multiset_overapprox	generated	
 $str_multiset_overapprox_word	generated	
 $str_overlap_rec	generated	
-$str_re_consume	none	it calls $re_flatten, which has no proof
-$str_re_consume_inter	none	it calls $str_re_consume_rec, which has no proof
-$str_re_consume_rec	none	it calls $str_flatten, which has no proof
-$str_re_consume_union	none	it calls $str_re_consume_rec, which has no proof
-$str_re_includes_base_rec	none	it calls $str_flatten, which has no proof
-$str_re_includes_concat	none	it calls $str_re_includes_base_rec, which has no proof
-$str_re_includes_lhs_star	none	it calls $str_re_includes_rec, which has no proof
-$str_re_includes_lhs_union	none	it calls $str_re_includes_rec, which has no proof
-$str_re_includes_rec	none	it calls $str_re_includes_base_rec, which has no proof
-$str_re_includes_rhs_inter	none	it calls $str_re_includes_rec, which has no proof
+$str_re_consume	generated	
+$str_re_consume_inter	generated	
+$str_re_consume_rec	generated	
+$str_re_consume_union	generated	
+$str_re_includes_base_rec	generated	
+$str_re_includes_concat	generated	
+$str_re_includes_lhs_star	generated	
+$str_re_includes_lhs_union	generated	
+$str_re_includes_rec	generated	
+$str_re_includes_rhs_inter	generated	
 $str_reduction_pred	generated	
 $str_strip_prefix	generated	
 $str_to_int_eval_rec	generated	

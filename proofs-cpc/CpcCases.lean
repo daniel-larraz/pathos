@@ -7162,13 +7162,13 @@ def __eo_is_list_nil_bvand.case_0 : Term -> Option (Term)
   | x1 => some ((__eo_is_eq (__eo_to_z (__eo_not x1)) (Term.Numeral 0)))
 
 def __eo_is_list_nil_bvor.case_0 : Term -> Option (Term)
-  | x1 => some ((__eo_is_eq (__eo_to_z x1) (Term.Numeral 0)))
+  | x1 => some ((__eo_and (__eo_is_bin x1) (__eo_is_eq (__eo_to_z x1) (Term.Numeral 0))))
 
 def __eo_is_list_nil_bvxor.case_0 : Term -> Option (Term)
-  | x1 => some ((__eo_is_eq (__eo_to_z x1) (Term.Numeral 0)))
+  | x1 => some ((__eo_and (__eo_is_bin x1) (__eo_is_eq (__eo_to_z x1) (Term.Numeral 0))))
 
 def __eo_is_list_nil_bvadd.case_0 : Term -> Option (Term)
-  | x1 => some ((__eo_is_eq (__eo_to_z x1) (Term.Numeral 0)))
+  | x1 => some ((__eo_and (__eo_is_bin x1) (__eo_is_eq (__eo_to_z x1) (Term.Numeral 0))))
 
 def __eo_is_list_nil_bvmul.case_0 : Term -> Option (Term)
   | x1 => some ((__eo_is_eq x1 (__eo_to_bin (__eo_len x1) (Term.Numeral 1))))

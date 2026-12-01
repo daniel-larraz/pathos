@@ -47,6 +47,15 @@ def eo__24abconv_5fubv_5fto_5fint_5felim.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__abconv_ubv_to_int_elim x_a0 x_a1 x_a2)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$aci_norm_eq`. -/
+def eo__24aci_5fnorm_5feq.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24aci_5fnorm_5feq s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__aci_norm_eq x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$are_distinct_terms_list`. -/
 def eo__24are_5fdistinct_5fterms_5flist.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -659,6 +668,15 @@ def eo__24eo_5fStateObj_5fproven.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_StateObj_proven x_a0)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_checker_is_refutation`. -/
+def eo__24eo_5fchecker_5fis_5frefutation.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24eo_5fchecker_5fis_5frefutation s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_checker_is_refutation x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_cmd_step_pop_proven`. -/
 def eo__24eo_5fcmd_5fstep_5fpop_5fproven.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -666,6 +684,15 @@ def eo__24eo_5fcmd_5fstep_5fpop_5fproven.Spec (n : Nat) : Prop :=
     eo__24eo_5fcmd_5fstep_5fpop_5fproven s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_cmd_step_pop_proven x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_cmd_step_proven`. -/
+def eo__24eo_5fcmd_5fstep_5fproven.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → StateOK x_a0 →
+    eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_cmd_step_proven x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_datatype_cons_selectors_rec`. -/
@@ -785,6 +812,15 @@ def eo__24eo_5finvoke_5fassume_5flist.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_invoke_assume_list x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_invoke_cmd`. -/
+def eo__24eo_5finvoke_5fcmd.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → StateOK x_a0 →
+    eo__24eo_5finvoke_5fcmd s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_invoke_cmd x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_invoke_cmd_check_proven`. -/
 def eo__24eo_5finvoke_5fcmd_5fcheck_5fproven.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -792,6 +828,15 @@ def eo__24eo_5finvoke_5fcmd_5fcheck_5fproven.Spec (n : Nat) : Prop :=
     eo__24eo_5finvoke_5fcmd_5fcheck_5fproven s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_invoke_cmd_check_proven x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_invoke_cmd_list`. -/
+def eo__24eo_5finvoke_5fcmd_5flist.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → StateOK x_a0 →
+    eo__24eo_5finvoke_5fcmd_5flist s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_invoke_cmd_list x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_invoke_cmd_step_pop`. -/
@@ -1062,6 +1107,15 @@ def eo__24eo_5fprog_5fabsorb.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fabsorb s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_absorb x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_aci_norm`. -/
+def eo__24eo_5fprog_5faci_5fnorm.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5faci_5fnorm s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_aci_norm x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_alpha_equiv`. -/
@@ -1424,6 +1478,15 @@ def eo__24eo_5fprog_5farith_2dmin_2dlt2.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_arith_min_lt2 x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_arith-mod-over-mod`. -/
+def eo__24eo_5fprog_5farith_2dmod_2dover_2dmod.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5farith_2dmod_2dover_2dmod s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_arith_mod_over_mod x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_arith-mod-over-mod-1`. -/
 def eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2d1.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -1431,6 +1494,15 @@ def eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2d1.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2d1 s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_arith_mod_over_mod_1 x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_arith-mod-over-mod-mult`. -/
+def eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2dmult.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2dmult s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_arith_mod_over_mod_mult x_a0 x_a1 x_a2 x_a3 x_a4)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_arith-string-pred-entail`. -/
@@ -1458,6 +1530,15 @@ def eo__24eo_5fprog_5farith_2dto_2dint_2delim_2dto_2dreal.Spec (n : Nat) : Prop 
     eo__24eo_5fprog_5farith_2dto_2dint_2delim_2dto_2dreal s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_arith_to_int_elim_to_real x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_arith_mult_abs_comparison`. -/
+def eo__24eo_5fprog_5farith_5fmult_5fabs_5fcomparison.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5farith_5fmult_5fabs_5fcomparison s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_arith_mult_abs_comparison x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_arith_mult_neg`. -/
@@ -1919,6 +2000,51 @@ def eo__24eo_5fprog_5fbool_2dxor_2dtrue.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bool_xor_true x_a0)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_bv-and-concat-pullup`. -/
+def eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 →
+    eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_and_concat_pullup x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-and-concat-pullup2`. -/
+def eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 →
+    eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_and_concat_pullup2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-and-concat-pullup3`. -/
+def eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _) (x_a11 : _) (x_a12 : _) (x_a13 : _) (x_a14 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 → Represents.rep s a11 x_a11 → Represents.rep s a12 x_a12 → Represents.rep s a13 x_a13 → Represents.rep s a14 x_a14 →
+    eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_and_concat_pullup3 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10 x_a11 x_a12 x_a13 x_a14)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-and-simplify-1`. -/
+def eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d1.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d1 s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_and_simplify_1 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-and-simplify-2`. -/
+def eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d2.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d2 s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_and_simplify_2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_bv-ashr-by-const-0`. -/
 def eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -2351,6 +2477,24 @@ def eo__24eo_5fprog_5fbv_2dmerge_2dsign_2dextend_2d2.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_merge_sign_extend_2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_bv-mult-pow2-1`. -/
+def eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 →
+    eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_mult_pow2_1 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-mult-pow2-2`. -/
+def eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 →
+    eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_mult_pow2_2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_bv-mult-pow2-2b`. -/
 def eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -2439,6 +2583,51 @@ def eo__24eo_5fprog_5fbv_2dnot_2dxor.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fbv_2dnot_2dxor s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_not_xor x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-or-concat-pullup`. -/
+def eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 →
+    eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_or_concat_pullup x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-or-concat-pullup2`. -/
+def eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 →
+    eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_or_concat_pullup2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-or-concat-pullup3`. -/
+def eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _) (x_a11 : _) (x_a12 : _) (x_a13 : _) (x_a14 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 → Represents.rep s a11 x_a11 → Represents.rep s a12 x_a12 → Represents.rep s a13 x_a13 → Represents.rep s a14 x_a14 →
+    eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_or_concat_pullup3 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10 x_a11 x_a12 x_a13 x_a14)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-or-simplify-1`. -/
+def eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1 s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_or_simplify_1 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-or-simplify-2`. -/
+def eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d2.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d2 s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_or_simplify_2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_bv-redand-eliminate`. -/
@@ -2810,6 +2999,15 @@ def eo__24eo_5fprog_5fbv_2dule_2dzero.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_ule_zero x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_bv-ult-add-one`. -/
+def eo__24eo_5fprog_5fbv_2dult_2dadd_2done.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 →
+    eo__24eo_5fprog_5fbv_2dult_2dadd_2done s a0 a1 a2 a3 a4 a5 a6 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_ult_add_one x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_bv-ult-one`. -/
 def eo__24eo_5fprog_5fbv_2dult_2done.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -2909,6 +3107,33 @@ def eo__24eo_5fprog_5fbv_2dxnor_2deliminate.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xnor_eliminate x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_bv-xor-concat-pullup`. -/
+def eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 →
+    eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_concat_pullup x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-xor-concat-pullup2`. -/
+def eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 →
+    eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_concat_pullup2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-xor-concat-pullup3`. -/
+def eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _) (x_a8 : _) (x_a9 : _) (x_a10 : _) (x_a11 : _) (x_a12 : _) (x_a13 : _) (x_a14 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 → Represents.rep s a8 x_a8 → Represents.rep s a9 x_a9 → Represents.rep s a10 x_a10 → Represents.rep s a11 x_a11 → Represents.rep s a12 x_a12 → Represents.rep s a13 x_a13 → Represents.rep s a14 x_a14 →
+    eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3 s a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_concat_pullup3 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8 x_a9 x_a10 x_a11 x_a12 x_a13 x_a14)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_bv-xor-duplicate`. -/
 def eo__24eo_5fprog_5fbv_2dxor_2dduplicate.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -2925,6 +3150,42 @@ def eo__24eo_5fprog_5fbv_2dxor_2dnot.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fbv_2dxor_2dnot s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_not x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-xor-ones`. -/
+def eo__24eo_5fprog_5fbv_2dxor_2dones.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fbv_2dxor_2dones s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_ones x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-xor-simplify-1`. -/
+def eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d1.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d1 s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_simplify_1 x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-xor-simplify-2`. -/
+def eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d2.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d2 s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_simplify_2 x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_bv-xor-simplify-3`. -/
+def eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d3.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d3 s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_xor_simplify_3 x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_bv-zero-extend-eliminate`. -/
@@ -3224,6 +3485,15 @@ def eo__24eo_5fprog_5fcnf_5fxor_5fpos2.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_cnf_xor_pos2 x_a0)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_concat_cprop`. -/
+def eo__24eo_5fprog_5fconcat_5fcprop.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 →
+    eo__24eo_5fprog_5fconcat_5fcprop s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_concat_cprop x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_concat_csplit`. -/
 def eo__24eo_5fprog_5fconcat_5fcsplit.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -3492,6 +3762,15 @@ def eo__24eo_5fprog_5fequiv_5felim2.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fequiv_5felim2 s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_equiv_elim2 x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_evaluate`. -/
+def eo__24eo_5fprog_5fevaluate.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fevaluate s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_evaluate x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_exists-elim`. -/
@@ -4133,6 +4412,15 @@ def eo__24eo_5fprog_5fre_2dinter_2dcstring_2dneg.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_re_inter_cstring_neg x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_re-inter-inclusion`. -/
+def eo__24eo_5fprog_5fre_2dinter_2dinclusion.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fre_2dinter_2dinclusion s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_re_inter_inclusion x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_re-loop-elim`. -/
 def eo__24eo_5fprog_5fre_2dloop_2delim.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -4286,6 +4574,15 @@ def eo__24eo_5fprog_5fre_2dunion_2dconst_2delim.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_re_union_const_elim x_a0 x_a1 x_a2)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_re-union-inclusion`. -/
+def eo__24eo_5fprog_5fre_2dunion_2dinclusion.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fre_2dunion_2dinclusion s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_re_union_inclusion x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_re_concat`. -/
 def eo__24eo_5fprog_5fre_5fconcat.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -4367,6 +4664,15 @@ def eo__24eo_5fprog_5fscope.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_scope x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_seq-eval-op`. -/
+def eo__24eo_5fprog_5fseq_2deval_2dop.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fseq_2deval_2dop s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_seq_eval_op x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_seq-len-rev`. -/
 def eo__24eo_5fprog_5fseq_2dlen_2drev.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -4394,6 +4700,15 @@ def eo__24eo_5fprog_5fseq_2dnth_2dconcat_2dunit.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_seq_nth_concat_unit x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_seq-nth-concat-unit-gen`. -/
+def eo__24eo_5fprog_5fseq_2dnth_2dconcat_2dunit_2dgen.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fseq_2dnth_2dconcat_2dunit_2dgen s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_seq_nth_concat_unit_gen x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_seq-nth-unit`. -/
 def eo__24eo_5fprog_5fseq_2dnth_2dunit.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -4401,6 +4716,15 @@ def eo__24eo_5fprog_5fseq_2dnth_2dunit.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fseq_2dnth_2dunit s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_seq_nth_unit x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_seq-rev-concat`. -/
+def eo__24eo_5fprog_5fseq_2drev_2dconcat.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 →
+    eo__24eo_5fprog_5fseq_2drev_2dconcat s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_seq_rev_concat x_a0 x_a1 x_a2)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_seq-rev-rev`. -/
@@ -4437,6 +4761,15 @@ def eo__24eo_5fprog_5fsets_2deq_2dsingleton_2demp.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fsets_2deq_2dsingleton_2demp s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_sets_eq_singleton_emp x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_sets-eval-op`. -/
+def eo__24eo_5fprog_5fsets_2deval_2dop.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fsets_2deval_2dop s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_sets_eval_op x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_sets-insert-elim`. -/
@@ -4691,6 +5024,15 @@ def eo__24eo_5fprog_5fstr_2dconcat_2dclash.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_concat_clash x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-concat-clash-rev`. -/
+def eo__24eo_5fprog_5fstr_2dconcat_2dclash_2drev.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fstr_2dconcat_2dclash_2drev s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_concat_clash_rev x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-concat-clash2`. -/
 def eo__24eo_5fprog_5fstr_2dconcat_2dclash2.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -4698,6 +5040,15 @@ def eo__24eo_5fprog_5fstr_2dconcat_2dclash2.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dconcat_2dclash2 s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_concat_clash2 x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-concat-clash2-rev`. -/
+def eo__24eo_5fprog_5fstr_2dconcat_2dclash2_2drev.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fstr_2dconcat_2dclash2_2drev s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_concat_clash2_rev x_a0 x_a1 x_a2 x_a3 x_a4)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-concat-unify`. -/
@@ -4718,6 +5069,24 @@ def eo__24eo_5fprog_5fstr_2dconcat_2dunify_2dbase.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_concat_unify_base x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-concat-unify-base-rev`. -/
+def eo__24eo_5fprog_5fstr_2dconcat_2dunify_2dbase_2drev.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24eo_5fprog_5fstr_2dconcat_2dunify_2dbase_2drev s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_concat_unify_base_rev x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-concat-unify-rev`. -/
+def eo__24eo_5fprog_5fstr_2dconcat_2dunify_2drev.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fstr_2dconcat_2dunify_2drev s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_concat_unify_rev x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-contains-char`. -/
 def eo__24eo_5fprog_5fstr_2dcontains_2dchar.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -4725,6 +5094,24 @@ def eo__24eo_5fprog_5fstr_2dcontains_2dchar.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dcontains_2dchar s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_char x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-contains-concat-find`. -/
+def eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_concat_find x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-contains-concat-find-contra`. -/
+def eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind_2dcontra.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind_2dcontra s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_concat_find_contra x_a0 x_a1 x_a2 x_a3 x_a4)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-contains-emp`. -/
@@ -4797,6 +5184,24 @@ def eo__24eo_5fprog_5fstr_2dcontains_2dsplit_2dchar.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dcontains_2dsplit_2dchar s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_split_char x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-ctn-multiset-subset`. -/
+def eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_ctn_multiset_subset x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-eq-ctn-false`. -/
+def eo__24eo_5fprog_5fstr_2deq_2dctn_2dfalse.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fstr_2deq_2dctn_2dfalse s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_eq_ctn_false x_a0 x_a1 x_a2 x_a3 x_a4)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-eq-ctn-full-false1`. -/
@@ -4907,6 +5312,15 @@ def eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar.Spec (n : Nat) : Prop
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_in_re_concat_star_char x_a0)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-in-re-consume`. -/
+def eo__24eo_5fprog_5fstr_2din_2dre_2dconsume.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2din_2dre_2dconsume s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_in_re_consume x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-in-re-contains`. -/
 def eo__24eo_5fprog_5fstr_2din_2dre_2dcontains.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -4914,6 +5328,15 @@ def eo__24eo_5fprog_5fstr_2din_2dre_2dcontains.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2din_2dre_2dcontains s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_in_re_contains x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-in-re-eval`. -/
+def eo__24eo_5fprog_5fstr_2din_2dre_2deval.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2din_2dre_2deval s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_in_re_eval x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-in-re-from-int-dig-range`. -/
@@ -4977,6 +5400,15 @@ def eo__24eo_5fprog_5fstr_2din_2dre_2dunion_2delim.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2din_2dre_2dunion_2delim s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_in_re_union_elim x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-indexof-contains-concat-pre`. -/
+def eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dconcat_2dpre.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dconcat_2dpre s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_indexof_contains_concat_pre x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-indexof-contains-pre`. -/
@@ -5051,6 +5483,15 @@ def eo__24eo_5fprog_5fstr_2dindexof_2doob2.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_indexof_oob2 x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-indexof-prefix-concat`. -/
+def eo__24eo_5fprog_5fstr_2dindexof_2dprefix_2dconcat.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 →
+    eo__24eo_5fprog_5fstr_2dindexof_2dprefix_2dconcat s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_indexof_prefix_concat x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-indexof-re-emp-re`. -/
 def eo__24eo_5fprog_5fstr_2dindexof_2dre_2demp_2dre.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -5058,6 +5499,15 @@ def eo__24eo_5fprog_5fstr_2dindexof_2dre_2demp_2dre.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dindexof_2dre_2demp_2dre s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_indexof_re_emp_re x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-indexof-re-eval`. -/
+def eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_indexof_re_eval x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-indexof-re-none`. -/
@@ -5168,6 +5618,24 @@ def eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dbase_2d2.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_leq_concat_base_2 x_a0 x_a1 x_a2 x_a3 x_a4)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-leq-concat-false`. -/
+def eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dfalse.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 →
+    eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dfalse s a0 a1 a2 a3 a4 a5 a6 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_leq_concat_false x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-leq-concat-true`. -/
+def eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dtrue.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 →
+    eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dtrue s a0 a1 a2 a3 a4 a5 a6 a7 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_leq_concat_true x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-leq-empty`. -/
 def eo__24eo_5fprog_5fstr_2dleq_2dempty.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -5193,6 +5661,42 @@ def eo__24eo_5fprog_5fstr_2dlt_2delim.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dlt_2delim s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_lt_elim x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-overlap-endpoints-ctn`. -/
+def eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_overlap_endpoints_ctn x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-overlap-endpoints-indexof`. -/
+def eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_overlap_endpoints_indexof x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-overlap-endpoints-replace`. -/
+def eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_overlap_endpoints_replace x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-overlap-split-ctn`. -/
+def eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_overlap_split_ctn x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-prefixof-elim`. -/
@@ -5438,6 +5942,15 @@ def eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dfirst_2dconcat.Spec (n : Nat) : Pro
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_find_first_concat x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7 x_a8)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-replace-find-pre`. -/
+def eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dpre.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dpre s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_find_pre x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-replace-id`. -/
 def eo__24eo_5fprog_5fstr_2dreplace_2did.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -5456,6 +5969,15 @@ def eo__24eo_5fprog_5fstr_2dreplace_2dno_2dcontains.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_no_contains x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-replace-one-pre`. -/
+def eo__24eo_5fprog_5fstr_2dreplace_2done_2dpre.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fstr_2dreplace_2done_2dpre s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_one_pre x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-replace-prefix`. -/
 def eo__24eo_5fprog_5fstr_2dreplace_2dprefix.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -5465,6 +5987,24 @@ def eo__24eo_5fprog_5fstr_2dreplace_2dprefix.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_prefix x_a0 x_a1 x_a2 x_a3)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-replace-prefix-concat`. -/
+def eo__24eo_5fprog_5fstr_2dreplace_2dprefix_2dconcat.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24eo_5fprog_5fstr_2dreplace_2dprefix_2dconcat s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_prefix_concat x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-replace-re-all-eval`. -/
+def eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_re_all_eval x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-replace-re-all-none`. -/
 def eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2dnone.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -5472,6 +6012,15 @@ def eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2dnone.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2dnone s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_re_all_none x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-replace-re-eval`. -/
+def eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_re_eval x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-replace-re-none`. -/
@@ -5735,6 +6284,15 @@ def eo__24eo_5fprog_5fstr_2dsuffixof_2done.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_suffixof_one x_a0 x_a1 x_a2)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-to-int-concat-neg-one`. -/
+def eo__24eo_5fprog_5fstr_2dto_2dint_2dconcat_2dneg_2done.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fstr_2dto_2dint_2dconcat_2dneg_2done s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_to_int_concat_neg_one x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-to-lower-concat`. -/
 def eo__24eo_5fprog_5fstr_2dto_2dlower_2dconcat.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -5823,6 +6381,15 @@ def eo__24eo_5fprog_5fstr_2dto_2dupper_2dlower.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dto_2dupper_2dlower s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_to_upper_lower x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-update-concat-fit`. -/
+def eo__24eo_5fprog_5fstr_2dupdate_2dconcat_2dfit.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 →
+    eo__24eo_5fprog_5fstr_2dupdate_2dconcat_2dfit s a0 a1 a2 a3 a4 a5 a6 a7 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_update_concat_fit x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-update-concat-fit0`. -/
@@ -7391,6 +7958,15 @@ def eo__24eval_5fsets_5fminus.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eval_sets_minus x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eval_sets_op`. -/
+def eo__24eval_5fsets_5fop.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24eval_5fsets_5fop s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eval_sets_op x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$extract_antec`. -/
 def eo__24extract_5fantec.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -7416,6 +7992,51 @@ def eo__24from_5fclause.Spec (n : Nat) : Prop :=
     eo__24from_5fclause s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__from_clause x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$get_a_norm`. -/
+def eo__24get_5fa_5fnorm.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → PinnedHead [Eo.Term.UOp Eo.UserOp.bvxor, Eo.Term.UOp Eo.UserOp.str_concat, Eo.Term.UOp Eo.UserOp.re_concat, Eo.Term.UOp Eo.UserOp.concat] x_a0 →
+    eo__24get_5fa_5fnorm s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__get_a_norm x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$get_a_norm_rec`. -/
+def eo__24get_5fa_5fnorm_5frec.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Pinned [Eo.Term.UOp Eo.UserOp.bvxor, Eo.Term.UOp Eo.UserOp.str_concat, Eo.Term.UOp Eo.UserOp.re_concat, Eo.Term.UOp Eo.UserOp.concat] x_a0 →
+    eo__24get_5fa_5fnorm_5frec s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__get_a_norm_rec x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$get_aci_normal_form`. -/
+def eo__24get_5faci_5fnormal_5fform.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24get_5faci_5fnormal_5fform s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__get_aci_normal_form x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$get_ai_norm`. -/
+def eo__24get_5fai_5fnorm.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → PinnedHead [Eo.Term.UOp Eo.UserOp.or, Eo.Term.UOp Eo.UserOp.and, Eo.Term.UOp Eo.UserOp.re_union, Eo.Term.UOp Eo.UserOp.re_inter, Eo.Term.UOp Eo.UserOp.bvor, Eo.Term.UOp Eo.UserOp.bvand] x_a0 →
+    eo__24get_5fai_5fnorm s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__get_ai_norm x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$get_ai_norm_rec`. -/
+def eo__24get_5fai_5fnorm_5frec.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Pinned [Eo.Term.UOp Eo.UserOp.or, Eo.Term.UOp Eo.UserOp.and, Eo.Term.UOp Eo.UserOp.re_union, Eo.Term.UOp Eo.UserOp.re_inter, Eo.Term.UOp Eo.UserOp.bvor, Eo.Term.UOp Eo.UserOp.bvand] x_a0 →
+    eo__24get_5fai_5fnorm_5frec s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__get_ai_norm_rec x_a0 x_a1 x_a2)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$get_arg_list_rec`. -/
@@ -7668,6 +8289,24 @@ def eo__24lower_5fnot_5fand.Spec (n : Nat) : Prop :=
     eo__24lower_5fnot_5fand s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__lower_not_and x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$mk_arith_mult_abs_comparison`. -/
+def eo__24mk_5farith_5fmult_5fabs_5fcomparison.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24mk_5farith_5fmult_5fabs_5fcomparison s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__mk_arith_mult_abs_comparison x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$mk_arith_mult_abs_comparison_rec`. -/
+def eo__24mk_5farith_5fmult_5fabs_5fcomparison_5frec.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24mk_5farith_5fmult_5fabs_5fcomparison_5frec s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__mk_arith_mult_abs_comparison_rec x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$mk_arith_mult_neg`. -/
@@ -8066,6 +8705,15 @@ def eo__24re_5fconcat_5fmerge.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__re_concat_merge x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$re_flatten`. -/
+def eo__24re_5fflatten.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24re_5fflatten s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__re_flatten x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$re_is_unbound_wildcard`. -/
 def eo__24re_5fis_5funbound_5fwildcard.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -8111,6 +8759,24 @@ def eo__24re_5fsplit_5fstr_5fto_5fre.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__re_split_str_to_re x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$re_unflatten`. -/
+def eo__24re_5funflatten.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24re_5funflatten s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__re_unflatten x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$re_unflatten_str`. -/
+def eo__24re_5funflatten_5fstr.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24re_5funflatten_5fstr s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__re_unflatten_str x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$re_unfold_pos_concat_rec`. -/
 def eo__24re_5funfold_5fpos_5fconcat_5frec.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -8118,6 +8784,15 @@ def eo__24re_5funfold_5fpos_5fconcat_5frec.Spec (n : Nat) : Prop :=
     eo__24re_5funfold_5fpos_5fconcat_5frec s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__re_unfold_pos_concat_rec x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$run_evaluate`. -/
+def eo__24run_5fevaluate.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24run_5fevaluate s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__run_evaluate x_a0)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$run_process_scope`. -/
@@ -8154,6 +8829,24 @@ def eo__24seq_5fempty.Spec (n : Nat) : Prop :=
     eo__24seq_5fempty s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__seq_empty x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$seq_eval`. -/
+def eo__24seq_5feval.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24seq_5feval s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__seq_eval x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$seq_eval_replace_all_rec`. -/
+def eo__24seq_5feval_5freplace_5fall_5frec.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24seq_5feval_5freplace_5fall_5frec s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__seq_eval_replace_all_rec x_a0 x_a1 x_a2 x_a3 x_a4)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$seq_find`. -/
@@ -8876,6 +9569,15 @@ def eo__24str_5ffixed_5flen_5fre.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__str_fixed_len_re x_a0)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$str_flatten`. -/
+def eo__24str_5fflatten.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24str_5fflatten s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_flatten x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$str_flatten_word_rec`. -/
 def eo__24str_5fflatten_5fword_5frec.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -9011,6 +9713,15 @@ def eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__str_mk_str_in_re_sigma_star_rec x_a0 x_a1 x_a2)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$str_multiset_overapprox`. -/
+def eo__24str_5fmultiset_5foverapprox.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 →
+    eo__24str_5fmultiset_5foverapprox s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_multiset_overapprox x_a0)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$str_multiset_overapprox_word`. -/
 def eo__24str_5fmultiset_5foverapprox_5fword.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 : Term) (x_a0 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -9027,6 +9738,96 @@ def eo__24str_5foverlap_5frec.Spec (n : Nat) : Prop :=
     eo__24str_5foverlap_5frec s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__str_overlap_rec x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_consume`. -/
+def eo__24str_5fre_5fconsume.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24str_5fre_5fconsume s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_consume x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_consume_inter`. -/
+def eo__24str_5fre_5fconsume_5finter.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 →
+    eo__24str_5fre_5fconsume_5finter s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_consume_inter x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_consume_rec`. -/
+def eo__24str_5fre_5fconsume_5frec.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 →
+    eo__24str_5fre_5fconsume_5frec s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_consume_rec x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_consume_union`. -/
+def eo__24str_5fre_5fconsume_5funion.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 →
+    eo__24str_5fre_5fconsume_5funion s a0 a1 a2 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_consume_union x_a0 x_a1 x_a2)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_includes_base_rec`. -/
+def eo__24str_5fre_5fincludes_5fbase_5frec.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24str_5fre_5fincludes_5fbase_5frec s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_includes_base_rec x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_includes_concat`. -/
+def eo__24str_5fre_5fincludes_5fconcat.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 →
+    eo__24str_5fre_5fincludes_5fconcat s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_includes_concat x_a0 x_a1 x_a2 x_a3)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_includes_lhs_star`. -/
+def eo__24str_5fre_5fincludes_5flhs_5fstar.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24str_5fre_5fincludes_5flhs_5fstar s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_includes_lhs_star x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_includes_lhs_union`. -/
+def eo__24str_5fre_5fincludes_5flhs_5funion.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24str_5fre_5fincludes_5flhs_5funion s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_includes_lhs_union x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_includes_rec`. -/
+def eo__24str_5fre_5fincludes_5frec.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24str_5fre_5fincludes_5frec s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_includes_rec x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$str_re_includes_rhs_inter`. -/
+def eo__24str_5fre_5fincludes_5frhs_5finter.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 →
+    eo__24str_5fre_5fincludes_5frhs_5finter s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__str_re_includes_rhs_inter x_a0 x_a1)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$str_reduction_pred`. -/
@@ -9208,6 +10009,7 @@ def eo__24typed_5flist_5felement_5ftype.Spec (n : Nat) : Prop :=
 structure Specs (n : Nat) : Prop where
   eo__24abconv_5fint_5fto_5fbv_5felim : eo__24abconv_5fint_5fto_5fbv_5felim.Spec n
   eo__24abconv_5fubv_5fto_5fint_5felim : eo__24abconv_5fubv_5fto_5fint_5felim.Spec n
+  eo__24aci_5fnorm_5feq : eo__24aci_5fnorm_5feq.Spec n
   eo__24are_5fdistinct_5fterms_5flist : eo__24are_5fdistinct_5fterms_5flist.Spec n
   eo__24are_5fdistinct_5fterms_5flist_5frec : eo__24are_5fdistinct_5fterms_5flist_5frec.Spec n
   eo__24are_5fdistinct_5fterms_5ftype : eo__24are_5fdistinct_5fterms_5ftype.Spec n
@@ -9276,7 +10078,9 @@ structure Specs (n : Nat) : Prop where
   eo__24dt_5fget_5fselectors_5fof_5fapp : eo__24dt_5fget_5fselectors_5fof_5fapp.Spec n
   eo__24dt_5fupdater_5felim_5frhs : eo__24dt_5fupdater_5felim_5frhs.Spec n
   eo__24eo_5fStateObj_5fproven : eo__24eo_5fStateObj_5fproven.Spec n
+  eo__24eo_5fchecker_5fis_5frefutation : eo__24eo_5fchecker_5fis_5frefutation.Spec n
   eo__24eo_5fcmd_5fstep_5fpop_5fproven : eo__24eo_5fcmd_5fstep_5fpop_5fproven.Spec n
+  eo__24eo_5fcmd_5fstep_5fproven : eo__24eo_5fcmd_5fstep_5fproven.Spec n
   eo__24eo_5fdatatype_5fcons_5fselectors_5frec : eo__24eo_5fdatatype_5fcons_5fselectors_5frec.Spec n
   eo__24eo_5fdatatype_5fconstructors_5frec : eo__24eo_5fdatatype_5fconstructors_5frec.Spec n
   eo__24eo_5fdd_5flookup : eo__24eo_5fdd_5flookup.Spec n
@@ -9290,7 +10094,9 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fdt_5fselectors_5fmain : eo__24eo_5fdt_5fselectors_5fmain.Spec n
   eo__24eo_5fdtc_5fresolve : eo__24eo_5fdtc_5fresolve.Spec n
   eo__24eo_5finvoke_5fassume_5flist : eo__24eo_5finvoke_5fassume_5flist.Spec n
+  eo__24eo_5finvoke_5fcmd : eo__24eo_5finvoke_5fcmd.Spec n
   eo__24eo_5finvoke_5fcmd_5fcheck_5fproven : eo__24eo_5finvoke_5fcmd_5fcheck_5fproven.Spec n
+  eo__24eo_5finvoke_5fcmd_5flist : eo__24eo_5finvoke_5fcmd_5flist.Spec n
   eo__24eo_5finvoke_5fcmd_5fstep_5fpop : eo__24eo_5finvoke_5fcmd_5fstep_5fpop.Spec n
   eo__24eo_5fis_5fbool_5ftype : eo__24eo_5fis_5fbool_5ftype.Spec n
   eo__24eo_5fis_5fclosed : eo__24eo_5fis_5fclosed.Spec n
@@ -9321,6 +10127,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fnil_5fbvxor : eo__24eo_5fnil_5fbvxor.Spec n
   eo__24eo_5fnil_5fstr_2e_2b_2b : eo__24eo_5fnil_5fstr_2e_2b_2b.Spec n
   eo__24eo_5fprog_5fabsorb : eo__24eo_5fprog_5fabsorb.Spec n
+  eo__24eo_5fprog_5faci_5fnorm : eo__24eo_5fprog_5faci_5fnorm.Spec n
   eo__24eo_5fprog_5falpha_5fequiv : eo__24eo_5fprog_5falpha_5fequiv.Spec n
   eo__24eo_5fprog_5fand_5felim : eo__24eo_5fprog_5fand_5felim.Spec n
   eo__24eo_5fprog_5fand_5fintro : eo__24eo_5fprog_5fand_5fintro.Spec n
@@ -9361,10 +10168,13 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5farith_2dmax_2dgeq2 : eo__24eo_5fprog_5farith_2dmax_2dgeq2.Spec n
   eo__24eo_5fprog_5farith_2dmin_2dlt1 : eo__24eo_5fprog_5farith_2dmin_2dlt1.Spec n
   eo__24eo_5fprog_5farith_2dmin_2dlt2 : eo__24eo_5fprog_5farith_2dmin_2dlt2.Spec n
+  eo__24eo_5fprog_5farith_2dmod_2dover_2dmod : eo__24eo_5fprog_5farith_2dmod_2dover_2dmod.Spec n
   eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2d1 : eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2d1.Spec n
+  eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2dmult : eo__24eo_5fprog_5farith_2dmod_2dover_2dmod_2dmult.Spec n
   eo__24eo_5fprog_5farith_2dstring_2dpred_2dentail : eo__24eo_5fprog_5farith_2dstring_2dpred_2dentail.Spec n
   eo__24eo_5fprog_5farith_2dstring_2dpred_2dsafe_2dapprox : eo__24eo_5fprog_5farith_2dstring_2dpred_2dsafe_2dapprox.Spec n
   eo__24eo_5fprog_5farith_2dto_2dint_2delim_2dto_2dreal : eo__24eo_5fprog_5farith_2dto_2dint_2delim_2dto_2dreal.Spec n
+  eo__24eo_5fprog_5farith_5fmult_5fabs_5fcomparison : eo__24eo_5fprog_5farith_5fmult_5fabs_5fcomparison.Spec n
   eo__24eo_5fprog_5farith_5fmult_5fneg : eo__24eo_5fprog_5farith_5fmult_5fneg.Spec n
   eo__24eo_5fprog_5farith_5fmult_5fpos : eo__24eo_5fprog_5farith_5fmult_5fpos.Spec n
   eo__24eo_5fprog_5farith_5fmult_5fsign : eo__24eo_5fprog_5farith_5fmult_5fsign.Spec n
@@ -9416,6 +10226,11 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fbool_2dxor_2dnrefl : eo__24eo_5fprog_5fbool_2dxor_2dnrefl.Spec n
   eo__24eo_5fprog_5fbool_2dxor_2drefl : eo__24eo_5fprog_5fbool_2dxor_2drefl.Spec n
   eo__24eo_5fprog_5fbool_2dxor_2dtrue : eo__24eo_5fprog_5fbool_2dxor_2dtrue.Spec n
+  eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup : eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup.Spec n
+  eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2 : eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2.Spec n
+  eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3 : eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3.Spec n
+  eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d1 : eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d1.Spec n
+  eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d2 : eo__24eo_5fprog_5fbv_2dand_2dsimplify_2d2.Spec n
   eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0 : eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0.Spec n
   eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1 : eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1.Spec n
   eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2 : eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2.Spec n
@@ -9464,6 +10279,8 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fbv_2dlt_2dself : eo__24eo_5fprog_5fbv_2dlt_2dself.Spec n
   eo__24eo_5fprog_5fbv_2dmerge_2dsign_2dextend_2d1 : eo__24eo_5fprog_5fbv_2dmerge_2dsign_2dextend_2d1.Spec n
   eo__24eo_5fprog_5fbv_2dmerge_2dsign_2dextend_2d2 : eo__24eo_5fprog_5fbv_2dmerge_2dsign_2dextend_2d2.Spec n
+  eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1 : eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1.Spec n
+  eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2 : eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2.Spec n
   eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b : eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b.Spec n
   eo__24eo_5fprog_5fbv_2dmult_2dslt_2dmult_2d1 : eo__24eo_5fprog_5fbv_2dmult_2dslt_2dmult_2d1.Spec n
   eo__24eo_5fprog_5fbv_2dmult_2dslt_2dmult_2d2 : eo__24eo_5fprog_5fbv_2dmult_2dslt_2dmult_2d2.Spec n
@@ -9474,6 +10291,11 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fbv_2dnot_2dneq : eo__24eo_5fprog_5fbv_2dnot_2dneq.Spec n
   eo__24eo_5fprog_5fbv_2dnot_2dult : eo__24eo_5fprog_5fbv_2dnot_2dult.Spec n
   eo__24eo_5fprog_5fbv_2dnot_2dxor : eo__24eo_5fprog_5fbv_2dnot_2dxor.Spec n
+  eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup : eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup.Spec n
+  eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2 : eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2.Spec n
+  eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3 : eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3.Spec n
+  eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1 : eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1.Spec n
+  eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d2 : eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d2.Spec n
   eo__24eo_5fprog_5fbv_2dredand_2deliminate : eo__24eo_5fprog_5fbv_2dredand_2deliminate.Spec n
   eo__24eo_5fprog_5fbv_2dredor_2deliminate : eo__24eo_5fprog_5fbv_2dredor_2deliminate.Spec n
   eo__24eo_5fprog_5fbv_2drepeat_2delim : eo__24eo_5fprog_5fbv_2drepeat_2delim.Spec n
@@ -9515,6 +10337,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fbv_2dule_2dmax : eo__24eo_5fprog_5fbv_2dule_2dmax.Spec n
   eo__24eo_5fprog_5fbv_2dule_2dself : eo__24eo_5fprog_5fbv_2dule_2dself.Spec n
   eo__24eo_5fprog_5fbv_2dule_2dzero : eo__24eo_5fprog_5fbv_2dule_2dzero.Spec n
+  eo__24eo_5fprog_5fbv_2dult_2dadd_2done : eo__24eo_5fprog_5fbv_2dult_2dadd_2done.Spec n
   eo__24eo_5fprog_5fbv_2dult_2done : eo__24eo_5fprog_5fbv_2dult_2done.Spec n
   eo__24eo_5fprog_5fbv_2dult_2dones : eo__24eo_5fprog_5fbv_2dult_2dones.Spec n
   eo__24eo_5fprog_5fbv_2dult_2dself : eo__24eo_5fprog_5fbv_2dult_2dself.Spec n
@@ -9526,8 +10349,15 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fbv_2durem_2dself : eo__24eo_5fprog_5fbv_2durem_2dself.Spec n
   eo__24eo_5fprog_5fbv_2dusubo_2deliminate : eo__24eo_5fprog_5fbv_2dusubo_2deliminate.Spec n
   eo__24eo_5fprog_5fbv_2dxnor_2deliminate : eo__24eo_5fprog_5fbv_2dxnor_2deliminate.Spec n
+  eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup : eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup.Spec n
+  eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2 : eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2.Spec n
+  eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3 : eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3.Spec n
   eo__24eo_5fprog_5fbv_2dxor_2dduplicate : eo__24eo_5fprog_5fbv_2dxor_2dduplicate.Spec n
   eo__24eo_5fprog_5fbv_2dxor_2dnot : eo__24eo_5fprog_5fbv_2dxor_2dnot.Spec n
+  eo__24eo_5fprog_5fbv_2dxor_2dones : eo__24eo_5fprog_5fbv_2dxor_2dones.Spec n
+  eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d1 : eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d1.Spec n
+  eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d2 : eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d2.Spec n
+  eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d3 : eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d3.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate : eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate_2d0 : eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate_2d0.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d1 : eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d1.Spec n
@@ -9561,6 +10391,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fcnf_5fxor_5fneg2 : eo__24eo_5fprog_5fcnf_5fxor_5fneg2.Spec n
   eo__24eo_5fprog_5fcnf_5fxor_5fpos1 : eo__24eo_5fprog_5fcnf_5fxor_5fpos1.Spec n
   eo__24eo_5fprog_5fcnf_5fxor_5fpos2 : eo__24eo_5fprog_5fcnf_5fxor_5fpos2.Spec n
+  eo__24eo_5fprog_5fconcat_5fcprop : eo__24eo_5fprog_5fconcat_5fcprop.Spec n
   eo__24eo_5fprog_5fconcat_5fcsplit : eo__24eo_5fprog_5fconcat_5fcsplit.Spec n
   eo__24eo_5fprog_5fconcat_5feq : eo__24eo_5fprog_5fconcat_5feq.Spec n
   eo__24eo_5fprog_5fconcat_5flprop : eo__24eo_5fprog_5fconcat_5flprop.Spec n
@@ -9591,6 +10422,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5feq_5fresolve : eo__24eo_5fprog_5feq_5fresolve.Spec n
   eo__24eo_5fprog_5fequiv_5felim1 : eo__24eo_5fprog_5fequiv_5felim1.Spec n
   eo__24eo_5fprog_5fequiv_5felim2 : eo__24eo_5fprog_5fequiv_5felim2.Spec n
+  eo__24eo_5fprog_5fevaluate : eo__24eo_5fprog_5fevaluate.Spec n
   eo__24eo_5fprog_5fexists_2delim : eo__24eo_5fprog_5fexists_2delim.Spec n
   eo__24eo_5fprog_5fexists_5fstring_5flength : eo__24eo_5fprog_5fexists_5fstring_5flength.Spec n
   eo__24eo_5fprog_5ffactoring : eo__24eo_5fprog_5ffactoring.Spec n
@@ -9662,6 +10494,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fre_2dinter_2dall : eo__24eo_5fprog_5fre_2dinter_2dall.Spec n
   eo__24eo_5fprog_5fre_2dinter_2dcstring : eo__24eo_5fprog_5fre_2dinter_2dcstring.Spec n
   eo__24eo_5fprog_5fre_2dinter_2dcstring_2dneg : eo__24eo_5fprog_5fre_2dinter_2dcstring_2dneg.Spec n
+  eo__24eo_5fprog_5fre_2dinter_2dinclusion : eo__24eo_5fprog_5fre_2dinter_2dinclusion.Spec n
   eo__24eo_5fprog_5fre_2dloop_2delim : eo__24eo_5fprog_5fre_2dloop_2delim.Spec n
   eo__24eo_5fprog_5fre_2dloop_2dneg : eo__24eo_5fprog_5fre_2dloop_2dneg.Spec n
   eo__24eo_5fprog_5fre_2dloop_2dstar : eo__24eo_5fprog_5fre_2dloop_2dstar.Spec n
@@ -9679,6 +10512,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fre_2dstar_2dunion_2ddrop_2demp : eo__24eo_5fprog_5fre_2dstar_2dunion_2ddrop_2demp.Spec n
   eo__24eo_5fprog_5fre_2dunion_2dall : eo__24eo_5fprog_5fre_2dunion_2dall.Spec n
   eo__24eo_5fprog_5fre_2dunion_2dconst_2delim : eo__24eo_5fprog_5fre_2dunion_2dconst_2delim.Spec n
+  eo__24eo_5fprog_5fre_2dunion_2dinclusion : eo__24eo_5fprog_5fre_2dunion_2dinclusion.Spec n
   eo__24eo_5fprog_5fre_5fconcat : eo__24eo_5fprog_5fre_5fconcat.Spec n
   eo__24eo_5fprog_5fre_5finter : eo__24eo_5fprog_5fre_5finter.Spec n
   eo__24eo_5fprog_5fre_5funfold_5fneg : eo__24eo_5fprog_5fre_5funfold_5fneg.Spec n
@@ -9688,14 +10522,18 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5freordering : eo__24eo_5fprog_5freordering.Spec n
   eo__24eo_5fprog_5fresolution : eo__24eo_5fprog_5fresolution.Spec n
   eo__24eo_5fprog_5fscope : eo__24eo_5fprog_5fscope.Spec n
+  eo__24eo_5fprog_5fseq_2deval_2dop : eo__24eo_5fprog_5fseq_2deval_2dop.Spec n
   eo__24eo_5fprog_5fseq_2dlen_2drev : eo__24eo_5fprog_5fseq_2dlen_2drev.Spec n
   eo__24eo_5fprog_5fseq_2dlen_2dunit : eo__24eo_5fprog_5fseq_2dlen_2dunit.Spec n
   eo__24eo_5fprog_5fseq_2dnth_2dconcat_2dunit : eo__24eo_5fprog_5fseq_2dnth_2dconcat_2dunit.Spec n
+  eo__24eo_5fprog_5fseq_2dnth_2dconcat_2dunit_2dgen : eo__24eo_5fprog_5fseq_2dnth_2dconcat_2dunit_2dgen.Spec n
   eo__24eo_5fprog_5fseq_2dnth_2dunit : eo__24eo_5fprog_5fseq_2dnth_2dunit.Spec n
+  eo__24eo_5fprog_5fseq_2drev_2dconcat : eo__24eo_5fprog_5fseq_2drev_2dconcat.Spec n
   eo__24eo_5fprog_5fseq_2drev_2drev : eo__24eo_5fprog_5fseq_2drev_2drev.Spec n
   eo__24eo_5fprog_5fseq_2drev_2dunit : eo__24eo_5fprog_5fseq_2drev_2dunit.Spec n
   eo__24eo_5fprog_5fsets_2dchoose_2dsingleton : eo__24eo_5fprog_5fsets_2dchoose_2dsingleton.Spec n
   eo__24eo_5fprog_5fsets_2deq_2dsingleton_2demp : eo__24eo_5fprog_5fsets_2deq_2dsingleton_2demp.Spec n
+  eo__24eo_5fprog_5fsets_2deval_2dop : eo__24eo_5fprog_5fsets_2deval_2dop.Spec n
   eo__24eo_5fprog_5fsets_2dinsert_2delim : eo__24eo_5fprog_5fsets_2dinsert_2delim.Spec n
   eo__24eo_5fprog_5fsets_2dinter_2dcomm : eo__24eo_5fprog_5fsets_2dinter_2dcomm.Spec n
   eo__24eo_5fprog_5fsets_2dinter_2demp1 : eo__24eo_5fprog_5fsets_2dinter_2demp1.Spec n
@@ -9724,10 +10562,16 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fsplit : eo__24eo_5fprog_5fsplit.Spec n
   eo__24eo_5fprog_5fstr_2dat_2delim : eo__24eo_5fprog_5fstr_2dat_2delim.Spec n
   eo__24eo_5fprog_5fstr_2dconcat_2dclash : eo__24eo_5fprog_5fstr_2dconcat_2dclash.Spec n
+  eo__24eo_5fprog_5fstr_2dconcat_2dclash_2drev : eo__24eo_5fprog_5fstr_2dconcat_2dclash_2drev.Spec n
   eo__24eo_5fprog_5fstr_2dconcat_2dclash2 : eo__24eo_5fprog_5fstr_2dconcat_2dclash2.Spec n
+  eo__24eo_5fprog_5fstr_2dconcat_2dclash2_2drev : eo__24eo_5fprog_5fstr_2dconcat_2dclash2_2drev.Spec n
   eo__24eo_5fprog_5fstr_2dconcat_2dunify : eo__24eo_5fprog_5fstr_2dconcat_2dunify.Spec n
   eo__24eo_5fprog_5fstr_2dconcat_2dunify_2dbase : eo__24eo_5fprog_5fstr_2dconcat_2dunify_2dbase.Spec n
+  eo__24eo_5fprog_5fstr_2dconcat_2dunify_2dbase_2drev : eo__24eo_5fprog_5fstr_2dconcat_2dunify_2dbase_2drev.Spec n
+  eo__24eo_5fprog_5fstr_2dconcat_2dunify_2drev : eo__24eo_5fprog_5fstr_2dconcat_2dunify_2drev.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2dchar : eo__24eo_5fprog_5fstr_2dcontains_2dchar.Spec n
+  eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind : eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind.Spec n
+  eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind_2dcontra : eo__24eo_5fprog_5fstr_2dcontains_2dconcat_2dfind_2dcontra.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2demp : eo__24eo_5fprog_5fstr_2dcontains_2demp.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2dleq_2dlen_2deq : eo__24eo_5fprog_5fstr_2dcontains_2dleq_2dlen_2deq.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2drefl : eo__24eo_5fprog_5fstr_2dcontains_2drefl.Spec n
@@ -9736,6 +10580,8 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dself_2dtgt_2dchar : eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dself_2dtgt_2dchar.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dtgt : eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dtgt.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2dsplit_2dchar : eo__24eo_5fprog_5fstr_2dcontains_2dsplit_2dchar.Spec n
+  eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset : eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset.Spec n
+  eo__24eo_5fprog_5fstr_2deq_2dctn_2dfalse : eo__24eo_5fprog_5fstr_2deq_2dctn_2dfalse.Spec n
   eo__24eo_5fprog_5fstr_2deq_2dctn_2dfull_2dfalse1 : eo__24eo_5fprog_5fstr_2deq_2dctn_2dfull_2dfalse1.Spec n
   eo__24eo_5fprog_5fstr_2deq_2dctn_2dfull_2dfalse2 : eo__24eo_5fprog_5fstr_2deq_2dctn_2dfull_2dfalse2.Spec n
   eo__24eo_5fprog_5fstr_2deq_2dlen_2dfalse : eo__24eo_5fprog_5fstr_2deq_2dlen_2dfalse.Spec n
@@ -9748,7 +10594,9 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2deq_2drepl_2dtgt_2deq_2dlen : eo__24eo_5fprog_5fstr_2deq_2drepl_2dtgt_2deq_2dlen.Spec n
   eo__24eo_5fprog_5fstr_2dfrom_2dint_2dno_2dctn_2dnondigit : eo__24eo_5fprog_5fstr_2dfrom_2dint_2dno_2dctn_2dnondigit.Spec n
   eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar : eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar.Spec n
+  eo__24eo_5fprog_5fstr_2din_2dre_2dconsume : eo__24eo_5fprog_5fstr_2din_2dre_2dconsume.Spec n
   eo__24eo_5fprog_5fstr_2din_2dre_2dcontains : eo__24eo_5fprog_5fstr_2din_2dre_2dcontains.Spec n
+  eo__24eo_5fprog_5fstr_2din_2dre_2deval : eo__24eo_5fprog_5fstr_2din_2dre_2deval.Spec n
   eo__24eo_5fprog_5fstr_2din_2dre_2dfrom_2dint_2ddig_2drange : eo__24eo_5fprog_5fstr_2din_2dre_2dfrom_2dint_2ddig_2drange.Spec n
   eo__24eo_5fprog_5fstr_2din_2dre_2dfrom_2dint_2dnemp_2ddig_2drange : eo__24eo_5fprog_5fstr_2din_2dre_2dfrom_2dint_2dnemp_2ddig_2drange.Spec n
   eo__24eo_5fprog_5fstr_2din_2dre_2dinter_2delim : eo__24eo_5fprog_5fstr_2din_2dre_2dinter_2delim.Spec n
@@ -9756,6 +10604,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2din_2dre_2dsigma : eo__24eo_5fprog_5fstr_2din_2dre_2dsigma.Spec n
   eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar : eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar.Spec n
   eo__24eo_5fprog_5fstr_2din_2dre_2dunion_2delim : eo__24eo_5fprog_5fstr_2din_2dre_2dunion_2delim.Spec n
+  eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dconcat_2dpre : eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dconcat_2dpre.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dpre : eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dpre.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2deq_2dirr : eo__24eo_5fprog_5fstr_2dindexof_2deq_2dirr.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2dfind_2demp : eo__24eo_5fprog_5fstr_2dindexof_2dfind_2demp.Spec n
@@ -9764,7 +10613,9 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dindexof_2dno_2dcontains : eo__24eo_5fprog_5fstr_2dindexof_2dno_2dcontains.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2doob : eo__24eo_5fprog_5fstr_2dindexof_2doob.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2doob2 : eo__24eo_5fprog_5fstr_2dindexof_2doob2.Spec n
+  eo__24eo_5fprog_5fstr_2dindexof_2dprefix_2dconcat : eo__24eo_5fprog_5fstr_2dindexof_2dprefix_2dconcat.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2dre_2demp_2dre : eo__24eo_5fprog_5fstr_2dindexof_2dre_2demp_2dre.Spec n
+  eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval : eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2dre_2dnone : eo__24eo_5fprog_5fstr_2dindexof_2dre_2dnone.Spec n
   eo__24eo_5fprog_5fstr_2dindexof_2dself : eo__24eo_5fprog_5fstr_2dindexof_2dself.Spec n
   eo__24eo_5fprog_5fstr_2dis_2ddigit_2delim : eo__24eo_5fprog_5fstr_2dis_2ddigit_2delim.Spec n
@@ -9777,9 +10628,15 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dlen_2dupdate_2dinv : eo__24eo_5fprog_5fstr_2dlen_2dupdate_2dinv.Spec n
   eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dbase_2d1 : eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dbase_2d1.Spec n
   eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dbase_2d2 : eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dbase_2d2.Spec n
+  eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dfalse : eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dfalse.Spec n
+  eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dtrue : eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dtrue.Spec n
   eo__24eo_5fprog_5fstr_2dleq_2dempty : eo__24eo_5fprog_5fstr_2dleq_2dempty.Spec n
   eo__24eo_5fprog_5fstr_2dleq_2dempty_2deq : eo__24eo_5fprog_5fstr_2dleq_2dempty_2deq.Spec n
   eo__24eo_5fprog_5fstr_2dlt_2delim : eo__24eo_5fprog_5fstr_2dlt_2delim.Spec n
+  eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn : eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn.Spec n
+  eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof : eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof.Spec n
+  eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace : eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace.Spec n
+  eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn : eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn.Spec n
   eo__24eo_5fprog_5fstr_2dprefixof_2delim : eo__24eo_5fprog_5fstr_2dprefixof_2delim.Spec n
   eo__24eo_5fprog_5fstr_2dprefixof_2deq : eo__24eo_5fprog_5fstr_2dprefixof_2deq.Spec n
   eo__24eo_5fprog_5fstr_2dprefixof_2done : eo__24eo_5fprog_5fstr_2dprefixof_2done.Spec n
@@ -9807,10 +10664,15 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dreplace_2dempty : eo__24eo_5fprog_5fstr_2dreplace_2dempty.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dbase : eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dbase.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dfirst_2dconcat : eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dfirst_2dconcat.Spec n
+  eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dpre : eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dpre.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2did : eo__24eo_5fprog_5fstr_2dreplace_2did.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dno_2dcontains : eo__24eo_5fprog_5fstr_2dreplace_2dno_2dcontains.Spec n
+  eo__24eo_5fprog_5fstr_2dreplace_2done_2dpre : eo__24eo_5fprog_5fstr_2dreplace_2done_2dpre.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dprefix : eo__24eo_5fprog_5fstr_2dreplace_2dprefix.Spec n
+  eo__24eo_5fprog_5fstr_2dreplace_2dprefix_2dconcat : eo__24eo_5fprog_5fstr_2dreplace_2dprefix_2dconcat.Spec n
+  eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval : eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2dnone : eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2dnone.Spec n
+  eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval : eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dre_2dnone : eo__24eo_5fprog_5fstr_2dreplace_2dre_2dnone.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dself : eo__24eo_5fprog_5fstr_2dreplace_2dself.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dself_2dctn_2dsimp : eo__24eo_5fprog_5fstr_2dreplace_2dself_2dctn_2dsimp.Spec n
@@ -9840,6 +10702,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dsuffixof_2delim : eo__24eo_5fprog_5fstr_2dsuffixof_2delim.Spec n
   eo__24eo_5fprog_5fstr_2dsuffixof_2deq : eo__24eo_5fprog_5fstr_2dsuffixof_2deq.Spec n
   eo__24eo_5fprog_5fstr_2dsuffixof_2done : eo__24eo_5fprog_5fstr_2dsuffixof_2done.Spec n
+  eo__24eo_5fprog_5fstr_2dto_2dint_2dconcat_2dneg_2done : eo__24eo_5fprog_5fstr_2dto_2dint_2dconcat_2dneg_2done.Spec n
   eo__24eo_5fprog_5fstr_2dto_2dlower_2dconcat : eo__24eo_5fprog_5fstr_2dto_2dlower_2dconcat.Spec n
   eo__24eo_5fprog_5fstr_2dto_2dlower_2dfrom_2dint : eo__24eo_5fprog_5fstr_2dto_2dlower_2dfrom_2dint.Spec n
   eo__24eo_5fprog_5fstr_2dto_2dlower_2didem : eo__24eo_5fprog_5fstr_2dto_2dlower_2didem.Spec n
@@ -9850,6 +10713,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dto_2dupper_2didem : eo__24eo_5fprog_5fstr_2dto_2dupper_2didem.Spec n
   eo__24eo_5fprog_5fstr_2dto_2dupper_2dlen : eo__24eo_5fprog_5fstr_2dto_2dupper_2dlen.Spec n
   eo__24eo_5fprog_5fstr_2dto_2dupper_2dlower : eo__24eo_5fprog_5fstr_2dto_2dupper_2dlower.Spec n
+  eo__24eo_5fprog_5fstr_2dupdate_2dconcat_2dfit : eo__24eo_5fprog_5fstr_2dupdate_2dconcat_2dfit.Spec n
   eo__24eo_5fprog_5fstr_2dupdate_2dconcat_2dfit0 : eo__24eo_5fprog_5fstr_2dupdate_2dconcat_2dfit0.Spec n
   eo__24eo_5fprog_5fstr_2dupdate_2dfit : eo__24eo_5fprog_5fstr_2dupdate_2dfit.Spec n
   eo__24eo_5fprog_5fstr_2dupdate_2din_2dfirst_2dconcat : eo__24eo_5fprog_5fstr_2dupdate_2din_2dfirst_2dconcat.Spec n
@@ -10024,9 +10888,15 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5ftypeof_5fzero_5fextend : eo__24eo_5ftypeof_5fzero_5fextend.Spec n
   eo__24eval_5fsets_5finter : eo__24eval_5fsets_5finter.Spec n
   eo__24eval_5fsets_5fminus : eo__24eval_5fsets_5fminus.Spec n
+  eo__24eval_5fsets_5fop : eo__24eval_5fsets_5fop.Spec n
   eo__24extract_5fantec : eo__24extract_5fantec.Spec n
   eo__24extract_5fantec_5frec : eo__24extract_5fantec_5frec.Spec n
   eo__24from_5fclause : eo__24from_5fclause.Spec n
+  eo__24get_5fa_5fnorm : eo__24get_5fa_5fnorm.Spec n
+  eo__24get_5fa_5fnorm_5frec : eo__24get_5fa_5fnorm_5frec.Spec n
+  eo__24get_5faci_5fnormal_5fform : eo__24get_5faci_5fnormal_5fform.Spec n
+  eo__24get_5fai_5fnorm : eo__24get_5fai_5fnorm.Spec n
+  eo__24get_5fai_5fnorm_5frec : eo__24get_5fai_5fnorm_5frec.Spec n
   eo__24get_5farg_5flist_5frec : eo__24get_5farg_5flist_5frec.Spec n
   eo__24get_5farith_5fpoly_5fnorm : eo__24get_5farith_5fpoly_5fnorm.Spec n
   eo__24get_5fbv_5fpoly_5fnorm_5frec : eo__24get_5fbv_5fpoly_5fnorm_5frec.Spec n
@@ -10055,6 +10925,8 @@ structure Specs (n : Nat) : Prop where
   eo__24is_5fvar_5flist : eo__24is_5fvar_5flist.Spec n
   eo__24least_5fint_5fgt : eo__24least_5fint_5fgt.Spec n
   eo__24lower_5fnot_5fand : eo__24lower_5fnot_5fand.Spec n
+  eo__24mk_5farith_5fmult_5fabs_5fcomparison : eo__24mk_5farith_5fmult_5fabs_5fcomparison.Spec n
+  eo__24mk_5farith_5fmult_5fabs_5fcomparison_5frec : eo__24mk_5farith_5fmult_5fabs_5fcomparison_5frec.Spec n
   eo__24mk_5farith_5fmult_5fneg : eo__24mk_5farith_5fmult_5fneg.Spec n
   eo__24mk_5farith_5fmult_5fpos : eo__24mk_5farith_5fmult_5fpos.Spec n
   eo__24mk_5farith_5fmult_5fsign_5fsgn : eo__24mk_5farith_5fmult_5fsign_5fsgn.Spec n
@@ -10099,16 +10971,22 @@ structure Specs (n : Nat) : Prop where
   eo__24poly_5fneg : eo__24poly_5fneg.Spec n
   eo__24re_5fac_5fmerge : eo__24re_5fac_5fmerge.Spec n
   eo__24re_5fconcat_5fmerge : eo__24re_5fconcat_5fmerge.Spec n
+  eo__24re_5fflatten : eo__24re_5fflatten.Spec n
   eo__24re_5fis_5funbound_5fwildcard : eo__24re_5fis_5funbound_5fwildcard.Spec n
   eo__24re_5fnullable : eo__24re_5fnullable.Spec n
   eo__24re_5frev_5fcomp : eo__24re_5frev_5fcomp.Spec n
   eo__24re_5frev_5fmap_5frev : eo__24re_5frev_5fmap_5frev.Spec n
   eo__24re_5fsplit_5fstr_5fto_5fre : eo__24re_5fsplit_5fstr_5fto_5fre.Spec n
+  eo__24re_5funflatten : eo__24re_5funflatten.Spec n
+  eo__24re_5funflatten_5fstr : eo__24re_5funflatten_5fstr.Spec n
   eo__24re_5funfold_5fpos_5fconcat_5frec : eo__24re_5funfold_5fpos_5fconcat_5frec.Spec n
+  eo__24run_5fevaluate : eo__24run_5fevaluate.Spec n
   eo__24run_5fprocess_5fscope : eo__24run_5fprocess_5fscope.Spec n
   eo__24seq_5fdistinct_5fterms : eo__24seq_5fdistinct_5fterms.Spec n
   eo__24seq_5felement_5fof_5funit : eo__24seq_5felement_5fof_5funit.Spec n
   eo__24seq_5fempty : eo__24seq_5fempty.Spec n
+  eo__24seq_5feval : eo__24seq_5feval.Spec n
+  eo__24seq_5feval_5freplace_5fall_5frec : eo__24seq_5feval_5freplace_5fall_5frec.Spec n
   eo__24seq_5ffind : eo__24seq_5ffind.Spec n
   eo__24seq_5fis_5fnon_5fempty : eo__24seq_5fis_5fnon_5fempty.Spec n
   eo__24seq_5fis_5fprefix : eo__24seq_5fis_5fprefix.Spec n
@@ -10189,6 +11067,7 @@ structure Specs (n : Nat) : Prop where
   eo__24str_5ffirst_5fmatch_5frec : eo__24str_5ffirst_5fmatch_5frec.Spec n
   eo__24str_5ffirst_5fmatch_5frec_5fsmallest : eo__24str_5ffirst_5fmatch_5frec_5fsmallest.Spec n
   eo__24str_5ffixed_5flen_5fre : eo__24str_5ffixed_5flen_5fre.Spec n
+  eo__24str_5fflatten : eo__24str_5fflatten.Spec n
   eo__24str_5fflatten_5fword_5frec : eo__24str_5fflatten_5fword_5frec.Spec n
   eo__24str_5ffrom_5fint_5feval_5frec : eo__24str_5ffrom_5fint_5feval_5frec.Spec n
   eo__24str_5fis_5fcompatible : eo__24str_5fis_5fcompatible.Spec n
@@ -10204,8 +11083,19 @@ structure Specs (n : Nat) : Prop where
   eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar : eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar.Spec n
   eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec : eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec.Spec n
   eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec : eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec.Spec n
+  eo__24str_5fmultiset_5foverapprox : eo__24str_5fmultiset_5foverapprox.Spec n
   eo__24str_5fmultiset_5foverapprox_5fword : eo__24str_5fmultiset_5foverapprox_5fword.Spec n
   eo__24str_5foverlap_5frec : eo__24str_5foverlap_5frec.Spec n
+  eo__24str_5fre_5fconsume : eo__24str_5fre_5fconsume.Spec n
+  eo__24str_5fre_5fconsume_5finter : eo__24str_5fre_5fconsume_5finter.Spec n
+  eo__24str_5fre_5fconsume_5frec : eo__24str_5fre_5fconsume_5frec.Spec n
+  eo__24str_5fre_5fconsume_5funion : eo__24str_5fre_5fconsume_5funion.Spec n
+  eo__24str_5fre_5fincludes_5fbase_5frec : eo__24str_5fre_5fincludes_5fbase_5frec.Spec n
+  eo__24str_5fre_5fincludes_5fconcat : eo__24str_5fre_5fincludes_5fconcat.Spec n
+  eo__24str_5fre_5fincludes_5flhs_5fstar : eo__24str_5fre_5fincludes_5flhs_5fstar.Spec n
+  eo__24str_5fre_5fincludes_5flhs_5funion : eo__24str_5fre_5fincludes_5flhs_5funion.Spec n
+  eo__24str_5fre_5fincludes_5frec : eo__24str_5fre_5fincludes_5frec.Spec n
+  eo__24str_5fre_5fincludes_5frhs_5finter : eo__24str_5fre_5fincludes_5frhs_5finter.Spec n
   eo__24str_5freduction_5fpred : eo__24str_5freduction_5fpred.Spec n
   eo__24str_5fstrip_5fprefix : eo__24str_5fstrip_5fprefix.Spec n
   eo__24str_5fto_5fint_5feval_5frec : eo__24str_5fto_5fint_5feval_5frec.Spec n
@@ -10221,6 +11111,10 @@ structure Specs (n : Nat) : Prop where
   eo__24tuple_5fupdater_5felim_5frhs : eo__24tuple_5fupdater_5felim_5frhs.Spec n
   eo__24typed_5flist_5felement_5ftype : eo__24typed_5flist_5felement_5ftype.Spec n
 
+/-- `*`: `NilApply`. -/
+theorem op_nil_apply_eo__2a : NilApply (Eo.Term.UOp Eo.UserOp.mult) := by
+  nil_apply_tac
+
 /-- `+`: `NilApply`. -/
 theorem op_nil_apply_eo__2b : NilApply (Eo.Term.UOp Eo.UserOp.plus) := by
   nil_apply_tac
@@ -10229,8 +11123,16 @@ theorem op_nil_apply_eo__2b : NilApply (Eo.Term.UOp Eo.UserOp.plus) := by
 theorem op_nil_apply_eo_and : NilApply (Eo.Term.UOp Eo.UserOp.and) := by
   nil_apply_tac
 
+/-- `bvadd`: `NilApply`. -/
+theorem op_nil_apply_eo_bvadd : NilApply (Eo.Term.UOp Eo.UserOp.bvadd) := by
+  nil_apply_tac
+
 /-- `bvand`: `NilApply`. -/
 theorem op_nil_apply_eo_bvand : NilApply (Eo.Term.UOp Eo.UserOp.bvand) := by
+  nil_apply_tac
+
+/-- `bvmul`: `NilApply`. -/
+theorem op_nil_apply_eo_bvmul : NilApply (Eo.Term.UOp Eo.UserOp.bvmul) := by
   nil_apply_tac
 
 /-- `bvor`: `NilApply`. -/
@@ -10273,6 +11175,10 @@ theorem op_nil_self_eo_str_2e_2b_2b : NilSelf (Eo.Term.UOp Eo.UserOp.str_concat)
 theorem op_not_left_eo_Tuple : NotLeftNested (Eo.Term.UOp Eo.UserOp.Tuple) := by
   not_left_tac
 
+/-- `*`: `NotLeftNested`. -/
+theorem op_not_left_eo__2a : NotLeftNested (Eo.Term.UOp Eo.UserOp.mult) := by
+  not_left_tac
+
 /-- `+`: `NotLeftNested`. -/
 theorem op_not_left_eo__2b : NotLeftNested (Eo.Term.UOp Eo.UserOp.plus) := by
   not_left_tac
@@ -10291,8 +11197,16 @@ theorem op_not_left_eo__40from_5fbools : NotLeftNested (Eo.Term.UOp Eo.UserOp._a
 theorem op_not_left_eo_and : NotLeftNested (Eo.Term.UOp Eo.UserOp.and) := by
   not_left_tac
 
+/-- `bvadd`: `NotLeftNested`. -/
+theorem op_not_left_eo_bvadd : NotLeftNested (Eo.Term.UOp Eo.UserOp.bvadd) := by
+  not_left_tac
+
 /-- `bvand`: `NotLeftNested`. -/
 theorem op_not_left_eo_bvand : NotLeftNested (Eo.Term.UOp Eo.UserOp.bvand) := by
+  not_left_tac
+
+/-- `bvmul`: `NotLeftNested`. -/
+theorem op_not_left_eo_bvmul : NotLeftNested (Eo.Term.UOp Eo.UserOp.bvmul) := by
   not_left_tac
 
 /-- `bvor`: `NotLeftNested`. -/
@@ -10327,20 +11241,8 @@ theorem op_not_left_eo_re_2eunion : NotLeftNested (Eo.Term.UOp Eo.UserOp.re_unio
 theorem op_not_left_eo_str_2e_2b_2b : NotLeftNested (Eo.Term.UOp Eo.UserOp.str_concat) := by
   not_left_tac
 
-/-- `and`: `UniqueNil`. -/
-theorem op_unique_nil_eo_and : UniqueNil (Eo.Term.UOp Eo.UserOp.and) := by
-  unique_nil_tac
-
-/-- `concat`: `UniqueNil`. -/
-theorem op_unique_nil_eo_concat : UniqueNil (Eo.Term.UOp Eo.UserOp.concat) := by
-  unique_nil_tac
-
 /-- `or`: `UniqueNil`. -/
 theorem op_unique_nil_eo_or : UniqueNil (Eo.Term.UOp Eo.UserOp.or) := by
-  unique_nil_tac
-
-/-- `re.++`: `UniqueNil`. -/
-theorem op_unique_nil_eo_re_2e_2b_2b : UniqueNil (Eo.Term.UOp Eo.UserOp.re_concat) := by
   unique_nil_tac
 
 /-- `re.inter`: `UniqueNil`. -/
