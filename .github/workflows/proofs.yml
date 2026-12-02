@@ -37,6 +37,9 @@ name: Proofs
 on:
   schedule:
     - cron: "17 3 * * *"
+    # Weekly, pathos's proofs from scratch (as `fresh`): a build restored
+    # from the cache is only as good as the run that saved it.
+    - cron: "47 4 * * 0"
   workflow_dispatch:
     inputs:
       fresh:
@@ -173,7 +176,7 @@ jobs:
       # pathos's own built proofs: main's most recent (this branch's first,
       # if it has any), for any pins; Lake rebuilds what changed.
       - name: Restore pathos's proofs
-        if: ${{ !inputs.fresh }}
+        if: ${{ !inputs.fresh && github.event.schedule != '47 4 * * 0' }}
         uses: actions/cache/restore@v6
         with:
           path: |

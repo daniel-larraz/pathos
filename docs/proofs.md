@@ -1602,7 +1602,10 @@ cached and built incrementally:
   `scripts/proofs-axioms` reads the built modules, restored or not, so the
   audit covers every theorem as before; what a cached module does not get
   again is Lean's elaboration and kernel check of its proofs, which the run
-  that built it did (a run dispatched with `fresh` builds them all).
+  that built it did. A run dispatched with `fresh`, and every Sunday's
+  scheduled run (04:47 UTC), build them all again, so no restored module
+  goes more than a week without a check of its own. Branches restore
+  main's build and never save one (one copy fits GitHub's 10 GB of cache).
 - **logos's proofs** are built by up to three jobs in a row (each
   `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
   saves what Lake finished and the next job continues; an interrupted
