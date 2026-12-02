@@ -2,6 +2,21 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn more_246_eo__24str_5freduction_5fpred(s: &mut Store, v301: Term, v316: Term, v8: Term, v5: Term, v300: Term, v295: Term, v294: Term, v293: Term, v282: Term, v273: Term, v2: Term, v272: Term, v205: Term, v164: Term, v163: Term, v150: Term, v139: Term, v130: Term, v129: Term, v99: Term, v88: Term, v62: Term, v45: Term, v36: Term) -> CheckResult<Option<Term>> {
+let v317 = match s.apply(v301, v316) { Ok(v) => v, Err(e) => return Err(e) };
+let v318 = match s.construct(Constructor::eo_str_2eindexof_5fre, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v319 = match s.apply(v318, v8) { Ok(v) => v, Err(e) => return Err(e) };
+let v320 = match s.construct(Constructor::eo_re_2ediff, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v321 = match s.apply(v320, v5) { Ok(v) => v, Err(e) => return Err(e) };
+let v322 = match s.construct(Constructor::eo_str_2eto_5fre, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v323 = match s.literal(Lit::Str(EoString::from_code_points(vec![]))) { Ok(v) => v, Err(e) => return Err(e) };
+let v324 = match s.apply(v322, v323) { Ok(v) => v, Err(e) => return Err(e) };
+let v325 = match s.apply(v321, v324) { Ok(v) => v, Err(e) => return Err(e) };
+let v326 = match s.apply(v319, v325) { Ok(v) => v, Err(e) => return Err(e) };
+let v327 = match s.construct(Constructor::eo__40strings_5foccur_5findex_5fre, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v328 = match s.apply(v327, v8) { Ok(v) => v, Err(e) => return Err(e) };
+more_247_eo__24str_5freduction_5fpred(s, v328, v5, v326, v317, v300, v295, v294, v8, v293, v282, v273, v2, v272, v205, v164, v163, v150, v139, v130, v129, v99, v88, v62, v45, v36)
+}
 pub(super) fn more_245_eo__24str_5freduction_5fpred(s: &mut Store, v304: Term, v301: Term, v8: Term, v5: Term, v300: Term, v295: Term, v294: Term, v293: Term, v282: Term, v273: Term, v2: Term, v272: Term, v205: Term, v164: Term, v163: Term, v150: Term, v139: Term, v130: Term, v129: Term, v99: Term, v88: Term, v62: Term, v45: Term, v36: Term) -> CheckResult<Option<Term>> {
 let v305 = match s.construct(Constructor::eo__2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
 let v306 = match s.literal(Lit::Str(EoString::from_code_points(vec![64,118,97,114,46,115,116,114,95,105,110,100,101,120,]))) { Ok(v) => v, Err(e) => return Err(e) };
@@ -9986,16 +10001,4 @@ if v5 != v7 { return Ok(None); }
 let v8 = match s.literal(Lit::Numeral(Integer::from(1u32))) { Ok(v) => v, Err(e) => return Err(e) };
 let v9 = match s.builtin_core(EvalOp::Add, &[a2, v8]) { Ok(v) => v, Err(e) => return Err(e) };
 Ok(Some(Next::Again([a0, v2, v9])))
-}
-pub(super) fn step_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Next<[Term; 3]>> {
-match s.tick() { Ok(v) => v, Err(e) => return Err(e) };
-let stuck0 = match s.is_stuck(a0) { Ok(v) => v, Err(e) => return Err(e) };
-if stuck0 { return Ok(Next::Done(s.stuck())); }
-let stuck1 = match s.is_stuck(a1) { Ok(v) => v, Err(e) => return Err(e) };
-if stuck1 { return Ok(Next::Done(s.stuck())); }
-let stuck2 = match s.is_stuck(a2) { Ok(v) => v, Err(e) => return Err(e) };
-if stuck2 { return Ok(Next::Done(s.stuck())); }
-if let Some(found) = match case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec(s, a0, a1, a2) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
-if let Some(found) = match case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec(s, a0, a1, a2) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
-Ok(Next::Done(s.stuck()))
 }

@@ -7583,14 +7583,44 @@ impl Store {
         let elems = vec![x; n as usize];
         self.list_build(f, &elems, nil)
     }
+    /// Where the applications of `f` in a list of `f` end: the walk of
+    /// `list_elements` without keeping the elements.
+    fn list_end(&self, f: Term, left: bool, list: Term) -> CheckResult<Term> {
+        let mut list = list;
+        let mut count: usize = 0;
+        let mut more = true;
+        while more {
+            match self.list_step(f, left, list, count)? {
+                Some((_, rest)) => {
+                    list = rest;
+                    count += 1;
+                }
+                None => more = false,
+            }
+        }
+        Ok(list)
+    }
+    /// Whether `list` is a list of `f`: whether its applications of `f`
+    /// end in a nil of `f`.
+    fn is_list_of(&mut self, f: Term, left: bool, list: Term) -> CheckResult<bool> {
+        let end = self.list_end(f, left, list)?;
+        let is_nil = generated::eo__24eo_5fis_5flist_5fnil(self, f, end)?;
+        Ok(match self.boolean_value(is_nil, false)? {
+            Some(true) => true,
+            _ => false,
+        })
+    }
+    /// `eo::cons`: `x` before the elements of the list of `f` `list`. The
+    /// element that a list of `f` starts with is the argument of its
+    /// outermost application of `f` (the second for an operator that nests
+    /// to the left), so the result is one application of `f` more, and the
+    /// rest of `list` is not built again.
     fn list_cons_op(&mut self, f: Term, x: Term, list: Term) -> CheckResult<Term> {
-        let Some((tail, nil)) = self.list_parts(f, list)? else {
+        let left = self.is_left_assoc(f)?;
+        if !self.is_list_of(f, left, list)? {
             return Ok(self.stuck());
-        };
-        let mut elems = Vec::with_capacity(tail.len() + 1);
-        elems.push(x);
-        append_terms(&mut elems, &tail);
-        self.list_build(f, &elems, nil)
+        }
+        self.list_cons(f, left, x, list)
     }
     /// The elements of two lists of `f` that end in the same nil, with
     /// that nil; `None` if one is not a list or the ends differ.
@@ -9964,34 +9994,4 @@ let v58 = match s.construct(Constructor::eo_and, &[]) { Ok(v) => v, Err(e) => re
 let v59 = match s.construct(Constructor::eo__3d_3e, &[]) { Ok(v) => v, Err(e) => return Err(e) };
 let v60 = match s.construct(Constructor::eo_not, &[]) { Ok(v) => v, Err(e) => return Err(e) };
 more_60_eo__24arith_5freduction_5fpred(s, v2, v60, v59, v58, v57, v15, v14)
-}
-pub(super) fn more_58_eo__24arith_5freduction_5fpred(s: &mut Store, v2: Term, v36: Term, v34: Term, v33: Term, v22: Term, v16: Term, v15: Term, v14: Term) -> CheckResult<Option<Term>> {
-let v37 = match s.construct(Constructor::eo_int_2epow2, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v38 = match s.construct(Constructor::eo__2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v39 = match s.construct(Constructor::eo__40purify, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v40 = match s.construct(Constructor::eo_int_2elog2, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v41 = match s.apply(v40, v2) { Ok(v) => v, Err(e) => return Err(e) };
-let v42 = match s.apply(v39, v41) { Ok(v) => v, Err(e) => return Err(e) };
-let v43 = match s.apply(v38, v42) { Ok(v) => v, Err(e) => return Err(e) };
-let v44 = match s.construct(Constructor::eo__2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v45 = match s.literal(Lit::Numeral(Integer::from(1u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v46 = match s.apply(v44, v45) { Ok(v) => v, Err(e) => return Err(e) };
-let v47 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v48 = match s.apply(v46, v47) { Ok(v) => v, Err(e) => return Err(e) };
-more_59_eo__24arith_5freduction_5fpred(s, v43, v48, v37, v36, v34, v33, v22, v16, v2, v15, v14)
-}
-pub(super) fn more_57_eo__24arith_5freduction_5fpred(s: &mut Store, v2: Term, v24: Term, v23: Term, v22: Term, v16: Term, v15: Term, v14: Term) -> CheckResult<Option<Term>> {
-let v25 = match s.construct(Constructor::eo_int_2epow2, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v26 = match s.construct(Constructor::eo__40purify, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v27 = match s.construct(Constructor::eo_int_2elog2, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v28 = match s.apply(v27, v2) { Ok(v) => v, Err(e) => return Err(e) };
-let v29 = match s.apply(v26, v28) { Ok(v) => v, Err(e) => return Err(e) };
-let v30 = match s.apply(v25, v29) { Ok(v) => v, Err(e) => return Err(e) };
-let v31 = match s.apply(v24, v30) { Ok(v) => v, Err(e) => return Err(e) };
-let v32 = match s.apply(v31, v2) { Ok(v) => v, Err(e) => return Err(e) };
-let v33 = match s.apply(v23, v32) { Ok(v) => v, Err(e) => return Err(e) };
-let v34 = match s.construct(Constructor::eo_and, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v35 = match s.construct(Constructor::eo__3c, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v36 = match s.apply(v35, v2) { Ok(v) => v, Err(e) => return Err(e) };
-more_58_eo__24arith_5freduction_5fpred(s, v2, v36, v34, v33, v22, v16, v15, v14)
 }

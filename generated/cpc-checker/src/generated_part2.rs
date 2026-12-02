@@ -2,6 +2,35 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn case_0_eo__24eo_5fprog_5fcnf_5fand_5fpos(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Option<Term>> {
+let v0 = match s.construct(Constructor::eo_or, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v1 = match s.construct(Constructor::eo_not, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v2 = match s.apply(v1, a0) { Ok(v) => v, Err(e) => return Err(e) };
+let v3 = match s.apply(v0, v2) { Ok(v) => v, Err(e) => return Err(e) };
+let v4 = match s.construct(Constructor::eo_or, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v5 = match s.construct(Constructor::eo_and, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v6 = match s.builtin_list(EvalOp::ListNth, &[v5, a0, a1]) { Ok(v) => v, Err(e) => return Err(e) };
+let v7 = match s.apply(v4, v6) { Ok(v) => v, Err(e) => return Err(e) };
+let v8 = match s.literal(Lit::Boolean(false)) { Ok(v) => v, Err(e) => return Err(e) };
+let v9 = match s.apply(v7, v8) { Ok(v) => v, Err(e) => return Err(e) };
+let v10 = match s.apply(v3, v9) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v10))
+}
+pub(super) fn body_eo__24eo_5fprog_5fcnf_5fand_5fpos(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
+let stuck0 = match s.is_stuck(a0) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck0 { return Ok(s.stuck()); }
+let stuck1 = match s.is_stuck(a1) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck1 { return Ok(s.stuck()); }
+if let Some(found) = match case_0_eo__24eo_5fprog_5fcnf_5fand_5fpos(s, a0, a1) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
+Ok(s.stuck())
+}
+// EO program "$eo_prog_cnf_and_pos"
+pub fn eo__24eo_5fprog_5fcnf_5fand_5fpos(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
+match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
+let result = body_eo__24eo_5fprog_5fcnf_5fand_5fpos(s, a0, a1);
+s.leave();
+result
+}
 pub(super) fn case_31_eo__24eo_5fcmd_5fstep_5fproven(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
 let v0 = match s.construct(Constructor::eo__24emb_5fr_2ecnf_5fand_5fpos, &[]) { Ok(v) => v, Err(e) => return Err(e) };
 if a1 != v0 { return Ok(None); }
@@ -9966,24 +9995,6 @@ Some(false) => {
 let v222 = match s.construct(Constructor::eo_str_2e_2b_2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
 let v223 = match s.builtin_list(EvalOp::ListSingletonIntro, &[v222, v4]) { Ok(v) => v, Err(e) => return Err(e) };
 Ok(v223)
-}
-None => Ok(s.stuck()),
-}
-}
-pub(super) fn if_21_eo__24eo_5fprog_5fconcat_5flprop(s: &mut Store, condition: Term, v7: Term) -> CheckResult<Term> {
-let branch = match s.boolean_value(condition, false) { Ok(v) => v, Err(e) => return Err(e) };
-match branch {
-Some(true) => {
-let v239 = match s.construct(Constructor::eo_str_2e_2b_2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v240 = match s.construct(Constructor::eo_str_2e_2b_2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v241 = match s.builtin_list(EvalOp::ListSingletonIntro, &[v240, v7]) { Ok(v) => v, Err(e) => return Err(e) };
-let v242 = match s.builtin_list(EvalOp::ListRev, &[v239, v241]) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(v242)
-}
-Some(false) => {
-let v243 = match s.construct(Constructor::eo_str_2e_2b_2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-let v244 = match s.builtin_list(EvalOp::ListSingletonIntro, &[v243, v7]) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(v244)
 }
 None => Ok(s.stuck()),
 }

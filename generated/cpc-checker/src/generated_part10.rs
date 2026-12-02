@@ -2,6 +2,12 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn more_0_eo__24eo_5fprog_5fre_2dopt_2delim(s: &mut Store, v10: Term, v11: Term, v8: Term, v3: Term) -> CheckResult<Option<Term>> {
+let v12 = match s.apply(v10, v11) { Ok(v) => v, Err(e) => return Err(e) };
+let v13 = match s.apply(v8, v12) { Ok(v) => v, Err(e) => return Err(e) };
+let v14 = match s.apply(v3, v13) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v14))
+}
 pub(super) fn case_0_eo__24eo_5fprog_5fre_2dopt_2delim(s: &mut Store, a0: Term) -> CheckResult<Option<Term>> {
 let v0 = match s.construct(Constructor::eo__3d, &[]) { Ok(v) => v, Err(e) => return Err(e) };
 let v1 = match s.construct(Constructor::eo_re_2eopt, &[]) { Ok(v) => v, Err(e) => return Err(e) };

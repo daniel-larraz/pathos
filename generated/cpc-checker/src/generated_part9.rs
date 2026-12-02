@@ -2,6 +2,21 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn more_4_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine2(s: &mut Store, v75: Term, a4: Term, v68: Term, a0: Term, a1: Term, a3: Term) -> CheckResult<Option<Term>> {
+let v76 = match s.apply(v75, a4) { Ok(v) => v, Err(e) => return Err(e) };
+let v77 = match s.apply(v68, v76) { Ok(v) => v, Err(e) => return Err(e) };
+let v78 = match s.construct(Constructor::eo_str_2esubstr, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v79 = match s.apply(v78, a0) { Ok(v) => v, Err(e) => return Err(e) };
+let v80 = match s.construct(Constructor::eo__2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v81 = match s.apply(v80, a1) { Ok(v) => v, Err(e) => return Err(e) };
+let v82 = match s.construct(Constructor::eo__2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v83 = match s.apply(v82, a3) { Ok(v) => v, Err(e) => return Err(e) };
+let v84 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
+let v85 = match s.apply(v83, v84) { Ok(v) => v, Err(e) => return Err(e) };
+let v86 = match s.apply(v81, v85) { Ok(v) => v, Err(e) => return Err(e) };
+let v87 = match s.apply(v79, v86) { Ok(v) => v, Err(e) => return Err(e) };
+more_5_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine2(s, v87, a4, v77)
+}
 pub(super) fn more_3_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine2(s: &mut Store, v47: Term, v40: Term, a0: Term, a1: Term, a2: Term, a3: Term, a4: Term) -> CheckResult<Option<Term>> {
 let v66 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
 if v47 != v66 { return Ok(None); }
@@ -9981,10 +9996,4 @@ let v6 = match s.construct(Constructor::eo_re_2e_2a, &[]) { Ok(v) => v, Err(e) =
 let v7 = match s.construct(Constructor::eo_re_2eallchar, &[]) { Ok(v) => v, Err(e) => return Err(e) };
 let v8 = match s.apply(v6, v7) { Ok(v) => v, Err(e) => return Err(e) };
 more_174_eo__24eo_5fcmd_5fstep_5fproven(s, v5, v8)
-}
-pub(super) fn more_0_eo__24eo_5fprog_5fre_2dopt_2delim(s: &mut Store, v10: Term, v11: Term, v8: Term, v3: Term) -> CheckResult<Option<Term>> {
-let v12 = match s.apply(v10, v11) { Ok(v) => v, Err(e) => return Err(e) };
-let v13 = match s.apply(v8, v12) { Ok(v) => v, Err(e) => return Err(e) };
-let v14 = match s.apply(v3, v13) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v14))
 }

@@ -2,6 +2,18 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn more_0_eo__24eo_5fprog_5fbv_2drotate_2dleft_2deliminate_2d2(s: &mut Store, v17: Term, v19: Term, v18: Term, a0: Term, v4: Term, a1: Term) -> CheckResult<Option<Term>> {
+if v17 != v19 { return Ok(None); }
+if v18 != a0 { return Ok(None); }
+let v20 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
+if v4 != v20 { return Ok(None); }
+let v21 = match s.construct(Constructor::eo__3d, &[]) { Ok(v) => v, Err(e) => return Err(e) };
+let v22 = match s.construct(Constructor::eo_rotate_5fleft, &[a1]) { Ok(v) => v, Err(e) => return Err(e) };
+let v23 = match s.apply(v22, a0) { Ok(v) => v, Err(e) => return Err(e) };
+let v24 = match s.apply(v21, v23) { Ok(v) => v, Err(e) => return Err(e) };
+let v25 = match s.apply(v24, a0) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v25))
+}
 pub(super) fn case_0_eo__24eo_5fprog_5fbv_2drotate_2dleft_2deliminate_2d2(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
 let v0 = match s.destruct(Constructor::eo__24eo_5fpf, a2) { Ok(v) => v, Err(e) => return Err(e) };
 let Some(fields) = v0 else { return Ok(None); }
@@ -9977,27 +9989,4 @@ if v274 != a5 { return Ok(None); }
 let v276 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
 if v267 != v276 { return Ok(None); }
 more_16_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s, v227, v126, a1, v119, a15, a8, a0, a3, a2, a4, a6, a5, a7)
-}
-pub(super) fn more_14_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s: &mut Store, v244: Term, v237: Term, a6: Term, v234: Term, a5: Term, v227: Term, v126: Term, a1: Term, v119: Term, a15: Term, a8: Term, a0: Term, a3: Term, a2: Term, a4: Term, a7: Term) -> CheckResult<Option<Term>> {
-let v249 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-if v244 != v249 { return Ok(None); }
-if v237 != a6 { return Ok(None); }
-let v250 = match s.unapply(v234) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v251, v252)) = v250 else { return Ok(None); }
-;
-let v253 = match s.unapply(v251) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v254, v255)) = v253 else { return Ok(None); }
-;
-let v256 = match s.construct(Constructor::eo__2d, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-if v254 != v256 { return Ok(None); }
-if v255 != a6 { return Ok(None); }
-let v257 = match s.unapply(v252) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v258, v259)) = v257 else { return Ok(None); }
-;
-let v260 = match s.unapply(v258) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v261, v262)) = v260 else { return Ok(None); }
-;
-let v263 = match s.construct(Constructor::eo__2b, &[]) { Ok(v) => v, Err(e) => return Err(e) };
-if v261 != v263 { return Ok(None); }
-more_15_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s, v262, v259, a5, v227, v126, a1, v119, a15, a8, a0, a3, a2, a4, a6, a7)
 }
