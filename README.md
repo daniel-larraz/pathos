@@ -136,6 +136,12 @@ It blocks nothing. A red run means Ethos now does something pathos does
 not; [docs/evidence.md](docs/evidence.md#keeping-up-with-ethos) says what
 to do then.
 
+Its second job does the same for logos: `scripts/logos-drift` says whether
+cvc5/logos's `main` has moved from `LOGOS_REV`, and is red when a re-pin
+would need more than a bump (the regenerated checker differs, or a logos
+declaration the end-to-end theorem is stated with changed); see
+[docs/evidence.md](docs/evidence.md#keeping-up-with-logos).
+
 ## Documents
 
 - [docs/evidence.md](docs/evidence.md): the case for replacing Ethos, on one page.

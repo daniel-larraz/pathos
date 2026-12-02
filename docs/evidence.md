@@ -208,7 +208,8 @@ Everything above is about one Ethos revision, `REFERENCE_REV` in
 the same): `pathos-eoc` is a lower priority than `pathos`, so the eoc
 gate's reference may stay behind while the checker's moves on. Ethos
 keeps changing. A workflow of its own,
-`.github/workflows/drift.yml` ("Drift from Ethos main"), runs every night
+`.github/workflows/drift.yml` ("Drift from Ethos and logos main", its
+`drift` job; the `logos` job is the next section's), runs every night
 and on demand, apart from CI and blocking nothing. On Linux x86-64 it
 builds Ethos and `ethos-eoc` at the current `main` of cvc5/ethos and
 compares pathos's `main` with them, using the pinned harness
@@ -262,6 +263,73 @@ Two limits: GitHub stops scheduled workflows in a repository without
 activity for 60 days (starting one by hand turns them on again), and the
 job compares `main` with `main`, so a change on an Ethos branch shows
 only once it is merged.
+
+## Keeping up with logos
+
+pathos also pins logos: `LOGOS_REV` in `difftest.env`, which is the
+revision the compiled checker is generated from (`scripts/generate-cpc`,
+`generated/cpc-checker/GENERATED.md`) and, as `LOGOS_PROOFS_REV` in
+`proofs/pins.env`, the one the proofs are about. logos keeps changing too,
+and a change to its signature or to the Lean the end-to-end theorem is
+stated with means more than bumping the pin (logos #537 changed
+`$seq_eval`, and the checker had to be regenerated; nothing said so for
+hours). The second job of the same workflow, `logos`, says so every night,
+in a few minutes and without building any Lean, with
+`scripts/logos-drift` (which also runs locally):
+
+1. It resolves cvc5/logos's `main` (`LOGOS_REPO`; daniel-larraz/logos is a
+   fork, not the reference). If it is the pin: green, "logos `main` is the
+   pin".
+2. Otherwise it lists the commits since the pin, with the pull requests
+   their subjects name, and sorts the files that changed: what the
+   generator reads (`install/defs/Cpc.cached.eo`, `Cpc.eos`, `smt.eos`,
+   `install/install-sig.sh`) and the Ethos logos pins
+   (`install/get-eo-compiler.sh`); logos's Lean outside the proofs (`Cpc/`,
+   `CpcMini/`); its proofs (`*/Proofs/`); the rest.
+3. If the generator's input changed, it regenerates the compiled checker
+   at `main` with the pinned Ethos (`scripts/generate-cpc --out`, into
+   `target/logos-drift`; nothing in the tree is written), compares it with
+   `generated/cpc-checker` program by program (added, removed, changed,
+   constructors, files), checks that every removed program is gone from
+   logos's signature (the count of programs may drop only for programs
+   removed upstream), and runs `cargo check` on the crate. It also says
+   whether logos now pins another Ethos than the one the checker is
+   generated with, and whether the Lean that Ethos writes is still logos's.
+4. It compares, between the pin and `main`, the text of the logos
+   declarations that `proofs/PathosProofs/Top.lean`, `TopCore.lean`,
+   `TopArgs.lean` and the Masks name, in `Cpc/` and `CpcMini/`:
+   `correct___eo_is_refutation` (its statement), `eo_satisfiability`,
+   `argListAssumes`, the three hypotheses (`TranslatableAssumptionList`,
+   `CmdListTranslationOk`, `eo_is_refutation`) and what they are made of,
+   `__eo_checker_is_refutation`, `__eo_to_smt`, `CRule`, ... (19 names now;
+   the list is read from those files, so it follows them).
+
+The job is **red when a re-pin would need more than a bump**: the
+regenerated checker differs from the committed one, it could not be
+generated or does not build, logos moved to another Ethos, or one of
+those declarations changed. It is green, with a notice, when `main` moved
+only in proofs and other files: then moving the pins is all a re-pin is.
+Like the Ethos job it blocks nothing.
+
+Four runs show the outcomes (2026-12-02, pathos `982b2f88`, locally;
+times on a warm work directory, the first run takes about a minute more
+to clone logos and build the generator):
+
+| logos | Result |
+| --- | --- |
+| `f27ef6c1`, the pin (`--main f27ef6c1`) | green: "logos `f27ef6c1` is the pin" (under a second) |
+| `f27ef6c1` against the pin `141dcb20` (`--pin 141dcb20 --main f27ef6c1`): #541 | green, with a notice: 35 files of proofs changed, the generator's input did not, none of the 34 declarations changed |
+| `main`, `c534ee9c`: #535, #539 and #506 | red (13 s): the checker goes from 1,101 programs to 1,109 (13 added, 5 removed upstream, 5 changed: `$eo_cmd_step_proven`, `$eo_prog_re-opt-elim`, `$eo_prog_re-union-const-elim`, `$eo_to_smt`, `$smtx_typeof`), it builds; `CRule` and `__eo_to_smt` changed |
+| `f27ef6c1` against the pin `2db2e487` (`--pin 2db2e487 --main f27ef6c1`): #537, #536, #541 | red (31 s): 1,103 programs to 1,101 (the two rules #536 removed), 3 changed, `$seq_eval` among them (#537); `CRule` changed |
+
+When it is red: re-pin in a milestone of its own. Move `LOGOS_REV`,
+`LOGOS_PROOFS_REV` and the other places `scripts/proofs-build` checks
+together, regenerate (`scripts/generate-cpc`, `scripts/generate-mini`),
+update the hand-written proofs the changed declarations touch (the Masks
+of new rules, for one), and if logos moved to another Ethos, move
+`scripts/generate-cpc`'s Ethos (and `REFERENCE_REV`, as the previous
+section says) first. `scripts/logos-drift --main <commit>` reproduces a
+night's report; `--pin <rev>` takes another revision as the pin.
 
 ## Where pathos differs from Ethos
 

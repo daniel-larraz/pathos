@@ -6,7 +6,7 @@
 #
 #   scripts/generate-cpc [--ethos REPO] [--rev COMMIT] [--logos REPO]
 #                        [--logos-rev REV] [--work DIR] [--check]
-#                        [--from-note] [--mini]
+#                        [--from-note] [--mini] [--out DIR]
 #
 #   --mini       generate generated/cpcmini-checker instead: the checker for
 #                CpcMini, logos's reduced calculus (see below; this is what
@@ -23,6 +23,14 @@
 #   --check      do not write generated/cpc-checker: generate, and say
 #                whether the result is what the repository holds (exit 1 if
 #                it is not)
+#   --out DIR    do not write into the tree: write the crate to
+#                DIR/cpc-checker and its Lean to DIR/proofs-cpc (with
+#                --mini, DIR/cpcmini-checker and DIR/proofs), replacing
+#                what is there. A Lean that is not logos's (see below) is
+#                then a warning, with the difference in DIR/lean.diff,
+#                rather than an error, so that the crate is still written
+#                (what scripts/logos-drift needs to report on a logos the
+#                pinned Ethos was not run on)
 #   --from-note  take the Ethos commit and the logos revision from
 #                generated/cpc-checker/GENERATED.md, the ones the crate says
 #                it was generated from (with --check: is it?). Without
@@ -106,6 +114,7 @@ work=""
 check=false
 from_note=false
 mini=false
+out_dir=""
 rev_given=false
 logos_rev_given=false
 while [[ $# -gt 0 ]]; do
@@ -118,6 +127,7 @@ while [[ $# -gt 0 ]]; do
     --check) check=true; shift ;;
     --from-note) from_note=true; shift ;;
     --mini) mini=true; shift ;;
+    --out) out_dir="$2"; shift 2 ;;
     *) fail "unknown argument: $1 (see the header of this script)" ;;
   esac
 done
@@ -141,6 +151,12 @@ else
   default_logos_rev="$LOGOS_REV"
 fi
 [[ -n "$work" ]] || work="$root/target/$me"
+if [[ -n "$out_dir" ]]; then
+  $check && fail "--out and --check do not go together"
+  mkdir -p "$out_dir"
+  out_dir="$(cd "$out_dir" && pwd)"
+  rm -f "$out_dir/lean.diff"
+fi
 # A repository given as a local path is used from other directories (the
 # clones in $work fetch from it), so it is made absolute here.
 [[ -d "$ethos_repo" ]] && ethos_repo="$(cd "$ethos_repo" && pwd)"
@@ -253,9 +269,13 @@ for f in "$lean_out"/lean/*.lean; do
 done
 if [[ -s "$work/lean.diff" || "$compared" -eq 0 ]]; then
   head -n 20 "$work/lean.diff" >&2
-  fail "the Lean this Ethos writes for $calc is not logos's $calc at $logos_commit ($work/lean.diff)"
+  [[ -n "$out_dir" && "$compared" -gt 0 ]] ||
+    fail "the Lean this Ethos writes for $calc is not logos's $calc at $logos_commit ($work/lean.diff)"
+  cp "$work/lean.diff" "$out_dir/lean.diff"
+  echo "$me: warning: the Lean this Ethos writes for $calc is not logos's $calc at $logos_commit ($out_dir/lean.diff); going on, for --out"
+else
+  echo "$me: ${rules:+rules $rules; }the $compared Lean files are logos's $calc"
 fi
-echo "$me: ${rules:+rules $rules; }the $compared Lean files are logos's $calc"
 # The cases of the programs as functions and the table of the embedding's
 # constructors (lean-meta writes the files with the others; the driver
 # leaves them in its build directory), before the next run of the driver
@@ -397,6 +417,13 @@ fi
 lean_rel="${lean_dest#"$root"/}"
 
 dest="$root/generated/$name"
+if [[ -n "$out_dir" ]]; then
+  rm -rf "${out_dir:?}/$name" "${out_dir:?}/$lean_rel"
+  cp -r "$staged" "$out_dir/$name"
+  cp -r "$lean_staged" "$out_dir/$lean_rel"
+  echo "$me: wrote $out_dir/$name and its ${#lean_files[@]} Lean files in $out_dir/$lean_rel ($(($(wc -l < "$out_dir/$name/functions.tsv") - 1)) programs)"
+  exit 0
+fi
 if $check; then
   : > "$work/check.diff"
   same=true

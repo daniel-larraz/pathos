@@ -1,23 +1,37 @@
-# Keeping up with Ethos: every night, and on demand, compares pathos's main
-# with the current main of https://github.com/cvc5/ethos (not with the
-# pinned REFERENCE_REV, which is ci.yml's job) on Linux x86-64, with
-# scripts/drift: that Ethos's own tests/, the command-line cases, bignum,
-# the fuzzing findings, and ethos-eoc on the test signatures and on the CPC
-# of logos's main.
+# Keeping up with Ethos and logos, every night and on demand. Two jobs,
+# apart from CI and blocking nothing:
 #
-# The job is red when something differs, which means: Ethos has changed in
-# a way pathos does not follow yet. It is not part of CI and blocks nothing.
-# The job summary names the Ethos commit and lists what differs; the JSON
-# reports are artifacts. What to do then is in docs/evidence.md, "Keeping
-# up with Ethos".
+# `drift` compares pathos's main with the current main of
+# https://github.com/cvc5/ethos (not with the pinned REFERENCE_REV, which
+# is ci.yml's job) on Linux x86-64, with scripts/drift: that Ethos's own
+# tests/, the command-line cases, bignum, the fuzzing findings, and
+# ethos-eoc on the test signatures and on the CPC of logos's main. It is
+# red when something differs, which means: Ethos has changed in a way
+# pathos does not follow yet. The summary names the Ethos commit and lists
+# what differs; the JSON reports are artifacts. What to do then is in
+# docs/evidence.md, "Keeping up with Ethos".
 #
-# On demand, `ethos_rev` compares with another revision, e.g. an older one
-# to see what a red run looks like. A push that changes this file or
-# scripts/drift also runs the job (against main), so that a change to the
-# job is tried before it is merged; GitHub starts a workflow on demand or
-# on a schedule only once its file is on the default branch.
+# `logos` (a few minutes, no Lean) says, with scripts/logos-drift, whether
+# cvc5/logos's main has moved from LOGOS_REV (difftest.env) and what that
+# means for pathos: the commits and pull requests since, the changed files
+# sorted (what the generator reads, logos's Lean, its proofs, the rest),
+# the compiled checker regenerated at main with the pinned Ethos and
+# compared with generated/cpc-checker program by program (and whether it
+# builds), and whether the logos declarations the end-to-end theorem is
+# stated with changed. It is red when a re-pin would need more than a bump
+# (the checker differs or does not build, logos moved to another Ethos, a
+# declaration changed), and green, with a notice, when only proofs and
+# other files moved. See docs/evidence.md, "Keeping up with logos".
+#
+# On demand, `ethos_rev` and `logos_rev` compare with other revisions,
+# `logos_pin` takes another logos revision as the pin (e.g. an older one,
+# to see what a red run looks like), and `jobs` runs one job only. A push
+# that changes this file, scripts/drift or scripts/logos-drift also runs
+# both jobs (against main), so that a change to them is tried before it is
+# merged; GitHub starts a workflow on demand or on a schedule only once its
+# file is on the default branch.
 
-name: Drift from Ethos main
+name: Drift from Ethos and logos main
 
 on:
   schedule:
@@ -26,28 +40,43 @@ on:
     paths:
       - .github/workflows/drift.yml
       - scripts/drift
+      - scripts/logos-drift
   workflow_dispatch:
     inputs:
       ethos_rev:
         description: The revision of cvc5/ethos to compare with (branch, tag or commit)
         default: main
       logos_rev:
-        description: The revision of logos for the eoc comparison
+        description: The revision of logos for the eoc comparison, and the one the logos job compares with the pin
         default: main
+      logos_pin:
+        description: The logos revision the logos job takes as the pin (empty for LOGOS_REV)
+        default: ""
+      jobs:
+        description: Which jobs to run
+        type: choice
+        options: [both, ethos, logos]
+        default: both
 
 permissions:
   contents: read
 
 concurrency:
-  group: drift-${{ github.ref }}-${{ inputs.ethos_rev || 'main' }}
+  group: drift-${{ github.ref }}-${{ inputs.ethos_rev || 'main' }}-${{ inputs.logos_rev || 'main' }}-${{ inputs.logos_pin }}-${{ inputs.jobs || 'both' }}
   cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
 
+# bash, with pipefail, for every step.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   drift:
     name: pathos against Ethos ${{ inputs.ethos_rev || 'main' }}
+    if: ${{ (inputs.jobs || 'both') != 'logos' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -110,4 +139,46 @@ jobs:
         with:
           name: drift-reports
           path: target/drift/reports
+          if-no-files-found: ignore
+
+  logos:
+    name: logos ${{ inputs.logos_rev || 'main' }} against the pin
+    if: ${{ (inputs.jobs || 'both') != 'ethos' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # A scheduled run checks out the default branch, main.
+      - uses: actions/checkout@v7
+
+      # For scripts/generate-cpc, which builds the pinned Ethos's ethos-eoc,
+      # and for `cargo check` of the crate it writes.
+      - name: Install the generator's build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake libgmp-dev
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Compare logos with the pin
+        env:
+          LOGOS_MAIN: ${{ inputs.logos_rev || 'main' }}
+          LOGOS_PIN: ${{ inputs.logos_pin }}
+        run: |
+          args=(--main "$LOGOS_MAIN" --summary "$GITHUB_STEP_SUMMARY")
+          [[ -n "$LOGOS_PIN" ]] && args+=(--pin "$LOGOS_PIN")
+          scripts/logos-drift "${args[@]}"
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logos-drift
+          path: |
+            target/logos-drift/summary.md
+            target/logos-drift/*.log
+            target/logos-drift/regen-main/lean.diff
+            target/logos-drift/generate/driver.log
           if-no-files-found: ignore

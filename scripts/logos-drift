@@ -1,0 +1,565 @@
+#!/usr/bin/env python3
+"""Says what has changed for pathos between the pinned logos and logos's main.
+
+    scripts/logos-drift [--main REV] [--pin REV] [--logos REPO]
+                        [--ethos REPO] [--work DIR] [--summary FILE]
+                        [--no-build]
+
+    --main      the logos revision to compare with the pin (default: main)
+    --pin       the logos revision taken as the pin (default: LOGOS_REV of
+                difftest.env). Another revision shows what a re-pin from
+                there would have met, e.g. `--pin be922e97 --main f27ef6c1`
+    --logos     the logos repository, a URL or a local clone (default:
+                LOGOS_REPO of difftest.env, cvc5/logos; daniel-larraz/logos
+                is a fork, not the reference)
+    --ethos     the Ethos repository scripts/generate-cpc takes the pinned
+                generator from (default: its own, cvc5/ethos)
+    --work      where to clone and generate (default: target/logos-drift;
+                kept between runs, so Ethos's generator is built once)
+    --summary   also append the summary, in Markdown, to this file
+    --no-build  do not `cargo check` the regenerated crate
+
+pathos pins logos in several places (LOGOS_REV, proofs/pins.env, the
+lakefiles, generated/cpc-checker/GENERATED.md); scripts/generate-cpc and
+scripts/proofs-build check that they agree. This is the nightly question
+of .github/workflows/drift.yml's `logos` job: has cvc5/logos's main moved
+since, and would bumping the pin take more than bumping it? It
+
+1. resolves the two revisions; if they are one commit, says so and stops;
+2. lists the commits from the pin to main (first parent, with the pull
+   requests that their subjects name) and sorts the files that changed:
+   what the generator reads (install/defs/Cpc.cached.eo, Cpc.eos, smt.eos,
+   and install/install-sig.sh, whose rules make CpcMini), logos's Lean
+   outside the proofs (Cpc/, CpcMini/), logos's proofs (*/Proofs/), the
+   rest;
+3. if the generator's input changed: regenerates the compiled checker at
+   main with the pinned Ethos generator (scripts/generate-cpc --out, into
+   <work>; nothing in the tree is written), compares it with the checker of
+   the pin (generated/cpc-checker, or, for a --pin other than the one it was
+   generated from, the checker regenerated at that pin) program by program,
+   and runs `cargo check` on it;
+4. compares, between the two revisions, the text of the logos declarations
+   that pathos's end-to-end theorem is stated with: every declaration of
+   the files below that proofs/PathosProofs/Top*.lean or the Masks name
+   (correct___eo_is_refutation, eo_satisfiability, the three hypotheses,
+   the checker, ...). For a theorem, its statement; for the others, the
+   whole declaration;
+5. gives a verdict. Red (exit 1) when a re-pin would need more than a bump:
+   the regenerated checker differs, it could not be generated or does not
+   build, the Lean the pinned Ethos writes is not logos main's (logos moved
+   to a newer Ethos), or one of those declarations changed. Green (exit 0)
+   otherwise: main is the pin, or only proofs and other files moved (then a
+   ::notice:: in GitHub Actions). Exit 2: the setup is wrong.
+
+Needs git and, for step 3, what scripts/generate-cpc needs (cmake, a C++
+compiler, GMP, Python 3) and cargo. No Lean is built.
+"""
+
+import argparse
+import difflib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ME = "scripts/logos-drift"
+
+GENERATOR_INPUTS = ("install/defs/Cpc.cached.eo", "install/defs/Cpc.eos",
+                    "install/defs/smt.eos", "install/install-sig.sh")
+# Where logos pins the Ethos it compiles its signature with (ETHOS_VERSION).
+ETHOS_PIN_FILE = "install/get-eo-compiler.sh"
+LEAN_ROOTS = ("Cpc/", "CpcMini/")
+# The logos files whose declarations the theorem is stated with, in each
+# calculus. A declaration is checked if pathos's files below name it.
+DECL_FILES = ("Spec.lean", "TranslationChecks.lean", "Logos.lean",
+              "SmtTranslate.lean", "SmtModel.lean", "Proofs/Checker.lean")
+PATHOS_THEOREM_FILES = ("proofs/PathosProofs/Top.lean",
+                        "proofs/PathosProofs/TopCore.lean",
+                        "proofs/PathosProofs/TopArgs.lean",
+                        "proofs/PathosProofs/Masks.lean",
+                        "proofs-cpc/PathosProofsCpc/Masks.lean")
+
+
+def fail(msg):
+    print(f"{ME}: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, check=True, text=True, capture_output=True, **kw).stdout
+
+
+def git(repo, *args):
+    return run(["git", "-C", str(repo), *args])
+
+
+def read_env(path):
+    env = {}
+    for line in Path(path).read_text().splitlines():
+        m = re.match(r"^([A-Z_]+)=(\S*)", line)
+        if m:
+            env[m.group(1)] = m.group(2)
+    return env
+
+
+def note_rev(note, who):
+    m = re.search(r"^\| " + who + r" \(.*\| `([0-9a-f]{40})` \|$", note.read_text(), re.M)
+    return m.group(1) if m else None
+
+
+def capped(cmd):
+    """The command under a memory cap, where systemd-run can set one."""
+    if shutil.which("systemd-run") and subprocess.run(
+            ["systemd-run", "--user", "--scope", "-q", "true"],
+            capture_output=True).returncode == 0:
+        return ["systemd-run", "--user", "--scope", "-q",
+                "-p", f"MemoryMax={os.environ.get('CPC_MEMORY_MAX', '8G')}",
+                "-p", "MemorySwapMax=0", *cmd]
+    return cmd
+
+
+# --- the logos clone ---------------------------------------------------------
+
+def logos_clone(repo, work):
+    """A clone of `repo` in work/logos, fetched; returns its path."""
+    d = work / "logos"
+    if not (d / ".git").is_dir():
+        shutil.rmtree(d, ignore_errors=True)
+        run(["git", "clone", "--quiet", "--no-checkout", repo, str(d)])
+    git(d, "remote", "set-url", "origin", repo)
+    git(d, "fetch", "--quiet", "--tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    return d
+
+
+def resolve(clone, rev):
+    for cand in (f"origin/{rev}^{{commit}}", f"{rev}^{{commit}}"):
+        r = subprocess.run(["git", "-C", str(clone), "rev-parse", "--verify", "--quiet", cand],
+                           text=True, capture_output=True)
+        if r.returncode == 0:
+            return r.stdout.strip()
+    # a commit on no branch
+    subprocess.run(["git", "-C", str(clone), "fetch", "--quiet", "origin", rev], capture_output=True)
+    r = subprocess.run(["git", "-C", str(clone), "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}"],
+                       text=True, capture_output=True)
+    if r.returncode != 0:
+        fail(f"no revision {rev} in the logos repository")
+    return r.stdout.strip()
+
+
+# --- step 2: commits and files ----------------------------------------------
+
+def commits_between(clone, pin, main):
+    out = git(clone, "log", "--first-parent", "--format=%h%x09%s", f"{pin}..{main}")
+    rows = []
+    for line in out.splitlines():
+        h, s = line.split("\t", 1)
+        m = re.search(r"\(#(\d+)\)\s*$", s) or re.match(r"Merge pull request #(\d+)", s)
+        rows.append((h, s, m.group(1) if m else None))
+    return rows
+
+
+def group_files(clone, pin, main):
+    groups = {"generator": [], "lean": [], "proofs": [], "other": []}
+    for line in git(clone, "diff", "--name-status", "-M", pin, main).splitlines():
+        parts = line.split("\t")
+        status, path = parts[0][0], parts[-1]
+        shown = f"{status} {path}" if len(parts) == 2 else f"{status} {parts[1]} -> {path}"
+        paths = parts[1:]
+        if any(p in GENERATOR_INPUTS or p == ETHOS_PIN_FILE for p in paths):
+            g = "generator"
+        elif any(p.startswith(LEAN_ROOTS) and "/Proofs/" in p for p in paths):
+            g = "proofs"
+        elif any(p.startswith(LEAN_ROOTS) for p in paths):
+            g = "lean"
+        else:
+            g = "other"
+        groups[g].append(shown)
+    return groups
+
+
+# --- step 3: the generated checker ------------------------------------------
+
+def generate(logos, rev, ethos_repo, ethos_rev, work, out, log):
+    cmd = [str(ROOT / "scripts/generate-cpc"), "--logos", str(logos), "--logos-rev", rev,
+           "--rev", ethos_rev, "--work", str(work / "generate"), "--out", str(out)]
+    if ethos_repo:
+        cmd += ["--ethos", ethos_repo]
+    with open(log, "w") as f:
+        r = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, text=True)
+    return r.returncode == 0
+
+
+def logos_ethos(clone, rev):
+    """The Ethos commit logos pins at `rev`, or None."""
+    try:
+        text = git(clone, "show", f"{rev}:{ETHOS_PIN_FILE}")
+    except subprocess.CalledProcessError:
+        return None
+    m = re.search(r'^ETHOS_VERSION="?([0-9a-f]{40})', text, re.M)
+    return m.group(1) if m else None
+
+
+def tsv(path, key="source"):
+    lines = Path(path).read_text().splitlines()
+    head = lines[0].split("\t")
+    return {row[head.index(key)]: dict(zip(head, row))
+            for row in (l.split("\t") for l in lines[1:]) if row}
+
+
+FN_RE = re.compile(r"^(?:pub(?:\([a-z]+\))? )?fn ([A-Za-z0-9_]+)")
+
+
+def program_code(crate):
+    """The Rust of each program (every function whose name ends in its
+    identifier), with the cache's program numbers replaced by names, so
+    that a program added before others does not change them."""
+    funcs = tsv(crate / "functions.tsv")
+    by_rust = {f["rust"]: name for name, f in funcs.items()}
+    ids = {c["program_id"]: name for name, c in tsv(crate / "caches.tsv").items() if c.get("program_id")}
+    code = {}
+    for rs in sorted((crate / "src").glob("generated_part*.rs")):
+        owner = None
+        for line in rs.read_text().splitlines():
+            m = FN_RE.match(line)
+            if m:
+                fn = m.group(1)
+                i = fn.find("eo__")
+                owner = by_rust.get(fn[i:]) if i >= 0 else None
+                if owner is None:
+                    owner = "(other)"
+            if owner is None or line.startswith("//"):
+                continue
+            line = re.sub(r"ProgramId\((\d+)\)", lambda m: f"ProgramId({ids.get(m.group(1), m.group(1))})", line)
+            code.setdefault(owner, []).append(line)
+    return {k: "\n".join(v) for k, v in code.items()}
+
+
+def compare_crates(old, new):
+    po, pn = tsv(old / "functions.tsv"), tsv(new / "functions.tsv")
+    co, cn = tsv(old / "constructors.tsv"), tsv(new / "constructors.tsv")
+    ro, rn = program_code(old), program_code(new)
+    changed = sorted(p for p in set(po) & set(pn) if ro.get(p) != rn.get(p))
+    files = []
+    for f in sorted({p.relative_to(old) for p in old.rglob("*") if p.is_file()} |
+                    {p.relative_to(new) for p in new.rglob("*") if p.is_file()}):
+        if str(f) == "GENERATED.md" or str(f).startswith("target"):
+            continue
+        a, b = old / f, new / f
+        if not a.exists() or not b.exists() or a.read_bytes() != b.read_bytes():
+            files.append(str(f))
+    return {
+        "old": len(po), "new": len(pn),
+        "added": sorted(set(pn) - set(po)), "removed": sorted(set(po) - set(pn)),
+        "changed": changed,
+        "ctors_added": sorted(set(cn) - set(co)), "ctors_removed": sorted(set(co) - set(cn)),
+        "files": files,
+    }
+
+
+def still_declared(clone, rev, name):
+    """Whether logos at `rev` still declares the program `name`: the rule
+    of `$eo_prog_<rule>`, or a program or define, or else the name
+    anywhere in the generator's input."""
+    text = "\n".join(git(clone, "show", f"{rev}:{f}") for f in GENERATOR_INPUTS[:3])
+    if name.startswith("$eo_prog_"):
+        return re.search(r"\(declare-rule\s+" + re.escape(name[len("$eo_prog_"):]) + r"\s", text) is not None
+    if re.search(r"\((?:program|define)\s+" + re.escape(name) + r"\s", text):
+        return True
+    return re.search(re.escape(name) + r"(?![\w.-])", text) is not None
+
+
+def cargo_check(crate, work, log):
+    env = dict(os.environ, CARGO_TARGET_DIR=str(work / "cargo-target"))
+    with open(log, "w") as f:
+        r = subprocess.run(capped(["cargo", "check", "--quiet", "--manifest-path", str(crate / "Cargo.toml")]),
+                           stdout=f, stderr=subprocess.STDOUT, env=env)
+    return r.returncode == 0
+
+
+# --- step 4: the declarations -----------------------------------------------
+
+DECL_RE = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|public|unsafe)\s+)*"
+                     r"(theorem|lemma|def|abbrev|inductive|structure|class|opaque|axiom|instance)\s+([^\s(:{\[]+)")
+TOP_RE = re.compile(r"^(?:@\[|/-|--|theorem|lemma|def|abbrev|inductive|structure|class|opaque|axiom|instance|"
+                    r"private|protected|noncomputable|partial|public|unsafe|namespace|end|section|open|"
+                    r"set_option|attribute|mutual|variable|universe|macro|syntax|notation|example|#|termination_by|decreasing_by)")
+
+
+def declarations(text):
+    """name -> its text: a theorem's statement, the whole of the others."""
+    lines = text.splitlines()
+    decls = {}
+    i = 0
+    while i < len(lines):
+        m = DECL_RE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        kind, name = m.groups()
+        j = i + 1
+        while j < len(lines) and not (lines[j] and not lines[j][0].isspace() and TOP_RE.match(lines[j])
+                                      and not lines[j].startswith(("termination_by", "decreasing_by"))):
+            j += 1
+        block = "\n".join(lines[i:j]).rstrip()
+        if kind in ("theorem", "lemma"):
+            block = block.split(":=", 1)[0].rstrip()
+        decls.setdefault(name, block)
+        i = j
+    return decls
+
+
+def theorem_names():
+    names = set()
+    for f in PATHOS_THEOREM_FILES:
+        p = ROOT / f
+        if p.exists():
+            for tok in re.findall(r"[A-Za-z_][A-Za-z_0-9.']*", p.read_text()):
+                names.add(tok)
+                names.add(tok.rsplit(".", 1)[-1])
+    return names
+
+
+def compare_declarations(clone, pin, main):
+    wanted = theorem_names()
+    rows = []  # (calc, file, name, status)
+    for calc in ("Cpc", "CpcMini"):
+        for f in DECL_FILES:
+            path = f"{calc}/{f}"
+            try:
+                old = declarations(git(clone, "show", f"{pin}:{path}"))
+            except subprocess.CalledProcessError:
+                continue
+            try:
+                new = declarations(git(clone, "show", f"{main}:{path}"))
+            except subprocess.CalledProcessError:
+                new = {}
+            for name in sorted(n for n in old if n in wanted):
+                status = "same" if new.get(name) == old[name] else ("gone" if name not in new else "changed")
+                rows.append((calc, path, name, status, old[name], new.get(name)))
+    return rows
+
+
+# --- the summary ------------------------------------------------------------
+
+def short(c):
+    return c[:12]
+
+
+def main():
+    env = read_env(ROOT / "difftest.env")
+    pins = read_env(ROOT / "proofs/pins.env")
+    ap = argparse.ArgumentParser(prog=ME, add_help=True)
+    ap.add_argument("--main", default="main")
+    ap.add_argument("--pin", default=env.get("LOGOS_REV"))
+    ap.add_argument("--logos", default=env.get("LOGOS_REPO"))
+    ap.add_argument("--ethos", default=None)
+    ap.add_argument("--work", default=str(ROOT / "target/logos-drift"))
+    ap.add_argument("--summary", default=None)
+    ap.add_argument("--no-build", action="store_true")
+    a = ap.parse_args()
+    if not a.pin or not a.logos:
+        fail("no LOGOS_REV or LOGOS_REPO in difftest.env")
+    logos_repo = str(Path(a.logos).resolve()) if Path(a.logos).is_dir() else a.logos
+    work = Path(a.work).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+
+    clone = logos_clone(logos_repo, work)
+    main_c = resolve(clone, a.main)
+    pin_c = resolve(clone, a.pin)
+    note = ROOT / "generated/cpc-checker/GENERATED.md"
+    crate_logos = note_rev(note, "logos")
+    crate_ethos = note_rev(note, "Ethos")
+    if not crate_ethos:
+        fail(f"no Ethos commit in {note}")
+    repo_name = re.sub(r"^https://github.com/|\.git$", "", logos_repo)
+    link = (lambda c: f"[`{short(c)}`](https://github.com/{repo_name}/commit/{c})") \
+        if logos_repo.startswith("https://github.com/") else (lambda c: f"`{short(c)}`")
+    subject = git(clone, "log", "-1", "--format=%cs, \"%s\"", main_c).strip()
+
+    out = [f"## logos `{a.main}` against the pin", ""]
+    out.append(f"logos `{a.main}` is {link(main_c)} ({subject}); the pin is {link(pin_c)}"
+               f"{'' if a.pin == env.get('LOGOS_REV') else f' (given as --pin {a.pin}, not LOGOS_REV)'}.")
+    others = {"LOGOS_PROOFS_REV (proofs/pins.env)": pins.get("LOGOS_PROOFS_REV"),
+              "generated/cpc-checker/GENERATED.md": crate_logos}
+    off = [f"{k} is `{short(v or '?')}`" for k, v in others.items() if v != env.get("LOGOS_REV")]
+    if off:
+        out.append(f"Note: LOGOS_REV is `{short(env.get('LOGOS_REV'))}`, but " + "; ".join(off) + ".")
+    out.append("")
+
+    notices, errors = [], []
+    if main_c == pin_c:
+        out.append(f"**logos `{a.main}` is the pin.** Nothing to do.")
+        verdict = 0
+    else:
+        ahead = int(git(clone, "rev-list", "--count", f"{pin_c}..{main_c}"))
+        behind = int(git(clone, "rev-list", "--count", f"{main_c}..{pin_c}"))
+        commits = commits_between(clone, pin_c, main_c)
+        out.append(f"`{a.main}` is {ahead} commit(s) ahead of the pin"
+                   + (f" and {behind} behind it (the pin is not on `{a.main}`)" if behind else "")
+                   + f"; {len(commits)} on its first-parent line:")
+        out.append("")
+        for h, s, pr in commits[:40]:
+            if pr:
+                s = re.sub(r"\s*\(#\d+\)\s*$", "", s)
+                out.append(f"- `{h}` [#{pr}](https://github.com/{repo_name}/pull/{pr}) {s}")
+            else:
+                out.append(f"- `{h}` {s}")
+        if len(commits) > 40:
+            out.append(f"- ... and {len(commits) - 40} more")
+        out.append("")
+
+        groups = group_files(clone, pin_c, main_c)
+        titles = {"generator": "What the generator reads (install/defs, install-sig.sh) and logos's Ethos pin",
+                  "lean": "logos's Lean outside the proofs (Cpc/, CpcMini/)",
+                  "proofs": "logos's proofs (Cpc/Proofs/, CpcMini/Proofs/)",
+                  "other": "The rest"}
+        out.append("| Changed files | Count |")
+        out.append("| --- | --- |")
+        for g, t in titles.items():
+            out.append(f"| {t} | {len(groups[g])} |")
+        out.append("")
+        for g in ("generator", "lean"):
+            if groups[g]:
+                out.append(f"<details><summary>{titles[g]}: {len(groups[g])}</summary>\n")
+                out.append("```")
+                out.extend(groups[g][:200])
+                out.append("```\n</details>\n")
+
+        # step 3
+        out.append("### The compiled checker")
+        out.append("")
+        main_ethos = logos_ethos(clone, main_c)
+        if main_ethos and main_ethos != crate_ethos:
+            errors.append("logos pins another Ethos")
+            out.append(f"**logos `{a.main}` compiles its signature with Ethos `{short(main_ethos)}`**"
+                       f" ({ETHOS_PIN_FILE}), not with the `{short(crate_ethos)}` that generated/cpc-checker"
+                       " is generated with: a re-pin moves scripts/generate-cpc's Ethos too.")
+            out.append("")
+        if not any(f.split(" ")[-1] in GENERATOR_INPUTS for f in groups["generator"]):
+            out.append("The generator's input is the same at both revisions, so the checker"
+                       " scripts/generate-cpc writes is too. Not regenerated.")
+        else:
+            regen = work / "regen-main"
+            ok = generate(clone, main_c, a.ethos, crate_ethos, work, regen, work / "generate-main.log")
+            base = ROOT / "generated/cpc-checker"
+            base_ok = True
+            if pin_c != crate_logos:
+                # the checker of a pretended pin is regenerated too
+                base_ok = generate(clone, pin_c, a.ethos, crate_ethos, work, work / "regen-pin",
+                                   work / "generate-pin.log")
+                base = work / "regen-pin/cpc-checker"
+            if not (ok and base_ok):
+                log = work / ("generate-main.log" if not ok else "generate-pin.log")
+                errors.append("the checker could not be generated")
+                out.append(f"**scripts/generate-cpc failed** with Ethos `{short(crate_ethos)}`"
+                           f" ({log}):\n\n```\n" + "\n".join(log.read_text().splitlines()[-25:]) + "\n```\n")
+            else:
+                lean_diff = regen / "lean.diff"
+                if lean_diff.exists():
+                    n = len(lean_diff.read_text().splitlines())
+                    errors.append("the pinned Ethos does not write logos main's Lean")
+                    out.append(f"**The Lean the pinned Ethos (`{short(crate_ethos)}`) writes for Cpc is not"
+                               f" logos `{a.main}`'s** ({n} lines of difference, {lean_diff}): logos was"
+                               " regenerated with another Ethos, so a re-pin moves the Ethos of"
+                               " scripts/generate-cpc too.\n")
+                    out.append("```\n" + "\n".join(lean_diff.read_text().splitlines()[:15]) + "\n```\n")
+                d = compare_crates(base, regen / "cpc-checker")
+                diff_any = d["added"] or d["removed"] or d["changed"] or d["files"]
+                where = "generated/cpc-checker" if base == ROOT / "generated/cpc-checker" else "the checker regenerated at the pin"
+                out.append(f"Regenerated at `{short(main_c)}` with the pinned Ethos `{short(crate_ethos)}`,"
+                           f" compared with {where}:")
+                out.append("")
+                out.append("| | |")
+                out.append("| --- | --- |")
+                out.append(f"| Programs | {d['old']} → {d['new']} |")
+                for k, t in (("added", "added"), ("removed", "removed"), ("changed", "changed")):
+                    names = d[k]
+                    shown = ", ".join(f"`{n}`" for n in names[:30]) + (f", ... ({len(names) - 30} more)" if len(names) > 30 else "")
+                    out.append(f"| Programs {t} | {len(names)}{': ' + shown if names else ''} |")
+                out.append(f"| Constructors added / removed | {len(d['ctors_added'])} / {len(d['ctors_removed'])}"
+                           + (": " + ", ".join(f"`{n}`" for n in (d['ctors_added'] + d['ctors_removed'])[:20]) if d['ctors_added'] or d['ctors_removed'] else "")
+                           + " |")
+                other = [f for f in d["files"] if not f.startswith(("src/generated_part", "proofs/"))]
+                out.append(f"| Files that differ | {len(d['files'])}"
+                           + (f" (besides the parts and proofs: {', '.join(f'`{f}`' for f in other[:15])})" if other else "") + " |")
+                if d["removed"]:
+                    kept = [n for n in d["removed"] if still_declared(clone, main_c, n)]
+                    out.append("")
+                    if kept:
+                        errors.append("programs are gone that logos still declares")
+                        out.append(f"**pathos's rule, that the count of programs drops only for programs removed"
+                                   f" upstream, is broken**: logos `{a.main}` still declares "
+                                   + ", ".join(f"`{n}`" for n in kept) + ".")
+                    else:
+                        out.append(f"The {len(d['removed'])} removed programs are gone from logos `{a.main}`'s"
+                                   " signature (pathos's rule: the count may drop only for programs removed upstream).")
+                if diff_any:
+                    errors.append("the regenerated checker differs")
+                if not a.no_build:
+                    built = cargo_check(regen / "cpc-checker", work, work / "cargo-check.log")
+                    out.append("")
+                    if built:
+                        out.append("`cargo check` of the regenerated crate: **passes**.")
+                    else:
+                        errors.append("the regenerated crate does not build")
+                        out.append("`cargo check` of the regenerated crate: **fails**:\n\n```\n"
+                                   + "\n".join((work / "cargo-check.log").read_text().splitlines()[:30]) + "\n```")
+        out.append("")
+
+        # step 4
+        rows = compare_declarations(clone, pin_c, main_c)
+        moved = [r for r in rows if r[3] != "same"]
+        out.append("### The declarations the end-to-end theorem is stated with")
+        out.append("")
+        names = sorted({r[2] for r in rows})
+        out.append(f"{len(rows)} declarations of logos named by proofs/PathosProofs/Top*.lean and the Masks"
+                   f" ({len(names)} names, in Cpc/ and CpcMini/; a theorem by its statement): "
+                   + (f"**{len(moved)} changed**." if moved else "none changed."))
+        out.append("")
+        if moved:
+            errors.append("a declaration of the theorem changed")
+            for calc, path, name, status, old, new in moved:
+                out.append(f"<details><summary><code>{name}</code> ({path}): {status}</summary>\n")
+                out.append("```diff")
+                out.extend(difflib.unified_diff(old.splitlines(), (new or "").splitlines(),
+                                                "pin", a.main, lineterm="", n=2))
+                out.append("```\n</details>\n")
+            out.append("")
+        out.append("Checked: " + ", ".join(f"`{n}`" for n in names) + ".")
+        out.append("")
+
+        # step 5
+        if errors:
+            out.append(f"**Red: a re-pin to `{short(main_c)}` needs more than a bump** ("
+                       + "; ".join(errors) + "). See \"Keeping up with logos\" in docs/evidence.md.")
+            verdict = 1
+        else:
+            notices.append(f"logos {a.main} ({short(main_c)}) is {ahead} commit(s) ahead of the pin; "
+                           "only proofs and other files moved: a re-pin is a bump")
+            out.append(f"**Green: logos `{a.main}` moved, but only in proofs and other files that do not"
+                       " change the checker or the theorem's statement; a re-pin is a bump.**")
+            verdict = 0
+    out.append("")
+    out.append(f"_{ME}, {time.time() - t0:.0f} s; pathos `{short(git(ROOT, 'rev-parse', 'HEAD').strip())}`._")
+
+    text = "\n".join(out) + "\n"
+    (work / "summary.md").write_text(text)
+    print(text)
+    if a.summary:
+        with open(a.summary, "a") as f:
+            f.write(text)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        for n in notices:
+            print(f"::notice title=logos drift::{n}")
+        if errors:
+            print(f"::error title=logos drift::logos {a.main} ({short(main_c)}): " + "; ".join(errors))
+    return verdict
+
+
+if __name__ == "__main__":
+    sys.exit(main())
