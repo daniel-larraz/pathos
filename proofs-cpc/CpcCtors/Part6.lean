@@ -37,46 +37,6 @@ namespace pathos_compiled_checker
 
 open Aeneas Aeneas.Std Result
 
-/-- The user operator `bvredor`. -/
-theorem CtorSpec.eo_bvredor.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvredor args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvredor)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvredor args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `@from_bools`. -/
-theorem CtorSpec.eo__40from_5fbools.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo__40from_5fbools args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp._at_from_bools)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__40from_5fbools args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
 /-- The user operator `RegLan`. -/
 theorem CtorSpec.eo_RegLan.construct (s : Store) (args : Slice Term)
     (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :

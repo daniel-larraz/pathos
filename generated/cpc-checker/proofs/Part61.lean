@@ -210,12 +210,12 @@ theorem body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_spec (n : Nat) (ih : Sp
 theorem eo__24str_5fis_5fmultiset_5fsubset_5fstrict_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fis_5fmultiset_5fsubset_5fstrict.Spec n := by
   intro s a0 a1 a2 x_a0 x_a1 x_a2 hinv h64 hrem h_a0 h_a1 h_a2
   unfold eo__24str_5fis_5fmultiset_5fsubset_5fstrict
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1065#u32 _ [a0, a1, a2] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1063#u32 _ [a0, a1, a2] rfl
     (fun s1 => body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict s1 a0 a1 a2) (fun s' t => Represents.rep s' t (__str_is_multiset_subset_strict x_a0 x_a1 x_a2))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_1065 hsem
+      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_1063 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -224,7 +224,7 @@ theorem eo__24str_5fis_5fmultiset_5fsubset_5fstrict_spec (n : Nat) (ih : ∀ m <
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1065 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
+      exact ProgramSem.to_1063 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_spec m (ih m hm) s1 a0 a1 a2 x_a0 x_a1 x_a2 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn)))
   rintro ⟨r, s'⟩ h
@@ -312,12 +312,12 @@ theorem body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone_spec (n : Nat) (
 theorem eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1066#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1064#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone s1 a0 a1) (fun s' t => Represents.rep s' t (__str_is_multiset_subset_strict_done x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1066 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1064 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -325,7 +325,7 @@ theorem eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone_spec (n : Nat) (ih : 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1066 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_1064 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -501,12 +501,12 @@ theorem body_eo__24str_5fis_5fprefix_5fflat_spec (n : Nat) (ih : Specs n) (s : S
 theorem eo__24str_5fis_5fprefix_5fflat_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fis_5fprefix_5fflat.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24str_5fis_5fprefix_5fflat
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1067#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1065#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24str_5fis_5fprefix_5fflat s1 a0 a1) (fun s' t => Represents.rep s' t (__str_is_prefix_flat x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1067 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1065 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -514,7 +514,7 @@ theorem eo__24str_5fis_5fprefix_5fflat_spec (n : Nat) (ih : ∀ m < n, Specs m) 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1067 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_1065 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fis_5fprefix_5fflat_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -623,12 +623,12 @@ theorem body_eo__24str_5fleq_5feval_5frec_spec (n : Nat) (ih : Specs n) (s : Sto
 theorem eo__24str_5fleq_5feval_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fleq_5feval_5frec.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24str_5fleq_5feval_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1068#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1066#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24str_5fleq_5feval_5frec s1 a0 a1) (fun s' t => Represents.rep s' t (__str_leq_eval_rec x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1068 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1066 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -636,7 +636,7 @@ theorem eo__24str_5fleq_5feval_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1068 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_1066 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fleq_5feval_5frec_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -946,12 +946,12 @@ theorem body_eo__24str_5fmk_5fre_5floop_5felim_5frec_spec (n : Nat) (ih : Specs 
 theorem eo__24str_5fmk_5fre_5floop_5felim_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fmk_5fre_5floop_5felim_5frec.Spec n := by
   intro s a0 a1 a2 x_a0 x_a1 x_a2 hinv h64 hrem h_a0 h_a1 h_a2
   unfold eo__24str_5fmk_5fre_5floop_5felim_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1072#u32 _ [a0, a1, a2] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1070#u32 _ [a0, a1, a2] rfl
     (fun s1 => body_eo__24str_5fmk_5fre_5floop_5felim_5frec s1 a0 a1 a2) (fun s' t => Represents.rep s' t (__str_mk_re_loop_elim_rec x_a0 x_a1 x_a2))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_1072 hsem
+      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_1070 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -960,7 +960,7 @@ theorem eo__24str_5fmk_5fre_5floop_5felim_5frec_spec (n : Nat) (ih : ∀ m < n, 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1072 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
+      exact ProgramSem.to_1070 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fmk_5fre_5floop_5felim_5frec_spec m (ih m hm) s1 a0 a1 a2 x_a0 x_a1 x_a2 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn)))
   rintro ⟨r, s'⟩ h
@@ -1037,12 +1037,12 @@ theorem body_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar_spec (n : Nat
 theorem eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1073#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1071#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar s1 a0 a1) (fun s' t => Represents.rep s' t (__str_mk_str_in_re_concat_star_char x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1073 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1071 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1050,7 +1050,7 @@ theorem eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar_spec (n : Nat) (ih
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1073 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_1071 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -1237,12 +1237,12 @@ theorem body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec_spec (n : Nat) (ih : S
 theorem eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec.Spec n := by
   intro s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3
   unfold eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1074#u32 _ [a0, a1, a2, a3] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1072#u32 _ [a0, a1, a2, a3] rfl
     (fun s1 => body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec s1 a0 a1 a2 a3) (fun s' t => Represents.rep s' t (__str_mk_str_in_re_sigma_rec x_a0 x_a1 x_a2 x_a3))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, b3, y0, y1, y2, y3, hargs, hb0, hb1, hb2, hb3, hr⟩ := ProgramSem.of_1074 hsem
+      obtain ⟨b0, b1, b2, b3, y0, y1, y2, y3, hargs, hb0, hb1, hb2, hb3, hr⟩ := ProgramSem.of_1072 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1252,7 +1252,7 @@ theorem eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec_spec (n : Nat) (ih : ∀ m 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1074 ⟨a0, a1, a2, a3, x_a0, x_a1, x_a2, x_a3, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, Rep.mono hpre h_a3, h⟩)
+      exact ProgramSem.to_1072 ⟨a0, a1, a2, a3, x_a0, x_a1, x_a2, x_a3, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, Rep.mono hpre h_a3, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec_spec m (ih m hm) s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn) (by congr_one h_a3 hn)))
   rintro ⟨r, s'⟩ h
@@ -1406,12 +1406,12 @@ theorem body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_spec (n : Nat) 
 theorem eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec.Spec n := by
   intro s a0 a1 a2 x_a0 x_a1 x_a2 hinv h64 hrem h_a0 h_a1 h_a2
   unfold eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1075#u32 _ [a0, a1, a2] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1073#u32 _ [a0, a1, a2] rfl
     (fun s1 => body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec s1 a0 a1 a2) (fun s' t => Represents.rep s' t (__str_mk_str_in_re_sigma_star_rec x_a0 x_a1 x_a2))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_1075 hsem
+      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_1073 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1420,7 +1420,7 @@ theorem eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_spec (n : Nat) (ih :
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1075 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
+      exact ProgramSem.to_1073 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_spec m (ih m hm) s1 a0 a1 a2 x_a0 x_a1 x_a2 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn)))
   rintro ⟨r, s'⟩ h
@@ -1631,19 +1631,19 @@ theorem body_eo__24str_5fmultiset_5foverapprox_spec (n : Nat) (ih : Specs n) (s 
 theorem eo__24str_5fmultiset_5foverapprox_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fmultiset_5foverapprox.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24str_5fmultiset_5foverapprox
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1076#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1074#u32 _ [a0] rfl
     (fun s1 => body_eo__24str_5fmultiset_5foverapprox s1 a0) (fun s' t => Represents.rep s' t (__str_multiset_overapprox x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_1076 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_1074 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1076 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_1074 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fmultiset_5foverapprox_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
@@ -1736,19 +1736,19 @@ theorem body_eo__24str_5fmultiset_5foverapprox_5fword_spec (n : Nat) (ih : Specs
 theorem eo__24str_5fmultiset_5foverapprox_5fword_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5fmultiset_5foverapprox_5fword.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24str_5fmultiset_5foverapprox_5fword
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1077#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1075#u32 _ [a0] rfl
     (fun s1 => body_eo__24str_5fmultiset_5foverapprox_5fword s1 a0) (fun s' t => Represents.rep s' t (__str_multiset_overapprox_word x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_1077 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_1075 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1077 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_1075 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5fmultiset_5foverapprox_5fword_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
@@ -1838,12 +1838,12 @@ theorem body_eo__24str_5foverlap_5frec_spec (n : Nat) (ih : Specs n) (s : Store)
 theorem eo__24str_5foverlap_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24str_5foverlap_5frec.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24str_5foverlap_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1078#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1076#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24str_5foverlap_5frec s1 a0 a1) (fun s' t => Represents.rep s' t (__str_overlap_rec x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1078 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_1076 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1851,7 +1851,7 @@ theorem eo__24str_5foverlap_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo_
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1078 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_1076 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24str_5foverlap_5frec_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h

@@ -3327,76 +3327,6 @@ theorem CtorSpec.eo__24emb_5fr_2ebv_5fsign_5fextend_5feq_5fconst_5f2.destruct {s
   · exact Or.inr ⟨fun he => hne []
       (by subst he; simp [Embed.embedded_enc_CRule, Embed.enc_CRule]), hd⟩
 
-/-- `$emb_r.bv_zero_extend_eq_const_1`. -/
-theorem CtorSpec.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.CRule.bv_zero_extend_eq_const_1)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_CRule, Embed.enc_CRule] using hr
-    · simp [Embed.embedded_emb_CRule, Embed.emb_CRule]
-
-theorem CtorSpec.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1.destruct {s : Store} {t : Term} {x : Eo.CRule}
-    (h : Represents.rep s t x) :
-    (∃ (v : alloc.vec.Vec Term), x = Eo.CRule.bv_zero_extend_eq_const_1 ∧ v.val = [] ∧
-      Store.destruct s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 t = ok (core.result.Result.Ok (some v), s)) ∨
-    ((x ≠ Eo.CRule.bv_zero_extend_eq_const_1) ∧
-      Store.destruct s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 t = ok (core.result.Result.Ok none, s)) := by
-  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 (.inl rfl) h.1 with
-    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
-  · obtain ⟨rfl, rfl⟩ := Embed.inv_CRule_bv_zero_extend_eq_const_1 hx h.2
-    generalize hvl : v.val = l at hl
-    cases hl
-    exact Or.inl ⟨v, rfl, hvl, hd⟩
-  · exact Or.inr ⟨fun he => hne []
-      (by subst he; simp [Embed.embedded_enc_CRule, Embed.enc_CRule]), hd⟩
-
-/-- `$emb_r.bv_zero_extend_eq_const_2`. -/
-theorem CtorSpec.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.CRule.bv_zero_extend_eq_const_2)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_CRule, Embed.enc_CRule] using hr
-    · simp [Embed.embedded_emb_CRule, Embed.emb_CRule]
-
-theorem CtorSpec.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2.destruct {s : Store} {t : Term} {x : Eo.CRule}
-    (h : Represents.rep s t x) :
-    (∃ (v : alloc.vec.Vec Term), x = Eo.CRule.bv_zero_extend_eq_const_2 ∧ v.val = [] ∧
-      Store.destruct s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 t = ok (core.result.Result.Ok (some v), s)) ∨
-    ((x ≠ Eo.CRule.bv_zero_extend_eq_const_2) ∧
-      Store.destruct s schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 t = ok (core.result.Result.Ok none, s)) := by
-  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 (.inl rfl) h.1 with
-    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
-  · obtain ⟨rfl, rfl⟩ := Embed.inv_CRule_bv_zero_extend_eq_const_2 hx h.2
-    generalize hvl : v.val = l at hl
-    cases hl
-    exact Or.inl ⟨v, rfl, hvl, hd⟩
-  · exact Or.inr ⟨fun he => hne []
-      (by subst he; simp [Embed.embedded_enc_CRule, Embed.enc_CRule]), hd⟩
-
 /-- `$emb_r.bv_zero_extend_ult_const_1`. -/
 theorem CtorSpec.eo__24emb_5fr_2ebv_5fzero_5fextend_5fult_5fconst_5f1.construct (s : Store) (args : Slice Term)
     (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
@@ -5281,6 +5211,76 @@ theorem CtorSpec.eo__24emb_5fr_2estr_5fconcat_5fclash2_5frev.destruct {s : Store
   rcases Store.destruct_holds schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5fclash2_5frev (.inl rfl) h.1 with
     ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
   · obtain ⟨rfl, rfl⟩ := Embed.inv_CRule_str_concat_clash2_rev hx h.2
+    generalize hvl : v.val = l at hl
+    cases hl
+    exact Or.inl ⟨v, rfl, hvl, hd⟩
+  · exact Or.inr ⟨fun he => hne []
+      (by subst he; simp [Embed.embedded_enc_CRule, Embed.enc_CRule]), hd⟩
+
+/-- `$emb_r.str_concat_unify`. -/
+theorem CtorSpec.eo__24emb_5fr_2estr_5fconcat_5funify.construct (s : Store) (args : Slice Term)
+    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Eo.CRule.str_concat_unify)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify args [] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_CRule, Embed.enc_CRule] using hr
+    · simp [Embed.embedded_emb_CRule, Embed.emb_CRule]
+
+theorem CtorSpec.eo__24emb_5fr_2estr_5fconcat_5funify.destruct {s : Store} {t : Term} {x : Eo.CRule}
+    (h : Represents.rep s t x) :
+    (∃ (v : alloc.vec.Vec Term), x = Eo.CRule.str_concat_unify ∧ v.val = [] ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((x ≠ Eo.CRule.str_concat_unify) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨rfl, rfl⟩ := Embed.inv_CRule_str_concat_unify hx h.2
+    generalize hvl : v.val = l at hl
+    cases hl
+    exact Or.inl ⟨v, rfl, hvl, hd⟩
+  · exact Or.inr ⟨fun he => hne []
+      (by subst he; simp [Embed.embedded_enc_CRule, Embed.enc_CRule]), hd⟩
+
+/-- `$emb_r.str_concat_unify_rev`. -/
+theorem CtorSpec.eo__24emb_5fr_2estr_5fconcat_5funify_5frev.construct (s : Store) (args : Slice Term)
+    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5frev args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Eo.CRule.str_concat_unify_rev)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5frev args [] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_CRule, Embed.enc_CRule] using hr
+    · simp [Embed.embedded_emb_CRule, Embed.emb_CRule]
+
+theorem CtorSpec.eo__24emb_5fr_2estr_5fconcat_5funify_5frev.destruct {s : Store} {t : Term} {x : Eo.CRule}
+    (h : Represents.rep s t x) :
+    (∃ (v : alloc.vec.Vec Term), x = Eo.CRule.str_concat_unify_rev ∧ v.val = [] ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5frev t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((x ≠ Eo.CRule.str_concat_unify_rev) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5frev t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5frev (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨rfl, rfl⟩ := Embed.inv_CRule_str_concat_unify_rev hx h.2
     generalize hvl : v.val = l at hl
     cases hl
     exact Or.inl ⟨v, rfl, hvl, hd⟩

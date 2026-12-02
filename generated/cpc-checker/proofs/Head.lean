@@ -3210,24 +3210,6 @@ def eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate_2d0.Spec (n : Nat) : Prop :
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_zero_extend_eliminate_0 x_a0)
       | core.result.Result.Err _ => True ⦄div
 
-/-- What is proved of `$eo_prog_bv-zero-extend-eq-const-1`. -/
-def eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d1.Spec (n : Nat) : Prop :=
-  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _), s.Inv → Platform64 → s.remaining ≤ n →
-    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 →
-    eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d1 s a0 a1 a2 a3 a4 a5 a6 a7 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_zero_extend_eq_const_1 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7)
-      | core.result.Result.Err _ => True ⦄div
-
-/-- What is proved of `$eo_prog_bv-zero-extend-eq-const-2`. -/
-def eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d2.Spec (n : Nat) : Prop :=
-  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 a7 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _) (x_a7 : _), s.Inv → Platform64 → s.remaining ≤ n →
-    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 → Represents.rep s a7 x_a7 →
-    eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d2 s a0 a1 a2 a3 a4 a5 a6 a7 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_bv_zero_extend_eq_const_2 x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6 x_a7)
-      | core.result.Result.Err _ => True ⦄div
-
 /-- What is proved of `$eo_prog_bv-zero-extend-ult-const-1`. -/
 def eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d1.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -10364,8 +10346,6 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d3 : eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d3.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate : eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate_2d0 : eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate_2d0.Spec n
-  eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d1 : eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d1.Spec n
-  eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d2 : eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d2.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d1 : eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d1.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d2 : eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d2.Spec n
   eo__24eo_5fprog_5fbv_2dzero_2dule : eo__24eo_5fprog_5fbv_2dzero_2dule.Spec n

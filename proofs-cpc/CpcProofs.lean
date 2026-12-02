@@ -479,8 +479,6 @@ theorem specs (n : Nat) : Specs n := by
       eo__24eo_5fprog_5fbv_2dxor_2dsimplify_2d3_spec n ih,
       eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate_spec n ih,
       eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate_2d0_spec n ih,
-      eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d1_spec n ih,
-      eo__24eo_5fprog_5fbv_2dzero_2dextend_2deq_2dconst_2d2_spec n ih,
       eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d1_spec n ih,
       eo__24eo_5fprog_5fbv_2dzero_2dextend_2dult_2dconst_2d2_spec n ih,
       eo__24eo_5fprog_5fbv_2dzero_2dule_spec n ih,

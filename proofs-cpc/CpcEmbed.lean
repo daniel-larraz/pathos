@@ -2211,8 +2211,6 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.bv_merge_sign_extend_2 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fmerge_5fsign_5fextend_5f2 []
   | Eo.CRule.bv_sign_extend_eq_const_1 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fsign_5fextend_5feq_5fconst_5f1 []
   | Eo.CRule.bv_sign_extend_eq_const_2 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fsign_5fextend_5feq_5fconst_5f2 []
-  | Eo.CRule.bv_zero_extend_eq_const_1 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 []
-  | Eo.CRule.bv_zero_extend_eq_const_2 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 []
   | Eo.CRule.bv_zero_extend_ult_const_1 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5fult_5fconst_5f1 []
   | Eo.CRule.bv_zero_extend_ult_const_2 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5fult_5fconst_5f2 []
   | Eo.CRule.bv_sign_extend_ult_const_1 => Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fsign_5fextend_5fult_5fconst_5f1 []
@@ -2833,8 +2831,6 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fmerge_5fsign_5fextend_5f2 [] => some Eo.CRule.bv_merge_sign_extend_2
   | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fsign_5fextend_5feq_5fconst_5f1 [] => some Eo.CRule.bv_sign_extend_eq_const_1
   | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fsign_5fextend_5feq_5fconst_5f2 [] => some Eo.CRule.bv_sign_extend_eq_const_2
-  | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 [] => some Eo.CRule.bv_zero_extend_eq_const_1
-  | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 [] => some Eo.CRule.bv_zero_extend_eq_const_2
   | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5fult_5fconst_5f1 [] => some Eo.CRule.bv_zero_extend_ult_const_1
   | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5fult_5fconst_5f2 [] => some Eo.CRule.bv_zero_extend_ult_const_2
   | Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fsign_5fextend_5fult_5fconst_5f1 [] => some Eo.CRule.bv_sign_extend_ult_const_1
@@ -3456,8 +3452,6 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.bv_merge_sign_extend_2 => True
   | Eo.CRule.bv_sign_extend_eq_const_1 => True
   | Eo.CRule.bv_sign_extend_eq_const_2 => True
-  | Eo.CRule.bv_zero_extend_eq_const_1 => True
-  | Eo.CRule.bv_zero_extend_eq_const_2 => True
   | Eo.CRule.bv_zero_extend_ult_const_1 => True
   | Eo.CRule.bv_zero_extend_ult_const_2 => True
   | Eo.CRule.bv_sign_extend_ult_const_1 => True
@@ -5226,14 +5220,6 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
     unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_eq_const_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
-    rfl
-  | Eo.CRule.bv_zero_extend_eq_const_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
-    rfl
-  | Eo.CRule.bv_zero_extend_eq_const_2, h => by
     simp only [enc_CRule]
     unfold dec_CRule
     rfl
@@ -10771,30 +10757,6 @@ theorem inv_CRule_bv_sign_extend_eq_const_2 {x : Eo.CRule} {ts : List Tree}
   · unfold dec_CRule at hd
     cases hd
 
-theorem inv_CRule_bv_zero_extend_eq_const_1 {x : Eo.CRule} {ts : List Tree}
-    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f1 ts) (he : emb_CRule x) :
-    x = Eo.CRule.bv_zero_extend_eq_const_1 ∧ ts = [] := by
-  have hd := dec_enc_CRule x he
-  rw [h] at hd
-  rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
-    cases hd
-    exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
-    cases hd
-
-theorem inv_CRule_bv_zero_extend_eq_const_2 {x : Eo.CRule} {ts : List Tree}
-    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5feq_5fconst_5f2 ts) (he : emb_CRule x) :
-    x = Eo.CRule.bv_zero_extend_eq_const_2 ∧ ts = [] := by
-  have hd := dec_enc_CRule x he
-  rw [h] at hd
-  rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
-    cases hd
-    exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
-    cases hd
-
 theorem inv_CRule_bv_zero_extend_ult_const_1 {x : Eo.CRule} {ts : List Tree}
     (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2ebv_5fzero_5fextend_5fult_5fconst_5f1 ts) (he : emb_CRule x) :
     x = Eo.CRule.bv_zero_extend_ult_const_1 ∧ ts = [] := by
@@ -15104,14 +15066,6 @@ theorem enc_CRule_node {x : Eo.CRule} {c : schema.Constructor} {ts : List Tree}
     obtain ⟨rfl, -⟩ := h
     exact Or.inl rfl
   case «bv_sign_extend_eq_const_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_zero_extend_eq_const_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_zero_extend_eq_const_2» =>
     simp only [enc_CRule, Tree.node.injEq] at h
     obtain ⟨rfl, -⟩ := h
     exact Or.inl rfl

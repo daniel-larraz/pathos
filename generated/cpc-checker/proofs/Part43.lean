@@ -62,19 +62,19 @@ theorem body_eo__24eo_5fto_5fsmt_spec (n : Nat) (ih : Specs n) (s : Store) (a0 :
 theorem eo__24eo_5fto_5fsmt_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24eo_5fto_5fsmt.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24eo_5fto_5fsmt
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 744#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 742#u32 _ [a0] rfl
     (fun s1 => body_eo__24eo_5fto_5fsmt s1 a0) (fun s' t => Represents.rep s' t (__eo_to_smt x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_744 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_742 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_744 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_742 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24eo_5fto_5fsmt_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h

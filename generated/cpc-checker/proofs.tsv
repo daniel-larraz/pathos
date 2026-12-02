@@ -352,8 +352,6 @@ $eo_prog_bv-xor-simplify-2	generated
 $eo_prog_bv-xor-simplify-3	generated	
 $eo_prog_bv-zero-extend-eliminate	generated	
 $eo_prog_bv-zero-extend-eliminate-0	generated	
-$eo_prog_bv-zero-extend-eq-const-1	generated	
-$eo_prog_bv-zero-extend-eq-const-2	generated	
 $eo_prog_bv-zero-extend-ult-const-1	generated	
 $eo_prog_bv-zero-extend-ult-const-2	generated	
 $eo_prog_bv-zero-ule	generated	

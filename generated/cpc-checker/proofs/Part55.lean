@@ -482,83 +482,93 @@ theorem case_7_eo__24seq_5feval_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : 
   step as ⟨e_v9, he_v9⟩
   store_step with CtorSpec.eo_str_2eindexof.construct s e_v9 (by rw [he_v9]; exact empty_args) hinv h64 as ⟨v9, s1, hinv1, h_v9⟩ growing hG carrying h_v2 h_v5 h_v7 h_v8 dropping h_a0 h_v1 h_v4 he_v9 e_v9 v1 v4
   pat_same v7 v9 with h_v7 h_v9 using hinv1 else hinv1 hG in EoCases.__seq_eval.case_7
-  store_step with ih.eo__24is_5fseq_5fconst s1 v5 _ hinv1 h64 (hG.rem hrem) h_v5 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v7 h_v9 hinv1 s1 v7 v9
+  store_step with ih.eo__24is_5fseq_5fconst s1 v8 _ hinv1 h64 (hG.rem hrem) h_v8 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v7 h_v9 hinv1 s1 v7 v9
   store_step with Store.literal_boolean_spec s2 true hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_v2 h_v5 h_v8 h_v10 dropping hinv2 s2
-  have h_req_v33 := (show requires_16_eo__24seq_5feval s3 v10 v11 v2 v8 v5 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold requires_16_eo__24seq_5feval
+  have h_req_v36 := (show requires_17_eo__24seq_5feval s3 v10 v11 v5 v2 v8 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold requires_17_eo__24seq_5feval
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     req_same v10 v11 with h_v10 h_v11 using hinv3 hG
     req_stuck h_v10 as hq_v10 using hinv3 hG
-    step as ⟨e_v12, he_v12⟩
-    store_step with Store.builtin_spec_is_neg s3 e_v12 (by rw [he_v12]; rfl) h_v2 hinv3 h64 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v10 h_v11 he_v12 hinv3 e_v12 s3 v10 v11
-    have h_ite_v32 := (show if_15_eo__24seq_5feval s4 v12 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s4.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-      unfold if_15_eo__24seq_5feval
+    store_step with ih.eo__24is_5fseq_5fconst s3 v5 _ hinv3 h64 (hG.rem hrem) h_v5 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v10 h_v11 hinv3 s3 v10 v11
+    store_step with Store.literal_boolean_spec s4 true hinv4 h64 as ⟨v13, s5, hinv5, h_v13⟩ growing hG carrying h_v2 h_v5 h_v8 h_v12 dropping hinv4 s4
+    have h_req_v35 := (show requires_16_eo__24seq_5feval s5 v12 v13 v2 v8 v5 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
+      unfold requires_16_eo__24seq_5feval
       have hrem := (hG.rem hrem)
-      have hG := Store.Grows.refl s4
-      rcases Store.boolean_value_term h_v12 with ⟨hx_13, hbv_13⟩ | ⟨hx_13, hbv_13⟩ | ⟨hx_13, hbv_13⟩
-      · ite_branch hbv_13
-        try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-        store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by scalar_tac) hinv4 h64 as ⟨v13, s5, hinv5, h_v13⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v12 v12
-        ite_done hinv5 hG with (eo_ite_true_rep _ hx_13 h_v13)
-      · ite_branch hbv_13
-        store_step with ih.eo__24str_5fvalue_5flen s4 v8 _ hinv4 h64 (hG.rem hrem) h_v8 as ⟨v14, s5, hinv5, h_v14⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v12 v12
-        step as ⟨e_v15, he_v15⟩
-        store_step with Store.builtin_spec_gt s5 e_v15 (by rw [he_v15]; rfl) h_v2 h_v14 hinv5 h64 as ⟨v15, s6, hinv6, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v14 he_v15 e_v15 v14
-        have h_ite_v31 := (show if_14_eo__24seq_5feval s6 v15 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-          unfold if_14_eo__24seq_5feval
-          have hrem := (hG.rem hrem)
-          have hG := Store.Grows.refl s6
-          rcases Store.boolean_value_term h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
-          · ite_branch hbv_16
-            try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-            store_step with Store.literal_int_neg_u32_spec s6 1#u32 (-1) (by scalar_tac) hinv6 h64 as ⟨v16, s7, hinv7, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 v15
-            ite_done hinv7 hG with (eo_ite_true_rep _ hx_16 h_v16)
-          · ite_branch hbv_16
-            store_step with ih.eo__24str_5fvalue_5flen s6 v8 _ hinv6 h64 (hG.rem hrem) h_v8 as ⟨v17, s7, hinv7, h_v17⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 v15
-            step as ⟨e_v18, he_v18⟩
-            store_step with Store.builtin_spec_is_neg s7 e_v18 (by rw [he_v18]; rfl) h_v17 hinv7 h64 as ⟨v18, s8, hinv8, h_v18⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v17 he_v18 e_v18 v17
-            have h_ite_v27 := (show if_13_eo__24seq_5feval s8 v18 v8 v2 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-              unfold if_13_eo__24seq_5feval
-              have hrem := (hG.rem hrem)
-              have hG := Store.Grows.refl s8
-              rcases Store.boolean_value_term h_v18 with ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩
-              · ite_branch hbv_19
-                step as ⟨e_v19, he_v19⟩
-                store_step with CtorSpec.eo_str_2e_2b_2b.construct s8 e_v19 (by rw [he_v19]; exact empty_args) hinv8 h64 as ⟨v19, s9, hinv9, h_v19⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v18 he_v19 e_v19 v18
-                step as ⟨e_v20, he_v20⟩
-                store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s9 e_v20 (by rw [he_v20]; rfl) h_v19 h_v8 hinv9 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v20, s10, hinv10, h_v20⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v19 he_v20 e_v20 v19
-                store_step with ih.eo__24eo_5ftypeof s10 v20 _ hinv10 h64 (hG.rem hrem) h_v20 as ⟨v21, s11, hinv11, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v20 v20
-                step as ⟨e_v22, he_v22⟩
-                store_step with CtorSpec.eo_seq_2eempty.construct s11 e_v22 (by rw [he_v22]; rfl) h_v21 hinv11 h64 as ⟨v22, s12, hinv12, h_v22⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v21 he_v22 e_v22 v21
-                ite_done hinv12 hG with (eo_ite_true_rep _ hx_19 h_v22)
-              · ite_branch hbv_19
-                store_step with ih.eo__24str_5fvalue_5flen s8 v8 _ hinv8 h64 (hG.rem hrem) h_v8 as ⟨v23, s9, hinv9, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v18 v18
-                step as ⟨e_v24, he_v24⟩
-                store_step with CtorSpec.eo_str_2e_2b_2b.construct s9 e_v24 (by rw [he_v24]; exact empty_args) hinv9 h64 as ⟨v24, s10, hinv10, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 h_v23 dropping he_v24 e_v24
-                step as ⟨e_v25, he_v25⟩
-                store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s10 e_v25 (by rw [he_v25]; rfl) h_v24 h_v8 hinv10 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v25, s11, hinv11, h_v25⟩ growing hG carrying h_v2 h_v5 h_v23 dropping h_v24 h_v8 he_v25 e_v25 v24 v8
-                store_step with ih.eo__24seq_5fsubsequence_5frec s11 v2 v23 v25 _ _ _ hinv11 h64 (hG.rem hrem) h_v2 h_v23 h_v25 as ⟨v26, s12, hinv12, h_v26⟩ growing hG carrying h_v2 h_v5 dropping h_v23 h_v25 v23 v25
-                ite_done hinv12 hG with (eo_ite_false_rep _ hx_19 h_v26)
-              · ite_branch hbv_19
-                ite_stuck hinv8 hG with hx_19)
-            store_step with h_ite_v27 as ⟨v27, s9, hinv9, h_v27⟩ growing hG carrying h_v2 h_v5 dropping h_ite_v27 h_v18 h_v8 hinv8 s8 v18 v8
-            step as ⟨e_v28, he_v28⟩
-            store_step with CtorSpec.eo_str_2e_2b_2b.construct s9 e_v28 (by rw [he_v28]; exact empty_args) hinv9 h64 as ⟨v28, s10, hinv10, h_v28⟩ growing hG carrying h_v2 h_v5 h_v27 dropping he_v28 hinv9 e_v28 s9
-            step as ⟨e_v29, he_v29⟩
-            store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s10 e_v29 (by rw [he_v29]; rfl) h_v28 h_v5 hinv10 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v29, s11, hinv11, h_v29⟩ growing hG carrying h_v2 h_v27 dropping h_v28 h_v5 he_v29 hinv10 e_v29 s10 v28 v5
-            store_step with ih.eo__24seq_5ffind s11 v27 v29 v2 _ _ _ hinv11 h64 (hG.rem hrem) h_v27 h_v29 h_v2 as ⟨v30, s12, hinv12, h_v30⟩ growing hG carrying dropping h_v2 h_v27 h_v29 hinv11 s11 v2 v27 v29
-            ite_done hinv12 hG with (eo_ite_false_rep _ hx_16 h_v30)
-          · ite_branch hbv_16
-            ite_stuck hinv6 hG with hx_16)
-        store_step with h_ite_v31 as ⟨v31, s7, hinv7, h_v31⟩ growing hG carrying dropping h_ite_v31 h_v15 h_v2 h_v5 h_v8 v15 v2 v5 v8
-        ite_done hinv7 hG with (eo_ite_false_rep _ hx_13 h_v31)
-      · ite_branch hbv_13
-        ite_stuck hinv4 hG with hx_13)
-    store_step with h_ite_v32 as ⟨v32, s5, hinv5, h_v32⟩ growing hG carrying dropping h_ite_v32 h_v12 h_v2 h_v5 h_v8 hinv4 s4 v12 v2 v5 v8
-    req_done hinv5 hG with h_v32 using hq_v10)
-  store_step with h_req_v33 as ⟨v33, s6, hinv6, h_v33⟩ growing hG carrying dropping h_req_v33 h_v10 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v10 v11 v2 v5 v8
-  case_done hinv6 hG with h_v33 in EoCases.__seq_eval.case_7 using hn_a0 hn_v1 hn_v2 hn_v4 hn_v5 hn_v7 hn_v8
+      have hG := Store.Grows.refl s5
+      req_same v12 v13 with h_v12 h_v13 using hinv5 hG
+      req_stuck h_v12 as hq_v12 using hinv5 hG
+      step as ⟨e_v14, he_v14⟩
+      store_step with Store.builtin_spec_is_neg s5 e_v14 (by rw [he_v14]; rfl) h_v2 hinv5 h64 as ⟨v14, s6, hinv6, h_v14⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v12 h_v13 he_v14 hinv5 e_v14 s5 v12 v13
+      have h_ite_v34 := (show if_15_eo__24seq_5feval s6 v14 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_15_eo__24seq_5feval
+        have hrem := (hG.rem hrem)
+        have hG := Store.Grows.refl s6
+        rcases Store.boolean_value_term h_v14 with ⟨hx_15, hbv_15⟩ | ⟨hx_15, hbv_15⟩ | ⟨hx_15, hbv_15⟩
+        · ite_branch hbv_15
+          try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
+          store_step with Store.literal_int_neg_u32_spec s6 1#u32 (-1) (by scalar_tac) hinv6 h64 as ⟨v15, s7, hinv7, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v14 v14
+          ite_done hinv7 hG with (eo_ite_true_rep _ hx_15 h_v15)
+        · ite_branch hbv_15
+          store_step with ih.eo__24str_5fvalue_5flen s6 v8 _ hinv6 h64 (hG.rem hrem) h_v8 as ⟨v16, s7, hinv7, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v14 v14
+          step as ⟨e_v17, he_v17⟩
+          store_step with Store.builtin_spec_gt s7 e_v17 (by rw [he_v17]; rfl) h_v2 h_v16 hinv7 h64 as ⟨v17, s8, hinv8, h_v17⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v16 he_v17 e_v17 v16
+          have h_ite_v33 := (show if_14_eo__24seq_5feval s8 v17 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_14_eo__24seq_5feval
+            have hrem := (hG.rem hrem)
+            have hG := Store.Grows.refl s8
+            rcases Store.boolean_value_term h_v17 with ⟨hx_18, hbv_18⟩ | ⟨hx_18, hbv_18⟩ | ⟨hx_18, hbv_18⟩
+            · ite_branch hbv_18
+              try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
+              store_step with Store.literal_int_neg_u32_spec s8 1#u32 (-1) (by scalar_tac) hinv8 h64 as ⟨v18, s9, hinv9, h_v18⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v17 v17
+              ite_done hinv9 hG with (eo_ite_true_rep _ hx_18 h_v18)
+            · ite_branch hbv_18
+              store_step with ih.eo__24str_5fvalue_5flen s8 v8 _ hinv8 h64 (hG.rem hrem) h_v8 as ⟨v19, s9, hinv9, h_v19⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v17 v17
+              step as ⟨e_v20, he_v20⟩
+              store_step with Store.builtin_spec_is_neg s9 e_v20 (by rw [he_v20]; rfl) h_v19 hinv9 h64 as ⟨v20, s10, hinv10, h_v20⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v19 he_v20 e_v20 v19
+              have h_ite_v29 := (show if_13_eo__24seq_5feval s10 v20 v8 v2 ⦃ r s' => s'.Inv ∧ s10.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+                unfold if_13_eo__24seq_5feval
+                have hrem := (hG.rem hrem)
+                have hG := Store.Grows.refl s10
+                rcases Store.boolean_value_term h_v20 with ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩
+                · ite_branch hbv_21
+                  step as ⟨e_v21, he_v21⟩
+                  store_step with CtorSpec.eo_str_2e_2b_2b.construct s10 e_v21 (by rw [he_v21]; exact empty_args) hinv10 h64 as ⟨v21, s11, hinv11, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v20 he_v21 e_v21 v20
+                  step as ⟨e_v22, he_v22⟩
+                  store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s11 e_v22 (by rw [he_v22]; rfl) h_v21 h_v8 hinv11 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v22, s12, hinv12, h_v22⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v21 he_v22 e_v22 v21
+                  store_step with ih.eo__24eo_5ftypeof s12 v22 _ hinv12 h64 (hG.rem hrem) h_v22 as ⟨v23, s13, hinv13, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v22 v22
+                  step as ⟨e_v24, he_v24⟩
+                  store_step with CtorSpec.eo_seq_2eempty.construct s13 e_v24 (by rw [he_v24]; rfl) h_v23 hinv13 h64 as ⟨v24, s14, hinv14, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v23 he_v24 e_v24 v23
+                  ite_done hinv14 hG with (eo_ite_true_rep _ hx_21 h_v24)
+                · ite_branch hbv_21
+                  store_step with ih.eo__24str_5fvalue_5flen s10 v8 _ hinv10 h64 (hG.rem hrem) h_v8 as ⟨v25, s11, hinv11, h_v25⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v20 v20
+                  step as ⟨e_v26, he_v26⟩
+                  store_step with CtorSpec.eo_str_2e_2b_2b.construct s11 e_v26 (by rw [he_v26]; exact empty_args) hinv11 h64 as ⟨v26, s12, hinv12, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 dropping he_v26 e_v26
+                  step as ⟨e_v27, he_v27⟩
+                  store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s12 e_v27 (by rw [he_v27]; rfl) h_v26 h_v8 hinv12 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v27, s13, hinv13, h_v27⟩ growing hG carrying h_v2 h_v5 h_v25 dropping h_v26 h_v8 he_v27 e_v27 v26 v8
+                  store_step with ih.eo__24seq_5fsubsequence_5frec s13 v2 v25 v27 _ _ _ hinv13 h64 (hG.rem hrem) h_v2 h_v25 h_v27 as ⟨v28, s14, hinv14, h_v28⟩ growing hG carrying h_v2 h_v5 dropping h_v25 h_v27 v25 v27
+                  ite_done hinv14 hG with (eo_ite_false_rep _ hx_21 h_v28)
+                · ite_branch hbv_21
+                  ite_stuck hinv10 hG with hx_21)
+              store_step with h_ite_v29 as ⟨v29, s11, hinv11, h_v29⟩ growing hG carrying h_v2 h_v5 dropping h_ite_v29 h_v20 h_v8 hinv10 s10 v20 v8
+              step as ⟨e_v30, he_v30⟩
+              store_step with CtorSpec.eo_str_2e_2b_2b.construct s11 e_v30 (by rw [he_v30]; exact empty_args) hinv11 h64 as ⟨v30, s12, hinv12, h_v30⟩ growing hG carrying h_v2 h_v5 h_v29 dropping he_v30 hinv11 e_v30 s11
+              step as ⟨e_v31, he_v31⟩
+              store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s12 e_v31 (by rw [he_v31]; rfl) h_v30 h_v5 hinv12 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v31, s13, hinv13, h_v31⟩ growing hG carrying h_v2 h_v29 dropping h_v30 h_v5 he_v31 hinv12 e_v31 s12 v30 v5
+              store_step with ih.eo__24seq_5ffind s13 v29 v31 v2 _ _ _ hinv13 h64 (hG.rem hrem) h_v29 h_v31 h_v2 as ⟨v32, s14, hinv14, h_v32⟩ growing hG carrying dropping h_v2 h_v29 h_v31 hinv13 s13 v2 v29 v31
+              ite_done hinv14 hG with (eo_ite_false_rep _ hx_18 h_v32)
+            · ite_branch hbv_18
+              ite_stuck hinv8 hG with hx_18)
+          store_step with h_ite_v33 as ⟨v33, s9, hinv9, h_v33⟩ growing hG carrying dropping h_ite_v33 h_v17 h_v2 h_v5 h_v8 v17 v2 v5 v8
+          ite_done hinv9 hG with (eo_ite_false_rep _ hx_15 h_v33)
+        · ite_branch hbv_15
+          ite_stuck hinv6 hG with hx_15)
+      store_step with h_ite_v34 as ⟨v34, s7, hinv7, h_v34⟩ growing hG carrying dropping h_ite_v34 h_v14 h_v2 h_v5 h_v8 hinv6 s6 v14 v2 v5 v8
+      req_done hinv7 hG with h_v34 using hq_v12)
+    store_step with h_req_v35 as ⟨v35, s8, hinv8, h_v35⟩ growing hG carrying dropping h_req_v35 h_v12 h_v13 h_v2 h_v5 h_v8 hinv5 s5 v12 v13 v2 v5 v8
+    req_done hinv8 hG with h_v35 using hq_v10)
+  store_step with h_req_v36 as ⟨v36, s9, hinv9, h_v36⟩ growing hG carrying dropping h_req_v36 h_v10 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v10 v11 v2 v5 v8
+  case_done hinv9 hG with h_v36 in EoCases.__seq_eval.case_7 using hn_a0 hn_v1 hn_v2 hn_v4 hn_v5 hn_v7 hn_v8
 
 theorem case_8_eo__24seq_5feval_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Term) (x_a0 : _)
     (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (hn_a0 : x_a0 ≠ Eo.Term.Stuck) :
@@ -603,16 +613,16 @@ theorem case_9_eo__24seq_5feval_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : 
   pat_same v4 v6 with h_v4 h_v6 using hinv1 else hinv1 hG in EoCases.__seq_eval.case_9
   store_step with ih.eo__24is_5fseq_5fconst s1 v5 _ hinv1 h64 (hG.rem hrem) h_v5 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_v2 h_v5 dropping h_v4 h_v6 hinv1 s1 v4 v6
   store_step with Store.literal_boolean_spec s2 true hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 h_v7 dropping hinv2 s2
-  have h_req_v21 := (show requires_18_eo__24seq_5feval s3 v7 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold requires_18_eo__24seq_5feval
+  have h_req_v21 := (show requires_19_eo__24seq_5feval s3 v7 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold requires_19_eo__24seq_5feval
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     req_same v7 v8 with h_v7 h_v8 using hinv3 hG
     req_stuck h_v7 as hq_v7 using hinv3 hG
     store_step with ih.eo__24is_5fseq_5fconst s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v2 h_v5 dropping h_v7 h_v8 hinv3 s3 v7 v8
     store_step with Store.literal_boolean_spec s4 true hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v2 h_v5 h_v9 dropping hinv4 s4
-    have h_req_v20 := (show requires_17_eo__24seq_5feval s5 v9 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
-      unfold requires_17_eo__24seq_5feval
+    have h_req_v20 := (show requires_18_eo__24seq_5feval s5 v9 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
+      unfold requires_18_eo__24seq_5feval
       have hrem := (hG.rem hrem)
       have hG := Store.Grows.refl s5
       req_same v9 v10 with h_v9 h_v10 using hinv5 hG
@@ -663,8 +673,8 @@ theorem case_10_eo__24seq_5feval_spec (n : Nat) (ih : Specs n) (s : Store) (a0 :
   store_step with Store.builtin_spec_add s3 e_v9 (by rw [he_v9]; rfl) h_v2 h_v8 hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v2 h_v5 h_v7 dropping h_v8 he_v9 hinv3 e_v9 s3 v8
   step as ⟨e_v10, he_v10⟩
   store_step with Store.builtin_spec_is_neg s4 e_v10 (by rw [he_v10]; rfl) h_v9 hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v2 h_v5 h_v7 dropping h_v9 he_v10 hinv4 e_v10 s4 v9
-  have h_ite_v20 := (show if_19_eo__24seq_5feval s5 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_19_eo__24seq_5feval
+  have h_ite_v20 := (show if_20_eo__24seq_5feval s5 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_20_eo__24seq_5feval
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s5
     rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
@@ -711,8 +721,8 @@ theorem case_11_eo__24seq_5feval_spec (n : Nat) (ih : Specs n) (s : Store) (a0 :
   pat_same v1 v3 with h_v1 h_v3 using hinv1 else hinv1 hG in EoCases.__seq_eval.case_11
   store_step with ih.eo__24is_5fseq_5fconst s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   store_step with Store.literal_boolean_spec s2 true hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v2 h_v4 dropping hinv2 s2
-  have h_req_v12 := (show requires_20_eo__24seq_5feval s3 v4 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold requires_20_eo__24seq_5feval
+  have h_req_v12 := (show requires_21_eo__24seq_5feval s3 v4 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold requires_21_eo__24seq_5feval
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     req_same v4 v5 with h_v4 h_v5 using hinv3 hG
@@ -885,19 +895,19 @@ theorem body_eo__24seq_5feval_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Te
 theorem eo__24seq_5feval_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24seq_5feval.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24seq_5feval
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 978#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 976#u32 _ [a0] rfl
     (fun s1 => body_eo__24seq_5feval s1 a0) (fun s' t => Represents.rep s' t (__seq_eval x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_978 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_976 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_978 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_976 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24seq_5feval_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
@@ -1090,12 +1100,12 @@ theorem body_eo__24seq_5feval_5freplace_5fall_5frec_spec (n : Nat) (ih : Specs n
 theorem eo__24seq_5feval_5freplace_5fall_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24seq_5feval_5freplace_5fall_5frec.Spec n := by
   intro s a0 a1 a2 a3 a4 x_a0 x_a1 x_a2 x_a3 x_a4 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 h_a4
   unfold eo__24seq_5feval_5freplace_5fall_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 979#u32 _ [a0, a1, a2, a3, a4] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 977#u32 _ [a0, a1, a2, a3, a4] rfl
     (fun s1 => body_eo__24seq_5feval_5freplace_5fall_5frec s1 a0 a1 a2 a3 a4) (fun s' t => Represents.rep s' t (__seq_eval_replace_all_rec x_a0 x_a1 x_a2 x_a3 x_a4))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, b3, b4, y0, y1, y2, y3, y4, hargs, hb0, hb1, hb2, hb3, hb4, hr⟩ := ProgramSem.of_979 hsem
+      obtain ⟨b0, b1, b2, b3, b4, y0, y1, y2, y3, y4, hargs, hb0, hb1, hb2, hb3, hb4, hr⟩ := ProgramSem.of_977 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1106,7 +1116,7 @@ theorem eo__24seq_5feval_5freplace_5fall_5frec_spec (n : Nat) (ih : ∀ m < n, S
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_979 ⟨a0, a1, a2, a3, a4, x_a0, x_a1, x_a2, x_a3, x_a4, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, Rep.mono hpre h_a3, Rep.mono hpre h_a4, h⟩)
+      exact ProgramSem.to_977 ⟨a0, a1, a2, a3, a4, x_a0, x_a1, x_a2, x_a3, x_a4, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, Rep.mono hpre h_a3, Rep.mono hpre h_a4, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24seq_5feval_5freplace_5fall_5frec_spec m (ih m hm) s1 a0 a1 a2 a3 a4 x_a0 x_a1 x_a2 x_a3 x_a4 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn) (by congr_one h_a3 hn) (by congr_one h_a4 hn)))
   rintro ⟨r, s'⟩ h
@@ -1225,12 +1235,12 @@ theorem body_eo__24seq_5ffind_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a
 theorem eo__24seq_5ffind_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24seq_5ffind.Spec n := by
   intro s a0 a1 a2 x_a0 x_a1 x_a2 hinv h64 hrem h_a0 h_a1 h_a2
   unfold eo__24seq_5ffind
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 980#u32 _ [a0, a1, a2] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 978#u32 _ [a0, a1, a2] rfl
     (fun s1 => body_eo__24seq_5ffind s1 a0 a1 a2) (fun s' t => Represents.rep s' t (__seq_find x_a0 x_a1 x_a2))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_980 hsem
+      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_978 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1239,7 +1249,7 @@ theorem eo__24seq_5ffind_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24seq_5f
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_980 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
+      exact ProgramSem.to_978 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24seq_5ffind_spec m (ih m hm) s1 a0 a1 a2 x_a0 x_a1 x_a2 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn)))
   rintro ⟨r, s'⟩ h
@@ -1632,12 +1642,12 @@ theorem body_eo__24seq_5fis_5fprefix_spec (n : Nat) (ih : Specs n) (s : Store) (
 theorem eo__24seq_5fis_5fprefix_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24seq_5fis_5fprefix.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24seq_5fis_5fprefix
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 982#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 980#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24seq_5fis_5fprefix s1 a0 a1) (fun s' t => Represents.rep s' t (__seq_is_prefix x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_982 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_980 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1645,7 +1655,7 @@ theorem eo__24seq_5fis_5fprefix_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__2
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_982 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_980 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24seq_5fis_5fprefix_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -1848,12 +1858,12 @@ theorem body_eo__24seq_5fsubsequence_5frec_spec (n : Nat) (ih : Specs n) (s : St
 theorem eo__24seq_5fsubsequence_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24seq_5fsubsequence_5frec.Spec n := by
   intro s a0 a1 a2 x_a0 x_a1 x_a2 hinv h64 hrem h_a0 h_a1 h_a2
   unfold eo__24seq_5fsubsequence_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 983#u32 _ [a0, a1, a2] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 981#u32 _ [a0, a1, a2] rfl
     (fun s1 => body_eo__24seq_5fsubsequence_5frec s1 a0 a1 a2) (fun s' t => Represents.rep s' t (__seq_subsequence_rec x_a0 x_a1 x_a2))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_983 hsem
+      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_981 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1862,7 +1872,7 @@ theorem eo__24seq_5fsubsequence_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) :
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_983 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
+      exact ProgramSem.to_981 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24seq_5fsubsequence_5frec_spec m (ih m hm) s1 a0 a1 a2 x_a0 x_a1 x_a2 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn)))
   rintro ⟨r, s'⟩ h
@@ -2121,12 +2131,12 @@ theorem body_eo__24set_5fis_5fnot_5fsubset_spec (n : Nat) (ih : Specs n) (s : St
 theorem eo__24set_5fis_5fnot_5fsubset_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24set_5fis_5fnot_5fsubset.Spec n := by
   intro s a0 a1 a2 x_a0 x_a1 x_a2 hinv h64 hrem h_a0 h_a1 h_a2
   unfold eo__24set_5fis_5fnot_5fsubset
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 984#u32 _ [a0, a1, a2] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 982#u32 _ [a0, a1, a2] rfl
     (fun s1 => body_eo__24set_5fis_5fnot_5fsubset s1 a0 a1 a2) (fun s' t => Represents.rep s' t (__set_is_not_subset x_a0 x_a1 x_a2))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_984 hsem
+      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_982 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2135,7 +2145,7 @@ theorem eo__24set_5fis_5fnot_5fsubset_spec (n : Nat) (ih : ∀ m < n, Specs m) :
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_984 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
+      exact ProgramSem.to_982 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24set_5fis_5fnot_5fsubset_spec m (ih m hm) s1 a0 a1 a2 x_a0 x_a1 x_a2 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn)))
   rintro ⟨r, s'⟩ h
@@ -2242,19 +2252,19 @@ theorem body_eo__24set_5funion_5fto_5flist_spec (n : Nat) (ih : Specs n) (s : St
 theorem eo__24set_5funion_5fto_5flist_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24set_5funion_5fto_5flist.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24set_5funion_5fto_5flist
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 985#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 983#u32 _ [a0] rfl
     (fun s1 => body_eo__24set_5funion_5fto_5flist s1 a0) (fun s' t => Represents.rep s' t (__set_union_to_list x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_985 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_983 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_985 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_983 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24set_5funion_5fto_5flist_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
@@ -2323,12 +2333,12 @@ theorem body_eo__24smtx_5fdd_5fhas_5fdt_spec (n : Nat) (ih : Specs n) (s : Store
 theorem eo__24smtx_5fdd_5fhas_5fdt_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdd_5fhas_5fdt.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdd_5fhas_5fdt
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 986#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 984#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdd_5fhas_5fdt s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dd_has_dt x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_986 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_984 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2336,7 +2346,7 @@ theorem eo__24smtx_5fdd_5fhas_5fdt_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_986 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_984 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdd_5fhas_5fdt_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -2413,12 +2423,12 @@ theorem body_eo__24smtx_5fdd_5flookup_spec (n : Nat) (ih : Specs n) (s : Store) 
 theorem eo__24smtx_5fdd_5flookup_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdd_5flookup.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdd_5flookup
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 987#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 985#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdd_5flookup s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dd_lookup x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_987 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_985 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2426,7 +2436,7 @@ theorem eo__24smtx_5fdd_5flookup_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_987 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_985 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdd_5flookup_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -2503,12 +2513,12 @@ theorem body_eo__24smtx_5fdecl_5finhabited_spec (n : Nat) (ih : Specs n) (s : St
 theorem eo__24smtx_5fdecl_5finhabited_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdecl_5finhabited.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdecl_5finhabited
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 988#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 986#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdecl_5finhabited s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_decl_inhabited x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_988 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_986 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2516,7 +2526,7 @@ theorem eo__24smtx_5fdecl_5finhabited_spec (n : Nat) (ih : ∀ m < n, Specs m) :
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_988 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_986 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdecl_5finhabited_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -2596,12 +2606,12 @@ theorem body_eo__24smtx_5fdecl_5fwf_5frec_spec (n : Nat) (ih : Specs n) (s : Sto
 theorem eo__24smtx_5fdecl_5fwf_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdecl_5fwf_5frec.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdecl_5fwf_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 989#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 987#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdecl_5fwf_5frec s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_decl_wf_rec x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_989 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_987 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2609,7 +2619,7 @@ theorem eo__24smtx_5fdecl_5fwf_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_989 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_987 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdecl_5fwf_5frec_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -2697,12 +2707,12 @@ theorem body_eo__24smtx_5fdt_5fcons_5finhabited_spec (n : Nat) (ih : Specs n) (s
 theorem eo__24smtx_5fdt_5fcons_5finhabited_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdt_5fcons_5finhabited.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdt_5fcons_5finhabited
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 990#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 988#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdt_5fcons_5finhabited s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dt_cons_inhabited x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_990 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_988 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2710,7 +2720,7 @@ theorem eo__24smtx_5fdt_5fcons_5finhabited_spec (n : Nat) (ih : ∀ m < n, Specs
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_990 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_988 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdt_5fcons_5finhabited_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -2802,12 +2812,12 @@ theorem body_eo__24smtx_5fdt_5fcons_5fwf_5frec_spec (n : Nat) (ih : Specs n) (s 
 theorem eo__24smtx_5fdt_5fcons_5fwf_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdt_5fcons_5fwf_5frec.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdt_5fcons_5fwf_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 991#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 989#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdt_5fcons_5fwf_5frec s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dt_cons_wf_rec x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_991 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_989 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2815,7 +2825,7 @@ theorem eo__24smtx_5fdt_5fcons_5fwf_5frec_spec (n : Nat) (ih : ∀ m < n, Specs 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_991 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_989 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdt_5fcons_5fwf_5frec_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -2882,12 +2892,12 @@ theorem body_eo__24smtx_5fdt_5finhabited_spec (n : Nat) (ih : Specs n) (s : Stor
 theorem eo__24smtx_5fdt_5finhabited_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdt_5finhabited.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdt_5finhabited
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 992#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 990#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdt_5finhabited s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dt_inhabited x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_992 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_990 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -2895,7 +2905,7 @@ theorem eo__24smtx_5fdt_5finhabited_spec (n : Nat) (ih : ∀ m < n, Specs m) : e
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_992 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_990 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdt_5finhabited_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -3025,12 +3035,12 @@ theorem body_eo__24smtx_5fdt_5fnum_5fsels_spec (n : Nat) (ih : Specs n) (s : Sto
 theorem eo__24smtx_5fdt_5fnum_5fsels_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdt_5fnum_5fsels.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdt_5fnum_5fsels
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 993#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 991#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdt_5fnum_5fsels s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dt_num_sels x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_993 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_991 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -3038,7 +3048,7 @@ theorem eo__24smtx_5fdt_5fnum_5fsels_spec (n : Nat) (ih : ∀ m < n, Specs m) : 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_993 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_991 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdt_5fnum_5fsels_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -3105,12 +3115,12 @@ theorem body_eo__24smtx_5fdt_5fresolve_spec (n : Nat) (ih : Specs n) (s : Store)
 theorem eo__24smtx_5fdt_5fresolve_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdt_5fresolve.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdt_5fresolve
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 994#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 992#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdt_5fresolve s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dt_resolve x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_994 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_992 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -3118,7 +3128,7 @@ theorem eo__24smtx_5fdt_5fresolve_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo_
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_994 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_992 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdt_5fresolve_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -3185,12 +3195,12 @@ theorem body_eo__24smtx_5fdt_5fwf_5frec_spec (n : Nat) (ih : Specs n) (s : Store
 theorem eo__24smtx_5fdt_5fwf_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdt_5fwf_5frec.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdt_5fwf_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 995#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 993#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdt_5fwf_5frec s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dt_wf_rec x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_995 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_993 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -3198,7 +3208,7 @@ theorem eo__24smtx_5fdt_5fwf_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_995 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_993 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdt_5fwf_5frec_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -3263,19 +3273,19 @@ theorem body_eo__24smtx_5fdtc_5fnum_5fsels_spec (n : Nat) (ih : Specs n) (s : St
 theorem eo__24smtx_5fdtc_5fnum_5fsels_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdtc_5fnum_5fsels.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24smtx_5fdtc_5fnum_5fsels
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 996#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 994#u32 _ [a0] rfl
     (fun s1 => body_eo__24smtx_5fdtc_5fnum_5fsels s1 a0) (fun s' t => Represents.rep s' t (__smtx_dtc_num_sels x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_996 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_994 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_996 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_994 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdtc_5fnum_5fsels_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
@@ -3362,12 +3372,12 @@ theorem body_eo__24smtx_5fdtc_5fresolve_spec (n : Nat) (ih : Specs n) (s : Store
 theorem eo__24smtx_5fdtc_5fresolve_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fdtc_5fresolve.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24smtx_5fdtc_5fresolve
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 997#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 995#u32 _ [a0, a1] rfl
     (fun s1 => body_eo__24smtx_5fdtc_5fresolve s1 a0 a1) (fun s' t => Represents.rep s' t (__smtx_dtc_resolve x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_997 hsem
+      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_995 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -3375,7 +3385,7 @@ theorem eo__24smtx_5fdtc_5fresolve_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_997 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
+      exact ProgramSem.to_995 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fdtc_5fresolve_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -3607,19 +3617,19 @@ theorem body_eo__24smtx_5finhabited_5ftype_spec (n : Nat) (ih : Specs n) (s : St
 theorem eo__24smtx_5finhabited_5ftype_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5finhabited_5ftype.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24smtx_5finhabited_5ftype
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 998#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 996#u32 _ [a0] rfl
     (fun s1 => body_eo__24smtx_5finhabited_5ftype s1 a0) (fun s' t => Represents.rep s' t (__smtx_inhabited_type x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_998 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_996 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_998 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_996 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5finhabited_5ftype_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
@@ -3822,12 +3832,12 @@ theorem body_eo__24smtx_5fret_5ftypeof_5fsel_5frec_spec (n : Nat) (ih : Specs n)
 theorem eo__24smtx_5fret_5ftypeof_5fsel_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5fret_5ftypeof_5fsel_5frec.Spec n := by
   intro s a0 a1 a2 x_a0 x_a1 x_a2 hinv h64 hrem h_a0 h_a1 h_a2
   unfold eo__24smtx_5fret_5ftypeof_5fsel_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1000#u32 _ [a0, a1, a2] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 998#u32 _ [a0, a1, a2] rfl
     (fun s1 => body_eo__24smtx_5fret_5ftypeof_5fsel_5frec s1 a0 a1 a2) (fun s' t => Represents.rep s' t (__smtx_ret_typeof_sel_rec x_a0 x_a1 x_a2))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_1000 hsem
+      obtain ⟨b0, b1, b2, y0, y1, y2, hargs, hb0, hb1, hb2, hr⟩ := ProgramSem.of_998 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -3836,103 +3846,9 @@ theorem eo__24smtx_5fret_5ftypeof_5fsel_5frec_spec (n : Nat) (ih : ∀ m < n, Sp
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1000 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
+      exact ProgramSem.to_998 ⟨a0, a1, a2, x_a0, x_a1, x_a2, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24smtx_5fret_5ftypeof_5fsel_5frec_spec m (ih m hm) s1 a0 a1 a2 x_a0 x_a1 x_a2 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn)))
-  rintro ⟨r, s'⟩ h
-  cases r <;> simpa [WP.uncurry'_pair] using h
-
-theorem case_0_eo__24smtx_5ftype_5fwf_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Term) (x_a0 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) :
-    case_0_eo__24smtx_5ftype_5fwf s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__smtx_type_wf.case_0 x_a0 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__smtx_type_wf.case_0 x_a0 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_0_eo__24smtx_5ftype_5fwf
-  have hG := Store.Grows.refl s
-  step as ⟨e_v0, he_v0⟩
-  store_step with CtorSpec.eo__24emb_5ftsm_2eRegLan.construct s e_v0 (by rw [he_v0]; exact empty_args) hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 dropping he_v0 e_v0
-  pat_same a0 v0 with h_a0 h_v0 using hinv1 else hinv1 hG in EoCases.__smtx_type_wf.case_0
-  store_step with Store.native_bool_spec s1 true hinv1 h64 as ⟨v1, s2, hinv2, h_v1⟩ growing hG carrying dropping h_a0 h_v0 hinv1 s1 v0
-  case_done hinv2 hG with h_v1 in EoCases.__smtx_type_wf.case_0 using
-
-theorem case_1_eo__24smtx_5ftype_5fwf_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Term) (x_a0 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) :
-    case_1_eo__24smtx_5ftype_5fwf s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__smtx_type_wf.case_1 x_a0 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__smtx_type_wf.case_1 x_a0 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_1_eo__24smtx_5ftype_5fwf
-  have hG := Store.Grows.refl s
-  pat_destruct CtorSpec.eo__24emb_5ftsm_2eFunType.destruct h_a0 as ⟨v1, x_v1, h_v1⟩ ⟨v2, x_v2, h_v2⟩ else hinv hG in EoCases.__smtx_type_wf.case_1
-  store_step with ih.eo__24smtx_5ftype_5fwf_5fcomponent s v1 _ hinv h64 hrem h_v1 as ⟨v3, s1, hinv1, h_v3⟩ growing hG carrying h_v2 dropping h_a0 h_v1 v1
-  store_step with ih.eo__24smtx_5ftype_5fwf s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v3 dropping h_v2 hinv1 s1 v2
-  step as ⟨e_v5, he_v5⟩
-  store_step with Store.native_spec_and s2 e_v5 (by rw [he_v5]; rfl) h_v3 h_v4 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying dropping h_v3 h_v4 he_v5 hinv2 e_v5 s2 v3 v4
-  rw [← Bridge.native_and] at h_v5
-  case_done hinv3 hG with h_v5 in EoCases.__smtx_type_wf.case_1 using
-
-theorem case_2_eo__24smtx_5ftype_5fwf_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Term) (x_a0 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) :
-    case_2_eo__24smtx_5ftype_5fwf s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__smtx_type_wf.case_2 x_a0 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__smtx_type_wf.case_2 x_a0 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_2_eo__24smtx_5ftype_5fwf
-  have hG := Store.Grows.refl s
-  store_step with ih.eo__24smtx_5ftype_5fwf_5fcomponent s a0 _ hinv h64 hrem h_a0 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying dropping h_a0
-  case_done hinv1 hG with h_v0 in EoCases.__smtx_type_wf.case_2 using
-
-/-- logos's `__smtx_type_wf` is what the generated body does: the tests for the stuck term,
-then the first case that answers. -/
-theorem eo__24smtx_5ftype_5fwf.rust_eq (x_a0 : _) (hw_a0 : Valid.valid x_a0) :
-    __smtx_type_wf x_a0 =
-      (firstSome [EoCases.__smtx_type_wf.case_0 x_a0, EoCases.__smtx_type_wf.case_1 x_a0, EoCases.__smtx_type_wf.case_2 x_a0] HasStuck.stuck) := by
-  conv => lhs; unfold __smtx_type_wf
-  unfold EoCases.__smtx_type_wf.case_0 EoCases.__smtx_type_wf.case_1 EoCases.__smtx_type_wf.case_2
-  logos_eq
-
-theorem body_eo__24smtx_5ftype_5fwf_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Term) (x_a0 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) :
-    body_eo__24smtx_5ftype_5fwf s a0 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (__smtx_type_wf x_a0)
-      | core.result.Result.Err _ => True ⦄div := by
-  rw [eo__24smtx_5ftype_5fwf.rust_eq x_a0 (by valid_tac hinv h_a0)]
-  unfold body_eo__24smtx_5ftype_5fwf
-  have hG := Store.Grows.refl s
-  case_step with case_0_eo__24smtx_5ftype_5fwf_spec n ih s a0 x_a0 hinv h64 hrem h_a0
-    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 using
-  case_step with case_1_eo__24smtx_5ftype_5fwf_spec n ih s1 a0 x_a0 hinv1 h64 (hG.rem hrem) h_a0
-    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 using hc0
-  case_step with case_2_eo__24smtx_5ftype_5fwf_spec n ih s2 a0 x_a0 hinv2 h64 (hG.rem hrem) h_a0
-    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 using hc0 hc1
-  body_stuck hinv3 hG using hc0 hc1 hc2 in EoCases.__smtx_type_wf.case_0 EoCases.__smtx_type_wf.case_1 EoCases.__smtx_type_wf.case_2 splitting x_a0
-
-theorem eo__24smtx_5ftype_5fwf_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24smtx_5ftype_5fwf.Spec n := by
-  intro s a0 x_a0 hinv h64 hrem h_a0
-  unfold eo__24smtx_5ftype_5fwf
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1001#u32 _ [a0] rfl
-    (fun s1 => body_eo__24smtx_5ftype_5fwf s1 a0) (fun s' t => Represents.rep s' t (__smtx_type_wf x_a0))
-    (by intro _ _ _ hn h; congr_one h hn)
-    (by
-      intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_1001 hsem
-      simp only [List.cons.injEq, and_true] at hargs
-      obtain ⟨rfl⟩ := hargs
-      obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
-      exact hr)
-    (by
-      intro s1 res hpre h
-      exact ProgramSem.to_1001 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
-    (fun s1 m hinv1 hn hm hrem1 => by
-      spec_exact body_eo__24smtx_5ftype_5fwf_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
   cases r <;> simpa [WP.uncurry'_pair] using h
 

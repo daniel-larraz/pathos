@@ -90,7 +90,7 @@ default_rev=e7fb8c7272d12a45bab7711641e973cd297cfe35
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
 mini_default_rev=e7fb8c7272d12a45bab7711641e973cd297cfe35
-mini_logos_rev=2db2e4875bc7c435913474b961cc306a7a34fc4f
+mini_logos_rev=f27ef6c112ae90b0c83bd52a7b260a103d548732
 
 me=generate-cpc
 fail() { echo "scripts/$me: $*" >&2; exit 2; }

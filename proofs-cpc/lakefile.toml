@@ -18,7 +18,7 @@ subDir = "backends/lean"
 [[require]]
 name = "LogosVerification"
 git = "https://github.com/cvc5/logos"
-rev = "2db2e4875bc7c435913474b961cc306a7a34fc4f"
+rev = "f27ef6c112ae90b0c83bd52a7b260a103d548732"
 subDir = "verification"
 
 # Mathlib comes last, as in proofs/lakefile.toml (which says why).
