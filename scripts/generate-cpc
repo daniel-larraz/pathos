@@ -77,22 +77,21 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=../difftest.env
 source "$root/difftest.env"
 
-# The commit of Ethos the checker is generated from: cvc5/ethos's main at
-# e7fb8c72, with the trace of the generated code that scripts/proofgen
-# reads (cvc5/ethos#289), strict constructors (#290), and the desugared
-# eo::is_var that matches any variable (#299), as logos pins, the errors
-# for eo::extract of a string longer than 2^32 - 1 characters (#296) and
-# for eo::concat past that width or length (#297), and the desugared list
-# operators of two lists that require both to end in the same nil (#298);
-# and one commit on it, not yet on cvc5/ethos's main (branch
-# rust-meta-cons-o1 of HARNESS_REPO, which --from-note looks in): the
-# runtime's eo::cons adds one application to the list instead of building
-# the whole list again.
-default_rev=d4788ec49db464b814aba88dbc4cdc4d8100836d
+# The commit of Ethos the checker is generated from: a commit of
+# cvc5/ethos's main, with the trace of the generated code that
+# scripts/proofgen reads (cvc5/ethos#289), strict constructors (#290), and
+# the desugared eo::is_var that matches any variable (#299), as logos pins,
+# the errors for eo::extract of a string longer than 2^32 - 1 characters
+# (#296) and for eo::concat past that width or length (#297), the desugared
+# list operators of two lists that require both to end in the same nil
+# (#298), `as` on unambiguous datatype constructors (#278), no duplicate
+# datatype names (#301), and the runtime's eo::cons adding one application
+# to the list instead of building the whole list again (#303).
+default_rev=d56b79460ed1da7d12867e2fb00f5952f0e7df37
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=d4788ec49db464b814aba88dbc4cdc4d8100836d
+mini_default_rev=d56b79460ed1da7d12867e2fb00f5952f0e7df37
 mini_logos_rev=f27ef6c112ae90b0c83bd52a7b260a103d548732
 
 me=generate-cpc
