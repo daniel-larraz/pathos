@@ -1573,6 +1573,51 @@ modules first, one at a time, and the rest three at a time. Everything
 else of the CPC instance, `TopCore` included, does not need it; the CPC
 instance itself (`scripts/proofs-build --cpc`) took 1 h 04 min here.
 
+**In CI** (`.github/workflows/proofs.yml`, nightly). logos's proofs took
+4 h 59 min on a standard runner (2026-12-02, `LOGOS_PROOFS_JOBS=3`), too
+close to GitHub's 6 hours a job; the CPC instance 2 h 40 min. Both are now
+cached and built incrementally:
+
+- **Lake's rebuild decision is by hashes, not times** (Lean v4.36.0,
+  measured 2026-12-02). A module's trace (`.trace`) records the hash of its
+  source and of what it imports; a fresh checkout's newer times do not make
+  it stale (Lake then only updates the artifacts' times). Built `.lake`
+  directories copied into a new worktree of the same commit (every source
+  newer than every artifact; logos's and the other packages' sources
+  touched too): `lake build --no-build Cpc.Proofs.Checker
+  CpcMini.Proofs.Checker` up to date (3,972 jobs), `scripts/proofs-build`
+  0 modules built (5 s), `scripts/proofs-build --cpc` 0 built (14 s), both
+  audits over every theorem (9,543 and 84,122, as from scratch in CI).
+  A comment appended to `CpcProofs/Part17.lean` rebuilt that module alone
+  (388 s here, 552 s in CI): Lake hashes the imported `.olean`, which a
+  comment does not change, so nothing after it was built again.
+  A new theorem appended there rebuilt it and the 7 modules after it
+  (`CpcProofs`, the `Top*` modules, the `Masks`: 14 s together), and the
+  audit counted it (84,123). In logos's package, a comment appended to two
+  rules (`Aci_norm`, `Xor_elim1`) rebuilt those two alone (175 s), not
+  `Cpc.Proofs.Checker`.
+- **pathos's proofs** (`proofs/.lake/build`, `proofs-cpc/.lake/build`,
+  6.6 GB, 1.85 GB compressed with zstd) are restored from main's most
+  recent build and saved again by main's runs when anything was built.
+  `scripts/proofs-axioms` reads the built modules, restored or not, so the
+  audit covers every theorem as before; what a cached module does not get
+  again is Lean's elaboration and kernel check of its proofs, which the run
+  that built it did (a run dispatched with `fresh` builds them all).
+- **logos's proofs** are built by up to three jobs in a row (each
+  `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
+  saves what Lake finished and the next job continues; an interrupted
+  module is built again: tested with a one-minute budget, which stopped
+  `Aci_norm`'s rebuild, left no Lean process, exited 3, and the next build
+  went on from there). A new logos revision starts from the previous
+  revision's build, so only what changed in logos is built again.
+- **The cache's 10 GB** (a repository's; least recently used entries are
+  evicted beyond it). Compressed: the packages 2.1 GiB, logos's proofs
+  2.0 GiB, pathos's 1.7 GiB, the other workflows' caches about 2.4 GB:
+  about 8.7 GB if each is kept once. `scripts/ci-cache-prune` removes a
+  ref's superseded entries when a job saves (pathos's before the save, so
+  that the two never coexist; logos's after it, as losing it costs hours),
+  and only main saves pathos's proofs.
+
 **logos `2db2e487` did not build** (found 2026-12-01). cvc5/logos#533
 rewrote logos's proofs for list operators guarded by their arguments being
 lists; its last regeneration (cvc5/ethos#298) left `__eo_list_concat` with

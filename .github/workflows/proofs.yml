@@ -8,144 +8,99 @@
 #
 # The top-level theorem's module (PathosProofs.Top) imports logos's
 # soundness proof, `Cpc.Proofs.Checker`: the proof of every rule of CPC,
-# about 700 modules of logos's verification package and over two hours of
-# Lean. That is built once per logos revision, by the first job
-# (scripts/logos-proofs-build), and cached (logos's build directories in
-# proofs/'s packages); the second job restores it and never builds it.
+# about 700 modules of logos's verification package and about five hours of
+# Lean on a standard runner (4 h 59 min, 2026-12-02, logos f27ef6c1). That
+# is built by up to three jobs in a row (logos-proofs.yml, called below:
+# each builds for at most 150 minutes, saves what it built and lets the next
+# continue; a warm cache makes the first a check and the others skipped),
+# so that no job comes near GitHub's 6 hours, and cached; the proofs job
+# restores it and never builds it.
 #
-# The cache is about 8 GB uncompressed, against GitHub's 10 GB per
-# repository (least recently used entries are evicted). Should it not fit
-# beside the packages' cache, the fallback (not implemented) is to build
-# logos's proofs weekly, in a workflow of their own, and have the nightly
-# CPC job stop at PathosProofs.TopCore, which does not import them.
+# pathos's own built proofs (proofs/ and proofs-cpc/'s build directories)
+# are cached too, by main's runs: a run restores the most recent and Lake
+# rebuilds only the modules whose sources, or what they import, changed
+# (its decision is by hashes, not by the files' times: docs/proofs.md,
+# "Building it"). The axiom audit runs over every theorem all the same: it
+# reads the built modules, restored or not. Dispatched with `fresh`, the
+# run builds them from scratch (and, on main, saves that).
+#
+# The cache: GitHub's 10 GB a repository, least recently used entries
+# evicted beyond that. Compressed, the Lean packages are 2.1 GiB, logos's
+# proofs 2.0 GiB, pathos's 1.7 GiB (CpcMini's 50 MB of it): with the other
+# workflows' caches (about 2.4 GB), about 8.7 GB. Each is kept once a ref:
+# a save removes the ref's superseded entries (scripts/ci-cache-prune), and
+# only main saves pathos's proofs. Should logos's proofs be evicted all the
+# same, the next run builds them again within the jobs above: slower, not
+# failing.
 name: Proofs
 
 on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Build pathos's proofs from scratch (not from the cache)"
+        type: boolean
+        default: false
+
+# One run a ref at a time: the jobs of a run continue each other's builds
+# through the cache, and remove the entries they supersede.
+concurrency:
+  group: proofs-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
-  logos-proofs:
-    name: logos's soundness proofs (built once per logos revision)
-    runs-on: ubuntu-24.04
-    # Within GitHub's 6 hours a job; the build itself stops earlier (its
-    # step's timeout) so that what it built is saved.
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@v7
+  # logos's soundness proofs: built once per logos revision (incrementally
+  # from the previous revision's build), over up to three jobs.
+  logos-proofs-1:
+    uses: ./.github/workflows/logos-proofs.yml
+    permissions:
+      contents: read
+      actions: write
+    with:
+      stage: 1
+      budget: 150
 
-      # The runner's disk: the Lean builds need about 25 GB (Mathlib and
-      # Aeneas's library, logos's proofs about 8, proofs/ and proofs-cpc/
-      # about 15), more than a standard runner has free.
-      - name: Free disk space
-        run: |
-          df -h /
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
-            /opt/hostedtoolcache/CodeQL
-          df -h /
+  logos-proofs-2:
+    needs: logos-proofs-1
+    if: needs.logos-proofs-1.outputs.done != 'true'
+    uses: ./.github/workflows/logos-proofs.yml
+    permissions:
+      contents: read
+      actions: write
+    with:
+      stage: 2
+      budget: 150
 
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
-            | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: The cache's key
-        id: key
-        run: |
-          source proofs/pins.env
-          echo "prefix=logos-proofs-$LOGOS_PROOFS_REV-$LEAN_VERSION-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}-" >> "$GITHUB_OUTPUT"
-
-      # Mathlib, Aeneas's library and logos's sources, for both projects
-      # (proofs-cpc/ uses proofs/'s packages). This job saves them (below),
-      # the proofs job only restores them; logos's build directories are a
-      # cache of their own.
-      - name: Restore the Lean packages
-        id: packages
-        uses: actions/cache/restore@v6
-        with:
-          path: |
-            proofs/.lake/packages
-            !proofs/.lake/packages/LogosVerification/.lake/build
-            !proofs/.lake/packages/LogosVerification/verification/.lake/build
-          key: lean-packages-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}
-
-      # The most recent build of logos's proofs for these pins, complete or
-      # not (a cold run that timed out saves what it built).
-      - name: Restore logos's proofs
-        uses: actions/cache/restore@v6
-        with:
-          path: |
-            proofs/.lake/packages/LogosVerification/.lake/build
-            proofs/.lake/packages/LogosVerification/verification/.lake/build
-          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}
-          restore-keys: ${{ steps.key.outputs.prefix }}
-
-      # On a miss of the packages' cache: what the proofs job would build
-      # first in the packages (Aeneas's library; Mathlib is fetched above),
-      # here, where a warm run has the time, so that the proofs job does not.
-      - name: Build the packages
-        if: steps.packages.outputs.cache-hit != 'true'
-        run: cd proofs && lake env true && { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; } && lake build Aeneas
-
-      - name: Save the Lean packages
-        if: always() && steps.packages.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            proofs/.lake/packages
-            !proofs/.lake/packages/LogosVerification/.lake/build
-            !proofs/.lake/packages/LogosVerification/verification/.lake/build
-          key: lean-packages-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}
-
-      - name: Are they built?
-        id: warm
-        run: |
-          # the packages, and Mathlib's built modules if the packages' cache missed
-          (cd proofs && lake env true &&
-            { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; })
-          if scripts/logos-proofs-build --check; then
-            echo "built=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "built=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      # The modules that need the most memory first, one at a time, then the
-      # other rules in batches, three Lean processes at a time; no memory cap
-      # below the runner's 16 GB: the largest module,
-      # Cpc/Proofs/Translation/Full.lean, needs 8.74 GiB alone.
-      - name: Build them
-        if: steps.warm.outputs.built != 'true'
-        timeout-minutes: 320
-        env:
-          LOGOS_PROOFS_JOBS: "3"
-        run: scripts/logos-proofs-build --log target/logos-proofs-build.log
-
-      - name: The build's progress
-        if: always() && steps.warm.outputs.built == 'false'
-        run: cat target/logos-proofs-build.log || true
-
-      - name: Disk
-        if: always()
-        run: df -h /
-
-      # Saved whenever they were (re)built, even after a failure or a
-      # timeout, so that the next run resumes; not when they were already.
-      - name: Save logos's proofs
-        if: always() && steps.warm.outputs.built == 'false'
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            proofs/.lake/packages/LogosVerification/.lake/build
-            proofs/.lake/packages/LogosVerification/verification/.lake/build
-          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}
+  logos-proofs-3:
+    needs: logos-proofs-2
+    if: needs.logos-proofs-2.outputs.done != 'true'
+    uses: ./.github/workflows/logos-proofs.yml
+    permissions:
+      contents: read
+      actions: write
+    with:
+      stage: 3
+      budget: 150
+      last: true
 
   proofs:
     name: Lean proofs (CpcMini, and the full CPC)
-    needs: logos-proofs
+    needs: [logos-proofs-1, logos-proofs-2, logos-proofs-3]
+    # (the later logos jobs are skipped when the first finds the proofs
+    # built; a failed one stops here)
+    if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-24.04
+    # From scratch, about 2 h 45 min (2026-12-02).
     timeout-minutes: 300
+    permissions:
+      contents: read
+      # to remove the superseded cache entry of pathos's proofs
+      actions: write
     env:
       # Two Lean processes at a time: the runner has 16 GB, and the largest
       # modules need about 4 GiB each.
@@ -184,9 +139,10 @@ jobs:
         run: |
           source proofs/pins.env
           echo "prefix=logos-proofs-$LOGOS_PROOFS_REV-$LEAN_VERSION-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}-" >> "$GITHUB_OUTPUT"
+          echo "pathos=pathos-proofs-$LEAN_VERSION-" >> "$GITHUB_OUTPUT"
 
-      # What the first job built or found. A miss fails here: this job does
-      # not build logos's proofs, which would not fit its time.
+      # What the logos jobs built or found, for these pins exactly. A miss
+      # fails here: this job does not build logos's proofs.
       - name: Restore logos's proofs
         uses: actions/cache/restore@v6
         with:
@@ -207,11 +163,60 @@ jobs:
             exit 1
           }
 
+      # pathos's own built proofs: main's most recent (this branch's first,
+      # if it has any), for any pins; Lake rebuilds what changed.
+      - name: Restore pathos's proofs
+        if: ${{ !inputs.fresh }}
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            proofs/.lake/build
+            proofs-cpc/.lake/build
+          key: ${{ steps.key.outputs.pathos }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.key.outputs.pathos }}
+
+      # (each with the axiom audit over all its theorems; Lake's output is
+      # kept to tell whether anything was built)
       - name: CpcMini's proofs
-        run: scripts/proofs-build
+        id: mini
+        run: mkdir -p target && scripts/proofs-build 2>&1 | tee target/proofs-build-mini.log
 
       - name: The full CPC's proofs
-        run: scripts/proofs-build --cpc
+        id: cpc
+        run: scripts/proofs-build --cpc 2>&1 | tee target/proofs-build-cpc.log
+
+      # Saved by main's runs (others restore main's) when anything was
+      # built, even if a proof then failed or the run was cancelled: the
+      # next run resumes from it. The previous entry is removed first, so
+      # that the cache never holds both (should the save fail, the next run
+      # builds from scratch, as before this cache).
+      - name: Was anything built?
+        id: built
+        if: >-
+          always() && github.ref == 'refs/heads/main'
+          && steps.mini.outcome != 'skipped'
+        run: |
+          if grep -qs ' Built ' target/proofs-build-mini.log target/proofs-build-cpc.log; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            echo "nothing built: the cache stays as it is"
+          fi
+
+      - name: Remove the previous build of pathos's proofs
+        if: always() && steps.built.outputs.built == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci-cache-prune "${{ steps.key.outputs.pathos }}"
+
+      - name: Save pathos's proofs
+        if: always() && steps.built.outputs.built == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            proofs/.lake/build
+            proofs-cpc/.lake/build
+          key: ${{ steps.key.outputs.pathos }}${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Disk
         if: always()

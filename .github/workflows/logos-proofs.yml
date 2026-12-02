@@ -1,0 +1,207 @@
+# One job of the build of logos's soundness proofs (scripts/logos-proofs-build),
+# called by proofs.yml up to three times in a row: each restores what the
+# previous one saved, builds for at most `budget` minutes, saves what it
+# built, and says whether everything is built (`done`). A cold build (about
+# 5 hours on a standard runner, logos f27ef6c1) thus takes two or three
+# jobs, each well within GitHub's 6 hours a job; a warm one, the first job
+# alone, in minutes.
+#
+# The cache: logos's build directories in proofs/'s packages, about 8 GB,
+# 2 GB compressed. Its key names the logos revision, the Lean version and
+# proofs/'s manifest; it is restored by that prefix, or failing that from
+# the most recent build for other pins (`logos-proofs-`), of which Lake
+# rebuilds only what changed: its decision is by the hashes of the sources
+# and of what they import (trace files), not by the files' times
+# (docs/proofs.md, "Building it").
+# Every save removes the older entries of this ref (`gh cache delete`):
+# the repository has 10 GB of cache, and one entry is enough.
+name: logos's proofs (one job)
+
+on:
+  workflow_call:
+    inputs:
+      stage:
+        description: "which job of the chain this is (1, 2, 3)"
+        required: true
+        type: number
+      budget:
+        description: "minutes of building, at most"
+        required: true
+        type: number
+      last:
+        description: "the last job: fail if the proofs are not built by its end"
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      done:
+        description: "'true' when logos's proofs are built"
+        value: ${{ jobs.build.outputs.done }}
+
+jobs:
+  build:
+    name: build (job ${{ inputs.stage }})
+    runs-on: ubuntu-24.04
+    # The build stops after its budget (proofs.yml gives at most 180
+    # minutes); this is a safety net, well within GitHub's 6 hours.
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      # to remove the superseded cache entries
+      actions: write
+    outputs:
+      done: ${{ steps.done.outputs.done }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # The runner's disk: the Lean builds need about 25 GB (Mathlib and
+      # Aeneas's library, logos's proofs about 8, proofs/ and proofs-cpc/
+      # about 15), more than a standard runner has free.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: The cache's key
+        id: key
+        run: |
+          source proofs/pins.env
+          echo "packages=lean-packages-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}" >> "$GITHUB_OUTPUT"
+          echo "prefix=logos-proofs-$LOGOS_PROOFS_REV-$LEAN_VERSION-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}-" >> "$GITHUB_OUTPUT"
+
+      # Mathlib, Aeneas's library and logos's sources, for both projects
+      # (proofs-cpc/ uses proofs/'s packages), by the manifest exactly. The
+      # first job saves them (below), the next ones and the proofs job only
+      # restore them; logos's build directories are a cache of their own.
+      - name: Restore the Lean packages
+        id: packages
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            proofs/.lake/packages
+            !proofs/.lake/packages/LogosVerification/.lake/build
+            !proofs/.lake/packages/LogosVerification/verification/.lake/build
+          key: ${{ steps.key.outputs.packages }}
+
+      # On a miss of the packages' cache (a new pin): fetch them, Mathlib's
+      # built modules (its cache), and build Aeneas's library, here, where a
+      # warm run has the time, so that the proofs job does not.
+      - name: Build the packages
+        if: steps.packages.outputs.cache-hit != 'true'
+        run: cd proofs && lake env true && { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; } && lake build Aeneas
+
+      - name: Save the Lean packages
+        id: save-packages
+        if: steps.packages.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            proofs/.lake/packages
+            !proofs/.lake/packages/LogosVerification/.lake/build
+            !proofs/.lake/packages/LogosVerification/verification/.lake/build
+          key: ${{ steps.key.outputs.packages }}
+
+      - name: Remove the superseded packages
+        if: steps.save-packages.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci-cache-prune lean-packages- "${{ steps.key.outputs.packages }}"
+
+      # After the packages are in place (a new logos revision is checked out
+      # by `lake env true` above or below), the most recent build of logos's
+      # proofs: for these pins, complete or not (an earlier job of this run,
+      # or a run that stopped), or else for other pins.
+      - name: Restore logos's proofs
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            proofs/.lake/packages/LogosVerification/.lake/build
+            proofs/.lake/packages/LogosVerification/verification/.lake/build
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.stage }}
+          restore-keys: |
+            ${{ steps.key.outputs.prefix }}
+            logos-proofs-
+
+      - name: Are they built?
+        id: warm
+        run: |
+          # the packages, and Mathlib's built modules if the packages' cache missed
+          (cd proofs && lake env true &&
+            { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; })
+          if scripts/logos-proofs-build --check; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "built=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The modules that need the most memory first, one at a time, then the
+      # other rules in batches, three Lean processes at a time; no memory cap
+      # below the runner's 16 GB: the largest module,
+      # Cpc/Proofs/Translation/Full.lean, needs 8.74 GiB alone. Out of time
+      # (exit 3) is not a failure but for the last job: the next continues.
+      - name: Build them
+        id: build
+        if: steps.warm.outputs.built != 'true'
+        env:
+          LOGOS_PROOFS_JOBS: "3"
+        run: |
+          rc=0
+          scripts/logos-proofs-build --budget ${{ inputs.budget }} \
+            --log target/logos-proofs-build.log || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [[ $rc -eq 3 ]]; then
+            echo "::notice::out of time after ${{ inputs.budget }} minutes: the next job continues"
+          elif [[ $rc -ne 0 ]]; then
+            exit "$rc"
+          fi
+
+      - name: The build's progress
+        if: always() && steps.warm.outputs.built == 'false'
+        run: cat target/logos-proofs-build.log || true
+
+      - name: Disk
+        if: always()
+        run: df -h /
+
+      # Saved whenever they were (re)built, even after a failure or a
+      # cancellation, so that the next job or run resumes; not when they were
+      # already.
+      - name: Save logos's proofs
+        id: save
+        if: always() && steps.warm.outputs.built == 'false'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            proofs/.lake/packages/LogosVerification/.lake/build
+            proofs/.lake/packages/LogosVerification/verification/.lake/build
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.stage }}
+
+      # One entry is enough: the one just saved supersedes this ref's others
+      # (earlier jobs of this run, earlier runs, other logos revisions).
+      - name: Remove the superseded builds
+        if: always() && steps.save.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci-cache-prune logos-proofs- "${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.stage }}"
+
+      - name: Done?
+        id: done
+        if: always()
+        run: |
+          if [[ "${{ steps.warm.outputs.built }}" == true || "${{ steps.build.outputs.rc }}" == 0 ]]; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+            if [[ "${{ inputs.last }}" == true ]]; then
+              echo "::error::logos's proofs are not built after the last job: run the workflow again, which resumes"
+              exit 1
+            fi
+          fi
