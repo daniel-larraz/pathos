@@ -111,12 +111,15 @@ jobs:
             echo "built=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Rule by rule, one Lean process at a time (LEAN_NUM_THREADS=1), with
-      # no memory cap below the runner's 16 GB: the largest module,
+      # The modules that need the most memory first, one at a time, then the
+      # other rules in batches, three Lean processes at a time; no memory cap
+      # below the runner's 16 GB: the largest module,
       # Cpc/Proofs/Translation/Full.lean, needs 8.74 GiB alone.
       - name: Build them
         if: steps.warm.outputs.built != 'true'
         timeout-minutes: 320
+        env:
+          LOGOS_PROOFS_JOBS: "3"
         run: scripts/logos-proofs-build --log target/logos-proofs-build.log
 
       - name: The build's progress

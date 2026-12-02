@@ -23,6 +23,15 @@
 # with systemd-run where it can be; unset (CI), there is no cap below the
 # machine's.
 #
+# Parallelism: with LOGOS_PROOFS_JOBS=N (default 1, one Lean process at a
+# time, as above), Lake may run up to N Lean processes at once: its pool of
+# build tasks has LEAN_NUM_THREADS threads (Lake has no --jobs). Then the
+# modules that need the most memory (HEAVY below: over about 4.5 GB in the
+# build of 2026-12-01) are built first, one at a time, each with what it
+# imports; then the other rules in batches of LOGOS_PROOFS_BATCH (default
+# 50) per lake invocation, N at a time; then the two checkers. Most rules
+# need 1-4 GB, so N=3 fits a 16 GB machine.
+#
 # Exits 1 if a step failed (its lake output is kept beside the log, as
 # <log>.<module>.fail). Needs elan (lake); proofs/'s packages are fetched
 # as scripts/proofs-build fetches them.
@@ -40,6 +49,9 @@ while [[ $# -gt 0 ]]; do
     *) echo "scripts/logos-proofs-build: unknown argument: $1" >&2; exit 2 ;;
   esac
 done
+
+# (relative to where it was run from, not proofs/)
+log="$(realpath -m "$log")"
 
 command -v lake >/dev/null 2>&1 || export PATH="$HOME/.elan/bin:$PATH"
 command -v lake >/dev/null 2>&1 || { echo "scripts/logos-proofs-build: lake is needed (install elan)" >&2; exit 2; }
@@ -62,13 +74,38 @@ lake env true || { echo "scripts/logos-proofs-build: lake could not set up proof
 rules_dir="$proofs/.lake/packages/LogosVerification/Cpc/Proofs/Rules"
 [[ -d "$rules_dir" ]] || { echo "scripts/logos-proofs-build: no $rules_dir" >&2; exit 2; }
 
+jobs="${LOGOS_PROOFS_JOBS:-1}"
+batch="${LOGOS_PROOFS_BATCH:-50}"
+[[ "$jobs" =~ ^[1-9][0-9]*$ ]] || { echo "scripts/logos-proofs-build: LOGOS_PROOFS_JOBS is not a number: $jobs" >&2; exit 2; }
+[[ "$batch" =~ ^[1-9][0-9]*$ ]] || { echo "scripts/logos-proofs-build: LOGOS_PROOFS_BATCH is not a number: $batch" >&2; exit 2; }
+
+# The modules that needed over about 4.5 GB in the full build of
+# 2026-12-01 (peak of the lake invocation that built them, with what they
+# import), built one at a time when LOGOS_PROOFS_JOBS > 1.
+HEAVY=(
+  Cpc.Proofs.Translation.Full
+  Cpc.Proofs.Rules.String_ext
+  Cpc.Proofs.Rules.Arith_mult_abs_comparison
+  Cpc.Proofs.Rules.Bv_bitblast_step
+  Cpc.Proofs.Rules.Str_len_update_inv
+  Cpc.Proofs.Rules.Seq_eval_op
+  Cpc.Proofs.Rules.Re_loop_star
+  Cpc.Proofs.Rules.Re_unfold_pos
+  Cpc.Proofs.Rules.Bv_and_concat_pullup2
+  Cpc.Proofs.Rules.Arith_mod_over_mod_mult
+  Cpc.Proofs.Rules.Arith_mod_over_mod
+  Cpc.Proofs.Rules.Aci_norm
+)
+
+# Runs a lake invocation with THREADS Lean processes at most.
 capped() {
+  local threads="$1"; shift
   if [[ -n "${LOGOS_PROOFS_MEMORY_MAX:-}" ]] && command -v systemd-run >/dev/null 2>&1 &&
       systemd-run --user --scope -q true 2>/dev/null; then
-    systemd-run --user --scope -q -E LEAN_NUM_THREADS=1 \
+    systemd-run --user --scope -q -E LEAN_NUM_THREADS="$threads" \
       -p "MemoryMax=$LOGOS_PROOFS_MEMORY_MAX" -p MemorySwapMax=0 "$@"
   else
-    LEAN_NUM_THREADS=1 "$@"
+    LEAN_NUM_THREADS="$threads" "$@"
   fi
 }
 
@@ -77,15 +114,17 @@ mkdir -p "$(dirname "$log")"
 failed=0
 start=$(date +%s)
 
+# step LABEL THREADS TARGET...: one lake invocation.
 step() {
-  local target="$1" n="$2" t0 rc out
+  local label="$1" threads="$2" t0 rc out
+  shift 2
   t0=$(date +%s)
   out="$log.current"
-  capped lake build "$target" > "$out" 2>&1
+  capped "$threads" lake build "$@" > "$out" 2>&1
   rc=$?
-  echo "$n $target rc=$rc $(( $(date +%s) - t0 ))s" >> "$log"
+  echo "$label $* rc=$rc $(( $(date +%s) - t0 ))s" >> "$log"
   if [[ $rc -ne 0 ]]; then
-    cp "$out" "$log.$target.fail"
+    cp "$out" "$log.${label//\//-}.fail"
     failed=$((failed + 1))
   fi
 }
@@ -96,14 +135,35 @@ if lake build --no-build "${checkers[@]}" >/dev/null 2>&1; then
   exit 0
 fi
 
-n=0
 mapfile -t rules < <(find "$rules_dir" -maxdepth 1 -name '*.lean' -printf '%f\n' | sort)
-for f in "${rules[@]}"; do
-  n=$((n + 1))
-  step "Cpc.Proofs.Rules.${f%.lean}" "$n/${#rules[@]}"
-done
+if [[ "$jobs" -eq 1 ]]; then
+  # One rule per invocation, one Lean process at a time.
+  n=0
+  for f in "${rules[@]}"; do
+    n=$((n + 1))
+    step "$n/${#rules[@]}" 1 "Cpc.Proofs.Rules.${f%.lean}"
+  done
+else
+  # The heavy modules first, one at a time (those that still exist).
+  heavy=" "
+  for m in "${HEAVY[@]}"; do
+    f="$proofs/.lake/packages/LogosVerification/${m//.//}.lean"
+    [[ -f "$f" ]] || continue
+    heavy+="$m "
+    step "heavy" 1 "$m"
+  done
+  # Then the other rules, a batch per invocation, JOBS at a time.
+  rest=()
+  for f in "${rules[@]}"; do
+    m="Cpc.Proofs.Rules.${f%.lean}"
+    [[ "$heavy" == *" $m "* ]] || rest+=("$m")
+  done
+  for ((i = 0; i < ${#rest[@]}; i += batch)); do
+    step "batch-$((i / batch + 1))" "$jobs" "${rest[@]:i:batch}"
+  done
+fi
 for c in "${checkers[@]}"; do
-  step "$c" "$c"
+  step "$c" "$jobs" "$c"
 done
 echo "total $(( $(date +%s) - start ))s, $failed failed" >> "$log"
 echo "logos-proofs-build: $(tail -n 1 "$log") (progress: ${log#"$root"/})"
