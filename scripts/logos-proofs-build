@@ -3,12 +3,18 @@
 # proof of every rule) and of CpcMini (`CpcMini.Proofs.Checker`) in proofs/'s
 # packages, which the top-level theorem's module (PathosProofs.Top) imports.
 #
-#   scripts/logos-proofs-build [--check] [--log FILE]
+#   scripts/logos-proofs-build [--check] [--log FILE] [--budget MINUTES]
 #
 #   --check   build nothing: exit 0 if both are built and up to date,
 #             1 if not (a warm cache, in CI)
 #   --log     where the progress goes, one line per lake invocation
 #             (default: target/logos-proofs-build.log)
+#   --budget  stop after MINUTES: the lake invocation running then is
+#             stopped (timeout), none is started after, and the exit
+#             status is 3 (unfinished) unless everything was built. What
+#             Lake finished is kept (an interrupted module is built again
+#             next time), so a later run continues: CI's jobs of a cold
+#             build, each within GitHub's 6 hours a job.
 #
 # logos's proof of CPC is about 700 modules of its verification package
 # (cvc5/logos, verification/), and over two hours of Lean. As logos's own
@@ -41,11 +47,13 @@ set -uo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 proofs="$root/proofs"
 check=false
+budget=""
 log="$root/target/logos-proofs-build.log"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --check) check=true; shift ;;
     --log) log="$2"; shift 2 ;;
+    --budget) budget="$2"; shift 2 ;;
     *) echo "scripts/logos-proofs-build: unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -78,6 +86,7 @@ jobs="${LOGOS_PROOFS_JOBS:-1}"
 batch="${LOGOS_PROOFS_BATCH:-50}"
 [[ "$jobs" =~ ^[1-9][0-9]*$ ]] || { echo "scripts/logos-proofs-build: LOGOS_PROOFS_JOBS is not a number: $jobs" >&2; exit 2; }
 [[ "$batch" =~ ^[1-9][0-9]*$ ]] || { echo "scripts/logos-proofs-build: LOGOS_PROOFS_BATCH is not a number: $batch" >&2; exit 2; }
+[[ -z "$budget" || "$budget" =~ ^[1-9][0-9]*$ ]] || { echo "scripts/logos-proofs-build: --budget is not a number of minutes: $budget" >&2; exit 2; }
 
 # The modules that needed over about 4.5 GB in the full build of
 # 2026-12-01 (peak of the lake invocation that built them, with what they
@@ -97,33 +106,52 @@ HEAVY=(
   Cpc.Proofs.Rules.Aci_norm
 )
 
-# Runs a lake invocation with THREADS Lean processes at most.
+# Runs a lake invocation with THREADS Lean processes at most, for SECONDS
+# at most (none: no limit). timeout signals its whole process group, so
+# Lake's Lean processes stop with it.
 capped() {
-  local threads="$1"; shift
+  local threads="$1" seconds="$2" limit=()
+  shift 2
+  [[ -n "$seconds" ]] && limit=(timeout --kill-after=60 "$seconds")
   if [[ -n "${LOGOS_PROOFS_MEMORY_MAX:-}" ]] && command -v systemd-run >/dev/null 2>&1 &&
       systemd-run --user --scope -q true 2>/dev/null; then
-    systemd-run --user --scope -q -E LEAN_NUM_THREADS="$threads" \
+    "${limit[@]}" systemd-run --user --scope -q -E LEAN_NUM_THREADS="$threads" \
       -p "MemoryMax=$LOGOS_PROOFS_MEMORY_MAX" -p MemorySwapMax=0 "$@"
   else
-    LEAN_NUM_THREADS="$threads" "$@"
+    LEAN_NUM_THREADS="$threads" "${limit[@]}" "$@"
   fi
 }
 
 mkdir -p "$(dirname "$log")"
 : > "$log"
 failed=0
+unfinished=0
 start=$(date +%s)
+deadline=""
+[[ -n "$budget" ]] && deadline=$((start + budget * 60))
 
 # step LABEL THREADS TARGET...: one lake invocation.
+# Past the budget's deadline, it is skipped (and counted as unfinished);
+# stopped by it, rc=124.
 step() {
-  local label="$1" threads="$2" t0 rc out
+  local label="$1" threads="$2" t0 rc out seconds=""
   shift 2
   t0=$(date +%s)
+  if [[ -n "$deadline" ]]; then
+    seconds=$((deadline - t0))
+    if [[ $seconds -le 0 ]]; then
+      unfinished=$((unfinished + 1))
+      echo "$label $* skipped (out of time)" >> "$log"
+      return
+    fi
+  fi
   out="$log.current"
-  capped "$threads" lake build "$@" > "$out" 2>&1
+  capped "$threads" "$seconds" lake build "$@" > "$out" 2>&1
   rc=$?
   echo "$label $* rc=$rc $(( $(date +%s) - t0 ))s" >> "$log"
-  if [[ $rc -ne 0 ]]; then
+  if [[ $rc -eq 124 && -n "$deadline" ]]; then
+    unfinished=$((unfinished + 1))
+  elif [[ $rc -ne 0 ]]; then
     cp "$out" "$log.${label//\//-}.fail"
     failed=$((failed + 1))
   fi
@@ -165,6 +193,7 @@ fi
 for c in "${checkers[@]}"; do
   step "$c" "$jobs" "$c"
 done
-echo "total $(( $(date +%s) - start ))s, $failed failed" >> "$log"
+echo "total $(( $(date +%s) - start ))s, $failed failed, $unfinished unfinished (out of time)" >> "$log"
 echo "logos-proofs-build: $(tail -n 1 "$log") (progress: ${log#"$root"/})"
-[[ $failed -eq 0 ]]
+[[ $failed -eq 0 ]] || exit 1
+[[ $unfinished -eq 0 ]] || exit 3
