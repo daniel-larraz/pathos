@@ -74,7 +74,11 @@ jobs:
           rustup toolchain install stable --profile minimal --component clippy,rustfmt
           rustup default stable
 
+      # Saved by main's runs only (branches restore main's): the repository
+      # has 10 GB of cache, which the Proofs workflow's Lean caches need.
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Formatting
         run: cargo fmt --check
@@ -182,7 +186,11 @@ jobs:
           rustup toolchain install stable --profile minimal
           rustup default stable
 
+      # Saved by main's runs only (branches restore main's): the repository
+      # has 10 GB of cache, which the Proofs workflow's Lean caches need.
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Compare pathos with Ethos
         env:
@@ -272,7 +280,11 @@ jobs:
           rustup toolchain install stable --profile minimal
           rustup default stable
 
+      # Saved by main's runs only (branches restore main's): the repository
+      # has 10 GB of cache, which the Proofs workflow's Lean caches need.
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       # Every case but the per-rule ones of logos's CPC.
       - name: Compare pathos-eoc with ethos-eoc
@@ -416,9 +428,12 @@ jobs:
           rustup default stable
           rustc -vV
 
+      # Saved by main's runs only (branches restore main's): the repository
+      # has 10 GB of cache, which the Proofs workflow's Lean caches need.
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.name }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Build (release)
         run: cargo build --locked --release
