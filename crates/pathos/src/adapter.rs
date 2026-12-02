@@ -15,7 +15,12 @@
 //! `Constructor::from_name`, `check_proof`, and `Limits`.
 
 use std::cell::RefCell;
-use std::collections::HashMap;
+// The adapter's tables are keyed by handles (and small tuples of them), and
+// they are looked up for every distinct term of a proof: `rustc-hash`'s
+// FxHash (rustc's own hasher, no `unsafe` code) costs a fraction of std's
+// SipHash, whose resistance to chosen collisions buys nothing here, since a
+// handle is a creation index the input does not choose.
+use rustc_hash::FxHashMap as HashMap;
 use std::rc::Rc;
 
 use pathos_compiled_checker as cc;
@@ -155,24 +160,24 @@ impl Built {
             caching,
             depth: limits.depth,
             boundary,
-            memo: HashMap::new(),
-            datatypes: HashMap::new(),
-            declared: HashMap::new(),
-            templates: HashMap::new(),
-            roles: HashMap::new(),
+            memo: HashMap::default(),
+            datatypes: HashMap::default(),
+            declared: HashMap::default(),
+            templates: HashMap::default(),
+            roles: HashMap::default(),
             next_block: 0,
-            instances: HashMap::new(),
+            instances: HashMap::default(),
             next_instance: 0,
-            building: HashMap::new(),
-            refused_symbols: HashMap::new(),
-            heads: HashMap::new(),
+            building: HashMap::default(),
+            refused_symbols: HashMap::default(),
+            heads: HashMap::default(),
             next_const: 0,
             next_sort: 0,
             assumptions: Vec::new(),
             commands: Vec::new(),
             labels: Vec::new(),
             stack: Vec::new(),
-            positions: HashMap::new(),
+            positions: HashMap::default(),
             push_heights: Vec::new(),
             pending_step: None,
         }
@@ -743,7 +748,7 @@ impl Built {
             .map(|(d, _)| store.symbol_name(*d).unwrap_or_default().to_string())
             .collect();
         // Inside the block, its datatypes are references by name.
-        let mut memo = HashMap::new();
+        let mut memo = HashMap::default();
         let mut names = Vec::with_capacity(datatypes.len());
         for ((d, _), name) in datatypes.iter().zip(&dt_names) {
             let name = self.raw_name(name)?;
@@ -961,7 +966,7 @@ impl Built {
             }
             // inside the declaration the group's instances are references,
             // so the terms built here are not those of the proof
-            let mut memo = HashMap::new();
+            let mut memo = HashMap::default();
             let mut bodies = Vec::new();
             let mut refs: Vec<Vec<Vec<usize>>> = Vec::new();
             let mut failed = None;
@@ -1226,7 +1231,7 @@ impl Built {
         let times =
             cc::with_checker_stack(|| crate::explain::time_commands(store, assumptions, commands))
                 .map_err(|e| Error::plain(format!("the compiled checker stopped: {e}")))?;
-        let mut by_kind: HashMap<&str, (f64, usize)> = HashMap::new();
+        let mut by_kind: HashMap<&str, (f64, usize)> = HashMap::default();
         for (label, t) in self.labels.iter().zip(&times) {
             // "the step @p (rule r)" is of the kind "rule r"
             let kind = match label.find("(rule ") {

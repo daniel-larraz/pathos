@@ -13,9 +13,9 @@ agreement.
 Daniel Larraz on 2026-11-14 (recorded at his request).** Milestone 15 added the trace on the other
 five platforms ("[On the other platforms](#on-the-other-platforms)"): the
 decision is the one of milestone 14, and the text under it now covers arm64,
-where the `unsafe` lines in the binaries are different ones. The list matches `Cargo.lock`, which has
-not changed since milestone 1: twelve crates from the registry, all brought
-in by `malachite`. The brief agreed to `malachite` knowing of one `unsafe`
+where the `unsafe` lines in the binaries are different ones. The list matches `Cargo.lock`: twelve crates from the registry brought
+in by `malachite`, unchanged since milestone 1, and since 2026-12-02
+`rustc-hash`, which has no `unsafe` code (see "Direct dependencies"). The brief agreed to `malachite` knowing of one `unsafe`
 use, the AVX2 FFT in `malachite-nz`. `malachite` also brings nine crates of
 its own, none of them optional, and all nine contain `unsafe` code. None of
 the twelve binds C or C++ code, and none has a build script that compiles
@@ -72,6 +72,7 @@ none of them `unsafe`.
 | `malachite-base` | 0.14.0 | none | `#![forbid(unsafe_code)]`. Used for the arithmetic traits. |
 | `malachite-nz` | 0.14.0 | 8 lines in 2 files | `#![deny(unsafe_code)]`, allowed only in `natural/arithmetic/mul/fft/avx2.rs` (the vector type the AVX2 kernels use: four operator impls that call an intrinsic each, and two marker-trait impls for `bytemuck`) and at the two places in `fft/mod.rs` that call the AVX2 kernels after a run-time check that the CPU has AVX2 and FMA. Its build script compiles nothing: it only sets the `cfg` flag that includes the AVX2 kernels. The `unsafe` in `conversion/pyo3.rs` is behind the `enable_pyo3` feature, which pathos does not enable. This is the case the brief accepted. |
 | `malachite-q` | 0.14.0 | none | `#![forbid(unsafe_code)]`. |
+| `rustc-hash` | 2.1.2 | none | No `unsafe` code, and no dependency with the features pathos uses (`std` only; the optional `rand` is off). It is the Rust project's own hasher (FxHash, as `rustc` uses), for the `pathos` adapter's tables (`crates/pathos/src/adapter.rs`), which are keyed by term handles: SipHash's resistance to chosen collisions buys nothing there, since a handle is an index the input does not choose. Added 2026-12-02, with Daniel Larraz's agreement. |
 
 ## Indirect dependencies
 
