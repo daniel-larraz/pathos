@@ -1505,7 +1505,7 @@ conclusion is about logos's CPC (`Cpc/Spec.lean`).
   stored as a node of its constructor. No rule of CpcMini has a mask. For
   CPC the instance imports `proofs-cpc/PathosProofsCpc/Masks.lean`, whose
   `mask_agrees` checks the Rust's tables against logos's
-  `cmdTranslationOk` rule by rule (617 rules, 32 with a mask) by
+  `cmdTranslationOk` rule by rule (615 rules since cvc5/logos#536, 32 with a mask) by
   evaluation, in seconds, and turns logos's kinds (`ArgTranslationKind`,
   `cArgListTranslationOkMask`) into the Rust's.
 - `PathosProofs.Top`: logos's `correct___eo_is_refutation`
@@ -1520,27 +1520,29 @@ logos's own executable has a theorem of the same shape,
 its checks are proved against the predicates `correct___eo_is_refutation`
 takes, directly.
 
-**It is unconditional** for CpcMini (2026-11-21). For CPC it is stated and
-everything up to logos's theorem is proved (`check_proof_inner_spec`,
-2026-12-01); the composition waits for logos's proof to build (below,
-"Building it").
+**It is unconditional**, for CpcMini (2026-11-21) and for the full CPC
+(2026-12-02, at logos `f27ef6c1`).
 - `check_proof_correct_of_spec` is the same theorem from any proof of
   `$eo_checker_is_refutation`'s spec, `CheckerIsRefutationSpec`.
 - `check_proof_correct` gives it the generated one,
   `fun n => (specs n).eo__24eo_5fchecker_5fis_5frefutation`; for CPC,
-  every one of its 1,103 programs is proved.
+  every one of its 1,101 programs is proved.
 - So the theorem has no hypothesis beyond the store's invariant, the
   handles, the platform and the run.
 
 **Its trust base.**
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
-  31 (`scripts/proofs-axioms`, which counts what every theorem of the
-  library uses). For CPC, the library's theorems up to `TopCore` rest on
-  33; `check_proof_correct` itself is audited once it builds.
+  31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
+  of the library uses: 9,545 and 84,125 theorems). `#print axioms` of the
+  CPC `check_proof_correct`, and of `check_proof_correct_64`, gives the
+  same 66: the 33 assumptions (Lean's three and 30 of `Trusted.lean`, the
+  specs of `num.rs`'s functions and the embedding of ℤ and ℚ) and 33
+  declarations (`num.Integer`, `num.Rational` and their functions, which
+  add no trust).
 - **Charon and Aeneas:** that the Lean of the checker is the Rust's
   meaning.
 - **logos's definitions** (`eo_satisfiability`, the SMT model, the
-  checker's functions) and its proofs, at `2db2e487`. Its
+  checker's functions) and its proofs, at `f27ef6c1`. Its
   `correct___eo_is_refutation` rests on Lean's three axioms only.
 - **The boundary**, unverified:
   - `Store::check_proof` runs `check_proof_inner` on a thread with a
@@ -1558,34 +1560,31 @@ everything up to logos's theorem is proved (`check_proof_inner_spec`,
   spec; `check_proof_correct_64` takes `System.Platform.numBits = 64` instead.
 
 **Building it.** For CPC, `PathosProofs.Top` imports logos's
-`Cpc.Proofs.Checker`, which imports the proof of each of CPC's 617 rules
+`Cpc.Proofs.Checker`, which imports the proof of each of CPC's 615 rules
 (logos's verification package, about 700 modules). Lake builds them on
 demand, as a dependency: no lakefile change. logos says the whole "takes
 over two hours" and builds it one rule at a time to bound memory
-(`scripts/build-all-cpc-rules.sh`); built that way here, under the 8 GiB
-cap. Its largest module, `Cpc/Proofs/Translation/Full.lean`, needs
-8.74 GiB alone (3 min 38 s). Everything else of the CPC instance, `TopCore`
-included, does not need it.
+(`scripts/build-all-cpc-rules.sh`). `scripts/logos-proofs-build` does the
+same: built that way here, one Lean process at a time, the 615 rules and
+the two checkers took 4 h 33 min (2026-12-01, logos `f27ef6c1`), with a
+peak of 9.2 GB; its largest module, `Cpc/Proofs/Translation/Full.lean`,
+needs 8.74 GiB alone. With `LOGOS_PROOFS_JOBS=3` (CI) it builds the heavy
+modules first, one at a time, and the rest three at a time. Everything
+else of the CPC instance, `TopCore` included, does not need it; the CPC
+instance itself (`scripts/proofs-build --cpc`) took 1 h 04 min here.
 
-**It does not build at logos `2db2e487`** (found 2026-12-01). cvc5/logos#533
-rewrote logos's proofs for `__eo_list_concat` guarded by its arguments being
-lists and by their nils being equal (three `__eo_requires`); its last
-regeneration (cvc5/ethos#298) left the nils' equality alone, which implies
-the rest, and the proofs, which restate the three guards by `change` and
-unfold to them, were not built again (logos's CI builds a sample of the
-rules only). `Cpc/Proofs/RuleSupport/CnfSupport.lean` is the first module
-that fails. The fix is proof-only (a lemma that the definition equals the
-three guards, used where the proofs unfold it), for logos; until it is in
-and pinned, `PathosProofs.Top` builds for CpcMini only.
+**logos `2db2e487` did not build** (found 2026-12-01). cvc5/logos#533
+rewrote logos's proofs for list operators guarded by their arguments being
+lists; its last regeneration (cvc5/ethos#298) left `__eo_list_concat` with
+only the nils' equality, which implies the rest, and gave `list_minclude`,
+`list_diff` and `list_inter` that guard, and the proofs were not built
+again (logos's CI builds a sample of the rules only). cvc5/logos#541
+(`f27ef6c1`) fixes the proofs, with no definition changed; pathos pins it.
 
 ## What is missing for the theorem
 
-For CpcMini, nothing: the theorem is proved, unconditionally, under the
-trust above. For the full CPC, only logos's side: its soundness proof at the
-pinned revision does not build (above), so the composition with
-`correct___eo_is_refutation` waits for logos's fix and a re-pin; pathos's
-side (`check_proof_inner_spec`, which gives logos's three hypotheses) is
-proved. The items this section
+Nothing, for the checker: the theorem is proved for CpcMini and for the
+full CPC, unconditionally, under the trust above. The items this section
 listed (the runtime, `Rep` for every embedded type, every program, the
 `norm` lemmas, the top) are done: every program of both calculi has a
 generated proof whose spec is exact (`Represents.rep` of logos's result,

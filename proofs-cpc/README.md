@@ -25,14 +25,13 @@ scripts/generate-cpc            # the generated Lean, with the crate
 scripts/proofs-build --cpc      # the instance, the build, the axiom audit
 ```
 
-**The top-level theorem** (milestone 9, decided 2026-11-23):
-`check_proof_correct` of `proofs/PathosProofs/Top.lean`, about the checker,
+**The top-level theorem** (milestone 9, decided 2026-11-23; proved
+2026-12-02): `check_proof_correct` of `proofs/PathosProofs/Top.lean` (and
+`check_proof_correct_64`, the form to quote), about the checker,
 `check_proof_inner`, as for CpcMini. The instance states it for CPC; the
-masks of CPC's rules are `PathosProofsCpc/Masks.lean`, and
-`check_proof_inner_spec` (`PathosProofs.TopCore`, logos's three hypotheses)
-is proved. Its module imports logos's `Cpc.Proofs.Checker`, the proof of
-every rule, which Lake builds as a dependency (over two hours) and which
-does not build at logos `2db2e487` yet (`docs/proofs.md`, "The top-level
-theorem"). The front end that builds its input from a proof's text
-(`pathos-elab`, `crates/pathos/src/adapter.rs`, the untranslated `front.rs`)
-is tested against Ethos and logos, not verified.
+masks of CPC's rules are `PathosProofsCpc/Masks.lean`. Its module imports
+logos's `Cpc.Proofs.Checker`, the proof of every rule, which
+`scripts/logos-proofs-build` builds (4 h 33 min one Lean at a time;
+`docs/proofs.md`, "The top-level theorem"). The front end that builds its
+input from a proof's text (`pathos-elab`, `crates/pathos/src/adapter.rs`,
+the untranslated `front.rs`) is tested against Ethos and logos, not verified.

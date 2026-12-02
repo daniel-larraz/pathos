@@ -17,7 +17,7 @@ that imports this module instead.
 32 rules of CPC have a mask (`Cpc/TranslationChecks.lean`, `cmdTranslationOk`):
 the Rust checks each argument as its kind asks (`ArgKind`, `mask_len`,
 `mask_kind`). `mask_agrees` checks the tables against logos's, rule by rule
-(617 rules, by evaluation: seconds); `rule_mask` turns it into `RuleMask`,
+(615 rules, by evaluation: seconds); `rule_mask` turns it into `RuleMask`,
 through what each of logos's kinds asks (`ArgTranslationKind`), which is
 what `KindOk` asks of the Rust's.
 -/
