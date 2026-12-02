@@ -38,6 +38,13 @@ on:
         description: "'true' when logos's proofs are built"
         value: ${{ jobs.build.outputs.done }}
 
+# Every step's commands with `pipefail` (`bash -e` alone, GitHub's default
+# when no shell is named, would let `scripts/proofs-build ... | tee` pass
+# whatever the build's status).
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
     name: build (job ${{ inputs.stage }})

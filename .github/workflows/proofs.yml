@@ -53,6 +53,13 @@ concurrency:
 permissions:
   contents: read
 
+# Every step's commands with `pipefail` (`bash -e` alone, GitHub's default
+# when no shell is named, would let `scripts/proofs-build ... | tee` pass
+# whatever the build's status).
+defaults:
+  run:
+    shell: bash
+
 jobs:
   # logos's soundness proofs: built once per logos revision (incrementally
   # from the previous revision's build), over up to three jobs.
