@@ -1657,10 +1657,15 @@ cached and built incrementally:
   about 8.7 GB if each is kept once. `scripts/ci-cache-prune` removes a
   ref's superseded entries when a job saves (pathos's before the save, so
   that the two never coexist; logos's after it, as losing it costs hours),
-  and pathos's proofs are saved by main, and by a branch only when its
-  build did not finish (failed, cancelled, or stopped at 270 minutes, the
-  CPC step's limit within the job's 300), so that a rerun resumes: on
-  2026-12-03 a branch's from-scratch build took over 4 hours.
+  and only main saves the packages. pathos's proofs are saved by main, and
+  by a branch only when its build did not finish (failed, cancelled, or
+  stopped at 270 minutes, the CPC step's limit within the job's 300), so
+  that a rerun resumes: on 2026-12-03 a branch's from-scratch build took
+  over 4 hours. A branch saves its build of logos's proofs so that its jobs
+  continue each other, and a failed run's next run resumes; a green run
+  removes all of its branch's entries (proofs.yml's `cache-cleanup` job).
+  Without that, every branch with a Proofs run kept about 4 GB, and on
+  2026-12-03 a re-pin branch and two others evicted all of main's entries.
 
 **logos `2db2e487` did not build** (found 2026-12-01). cvc5/logos#533
 rewrote logos's proofs for list operators guarded by their arguments being
@@ -1671,9 +1676,11 @@ again (logos's CI builds a sample of the rules only). cvc5/logos#541
 (`f27ef6c1`) fixes the proofs, with no definition changed; pathos pins it.
 
 **logos `0302791e` did not build either** (found 2026-12-03). cvc5/logos#542
-changed what `cmdTranslationOk` of a step unfolds to, and 47 modules that
-took its parts the old way (`ResolutionSupport` and 46 rules) failed, with
-`Cpc.Proofs.Checker`; logos's CI builds a sample of the rules only. pathos's
+changed what `cmdTranslationOk` of a step unfolds to, and modules that
+took its parts the old way failed, with `Cpc.Proofs.Checker`: 34 in the
+errors printed (`ResolutionSupport` and 33 rules), 47 changed by the fix.
+logos's CI built a sample of the rules only (it builds them all since
+cvc5/logos#544). pathos's
 Proofs run found it, once `scripts/logos-proofs-build` printed Lean's errors
 of a failed step. cvc5/logos#543 (`94cf461e`) fixes the proofs, with no
 definition changed; pathos pins it.

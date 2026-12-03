@@ -14,7 +14,10 @@
 # and of what they import (trace files), not by the files' times
 # (docs/proofs.md, "Building it").
 # Every save removes the older entries of this ref (`gh cache delete`):
-# the repository has 10 GB of cache, and one entry is enough.
+# the repository has 10 GB of cache, and one entry is enough. A branch's
+# entries last only as long as they are needed: proofs.yml removes them
+# when the branch's run is green (a failed run keeps them, so that the next
+# resumes).
 #
 # Without a complete build in the cache for these pins, the job first
 # fetches the one logos's CI published for the pinned revision, the
@@ -100,9 +103,10 @@ jobs:
           echo "prefix=logos-proofs-$LOGOS_PROOFS_REV-$LEAN_VERSION-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}-" >> "$GITHUB_OUTPUT"
 
       # Mathlib, Aeneas's library and logos's sources, for both projects
-      # (proofs-cpc/ uses proofs/'s packages), by the manifest exactly. The
-      # first job saves them (below), the next ones and the proofs job only
-      # restore them; logos's build directories are a cache of their own.
+      # (proofs-cpc/ uses proofs/'s packages), by the manifest exactly. Only
+      # main's first job saves them (below); other jobs and branches only
+      # restore them, so that a branch never keeps a second copy of main's
+      # 2.1 GiB. logos's build directories are a cache of their own.
       - name: Restore the Lean packages
         id: packages
         uses: actions/cache/restore@v6
@@ -113,16 +117,18 @@ jobs:
             !proofs/.lake/packages/LogosVerification/verification/.lake/build
           key: ${{ steps.key.outputs.packages }}
 
-      # On a miss of the packages' cache (a new pin): fetch them, Mathlib's
-      # built modules (its cache), and build Aeneas's library, here, where a
-      # warm run has the time, so that the proofs job does not.
+      # On a miss of the packages' cache (a new pin, or main's entry
+      # evicted): fetch them, Mathlib's built modules (its cache), and build
+      # Aeneas's library, here, where a warm run has the time, so that the
+      # proofs job does not. On a branch, every job that misses does this
+      # (minutes, with Mathlib's cache), as none saves them.
       - name: Build the packages
         if: steps.packages.outputs.cache-hit != 'true'
         run: cd proofs && lake env true && { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; } && lake build Aeneas
 
       - name: Save the Lean packages
         id: save-packages
-        if: steps.packages.outputs.cache-hit != 'true'
+        if: steps.packages.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v6
         with:
           path: |

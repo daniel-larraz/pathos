@@ -30,10 +30,14 @@
 # The cache: GitHub's 10 GB a repository, least recently used entries
 # evicted beyond that. Compressed, the Lean packages are 2.1 GiB, logos's
 # proofs 2.0 GiB, pathos's 1.7 GiB (CpcMini's 50 MB of it): with the other
-# workflows' caches (about 2.4 GB), about 8.7 GB. Each is kept once a ref:
-# a save removes the ref's superseded entries (scripts/ci-cache-prune), and
-# pathos's proofs are saved by main, and by a branch only when its build did
-# not finish (so that a rerun resumes). Should logos's proofs be evicted all the
+# workflows' caches (about 2.4 GB), about 8.7 GB. Each is kept once, by
+# main: a save removes the ref's superseded entries (scripts/ci-cache-prune),
+# only main saves the packages; pathos's proofs are saved by main, and by a
+# branch only when its build did not finish (so that a rerun resumes); a
+# branch keeps its build of logos's proofs only while it is needed, between
+# the jobs of a run and after a failed run; a green run removes all of the
+# branch's entries (the `cache-cleanup` job). Otherwise every branch with a
+# run would keep about 4 GB, and evict main's entries. Should logos's proofs be evicted all the
 # same, the next run builds them again within the jobs above: slower, not
 # failing.
 name: Proofs
@@ -255,3 +259,25 @@ jobs:
       - name: Disk
         if: always()
         run: df -h /
+
+  # A branch's green run: its cache entries are no longer needed (a later
+  # run restores main's, or builds again), so it removes them, leaving the
+  # repository's 10 GB to main's. A failed or cancelled run keeps them, so
+  # that the next resumes.
+  cache-cleanup:
+    name: Remove this branch's cache entries
+    needs: proofs
+    if: ${{ success() && github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Remove them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/ci-cache-prune logos-proofs-
+          scripts/ci-cache-prune lean-packages-
+          scripts/ci-cache-prune pathos-proofs-
