@@ -107,7 +107,11 @@ jobs:
           rustup toolchain install stable --profile minimal
           rustup default stable
 
+      # Saved by main's runs only, as in ci.yml (the repository's 10 GB of
+      # cache are mostly the Proofs workflow's Lean caches).
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       # Ethos is built once per commit: the key is completed by the commit
       # scripts/drift resolves, so a night on which main has not moved
