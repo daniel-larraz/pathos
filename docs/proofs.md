@@ -1630,6 +1630,27 @@ cached and built incrementally:
   `Aci_norm`'s rebuild, left no Lean process, exited 3, and the next build
   went on from there). A new logos revision starts from the previous
   revision's build, so only what changed in logos is built again.
+- **Or fetched from logos.** logos's CI publishes the complete build of
+  each commit of its main as the pre-release `build-<commit>` of
+  cvc5/logos (its `scripts/cpc-proofs-publish.sh`: one tar, zstd, in parts
+  below 2 GiB, about 2 GB, with `SHA256SUMS`). When the cache has no
+  complete build for the pinned revision, the first logos job runs
+  `scripts/logos-proofs-fetch`: it downloads `build-<LOGOS_PROOFS_REV>`,
+  checks the parts, unpacks them into
+  `proofs/.lake/packages/LogosVerification/{.lake/build,verification/.lake/build}`
+  and runs `scripts/logos-proofs-build --check`; the job then saves that
+  as if it had built it. Lake takes it because the Lean version, the
+  platform, Mathlib (from its cache) and logos's sources are logos's own
+  (pins.env), and Lake's decision is by hashes, not paths or times. Any
+  miss (no release yet, a part that does not match, a build Lake does not
+  take) is a warning, and the job builds as before. `--repo` and `--tag`
+  (or `LOGOS_PROOFS_RELEASE_REPO`, `LOGOS_PROOFS_RELEASE_TAG`) name another
+  release, e.g. a fork's, for testing. **Trust:** Lean does not check an
+  imported `.olean`'s proofs again, so a fetched build is only as good as
+  the logos CI run that built it (named in the release's notes). The
+  from-scratch runs (`fresh`, and Sunday's) do not fetch; they still
+  restore logos's proofs from the cache, which may hold a build fetched
+  by an earlier run.
 - **The cache's 10 GB** (a repository's; least recently used entries are
   evicted beyond it). Compressed: the packages 2.1 GiB, logos's proofs
   2.0 GiB, pathos's 1.7 GiB, the other workflows' caches about 2.4 GB:

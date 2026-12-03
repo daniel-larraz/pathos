@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# Fetches logos's build of its soundness proofs (what scripts/logos-proofs-build
+# builds, in hours) from the release logos's CI published for the pinned
+# revision, and checks that Lake takes it as built.
+#
+#   scripts/logos-proofs-fetch [--repo OWNER/NAME] [--tag TAG] [--dir DIR] [--keep]
+#
+#   --repo  where the release is (default: $LOGOS_PROOFS_RELEASE_REPO, else
+#           cvc5/logos); for testing against a fork
+#   --tag   the release (default: $LOGOS_PROOFS_RELEASE_TAG, else
+#           build-<LOGOS_PROOFS_REV of proofs/pins.env>)
+#   --dir   where to download it, emptied first (default:
+#           target/logos-proofs-release); about 2 GB
+#   --keep  keep the download (default: removed once unpacked)
+#
+# logos's CI publishes, for each commit of its main whose whole proof it
+# built, the pre-release build-<commit> (cvc5/logos,
+# scripts/cpc-proofs-publish.sh there): its two build directories,
+# .lake/build and verification/.lake/build, as one tar compressed with zstd,
+# in parts (GitHub takes files below 2 GiB), and SHA256SUMS. This downloads
+# it (gh release download), checks the parts against SHA256SUMS, replaces
+# the two directories of proofs/.lake/packages/LogosVerification with it,
+# and runs scripts/logos-proofs-build --check.
+#
+# Lake takes it as built only when the Lean toolchain, the platform, Mathlib
+# and its dependencies (oleans from Mathlib's cache, on both sides) and
+# logos's sources are what logos's CI had: its decision is by the hashes in
+# the .trace files, not by paths or file times (docs/proofs.md, "Building
+# it"). pins.env's LEAN_VERSION and MATHLIB_REV are logos's, so it holds.
+#
+# Trust: Lean does not check an imported module's proofs again, so the
+# proofs in a fetched build are as good as the logos CI run that built them
+# (named in the release's notes). Proofs.yml's weekly from-scratch run does
+# not fetch.
+#
+# Needs gh (GH_TOKEN in CI; the repository is public), zstd, and proofs/'s
+# packages fetched (cd proofs && lake env true), with LogosVerification at
+# the pinned revision. Exits 0 when the proofs are built, after the fetch;
+# 1 when there is no release, a part does not match, or Lake does not take
+# the build as up to date (then the build directories may hold part of it:
+# scripts/logos-proofs-build builds what is missing); 2 on a usage error.
+
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+me=scripts/logos-proofs-fetch
+repo="${LOGOS_PROOFS_RELEASE_REPO:-cvc5/logos}"
+tag="${LOGOS_PROOFS_RELEASE_TAG:-}"
+dir="$root/target/logos-proofs-release"
+keep=false
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --repo) repo="$2"; shift 2 ;;
+    --tag) tag="$2"; shift 2 ;;
+    --dir) dir="$2"; shift 2 ;;
+    --keep) keep=true; shift ;;
+    *) echo "$me: unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+dir="$(realpath -m "$dir")"
+
+# shellcheck source=../proofs/pins.env
+source "$root/proofs/pins.env"
+[[ -n "$tag" ]] || tag="build-$LOGOS_PROOFS_REV"
+pkg="$root/proofs/.lake/packages/LogosVerification"
+
+for c in gh zstd sha256sum; do
+  command -v "$c" >/dev/null 2>&1 || { echo "$me: $c is needed" >&2; exit 2; }
+done
+have="$(git -C "$pkg" rev-parse HEAD 2>/dev/null || true)"
+if [[ "$have" != "$LOGOS_PROOFS_REV" ]]; then
+  echo "$me: $pkg is not logos $LOGOS_PROOFS_REV (${have:-no checkout}): run \`cd proofs && lake env true\` first" >&2
+  exit 1
+fi
+
+t0=$(date +%s)
+rm -rf "$dir"
+mkdir -p "$dir"
+if ! gh release download "$tag" -R "$repo" -D "$dir"; then
+  echo "$me: could not download the release $tag of $repo (none for this revision yet?)" >&2
+  rm -rf "$dir"
+  exit 1
+fi
+t1=$(date +%s)
+echo "$me: downloaded $tag of $repo: $(du -sh "$dir" | cut -f1) in $((t1 - t0)) s"
+
+# Every file but SHA256SUMS is a part it lists, and each matches.
+if [[ ! -s "$dir/SHA256SUMS" ]]; then
+  echo "$me: $tag has no SHA256SUMS" >&2
+  exit 1
+fi
+mapfile -t parts < <(awk '{ sub(/^\*/, "", $2); print $2 }' "$dir/SHA256SUMS" | LC_ALL=C sort)
+mapfile -t files < <(cd "$dir" && ls | grep -vx SHA256SUMS | LC_ALL=C sort)
+if [[ ${#parts[@]} -eq 0 || "${parts[*]}" != "${files[*]}" ]]; then
+  echo "$me: the files of $tag (${files[*]}) are not those SHA256SUMS lists (${parts[*]})" >&2
+  exit 1
+fi
+if ! (cd "$dir" && sha256sum -c --quiet SHA256SUMS); then
+  echo "$me: a part of $tag does not match SHA256SUMS" >&2
+  exit 1
+fi
+t2=$(date +%s)
+echo "$me: ${#parts[@]} parts match SHA256SUMS ($((t2 - t1)) s)"
+
+# The parts, in order, are one tar compressed with zstd; only the two build
+# directories are taken from it.
+rm -rf "$pkg/.lake/build" "$pkg/verification/.lake/build"
+if ! (cd "$dir" && cat "${parts[@]}") | zstd -q -dc | tar -xf - -C "$pkg" --no-same-owner \
+    .lake/build verification/.lake/build; then
+  echo "$me: could not unpack $tag" >&2
+  exit 1
+fi
+t3=$(date +%s)
+echo "$me: unpacked into ${pkg#"$root"/}: $(du -csh "$pkg/.lake/build" "$pkg/verification/.lake/build" | tail -1 | cut -f1) in $((t3 - t2)) s"
+$keep || rm -rf "$dir"
+
+if ! "$root/scripts/logos-proofs-build" --check; then
+  echo "$me: Lake does not take the build of $tag as up to date (different Lean, Mathlib or sources?)" >&2
+  exit 1
+fi
+echo "$me: logos's proofs fetched and built ($(( $(date +%s) - t0 )) s in all)"

@@ -14,7 +14,10 @@
 # each builds for at most 150 minutes, saves what it built and lets the next
 # continue; a warm cache makes the first a check and the others skipped),
 # so that no job comes near GitHub's 6 hours, and cached; the proofs job
-# restores it and never builds it.
+# restores it and never builds it. Before building, the first job fetches
+# the build logos's CI published for the pinned revision, if any (the
+# pre-release build-<rev> of cvc5/logos: scripts/logos-proofs-fetch), but
+# not in a from-scratch run (`fresh`, and the weekly one).
 #
 # pathos's own built proofs (proofs/ and proofs-cpc/'s build directories)
 # are cached too, by main's runs: a run restores the most recent and Lake
@@ -75,6 +78,8 @@ jobs:
     with:
       stage: 1
       budget: 150
+      # (not in a from-scratch run: see logos-proofs.yml)
+      fetch: ${{ !inputs.fresh && github.event.schedule != '47 4 * * 0' }}
 
   logos-proofs-2:
     needs: logos-proofs-1
@@ -86,6 +91,8 @@ jobs:
     with:
       stage: 2
       budget: 150
+      # (not in a from-scratch run: see logos-proofs.yml)
+      fetch: ${{ !inputs.fresh && github.event.schedule != '47 4 * * 0' }}
 
   logos-proofs-3:
     needs: logos-proofs-2
@@ -97,6 +104,8 @@ jobs:
     with:
       stage: 3
       budget: 150
+      # (not in a from-scratch run: see logos-proofs.yml)
+      fetch: ${{ !inputs.fresh && github.event.schedule != '47 4 * * 0' }}
       last: true
 
   proofs:

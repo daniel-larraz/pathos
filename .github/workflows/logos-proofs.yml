@@ -15,6 +15,16 @@
 # (docs/proofs.md, "Building it").
 # Every save removes the older entries of this ref (`gh cache delete`):
 # the repository has 10 GB of cache, and one entry is enough.
+#
+# Without a complete build in the cache for these pins, the job first
+# fetches the one logos's CI published for the pinned revision, the
+# pre-release build-<rev> of cvc5/logos (scripts/logos-proofs-fetch: about
+# 2 GB, minutes, against hours of Lean), and saves it as if it had built it.
+# Not when `fetch` is false (proofs.yml's from-scratch runs): Lean does not
+# check an imported module's proofs again, so a fetched build is as good as
+# the logos run that made it. Should there be no release (logos's CI has not
+# finished it, or it was deleted), or should Lake not take it as built, the
+# job builds, as before.
 name: logos's proofs (one job)
 
 on:
@@ -33,6 +43,11 @@ on:
         required: false
         type: boolean
         default: false
+      fetch:
+        description: "fetch logos's published build when the cache has no complete one"
+        required: false
+        type: boolean
+        default: true
     outputs:
       done:
         description: "'true' when logos's proofs are built"
@@ -137,6 +152,26 @@ jobs:
             ${{ steps.key.outputs.prefix }}
             logos-proofs-
 
+      # Not fatal: a miss (no release, a part that does not match, a build
+      # Lake does not take) leaves the build below to do.
+      - name: Fetch logos's build
+        id: fetch
+        if: inputs.fetch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # the packages, and Mathlib's built modules if the packages' cache missed
+          (cd proofs && lake env true &&
+            { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; })
+          if scripts/logos-proofs-build --check; then
+            echo "the cache's build is complete: nothing to fetch"
+          elif scripts/logos-proofs-fetch; then
+            echo "fetched=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::logos's published build could not be used (see above): building it"
+          fi
+
       - name: Are they built?
         id: warm
         run: |
@@ -179,11 +214,11 @@ jobs:
         run: df -h /
 
       # Saved whenever they were (re)built, even after a failure or a
-      # cancellation, so that the next job or run resumes; not when they were
-      # already.
+      # cancellation, so that the next job or run resumes, or fetched (the
+      # proofs job restores them from here); not when they were already.
       - name: Save logos's proofs
         id: save
-        if: always() && steps.warm.outputs.built == 'false'
+        if: always() && (steps.warm.outputs.built == 'false' || steps.fetch.outputs.fetched == 'true')
         uses: actions/cache/save@v6
         with:
           path: |
