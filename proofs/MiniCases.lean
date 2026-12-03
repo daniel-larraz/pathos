@@ -6,6 +6,8 @@ public import CpcMini.SmtTranslate
 import all CpcMini.SmtTranslate
 public import CpcMini.SmtModel
 import all CpcMini.SmtModel
+public import MiniCmdTranslation
+import all MiniCmdTranslation
 
 /-!
 The cases of the programs, one function each, as a backend that tries a
@@ -1433,6 +1435,79 @@ def __eo_invoke_assume_list.case_1 : CState -> CArgList -> Option (CState)
 
 def __eo_checker_is_refutation.case_0 : CArgList -> CCmdList -> Option (native_Bool)
   | as, cs => some ((__eo_state_is_refutation (__eo_invoke_cmd_list (__eo_invoke_assume_list CState.nil as) cs)))
+
+
+def __eo_translatable_smt_type.case_0 : SmtType -> Option (native_Bool)
+  | SmtType.None => some (false)
+  | _ => none
+
+def __eo_translatable_smt_type.case_1 : SmtType -> Option (native_Bool)
+  | T => some (true)
+
+def __eo_translatable_term.case_0 : Term -> Option (native_Bool)
+  | t => some ((__eo_translatable_smt_type (__smtx_typeof (__eo_to_smt t))))
+
+def __eo_translatable_list_from.case_0 : native_Bool -> Term -> Option (native_Bool)
+  | b, Term.__eo_List_nil => some (b)
+  | _, _ => none
+
+def __eo_translatable_list_from.case_1 : native_Bool -> Term -> Option (native_Bool)
+  | b, (Term.Apply (Term.Apply Term.__eo_List_cons x) xs) => some ((__eo_translatable_list_from (native_ite b (__eo_translatable_term x) false) xs))
+  | _, _ => none
+
+def __eo_translatable_list_from.case_2 : native_Bool -> Term -> Option (native_Bool)
+  | b, t => some (false)
+
+def __eo_translatable_list.case_0 : Term -> Option (native_Bool)
+  | t => some ((__eo_translatable_list_from true t))
+
+def __eo_translatable_type.case_0 : Term -> Option (native_Bool)
+  | t => some ((__smtx_type_wf (__eo_to_smt_type t)))
+
+def __eo_translatable_wf_term.case_0 : Term -> Option (native_Bool)
+  | t => some ((native_and (__eo_translatable_term t) (__smtx_type_wf (__smtx_typeof (__eo_to_smt t)))))
+
+def __eo_translatable_wf_elem.case_0 : Term -> Option (native_Bool)
+  | t => some ((__smtx_type_wf_component (__smtx_typeof (__eo_to_smt t))))
+
+def __eo_translatable_args_from.case_0 : native_Bool -> CArgList -> Option (native_Bool)
+  | b, CArgList.nil => some (b)
+  | _, _ => none
+
+def __eo_translatable_args_from.case_1 : native_Bool -> CArgList -> Option (native_Bool)
+  | b, (CArgList.cons a as) => some ((__eo_translatable_args_from (native_ite b (__eo_translatable_term a) false) as))
+  | _, _ => none
+
+def __eo_translatable_args.case_0 : CArgList -> Option (native_Bool)
+  | as => some ((__eo_translatable_args_from true as))
+
+def __eo_translatable_rule_args.case_0 : CRule -> CArgList -> Option (native_Bool)
+  | r, args => some ((__eo_translatable_args args))
+
+def __eo_translatable_cmd.case_0 : CCmd -> Option (native_Bool)
+  | (CCmd.assume_push F) => some ((__eo_translatable_term F))
+  | _ => none
+
+def __eo_translatable_cmd.case_1 : CCmd -> Option (native_Bool)
+  | (CCmd.step r args premises) => some ((__eo_translatable_rule_args r args))
+  | _ => none
+
+def __eo_translatable_cmd.case_2 : CCmd -> Option (native_Bool)
+  | c => some (true)
+
+def __eo_translatable_cmd_list_from.case_0 : native_Bool -> CCmdList -> Option (native_Bool)
+  | b, CCmdList.nil => some (b)
+  | _, _ => none
+
+def __eo_translatable_cmd_list_from.case_1 : native_Bool -> CCmdList -> Option (native_Bool)
+  | b, (CCmdList.cons c cs) => some ((__eo_translatable_cmd_list_from (native_ite b (__eo_translatable_cmd c) false) cs))
+  | _, _ => none
+
+def __eo_translatable_cmd_list.case_0 : CCmdList -> Option (native_Bool)
+  | cs => some ((__eo_translatable_cmd_list_from true cs))
+
+def __eo_translatable_proof.case_0 : CArgList -> CCmdList -> Option (native_Bool)
+  | as, cs => some ((native_ite (__eo_translatable_args as) (__eo_translatable_cmd_list cs) false))
 
 
 end EoCases

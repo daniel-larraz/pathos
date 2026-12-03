@@ -46,38 +46,47 @@ $eo_to_smt_datatype_cons	program	43
 $eo_to_smt_datatype_decl	program	44
 $eo_to_smt_reserved_datatype_name	none	
 $eo_to_smt_type	program	46
+$eo_translatable_args	none	
+$eo_translatable_args_from	none	
+$eo_translatable_cmd	none	
+$eo_translatable_cmd_list	none	
+$eo_translatable_cmd_list_from	none	
+$eo_translatable_proof	none	
+$eo_translatable_rule_args	none	
+$eo_translatable_smt_type	none	
+$eo_translatable_term	none	
 $eo_typeof	eo-type	
 $eo_typeof_=	none	
 $eo_typeof_BitVec	none	
 $eo_typeof_Seq	none	
 $eo_typeof_and	none	
 $eo_typeof_apply	none	
-$eo_typeof_dt_cons_rec	program	53
-$eo_typeof_dt_sel_return	program	54
+$eo_typeof_dt_cons_rec	program	62
+$eo_typeof_dt_sel_return	program	63
 $eo_typeof_fun_type	none	
 $eo_typeof_not	none	
 $mk_symm	none	
-$mk_trans	program	58
-$smtx_dd_has_dt	program	59
-$smtx_dd_lookup	program	60
-$smtx_decl_inhabited	program	61
-$smtx_decl_wf_rec	program	62
-$smtx_dt_cons_inhabited	program	63
-$smtx_dt_cons_wf_rec	program	64
-$smtx_dt_inhabited	program	65
-$smtx_dt_resolve	program	66
-$smtx_dt_wf_rec	program	67
-$smtx_dtc_resolve	program	68
-$smtx_inhabited_type	program	69
+$mk_trans	program	67
+$smtx_dd_has_dt	program	68
+$smtx_dd_lookup	program	69
+$smtx_decl_inhabited	program	70
+$smtx_decl_wf_rec	program	71
+$smtx_dt_cons_inhabited	program	72
+$smtx_dt_cons_wf_rec	program	73
+$smtx_dt_inhabited	program	74
+$smtx_dt_resolve	program	75
+$smtx_dt_wf_rec	program	76
+$smtx_dtc_resolve	program	77
+$smtx_inhabited_type	program	78
 $smtx_ret_typeof_sel	none	
-$smtx_ret_typeof_sel_rec	program	71
-$smtx_type_wf	program	72
+$smtx_ret_typeof_sel_rec	program	80
+$smtx_type_wf	program	81
 $smtx_type_wf_component	none	
-$smtx_type_wf_rec	program	74
+$smtx_type_wf_rec	program	83
 $smtx_typeof	smt-type	
 $smtx_typeof_=	none	
 $smtx_typeof_apply	none	
-$smtx_typeof_dt_cons_rec	program	78
+$smtx_typeof_dt_cons_rec	program	87
 $smtx_typeof_guard	none	
 $smtx_typeof_guard_wf	none	
 $smtx_typeof_ite	none	

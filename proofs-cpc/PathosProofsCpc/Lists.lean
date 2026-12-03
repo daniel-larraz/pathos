@@ -686,106 +686,10 @@ theorem list_pair_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.
               get_nil_rec_at_nil hnx hxr, get_nil_rec_at_nil hny hyr, eo_eq_of_ne_stuck hxr hyr]
             simp [Ne.symm hne, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq]
 
-/-- `list_pair` for `eo::list_concat`: the elements of two lists of `f` that
-end in one nil, and that nil; where they do not, logos's `eo::list_concat`
-is stuck, since it requires the two nils to be one. -/
-theorem list_pair_concat_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.Inv)
-    (h64 : Platform64) (hrem : s.remaining ≤ n) {fh xh yh : Term} {xf xa xb : Eo.Term}
-    (hf : s.Rep fh xf) (hx : s.Rep xh xa) (hy : s.Rep yh xb)
-    (hxf : xf ≠ Eo.Term.Stuck) (hxa : xa ≠ Eo.Term.Stuck) (hxb : xb ≠ Eo.Term.Stuck)
-    (hleft : NotLeftNested xf) :
-    generated.part0.Store.list_pair s fh xh yh ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some (xsh, ysh, nilh)) =>
-        ∃ xs ys xr, List.Forall₂ s'.Rep xsh.val xs ∧ List.Forall₂ s'.Rep ysh.val ys ∧
-          s'.Rep nilh xr ∧ xa = eoList xf xr xs ∧ xb = eoList xf xr ys ∧
-          (∀ a b, xr ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) ∧
-          Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true ∧
-          xsh.val.length < 2 ^ 32 ∧ ysh.val.length < 2 ^ 32
-      | core.result.Result.Ok none => Eo.__eo_list_concat xf xa xb = Eo.Term.Stuck
-      | core.result.Result.Err _ => True ⦄div := by
-  have hcat : ∀ y z, Eo.__eo_list_concat xf y z = Eo.__eo_requires (Eo.__eo_is_list xf y)
-      (Eo.Term.Boolean true) (Eo.__eo_requires (Eo.__eo_is_list xf z) (Eo.Term.Boolean true)
-        (Eo.__eo_requires (Eo.__eo_eq (Eo.__eo_get_nil_rec xf y) (Eo.__eo_get_nil_rec xf z))
-          (Eo.Term.Boolean true) (Eo.__eo_list_concat_rec y z))) := fun y z => nil_eq_req xf y z _
-  unfold generated.part0.Store.list_pair
-  step with list_parts_spec n hnil s hinv h64 hrem hf hx hleft as ⟨r, s1, hinv1, hg1, hr⟩
-  cases r with
-  | Err e =>
-    simp [core.result.Result.Insts.CoreOpsTry.branch,
-      core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
-      core.convert.FromSame.from]
-    exact ⟨hinv1, hg1⟩
-  | Ok o =>
-    cases o with
-    | none =>
-      obtain ⟨xs, xr, hxl, hend, hn⟩ := hr
-      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, WP.dspec_ok,
-        WP.uncurry'_pair]
-      refine ⟨hinv1, hg1, ?_⟩
-      have h : Eo.__eo_is_list xf xa ≠ Eo.Term.Boolean true := by
-        rw [hxl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hend]
-        simp [hn]
-      rw [hcat]; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, h]
-    | some p =>
-      obtain ⟨xsh, xrh⟩ := p
-      obtain ⟨xs, xr, hxs, hxrh, hxl, hendx, hnx, hszx⟩ := hr
-      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
-      step with list_parts_spec n hnil s1 hinv1 h64 (hg1.rem hrem) (Represents.grows hf hg1)
-        (Represents.grows hy hg1) hleft as ⟨r2, s2, hinv2, hg2, hr2⟩
-      cases r2 with
-      | Err e =>
-        simp [
-          core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
-          core.convert.FromSame.from]
-        exact ⟨hinv2, hg1.trans hg2⟩
-      | Ok o2 =>
-        have hlx : Eo.__eo_is_list xf xa = Eo.Term.Boolean true := by
-          rw [hxl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hendx]; simp [hnx]
-        cases o2 with
-        | none =>
-          obtain ⟨ys, yr, hyl, hendy, hny⟩ := hr2
-          simp only [Std.bind_ok, WP.dspec_ok,
-            WP.uncurry'_pair]
-          refine ⟨hinv2, hg1.trans hg2, ?_⟩
-          have h : Eo.__eo_is_list xf xb ≠ Eo.Term.Boolean true := by
-            rw [hyl, is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hendy]
-            simp [hny]
-          rw [hcat]; simp [Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, hlx, h]
-        | some p2 =>
-          obtain ⟨ysh, yrh⟩ := p2
-          obtain ⟨ys, yr, hys, hyrh, hyl, hendy, hny, hszy⟩ := hr2
-          simp only [Std.bind_ok, term_ne]
-          have hxrh2 := Represents.grows hxrh hg2
-          have hmax := hinv.table.hmax
-          have hmax1 := hinv1.table.hmax
-          have hn0 : s.nodes.val.length ≤ 2 ^ 32 := by scalar_tac
-          have hn1 : s1.nodes.val.length ≤ 2 ^ 32 := by scalar_tac
-          by_cases hq : yrh = xrh
-          · have hxy : yr = xr := (Represents.eq_iff hinv2 hyrh hxrh2).mp hq
-            subst hxy
-            show (if (!decide (yrh = xrh)) = true then ok (core.result.Result.Ok none, s2)
-              else ok (core.result.Result.Ok (some (xsh, ysh, xrh)), s2)) ⦃ r s' => _ ⦄div
-            simp only [hq, decide_true, Bool.not_true, Bool.false_eq_true, ite_false,
-              WP.dspec_ok, WP.uncurry'_pair]
-            refine ⟨hinv2, hg1.trans hg2, xs, ys, yr,
-              hxs.imp (fun {_ _} h => Represents.grows h hg2), hys, hxrh2, hxl, hyl, hendx, hnx,
-              ?_, ?_⟩
-            · simp only [alloc.vec.Vec.length] at hszx; scalar_tac
-            · simp only [alloc.vec.Vec.length] at hszy; scalar_tac
-          · have hne : yr ≠ xr := fun h => hq ((Represents.eq_iff hinv2 hyrh hxrh2).mpr h)
-            show (if (!decide (yrh = xrh)) = true then ok (core.result.Result.Ok none, s2)
-              else ok (core.result.Result.Ok (some (xsh, ysh, xrh)), s2)) ⦃ r s' => _ ⦄div
-            simp only [hq, decide_false, Bool.not_false, ite_true, WP.dspec_ok, WP.uncurry'_pair]
-            refine ⟨hinv2, hg1.trans hg2, ?_⟩
-            rw [hxl, hyl, eo_list_concat_eoList xs ys hxf (by rw [← hxl]; exact hxa)
-              (by rw [← hyl]; exact hxb) hendx hendy]
-            simp [Ne.symm hne]
-
-/-- `list_pair` for `eo::list_meq`: as `list_pair_concat_spec`; where the
-lists do not end in one nil, logos's `eo::list_meq` is stuck, since it
-requires the two nils to be one (logos#533). -/
+/-- `list_pair` for `eo::list_meq`: the elements of two lists of `f` that
+end in one nil, and that nil; where the lists do not end in one nil,
+logos's `eo::list_meq` is stuck, since it requires the two nils to be one
+(logos#533). -/
 theorem list_pair_meq_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.Inv)
     (h64 : Platform64) (hrem : s.remaining ≤ n) {fh xh yh : Term} {xf xa xb : Eo.Term}
     (hf : s.Rep fh xf) (hx : s.Rep xh xa) (hy : s.Rep yh xb)
@@ -923,6 +827,18 @@ theorem list_pair_meq_spec' (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv
     | core.result.Result.Ok none, _ => exact list_meq_left hL _ _
     | core.result.Result.Err _, _ => trivial
 
+/-- Two lists of `f` that are one term have the same elements and nil. -/
+theorem eoList_inj2 {xf r r' : Eo.Term} (hr : ∀ a b, r ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b)
+    (hr' : ∀ a b, r' ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) :
+    ∀ l l' : List Eo.Term, eoList xf r l = eoList xf r' l' → l = l' ∧ r = r'
+  | [], [] => fun h => ⟨rfl, h⟩
+  | [], y :: l' => fun h => absurd h (hr _ _)
+  | x :: l, [] => fun h => absurd h.symm (hr' _ _)
+  | x :: l, y :: l' => fun h => by
+    simp only [eoList, Eo.Term.Apply.injEq] at h
+    obtain ⟨e, r⟩ := eoList_inj2 hr hr' l l' h.2
+    exact ⟨by rw [h.1.2, e], r⟩
+
 /-- `eo::list_concat` on handles of an operator and two terms:
 logos's `__eo_list_concat`. -/
 theorem Store.builtin_spec_list_concat (n : Nat) (hnil : IsListNilSpec n) (s : Store)
@@ -992,76 +908,111 @@ theorem Store.builtin_spec_list_concat (n : Nat) (hnil : IsListNilSpec n) (s : S
     simp only [h0, h1, h2, Std.bind_ok]
     unfold generated.part0.Store.list_concat
     have hva : TermValid xa := Store.Rep.valid' hinv hb
-    have hvb : TermValid xb := Store.Rep.valid' hinv hc
-    step with list_pair_concat_spec n hnil s hinv h64 hrem ha hb hc hxf hxa hxb hleft
-      as ⟨r, s2, hinv2, hg2, hr⟩
+    rw [is_left_assoc_false s ha hleft]
+    simp only [Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch]
+    step with list_nil_of_spec n hnil s hinv h64 hrem ha hb as ⟨r, s1, hinv1, hg1, hr⟩
     cases r with
     | Err e =>
-      simp [core.result.Result.Insts.CoreOpsTry.branch,
-        core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+      simp [core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
         core.convert.FromSame.from]
-      exact ⟨hinv2, hg2⟩
+      exact ⟨hinv1, hg1⟩
     | Ok o =>
+      simp only [Std.bind_ok]
       cases o with
       | none =>
-        simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, Store.stuck_eq,
-          WP.dspec_ok, WP.uncurry'_pair]
-        refine ⟨hinv2, hg2, ?_⟩
-        rw [hr]; exact hinv2.rep_stuck
-      | some p =>
-        obtain ⟨xsh, ysh, nilh⟩ := p
-        obtain ⟨xs, ys, xr, hxs, hys, hnilh, hxl, hyl, hend, hn, hlx', hly'⟩ := hr
-        simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
-        have haf := Represents.grows ha hg2
-        rw [is_left_assoc_false s2 haf hleft]
-        simp only [Std.bind_ok,
-          Bool.false_eq_true, ite_false]
-        have h40 : (2 : Nat) ^ 40 ≤ Usize.max := h64
-        step as ⟨i2, hi2⟩
-        have hwc : (alloc.vec.Vec.with_capacity Term i2).val = [] := by
-          simp [alloc.vec.Vec.with_capacity]
-        unfold append_terms
-        step with append_terms_loop_spec xsh.deref (alloc.vec.Vec.with_capacity Term i2)
-          0#usize (by simp) (by rw [hwc]; simp [alloc.vec.Vec.deref, Slice.length]; omega)
-          as ⟨both1, hb1⟩
-        rw [hwc] at hb1
-        step with append_terms_loop_spec ysh.deref both1 0#usize (by simp)
-          (by rw [hb1]; simp [alloc.vec.Vec.deref, Slice.length]; omega) as ⟨both2, hb2⟩
-        simp only [List.nil_append, List.drop_zero] at hb1 hb2
-        have hb2' : both2.val = xsh.val ++ ysh.val := by
-          rw [hb2, hb1]; simp [alloc.vec.Vec.deref]
-        have hxr : xr ≠ Eo.Term.Stuck := by
-          intro h; subst h; revert hn; unfold Eo.__eo_is_list_nil; split <;> simp_all
-        have hall : List.Forall₂ s2.Rep (alloc.vec.Vec.deref both2).val (xs ++ ys) := by
-          have : (alloc.vec.Vec.deref both2).val = both2.val := by
-            simp [alloc.vec.Vec.deref]
-          rw [this, hb2']
-          exact List.rel_append hxs hys
-        have hnys : ∀ y ∈ xs ++ ys, y ≠ Eo.Term.Stuck := by
-          intro y hy
-          rcases List.mem_append.mp hy with hy | hy
-          · exact eoList_valid_elems xs (hxl ▸ hva) y hy
-          · exact eoList_valid_elems ys (hyl ▸ hvb) y hy
-        unfold generated.part0.Store.list_build
-        rw [is_left_assoc_false s2 haf hleft]
-        simp only [Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch]
-        have hlenE : (Slice.len (alloc.vec.Vec.deref both2)).val = (xs ++ ys).length := by
-          have := hall.length_eq; simp [Slice.len] at this ⊢; omega
-        apply WP.dspec_mono (list_build_loop_spec s2 h64 (alloc.vec.Vec.deref both2)
-          (xs ++ ys) hall hxf hnys hxr s2 nilh (Slice.len (alloc.vec.Vec.deref both2)) hinv2
-          (Store.Grows.refl s2) haf (by omega)
-          (by rw [hlenE, List.drop_length]; exact hnilh))
-        rintro ⟨r3, s3⟩ ⟨hinv3, hg3, hr3⟩
-        refine ⟨hinv3, hg2.trans hg3, ?_⟩
-        cases r3 with
-        | Err e => trivial
-        | Ok t =>
-          simp only at hr3 ⊢
-          have hval : Eo.__eo_list_concat xf xa xb = eoList xf (eoList xf xr ys) xs := by
-            rw [hxl, hyl, eo_list_concat_eoList xs ys hxf (by rw [← hxl]; exact hxa)
-              (by rw [← hyl]; exact hxb) hend hend]
-            simp [hn]
-          rw [hval, ← eoList_append]; exact hr3
+        obtain ⟨xs, xr, hxl, hendx, hnx⟩ := hr
+        simp only [Store.stuck_eq, Std.bind_ok, WP.dspec_ok, WP.uncurry'_pair]
+        refine ⟨hinv1, hg1, ?_⟩
+        have h : Eo.__eo_is_list xf xa ≠ Eo.Term.Boolean true := by
+          rw [hxl, is_list_eoList xs hxf (by rw [← hxl]; exact hxa) hendx]
+          simp [hnx]
+        rw [show Eo.__eo_list_concat xf xa xb = Eo.Term.Stuck from
+          nil_eq_req_not_list (Or.inl h) _]
+        exact hinv1.rep_stuck
+      | some nilh =>
+        obtain ⟨xs, xr, hxl, hendx, hxrh, hnx⟩ := hr
+        step with list_nil_of_spec n hnil s1 hinv1 h64 (hg1.rem hrem) (Represents.grows ha hg1)
+          (Represents.grows hc hg1) as ⟨r2, s2, hinv2, hg2, hr2⟩
+        cases r2 with
+        | Err e =>
+          simp [core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+            core.convert.FromSame.from]
+          exact ⟨hinv2, hg1.trans hg2⟩
+        | Ok o2 =>
+          simp only [Std.bind_ok]
+          cases o2 with
+          | none =>
+            obtain ⟨ys, yr, hyl, hendy, hny⟩ := hr2
+            simp only [Store.stuck_eq, Std.bind_ok, WP.dspec_ok, WP.uncurry'_pair]
+            refine ⟨hinv2, hg1.trans hg2, ?_⟩
+            have h : Eo.__eo_is_list xf xb ≠ Eo.Term.Boolean true := by
+              rw [hyl, is_list_eoList ys hxf (by rw [← hyl]; exact hxb) hendy]
+              simp [hny]
+            rw [show Eo.__eo_list_concat xf xa xb = Eo.Term.Stuck from
+              nil_eq_req_not_list (Or.inr h) _]
+            exact hinv2.rep_stuck
+          | some yrh =>
+            obtain ⟨ys, yr, hyl, hendy, hyrh, hny⟩ := hr2
+            have hval := eo_list_concat_eoList xs ys hxf (by rw [← hxl]; exact hxa)
+              (by rw [← hyl]; exact hxb) hendx hendy
+            rw [← hxl, ← hyl] at hval
+            have hxrh2 := Represents.grows hxrh hg2
+            simp only [term_ne, Std.bind_ok]
+            by_cases hq : yrh = nilh
+            · have hxy : yr = xr := (Represents.eq_iff hinv2 hyrh hxrh2).mp hq
+              subst hxy
+              simp only [hq, decide_true, Bool.not_true, Bool.false_eq_true, ite_false,
+                Std.bind_ok]
+              -- An operator that nests to the right: the elements of the first
+              -- list, consed onto the second.
+              have haf := Represents.grows ha (hg1.trans hg2)
+              have hbf := Represents.grows hb (hg1.trans hg2)
+              have hcf := Represents.grows hc (hg1.trans hg2)
+              unfold generated.part0.Store.list_elements
+              have hsz : (alloc.vec.Vec.new Term).val.length + b.val < s2.nodes.length + 1 := by
+                have := hbf.lt
+                simp only [alloc.vec.Vec.new, alloc.vec.Vec.length] at this ⊢; simp; omega
+              step with list_elements_loop_spec s2 hinv2 h64 haf (alloc.vec.Vec.new Term) b true []
+                xa (by simp [alloc.vec.Vec.new]) hbf hsz as ⟨r3, hr3⟩
+              cases r3 with
+              | Err e =>
+                simp [core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+                  core.convert.FromSame.from]
+                exact ⟨hinv2, hg1.trans hg2⟩
+              | Ok p =>
+                obtain ⟨out, rest⟩ := p
+                obtain ⟨zs, er, hzs, _, hxz, hendz, _, _⟩ := hr3
+                simp only [List.nil_append] at hzs
+                obtain ⟨rfl, _⟩ := eoList_inj2 hendx hendz xs zs (hxl.symm.trans hxz)
+                simp only [Std.bind_ok]
+                have hxr : xb ≠ Eo.Term.Stuck := hxb
+                have hall : List.Forall₂ s2.Rep (alloc.vec.Vec.deref out).val xs := by
+                  have : (alloc.vec.Vec.deref out).val = out.val := by simp [alloc.vec.Vec.deref]
+                  rw [this]; exact hzs
+                have hnys : ∀ y ∈ xs, y ≠ Eo.Term.Stuck :=
+                  eoList_valid_elems xs (hxl ▸ hva)
+                unfold generated.part0.Store.list_build
+                rw [is_left_assoc_false s2 haf hleft]
+                simp only [Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch]
+                have hlenE : (Slice.len (alloc.vec.Vec.deref out)).val = xs.length := by
+                  have := hall.length_eq; simp [Slice.len] at this ⊢; omega
+                apply WP.dspec_mono (list_build_loop_spec s2 h64 (alloc.vec.Vec.deref out) xs
+                  hall hxf hnys hxr s2 c (Slice.len (alloc.vec.Vec.deref out)) hinv2
+                  (Store.Grows.refl s2) haf (by omega)
+                  (by rw [hlenE, List.drop_length]; exact hcf))
+                rintro ⟨r4, s4⟩ ⟨hinv4, hg4, hr4⟩
+                refine ⟨hinv4, (hg1.trans hg2).trans hg4, ?_⟩
+                cases r4 with
+                | Err e => trivial
+                | Ok t =>
+                  simp only at hr4 ⊢
+                  rw [hval]; simp only [hnx, and_self, ↓reduceIte]; exact hr4
+            · have hne : yr ≠ xr := fun h => hq ((Represents.eq_iff hinv2 hyrh hxrh2).mpr h)
+              simp only [hq, decide_false, Bool.not_false, ite_true, Store.stuck_eq, Std.bind_ok,
+                WP.dspec_ok, WP.uncurry'_pair]
+              refine ⟨hinv2, hg1.trans hg2, ?_⟩
+              rw [hval]; simp only [Ne.symm hne, and_false, ↓reduceIte]
+              exact hinv2.rep_stuck
 
 /-! ## `eo::list_len` -/
 
@@ -2979,18 +2930,6 @@ theorem foreign_rep {s : Store} (hinv : s.Inv) {ysh : List Term} {ys : List Eo.T
     have hm := rep_mem_iff hinv h hy
     simp only [List.mem_cons, exists_eq_or_imp]
     rw [foreign_rep hinv hy hs, hm]
-
-/-- Two lists of `f` that are one term have the same elements and nil. -/
-theorem eoList_inj2 {xf r r' : Eo.Term} (hr : ∀ a b, r ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b)
-    (hr' : ∀ a b, r' ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) :
-    ∀ l l' : List Eo.Term, eoList xf r l = eoList xf r' l' → l = l' ∧ r = r'
-  | [], [] => fun h => ⟨rfl, h⟩
-  | [], y :: l' => fun h => absurd h (hr _ _)
-  | x :: l, [] => fun h => absurd h.symm (hr' _ _)
-  | x :: l, y :: l' => fun h => by
-    simp only [eoList, Eo.Term.Apply.injEq] at h
-    obtain ⟨e, r⟩ := eoList_inj2 hr hr' l l' h.2
-    exact ⟨by rw [h.1.2, e], r⟩
 
 /-- `eo::list_meq` on handles of an operator and two lists:
 logos's `__eo_list_meq`. -/

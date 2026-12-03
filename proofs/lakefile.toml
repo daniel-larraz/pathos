@@ -1,6 +1,6 @@
 name = "PathosProofs"
 version = "0.1.0"
-defaultTargets = ["MiniChecker", "MiniCases", "MiniEmbed", "MiniCtors", "MiniCacheSem", "MiniProofs", "PathosProofs"]
+defaultTargets = ["MiniChecker", "MiniCmdTranslation", "MiniCases", "MiniEmbed", "MiniCtors", "MiniCacheSem", "MiniProofs", "PathosProofs"]
 # The generated files have Rust's names, not Mathlib's. (No `-j1` here: with
 # it Lean needs more than 8 GiB for CPC's largest group of functions that
 # call each other, and under 4 GiB without.)
@@ -16,7 +16,7 @@ subDir = "backends/lean"
 [[require]]
 name = "LogosVerification"
 git = "https://github.com/cvc5/logos"
-rev = "f27ef6c112ae90b0c83bd52a7b260a103d548732"
+rev = "0302791e3d971e0fe5b69b7747b406a6724f2c02"
 subDir = "verification"
 
 # Mathlib comes last, as Lake asks: logos and Aeneas's library each name a
@@ -37,6 +37,13 @@ name = "MiniChecker"
 # Generated: never edited.
 [[lean_lib]]
 name = "MiniCases"
+
+# The translation checks of CpcMini's checker ($eo_translatable_proof),
+# which logos's CpcMini/CmdTranslation.lean leaves out: written by lean-meta
+# in a second run that scripts/generate-mini makes (see scripts/generate-cpc).
+# Generated: never edited.
+[[lean_lib]]
+name = "MiniCmdTranslation"
 
 # How the checker's values are stored (enc, dec, and that dec undoes enc):
 # written by lean-meta with MiniCases. Generated: never edited.

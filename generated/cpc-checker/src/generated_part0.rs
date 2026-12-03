@@ -1193,14 +1193,14 @@ Ok(Some(v1))
 pub fn eo__24eo_5fdd_5flookup(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1];
-match s.cached_program(ProgramId(76), &cache_args) {
+match s.cached_program(ProgramId(75), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5fdd_5flookup(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(76), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(75), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5fdd_5flookup(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
@@ -1242,14 +1242,14 @@ Ok(Some(v1))
 pub fn eo__24eo_5fdtc_5fresolve(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1];
-match s.cached_program(ProgramId(85), &cache_args) {
+match s.cached_program(ProgramId(84), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5fdtc_5fresolve(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(85), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(84), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5fdtc_5fresolve(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
@@ -1293,14 +1293,14 @@ Ok(Some(v1))
 pub fn eo__24eo_5fdt_5fresolve(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1];
-match s.cached_program(ProgramId(82), &cache_args) {
+match s.cached_program(ProgramId(81), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5fdt_5fresolve(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(82), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(81), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5fdt_5fresolve(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
@@ -1364,14 +1364,14 @@ Ok(Some(Next::Again([a0, v2, v4])))
 pub fn eo__24eo_5ftypeof_5fdt_5fcons_5frec(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2];
-match s.cached_program(ProgramId(818), &cache_args) {
+match s.cached_program(ProgramId(840), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5ftypeof_5fdt_5fcons_5frec(s, a0, a1, a2);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(818), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(840), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5ftypeof_5fdt_5fcons_5frec(s: &mut Store, mut a0: Term, mut a1: Term, mut a2: Term) -> CheckResult<Term> {
@@ -1512,14 +1512,14 @@ Err(e) => return Err(e),
 pub fn eo__24eo_5ftypeof_5fdt_5fsel_5freturn(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2];
-match s.cached_program(ProgramId(819), &cache_args) {
+match s.cached_program(ProgramId(841), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5ftypeof_5fdt_5fsel_5freturn(s, a0, a1, a2);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(819), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(841), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn case_8_eo__24eo_5ftypeof(s: &mut Store, a0: Term) -> CheckResult<Option<Term>> {
@@ -1863,14 +1863,14 @@ Ok(Some(a1))
 pub fn eo__24get_5flambda_5ftype(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1];
-match s.cached_program(ProgramId(891), &cache_args) {
+match s.cached_program(ProgramId(915), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24get_5flambda_5ftype(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(891), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(915), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24get_5flambda_5ftype(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
@@ -7297,14 +7297,14 @@ Ok(None)
 pub fn eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2, a3];
-match s.cached_program(ProgramId(794), &cache_args) {
+match s.cached_program(ProgramId(816), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize(s, a0, a1, a2, a3);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(794), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(816), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Term> {
@@ -7331,14 +7331,14 @@ Ok(Some(v2))
 pub fn eo__24eo_5ftypeof_5ftuple(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1];
-match s.cached_program(ProgramId(872), &cache_args) {
+match s.cached_program(ProgramId(894), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5ftypeof_5ftuple(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(872), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(894), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5ftypeof_5ftuple(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
@@ -7361,14 +7361,14 @@ Ok(Some(v7))
 pub fn eo__24eo_5ftypeof_5ftuple_2eselect(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2];
-match s.cached_program(ProgramId(873), &cache_args) {
+match s.cached_program(ProgramId(895), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5ftypeof_5ftuple_2eselect(s, a0, a1, a2);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(873), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(895), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5ftypeof_5ftuple_2eselect(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
@@ -7392,14 +7392,14 @@ Ok(Some(v2))
 pub fn eo__24eo_5ftypeof_5ftuple_2eupdate(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2, a3];
-match s.cached_program(ProgramId(874), &cache_args) {
+match s.cached_program(ProgramId(896), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5ftypeof_5ftuple_2eupdate(s, a0, a1, a2, a3);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(874), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(896), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5ftypeof_5ftuple_2eupdate(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Term> {
@@ -7426,14 +7426,14 @@ Ok(Some(v3))
 pub fn eo__24get_5fnth_5fvar_5ftype(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1];
-match s.cached_program(ProgramId(892), &cache_args) {
+match s.cached_program(ProgramId(916), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24get_5fnth_5fvar_5ftype(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(892), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(916), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24get_5fnth_5fvar_5ftype(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
@@ -7545,9 +7545,10 @@ impl Store {
         let first = self.apply(f, if left { tail } else { e })?;
         self.apply(first, if left { e } else { tail })
     }
-    fn list_build(&mut self, f: Term, elems: &[Term], nil: Term) -> CheckResult<Term> {
+    /// The list of `f` with the elements `elems` before those of `tail`.
+    fn list_build(&mut self, f: Term, elems: &[Term], tail: Term) -> CheckResult<Term> {
         let left = self.is_left_assoc(f)?;
-        let mut list = nil;
+        let mut list = tail;
         let mut i = elems.len();
         while i > 0 {
             i -= 1;
@@ -7600,14 +7601,14 @@ impl Store {
         }
         Ok(list)
     }
-    /// Whether `list` is a list of `f`: whether its applications of `f`
-    /// end in a nil of `f`.
-    fn is_list_of(&mut self, f: Term, left: bool, list: Term) -> CheckResult<bool> {
+    /// The nil that `list` ends in, if it is a list of `f`: where its
+    /// applications of `f` end, if that is a nil of `f`.
+    fn list_nil_of(&mut self, f: Term, left: bool, list: Term) -> CheckResult<Option<Term>> {
         let end = self.list_end(f, left, list)?;
         let is_nil = generated::eo__24eo_5fis_5flist_5fnil(self, f, end)?;
         Ok(match self.boolean_value(is_nil, false)? {
-            Some(true) => true,
-            _ => false,
+            Some(true) => Some(end),
+            _ => None,
         })
     }
     /// `eo::cons`: `x` before the elements of the list of `f` `list`. The
@@ -7617,9 +7618,9 @@ impl Store {
     /// rest of `list` is not built again.
     fn list_cons_op(&mut self, f: Term, x: Term, list: Term) -> CheckResult<Term> {
         let left = self.is_left_assoc(f)?;
-        if !self.is_list_of(f, left, list)? {
+        let Some(_) = self.list_nil_of(f, left, list)? else {
             return Ok(self.stuck());
-        }
+        };
         self.list_cons(f, left, x, list)
     }
     /// The elements of two lists of `f` that end in the same nil, with
@@ -7642,20 +7643,26 @@ impl Store {
         }
         Ok(Some((xs, ys, nil)))
     }
+    /// `eo::list_concat`: the list of `f` with the elements of `x` and then
+    /// those of `y`, if both end in one nil. For an operator that nests to
+    /// the right, that is the elements of `x` consed, in order, onto `y`
+    /// itself, so `y` is walked to its nil but not built again. One that
+    /// nests to the left has its first element innermost, `(f (f nil x1)
+    /// x2)`, so there the elements of `y` are consed onto `x`.
     fn list_concat(&mut self, f: Term, x: Term, y: Term) -> CheckResult<Term> {
-        let Some((xs, ys, nil)) = self.list_pair(f, x, y)? else {
+        let left = self.is_left_assoc(f)?;
+        let Some(nil) = self.list_nil_of(f, left, x)? else {
             return Ok(self.stuck());
         };
-        let left = self.is_left_assoc(f)?;
-        let mut both = Vec::with_capacity(xs.len() + ys.len());
-        if left {
-            append_terms(&mut both, &ys);
-            append_terms(&mut both, &xs);
-        } else {
-            append_terms(&mut both, &xs);
-            append_terms(&mut both, &ys);
+        let Some(other_nil) = self.list_nil_of(f, left, y)? else {
+            return Ok(self.stuck());
+        };
+        if other_nil != nil {
+            return Ok(self.stuck());
         }
-        self.list_build(f, &both, nil)
+        let (front, back) = if left { (y, x) } else { (x, y) };
+        let (elems, _) = self.list_elements(f, left, front)?;
+        self.list_build(f, &elems, back)
     }
     /// `list_minclude` and `list_meq`: whether the second list is included
     /// in the first as a multiset, or equal to it.
@@ -8033,14 +8040,14 @@ Ok(Some(Next::Again([a0, a1, a2, v2, v4, a5])))
 pub fn eo__24eo_5fdatatype_5fcons_5fselectors_5frec(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term, a4: Term, a5: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2, a3, a4, a5];
-match s.cached_program(ProgramId(74), &cache_args) {
+match s.cached_program(ProgramId(73), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24eo_5fdatatype_5fcons_5fselectors_5frec(s, a0, a1, a2, a3, a4, a5);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(74), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(73), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24eo_5fdatatype_5fcons_5fselectors_5frec(s: &mut Store, mut a0: Term, mut a1: Term, mut a2: Term, mut a3: Term, mut a4: Term, mut a5: Term) -> CheckResult<Term> {
@@ -8290,14 +8297,14 @@ None => Ok(s.stuck()),
 pub fn eo__24dt_5fdistinct_5fterms(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1];
-match s.cached_program(ProgramId(63), &cache_args) {
+match s.cached_program(ProgramId(62), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24dt_5fdistinct_5fterms(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(63), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(62), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24dt_5fdistinct_5fterms(s: &mut Store, mut a0: Term, mut a1: Term) -> CheckResult<Term> {
@@ -8369,14 +8376,14 @@ None => Ok(s.stuck()),
 pub fn eo__24seq_5fdistinct_5fterms(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2];
-match s.cached_program(ProgramId(973), &cache_args) {
+match s.cached_program(ProgramId(1002), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24seq_5fdistinct_5fterms(s, a0, a1, a2);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(973), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(1002), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24seq_5fdistinct_5fterms(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
@@ -8567,14 +8574,14 @@ None => Ok(s.stuck()),
 pub fn eo__24set_5fis_5fnot_5fsubset(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let cache_args = [a0, a1, a2];
-match s.cached_program(ProgramId(982), &cache_args) {
+match s.cached_program(ProgramId(1011), &cache_args) {
 Ok(Some(value)) => { s.leave(); return Ok(value); },
 Ok(None) => {},
 Err(error) => { s.leave(); return Err(error); },
 }
 let result = body_eo__24set_5fis_5fnot_5fsubset(s, a0, a1, a2);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(982), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
+if let Ok(value) = result { match s.cache_program(ProgramId(1011), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24set_5fis_5fnot_5fsubset(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {

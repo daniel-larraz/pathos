@@ -8,6 +8,8 @@ public import Cpc.SmtTranslate
 import all Cpc.SmtTranslate
 public import Cpc.SmtModel
 import all Cpc.SmtModel
+public import Cpc.CmdTranslation
+import all Cpc.CmdTranslation
 public import CpcCases
 import all CpcCases
 public import PathosProofs.Generated

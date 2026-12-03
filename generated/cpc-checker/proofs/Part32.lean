@@ -7,6 +7,8 @@ public import $CALC$.SmtTranslate
 import all $CALC$.SmtTranslate
 public import $CALC$.SmtModel
 import all $CALC$.SmtModel
+public import $CMD_TRANSLATION$
+import all $CMD_TRANSLATION$
 public import $CASES$
 import all $CASES$
 public import PathosProofs.Generated

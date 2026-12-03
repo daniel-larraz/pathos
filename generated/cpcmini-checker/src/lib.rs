@@ -182,20 +182,6 @@ pub enum Verdict {
     Incomplete,
 }
 
-/// What a translation mask asks of an argument (Logos's
-/// `ArgTranslationKind`). `Unknown` is a word of the table of masks that
-/// is none of them.
-#[derive(Copy, Clone, Debug, PartialEq, Eq)]
-#[allow(dead_code)] // A signature without masks builds none.
-pub(crate) enum ArgKind {
-    Term,
-    Type,
-    WfTerm,
-    WfElem,
-    List,
-    Unknown,
-}
-
 /// Monotonically growing, hash-consed arena. Hashes only say where a search
 /// starts; equality is always checked, so collisions cannot identify
 /// different terms.
@@ -492,17 +478,6 @@ impl Store {
         Ok(match (self.view(t)?, c) {
             (TermData::Node(d, _), Some(c)) => d.code() == c.code(),
             _ => false,
-        })
-    }
-    /// The fields of `t` if it is built by the constructor `c`, as data.
-    pub(crate) fn node_fields(
-        &self,
-        t: Term,
-        c: Option<Constructor>,
-    ) -> CheckResult<Option<Vec<Term>>> {
-        Ok(match (self.view(t)?, c) {
-            (TermData::Node(d, fs), Some(c)) if d.code() == c.code() => Some(fs.clone()),
-            _ => None,
         })
     }
     /// Whether `t` is a variable (`$emb_Var`).
@@ -1236,14 +1211,6 @@ fn code_points_cmp(a: &[u32], b: &[u32]) -> std::cmp::Ordering {
         }
     }
     order
-}
-/// Adds the terms of `from` to `to`.
-pub(crate) fn append_terms(to: &mut Vec<Term>, from: &[Term]) {
-    let mut i = 0;
-    while i < from.len() {
-        to.push(from[i]);
-        i += 1;
-    }
 }
 /// The first place of `x` in `xs`.
 pub(crate) fn position(xs: &[Term], x: Term) -> Option<usize> {

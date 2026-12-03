@@ -15,7 +15,6 @@ $arith_rel_sum	generated
 $arith_rel_trichotomy	generated	
 $assoc_nil_nth	generated	
 $assoc_nil_nth_type	generated	
-$beta_reduce	generated	
 $bv_bitblast_apply_binary	generated	
 $bv_bitblast_apply_ite	generated	
 $bv_bitblast_apply_unary	generated	
@@ -186,7 +185,6 @@ $eo_prog_arrays_ext	generated
 $eo_prog_arrays_read_over_write	generated	
 $eo_prog_arrays_read_over_write_1	generated	
 $eo_prog_arrays_read_over_write_contra	generated	
-$eo_prog_beta-reduce	generated	
 $eo_prog_bool-and-conf	generated	
 $eo_prog_bool-and-conf2	generated	
 $eo_prog_bool-and-de-morgan	generated	
@@ -402,8 +400,8 @@ $eo_prog_dt-collapse-updater	generated
 $eo_prog_dt-cons-eq	generated	
 $eo_prog_dt-cons-eq-clash	generated	
 $eo_prog_dt-cycle	generated	
-$eo_prog_dt-inst	generated	
 $eo_prog_dt-updater-elim	generated	
+$eo_prog_dt_inst	generated	
 $eo_prog_dt_split	generated	
 $eo_prog_eq-cond-deq	generated	
 $eo_prog_eq-ite-lift	generated	
@@ -469,6 +467,7 @@ $eo_prog_quant-unused-vars	generated
 $eo_prog_quant-var-elim-eq	generated	
 $eo_prog_quant_var_reordering	generated	
 $eo_prog_re-all-elim	generated	
+$eo_prog_re-char-in-str-star	generated	
 $eo_prog_re-concat-merge	generated	
 $eo_prog_re-concat-star-nullable1	generated	
 $eo_prog_re-concat-star-nullable2	generated	
@@ -482,6 +481,8 @@ $eo_prog_re-in-empty	generated
 $eo_prog_re-in-sigma	generated	
 $eo_prog_re-in-sigma-star	generated	
 $eo_prog_re-inter-all	generated	
+$eo_prog_re-inter-const-const-conflict	generated	
+$eo_prog_re-inter-const-elim	generated	
 $eo_prog_re-inter-cstring	generated	
 $eo_prog_re-inter-cstring-neg	generated	
 $eo_prog_re-inter-inclusion	generated	
@@ -560,6 +561,7 @@ $eo_prog_str-concat-unify-base	generated
 $eo_prog_str-concat-unify-base-rev	generated	
 $eo_prog_str-concat-unify-rev	generated	
 $eo_prog_str-contains-char	generated	
+$eo_prog_str-contains-cnst-split-leq-one	generated	
 $eo_prog_str-contains-concat-find	generated	
 $eo_prog_str-contains-concat-find-contra	generated	
 $eo_prog_str-contains-emp	generated	
@@ -568,8 +570,11 @@ $eo_prog_str-contains-refl	generated
 $eo_prog_str-contains-repl-char	generated	
 $eo_prog_str-contains-repl-self	generated	
 $eo_prog_str-contains-repl-self-tgt-char	generated	
+$eo_prog_str-contains-repl-self-tgt-leq-one	generated	
 $eo_prog_str-contains-repl-tgt	generated	
 $eo_prog_str-contains-split-char	generated	
+$eo_prog_str-contains-strip-from-int-post	generated	
+$eo_prog_str-contains-strip-from-int-pre	generated	
 $eo_prog_str-ctn-multiset-subset	generated	
 $eo_prog_str-eq-ctn-false	generated	
 $eo_prog_str-eq-ctn-full-false1	generated	
@@ -598,6 +603,7 @@ $eo_prog_str-indexof-contains-concat-pre	generated
 $eo_prog_str-indexof-contains-pre	generated	
 $eo_prog_str-indexof-eq-irr	generated	
 $eo_prog_str-indexof-find-emp	generated	
+$eo_prog_str-indexof-len	generated	
 $eo_prog_str-indexof-len-oob	generated	
 $eo_prog_str-indexof-len-oob2	generated	
 $eo_prog_str-indexof-no-contains	generated	
@@ -608,6 +614,9 @@ $eo_prog_str-indexof-re-emp-re	generated
 $eo_prog_str-indexof-re-eval	generated	
 $eo_prog_str-indexof-re-none	generated	
 $eo_prog_str-indexof-self	generated	
+$eo_prog_str-indexof-strip-char-pre	generated	
+$eo_prog_str-indexof-strip-prefix-len	generated	
+$eo_prog_str-indexof-strip-sym-len	generated	
 $eo_prog_str-is-digit-elim	generated	
 $eo_prog_str-len-concat-rec	generated	
 $eo_prog_str-len-eq-zero-base	generated	
@@ -622,6 +631,7 @@ $eo_prog_str-leq-concat-false	generated
 $eo_prog_str-leq-concat-true	generated	
 $eo_prog_str-leq-empty	generated	
 $eo_prog_str-leq-empty-eq	generated	
+$eo_prog_str-leq-id	generated	
 $eo_prog_str-lt-elim	generated	
 $eo_prog_str-overlap-endpoints-ctn	generated	
 $eo_prog_str-overlap-endpoints-indexof	generated	
@@ -742,9 +752,7 @@ $eo_state_is_closed	generated
 $eo_state_is_refutation	generated	
 $eo_state_proven_nth	generated	
 $eo_to_smt	generated	
-$eo_to_smt_apply	generated	
 $eo_to_smt_array_deq_diff	generated	
-$eo_to_smt_bindings_snoc	generated	
 $eo_to_smt_bv_size	generated	
 $eo_to_smt_datatype	generated	
 $eo_to_smt_datatype_cons	generated	
@@ -774,6 +782,20 @@ $eo_to_smt_type_tuple	generated
 $eo_to_smt_typed_list_elem_type	generated	
 $eo_to_smt_updater	generated	
 $eo_to_smt_updater_rec	generated	
+$eo_translatable_args	generated	
+$eo_translatable_args_from	generated	
+$eo_translatable_cmd	generated	
+$eo_translatable_cmd_list	generated	
+$eo_translatable_cmd_list_from	generated	
+$eo_translatable_list	generated	
+$eo_translatable_list_from	generated	
+$eo_translatable_proof	generated	
+$eo_translatable_rule_args	generated	
+$eo_translatable_smt_type	generated	
+$eo_translatable_term	generated	
+$eo_translatable_type	generated	
+$eo_translatable_wf_elem	generated	
+$eo_translatable_wf_term	generated	
 $eo_typeof	generated	
 $eo_typeof_+	generated	
 $eo_typeof_/	generated	
@@ -889,7 +911,9 @@ $get_ai_norm	generated
 $get_ai_norm_rec	generated	
 $get_arg_list_rec	generated	
 $get_arith_poly_norm	generated	
+$get_arith_poly_norm_summands	generated	
 $get_bv_poly_norm_rec	generated	
+$get_bv_poly_norm_summands	generated	
 $get_lambda_type	generated	
 $get_nth_var_type	generated	
 $get_unused_vars	generated	
@@ -955,10 +979,15 @@ $mvar_mul_mvar	generated
 $pair_first	generated	
 $pair_second	generated	
 $poly_add	generated	
+$poly_merge_pairs	generated	
 $poly_mod_coeffs	generated	
 $poly_mul	generated	
-$poly_mul_mon	generated	
+$poly_mul_list	generated	
+$poly_mul_mon_runs	generated	
 $poly_neg	generated	
+$poly_runs_cons	generated	
+$poly_sum	generated	
+$poly_sum_rec	generated	
 $re_ac_merge	generated	
 $re_concat_merge	generated	
 $re_flatten	generated	

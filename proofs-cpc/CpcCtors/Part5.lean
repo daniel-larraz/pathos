@@ -37,6 +37,416 @@ namespace pathos_compiled_checker
 
 open Aeneas Aeneas.Std Result
 
+/-- `$emb_sm.str.at`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eat.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm} {a1 : Term} {x1 : Smtm.SmtTerm}
+    (hargs : args.val = [a0, a1]) (h0 : Represents.rep s a0 x0) (h1 : Represents.rep s a1 x1) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2eat args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_at x0 x1)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2eat args [Embedded.enc x0, Embedded.enc x1] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 (HoldsList.cons _ _ _ _ h1.1 HoldsList.nil))) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact ⟨h0.2, h1.2⟩
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eat.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (f1 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_at x0 x1 ∧ v.val = [f0, f1] ∧ Represents.rep s f0 x0 ∧ Represents.rep s f1 x1 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eat t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_at x0 x1) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eat t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2eat (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, x1, rfl, rfl⟩ := Embed.inv_SmtTerm_str_at hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0 with
+      | cons f1 _ _ _ h1 hn1 =>
+        cases hn1
+        exact Or.inl ⟨f0, f1, v, x0, x1, rfl, hvl, ⟨h0, he.1⟩, ⟨h1, he.2⟩, hd⟩
+  · exact Or.inr ⟨fun x0 x1 he => hne [Embedded.enc x0, Embedded.enc x1]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.prefixof`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eprefixof.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm} {a1 : Term} {x1 : Smtm.SmtTerm}
+    (hargs : args.val = [a0, a1]) (h0 : Represents.rep s a0 x0) (h1 : Represents.rep s a1 x1) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2eprefixof args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_prefixof x0 x1)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2eprefixof args [Embedded.enc x0, Embedded.enc x1] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 (HoldsList.cons _ _ _ _ h1.1 HoldsList.nil))) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact ⟨h0.2, h1.2⟩
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eprefixof.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (f1 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_prefixof x0 x1 ∧ v.val = [f0, f1] ∧ Represents.rep s f0 x0 ∧ Represents.rep s f1 x1 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eprefixof t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_prefixof x0 x1) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eprefixof t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2eprefixof (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, x1, rfl, rfl⟩ := Embed.inv_SmtTerm_str_prefixof hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0 with
+      | cons f1 _ _ _ h1 hn1 =>
+        cases hn1
+        exact Or.inl ⟨f0, f1, v, x0, x1, rfl, hvl, ⟨h0, he.1⟩, ⟨h1, he.2⟩, hd⟩
+  · exact Or.inr ⟨fun x0 x1 he => hne [Embedded.enc x0, Embedded.enc x1]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.suffixof`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2esuffixof.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm} {a1 : Term} {x1 : Smtm.SmtTerm}
+    (hargs : args.val = [a0, a1]) (h0 : Represents.rep s a0 x0) (h1 : Represents.rep s a1 x1) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2esuffixof args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_suffixof x0 x1)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2esuffixof args [Embedded.enc x0, Embedded.enc x1] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 (HoldsList.cons _ _ _ _ h1.1 HoldsList.nil))) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact ⟨h0.2, h1.2⟩
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2esuffixof.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (f1 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_suffixof x0 x1 ∧ v.val = [f0, f1] ∧ Represents.rep s f0 x0 ∧ Represents.rep s f1 x1 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2esuffixof t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_suffixof x0 x1) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2esuffixof t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2esuffixof (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, x1, rfl, rfl⟩ := Embed.inv_SmtTerm_str_suffixof hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0 with
+      | cons f1 _ _ _ h1 hn1 =>
+        cases hn1
+        exact Or.inl ⟨f0, f1, v, x0, x1, rfl, hvl, ⟨h0, he.1⟩, ⟨h1, he.2⟩, hd⟩
+  · exact Or.inr ⟨fun x0 x1 he => hne [Embedded.enc x0, Embedded.enc x1]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.rev`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2erev.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm}
+    (hargs : args.val = [a0]) (h0 : Represents.rep s a0 x0) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2erev args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_rev x0)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2erev args [Embedded.enc x0] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 HoldsList.nil)) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact h0.2
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2erev.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_rev x0 ∧ v.val = [f0] ∧ Represents.rep s f0 x0 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2erev t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_rev x0) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2erev t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2erev (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, rfl, rfl⟩ := Embed.inv_SmtTerm_str_rev hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0
+      exact Or.inl ⟨f0, v, x0, rfl, hvl, ⟨h0, he⟩, hd⟩
+  · exact Or.inr ⟨fun x0 he => hne [Embedded.enc x0]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.update`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eupdate.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm} {a1 : Term} {x1 : Smtm.SmtTerm} {a2 : Term} {x2 : Smtm.SmtTerm}
+    (hargs : args.val = [a0, a1, a2]) (h0 : Represents.rep s a0 x0) (h1 : Represents.rep s a1 x1) (h2 : Represents.rep s a2 x2) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2eupdate args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_update x0 x1 x2)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2eupdate args [Embedded.enc x0, Embedded.enc x1, Embedded.enc x2] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 (HoldsList.cons _ _ _ _ h1.1 (HoldsList.cons _ _ _ _ h2.1 HoldsList.nil)))) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact ⟨h0.2, h1.2, h2.2⟩
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eupdate.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (f1 : Term) (f2 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm) (x2 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_update x0 x1 x2 ∧ v.val = [f0, f1, f2] ∧ Represents.rep s f0 x0 ∧ Represents.rep s f1 x1 ∧ Represents.rep s f2 x2 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eupdate t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm) (x1 : Smtm.SmtTerm) (x2 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_update x0 x1 x2) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eupdate t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2eupdate (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, x1, x2, rfl, rfl⟩ := Embed.inv_SmtTerm_str_update hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0 with
+      | cons f1 _ _ _ h1 hn1 =>
+        cases hn1 with
+        | cons f2 _ _ _ h2 hn2 =>
+          cases hn2
+          exact Or.inl ⟨f0, f1, f2, v, x0, x1, x2, rfl, hvl, ⟨h0, he.1⟩, ⟨h1, he.2.1⟩, ⟨h2, he.2.2⟩, hd⟩
+  · exact Or.inr ⟨fun x0 x1 x2 he => hne [Embedded.enc x0, Embedded.enc x1, Embedded.enc x2]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.to_lower`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eto_5flower.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm}
+    (hargs : args.val = [a0]) (h0 : Represents.rep s a0 x0) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5flower args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_to_lower x0)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5flower args [Embedded.enc x0] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 HoldsList.nil)) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact h0.2
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eto_5flower.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_to_lower x0 ∧ v.val = [f0] ∧ Represents.rep s f0 x0 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5flower t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_to_lower x0) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5flower t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2eto_5flower (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, rfl, rfl⟩ := Embed.inv_SmtTerm_str_to_lower hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0
+      exact Or.inl ⟨f0, v, x0, rfl, hvl, ⟨h0, he⟩, hd⟩
+  · exact Or.inr ⟨fun x0 he => hne [Embedded.enc x0]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.to_upper`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eto_5fupper.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm}
+    (hargs : args.val = [a0]) (h0 : Represents.rep s a0 x0) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fupper args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_to_upper x0)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fupper args [Embedded.enc x0] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 HoldsList.nil)) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact h0.2
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eto_5fupper.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_to_upper x0 ∧ v.val = [f0] ∧ Represents.rep s f0 x0 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fupper t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_to_upper x0) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fupper t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fupper (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, rfl, rfl⟩ := Embed.inv_SmtTerm_str_to_upper hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0
+      exact Or.inl ⟨f0, v, x0, rfl, hvl, ⟨h0, he⟩, hd⟩
+  · exact Or.inr ⟨fun x0 he => hne [Embedded.enc x0]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.to_code`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eto_5fcode.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm}
+    (hargs : args.val = [a0]) (h0 : Represents.rep s a0 x0) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fcode args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_to_code x0)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fcode args [Embedded.enc x0] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 HoldsList.nil)) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact h0.2
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eto_5fcode.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_to_code x0 ∧ v.val = [f0] ∧ Represents.rep s f0 x0 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fcode t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_to_code x0) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fcode t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fcode (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, rfl, rfl⟩ := Embed.inv_SmtTerm_str_to_code hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0
+      exact Or.inl ⟨f0, v, x0, rfl, hvl, ⟨h0, he⟩, hd⟩
+  · exact Or.inr ⟨fun x0 he => hne [Embedded.enc x0]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.from_code`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2efrom_5fcode.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm}
+    (hargs : args.val = [a0]) (h0 : Represents.rep s a0 x0) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fcode args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_from_code x0)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fcode args [Embedded.enc x0] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 HoldsList.nil)) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact h0.2
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2efrom_5fcode.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_from_code x0 ∧ v.val = [f0] ∧ Represents.rep s f0 x0 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fcode t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_from_code x0) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fcode t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fcode (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, rfl, rfl⟩ := Embed.inv_SmtTerm_str_from_code hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0
+      exact Or.inl ⟨f0, v, x0, rfl, hvl, ⟨h0, he⟩, hd⟩
+  · exact Or.inr ⟨fun x0 he => hne [Embedded.enc x0]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.str.is_digit`. -/
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eis_5fdigit.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm}
+    (hargs : args.val = [a0]) (h0 : Represents.rep s a0 x0) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2estr_2eis_5fdigit args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.str_is_digit x0)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2estr_2eis_5fdigit args [Embedded.enc x0] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 HoldsList.nil)) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact h0.2
+
+theorem CtorSpec.eo__24emb_5fsm_2estr_2eis_5fdigit.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtTerm), x = Smtm.SmtTerm.str_is_digit x0 ∧ v.val = [f0] ∧ Represents.rep s f0 x0 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eis_5fdigit t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.str_is_digit x0) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2estr_2eis_5fdigit t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2estr_2eis_5fdigit (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, rfl, rfl⟩ := Embed.inv_SmtTerm_str_is_digit hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0
+      exact Or.inl ⟨f0, v, x0, rfl, hvl, ⟨h0, he⟩, hd⟩
+  · exact Or.inr ⟨fun x0 he => hne [Embedded.enc x0]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
 /-- `$emb_sm.str.to_int`. -/
 theorem CtorSpec.eo__24emb_5fsm_2estr_2eto_5fint.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtTerm}
     (hargs : args.val = [a0]) (h0 : Represents.rep s a0 x0) (hinv : s.Inv) (h64 : Platform64) :
@@ -1780,6 +2190,48 @@ theorem CtorSpec.eo__24emb_5fsm_2eexists.destruct {s : Store} {t : Term} {x : Sm
           cases hn2
           exact Or.inl ⟨f0, f1, f2, v, x0, x1, x2, rfl, hvl, ⟨h0, he.1⟩, ⟨h1, he.2.1⟩, ⟨h2, he.2.2⟩, hd⟩
   · exact Or.inr ⟨fun x0 x1 x2 he => hne [Embedded.enc x0, Embedded.enc x1, Embedded.enc x2]
+      (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
+
+/-- `$emb_sm.bind`. -/
+theorem CtorSpec.eo__24emb_5fsm_2ebind.construct (s : Store) (args : Slice Term) {a0 : Term} {x0 : Smtm.SmtBindings} {a1 : Term} {x1 : Smtm.SmtTerm}
+    (hargs : args.val = [a0, a1]) (h0 : Represents.rep s a0 x0) (h1 : Represents.rep s a1 x1) (hinv : s.Inv) (h64 : Platform64) :
+    Store.construct s schema.Constructor.eo__24emb_5fsm_2ebind args ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (Smtm.SmtTerm.bind x0 x1)
+      | core.result.Result.Err _ => True ⦄div := by
+  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__24emb_5fsm_2ebind args [Embedded.enc x0, Embedded.enc x1] hinv h64 (.inl rfl)
+    (by rw [hargs]; exact (HoldsList.cons _ _ _ _ h0.1 (HoldsList.cons _ _ _ _ h1.1 HoldsList.nil))) (by rintro (h | h) <;> cases Result.ok_injective h))
+  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
+  simp only [WP.uncurry'_pair] at hr ⊢
+  refine ⟨hinv', hg, ?_⟩
+  cases r with
+  | Err e => trivial
+  | Ok t =>
+    refine ⟨?_, ?_⟩
+    · simpa [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm] using hr
+    · simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm]
+      exact ⟨h0.2, h1.2⟩
+
+theorem CtorSpec.eo__24emb_5fsm_2ebind.destruct {s : Store} {t : Term} {x : Smtm.SmtTerm}
+    (h : Represents.rep s t x) :
+    (∃ (f0 : Term) (f1 : Term) (v : alloc.vec.Vec Term) (x0 : Smtm.SmtBindings) (x1 : Smtm.SmtTerm), x = Smtm.SmtTerm.bind x0 x1 ∧ v.val = [f0, f1] ∧ Represents.rep s f0 x0 ∧ Represents.rep s f1 x1 ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2ebind t = ok (core.result.Result.Ok (some v), s)) ∨
+    ((∀ (x0 : Smtm.SmtBindings) (x1 : Smtm.SmtTerm), x ≠ Smtm.SmtTerm.bind x0 x1) ∧
+      Store.destruct s schema.Constructor.eo__24emb_5fsm_2ebind t = ok (core.result.Result.Ok none, s)) := by
+  rcases Store.destruct_holds schema.Constructor.eo__24emb_5fsm_2ebind (.inl rfl) h.1 with
+    ⟨v, xs, hx, hl, hd⟩ | ⟨hne, hd⟩
+  · obtain ⟨x0, x1, rfl, rfl⟩ := Embed.inv_SmtTerm_bind hx h.2
+    have he := h.2
+    simp only [Embed.embedded_emb_SmtTerm, Embed.emb_SmtTerm] at he
+    generalize hvl : v.val = l at hl
+    cases hl with
+    | cons f0 _ _ _ h0 hn0 =>
+      cases hn0 with
+      | cons f1 _ _ _ h1 hn1 =>
+        cases hn1
+        exact Or.inl ⟨f0, f1, v, x0, x1, rfl, hvl, ⟨h0, he.1⟩, ⟨h1, he.2⟩, hd⟩
+  · exact Or.inr ⟨fun x0 x1 he => hne [Embedded.enc x0, Embedded.enc x1]
       (by subst he; simp [Embed.embedded_enc_SmtTerm, Embed.enc_SmtTerm]), hd⟩
 
 /-- `$emb_sm.int_to_bv`. -/
@@ -4051,226 +4503,6 @@ theorem CtorSpec.eo_bvnego.construct (s : Store) (args : Slice Term)
       | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvnego)
       | core.result.Result.Err _ => True ⦄div := by
   apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvnego args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvsaddo`. -/
-theorem CtorSpec.eo_bvsaddo.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvsaddo args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvsaddo)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvsaddo args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvumulo`. -/
-theorem CtorSpec.eo_bvumulo.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvumulo args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvumulo)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvumulo args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvsmulo`. -/
-theorem CtorSpec.eo_bvsmulo.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvsmulo args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvsmulo)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvsmulo args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvusubo`. -/
-theorem CtorSpec.eo_bvusubo.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvusubo args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvusubo)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvusubo args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvssubo`. -/
-theorem CtorSpec.eo_bvssubo.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvssubo args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvssubo)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvssubo args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvsdivo`. -/
-theorem CtorSpec.eo_bvsdivo.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvsdivo args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvsdivo)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvsdivo args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvultbv`. -/
-theorem CtorSpec.eo_bvultbv.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvultbv args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvultbv)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvultbv args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvsltbv`. -/
-theorem CtorSpec.eo_bvsltbv.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvsltbv args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvsltbv)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvsltbv args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvredand`. -/
-theorem CtorSpec.eo_bvredand.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvredand args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvredand)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvredand args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `bvredor`. -/
-theorem CtorSpec.eo_bvredor.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo_bvredor args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp.bvredor)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo_bvredor args [] hinv h64 (.inl rfl)
-    (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
-  rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
-  simp only [WP.uncurry'_pair] at hr ⊢
-  refine ⟨hinv', hg, ?_⟩
-  cases r with
-  | Err e => trivial
-  | Ok t =>
-    refine ⟨?_, ?_⟩
-    · simpa [Embed.embedded_enc_Term, Embed.enc_Term, Embed.uop] using hr
-    · simp [Embed.embedded_emb_Term, Embed.emb_Term]
-
-/-- The user operator `@from_bools`. -/
-theorem CtorSpec.eo__40from_5fbools.construct (s : Store) (args : Slice Term)
-    (hargs : args.val = []) (hinv : s.Inv) (h64 : Platform64) :
-    Store.construct s schema.Constructor.eo__40from_5fbools args ⦃ r s' =>
-      s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok t => Represents.rep s' t (Eo.Term.UOp Eo.UserOp._at_from_bools)
-      | core.result.Result.Err _ => True ⦄div := by
-  apply WP.dspec_mono (Store.construct_holds s schema.Constructor.eo__40from_5fbools args [] hinv h64 (.inl rfl)
     (by rw [hargs]; exact HoldsList.nil) (fun _ h => by cases h))
   rintro ⟨r, s'⟩ ⟨hinv', hg, hr⟩
   simp only [WP.uncurry'_pair] at hr ⊢

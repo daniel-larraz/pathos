@@ -20,7 +20,8 @@ crate's functions compute what logos's Lean does:
 It writes into DIR `proofs.lean`, `proofs.tsv` and `cache_sem.lean`, and
 with --embedding also `embed.lean` and `ctors.lean`. They name the modules
 they import by placeholders ($CHECKER$, $CALC$, $CASES$, $EO_CALC$,
-$EMBED$, $CTORS$), which scripts/generate-cpc fills in per calculus.
+$EMBED$, $CTORS$, $CMD_TRANSLATION$: the translation checks), which
+scripts/generate-cpc fills in per calculus.
 
 Everything here that names a lemma or a tactic is pathos's (proofs/
 PathosProofs); everything that names a program or a type of logos's
@@ -1466,7 +1467,8 @@ class Generator:
         imports = ("public import $CHECKER$\npublic import $CALC$.Logos\n"
                    "import all $CALC$.Logos\npublic import $CALC$.SmtTranslate\n"
                    "import all $CALC$.SmtTranslate\npublic import $CALC$.SmtModel\n"
-                   "import all $CALC$.SmtModel\npublic import $CASES$\nimport all $CASES$\n"
+                   "import all $CALC$.SmtModel\npublic import $CMD_TRANSLATION$\n"
+                   "import all $CMD_TRANSLATION$\npublic import $CASES$\nimport all $CASES$\n"
                    "public import PathosProofs.Generated\n")
         doc = ("/-!\n# The proofs about the generated functions\n\n"
                "Written by Ethos's rust-meta with the functions: for each program, "
@@ -1976,7 +1978,7 @@ class Generator:
     def print_cache_sem(self, why):
         c = ["module\npublic import $CHECKER$\npublic import $CALC$.Logos\n"
              "public import $CALC$.SmtTranslate\npublic import $CALC$.SmtModel\n"
-             "public import PathosProofs.Store.Rep\n\n"
+             "public import $CMD_TRANSLATION$\npublic import PathosProofs.Store.Rep\n\n"
              "/-!\n# What the cache of program results holds\n\n"
              "Written by Ethos's rust-meta with the functions: for each program "
              "whose results\nare cached, that an entry's result is the program's on "

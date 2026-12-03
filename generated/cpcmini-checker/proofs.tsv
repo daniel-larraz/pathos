@@ -46,6 +46,15 @@ $eo_to_smt_datatype_cons	generated
 $eo_to_smt_datatype_decl	generated	
 $eo_to_smt_reserved_datatype_name	generated	
 $eo_to_smt_type	generated	
+$eo_translatable_args	generated	
+$eo_translatable_args_from	generated	
+$eo_translatable_cmd	generated	
+$eo_translatable_cmd_list	generated	
+$eo_translatable_cmd_list_from	generated	
+$eo_translatable_proof	generated	
+$eo_translatable_rule_args	generated	
+$eo_translatable_smt_type	generated	
+$eo_translatable_term	generated	
 $eo_typeof	generated	
 $eo_typeof_=	generated	
 $eo_typeof_BitVec	generated	

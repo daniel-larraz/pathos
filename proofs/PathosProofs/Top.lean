@@ -22,15 +22,17 @@ namespace pathos_compiled_checker
 
 open Aeneas Aeneas.Std Result
 
-/-- The top-level theorem, from any proof of `$eo_checker_is_refutation`'s
-spec (`hchk`); `check_proof_correct` below is it with the generated one. -/
+/-- The top-level theorem, from any proofs of the specs of
+`$eo_checker_is_refutation` (`hchk`) and `$eo_translatable_proof` (`htr`);
+`check_proof_correct` below is it with the generated ones. -/
 theorem check_proof_correct_of_spec (hchk : ∀ n, CheckerIsRefutationSpec n)
+    (htr : ∀ n, TranslatableProofSpec n)
     (s : Store) (hinv : s.Inv) (h64 : Platform64) (a c : Term)
     (F : Eo.CArgList) (pf : Eo.CCmdList)
     (hF : Represents.rep s a F) (hpf : Represents.rep s c pf) (s' : Store)
     (hrun : generated.part0.Store.check_proof_inner s a c = ok (core.result.Result.Ok Verdict.Correct, s')) :
     eo_satisfiability (argListAssumes F) false := by
-  have h := check_proof_inner_spec hchk s hinv h64 a c F pf hF hpf
+  have h := check_proof_inner_spec hchk htr s hinv h64 a c F pf hF hpf
   rw [hrun] at h
   simp only [WP.dspec_ok, WP.uncurry'_pair] at h
   obtain ⟨hT, hC, hR⟩ := h trivial
@@ -60,7 +62,7 @@ theorem check_proof_correct
     (hrun : generated.part0.Store.check_proof_inner s a c = ok (core.result.Result.Ok Verdict.Correct, s')) :
     eo_satisfiability (argListAssumes F) false :=
   check_proof_correct_of_spec (fun n => (specs n).eo__24eo_5fchecker_5fis_5frefutation)
-    s hinv h64 a c F pf hF hpf s' hrun
+    (fun n => (specs n).eo__24eo_5ftranslatable_5fproof) s hinv h64 a c F pf hF hpf s' hrun
 
 /-- `Platform64` on a 64-bit platform: `Usize.max` is `2 ^ 64 - 1`. -/
 theorem platform64_of_numBits (h : System.Platform.numBits = 64) : Platform64 := by

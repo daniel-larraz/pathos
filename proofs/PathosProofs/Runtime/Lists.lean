@@ -270,8 +270,8 @@ theorem list_parts_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s
         exact ⟨hinv1, hg1, ys, xr, hxl, hend, hv true⟩
 
 /-- The walk down a list of `f` to where its applications of `f` end,
-from `lh` on, without keeping the elements (`list_end`, which `eo::cons`
-uses). -/
+from `lh` on, without keeping the elements (`list_end`, which
+`list_nil_of` uses). -/
 theorem list_end_loop_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) {fh : Term}
     {xf : Eo.Term} (hf : s.Rep fh xf) :
     ∀ (lh : Term) (count : Std.Usize) (more : Bool) (xl : Eo.Term),
@@ -337,20 +337,23 @@ theorem list_end_loop_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) {fh : T
       simp only [WP.dspec_ok]
       exact ⟨[], xl, hl, rfl, by simp_all, by simp_all⟩
 
-/-- Whether a handle stands for a list of `f`: where the walk down its
-applications of `f` ends, and whether that is a nil of `f`
-(`is_list_of`, which `eo::cons` uses). -/
-theorem is_list_of_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.Inv)
+/-- The nil a handle ends in, if it stands for a list of `f`: where the walk
+down its applications of `f` ends, if that is a nil of `f` (`list_nil_of`,
+which `eo::cons` and `eo::list_concat` use). -/
+theorem list_nil_of_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s.Inv)
     (h64 : Platform64) (hrem : s.remaining ≤ n) {fh lh : Term} {xf xl : Eo.Term}
     (hf : s.Rep fh xf) (hl : s.Rep lh xl) :
-    generated.part0.Store.is_list_of s fh false lh ⦃ r s' =>
+    generated.part0.Store.list_nil_of s fh false lh ⦃ r s' =>
       s'.Inv ∧ s.Grows s' ∧
       match r with
-      | core.result.Result.Ok b =>
+      | core.result.Result.Ok (some e) =>
         ∃ ys xr, xl = eoList xf xr ys ∧ (∀ a b, xr ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) ∧
-          (b = true ↔ Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true)
+          s'.Rep e xr ∧ Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true
+      | core.result.Result.Ok none =>
+        ∃ ys xr, xl = eoList xf xr ys ∧ (∀ a b, xr ≠ Eo.Term.Apply (Eo.Term.Apply xf a) b) ∧
+          Eo.__eo_is_list_nil xf xr ≠ Eo.Term.Boolean true
       | core.result.Result.Err _ => True ⦄div := by
-  unfold generated.part0.Store.is_list_of
+  unfold generated.part0.Store.list_nil_of
   unfold generated.part0.Store.list_end
   have hsz : (0#usize : Std.Usize).val + lh.val < s.nodes.length + 1 := by
     have := hl.lt; simp only [alloc.vec.Vec.length] at this ⊢; simp; omega
@@ -374,12 +377,12 @@ theorem is_list_of_spec (n : Nat) (hnil : IsListNilSpec n) (s : Store) (hinv : s
       simp only [Std.bind_ok] at hr2 ⊢
       rcases Store.boolean_value_term hr2 with ⟨hv, hb⟩ | ⟨hv, hb⟩ | ⟨hv, hb⟩
       · simp only [hb, Std.bind_ok, ite_true, WP.dspec_ok, WP.uncurry'_pair]
-        exact ⟨hinv1, hg1, ys, xr, hxl, hend, by simp [hv]⟩
+        exact ⟨hinv1, hg1, ys, xr, hxl, hend, Represents.grows hrest hg1, hv⟩
       · simp only [hb, Std.bind_ok, Bool.false_eq_true, ite_false, WP.dspec_ok,
           WP.uncurry'_pair]
         exact ⟨hinv1, hg1, ys, xr, hxl, hend, by simp [hv]⟩
       · simp only [hb, Std.bind_ok, WP.dspec_ok, WP.uncurry'_pair]
-        exact ⟨hinv1, hg1, ys, xr, hxl, hend, by simp [hv true]⟩
+        exact ⟨hinv1, hg1, ys, xr, hxl, hend, hv true⟩
 
 /-- One node of a list of `f`, built again: `(f e) tail`. -/
 theorem list_cons_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) {fh eh th : Term}
@@ -589,40 +592,6 @@ theorem Store.any_stuck_three {s : Store} {args : Slice Term} {a b c : Term} {x 
   cases decide (x = Eo.Term.Stuck) <;> cases decide (y = Eo.Term.Stuck) <;>
     cases decide (z = Eo.Term.Stuck) <;> simp
 
-/-- `append_terms`: the vector with the slice after it. -/
-theorem append_terms_loop_spec (src : Slice Term) :
-    ∀ (dst : alloc.vec.Vec Term) (i : Std.Usize), i.val ≤ src.length →
-      dst.val.length + (src.length - i.val) < Usize.max →
-      append_terms_loop dst src i ⦃ r => r.val = dst.val ++ src.val.drop i.val ⦄div := by
-  apply append_terms_loop.fixpoint_induct src
-    (motive := fun loop => ∀ (dst : alloc.vec.Vec Term) (i : Std.Usize), i.val ≤ src.length →
-      dst.val.length + (src.length - i.val) < Usize.max →
-      loop dst i ⦃ r => r.val = dst.val ++ src.val.drop i.val ⦄div)
-  · prove_adm
-  · intro loop ih dst i hi hcap
-    simp only
-    split
-    · rename_i hlt
-      have hlt' : i.val < src.length := by scalar_tac
-      step as ⟨t, ht⟩
-      have hcap1 : dst.val.length < Usize.max := by omega
-      step with alloc.vec.Vec.push_spec dst t hcap1 as ⟨dst1, hdst1⟩
-      step as ⟨i2, hi2⟩
-      have hi2v : i2.val = i.val + 1 := by scalar_tac
-      apply WP.dspec_mono (ih dst1 i2 (by scalar_tac) (by
-        rw [hdst1, hi2v]; simp only [List.length_append, List.length_singleton]
-        simp only [Slice.length] at hlt' hcap ⊢; omega))
-      intro r hr
-      have hlt'' : i.val < src.val.length := by simpa [Slice.length] using hlt'
-      have hd : src.val.drop i.val = src.val[i.val] :: src.val.drop (i.val + 1) :=
-        List.drop_eq_getElem_cons hlt''
-      rw [hr, hdst1, hi2v, List.append_assoc, hd, ht]
-      simp []
-    · rename_i hge
-      simp only [WP.dspec_ok]
-      have : src.val.drop i.val = [] := List.drop_eq_nil_of_le (by scalar_tac)
-      simp [this]
-
 /-- The elements of a list that a handle stands for are not stuck. -/
 theorem eoList_valid_elems {xf xr : Eo.Term} :
     ∀ ys, TermValid (eoList xf xr ys) → ∀ y ∈ ys, y ≠ Eo.Term.Stuck := by
@@ -699,29 +668,26 @@ theorem Store.builtin_spec_cons (n : Nat) (hnil : IsListNilSpec n) (s : Store)
     unfold generated.part0.Store.list_cons_op
     rw [is_left_assoc_false s ha hleft]
     simp only [Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch]
-    step with is_list_of_spec n hnil s hinv h64 hrem ha hc as ⟨r, s1, hinv1, hg1, hr⟩
-    have hva : TermValid xa := Store.Rep.valid' hinv hc
+    step with list_nil_of_spec n hnil s hinv h64 hrem ha hc as ⟨r, s1, hinv1, hg1, hr⟩
     cases r with
     | Err e =>
       simp [core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
         core.convert.FromSame.from]
       exact ⟨hinv1, hg1⟩
-    | Ok bl =>
-      obtain ⟨ys, xr, hxl, hend, hiff⟩ := hr
-      have hcons := eo_cons_eoList (xe := xe) ys hxf (by rw [← hxl]; exact hxa) hend
-      rw [← hxl] at hcons
+    | Ok o =>
       simp only [Std.bind_ok]
-      cases bl with
-      | false =>
-        simp only [Bool.false_eq_true, ite_false, Store.stuck_eq, Std.bind_ok, WP.dspec_ok,
-          WP.uncurry'_pair]
+      cases o with
+      | none =>
+        obtain ⟨ys, xr, hxl, hend, hn⟩ := hr
+        have hcons := eo_cons_eoList (xe := xe) ys hxf (by rw [← hxl]; exact hxa) hend
+        rw [← hxl] at hcons
+        simp only [Store.stuck_eq, Std.bind_ok, WP.dspec_ok, WP.uncurry'_pair]
         refine ⟨hinv1, hg1, ?_⟩
-        have hn : ¬ Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true := fun h => by
-          simpa using hiff.mpr h
         rw [hcons]; simp only [hn, ↓reduceIte]; exact hinv1.rep_stuck
-      | true =>
-        simp only [ite_true]
-        have hn : Eo.__eo_is_list_nil xf xr = Eo.Term.Boolean true := hiff.mp rfl
+      | some e =>
+        obtain ⟨ys, xr, hxl, hend, _, hn⟩ := hr
+        have hcons := eo_cons_eoList (xe := xe) ys hxf (by rw [← hxl]; exact hxa) hend
+        rw [← hxl] at hcons
         apply WP.dspec_mono (list_cons_spec s1 hinv1 h64 (Represents.grows ha hg1)
           (Represents.grows hb hg1) (Represents.grows hc hg1) hxf hne hxa)
         rintro ⟨r2, s2⟩ ⟨hinv2, hg2, hr2⟩

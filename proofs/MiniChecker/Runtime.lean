@@ -2258,7 +2258,7 @@ inductive TermData where
 | Node : schema.Constructor → alloc.vec.Vec Term → TermData
 
 /-- [pathos_compiled_checker::Store]
-    Source: 'src/lib.rs', lines 202:0-226:1
+    Source: 'src/lib.rs', lines 188:0-212:1
     Visibility: public -/
 structure Store where
   nodes : alloc.vec.Vec TermData
@@ -2271,7 +2271,7 @@ structure Store where
   state_jumps : alloc.vec.Vec (Std.U32 × Term)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::place]: loop 0:
-    Source: 'src/lib.rs', lines 370:8-372:9 -/
+    Source: 'src/lib.rs', lines 356:8-358:9 -/
 @[rust_loop]
 def Store.place_loop
   (v : alloc.vec.Vec Std.U32) (mask : Std.Usize) (i : Std.Usize) :
@@ -2288,7 +2288,7 @@ def Store.place_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::place]:
-    Source: 'src/lib.rs', lines 367:4-374:5 -/
+    Source: 'src/lib.rs', lines 353:4-360:5 -/
 def Store.place (self : Store) (t : Term) (hash : Std.U32) : Result Store := do
   let i := alloc.vec.Vec.len self.slots
   let mask ← i - 1#usize
@@ -2303,7 +2303,7 @@ def Store.place (self : Store) (t : Term) (hash : Std.U32) : Result Store := do
   ok { self with slots := v }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::grow]: loop 0:
-    Source: 'src/lib.rs', lines 379:8-382:9 -/
+    Source: 'src/lib.rs', lines 365:8-368:9 -/
 @[rust_loop]
 def Store.grow_loop
   (self : Store) (t : Std.Usize) :
@@ -2327,7 +2327,7 @@ def Store.grow_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::grow]:
-    Source: 'src/lib.rs', lines 376:4-383:5 -/
+    Source: 'src/lib.rs', lines 362:4-369:5 -/
 def Store.grow (self : Store) : Result Store := do
   let i := alloc.vec.Vec.len self.slots
   let i1 ← i * 2#usize
@@ -2464,7 +2464,7 @@ impl_def lit.Lit.Insts.CoreCmpPartialEqLit : core.cmp.PartialEq lit.Lit lit.Lit
 }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::same_terms]: loop 0:
-    Source: 'src/lib.rs', lines 336:8-341:9 -/
+    Source: 'src/lib.rs', lines 322:8-327:9 -/
 @[rust_loop]
 def Store.same_terms_loop
   (a : Slice Term) (b : Slice Term) (same : Bool) (i : Std.Usize) :
@@ -2484,7 +2484,7 @@ def Store.same_terms_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::same_terms]:
-    Source: 'src/lib.rs', lines 330:4-343:5 -/
+    Source: 'src/lib.rs', lines 316:4-329:5 -/
 def Store.same_terms (a : Slice Term) (b : Slice Term) : Result Bool := do
   let i := Slice.len a
   let i1 := Slice.len b
@@ -2493,7 +2493,7 @@ def Store.same_terms (a : Slice Term) (b : Slice Term) : Result Bool := do
   else Store.same_terms_loop a b true 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::same_data]:
-    Source: 'src/lib.rs', lines 302:4-329:5 -/
+    Source: 'src/lib.rs', lines 288:4-315:5 -/
 def Store.same_data (a : TermData) (b : TermData) : Result Bool := do
   match a with
   | TermData.Stuck =>
@@ -2559,7 +2559,7 @@ def Store.same_data (a : TermData) (b : TermData) : Result Bool := do
       else ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::find]: loop 0:
-    Source: 'src/lib.rs', lines 350:8-363:9 -/
+    Source: 'src/lib.rs', lines 336:8-349:9 -/
 @[rust_loop]
 def Store.find_loop
   (v : alloc.vec.Vec TermData) (v1 : alloc.vec.Vec Std.U32)
@@ -2599,7 +2599,7 @@ def Store.find_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::find]:
-    Source: 'src/lib.rs', lines 345:4-365:5 -/
+    Source: 'src/lib.rs', lines 331:4-351:5 -/
 def Store.find
   (self : Store) (data : TermData) (hash : Std.U32) :
   Result (Option Term)
@@ -2685,7 +2685,7 @@ def lit.Lit.hash_code (self : lit.Lit) : Result Std.U64 := do
     lit.Lit.hash_code_loop codes h 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::data_hash]: loop 0:
-    Source: 'src/lib.rs', lines 292:16-295:17 -/
+    Source: 'src/lib.rs', lines 278:16-281:17 -/
 @[rust_loop]
 def Store.data_hash_loop
   (fields : alloc.vec.Vec Term) (h : Std.U64) (i : Std.Usize) :
@@ -2704,7 +2704,7 @@ def Store.data_hash_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::data_hash]:
-    Source: 'src/lib.rs', lines 282:4-300:5 -/
+    Source: 'src/lib.rs', lines 268:4-286:5 -/
 def Store.data_hash (data : TermData) : Result Std.U32 := do
   match data with
   | TermData.Stuck => table.fold 0#u64
@@ -2735,7 +2735,7 @@ def Store.data_hash (data : TermData) : Result Std.U32 := do
     table.fold h1
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::intern]:
-    Source: 'src/lib.rs', lines 257:4-280:5 -/
+    Source: 'src/lib.rs', lines 243:4-266:5 -/
 def Store.intern
   (self : Store) (data : TermData) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -2768,7 +2768,7 @@ def Store.intern
   | some t => ok (core.result.Result.Ok t, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::view]:
-    Source: 'src/lib.rs', lines 252:4-256:5
+    Source: 'src/lib.rs', lines 238:4-242:5
     Visibility: public -/
 def Store.view
   (self : Store) (t : Term) :
@@ -2794,7 +2794,7 @@ def Term.Insts.CoreCloneClone : core.clone.Clone Term := {
 }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::destruct_user]:
-    Source: 'src/lib.rs', lines 646:4-658:5 -/
+    Source: 'src/lib.rs', lines 621:4-633:5 -/
 def Store.destruct_user
   (self : Store) (c : schema.Constructor) (t : Term) :
   Result ((core.result.Result (Option (alloc.vec.Vec Term)) CheckError) ×
@@ -2899,7 +2899,7 @@ def Embedding.Insts.CoreCmpPartialEqEmbedding.eq
   ok (self1 = other1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::destruct_literal]:
-    Source: 'src/lib.rs', lines 624:4-644:5 -/
+    Source: 'src/lib.rs', lines 599:4-619:5 -/
 def Store.destruct_literal
   (e : Embedding) (literal : lit.Lit) : Result Hit := do
   let which ←
@@ -2962,7 +2962,7 @@ def Store.destruct_literal
   else ok (Hit.Done none)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::raw]:
-    Source: 'src/lib.rs', lines 450:4-452:5
+    Source: 'src/lib.rs', lines 436:4-438:5
     Visibility: public -/
 def Store.raw
   (self : Store) (literal : lit.Lit) :
@@ -2971,7 +2971,7 @@ def Store.raw
   Store.intern self (TermData.Native literal)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::destruct]:
-    Source: 'src/lib.rs', lines 591:4-622:5
+    Source: 'src/lib.rs', lines 566:4-597:5
     Visibility: public -/
 def Store.destruct
   (self : Store) (c : schema.Constructor) (t : Term) :
@@ -3673,19 +3673,19 @@ def Store.destruct
       ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::stuck]:
-    Source: 'src/lib.rs', lines 249:4-251:5
+    Source: 'src/lib.rs', lines 235:4-237:5
     Visibility: public -/
 def Store.stuck (self : Store) : Result Term := do
   ok 0#u32
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::leave]:
-    Source: 'src/lib.rs', lines 956:4-958:5 -/
+    Source: 'src/lib.rs', lines 931:4-933:5 -/
 def Store.leave (self : Store) : Result Store := do
   let i ← self.depth - 1#u32
   ok { self with depth := i }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::enter]:
-    Source: 'src/lib.rs', lines 941:4-948:5 -/
+    Source: 'src/lib.rs', lines 916:4-923:5 -/
 def Store.enter
   (self : Store) : Result ((core.result.Result Unit CheckError) × Store) := do
   if self.depth >= self.limits.depth
@@ -3699,7 +3699,7 @@ def Store.enter
       ok (core.result.Result.Ok (), { self with calls := i1, depth := i })
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::stuck_or_foreign]:
-    Source: 'src/lib.rs', lines 1127:4-1133:5 -/
+    Source: 'src/lib.rs', lines 1102:4-1108:5 -/
 def Store.stuck_or_foreign (self : Store) (t : Term) : Result Bool := do
   let r ← Store.view self t
   match r with
@@ -3714,7 +3714,7 @@ def Store.stuck_or_foreign (self : Store) (t : Term) : Result Bool := do
   | core.result.Result.Err _ => ok true
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::any_stuck]: loop 0:
-    Source: 'src/lib.rs', lines 1118:8-1123:9 -/
+    Source: 'src/lib.rs', lines 1093:8-1098:9 -/
 @[rust_loop]
 def Store.any_stuck_loop
   (self : Store) (args : Slice Term) (any : Bool) (i : Std.Usize) :
@@ -3734,13 +3734,13 @@ def Store.any_stuck_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::any_stuck]:
-    Source: 'src/lib.rs', lines 1115:4-1125:5 -/
+    Source: 'src/lib.rs', lines 1090:4-1100:5 -/
 @[reducible]
 def Store.any_stuck (self : Store) (args : Slice Term) : Result Bool := do
   Store.any_stuck_loop self args false 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::check_handles]: loop 0:
-    Source: 'src/lib.rs', lines 1108:8-1113:5 -/
+    Source: 'src/lib.rs', lines 1083:8-1088:5 -/
 @[rust_loop]
 def Store.check_handles_loop
   (self : Store) (args : Slice Term) (i : Std.Usize) :
@@ -3763,7 +3763,7 @@ def Store.check_handles_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::check_handles]:
-    Source: 'src/lib.rs', lines 1106:4-1113:5 -/
+    Source: 'src/lib.rs', lines 1081:4-1088:5 -/
 @[reducible]
 def Store.check_handles
   (self : Store) (args : Slice Term) :
@@ -3782,7 +3782,7 @@ axiom num.Integer.to_u32 : num.Integer → Result Std.U32
 axiom num.Integer.fits_u32 : num.Integer → Result Bool
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::raw_int]:
-    Source: 'src/lib.rs', lines 819:4-824:5 -/
+    Source: 'src/lib.rs', lines 794:4-799:5 -/
 def Store.raw_int
   (self : Store) (t : Term) :
   Result (core.result.Result num.Integer CheckError)
@@ -3819,7 +3819,7 @@ def Store.raw_int
       num.Integer (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literal]:
-    Source: 'src/lib.rs', lines 441:4-449:5
+    Source: 'src/lib.rs', lines 427:4-435:5
     Visibility: public -/
 def Store.literal
   (self : Store) (literal : lit.Lit) :
@@ -3837,7 +3837,7 @@ def Store.literal
   Store.intern self (TermData.Literal literal1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct_binary]:
-    Source: 'src/lib.rs', lines 583:4-590:5 -/
+    Source: 'src/lib.rs', lines 558:4-565:5 -/
 def Store.construct_binary
   (self : Store) (w : Term) (v : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -3869,7 +3869,7 @@ def Store.construct_binary
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct_literal]:
-    Source: 'src/lib.rs', lines 560:4-581:5 -/
+    Source: 'src/lib.rs', lines 535:4-556:5 -/
 def Store.construct_literal
   (self : Store) (e : Embedding) (v : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -3932,7 +3932,7 @@ def Store.construct_literal
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_stuck]:
-    Source: 'src/lib.rs', lines 459:4-461:5
+    Source: 'src/lib.rs', lines 445:4-447:5
     Visibility: public -/
 def Store.is_stuck
   (self : Store) (t : Term) : Result (core.result.Result Bool CheckError) := do
@@ -3952,7 +3952,7 @@ def Store.is_stuck
       Bool (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::apply]:
-    Source: 'src/lib.rs', lines 477:4-482:5
+    Source: 'src/lib.rs', lines 463:4-468:5
     Visibility: public -/
 def Store.apply
   (self : Store) (f : Term) (a : Term) :
@@ -3988,7 +3988,7 @@ def Store.apply
 mutual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct]:
-    Source: 'src/lib.rs', lines 518:4-547:5
+    Source: 'src/lib.rs', lines 493:4-522:5
     Visibility: public -/
 def Store.construct
   (self : Store) (c : schema.Constructor) (args : Slice Term) :
@@ -4314,7 +4314,7 @@ def Store.construct
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct_user]:
-    Source: 'src/lib.rs', lines 549:4-558:5 -/
+    Source: 'src/lib.rs', lines 524:4-533:5 -/
 def Store.construct_user
   (self : Store) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -4440,7 +4440,7 @@ inductive kind.EvalOp where
 | DtSelectors : kind.EvalOp
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_variable]:
-    Source: 'src/lib.rs', lines 509:4-517:5 -/
+    Source: 'src/lib.rs', lines 484:4-492:5 -/
 def Store.is_variable
   (self : Store) (t : Term) : Result (core.result.Result Bool CheckError) := do
   let r ← Store.view self t
@@ -4480,7 +4480,7 @@ def kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq
   ok (self1 = other1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::recognizes]:
-    Source: 'src/lib.rs', lines 1142:4-1157:5 -/
+    Source: 'src/lib.rs', lines 1117:4-1132:5 -/
 def Store.recognizes
   (self : Store) (op : kind.EvalOp) (x : Term) :
   Result (core.result.Result Bool CheckError)
@@ -7629,7 +7629,7 @@ def lit.Lit.concat_past_limit (args : Slice lit.Lit) : Result Bool := do
     lit.Lit.concat_past_limit_loop args ka 0#u64 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literal_of]:
-    Source: 'src/lib.rs', lines 1135:4-1140:5 -/
+    Source: 'src/lib.rs', lines 1110:4-1115:5 -/
 def Store.literal_of (self : Store) (t : Term) : Result (Option lit.Lit) := do
   let r ← Store.view self t
   match r with
@@ -7646,7 +7646,7 @@ def Store.literal_of (self : Store) (t : Term) : Result (Option lit.Lit) := do
   | core.result.Result.Err _ => ok none
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literals]: loop 0:
-    Source: 'src/lib.rs', lines 1163:8-1169:9 -/
+    Source: 'src/lib.rs', lines 1138:8-1144:9 -/
 @[rust_loop]
 def Store.literals_loop
   (self : Store) (args : Slice Term) (lits : alloc.vec.Vec lit.Lit)
@@ -7671,7 +7671,7 @@ def Store.literals_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literals]:
-    Source: 'src/lib.rs', lines 1159:4-1171:5 -/
+    Source: 'src/lib.rs', lines 1134:4-1146:5 -/
 def Store.literals
   (self : Store) (args : Slice Term) :
   Result (Option (alloc.vec.Vec lit.Lit))
@@ -7684,7 +7684,7 @@ def Store.literals
   else ok none
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::builtin_literal]:
-    Source: 'src/lib.rs', lines 1082:4-1104:5 -/
+    Source: 'src/lib.rs', lines 1057:4-1079:5 -/
 def Store.builtin_literal
   (self : Store) (op : kind.EvalOp) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -7753,7 +7753,7 @@ def Store.builtin_literal
         | some literal => Store.literal self literal
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::name_of]:
-    Source: 'src/lib.rs', lines 1072:4-1080:5 -/
+    Source: 'src/lib.rs', lines 1047:4-1055:5 -/
 def Store.name_of
   (self : Store) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -7848,7 +7848,7 @@ def table.PairStack.new : Result table.PairStack := do
   ok { items := (alloc.vec.Vec.new (Term × Term)), len := 0#usize }
 
 /-- [pathos_compiled_checker::code_points_cmp]: loop 0:
-    Source: 'src/lib.rs', lines 1227:4-1237:5 -/
+    Source: 'src/lib.rs', lines 1202:4-1212:5 -/
 @[rust_loop]
 def code_points_cmp_loop
   (a : Slice Std.U32) (b : Slice Std.U32) (order : Ordering) (i : Std.Usize)
@@ -7885,20 +7885,20 @@ def code_points_cmp_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::code_points_cmp]:
-    Source: 'src/lib.rs', lines 1222:0-1239:1 -/
+    Source: 'src/lib.rs', lines 1197:0-1214:1 -/
 @[reducible]
 def code_points_cmp
   (a : Slice Std.U32) (b : Slice Std.U32) : Result Ordering := do
   code_points_cmp_loop a b Ordering.eq 0#usize true
 
 /-- [pathos_compiled_checker::integer_cmp]:
-    Source: 'src/lib.rs', lines 1217:0-1219:1 -/
+    Source: 'src/lib.rs', lines 1192:0-1194:1 -/
 def integer_cmp (a : num.Integer) (b : num.Integer) : Result Ordering := do
   let o ← num.Integer.Insts.CoreCmpPartialOrdInteger.partial_cmp a b
   ok (core.option.Option.unwrap_or o Ordering.eq)
 
 /-- [pathos_compiled_checker::literal_cmp]:
-    Source: 'src/lib.rs', lines 1177:0-1214:1 -/
+    Source: 'src/lib.rs', lines 1152:0-1189:1 -/
 def literal_cmp
   (a : lit.Lit) (b : lit.Lit) :
   Result (core.result.Result Ordering CheckError)
@@ -8155,7 +8155,7 @@ def schema.Constructor.order_key
   | schema.Constructor.eo_not => ok (0#usize, 5#usize)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::order_key]:
-    Source: 'src/lib.rs', lines 838:4-855:5 -/
+    Source: 'src/lib.rs', lines 813:4-830:5 -/
 def Store.order_key
   (d : TermData) :
   Result (core.result.Result (Std.Usize × Std.Usize) CheckError)
@@ -8200,7 +8200,7 @@ def Store.order_key
     ok (core.result.Result.Ok p)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare_step]: loop 0:
-    Source: 'src/lib.rs', lines 930:20-933:21 -/
+    Source: 'src/lib.rs', lines 905:20-908:21 -/
 @[rust_loop]
 def Store.compare_step_loop
   (todo : table.PairStack) (xs : alloc.vec.Vec Term) (ys : alloc.vec.Vec Term)
@@ -8220,7 +8220,7 @@ def Store.compare_step_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare_step]:
-    Source: 'src/lib.rs', lines 881:4-940:5 -/
+    Source: 'src/lib.rs', lines 856:4-915:5 -/
 def Store.compare_step
   (self : Store) (a : Term) (b : Term) (todo : table.PairStack) :
   Result ((core.result.Result Ordering CheckError) × table.PairStack)
@@ -8389,7 +8389,7 @@ def Store.compare_step
       ok (r1, todo)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare]: loop 0:
-    Source: 'src/lib.rs', lines 865:8-878:5
+    Source: 'src/lib.rs', lines 840:8-853:5
     Visibility: public -/
 @[rust_loop]
 def Store.compare_loop
@@ -8418,7 +8418,7 @@ def Store.compare_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare]:
-    Source: 'src/lib.rs', lines 858:4-878:5
+    Source: 'src/lib.rs', lines 833:4-853:5
     Visibility: public -/
 def Store.compare
   (self : Store) (a : Term) (b : Term) :
@@ -8429,7 +8429,7 @@ def Store.compare
   Store.compare_loop self todo1 Ordering.eq true
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::boolean]:
-    Source: 'src/lib.rs', lines 453:4-455:5
+    Source: 'src/lib.rs', lines 439:4-441:5
     Visibility: public -/
 def Store.boolean
   (self : Store) (b : Bool) :
@@ -8500,7 +8500,7 @@ def kind.EvalOp.is_list_op (self : kind.EvalOp) : Result Bool := do
   | kind.EvalOp.DtSelectors => ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::builtin_strict]:
-    Source: 'src/lib.rs', lines 1051:4-1070:5 -/
+    Source: 'src/lib.rs', lines 1026:4-1045:5 -/
 def Store.builtin_strict
   (self : Store) (op : kind.EvalOp) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8862,7 +8862,7 @@ def kind.EvalOp.is_nary (self : kind.EvalOp) : Result Bool := do
   | kind.EvalOp.DtSelectors => ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::takes]:
-    Source: 'src/lib.rs', lines 1011:4-1049:5 -/
+    Source: 'src/lib.rs', lines 986:4-1024:5 -/
 def Store.takes (op : kind.EvalOp) (count : Std.Usize) : Result Bool := do
   let arity ←
     match op with
@@ -8928,7 +8928,7 @@ def Store.takes (op : kind.EvalOp) (count : Std.Usize) : Result Bool := do
   else ok (count = arity)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::boolean_value]:
-    Source: 'src/lib.rs', lines 462:4-469:5
+    Source: 'src/lib.rs', lines 448:4-455:5
     Visibility: public -/
 def Store.boolean_value
   (self : Store) (t : Term) (native : Bool) :
@@ -8976,7 +8976,7 @@ def Store.boolean_value
       (Option Bool) (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::builtin_core]:
-    Source: 'src/lib.rs', lines 965:4-1009:5 -/
+    Source: 'src/lib.rs', lines 940:4-984:5 -/
 def Store.builtin_core
   (self : Store) (op : kind.EvalOp) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9637,7 +9637,7 @@ def native.Store.native_to_real
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::raw_rat]:
-    Source: 'src/lib.rs', lines 825:4-830:5 -/
+    Source: 'src/lib.rs', lines 800:4-805:5 -/
 def Store.raw_rat
   (self : Store) (t : Term) :
   Result (core.result.Result num.Rational CheckError)
@@ -11599,7 +11599,7 @@ def native.Store.native_op
       native.Store.native_string_prefix_eq self x t
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_program]: loop 0:
-    Source: 'src/lib.rs', lines 1:0-440:5 -/
+    Source: 'src/lib.rs', lines 1:0-426:5 -/
 @[rust_loop]
 def Store.cache_program_loop
   (self : Store) (program : cache.ProgramId) (args : Slice Term)
@@ -11636,7 +11636,7 @@ def Store.cache_program_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_program]:
-    Source: 'src/lib.rs', lines 426:4-440:5 -/
+    Source: 'src/lib.rs', lines 412:4-426:5 -/
 @[reducible]
 def Store.cache_program
   (self : Store) (program : cache.ProgramId) (args : Slice Term)
@@ -11646,7 +11646,7 @@ def Store.cache_program
   Store.cache_program_loop self program args result 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cached_program]: loop 0:
-    Source: 'src/lib.rs', lines 420:8-425:5 -/
+    Source: 'src/lib.rs', lines 406:8-411:5 -/
 @[rust_loop]
 def Store.cached_program_loop
   (self : Store) (program : cache.ProgramId) (args : Slice Term)
@@ -11674,7 +11674,7 @@ def Store.cached_program_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cached_program]:
-    Source: 'src/lib.rs', lines 414:4-425:5 -/
+    Source: 'src/lib.rs', lines 400:4-411:5 -/
 @[reducible]
 def Store.cached_program
   (self : Store) (program : cache.ProgramId) (args : Slice Term) :
@@ -11767,7 +11767,7 @@ def native.Store.native_pattern_succ
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::tick]:
-    Source: 'src/lib.rs', lines 949:4-955:5 -/
+    Source: 'src/lib.rs', lines 924:4-930:5 -/
 def Store.tick
   (self : Store) : Result ((core.result.Result Unit CheckError) × Store) := do
   if self.calls >= self.limits.calls
@@ -11777,7 +11777,7 @@ def Store.tick
     ok (core.result.Result.Ok (), { self with calls := i })
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::unapply]:
-    Source: 'src/lib.rs', lines 483:4-488:5
+    Source: 'src/lib.rs', lines 469:4-474:5
     Visibility: public -/
 def Store.unapply
   (self : Store) (t : Term) :
@@ -11799,7 +11799,7 @@ def Store.unapply
       (Option (Term × Term)) (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_node]:
-    Source: 'src/lib.rs', lines 491:4-496:5 -/
+    Source: 'src/lib.rs', lines 477:4-482:5 -/
 def Store.is_node
   (self : Store) (t : Term) (c : Option schema.Constructor) :
   Result (core.result.Result Bool CheckError)
@@ -11826,7 +11826,7 @@ def Store.is_node
       Bool (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_type]:
-    Source: 'src/lib.rs', lines 403:4-413:5 -/
+    Source: 'src/lib.rs', lines 389:4-399:5 -/
 def Store.cache_type
   (self : Store) (which : cache.TypeCacheKind) (term : Term) (result : Term) :
   Result ((core.result.Result Unit CheckError) × Store)
@@ -11853,7 +11853,7 @@ def Store.cache_type
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cached_type]:
-    Source: 'src/lib.rs', lines 395:4-402:5 -/
+    Source: 'src/lib.rs', lines 381:4-388:5 -/
 def Store.cached_type
   (self : Store) (which : cache.TypeCacheKind) (term : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11871,7 +11871,7 @@ def Store.cached_type
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_jump]:
-    Source: 'src/lib.rs', lines 736:4-744:5 -/
+    Source: 'src/lib.rs', lines 711:4-719:5 -/
 def Store.state_jump
   (self : Store) (t : Term) : Result (Option (Std.U32 × Term)) := do
   let i ← lift (UScalar.cast .Usize t)
@@ -11887,7 +11887,7 @@ def Store.state_jump
   else ok none
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_jump_depth]:
-    Source: 'src/lib.rs', lines 746:4-751:5 -/
+    Source: 'src/lib.rs', lines 721:4-726:5 -/
 def Store.state_jump_depth (self : Store) (t : Term) : Result Std.U32 := do
   let o ← Store.state_jump self t
   match o with
@@ -11896,7 +11896,7 @@ def Store.state_jump_depth (self : Store) (t : Term) : Result Std.U32 := do
               ok d
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_tail]:
-    Source: 'src/lib.rs', lines 727:4-734:5 -/
+    Source: 'src/lib.rs', lines 702:4-709:5 -/
 def Store.state_tail
   (self : Store) (cons : schema.Constructor) (t : Term) :
   Result (core.result.Result (Option Term) CheckError)
@@ -11930,7 +11930,7 @@ def Store.state_tail
       (Option Term) (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_ancestor]: loop 0:
-    Source: 'src/lib.rs', lines 1:0-818:5 -/
+    Source: 'src/lib.rs', lines 1:0-793:5 -/
 @[rust_loop]
 def Store.state_ancestor_loop
   (x : Term) (self : Store) (cons : schema.Constructor) (target : Std.U32) :
@@ -11961,7 +11961,7 @@ def Store.state_ancestor_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_ancestor]:
-    Source: 'src/lib.rs', lines 799:4-818:5 -/
+    Source: 'src/lib.rs', lines 774:4-793:5 -/
 @[reducible]
 def Store.state_ancestor
   (self : Store) (cons : schema.Constructor) (t : Term) (target : Std.U32) :
@@ -11970,7 +11970,7 @@ def Store.state_ancestor
   Store.state_ancestor_loop t self cons target
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::set_state_jump]:
-    Source: 'src/lib.rs', lines 752:4-758:5 -/
+    Source: 'src/lib.rs', lines 727:4-733:5 -/
 def Store.set_state_jump
   (self : Store) (t : Term) (entry : (Std.U32 × Term)) : Result Store := do
   let i ← lift (UScalar.cast .Usize t)
@@ -11990,7 +11990,7 @@ def Store.set_state_jump
   ok { self with state_jumps := v1 }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]: loop 1:
-    Source: 'src/lib.rs', lines 781:8-794:9 -/
+    Source: 'src/lib.rs', lines 756:8-769:9 -/
 @[rust_loop]
 def Store.state_depth_loop0_loop0
   (pending : table.PairStack) (self : Store) (base : Std.U32) :
@@ -12026,7 +12026,7 @@ def Store.state_depth_loop0_loop0
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]: loop 2:
-    Source: 'src/lib.rs', lines 781:8-794:9 -/
+    Source: 'src/lib.rs', lines 756:8-769:9 -/
 @[rust_loop]
 def Store.state_depth_loop0_loop1
   (pending : table.PairStack) (self : Store) (base : Std.U32) :
@@ -12062,7 +12062,7 @@ def Store.state_depth_loop0_loop1
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]: loop 0:
-    Source: 'src/lib.rs', lines 1:0-796:5 -/
+    Source: 'src/lib.rs', lines 1:0-771:5 -/
 @[rust_loop]
 def Store.state_depth_loop0
   (x : Term) (self : Store) (cons : schema.Constructor)
@@ -12095,7 +12095,7 @@ def Store.state_depth_loop0
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]:
-    Source: 'src/lib.rs', lines 762:4-796:5 -/
+    Source: 'src/lib.rs', lines 737:4-771:5 -/
 def Store.state_depth
   (self : Store) (cons : schema.Constructor) (t : Term) :
   Result ((core.result.Result Std.U32 CheckError) × Store)
@@ -12104,7 +12104,7 @@ def Store.state_depth
   Store.state_depth_loop0 t self cons pending
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::charge]:
-    Source: 'src/lib.rs', lines 715:4-725:5 -/
+    Source: 'src/lib.rs', lines 690:4-700:5 -/
 def Store.charge
   (self : Store) (count : Std.U64) :
   Result ((core.result.Result Unit CheckError) × Store)
@@ -12117,7 +12117,7 @@ def Store.charge
   else ok (core.result.Result.Ok (), { self with calls := sum })
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_nth]:
-    Source: 'src/lib.rs', lines 674:4-712:5 -/
+    Source: 'src/lib.rs', lines 649:4-687:5 -/
 def Store.state_nth
   (self : Store) (cons : schema.Constructor) (state : Term) (index : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12407,7 +12407,7 @@ def table.TermCounts.new (n : Std.Usize) : Result table.TermCounts := do
     }
 
 /-- [pathos_compiled_checker::first_occurrences]: loop 0:
-    Source: 'src/lib.rs', lines 1302:4-1308:5 -/
+    Source: 'src/lib.rs', lines 1269:4-1275:5 -/
 @[rust_loop]
 def first_occurrences_loop
   (xs : Slice Term) (seen : table.TermCounts) (out : alloc.vec.Vec Term)
@@ -12434,14 +12434,14 @@ def first_occurrences_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::first_occurrences]:
-    Source: 'src/lib.rs', lines 1298:0-1310:1 -/
+    Source: 'src/lib.rs', lines 1265:0-1277:1 -/
 def first_occurrences (xs : Slice Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
   let seen ← table.TermCounts.new i
   first_occurrences_loop xs seen (alloc.vec.Vec.new Term) 0#usize
 
 /-- [pathos_compiled_checker::without]: loop 0:
-    Source: 'src/lib.rs', lines 1289:4-1294:5 -/
+    Source: 'src/lib.rs', lines 1256:4-1261:5 -/
 @[rust_loop]
 def without_loop
   (xs : Slice Term) (x : Term) (out : alloc.vec.Vec Term) (i : Std.Usize) :
@@ -12462,14 +12462,14 @@ def without_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::without]:
-    Source: 'src/lib.rs', lines 1286:0-1296:1 -/
+    Source: 'src/lib.rs', lines 1253:0-1263:1 -/
 def without (xs : Slice Term) (x : Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
   let out := alloc.vec.Vec.with_capacity Term i
   without_loop xs x out 0#usize
 
 /-- [pathos_compiled_checker::without_first]: loop 0:
-    Source: 'src/lib.rs', lines 1275:4-1282:5 -/
+    Source: 'src/lib.rs', lines 1242:4-1249:5 -/
 @[rust_loop]
 def without_first_loop
   (xs : Slice Term) (x : Term) (out : alloc.vec.Vec Term) (erased : Bool)
@@ -12500,7 +12500,7 @@ def without_first_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::without_first]:
-    Source: 'src/lib.rs', lines 1271:0-1284:1 -/
+    Source: 'src/lib.rs', lines 1238:0-1251:1 -/
 def without_first
   (xs : Slice Term) (x : Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
@@ -12508,7 +12508,7 @@ def without_first
   without_first_loop xs x out false 0#usize
 
 /-- [pathos_compiled_checker::reversed]: loop 0:
-    Source: 'src/lib.rs', lines 1264:4-1267:5 -/
+    Source: 'src/lib.rs', lines 1231:4-1234:5 -/
 @[rust_loop]
 def reversed_loop
   (xs : Slice Term) (out : alloc.vec.Vec Term) (i : Std.Usize) :
@@ -12524,7 +12524,7 @@ def reversed_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::reversed]:
-    Source: 'src/lib.rs', lines 1261:0-1269:1 -/
+    Source: 'src/lib.rs', lines 1228:0-1236:1 -/
 def reversed (xs : Slice Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
   let out := alloc.vec.Vec.with_capacity Term i
@@ -12532,7 +12532,7 @@ def reversed (xs : Slice Term) : Result (alloc.vec.Vec Term) := do
   reversed_loop xs out i1
 
 /-- [pathos_compiled_checker::position]: loop 0:
-    Source: 'src/lib.rs', lines 1252:4-1257:5 -/
+    Source: 'src/lib.rs', lines 1219:4-1224:5 -/
 @[rust_loop]
 def position_loop
   (xs : Slice Term) (x : Term) (found : Option Std.Usize) (i : Std.Usize) :
@@ -12550,13 +12550,13 @@ def position_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::position]:
-    Source: 'src/lib.rs', lines 1249:0-1259:1 -/
+    Source: 'src/lib.rs', lines 1216:0-1226:1 -/
 def position (xs : Slice Term) (x : Term) : Result (Option Std.Usize) := do
   let i := Slice.len xs
   position_loop xs x none i
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::numeral]:
-    Source: 'src/lib.rs', lines 456:4-458:5
+    Source: 'src/lib.rs', lines 442:4-444:5
     Visibility: public -/
 def Store.numeral
   (self : Store) (n : num.Integer) :
@@ -12565,7 +12565,7 @@ def Store.numeral
   Store.literal self (lit.Lit.Numeral n)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::object_index]:
-    Source: 'src/lib.rs', lines 831:4-836:5 -/
+    Source: 'src/lib.rs', lines 806:4-811:5 -/
 def Store.object_index
   (self : Store) (t : Term) :
   Result (core.result.Result (Option Std.U32) CheckError)
@@ -12630,7 +12630,7 @@ def table.TermCounts.count
     self.counts place
 
 /-- [pathos_compiled_checker::multiset]: loop 0:
-    Source: 'src/lib.rs', lines 1315:4-1318:5 -/
+    Source: 'src/lib.rs', lines 1282:4-1285:5 -/
 @[rust_loop]
 def multiset_loop
   (ys : Slice Term) (counts : table.TermCounts) (i : Std.Usize) :
@@ -12647,14 +12647,14 @@ def multiset_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset]:
-    Source: 'src/lib.rs', lines 1312:0-1320:1 -/
+    Source: 'src/lib.rs', lines 1279:0-1287:1 -/
 def multiset (ys : Slice Term) : Result table.TermCounts := do
   let i := Slice.len ys
   let counts ← table.TermCounts.new i
   multiset_loop ys counts 0#usize
 
 /-- [pathos_compiled_checker::multiset_select]: loop 0:
-    Source: 'src/lib.rs', lines 1343:4-1356:5 -/
+    Source: 'src/lib.rs', lines 1310:4-1323:5 -/
 @[rust_loop]
 def multiset_select_loop
   (xs : Slice Term) (paired : Bool) (counts : table.TermCounts)
@@ -12683,7 +12683,7 @@ def multiset_select_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset_select]:
-    Source: 'src/lib.rs', lines 1339:0-1358:1 -/
+    Source: 'src/lib.rs', lines 1306:0-1325:1 -/
 def multiset_select
   (xs : Slice Term) (ys : Slice Term) (paired : Bool) :
   Result (alloc.vec.Vec Term)
@@ -12717,7 +12717,7 @@ def table.TermCounts.all_zero (self : table.TermCounts) : Result Bool := do
   table.TermCounts.all_zero_loop self true 0#usize
 
 /-- [pathos_compiled_checker::multiset_inclusion]: loop 0:
-    Source: 'src/lib.rs', lines 1328:4-1334:5 -/
+    Source: 'src/lib.rs', lines 1295:4-1301:5 -/
 @[rust_loop]
 def multiset_inclusion_loop
   (xs : Slice Term) (counts : table.TermCounts) (foreign : Bool)
@@ -12742,7 +12742,7 @@ def multiset_inclusion_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset_inclusion]:
-    Source: 'src/lib.rs', lines 1324:0-1336:1 -/
+    Source: 'src/lib.rs', lines 1291:0-1303:1 -/
 def multiset_inclusion
   (xs : Slice Term) (ys : Slice Term) : Result (Bool × Bool) := do
   let counts ← multiset ys
@@ -12750,34 +12750,8 @@ def multiset_inclusion
   let b ← table.TermCounts.all_zero counts1
   ok (foreign, b)
 
-/-- [pathos_compiled_checker::append_terms]: loop 0:
-    Source: 'src/lib.rs', lines 1243:4-1246:5 -/
-@[rust_loop]
-def append_terms_loop
-  («to» : alloc.vec.Vec Term) («from» : Slice Term) (i : Std.Usize) :
-  Result (alloc.vec.Vec Term)
-  := do
-  let i1 := Slice.len «from»
-  if i < i1
-  then
-    let t ← Slice.index_usize «from» i
-    let to1 ← alloc.vec.Vec.push «to» t
-    let i2 ← i + 1#usize
-    append_terms_loop to1 «from» i2
-  else ok «to»
-partial_fixpoint
-
-/-- [pathos_compiled_checker::append_terms]:
-    Source: 'src/lib.rs', lines 1241:0-1247:1 -/
-@[reducible]
-def append_terms
-  («to» : alloc.vec.Vec Term) («from» : Slice Term) :
-  Result (alloc.vec.Vec Term)
-  := do
-  append_terms_loop «to» «from» 0#usize
-
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_native_true]:
-    Source: 'src/lib.rs', lines 471:4-476:5 -/
+    Source: 'src/lib.rs', lines 457:4-462:5 -/
 def Store.is_native_true
   (self : Store) (t : Term) : Result (core.result.Result Bool CheckError) := do
   let r ← Store.boolean_value self t true
@@ -12794,37 +12768,6 @@ def Store.is_native_true
     core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual
       Bool (core.convert.FromSame CheckError) residual
 
-/-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::node_fields]:
-    Source: 'src/lib.rs', lines 498:4-507:5 -/
-def Store.node_fields
-  (self : Store) (t : Term) (c : Option schema.Constructor) :
-  Result (core.result.Result (Option (alloc.vec.Vec Term)) CheckError)
-  := do
-  let r ← Store.view self t
-  let cf ← core.result.Result.Insts.CoreOpsTry.branch r
-  match cf with
-  | core.ops.control_flow.ControlFlow.Continue val =>
-    match val with
-    | TermData.Stuck => ok (core.result.Result.Ok none)
-    | TermData.Literal _ => ok (core.result.Result.Ok none)
-    | TermData.Native _ => ok (core.result.Result.Ok none)
-    | TermData.UserOp _ => ok (core.result.Result.Ok none)
-    | TermData.Apply _ _ => ok (core.result.Result.Ok none)
-    | TermData.Node d fs =>
-      match c with
-      | none => ok (core.result.Result.Ok none)
-      | some c1 =>
-        let i ← schema.Constructor.code d
-        let i1 ← schema.Constructor.code c1
-        if i = i1
-        then
-          let v ← alloc.vec.CloneVec.clone Term.Insts.CoreCloneClone fs
-          ok (core.result.Result.Ok (some v))
-        else ok (core.result.Result.Ok none)
-  | core.ops.control_flow.ControlFlow.Break residual =>
-    core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual
-      (Option (alloc.vec.Vec Term)) (core.convert.FromSame CheckError) residual
-
 /-- [pathos_compiled_checker::Verdict]
     Source: 'src/lib.rs', lines 179:0-183:1
     Visibility: public -/
@@ -12833,17 +12776,6 @@ inductive Verdict where
 | Correct : Verdict
 | Incorrect : Verdict
 | Incomplete : Verdict
-
-/-- [pathos_compiled_checker::ArgKind]
-    Source: 'src/lib.rs', lines 190:0-197:1 -/
-@[discriminant isize]
-inductive ArgKind where
-| Term : ArgKind
-| «Type» : ArgKind
-| WfTerm : ArgKind
-| WfElem : ArgKind
-| List : ArgKind
-| Unknown : ArgKind
 
 /-- [pathos_compiled_checker::kind::{impl core::clone::Clone for pathos_compiled_checker::kind::LitKind}::clone]:
     Source: 'src/kind.rs', lines 10:15-10:20
@@ -13701,85 +13633,8 @@ impl_def Verdict.Insts.CoreCmpEq : core.cmp.Eq Verdict := {
     Verdict.Insts.CoreCmpEq
 }
 
-/-- [pathos_compiled_checker::{impl core::clone::Clone for pathos_compiled_checker::ArgKind}::clone]:
-    Source: 'src/lib.rs', lines 188:15-188:20
-    Visibility: public -/
-def ArgKind.Insts.CoreCloneClone.clone (self : ArgKind) : Result ArgKind := do
-  ok self
-
-/-- Trait implementation: [pathos_compiled_checker::{impl core::clone::Clone for pathos_compiled_checker::ArgKind}]
-    Source: 'src/lib.rs', lines 188:15-188:20 -/
-@[reducible]
-def ArgKind.Insts.CoreCloneClone : core.clone.Clone ArgKind := {
-  clone := ArgKind.Insts.CoreCloneClone.clone
-}
-
-/-- Trait implementation: [pathos_compiled_checker::{impl core::marker::Copy for pathos_compiled_checker::ArgKind}]
-    Source: 'src/lib.rs', lines 188:9-188:13 -/
-@[reducible]
-def ArgKind.Insts.CoreMarkerCopy : core.marker.Copy ArgKind := {
-  cloneInst := ArgKind.Insts.CoreCloneClone
-}
-
-/-- [pathos_compiled_checker::{impl core::fmt::Debug for pathos_compiled_checker::ArgKind}::fmt]:
-    Source: 'src/lib.rs', lines 188:22-188:27
-    Visibility: public -/
-def ArgKind.Insts.CoreFmtDebug.fmt
-  (self : ArgKind) (f : core.fmt.Formatter) :
-  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
-  := do
-  match self with
-  | ArgKind.Term => core.fmt.Formatter.write_str f (toStr "Term")
-  | ArgKind.Type => core.fmt.Formatter.write_str f (toStr "Type")
-  | ArgKind.WfTerm => core.fmt.Formatter.write_str f (toStr "WfTerm")
-  | ArgKind.WfElem => core.fmt.Formatter.write_str f (toStr "WfElem")
-  | ArgKind.List => core.fmt.Formatter.write_str f (toStr "List")
-  | ArgKind.Unknown => core.fmt.Formatter.write_str f (toStr "Unknown")
-
-/-- Trait implementation: [pathos_compiled_checker::{impl core::fmt::Debug for pathos_compiled_checker::ArgKind}]
-    Source: 'src/lib.rs', lines 188:22-188:27 -/
-@[reducible]
-def ArgKind.Insts.CoreFmtDebug : core.fmt.Debug ArgKind := {
-  fmt := ArgKind.Insts.CoreFmtDebug.fmt
-}
-
-/-- Trait implementation: [pathos_compiled_checker::{impl core::marker::StructuralPartialEq for pathos_compiled_checker::ArgKind}]
-    Source: 'src/lib.rs', lines 188:29-188:38 -/
-@[reducible]
-def ArgKind.Insts.CoreMarkerStructuralPartialEq :
-  core.marker.StructuralPartialEq ArgKind := {
-}
-
-/-- [pathos_compiled_checker::{impl core::cmp::PartialEq<pathos_compiled_checker::ArgKind> for pathos_compiled_checker::ArgKind}::eq]:
-    Source: 'src/lib.rs', lines 188:29-188:38
-    Visibility: public -/
-def ArgKind.Insts.CoreCmpPartialEqArgKind.eq
-  (self : ArgKind) (other : ArgKind) : Result Bool := do
-  let self1 := read_discriminant self
-  let other1 := read_discriminant other
-  ok (self1 = other1)
-
-/-- Trait implementation: [pathos_compiled_checker::{impl core::cmp::PartialEq<pathos_compiled_checker::ArgKind> for pathos_compiled_checker::ArgKind}]
-    Source: 'src/lib.rs', lines 188:29-188:38 -/
-@[reducible]
-impl_def ArgKind.Insts.CoreCmpPartialEqArgKind : core.cmp.PartialEq ArgKind
-  ArgKind := {
-  eq := ArgKind.Insts.CoreCmpPartialEqArgKind.eq
-  ne := core.cmp.PartialEq.ne.trait_default
-    ArgKind.Insts.CoreCmpPartialEqArgKind
-}
-
-/-- Trait implementation: [pathos_compiled_checker::{impl core::cmp::Eq for pathos_compiled_checker::ArgKind}]
-    Source: 'src/lib.rs', lines 188:40-188:42 -/
-@[reducible]
-impl_def ArgKind.Insts.CoreCmpEq : core.cmp.Eq ArgKind := {
-  partialEqInst := ArgKind.Insts.CoreCmpPartialEqArgKind
-  assert_fields_are_eq := core.cmp.Eq.assert_fields_are_eq.default
-    ArgKind.Insts.CoreCmpEq
-}
-
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::new]:
-    Source: 'src/lib.rs', lines 233:4-248:5
+    Source: 'src/lib.rs', lines 219:4-234:5
     Visibility: public -/
 def Store.new (limits : Limits) : Result Store := do
   let hash ← Store.data_hash TermData.Stuck
@@ -13808,35 +13663,35 @@ def Store.new (limits : Limits) : Result Store := do
     } 0#u32 hash
 
 /-- [pathos_compiled_checker::{impl core::default::Default for pathos_compiled_checker::Store}::default]:
-    Source: 'src/lib.rs', lines 228:4-230:5
+    Source: 'src/lib.rs', lines 214:4-216:5
     Visibility: public -/
 def Store.Insts.CoreDefaultDefault.default : Result Store := do
   let l ← Limits.Insts.CoreDefaultDefault.default
   Store.new l
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::default::Default for pathos_compiled_checker::Store}]
-    Source: 'src/lib.rs', lines 227:0-231:1 -/
+    Source: 'src/lib.rs', lines 213:0-217:1 -/
 @[reducible]
 def Store.Insts.CoreDefaultDefault : core.default.Default Store := {
   default := Store.Insts.CoreDefaultDefault.default
 }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::set_caching]:
-    Source: 'src/lib.rs', lines 386:4-388:5
+    Source: 'src/lib.rs', lines 372:4-374:5
     Visibility: public -/
 def Store.set_caching (self : Store) (enabled : Bool) : Result Store := do
   let c ← cache.Caches.set_enabled self.caches enabled
   ok { self with caches := c }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::clear_caches]:
-    Source: 'src/lib.rs', lines 389:4-391:5
+    Source: 'src/lib.rs', lines 375:4-377:5
     Visibility: public -/
 def Store.clear_caches (self : Store) : Result Store := do
   let c ← cache.Caches.clear self.caches
   ok { self with caches := c }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_stats]:
-    Source: 'src/lib.rs', lines 392:4-394:5
+    Source: 'src/lib.rs', lines 378:4-380:5
     Visibility: public -/
 def Store.cache_stats (self : Store) : Result cache.CacheStats := do
   cache.Caches.impl.stats self.caches
