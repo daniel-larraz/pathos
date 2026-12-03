@@ -29,7 +29,8 @@
 # proofs 2.0 GiB, pathos's 1.7 GiB (CpcMini's 50 MB of it): with the other
 # workflows' caches (about 2.4 GB), about 8.7 GB. Each is kept once a ref:
 # a save removes the ref's superseded entries (scripts/ci-cache-prune), and
-# only main saves pathos's proofs. Should logos's proofs be evicted all the
+# pathos's proofs are saved by main, and by a branch only when its build did
+# not finish (so that a rerun resumes). Should logos's proofs be evicted all the
 # same, the next run builds them again within the jobs above: slower, not
 # failing.
 name: Proofs
@@ -191,20 +192,28 @@ jobs:
         id: mini
         run: mkdir -p target && scripts/proofs-build 2>&1 | tee target/proofs-build-mini.log
 
+      # Stopped at 270 minutes, within the job's 300, so that a build that
+      # runs long still saves what it built (below) and the next run resumes:
+      # a job's own timeout would end it before the save.
       - name: The full CPC's proofs
         id: cpc
+        timeout-minutes: 270
         run: scripts/proofs-build --cpc 2>&1 | tee target/proofs-build-cpc.log
 
-      # Saved by main's runs (others restore main's) when anything was
-      # built, even if a proof then failed or the run was cancelled: the
-      # next run resumes from it. The previous entry is removed first, so
-      # that the cache never holds both (should the save fail, the next run
-      # builds from scratch, as before this cache).
+      # Saved when anything was built, even if a proof then failed or the
+      # run was cancelled or stopped: the next run resumes from it. By main's
+      # runs always (others restore main's); by a branch's only when its
+      # build did not finish, so that a rerun of a build longer than a job
+      # resumes instead of starting again (a finished one would only take
+      # the cache's room). The previous entry of the ref is removed first,
+      # so that the cache never holds both (should the save fail, the next
+      # run builds from scratch, as before this cache).
       - name: Was anything built?
         id: built
         if: >-
-          always() && github.ref == 'refs/heads/main'
-          && steps.mini.outcome != 'skipped'
+          always() && steps.mini.outcome != 'skipped'
+          && (github.ref == 'refs/heads/main' || steps.mini.outcome != 'success'
+              || steps.cpc.outcome != 'success')
         run: |
           if grep -qs ' Built ' target/proofs-build-mini.log target/proofs-build-cpc.log; then
             echo "built=true" >> "$GITHUB_OUTPUT"

@@ -1636,7 +1636,10 @@ cached and built incrementally:
   about 8.7 GB if each is kept once. `scripts/ci-cache-prune` removes a
   ref's superseded entries when a job saves (pathos's before the save, so
   that the two never coexist; logos's after it, as losing it costs hours),
-  and only main saves pathos's proofs.
+  and pathos's proofs are saved by main, and by a branch only when its
+  build did not finish (failed, cancelled, or stopped at 270 minutes, the
+  CPC step's limit within the job's 300), so that a rerun resumes: on
+  2026-12-03 a branch's from-scratch build took over 4 hours.
 
 **logos `2db2e487` did not build** (found 2026-12-01). cvc5/logos#533
 rewrote logos's proofs for list operators guarded by their arguments being
