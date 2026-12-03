@@ -601,11 +601,16 @@ class Emitter:
         if not stuck and not self.has_ctor_lemma(name):
             self.unsupported("the constructor " + name
                              + ", which is not stored as a node (no lemma yet)")
-        self.line("step as ⟨e_" + v + ", he_" + v + "⟩")
-        self.store_step(("Store.construct_stuck_spec " if stuck
-                         else "CtorSpec." + ident(name) + ".construct ")
-                        + st + " e_" + v + " (by rw [he_" + v
-                        + "]; exact empty_args) " + inv + " h64", v)
+        # the stuck term is built with `construct` (on an empty slice);
+        # every other constant with `constant`, which looks up the handle
+        # it remembers
+        if stuck:
+            self.line("step as ⟨e_" + v + ", he_" + v + "⟩")
+            self.store_step("Store.construct_stuck_spec " + st + " e_" + v + " (by rw [he_"
+                            + v + "]; exact empty_args) " + inv + " h64", v)
+        else:
+            self.store_step("CtorSpec." + ident(name) + ".constant " + st + " " + inv
+                            + " h64", v)
         self.l.built.add(v)
         self.l.ctor_of[v] = name
         if name in self.g.cfg["state"]["ok_constants"]:
@@ -2300,7 +2305,10 @@ def eo_name(rust):
 
 
 DEFINE_LINE = {
-    "construct": re.compile(r"let (v\d+) = match s\.construct\(Constructor::(\w+), &\[\]\) "
+    # a constant: `constant`, or `construct` without fields for the stuck
+    # term, which is not one the store remembers
+    "construct": re.compile(r"let (v\d+) = match s\.(?:constant\(Constructor::(\w+)\)|"
+                            r"construct\(Constructor::(eo__24emb_5fStuck), &\[\]\)) "
                             r"\{ Ok\(v\) => v, Err\(e\) => return Err\(e\) \};"),
     "apply": re.compile(r"let (v\d+) = match s\.apply\((v\d+), (v\d+)\) "
                         r"\{ Ok\(v\) => v, Err\(e\) => return Err\(e\) \};"),
@@ -2342,7 +2350,8 @@ def rust_defines(rust_src, ids):
                     raise SystemExit("proofgen: a line after the result of %s: %s" % (pid, body))
                 m = DEFINE_LINE["construct"].fullmatch(body)
                 if m:
-                    nodes[m.group(1)] = {"op": "constant", "ctor": eo_name(m.group(2)),
+                    nodes[m.group(1)] = {"op": "constant",
+                                         "ctor": eo_name(m.group(2) or m.group(3)),
                                          "v": m.group(1)}
                     continue
                 m = DEFINE_LINE["apply"].fullmatch(body)
@@ -2877,6 +2886,22 @@ def embedding(table, calc_lean=None):
             return out
         if k == 0:
             cs.append(head + node_proof("  ", "(fun _ h => by cases h)") + "\n")
+            # and with `constant`, which generated code builds constants
+            # with: the same from `Store.constant_holds`
+            chead = ("theorem CtorSpec." + cid + ".constant (s : Store)"
+                     " (hinv : s.Inv) (h64 : Platform64) :\n    Store.constant s "
+                     "schema.Constructor." + cid
+                     + " ⦃ r s' =>\n      s'.Inv ∧ s.Grows s' ∧\n      match r with\n"
+                       "      | core.result.Result.Ok t => Represents.rep s' t (" + result
+                     + ")\n      | core.result.Result.Err _ => True ⦄div := by\n")
+            cproof = node_proof("  ", "(fun _ h => by cases h)").replace(
+                "apply WP.dspec_mono (Store.construct_holds s schema.Constructor." + cid
+                + " args [] hinv h64 " + node + "\n    (by rw [hargs]; exact HoldsList.nil) "
+                "(fun _ h => by cases h))\n",
+                "apply WP.dspec_mono (Store.constant_holds s schema.Constructor." + cid
+                + " hinv h64 " + node + ")\n")
+            assert "constant_holds" in cproof, cproof
+            cs.append(chead + cproof + "\n")
             return
         if not strict:
             cs.append(head + node_proof("  ", "(by rintro (h | h) <;> cases Result.ok_injective h)") + "\n")

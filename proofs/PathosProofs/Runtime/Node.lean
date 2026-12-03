@@ -198,4 +198,104 @@ theorem Store.construct_stuck_spec (s : Store) (args : Slice Term)
         Store.stuck_eq, WP.dspec_ok, WP.uncurry'_pair]
       exact ⟨hinv, Store.Grows.refl s, Store.Inv.rep_stuck hinv⟩
 
+
+/-- `is_constant` says true only of a handle of the store whose data is the
+node of `c` without fields. -/
+theorem Store.is_constant_true (s : Store) (t : Term) (c : schema.Constructor) :
+    Store.is_constant s t c ⦃ b => b = true → t.val < s.nodes.length ∧
+      ∃ v : alloc.vec.Vec Term, v.val = [] ∧ s.nodes.val[t.val]! = TermData.Node c v ⦄ := by
+  unfold Store.is_constant
+  simp only [lift, core.slice.Slice.get, Std.bind_ok]
+  split
+  · simp
+  · rename_i td heq
+    have hd : (s.nodes.deref).val = s.nodes.val := by simp [alloc.vec.Vec.deref]
+    simp [hd] at heq
+    obtain ⟨hlt, hget⟩ := List.getElem?_eq_some_iff.mp heq
+    split
+    case h_6 d fields =>
+      obtain ⟨n1, h1, _⟩ := schema.Constructor.code_spec d
+      obtain ⟨n2, h2, _⟩ := schema.Constructor.code_spec c
+      simp only [h1, h2, Std.bind_ok]
+      by_cases hdc : n1 = n2
+      · simp only [hdc, ite_true, alloc.vec.Vec.is_empty, WP.spec_ok]
+        intro he
+        refine ⟨hlt, fields, ?_, ?_⟩
+        · simpa [alloc.vec.Vec.length] using he
+        · rw [getElem!_eq _ _ hlt, hget, schema.Constructor.code_inj h1 (hdc ▸ h2)]
+      · simp [hdc]
+    all_goals simp
+
+/-- `constant` of a data constructor: a handle of the node of `c` without
+fields, the one it remembers if that is one (the store is then the same),
+else what `construct` gives, which it then remembers. -/
+theorem Store.constant_holds (s : Store) (c : schema.Constructor) (hinv : s.Inv) (h64 : Platform64)
+    (hemb : c.embedding = ok Embedding.Data ∨ c.embedding = ok Embedding.Var) :
+    Store.constant s c ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Holds s'.nodes.val t.val (Tree.node c [])
+      | core.result.Result.Err _ => True ⦄div := by
+  -- what `construct` on no fields gives, and the same store with other
+  -- remembered handles
+  have hcons : ∀ args : Slice Term, args.val = [] →
+      Store.construct s c args ⦃ r s' =>
+        s'.Inv ∧ s.Grows s' ∧
+        match r with
+        | core.result.Result.Ok t => Holds s'.nodes.val t.val (Tree.node c [])
+        | core.result.Result.Err _ => True ⦄div := fun args hargs =>
+    Store.construct_holds s c args [] hinv h64 hemb (by rw [hargs]; exact HoldsList.nil)
+      (fun _ h => by cases h)
+  have hwith : ∀ (s' : Store) (v : alloc.vec.Vec Std.U32), s'.Inv → s.Grows s' →
+      ({ s' with constants := v } : Store).Inv ∧ s.Grows { s' with constants := v } :=
+    fun s' v hi hg =>
+      ⟨⟨⟨hi.table.hslots, hi.table.hbound, hi.table.hlen, hi.table.hmax, hi.table.hcache,
+          hi.table.placed, hi.table.hhash, hi.table.nodup⟩,
+        ⟨hi.terms.nonempty, hi.terms.stuck0, hi.terms.wf⟩,
+        ⟨hi.cache.wf, hi.cache.entries, hi.cache.types, hi.cache.count⟩, hi.jumps⟩,
+       ⟨hg.nodes, hg.limits, hg.depth, hg.budget⟩⟩
+  unfold Store.constant
+  obtain ⟨n, hn, _⟩ := schema.Constructor.code_spec c
+  simp only [hn, Std.bind_ok]
+  step as ⟨i1, hi1⟩
+  split
+  · step as ⟨i3, hi3⟩
+    step with Store.is_constant_true as ⟨b, hb⟩
+    split
+    · rename_i hbt
+      obtain ⟨hlt, v, hv, hd⟩ := hb hbt
+      simp only [WP.dspec_ok, WP.uncurry'_pair]
+      refine ⟨hinv, Store.Grows.refl s, Holds.node i3.val c v [] hlt hd ?_⟩
+      rw [hv]; exact HoldsList.nil
+    · step as ⟨sl, hsl⟩
+      step with hcons sl (by rw [hsl]; rfl) as ⟨r, s1, hinv1, hg1, hr⟩
+      cases r with
+      | Err e =>
+        simp [core.result.Result.Insts.CoreOpsTry.branch,
+          core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
+        exact ⟨hinv1, hg1⟩
+      | Ok t =>
+        simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
+        split
+        · step as ⟨x, back, hback⟩
+          simp only [WP.dspec_ok, WP.uncurry'_pair]
+          exact ⟨(hwith s1 _ hinv1 hg1).1, (hwith s1 _ hinv1 hg1).2, hr⟩
+        · simp only [WP.dspec_ok, WP.uncurry'_pair]
+          exact ⟨hinv1, hg1, hr⟩
+  · step as ⟨sl, hsl⟩
+    step with hcons sl (by rw [hsl]; rfl) as ⟨r, s1, hinv1, hg1, hr⟩
+    cases r with
+    | Err e =>
+      simp [core.result.Result.Insts.CoreOpsTry.branch,
+        core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
+      exact ⟨hinv1, hg1⟩
+    | Ok t =>
+      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
+      split
+      · step as ⟨x, back, hback⟩
+        simp only [WP.dspec_ok, WP.uncurry'_pair]
+        exact ⟨(hwith s1 _ hinv1 hg1).1, (hwith s1 _ hinv1 hg1).2, hr⟩
+      · simp only [WP.dspec_ok, WP.uncurry'_pair]
+        exact ⟨hinv1, hg1, hr⟩
+
 end pathos_compiled_checker

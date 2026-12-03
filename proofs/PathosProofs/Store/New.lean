@@ -38,7 +38,8 @@ theorem Store.new_spec (limits : Limits) : Store.new limits ⦃ s => s.Inv ⦄di
   step as ⟨v, hv, hvlen⟩
   step as ⟨i1, hi1⟩
   step with cache.Caches.new_spec as ⟨c, hc, hce, hcs, hcst⟩
-  step with Store.place_spec as ⟨s, z, x, hx, hz, hfree, hpath, hslots, h1, h2, h3, h4, h5, h6, h7⟩
+  step as ⟨vc, hvc, hvclen⟩
+  step with Store.place_spec as ⟨s, z, x, hx, hz, hfree, hpath, hslots, h1, h2, h3, h4, h5, h6, h7, h8⟩
   have hnodes : s.nodes.val = [TermData.Stuck] := by rw [h1, hy]; rfl
   have hhashes : s.hashes.val = [hash] := by rw [h2, hy1]; rfl
   have hnl : s.nodes.length = 1 := by simp [alloc.vec.Vec.length, hnodes]

@@ -130,10 +130,12 @@ theorem Store.intern_spec (s : Store) (data : TermData) (hinv : StoreInv s)
           rw [hv1]; exact hinv.placed.append hash (by rw [← hhl])
         have hself : (if i4 < v.len then
               ({ nodes := v, hashes := v1, slots := s.slots, caches := s.caches, limits := s.limits,
-                 calls := s.calls, depth := s.depth, state_jumps := s.state_jumps } : Store).grow
+                 calls := s.calls, depth := s.depth, state_jumps := s.state_jumps,
+                 constants := s.constants } : Store).grow
             else
               ({ nodes := v, hashes := v1, slots := s.slots, caches := s.caches, limits := s.limits,
-                 calls := s.calls, depth := s.depth, state_jumps := s.state_jumps } : Store).place
+                 calls := s.calls, depth := s.depth, state_jumps := s.state_jumps,
+                 constants := s.constants } : Store).place
                 n hash) ⦃ self1 =>
               Placed self1.hashes.val self1.slots.val (s.nodes.length + 1) ∧
               0 < self1.slots.length ∧ self1.slots.length ≤ 4 * (s.nodes.length + 1) + 16 ∧
@@ -154,7 +156,7 @@ theorem Store.intern_spec (s : Store) (data : TermData) (hinv : StoreInv s)
           · rename_i hnogrow
             have hb := hinv.hbound
             have hs := hinv.hslots
-            step with Store.place_spec as ⟨s1, z, x, hx, hz, hfree, hpath, hslots, h1, h2, h3, h4, h5, h6, h7⟩
+            step with Store.place_spec as ⟨s1, z, x, hx, hz, hfree, hpath, hslots, h1, h2, h3, h4, h5, h6, h7, h8⟩
             refine ⟨?_, ?_, ?_, h1, h2, h3, h4, h5, h6, h7⟩
             · rw [h2, hslots]
               refine hplaced.set (by rw [hx, hnv]) hz hfree ?_

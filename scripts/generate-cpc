@@ -100,11 +100,11 @@ source "$root/difftest.env"
 # pins since cvc5/logos#542, and the runtime's eo::list_concat consing the
 # first list's elements onto the second list instead of building both again
 # (#304, which changes the runtime only, so the Lean is still logos's).
-default_rev=ece35e51dab99314ec31461640cbfca09f0dcbdc
+default_rev=6a4c7d13147de9268138c301781c0d45238313fa
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=ece35e51dab99314ec31461640cbfca09f0dcbdc
+mini_default_rev=6a4c7d13147de9268138c301781c0d45238313fa
 mini_logos_rev=94cf461e7a9ee0d52af8b94941c333a072740f14
 
 me=generate-cpc

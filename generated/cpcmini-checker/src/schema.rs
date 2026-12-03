@@ -139,6 +139,8 @@ eo_Seq,
 eo_and,
 eo_not,
 }
+/// The number of constructors: their codes are below it.
+pub const CONSTRUCTOR_COUNT: usize = 137;
 impl PartialEq for Constructor {
 fn eq(&self, other: &Self) -> bool { self.code() == other.code() }
 }

@@ -90,9 +90,7 @@ theorem fold_case0_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) (a0 a1 : T
       | core.result.Result.Ok none => x1 ≠ Eo.CArgList.nil
       | core.result.Result.Err _ => True ⦄div := by
   unfold generated.part0.case_0_eo__24eo_5finvoke_5fassume_5flist
-  step as ⟨e, he⟩
-  step with CtorSpec.eo__24emb_5fal_2enil.construct s e (by rw [he]; exact empty_args) hinv h64
-    as ⟨r, s1, hinv1, hg1, hr⟩
+  step with CtorSpec.eo__24emb_5fal_2enil.constant s hinv h64 as ⟨r, s1, hinv1, hg1, hr⟩
   cases r with
   | Err e =>
     simp only [WP.dspec_ok, WP.uncurry'_pair]
