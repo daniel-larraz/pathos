@@ -116,6 +116,12 @@ jobs:
       # Two Lean processes at a time: the runner has 16 GB, and the largest
       # modules need about 4 GiB each.
       PROOFS_JOBS: "2"
+      # scripts/proofs-build runs Lake in a scope of PROOFS_MEMORY_MAX (8G by
+      # default, a developer machine's share), which systemd stops when it
+      # is exceeded: here the runner's 16 GB, less what the system needs.
+      # On 2026-12-03 two Lean processes exceeded 8G on the constructor
+      # lemmas (CpcCtors) the constants table adds.
+      PROOFS_MEMORY_MAX: "14G"
     steps:
       - uses: actions/checkout@v7
 
