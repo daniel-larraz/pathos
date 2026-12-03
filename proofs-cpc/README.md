@@ -28,8 +28,10 @@ scripts/proofs-build --cpc      # the instance, the build, the axiom audit
 **The top-level theorem** (milestone 9, decided 2026-11-23; proved
 2026-12-02): `check_proof_correct` of `proofs/PathosProofs/Top.lean` (and
 `check_proof_correct_64`, the form to quote), about the checker,
-`check_proof_inner`, as for CpcMini. The instance states it for CPC; the
-masks of CPC's rules are `PathosProofsCpc/Masks.lean`. Its module imports
+`check_proof_inner`, as for CpcMini. The instance states it for CPC: the
+translation side conditions are the generated `$eo_translatable_proof`,
+proved like every program, whose result logos's `Cpc/TranslationChecks.lean`
+reads as its side conditions (cvc5/ethos#302, cvc5/logos#542). Its module imports
 logos's `Cpc.Proofs.Checker`, the proof of every rule, which
 `scripts/logos-proofs-build` builds (4 h 33 min one Lean at a time;
 `docs/proofs.md`, "The top-level theorem"). The front end that builds its
