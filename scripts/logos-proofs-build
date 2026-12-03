@@ -154,6 +154,9 @@ step() {
   elif [[ $rc -ne 0 ]]; then
     cp "$out" "$log.${label//\//-}.fail"
     failed=$((failed + 1))
+    # Lean's errors, so that a CI log shows why the step failed.
+    echo "logos-proofs-build: $label failed (rc=$rc):" >&2
+    grep -E -A 12 '(^|: )error' "$out" | head -n 120 >&2
   fi
 }
 
