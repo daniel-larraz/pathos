@@ -267,7 +267,12 @@ jobs:
   cache-cleanup:
     name: Remove this branch's cache entries
     needs: proofs
-    if: ${{ success() && github.ref != 'refs/heads/main' }}
+    # Not `success()`: it is false whenever a job before it was skipped, and
+    # logos-proofs-2 and -3 are skipped whenever the first job finds
+    # logos's proofs built.
+    if: >-
+      ${{ !cancelled() && needs.proofs.result == 'success'
+      && github.ref != 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
