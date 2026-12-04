@@ -420,13 +420,13 @@ jobs:
         uses: ./.github/actions/proofs-setup
 
       - name: Download the base
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: proofs-base
           path: ${{ runner.temp }}/base
 
       - name: Download the plan
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: proofs-plan
           path: ${{ runner.temp }}/plan
@@ -435,7 +435,7 @@ jobs:
       - name: Download this batch's earlier build
         if: ${{ github.run_attempt != '1' }}
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: proofs-batch-${{ matrix.batch }}
           path: ${{ runner.temp }}/earlier
@@ -523,7 +523,7 @@ jobs:
         uses: ./.github/actions/proofs-setup
 
       - name: Download the builds
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: proofs-*
           path: ${{ runner.temp }}/builds
