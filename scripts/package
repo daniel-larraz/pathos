@@ -23,8 +23,10 @@ python="$(command -v python3 || command -v python)"
 
 mkdir -p "$out/licenses"
 cp "$root/target/release/pathos-eo$exe" "$root/target/release/pathos$exe" "$root/LICENSE" "$out/"
-# the licence of malachite, whose crates do not ship its text (see LICENSE)
-cp "$root/licenses/lgpl-3.0.txt" "$out/licenses/"
+# the licence of malachite, whose crates do not ship its text, and logos's,
+# whose CPC signature pathos builds in (see LICENSE)
+cp "$root/licenses/lgpl-3.0.txt" "$root/licenses/logos-COPYING" \
+  "$root/licenses/logos-AUTHORS" "$out/licenses/"
 cargo metadata --locked --format-version 1 --manifest-path "$root/Cargo.toml" |
   "$python" -c '
 import json, shutil, sys

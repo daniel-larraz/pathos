@@ -39,6 +39,13 @@ license.  Note that according to the terms of the LGPL, both pathos's source,
 and the combined work (pathos linked with malachite) may (and do) remain under
 the more permissive modified BSD license.
 
+The pathos binary contains a copy of the CPC signature of logos
+(https://github.com/cvc5/logos, generated/cpc-checker/Cpc.cached.eo) and a
+checker that Ethos's rust-meta generated from logos's signature and semantics
+(generated/cpc-checker), at the logos revision LOGOS_REV of difftest.env.
+logos is under the modified BSD license.  See the files licenses/logos-COPYING
+and licenses/logos-AUTHORS.
+
 The other libraries linked into the binary come with malachite and are under
 permissive licenses.  A binary release lists them, with their license files,
 in licenses/ (see scripts/package).
