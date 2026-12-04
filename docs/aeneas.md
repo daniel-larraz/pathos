@@ -1,19 +1,24 @@
 # The compiled checker in Lean: how it is translated
 
 `pathos` checks a cvc5 proof with a checker that Ethos's `rust-meta` stage
-compiles from logos's signature ([pathos-cpc.md](pathos-cpc.md)). The plan
-is to prove with [Charon](https://github.com/AeneasVerif/charon) and
-[Aeneas](https://github.com/AeneasVerif/aeneas) that this checker computes
-what logos's checker computes. Charon turns the Rust crate into a file of
-its own format (LLBC), and Aeneas turns that into Lean definitions that a
-proof can be about. Aeneas takes only a part of Rust, so the first question
-was whether the compiled checker can be written in that part and what it
-costs. Milestone 28 answered it: it can, and the checker got faster. Nothing
-is proved yet.
+compiles from logos's signature ([pathos-cpc.md](pathos-cpc.md)), and
+that checker is proved correct against logos's definitions
+([proofs.md](proofs.md), [trust.md](trust.md)). The proofs are about Lean,
+not Rust: [Charon](https://github.com/AeneasVerif/charon) turns the Rust
+crate into a file of its own format (LLBC), and
+[Aeneas](https://github.com/AeneasVerif/aeneas) turns that into Lean
+definitions that a proof can be about. That the Lean is the Rust's
+meaning is trusted. Aeneas takes only a part of Rust, so the first
+question was whether the compiled checker can be written in that part and
+what it costs. Milestone 28 answered it: it can, and the checker got
+faster.
 
-This document says what is translated and what is assumed, what the
-generator and the runtime avoid for the two tools, and how to run the
-translation again.
+This document says what is translated and what is left without a body,
+what the generator and the runtime avoid for the two tools, and how to run
+the translation again. The measurements in it are of milestone 28
+(2026-11-18), before the proofs; the crate has changed since (for one,
+the text and parse functions of `front.rs` that it lists are gone), and
+the proofs translate and stitch it as [proofs.md](proofs.md) says.
 
 ## What is translated
 
@@ -24,13 +29,29 @@ The crate is `generated/cpc-checker`, written by
 | --- | --- | --- |
 | The runtime that the generated code rests on: terms and their table, constructors, native operations, the operators on literals, the caches | `lib.rs`, `native.rs`, `lit.rs`, `kind.rs`, `bitvec.rs`, `eostring.rs`, `table.rs`, `cache.rs`, `schema.rs` | Definitions |
 | The generated functions, with the list operators and the entry points of checking among them | `generated_part0.rs` to `generated_part12.rs` | Definitions |
-| Numbers, over `malachite` | `num.rs` | Axioms: 46 functions and the two types |
-| What works on text: names of constructors, reading of constants and numerals, printing, and the thread the checker runs on | `front.rs`, `names.rs` | Axioms for the four functions the rest calls |
+| Numbers, over `malachite` | `num.rs` | Declarations without a body (axioms): 46 functions and the two types when this was measured |
+| What works on text: names of constructors, reading of constants and numerals, printing, and the thread the checker runs on | `front.rs`, `names.rs` | Declarations without a body for the four functions the rest called then; none since (below) |
 
-### What a proof would assume
+### What the translation leaves without a body
 
-These are all the axioms of the thirteen Lean files, apart from the
-functions of other parts (see "The parts" below).
+These were all the axioms of the thirteen Lean files at milestone 28,
+apart from the functions of other parts (see "The parts" below).
+
+**How this relates to what the proofs assume.** An axiom of Aeneas's
+output only declares a function or a type: it has a name and a type and
+says nothing of what the function computes, so on its own it adds no
+trust. What the proofs assume is listed in `proofs/axioms-allowed.txt`
+and enforced by `scripts/proofs-axioms`, which sorts every axiom a
+theorem uses into **assumptions** (propositions, and Lean's three
+axioms: the trust) and **declarations** (types and functions, which add
+none). At the current pins `check_proof_correct` for CPC uses 33 of each,
+66 axioms in `#print axioms`. The 33 declarations are `num.rs`'s types
+`Integer` and `Rational` and those of its functions that the proved code
+reaches (fewer than the 46 below, which were all those any part called).
+The 33 assumptions are Lean's three and 30 of
+`proofs/PathosProofs/Trusted.lean`: what those functions compute on ℤ and
+ℚ, and that `Integer` and `Rational` are ℤ and ℚ. Nothing of `front.rs` is
+trusted any more ([proofs.md](proofs.md), "What is trusted").
 
 - **Numbers** (`num.rs`). The types `Integer` and `Rational`, and
   - of `Integer`: `zero`, `one`, `add`, `mul`, `neg`, `pow`, `sgn`,
@@ -64,7 +85,7 @@ its own.
 
 Outside the translated crate altogether, and so outside any proof: the
 front end of `crates/pathos` that reads a proof and builds the checker's
-input.
+input ([trust.md](trust.md)).
 
 ### Overflow
 

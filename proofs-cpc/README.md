@@ -1,8 +1,8 @@
 # proofs-cpc: the proofs about the full CPC's compiled checker
 
-The Lean project of stage 5 of milestone 32: the proofs of `proofs/`, for the
-checker compiled from the whole of logos's CPC (`generated/cpc-checker`)
-rather than from CpcMini. `docs/proofs.md` has the report; this says what is
+The proofs of `proofs/`, for the checker compiled from the whole of logos's
+CPC (`generated/cpc-checker`), the one `pathos` runs, rather than from
+CpcMini. (It was stage 5 of milestone 32.) `docs/proofs.md` has the report; this says what is
 here.
 
 | Path | What | Written by |
@@ -25,8 +25,7 @@ scripts/generate-cpc            # the generated Lean, with the crate
 scripts/proofs-build --cpc      # the instance, the build, the axiom audit
 ```
 
-**The top-level theorem** (milestone 9, decided 2026-11-23; proved
-2026-12-02): `check_proof_correct` of `proofs/PathosProofs/Top.lean` (and
+**The top-level theorem** (proved 2026-12-02): `check_proof_correct` of `proofs/PathosProofs/Top.lean` (and
 `check_proof_correct_64`, the form to quote), about the checker,
 `check_proof_inner`, as for CpcMini. The instance states it for CPC: the
 translation side conditions are the generated `$eo_translatable_proof`,

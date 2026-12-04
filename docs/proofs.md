@@ -1,12 +1,25 @@
-# The proofs about the compiled checker: setup and a pilot
+# The proofs about the compiled checker
 
-Milestone 31. The goal that this prepares is a theorem that carries
-logos's soundness over to `pathos`: if the Lean that Aeneas writes for the
-compiled checker returns `Correct` on handles that stand for assumptions
-and commands, then logos's verdict on them is `correct`, and logos's own
-theorem gives that the assumptions are unsatisfiable. This milestone built
-what such a proof needs and proved a few pieces of it, to find out what
-the whole costs. The whole is not proved.
+`pathos` runs a checker that Ethos's `rust-meta` stage compiles from
+logos's CPC signature ([pathos-cpc.md](pathos-cpc.md)), and Charon and
+Aeneas translate that Rust to Lean ([aeneas.md](aeneas.md)). The proofs
+here are about that Lean: every program of the checker computes what
+logos's function of the same name computes, the runtime under them does
+what logos's definitions say, and, at the top, **if the checker returns
+`Correct` on a list of assumptions and a proof, the assumptions are
+unsatisfiable as logos defines it** (`check_proof_correct`, and
+`check_proof_correct_64`, the form to quote; "The top-level theorem",
+below). It is proved for the full CPC and for CpcMini, with no `sorry`,
+on 33 and 31 assumptions. [trust.md](trust.md) says on one page what that
+covers and what is trusted; this file is the detail: the layout, how it is
+built and checked, what is assumed and why, and what was found on the
+way.
+
+The proofs were built in milestones 31 and 32 (a first part on CpcMini,
+then the generator of the proofs, then the full CPC); how they got there,
+with the counts and the estimates of each stage, is in
+[history/proofs-journal.md](history/proofs-journal.md). Dated figures
+below say when and at which revision they were measured.
 
 Everything is in [proofs/](../proofs/), a Lean project of its own.
 
@@ -14,7 +27,7 @@ Everything is in [proofs/](../proofs/), a Lean project of its own.
 
 | | |
 | --- | --- |
-| `generated/cpcmini-checker/` | The checker for **CpcMini**, logos's calculus of five rules (`symm contra refl scope trans`), compiled by `rust-meta` as the CPC checker is. The pilot is on it. `scripts/generate-mini` writes it. |
+| `generated/cpcmini-checker/` | The checker for **CpcMini**, logos's calculus of five rules (`symm contra refl scope trans`), compiled by `rust-meta` as the CPC checker is. Its proofs build in minutes, so they are the first check of the shared library (`proofs.yml` builds them before the CPC's). `scripts/generate-mini` writes it. |
 | `proofs/MiniChecker/` | The Lean that Charon and Aeneas write for that crate, stitched: the runtime once (`Runtime.lean`, 13,531 lines) and the generated functions (`Part0.lean`, 15,937 lines). Generated, never edited. |
 | `proofs/PathosProofs/` | The proofs written by hand: the store (`Store/`), the runtime lemmas and the embeddings that generated proofs use (`Runtime/`), and the tactics of their lines (`Tactic.lean`). 5,055 lines. |
 | `proofs/MiniCases.lean`, `MiniEmbed.lean`, `MiniCtors.lean`, `MiniCacheSem.lean`, `MiniProofs.lean` | Generated with the crate by `scripts/generate-mini` (milestone 32): the cases of logos's programs as functions, how the checker's values are stored (`enc`, `dec`, and that `dec` undoes `enc` on the values the store can hold), what `construct` and `destruct` do with each data constructor, what the cache of results holds, and the proofs about the generated functions. Never edited. |
@@ -65,10 +78,9 @@ logos's CpcMini. The other six are datatype helpers that the Lean pipeline
 trims after its second stage and the Rust pipeline keeps.
 
 **CpcMini has no `logos_verdict`**: no `Api`, `ApiChecks` or `ApiCorrect`.
-Its top theorem is `correct___eo_is_refutation`. So the pilot's target is
-the refutation: the Rust `check_refutation` returning `true` gives
-`__eo_checker_is_refutation F pf = true`. The verdict-level theorem, with
-the translation checks of `check_proof`, is for CPC.
+Its top theorem is `correct___eo_is_refutation`, and that is the theorem
+pathos's top-level theorem uses for both calculi: for CPC too, pathos needs
+neither `logos_verdict` nor `ApiCorrect` ("The top-level theorem").
 
 ## One Lean project
 
@@ -77,53 +89,9 @@ Aeneas's Lean library (at `v4.36.0-rc2`) needs no change to a source file
 to build with them. Lake uses the root project's toolchain and, for a
 package required more than once, the root's requirement. So `proofs/`
 requires both at the commits pinned, names Mathlib `v4.36.0` last, and no
-fork of either is needed for the build.
-
-Milestone 31 found the same for logos at `v4.34.0` (`cf187429`), but only
-for what `proofs/` builds, `CpcMini`'s proofs. **logos's verification of
-all of CPC did need changes to its proofs**, as stage 1 of milestone 32
-found (below): what `proofs/` pins is now logos's own move to `v4.36.0`.
-
-| Build, under 8 GiB | Time | Peak |
-| --- | --- | --- |
-| Aeneas's library | 151 s | 4.3 GiB |
-| logos, `CpcMini.Proofs.Checker` (Mathlib from its cache) | 95 s | 1.4 GiB |
-| `proofs/`, first build of everything | 196 s | 4.3 GiB |
-| `proofs/` from a clean checkout: the translation, the build, the axioms | 335 s | |
-| logos, `Cpc.ApiCorrect` and what it imports (stage 1 of milestone 32, at `cf187429`, `LEAN_NUM_THREADS=3`, a cap of 16 GiB, not 8) | 3 h 11 min, to the failures described below | 8.6 GiB for one module, 15.3 GiB for the three |
-
-**logos's verification of CPC at `v4.36.0`**: `lake build Cpc.ApiCorrect`
-in logos's `verification` project, with the pins moved and nothing else
-changed, was stopped by the 8 GiB cap three times in milestone 31, each run
-going on from the last, and never by an error of Lean:
-
-| Run | Cores given (`taskset`) | Ended after | Modules of `Cpc` built by then |
-| --- | --- | --- | --- |
-| 1 | all 20 | 22.5 min | 151 |
-| 2 | 2 | 3 min | 12 more |
-| 3 | 1 | 3.5 min | 1 more |
-
-Milestone 31 concluded from the third run that one module needs more than
-8 GiB. **That was wrong.** Lake starts as many Lean processes as the
-machine has cores whatever `taskset` allows it: a sampler in milestone 32
-found 20 of them in the "one core" run, each under 2.5 GiB, 15.4 GiB
-together. `LEAN_NUM_THREADS` is what limits Lake: with
-`LEAN_NUM_THREADS=2` there are two. The build with that setting is stage 1
-of milestone 32. `CpcMini`'s proofs, which the pilot uses, build in 95 s at
-1.4 GiB.
-
-**Stage 1's result: logos's CPC proofs needed changes at `v4.36.0`.**
-From Lean `v4.35.0` on, Lean checks a comparison such as
-`native_zlt x 4294967296` with a symbolic `x` by evaluating `Int.decLt`,
-once per unit of the bound, and fails with "(kernel) deep recursion
-detected" or "maximum recursion depth has been reached". On logos main
-then, 14 modules of `Cpc` failed (cvc5/logos#516). The fix rewrites with
-a lemma, `SmtEval.native_zlt_eq : native_zlt x y = decide (x < y)`, where
-the proofs unfolded `native_zlt`; a few proof scripts lost lines that newer
-Lean no longer reaches. That is cvc5/logos#518 (`a9944ea7`), whose last
-commit is the patch for the 10 modules that stage 1 found still failing;
-with it `Cpc.ApiCorrect` and logos's default targets build. `CpcMini`
-needed none of it.
+fork of either is needed for the build. (How logos came to `v4.36.0`, and
+the measurements of milestones 31 and 32 that found what it needed, are in
+the journal.)
 
 **`-j1` must not be among the Lean arguments** (logos's lakefile has it).
 Measured again in milestone 32 with a sampler, one Lean process each time
@@ -244,10 +212,8 @@ error).
 
 The builtins CpcMini's logos lacks, proved for CPC in
 `proofs-cpc/PathosProofsCpc/` and emitted by `scripts/proofgen` where a
-program calls them; 820 of CPC's 1,103 programs have a generated proof
-(746 at the start of milestone 6; 778 before `$eo_typeof`'s, which
-brought 42: itself, `$eo_push_proven`, `$eo_is_bool_type` and the rules
-and helpers that type their arguments).
+program calls them. (Every one of CPC's 1,130 programs has a generated
+proof now; the counts of each stage are in the journal.)
 
 - **Lists** (`Lists.lean`): `eo::list_len`, `list_rev`, `list_nth`,
   `list_find`, `list_erase`, `list_setof`, `list_singleton_elim`,
@@ -584,7 +550,7 @@ the full CPC `$eo_prog_arith_trichotomy` and `$eo_prog_true_intro`) is
 proved since the proof argument is assumed OK ("The state invariant"; 473
 to 476 generated in the full CPC).
 
-For the pilot none of this is assumed. The four programs' inputs are
+In the proofs none of this is assumed. A program's inputs are
 handles, so they stand for terms without a stuck argument, and each
 theorem shows that logos's result has a handle too. What is restricted is
 which logos terms the statements speak about.
@@ -928,47 +894,7 @@ for two to five. A group of mutually recursive functions gives one
 induction with a statement per function (`$mk_trans`: four). Each proof
 file checks in seconds, since it imports the compiled runtime.
 
-## How mechanical the program proofs are
-
-Very, and in a way a generator could follow.
-
-- A `case_i` function is specified by what it answers when its pattern
-  matches (`Some` of a handle of the right-hand side, and the shape of the
-  input) and when it does not (`None`, and the input is not of that
-  shape). Its proof follows the generated code line by line: each store
-  operation is one lemma of `Store/Sem.lean` (`unapply`, the construction
-  of an operator, `apply`, the comparison of two handles), then a split on
-  `Ok`/`Err`, carrying the invariant and the growth of the store.
-- The body is "the first case that matches", proved against logos's
-  definition by unfolding it and splitting.
-- `Frame.lean` proves once that `enter`, body, `leave` is the body.
-- A loop adds one induction, a recursive group one induction with a
-  statement per function, a cached program the two cache lemmas.
-
-Evidence that it is mechanical: the second case of `$mk_symm` (110 lines),
-the recursive case of `$mk_trans` (90 lines) and the last two cases and
-the step function of `$eo_state_is_closed` (180 lines) were written
-without compiling and passed the first time. What made proofs fail was never the argument, always Lean's surface:
-how a tuple pattern or a `let` is reduced, which lemma rewrites a bind,
-a `simp` that hits a recursion limit.
-
-The generator has what it needs to write each case's lemma and its proof:
-it knows the pattern (so the shape on match and on no match), the
-right-hand side (so the logos term), and the sequence of store operations
-(so the sequence of lemmas). What it would need from us is a small tactic
-that does the per-operation step (apply the lemma, split `Ok`/`Err`, carry
-the invariant, transport the `Rep` facts to the new store): today that is
-six to ten lines repeated after every operation, about four fifths of
-every case proof.
-
-How often a new runtime fact forces edits to finished proofs: adding the
-cache to the store's invariant changed three lemmas (`intern_inv`,
-`Inv.congr`, `new_spec`) and no program proof; widening `Extends` for the
-cache changed two files by six lines. The program proofs only ever use
-"the invariant holds" and "the store grew", so what the invariant says can
-change under them.
-
-## Generated proofs (milestone 32, stage 2: the state at the first checkpoint)
+## Generated proofs
 
 **Who writes them.** pathos's `scripts/proofgen` writes the proofs, from
 what Ethos main `bde41a79` (cvc5/ethos#289) records of the code it
@@ -991,27 +917,20 @@ The rest of this section says "rust-meta" or "the emitter" for the
 generator of the proofs, as it was then.
 
 The generator writes the proofs for the full CPC too, into
-`generated/cpc-checker`
-(`proofs.lean`, `proofs.tsv`, `cache_sem.lean`) and into `proofs-cpc/`,
-where they are **built** under the axiom audit (`scripts/proofs-build
---cpc`, stage 5): **625 of 1,103** programs at the end of milestone 5,
-with the same 27 assumptions as CpcMini. `proofs.tsv` gives each other
-program the first thing it has no proof line for, or why its proof is
-held back: `proofs-cpc/unproved.toml` lists the 24 whose generated proof
-does not build, each with why. What is left is mostly arithmetic and the
-list builtins. `eo::typeof` is supported, as a call of `$eo_typeof`, but
-gains nothing yet: `$eo_typeof` calls `$eo_typeof_@from_bools`, which
-uses `eo::add`, so the programs with `eo::typeof` wait on the arithmetic
-of milestone 7 (the trust decision), not on anything cheap; the survey of
-stage 5 counted it as cheap. The CPC is compiled from logos `bdcbd95f`, the
-revision the proofs pin (`LOGOS_REV`); before the
-reference moved to Ethos `bde41a79` it was logos `a3232131`, with 478 of
-1,086.
-**76 of CpcMini's 82 programs (all 76 the gate counts)** have one, the four of the pilot among them; only the six datatype operators have none, the four of the pilot
-among them; `generated/cpcmini-checker/proofs.tsv` lists every program
-with `generated` or the first thing in it that the emitter has no line of
-proof for yet. `proofs/MiniProofs.lean` (7,809 lines) elaborates in 16
-seconds (3.0 GiB; `$smtx_typeof` adds about 2 s), `MiniCtors.lean` (169 lemmas) in 2 and `MiniEmbed.lean` in 5.
+`generated/cpc-checker` (`proofs.lean`, `proofs.tsv`, `cache_sem.lean`) and
+into `proofs-cpc/`, where they are built under the axiom audit
+(`scripts/proofs-build --cpc`). `proofs.tsv` gives each program `generated`
+or the first thing in it that the generator has no line of proof for, and
+`proofs-cpc/unproved.toml` lists the programs whose generated proof is held
+back because it does not build, each with why. At the pins (logos
+`184a08ac`, the checker from Ethos `6a4c7d13`) all 1,130 programs of CPC
+are `generated`, and `unproved.toml` lists none.
+
+For CpcMini, `generated/cpcmini-checker/proofs.tsv` gives 85 of its 91
+programs `generated`; the other six are the datatype operators, which have
+no logos function in CpcMini (below, "Six programs have no function in
+CpcMini's logos"). `proofs/MiniProofs.lean` elaborated in 16 seconds
+(3.0 GiB) when it had 76 programs.
 
 **Three generated pieces.**
 
@@ -1043,7 +962,7 @@ to be proved of every program (`Specs n`) for stores that can enter at
 most `n` more calls; the theorem about a program proves it for `n` from
 all smaller numbers; `specs` closes all programs together by one induction
 on `n`. So programs that call each other need no induction of their own,
-and the generator does not need to know which do. (Where `enter` refuses, at the limit, the program returns an error, of which the theorems say nothing: they are about runs that return, and an error is a return with nothing claimed.) (The pilot's proof of
+and the generator does not need to know which do. (Where `enter` refuses, at the limit, the program returns an error, of which the theorems say nothing: they are about runs that return, and an error is a return with nothing claimed.) (Milestone 31's hand-written proof of
 `$mk_trans` was an induction over its four functions with a statement for
 each.)
 
@@ -1272,39 +1191,6 @@ No generated proof has a line written by hand, and no program needed a
 person. What needed a person is the above: a tactic for each kind of line,
 and a lemma for each runtime operation and constructor a line names.
 
-**All 76 are proved** (2026-11-21). The last eight (`$eo_typeof`,
-`$eo_is_bool_type`, `$eo_push_proven`, `$eo_invoke_cmd_step_pop`,
-`$eo_invoke_cmd`, `$eo_invoke_cmd_list`, `$eo_invoke_assume_list` with its
-hand-written fold, and `$eo_checker_is_refutation`) waited on `$eo_typeof`'s
-selector case.
-- **The fix:** with cvc5/ethos#286 and cvc5/logos#521, a function type
-  whose parts call a program is built with logos's guarded `__eo_mk_apply`,
-  as the runtime's `apply` builds it. The emitter writes `apply_mk_rep`
-  for it (Ethos fork `2a9bd4b`).
-- **The other six** of the 82 are the datatype operators below, which
-  have no logos function.
-
-In the full CPC (484 of 1,103), `$eo_state_proven_nth` and
-`$eo_cmd_step_pop_proven` are proved, and:
-- `$eo_to_smt` is past `uconst_id` and stops at case 170 (the native
-  operation `mk_rational`), with `$eo_to_smt_distinct`,
-  `$eo_to_smt_distinct_pairs` and `$eo_to_smt_typed_list_elem_type`
-  waiting on it;
-- `$eo_mk_premise_list` stops at `eo::cons` with an operator that nests to
-  the left (the CPC has some);
-- `$eo_cmd_step_proven` stops at its case 556, a literal that is not a
-  Boolean;
-- `$eo_typeof` is past its selector case and stops at a call of
-  `$eo_typeof_@from_bools`.
-
-Since then (2026-11-27, 958 of 1,103): `$eo_mk_premise_list` is proved,
-pinned to `and` (see "A requirement that pins an operator"). `$eo_to_smt`
-and its three waiting programs are proved, with `$smtx_typeof` and its
-bindings and repeat. That took specs of the natives `mk_rational` (an
-error for a zero denominator, where logos divides by zero as 0),
-`const_id` (as `uconst_id`, with `@c.`) and `zmult`. It also took `Valid`
-of SMT bindings (`PathosProofsCpc/Valid.lean`).
-
 **Fall-through helpers** (2026-11-27, 975 of 1,103). Where a program's
 cases do not fit one Lean `match`, logos falls through to helpers
 `__eo_l_1___f`, `__eo_l_2___f`, ..., each holding the next run of cases.
@@ -1387,10 +1273,6 @@ equations apart with `Apply.injEq`, splits the conjunctions and
 substitutes. Together they prove `$eo_prog_bv-extract-mult-leading-bit`
 (16 arguments), whose spec of case 0 takes 12,449,192 heartbeats: its
 `[heartbeats]` entry is 25,000,000.
-
-The CPC crate and its proofs are now generated from logos `bdcbd95f`,
-which has #521, so the selector's type is guarded in both, as in CpcMini.
-They are still not built (stage 5).
 
 `$eo_prog_scope`'s application of a term that may be stuck (the first
 finding below) is proved since its proof argument is assumed OK. The lemmas of `construct` and `destruct` are generated for
@@ -1526,9 +1408,11 @@ logos's own executable has a theorem of the same shape,
 its checks are proved against the predicates `correct___eo_is_refutation`
 takes, directly.
 
-**It is unconditional**, for CpcMini (2026-11-21) and for the full CPC
-(2026-12-02, at logos `f27ef6c1`; again at `0302791e`, with logos's proofs
-of the rules built in CI only).
+**It is unconditional**, for CpcMini (since 2026-11-21) and for the full
+CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
+`184a08ac` and the checkers from Ethos `6a4c7d13`, the Proofs workflow
+built and audited both on 2026-12-03 (run 47253696474, on `fecf160`, with
+logos's proofs from the build logos's CI published for `184a08ac`).
 - `check_proof_correct_of_spec` is the same theorem from any proofs of
   the specs of `$eo_checker_is_refutation` (`CheckerIsRefutationSpec`) and,
   since the re-pin to logos `0302791e` and Ethos `ece35e51` (2026-12-02),
@@ -1546,19 +1430,23 @@ of the rules built in CI only).
 **Its trust base.**
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
-  of the library uses: 9,545 and 84,125 theorems at logos `f27ef6c1`; at
-  `0302791e`, 9,685 and, without `Top`, which was not built locally,
-  86,432). `#print axioms` of the CPC `check_proof_correct`, and of
-  `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33 assumptions (Lean's three and 30 of `Trusted.lean`, the
-  specs of `num.rs`'s functions and the embedding of ℤ and ℚ) and 33
-  declarations (`num.Integer`, `num.Rational` and their functions, which
-  add no trust).
+  of the library uses: in the run above, 9,742 theorems of CpcMini's
+  library on 31 assumptions and 33 declarations, and 87,191 of the CPC's
+  on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
+  `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
+  assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
+  `num.rs`'s functions and the embedding of ℤ and ℚ) and 33 declarations
+  (`num.Integer`, `num.Rational` and their functions, which add no
+  trust).
 - **Charon and Aeneas:** that the Lean of the checker is the Rust's
   meaning.
 - **logos's definitions** (`eo_satisfiability`, the SMT model, the
   checker's functions, and since cvc5/logos#542 its generated translation
   checks, `Cpc/CmdTranslation.lean`, which its `cmdTranslationOk` is
-  defined by) and its proofs, at `0302791e`. Its
+  defined by) and its proofs, at `184a08ac` (`LOGOS_PROOFS_REV`; its Lean
+  is that of `94cf461e`). For a build of its proofs downloaded from logos's
+  release rather than built here (below, "In CI"), also the logos CI run
+  that built it. Its
   `correct___eo_is_refutation` rests on Lean's three axioms only.
 - **The boundary**, unverified:
   - `Store::check_proof` runs `check_proof_inner` on a thread with a
@@ -1693,50 +1581,9 @@ cached and built incrementally:
   Without that, every branch with a Proofs run kept about 4 GB, and on
   2026-12-03 a re-pin branch and two others evicted all of main's entries.
 
-**logos `2db2e487` did not build** (found 2026-12-01). cvc5/logos#533
-rewrote logos's proofs for list operators guarded by their arguments being
-lists; its last regeneration (cvc5/ethos#298) left `__eo_list_concat` with
-only the nils' equality, which implies the rest, and gave `list_minclude`,
-`list_diff` and `list_inter` that guard, and the proofs were not built
-again (logos's CI builds a sample of the rules only). cvc5/logos#541
-(`f27ef6c1`) fixes the proofs, with no definition changed; pathos pins it.
+## What the theorem does not cover
 
-**logos `0302791e` did not build either** (found 2026-12-03). cvc5/logos#542
-changed what `cmdTranslationOk` of a step unfolds to, and modules that
-took its parts the old way failed, with `Cpc.Proofs.Checker`: 34 in the
-errors printed (`ResolutionSupport` and 33 rules), 47 changed by the fix.
-logos's CI built a sample of the rules only (it builds them all since
-cvc5/logos#544). pathos's
-Proofs run found it, once `scripts/logos-proofs-build` printed Lean's errors
-of a failed step. cvc5/logos#543 (`94cf461e`) fixes the proofs, with no
-definition changed; pathos pins it.
-
-## What is missing for the theorem
-
-Nothing, for the checker: the theorem is proved for CpcMini and for the
-full CPC, unconditionally, under the trust above. The items this section
-listed (the runtime, `Rep` for every embedded type, every program, the
-`norm` lemmas, the top) are done: every program of both calculi has a
-generated proof whose spec is exact (`Represents.rep` of logos's result,
-with no `norm`), and the runtime that the proofs reach is proved, or
-assumed in `Trusted.lean` and listed in `axioms-allowed.txt`.
-
-What the theorem does not cover is its boundary, by decision: the front
-end (tested, not verified), `front.rs`'s thread, and termination.
-
-## An estimate
-
-What was estimated here (the runtime by hand, the generator and the tactic,
-logos's side) is done. The last piece, the top-level theorem for CPC, was
-estimated at 800 to 1,200 lines and one to four sessions, the spread being
-whether the 617 rules' masks could be checked by enumeration. They could, in
-seconds (`mask_agrees`), and pathos's side took about 1,100 lines
-(`TopArgs`, `Masks`, `TopCore`, `Top`, `PathosProofsCpc/Masks.lean`) and
-one session. What it costs beyond that is machine time: logos's proof of
-CPC's rules, built once per logos revision.
-
-Since cvc5/ethos#302 the masks are generated and proved like any program,
-and the hand-written part shrank: `TopArgs`, `Masks` and
-`PathosProofsCpc/Masks.lean` (767 lines, with what `TopCore` had of the masks: about 880) are gone, and `TopCore` reads
-`$eo_translatable_proof`'s result as logos's side conditions in about 70
-lines, one source for both calculi.
+By decision, its boundary: the front end that builds the checker's input
+from a proof's text (tested against Ethos and logos, not verified),
+`front.rs`'s thread, verdicts other than `Correct`, and runs that do not
+end. [trust.md](trust.md) lists them with the rest of the trust.

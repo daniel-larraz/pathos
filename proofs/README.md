@@ -1,10 +1,14 @@
 # proofs
 
 Lean proofs about the compiled checker: that the Rust which Charon and
-Aeneas translate does what logos's definitions say. A Lake project of its
-own, outside the Rust workspace. What is proved, what is trusted, and what
-is missing for a theorem about `pathos` are in
-[docs/proofs.md](../docs/proofs.md).
+Aeneas translate does what logos's definitions say, up to the top-level
+theorem (`check_proof_correct` in `PathosProofs/Top.lean`): a `Correct`
+verdict means the assumptions are unsatisfiable. This project proves it
+for CpcMini; `proofs-cpc/` instantiates the same library for the full CPC,
+the checker `pathos` runs. A Lake project of its own, outside the Rust
+workspace. What is proved and what is trusted are in
+[docs/proofs.md](../docs/proofs.md) and, on one page,
+[docs/trust.md](../docs/trust.md).
 
 | | |
 | --- | --- |
@@ -13,6 +17,7 @@ is missing for a theorem about `pathos` are in
 | `PathosProofs/Store/` | The store: its table of terms, its invariant, its operations, the cache of program results, and the relation between handles and logos's terms. |
 | `PathosProofs/Runtime/` | Written by hand: what the runtime's operations and the signature's constructors do, in the form generated proofs use, and the relations between handles and logos's values. |
 | `PathosProofs/Tactic.lean` | Written by hand: the tactics that the lines of generated proofs are written in. |
+| `PathosProofs/TopCore.lean`, `PathosProofs/Top.lean` | Written by hand: the top-level theorem, `check_proof_correct` and `check_proof_correct_64`. |
 | `MiniCases.lean`, `MiniCacheSem.lean`, `MiniProofs.lean` | Generated with `generated/cpcmini-checker` (`scripts/generate-mini`): the cases of logos's programs as functions, what the cache of results holds, and the proofs that the generated programs compute what logos's functions do. Never edited. |
 | `axioms-allowed.txt` | Every axiom a theorem may rest on. |
 | `audit/Axioms.lean` | Collects the axioms in use, for `scripts/proofs-axioms`. |
