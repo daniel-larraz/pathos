@@ -1543,7 +1543,11 @@ cached and built incrementally:
   job took 162; 66 minutes with the parts importing only what they use and
   five batches planned from measured times (run 47356507824: `base` 19,
   batches 25 to 39, `final` 3, on runners about a fifth slower than the
-  first run's); with nothing to build, 9 (run 47298371020, `base` 3).
+  first run's); with nothing to build, 9 (run 47298371020, `base` 3). The 19 minutes of
+  `base` (17 of Lean, against 30) are since the modules that name no
+  generated function import the translated checker's runtime
+  (`CpcChecker.Runtime`), not all of `CpcChecker`, and so no longer wait
+  for its 13 parts, which build one after another (run 47333019186).
 - **logos's proofs** are built by up to three jobs in a row (each
   `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
   saves what Lake finished and the next job continues; an interrupted
