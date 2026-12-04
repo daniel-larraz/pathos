@@ -16,8 +16,16 @@ const PRELUDE: &str = "(declare-const P (-> Int Bool))
 /// Reads `input` after CPC and [`PRELUDE`], and gives the term `t` is
 /// defined as, or the error.
 fn read(opts: Options, input: &str) -> Result<(State, Term), String> {
+    read_after(opts, "", input)
+}
+
+/// [`read`], with `sig` read as a signature after CPC.
+fn read_after(opts: Options, sig: &str, input: &str) -> Result<(State, Term), String> {
     let mut st = State::new(opts, Box::new(|_| {}), Box::new(|_| {}));
     Parser::new(&mut st, CPC.to_vec(), "Cpc.eo", true, false)
+        .parse_all()
+        .map_err(|e| e.to_string())?;
+    Parser::new(&mut st, sig.as_bytes().to_vec(), "s.eo", true, false)
         .parse_all()
         .map_err(|e| e.to_string())?;
     let proof = format!("{PRELUDE}{input}");
@@ -275,4 +283,125 @@ fn the_signatures_macros_are_checked_too() {
          ($str_reduction_pred_case_conv @var.str_index \"a\" true)))",
     );
     accepted("(define t () (forall ((s String)) ($str_reduction_pred_case_conv s \"a\" true)))");
+}
+
+/// A binder of a macro's body whose head is not known until the macro is
+/// applied (a parameter, or an `eo::ite` choosing between binders) may
+/// become any binder: every parameter under it is taken to be captured.
+#[test]
+fn a_binder_whose_head_is_a_parameter_may_capture_anything() {
+    // the binder is the argument Q
+    refused(
+        "(define g ((Q (-> @List Bool Bool)) (a Int)) \
+         (Q (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))
+(define t () (forall ((x Int)) (g forall x)))",
+    );
+    refused(
+        "(define g ((Q (-> @List Bool Bool)) (b Bool)) (Q (@list (eo::var \"x\" Int)) b))
+(define t () (forall ((x Int)) (g forall (= x 0))))",
+    );
+    // the binder with its variable list is the argument Q
+    let g = "(define g ((Q (-> Bool Bool)) (a Int)) (Q (= (eo::var \"x\" Int) a)))\n";
+    refused(&format!(
+        "{g}(define t () (forall ((x Int)) (g (_ forall (@list (eo::var \"x\" Int))) x)))"
+    ));
+    refused(&format!(
+        "{g}(define t () (forall ((x Int)) (g (forall (@list (eo::var \"x\" Int))) x)))"
+    ));
+    // the binder is chosen by a parameter
+    refused(
+        "(define g ((c Bool) (a Int)) \
+         (_ (eo::ite c forall exists) (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))
+(define t () (forall ((x Int)) (g true x)))",
+    );
+    // a function parameter applied: it may be a binder too
+    refused(
+        "(define g ((h (-> Int Bool)) (a Int)) (h a))
+(define t () (forall ((x Int)) (g (P) x)))",
+    );
+    // arguments that mention no bound variable are still accepted
+    accepted(
+        "(define g ((Q (-> @List Bool Bool)) (a Int)) \
+         (Q (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))
+(define t () (forall ((x Int)) (g forall 1)))",
+    );
+}
+
+/// The head of a binder application is found through every application of
+/// its spine: a binder taking two bodies, `(((b L) F) G)`, as a signature
+/// may declare one (a proof may not, `logos_commands`).
+#[test]
+fn a_binder_with_two_bodies_is_seen() {
+    let sig = "(declare-const myq (-> @List Bool Bool Bool) :binder @list)";
+    let input = "(define f ((a Int)) (myq ((x Int)) true (= x a)))
+(define t () (forall ((x Int)) (f x)))";
+    let e = read_after(Options::cpc_checker(), sig, input)
+        .map(|_| ())
+        .unwrap_err();
+    assert!(e.contains("would be captured"), "{e}");
+    read_after(Options::default(), sig, input).unwrap();
+    let ok = "(define f ((a Int)) (myq ((x Int)) true (= x a)))
+(define t () (forall ((z Int)) (f z)))";
+    let (s1, t1) = read_after(Options::cpc_checker(), sig, ok).unwrap();
+    let (s2, t2) = read_after(Options::default(), sig, ok).unwrap();
+    assert_eq!(s1.ck.show(t1), s2.ck.show(t2));
+}
+
+/// The error `pathos` gives for `input`, read as a proof; Ethos reads it.
+#[track_caller]
+fn refused_command(input: &str) -> String {
+    let e = read(Options::cpc_checker(), input).map(|_| ()).unwrap_err();
+    read(Options::default(), input).unwrap();
+    e
+}
+
+/// `logos_commands`: a proof uses only the commands logos reads, and no
+/// attributes on `declare-const` or `define`.
+#[test]
+fn a_proof_uses_only_the_commands_logos_reads() {
+    let e = refused_command(
+        "(program $p ((a Int)) :signature (Int) Bool ((($p a) (forall ((x Int)) (= x a)))))
+(define t () (forall ((x Int)) ($p x)))",
+    );
+    assert_eq!(
+        e,
+        "Error: t.cpc:3.2: Cannot use program in a proof: pathos reads only the commands logos \
+         reads (declare-const, declare-sort, declare-datatype, declare-datatypes, define, \
+         include, reference, assume, assume-push, step and step-pop)\n"
+    );
+    for cmd in [
+        "(declare-rule myr ((a Int)) :args (a) :conclusion (forall ((x Int)) (= x a)))",
+        "(declare-parameterized-const c ((n Int)) Int)",
+        "(declare-consts <numeral> Int)",
+        "(echo \"a\")",
+        "(set-option :print-dag false)",
+    ] {
+        let e = refused_command(&format!("{cmd}\n(define t () true)"));
+        assert!(
+            e.contains("pathos reads only the commands logos reads"),
+            "{e}"
+        );
+    }
+    for cmd in ["(exit)", "(reset)"] {
+        let e = read(
+            Options::cpc_checker(),
+            &format!("{cmd}\n(define t () true)"),
+        )
+        .map(|_| ())
+        .unwrap_err();
+        assert!(
+            e.contains("pathos reads only the commands logos reads"),
+            "{e}"
+        );
+    }
+    for cmd in [
+        "(declare-const myq (-> @List Bool Bool Bool) :binder @list)",
+        "(declare-const myl (-> Int Int Int) :right-assoc-nil 0)",
+        "(define d () 1 :type Int)",
+    ] {
+        let e = refused_command(&format!("{cmd}\n(define t () true)"));
+        assert!(e.contains("Cannot use attributes on"), "{e}");
+    }
+    // without attributes, as cvc5 writes them
+    accepted("(declare-const c Int)\n(define d () (+ c 1))\n(define t () (= d 2))");
 }

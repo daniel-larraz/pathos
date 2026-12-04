@@ -1,0 +1,4 @@
+(declare-rule myr ((a Int)) :args (a) :conclusion (forall ((x Int)) (= x a)))
+(assume @a (not (= true true)))
+(step @p1 (= true true) :rule refl :args (true))
+(step @p2 false :rule contra :premises (@p1 @a))

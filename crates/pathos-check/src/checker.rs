@@ -41,6 +41,15 @@ pub struct Options {
     /// option of Ethos: `pathos` sets it ([`Options::cpc_checker`]),
     /// `pathos-eo` never does.
     pub refuse_capture: bool,
+    /// In a proof (not a signature or a reference file), read only the
+    /// commands logos's parser reads, and no attributes on `declare-const`
+    /// or `define`: `program`, `declare-rule`, `declare-parameterized-const`,
+    /// `declare-consts`, `echo`, `exit`, `reset` and `set-option` are
+    /// refused. A program or a binder a proof declares itself would
+    /// substitute, or bind, in ways `refuse_capture` does not follow. Not an
+    /// option of Ethos: `pathos` sets it ([`Options::cpc_checker`]),
+    /// `pathos-eo` never does. It does not change how a signature loads.
+    pub logos_commands: bool,
 }
 
 impl Default for Options {
@@ -59,6 +68,7 @@ impl Default for Options {
             reference_define_fun_ho: false,
             keep_all_chars: false,
             refuse_capture: false,
+            logos_commands: false,
         }
     }
 }
@@ -66,11 +76,12 @@ impl Default for Options {
 impl Options {
     /// The options `pathos`, the checker of CPC proofs, reads with: Ethos's
     /// defaults, and where Ethos's reading of a term is a bug, logos's
-    /// (`keep_all_chars`, `refuse_capture`).
+    /// (`keep_all_chars`, `refuse_capture`, `logos_commands`).
     pub fn cpc_checker() -> Options {
         Options {
             keep_all_chars: true,
             refuse_capture: true,
+            logos_commands: true,
             ..Options::default()
         }
     }

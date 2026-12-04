@@ -15,6 +15,10 @@
 //!   (cvc5/logos#552); Ethos, and `pathos` before, captured it and found
 //!   the refutations of these satisfiable assumptions `correct`. Those
 //!   that do not capture are read as before.
+//! - `command-*`: a command logos does not read in a proof (`program`,
+//!   `declare-rule`), or a declaration with attributes (a binder the proof
+//!   declares), is refused, as in logos; a program captures as `define`
+//!   did, and logos's parser does not read these.
 
 use std::path::Path;
 use std::process::Command;
@@ -45,11 +49,22 @@ const WITNESSES: &[(&str, &str)] = &[
     ("capture-list-binder.cpc", "correct"),
     ("capture-list-binder-let.cpc", "correct"),
     ("capture-def-closed.cpc", "correct"),
+    ("capture-def-param-binder.cpc", REFUSED),
+    ("capture-def-param-binder-indexed.cpc", REFUSED),
+    ("capture-def-param-binder-applied.cpc", REFUSED),
+    ("capture-def-ite-binder.cpc", REFUSED),
+    ("command-program.cpc", COMMAND),
+    ("command-declare-rule.cpc", COMMAND),
+    ("command-binder-declared.cpc", COMMAND),
 ];
 
 /// No verdict: the front end refuses the proof, since reading it would
 /// capture a variable.
 const REFUSED: &str = "refused";
+
+/// No verdict: the proof uses a command, or an attribute, that logos does
+/// not read (`logos_commands`).
+const COMMAND: &str = "command";
 
 #[test]
 fn the_witnesses_get_their_verdicts() {
@@ -61,9 +76,14 @@ fn the_witnesses_get_their_verdicts() {
             .unwrap();
         let stdout = String::from_utf8_lossy(&out.stdout);
         let stderr = String::from_utf8_lossy(&out.stderr);
-        if expected == REFUSED {
+        if expected == REFUSED || expected == COMMAND {
+            let why = if expected == REFUSED {
+                "would be captured"
+            } else {
+                "logos"
+            };
             assert_eq!(stdout, "", "{file}");
-            assert!(stderr.contains("would be captured"), "{file}: {stderr}");
+            assert!(stderr.contains(why), "{file}: {stderr}");
             assert_eq!(out.status.code(), Some(1), "{file}");
             continue;
         }

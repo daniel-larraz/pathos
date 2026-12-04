@@ -137,7 +137,7 @@ adapter lets the interpreter compute it.
 
 ## Where the front end of `pathos` differs from `pathos-eo`'s
 
-`pathos` reads with `Options::cpc_checker()`: Ethos's defaults, and two
+`pathos` reads with `Options::cpc_checker()`: Ethos's defaults, and three
 options that are not Ethos's and that `pathos-eo` never sets
 ([daniel-larraz/pathos#1](https://github.com/daniel-larraz/pathos/issues/1)).
 
@@ -191,7 +191,10 @@ options that are not Ethos's and that `pathos-eo` never sets
   - a macro reached otherwise than by its name, as in `((as f Bool) a)`,
     is taken to have arguments that mention every variable in scope, and
     a binder of a macro's body whose variable list is a parameter is taken
-    to capture any variable;
+    to capture any variable, and so is any application in the body whose
+    head is not known until the macro is applied (a parameter, as in
+    `(Q (@list (eo::var "x" Int)) a)` applied to `forall`, or an `eo::ite`
+    choosing between binders), since it may become a binder;
   - where overloading may pick a shadowed binding of a name (the head of
     an application, or the symbol of an `as`), every binding counts.
 
@@ -207,6 +210,29 @@ options that are not Ethos's and that `pathos-eo` never sets
   and warns) is as in logos's `docs/smt-lib-conformance.md`. The witnesses
   are in `crates/pathos/tests/witnesses` (`capture-*`), and the cases in
   `crates/pathos-elab/tests/capture.rs`.
+- **`logos_commands`: a proof uses only the commands logos reads.** logos's
+  parser reads `declare-const`, `declare-fun`, `declare-sort`,
+  `declare-datatype`, `declare-datatypes`, `define`, `include`,
+  `reference`, `assume`, `assume-push`, `step` and `step-pop`, and refuses
+  anything else with `unrecognized command` (`parseCommand` in
+  `Logos/Parser/Core.lean`); its `declare-const` and `define` take no
+  attributes, since they match the exact shapes `(declare-const n T)` and
+  `(define n (params) body)`. `pathos` refuses the same in a proof (not in
+  the signature, which is read without this): `program`, `declare-rule`,
+  `declare-parameterized-const`, `declare-consts`, `echo`, `exit`, `reset`
+  and `set-option`, with
+
+  ```
+  Error: t.cpc:1.2: Cannot use program in a proof: pathos reads only the commands logos reads (declare-const, declare-sort, declare-datatype, declare-datatypes, define, include, reference, assume, assume-push, step and step-pop)
+  ```
+
+  and attributes on `declare-const` or `define` (`:binder`, `:type`, ...)
+  with `Cannot use attributes on declare-const in a proof: ...`. A program
+  substitutes its arguments without renaming as a macro does, a binder the
+  proof declares could bind in ways `refuse_capture` does not follow, and
+  none of these is in a proof cvc5 prints (none in the 1,251 proofs of the
+  corpus). `declare-fun` and `set-info` are not commands of a Eunoia
+  proof, for Ethos or `pathos`, outside reference files.
 
 `pathos-eo` keeps Ethos's reading of literals and names, and its capture (see
 [ethos-differences.md](ethos-differences.md), "Ethos behaviour that pathos
@@ -222,13 +248,15 @@ logos keeps with their bars (`|x|`) are plain names here.
 | --- | --- | --- |
 | A rule logos leaves out (`trust`, the rules about `lambda`); with the CPC of logos `a3232131`, also a term with `lambda` | Parse error | Error: the checker for CPC has no symbol, or no rule, of that name |
 | An `assume` after the first step | Parse error | Error, for the same reason: the checker takes the assumptions first |
-| `set-info`, `set-option`, `declare-parameterized-const`, `program`, `define` with `:type` | Parse error | Read as Ethos reads them |
+| `set-info` | Parse error | Error: not a command of a Eunoia proof (`Expected Eunoia command`) |
+| `declare-fun` | Read | Error, as for `set-info` |
+| `set-option`, `declare-parameterized-const`, `program`, `declare-rule`, `declare-consts`, `echo`, `exit`, `reset`; `declare-const` or `define` with attributes | Parse error | Error, for the same reason (`logos_commands`) |
 | An ill-typed term | Read; the checker rejects the step (`incorrect`) | Error from the front end, with Ethos's message |
 | A use of a parametric datatype that logos's parser cannot resolve | The term is stuck: `incorrect` | Read, when the types determine the instance |
 | A symbol the proof declares under the name of a CPC operator | Chosen by type | Chosen by Ethos's overloading |
 | A control character other than whitespace in a quoted symbol, or a byte from 128 up in a symbol that is not quoted | Read | Error, from Ethos's lexer |
 | `(declare-const F (-> Type Type))` applied, `(F U)` | An application of a constant: no SMT-LIB translation, `incomplete` | A sort, as for `(declare-sort F 1)`: the front end does not tell the two apart |
-| A macro whose body binds `x` with a variable list given as a term, `(forall (@list (@var "x" Int)) ...)`, applied to an argument that mentions a bound `x` | Read: the argument is captured (logos binds names only for a sorted variable list) | Refused: the binders of a macro's body are found on its term, whatever syntax made them |
+| A macro whose body binds `x` with a variable list given as a term, `(forall (@list (@var "x" Int)) ...)`, applied to an argument that mentions a bound `x` | Read: the argument is captured (logos binds names only for a sorted variable list) | Refused: the binders of a macro's body are found on its term, whether written with a sorted variable list or a list term; an application whose head has parameters is taken to be a binder of anything |
 
 ## What depends on the stage
 

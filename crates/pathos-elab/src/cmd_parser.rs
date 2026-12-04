@@ -81,6 +81,23 @@ impl Parser<'_> {
         Ok(tok)
     }
 
+    /// Whether this input is a proof read with `Options::logos_commands`.
+    fn reads_as_logos(&self) -> bool {
+        self.st.ck.opts.logos_commands && !self.is_signature && !self.is_reference
+    }
+
+    /// With [`Parser::reads_as_logos`], an error if attributes follow, at
+    /// the end of `cmd`: logos reads none.
+    fn refuse_attributes(&mut self, cmd: &str) -> Result<()> {
+        if self.reads_as_logos() && self.lex.peek_token()? != Token::Rparen {
+            return Err(self.lex.parse_error(format!(
+                "Cannot use attributes on {cmd} in a proof: pathos reads declarations and \
+                 definitions as logos does, without attributes"
+            )));
+        }
+        Ok(())
+    }
+
     /// Reads and runs the next command. Returns false at the end of the
     /// input.
     pub fn parse_next_command(&mut self) -> Result<bool> {
@@ -106,6 +123,26 @@ impl Parser<'_> {
             return Ok(false);
         }
         let tok = self.next_command_token()?;
+        if self.reads_as_logos()
+            && matches!(
+                tok,
+                Token::DeclareConsts
+                    | Token::DeclareParameterizedConst
+                    | Token::DeclareRule
+                    | Token::Program
+                    | Token::Echo
+                    | Token::Exit
+                    | Token::Reset
+                    | Token::SetOption
+            )
+        {
+            let name = self.lex.token_str().to_string();
+            return Err(self.lex.parse_error(format!(
+                "Cannot use {name} in a proof: pathos reads only the commands logos reads \
+                 (declare-const, declare-sort, declare-datatype, declare-datatypes, define, \
+                 include, reference, assume, assume-push, step and step-pop)"
+            )));
+        }
         match tok {
             Token::Assume | Token::AssumePush => self.cmd_assume(tok == Token::AssumePush)?,
             Token::DeclareConst | Token::DeclareFun | Token::DeclareParameterizedConst => {
@@ -294,6 +331,7 @@ impl Parser<'_> {
         let mut ck = Attr::None;
         let mut cons = None;
         if tok != Token::DeclareFun {
+            self.refuse_attributes("declare-const")?;
             let mut attrs = AttrMap::new();
             self.parse_attribute_list(AttrCtx::Const, None, &mut attrs, None)?;
             (ck, cons) = self.process_attribute_map(&attrs)?;
@@ -834,6 +872,7 @@ impl Parser<'_> {
                 expr = self.st.ck.mk_expr(Kind::LAMBDA, &[vl, expr]);
             }
             if tok == Token::Define {
+                self.refuse_attributes("define")?;
                 let mut attrs = AttrMap::new();
                 self.parse_attribute_list(AttrCtx::Define, Some(expr), &mut attrs, None)?;
             }

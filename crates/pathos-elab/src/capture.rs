@@ -22,7 +22,9 @@
 //!   name was bound that rebinds `x`, is refused ([`Tracker::note_use`]).
 //! - A macro's body was read where it was defined, and is a term by now: for
 //!   each parameter, the binders around its occurrences in the body are
-//!   found on that term ([`Tracker::lambda_captures`]). An argument of a
+//!   found on that term ([`Tracker::lambda_captures`]); an application
+//!   whose head has parameters may become any binder, and is taken to
+//!   capture anything. An argument of a
 //!   direct application is read noting what it mentions, and is refused if
 //!   one of those binders rebinds a variable it mentions. In other forms,
 //!   `((as f T) a)` and the like, each argument is taken to mention every
@@ -345,24 +347,47 @@ impl Tracker {
     }
 }
 
-/// The variables bound by `t`, if it is a binder application: `(b L F ...)`
-/// or `((b L) F ...)`, where `b` has the `:binder` or `:let-binder`
-/// attribute. `Some(None)` if `L` is not known yet (it has parameters).
+/// The variables bound by `t`, if it may be a binder application. Its
+/// head is found by following the heads of its applications (`(b L F ...)`,
+/// `((b L) F)`, `(((b L) F) G)`, ...). For a head with the `:binder` or
+/// `:let-binder` attribute, the variables of `L`, its first argument.
+/// `Some(None)` if the variables are not known until the macro is applied:
+/// `L` has parameters, or the head itself does (a parameter, or an
+/// `eo::ite` choosing between binders), so that it may become any binder.
 fn bound_by(ck: &Checker, t: Term) -> Option<Option<Vec<Term>>> {
     if ck.store.kind(t) != Kind::APPLY || ck.store.num_children(t) < 2 {
         return None;
     }
-    let is_binder = |h: Term| matches!(ck.attribute_kind(h), Attr::Binder | Attr::LetBinder);
-    let hd = ck.store.child(t, 0);
-    let list = if is_binder(hd) {
-        ck.store.child(t, 1)
-    } else if ck.store.kind(hd) == Kind::APPLY
-        && ck.store.num_children(hd) == 2
-        && is_binder(ck.store.child(hd, 0))
-    {
-        ck.store.child(hd, 1)
-    } else {
+    // the innermost application of the spine, and the head
+    let mut app = t;
+    loop {
+        let hd = ck.store.child(app, 0);
+        if ck.store.kind(hd) == Kind::APPLY && ck.store.num_children(hd) >= 1 {
+            app = hd;
+        } else {
+            break;
+        }
+    }
+    let hd = ck.store.child(app, 0);
+    if !ck.store.is_ground(hd) {
+        return Some(None);
+    }
+    if !matches!(ck.attribute_kind(hd), Attr::Binder | Attr::LetBinder) {
         return None;
+    }
+    let list = if ck.store.num_children(app) >= 2 {
+        ck.store.child(app, 1)
+    } else {
+        // `((b) L ...)`: the first argument is in the next application out
+        let mut outer = t;
+        loop {
+            let inner = ck.store.child(outer, 0);
+            if inner == app {
+                break;
+            }
+            outer = inner;
+        }
+        ck.store.child(outer, 1)
     };
     if !ck.store.is_ground(list) {
         return Some(None);

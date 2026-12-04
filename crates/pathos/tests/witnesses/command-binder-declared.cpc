@@ -1,0 +1,5 @@
+(declare-const myq (-> @List Bool Bool Bool) :binder @list)
+(define f ((a Int)) (myq ((x Int)) true (= x a)))
+(assume @a (not (= (forall ((x Int)) (f x)) (forall ((x Int)) (myq ((x Int)) true (= x x))))))
+(step @p1 (= (forall ((x Int)) (f x)) (forall ((x Int)) (myq ((x Int)) true (= x x)))) :rule refl :args ((forall ((x Int)) (f x))))
+(step @p2 false :rule contra :premises (@p1 @a))

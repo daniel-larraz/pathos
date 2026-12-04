@@ -1,0 +1,4 @@
+(program $p ((a Int)) :signature (Int) Bool ((( $p a) (forall ((x Int)) (= x a)))))
+(assume @a (not (= (forall ((x Int)) ($p x)) (forall ((x Int)) (forall ((x Int)) (= x x))))))
+(step @p1 (= (forall ((x Int)) ($p x)) (forall ((x Int)) (forall ((x Int)) (= x x)))) :rule refl :args ((forall ((x Int)) ($p x))))
+(step @p2 false :rule contra :premises (@p1 @a))

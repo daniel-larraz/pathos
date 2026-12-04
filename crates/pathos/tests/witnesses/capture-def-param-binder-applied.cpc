@@ -1,0 +1,4 @@
+(define g ((Q (-> Bool Bool)) (a Int)) (Q (= (eo::var "x" Int) a)))
+(assume @a (not (= (forall ((x Int)) (g (forall (@list (eo::var "x" Int))) x)) (forall ((x Int)) (forall ((x Int)) (= x x))))))
+(step @p1 (= (forall ((x Int)) (g (forall (@list (eo::var "x" Int))) x)) (forall ((x Int)) (forall ((x Int)) (= x x)))) :rule refl :args ((forall ((x Int)) (g (forall (@list (eo::var "x" Int))) x))))
+(step @p2 false :rule contra :premises (@p1 @a))
