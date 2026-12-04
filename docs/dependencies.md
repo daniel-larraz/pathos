@@ -2,7 +2,10 @@
 
 pathos forbids `unsafe` code in its own crates. This file accounts for the
 `unsafe` code in every dependency, direct and indirect, as listed in
-`Cargo.lock`. See "Memory safety" in [brief.md](brief.md).
+`Cargo.lock`. The `unsafe` code that can run is part of what `pathos`
+trusts ([trust.md](trust.md)): the theorem is about the Lean of the
+checker, and `malachite`'s arithmetic, behind the checker's numbers, is
+assumed, not proved.
 
 For each dependency: its version, whether it contains `unsafe` code, where,
 whether pathos can reach that code, and why it is acceptable. Adding a
@@ -306,7 +309,8 @@ corruption. The check for that is the large-number cases: `eo::add`,
 on operands from 64 bits to a million bits, far past the FFT threshold,
 compared with Ethos (which uses GMP) and with values computed
 independently. They are the `bignum` row of the gate table in
-[evidence.md](evidence.md).
+[history/evidence.md](history/evidence.md), and the gate runs in CI on
+every platform.
 
 On a CPU with AVX2 and FMA the items of `malachite-nz` and `bytemuck` run
 and those of `wide` and `safe_arch` do not; on a CPU without, the reverse.

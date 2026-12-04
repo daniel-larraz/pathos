@@ -1,9 +1,15 @@
 # Differences from Ethos
 
-Two lists. The first is behaviour of Ethos that looks like a bug and that
-pathos reproduces, because pathos must behave exactly like the reference
-(see [brief.md](brief.md)). The second is where pathos does not behave like
-Ethos.
+pathos's front end (the lexer, the parser and elaboration, in
+`crates/pathos-syntax`, `-term`, `-check` and `-elab`) reads a proof as
+Ethos does, and `pathos` builds its checker's input from what it reads;
+`pathos-eo`, the interpreter for any Eunoia signature, is that front end
+with Ethos's checker reimplemented. The front end is not verified
+([trust.md](trust.md)): that it matches Ethos, which the comparisons with
+Ethos check, is part of the case for it. This file has two lists. The
+first is behaviour of Ethos that looks like a bug and that pathos
+reproduces, so as to stay comparable with the reference. The second is
+where pathos does not behave like Ethos.
 
 The reference is Ethos `6a4c7d13` (cvc5/ethos main, 2026-12-03). Its
 checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
@@ -24,7 +30,7 @@ that described them are gone from the tables below, and where pathos gave an
 error of its own for an input on which Ethos crashed, it now gives Ethos's.
 The trie fix needed no change in pathos, which never deletes a term. What is
 still listed was not reported, or is still there. When Ethos changes again,
-the drift job (`docs/evidence.md`, "Keeping up with Ethos") goes red, and
+the drift job ([maintaining.md](maintaining.md), "Keeping up with Ethos") goes red, and
 pathos follows in a milestone of its own.
 
 ## Ethos behaviour that pathos reproduces
@@ -123,7 +129,7 @@ Ethos is built for Linux, macOS and Windows, each on x86-64 and arm64, and
 it does not behave the same on all six. Where its behaviour is defined,
 pathos does on each platform what Ethos does there. CI compares the two on
 every one of them (the `tests`, `cli`, `bignum` and `fuzz` gates and
-`scripts/platform-probe`; see [evidence.md](evidence.md)).
+`scripts/platform-probe`; see [history/evidence.md](history/evidence.md), "Platforms").
 
 Ethos behaviour that depends on the platform, and that pathos follows:
 
@@ -260,8 +266,8 @@ builds them.
   kind cannot have, a builtin whose kind is not a compound one, a program
   that is not a list of cases, a store without the checker's own builtin
   terms, a string that is not Latin-1). [panics.md](panics.md) lists the
-  places, and [evidence.md](evidence.md) puts the question of trust to the
-  developers.
+  places, and [history/evidence.md](history/evidence.md) put the question of
+  trust to the Ethos developers. `pathos` reads no snapshot.
 - `--show-config` prints pathos's own name and version.
 - `-t` and `-v` fail with `tracing not enabled in this build`, as a release
   build of Ethos does.

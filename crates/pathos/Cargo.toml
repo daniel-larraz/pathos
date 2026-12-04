@@ -1,6 +1,6 @@
 [package]
 name = "pathos"
-description = "pathos: the checker for CPC proofs, with the checker compiled from CPC"
+description = "pathos: a verified proof checker for CPC, with the checker compiled from CPC"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

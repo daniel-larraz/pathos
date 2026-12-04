@@ -3,13 +3,14 @@
 A Rust panic is a controlled stop: an index out of range, a failed
 conversion or an explicit `panic!` ends the program with a message and exit
 status 101, without touching memory it should not. It is memory safe, but
-on bad input it is still a bug in pathos, because the run ends without the
-error message Ethos would print (see "Memory safety" in
-[brief.md](brief.md)).
+on bad input it is still a bug in pathos, because the run ends without a
+verdict or the error message Ethos would print.
 
 This file lists every place in pathos's non-test code that can panic and
-says, for each, why input cannot reach it, or what reaches it. It is the
-appendix of [evidence.md](evidence.md).
+says, for each, why input cannot reach it, or what reaches it. It was
+first the appendix of [history/evidence.md](history/evidence.md); for
+`pathos`, it is part of the case for its unverified front end
+([trust.md](trust.md)).
 
 It is two audits. The last section, "pathos (the CPC checker)", is the
 audit of `crates/pathos` at the commit that section names, and a script

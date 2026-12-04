@@ -1,53 +1,92 @@
 # pathos
 
-A memory-safe reimplementation of the [Ethos](https://github.com/cvc5/ethos)
-proof checker in Rust, meant as a drop-in replacement:
+**pathos is a verified proof checker for CPC**, the proof calculus cvc5
+writes. `pathos proof.cpc` answers `correct`, `incorrect` or `incomplete`,
+as logos does. Its checker is not written by hand: Ethos's `rust-meta`
+stage compiles it into Rust (`generated/cpc-checker`) from the CPC
+signature of [logos](https://github.com/cvc5/logos), whose Lean
+definitions give CPC its meaning and whose proofs show the calculus sound.
+Charon and Aeneas translate that Rust to Lean, and pathos proves in Lean,
+with no `sorry`, that whenever the compiled checker returns `Correct` on a
+list of assumptions and a proof, the assumptions are unsatisfiable as
+logos defines it (`check_proof_correct_64` in `PathosProofs.Top`, on a
+64-bit platform). The proof imports logos's own soundness proofs, and
+every one of the checker's 1,130 programs is proved.
 
-- **`pathos-eo`** replaces the `ethos` checker, for any Eunoia signature.
-  It takes the same inputs and options, and gives the same verdicts and
-  the same error messages, with the same positions.
-- **`pathos`** checks proofs in CPC alone, the calculus cvc5 writes, with
-  a checker compiled from CPC instead of interpreted: the Rust code that
-  Ethos's `rust-meta` stage generates
-  ([cvc5/ethos#274](https://github.com/cvc5/ethos/pull/274)), behind
-  pathos's own front end. It answers `correct`, `incorrect` or
-  `incomplete`, as logos does. It is new and unverified; see
-  [docs/pathos-cpc.md](docs/pathos-cpc.md). The compiled checker is
-  written so that Charon and Aeneas translate all of it to Lean
-  ([docs/aeneas.md](docs/aeneas.md)), and the first proofs about that
-  Lean, against logos's definitions, are in [proofs/](proofs/)
-  ([docs/proofs.md](docs/proofs.md)): a pilot, not yet a theorem about
-  `pathos`.
+What the theorem does not cover, and so what is trusted: the front end
+that reads the proof file and builds the checker's input (pathos's parser
+and elaborator, shared with `pathos-eo`, and the adapter), which is tested
+against Ethos and logos but not verified; the small untranslated part of
+the checker crate (`front.rs`: the checker's thread and text helpers); the
+33 assumptions listed in `proofs/axioms-allowed.txt` and enforced by
+`scripts/proofs-axioms` (Lean's three axioms and 30 specifications of the
+`malachite`-backed integer and rational functions); that Charon and
+Aeneas give the Rust its meaning; logos's definitions of CPC's semantics
+(and, for a downloaded build of logos's proofs, the logos CI run that
+built it); Lean's kernel; and the Rust toolchain and `malachite` that
+build the binary. The theorem is partial correctness of `correct`:
+`incorrect`, `incomplete`, errors and runs that do not finish carry no
+guarantee.
 
-(Until 2026-11-16 `pathos` was the name of the binary that is now
-`pathos-eo`.)
+**[docs/trust.md](docs/trust.md)** says this on one page, with how to
+check it yourself.
 
 pathos contains no `unsafe` code (the compiler enforces it) and no C or
-C++; its dependencies' `unsafe` code is traced and justified line by line.
-It is checked against Ethos `6a4c7d13` (`main` on 2026-12-03) by
-differential testing on all six platforms Ethos's CI covers: Linux, macOS
-and Windows, each on x86-64 and arm64. On the cvc5 proofs it takes about
-44% of Ethos's time and much less memory (3.7 GiB against 24.3 GiB on
-the largest, a 453 MB proof).
-
-**[docs/evidence.md](docs/evidence.md)** is the one page to read: what was
-compared, how to rerun each comparison, the differences from Ethos, and
-the open questions for the Ethos developers.
+C++; its dependencies' `unsafe` code is traced and justified line by line
+([docs/dependencies.md](docs/dependencies.md)).
 
 ## Using it
 
 ```sh
 cargo build --release --locked
+target/release/pathos proof.cpc
+```
+
+CPC is built in, so `pathos` takes no signature; the proof's `include`
+and `reference` commands are read and ignored. It exits with status 0 for
+`correct`, 1 for `incorrect` and 2 for `incomplete`; a proof it cannot
+read is an error on standard error, with status 1 and no verdict.
+`--explain` says which command of an incorrect proof the checker does not
+accept; [docs/pathos-cpc.md](docs/pathos-cpc.md) has the other options and
+how a proof is checked.
+
+## What is in the repository
+
+- `crates/pathos`: the `pathos` binary, its front end's adapter to the
+  compiled checker, and `--explain`.
+- `generated/cpc-checker`: the compiled checker (crate
+  `pathos-compiled-checker`), written by `scripts/generate-cpc` and never
+  edited by hand; `generated/cpcmini-checker`, the same for CpcMini,
+  logos's calculus of five rules.
+- `proofs/` and `proofs-cpc/`: the Lean proofs, for CpcMini and for the
+  full CPC ([docs/proofs.md](docs/proofs.md)).
+- `crates/pathos-syntax`, `-term`, `-check`, `-elab`: the front end,
+  shared by `pathos` and `pathos-eo`.
+- `crates/pathos-eo`: `pathos-eo`, below.
+
+## `pathos-eo`, the Eunoia interpreter
+
+`pathos-eo` checks proofs against any Eunoia signature by interpreting it,
+as the `ethos` checker does. It takes the same inputs and options, and
+gives the same verdicts and the same error messages, with the same
+positions; it is checked against Ethos `6a4c7d13` (`main` on 2026-12-03)
+by differential testing on the six platforms Ethos's CI covers (Linux,
+macOS and Windows, each on x86-64 and arm64). It is not part of the
+verified pipeline, and pathos no longer aims to replace Ethos with it; it
+stays as a secondary tool, and the comparisons with Ethos are also what
+tests the front end `pathos` shares with it. (Until 2026-11-16 `pathos`
+was the name of the binary that is now `pathos-eo`; until 2026-12-03 the
+repository also had `pathos-eoc`, a port of `ethos-eoc`, removed because
+the verified pipeline compiles the checker with Ethos's own.)
+
+```sh
 target/release/pathos-eo proof.cpc               # as `ethos proof.cpc`
 target/release/pathos-eo --include=cpc.eo proof.cpc
 ```
 
-`target/release/pathos proof.cpc` checks a CPC proof with the compiled
-checker; CPC is built in, so it takes no signature.
-
-Every option of `ethos` works the same way in `pathos-eo` (`pathos-eo --help`). Two are
-pathos's own, and `--help` does not list them, since its output is kept
-identical to Ethos's:
+Every option of `ethos` works the same way in `pathos-eo` (`pathos-eo
+--help`). Two are pathos's own, and `--help` does not list them, since
+its output is kept identical to Ethos's:
 
 - `--write-snapshot=FILE SIG.eo` loads a signature and saves the checker's
   state to `FILE`.
@@ -56,19 +95,47 @@ identical to Ethos's:
   A snapshot whose signature files have changed, or which is damaged,
   is ignored, and the signature is loaded as usual.
 
-These replace Ethos's `cpp_compiler` plugin, which compiles a signature
-into C++ for the same purpose.
-
-Release binaries for the six platforms, statically linked where Ethos's
-are, are built by CI on every push to `main` (the `pathos-<platform>`
-artifacts of the CI runs). They include the licence notices.
+On the cvc5 proofs `pathos-eo` took about 44% of Ethos's time and much
+less memory (3.7 GiB against 24.3 GiB on the largest, a 453 MB proof;
+measured 2026-11-16, [docs/history/evidence.md](docs/history/evidence.md)).
 
 ## How it is checked
 
-A harness ([`tools/difftest`](https://github.com/daniel-larraz/ethos/tree/difftest-harness/tools/difftest)
-in a fork of Ethos, pinned by commit in [difftest.env](difftest.env)) runs
-Ethos and pathos on the same inputs and compares the outcome, every error
-message and the output. `scripts/difftest <gate>` runs one comparison:
+**The proofs.** The Proofs workflow
+([proofs.yml](.github/workflows/proofs.yml), nightly and on demand) builds
+CpcMini's proofs and the full CPC's, each with `scripts/proofs-build`,
+which ends with the axiom audit (`scripts/proofs-axioms`: no `sorry`, no
+axiom outside `proofs/axioms-allowed.txt`). The top-level theorem imports
+logos's proof of every rule of CPC, about five hours of Lean on a
+standard runner; [logos-proofs.yml](.github/workflows/logos-proofs.yml)
+first downloads the build of those proofs that logos's CI publishes for
+the pinned revision (`scripts/logos-proofs-fetch`), and otherwise builds
+them in up to three jobs in a row. Built modules are cached, and every
+Sunday pathos's proofs are built from scratch. See
+[docs/proofs.md](docs/proofs.md), "Building it".
+
+**CI** ([ci.yml](.github/workflows/ci.yml)), on every push to `main` and
+every pull request:
+
+- `rust`: formatting, the panic audit against the commit it audits
+  (`scripts/check-panics`), the proofs' pins, overflow setting and
+  translation stamps (`scripts/proofs-build --no-build`, for both
+  projects), Clippy, and the tests in debug and release builds;
+- `generated`: both compiled checkers regenerated from the Ethos and
+  logos commits their `GENERATED.md` names, and compared with the
+  repository (`scripts/generate-cpc --check --from-note`);
+- `regressions` and `platforms`: the `tests`, `cli`, `bignum` and `fuzz`
+  comparisons with Ethos, on Linux and then on each of the six
+  platforms, with `scripts/platform-probe` for what depends on the
+  platform (line endings, file names, stack depth) and
+  `scripts/unsafe-reach` when what it measures may have changed.
+
+The comparisons with Ethos use a harness
+([`tools/difftest`](https://github.com/daniel-larraz/ethos/tree/difftest-harness/tools/difftest)
+in a fork of Ethos, pinned by commit in [difftest.env](difftest.env)),
+which runs Ethos and `pathos-eo` on the same inputs and compares the
+outcome, every error message and the output. `scripts/difftest <gate>`
+runs one comparison:
 
 | Gate | What both checkers run on |
 | --- | --- |
@@ -90,56 +157,56 @@ echo "ETHOS_HARNESS=$PWD/ethos" > .difftest.local
 ```
 
 then `scripts/difftest tests`, or `scripts/full-check` for everything
-(`--quick` leaves out `options` and `perf`).
+(`--quick` leaves out `options` and `perf`). The cvc5 proof gates need a
+cvc5 build and up to 24 GB of memory, so they run locally.
+`scripts/compare-logos` compares `pathos`'s verdicts with logos's on the
+harness's cvc5 proofs, also locally.
 
-CI runs, on every push to `main` and every pull request: formatting,
-Clippy and the tests in debug and release builds; the `tests`, `cli`,
-`bignum` and `fuzz` comparisons on each of the six platforms, with
-`scripts/platform-probe` for what depends on the platform (line endings,
-file names, stack depth). The cvc5 proof gates need a cvc5 build and up to
-24 GB of memory, so they run locally.
+CI's release binaries for the six platforms (the `pathos-<platform>`
+artifacts of the runs on `main`, with the licence notices) hold
+`pathos-eo` only, so far (`scripts/package`).
 
-## Keeping up with Ethos
+## Keeping up with Ethos and logos
 
-pathos is checked against one Ethos revision, `REFERENCE_REV` in
-[difftest.env](difftest.env). A separate workflow,
-[drift.yml](.github/workflows/drift.yml), compares pathos's `main` with
-the current `main` of cvc5/ethos every night (and on demand, with any
-revision): Ethos's own regressions at that commit, the command-line
-cases, large-number arithmetic and the fuzzing findings. The same runs
-locally:
-
-```sh
-scripts/drift                 # against cvc5/ethos main
-scripts/drift --rev <commit>  # against another revision
-```
-
-It blocks nothing. A red run means Ethos now does something pathos does
-not; [docs/evidence.md](docs/evidence.md#keeping-up-with-ethos) says what
-to do then.
-
-Its second job does the same for logos: `scripts/logos-drift` says whether
-cvc5/logos's `main` has moved from `LOGOS_REV`, and is red when a re-pin
-would need more than a bump (the regenerated checker differs, or a logos
-declaration the end-to-end theorem is stated with changed); see
-[docs/evidence.md](docs/evidence.md#keeping-up-with-logos).
+pathos pins one Ethos revision (`REFERENCE_REV` in
+[difftest.env](difftest.env), and the commit that compiles the checker, in
+`generated/cpc-checker/GENERATED.md`) and one logos revision (`LOGOS_REV`,
+and `LOGOS_PROOFS_REV` in [proofs/pins.env](proofs/pins.env)). A nightly
+workflow, [drift.yml](.github/workflows/drift.yml), says whether the
+current `main` of either has moved in a way pathos does not follow yet:
+`scripts/drift` compares pathos with Ethos's `main`, and
+`scripts/logos-drift` says whether a move of logos's `main` would need
+more than a bump of the pins (the regenerated checker differs, or a logos
+declaration the theorem is stated with changed). Both block nothing.
+[docs/maintaining.md](docs/maintaining.md) says what to do when one is
+red, and how to re-pin.
 
 ## Documents
 
-- [docs/evidence.md](docs/evidence.md): the case for replacing Ethos, on one page.
-- [docs/ethos-differences.md](docs/ethos-differences.md): every known difference from Ethos, and the Ethos behaviour pathos reproduces on purpose. What looked like bugs in Ethos was reported as cvc5/ethos#257 to #268.
+Read in this order:
+
+- [docs/trust.md](docs/trust.md): the theorem, what it covers, what is trusted, and how to check it.
+- [docs/pathos-cpc.md](docs/pathos-cpc.md): how `pathos` checks a proof: the front end, the adapter, the compiled checker; where it reads a proof differently from logos; measurements.
+- [docs/proofs.md](docs/proofs.md): the Lean proofs in detail: layout, building, what is assumed and why, the generated proofs, the top-level theorem, findings.
+- [docs/aeneas.md](docs/aeneas.md): how the checker is written for Charon and Aeneas, and translated.
+
+For maintainers:
+
+- [docs/maintaining.md](docs/maintaining.md): keeping up with Ethos and logos; re-pinning.
+- [docs/ethos-differences.md](docs/ethos-differences.md): every known difference of the front end and `pathos-eo` from Ethos, and the Ethos behaviour pathos reproduces on purpose.
 - [docs/dependencies.md](docs/dependencies.md): every dependency, its `unsafe` code, what of it can run, and why that is sound, per platform.
-- [docs/proofs.md](docs/proofs.md): the Lean proofs about the compiled checker: what is proved, what is trusted, what is missing.
 - [docs/panics.md](docs/panics.md): every place pathos could panic, and why input does not reach it.
-- [docs/brief.md](docs/brief.md) and [docs/reviews/](docs/reviews/): how pathos was built.
+- [docs/history/](docs/history/README.md): how pathos was built, when it aimed to replace Ethos: the milestone plan, the reviews, the evidence for the Ethos developers, and the journal of the proofs.
 
 ## How it was built
 
-pathos was written by an AI model (Claude) working milestone by milestone
-against [docs/brief.md](docs/brief.md); a second instance reviewed each
-milestone and kept the comparison harness, and a milestone was merged only
-after its comparisons with Ethos passed. The reviews are in
-[docs/reviews/](docs/reviews/).
+pathos was written by an AI model (Claude) working milestone by milestone,
+first as a Rust replacement for Ethos and then, from milestone 27, toward
+the verified checker for CPC; a second instance reviewed the early
+milestones and kept the comparison harness. The plan and the reviews are
+in [docs/history/](docs/history/README.md). The Verus work of milestones
+17 to 25 is archived under tags (`archive/verus`, and `archive/m17` to
+`archive/m25-*`).
 
 ## License
 

@@ -1,17 +1,26 @@
-# `pathos`: the checker for CPC
+# How `pathos` checks a proof
 
-The repository builds two checkers.
+`pathos` checks proofs in CPC, the calculus cvc5 writes. Its rules are
+not interpreted: they are Rust code that Ethos's `rust-meta` stage
+compiles from logos's CPC signature
+([cvc5/ethos#274](https://github.com/cvc5/ethos/pull/274), merged into
+Ethos's main branch). The compiled code mirrors, function by function, the
+checker of [logos](https://github.com/cvc5/logos), whose Lean definitions
+give CPC its meaning. Charon and Aeneas translate it to Lean
+([aeneas.md](aeneas.md)), and pathos proves that Lean correct against
+logos's definitions: if the compiled checker returns `Correct`, the
+assumptions are unsatisfiable as logos defines it
+([proofs.md](proofs.md), "The top-level theorem"; [trust.md](trust.md)
+for what that covers and what is trusted). This file is about the
+program: its parts, how a proof gets from its text to the compiled
+checker, where it reads a proof differently from logos, and what it
+costs.
 
-- **`pathos-eo`** reads any Eunoia signature and checks proofs against it by
-  interpreting the signature, as Ethos does. It is the binary the rest of
-  the documentation is about, and the one compared with Ethos.
-- **`pathos`** checks proofs in one calculus, CPC, the one cvc5 writes. Its
-  rules are not interpreted: they are Rust code that Ethos's `rust-meta`
-  stage compiles from CPC ([cvc5/ethos#274](https://github.com/cvc5/ethos/pull/274), merged into Ethos's main branch).
-  The compiled code mirrors, function by function, the checker of
-  [logos](https://github.com/cvc5/logos), which is proved sound in Lean. The
-  plan is to prove that the compiled checker computes what logos's does, so
-  that logos's theorem applies to `pathos`. Nothing of that is proved yet.
+The repository also builds `pathos-eo`, a checker for any Eunoia
+signature that interprets the signature, as Ethos does. It shares
+`pathos`'s front end and is compared with Ethos by the difftest harness,
+but it is not part of the verified pipeline; the
+[README](../README.md#pathos-eo-the-eunoia-interpreter) says what it is.
 
 `pathos` takes one proof and, like logos, prints `correct` (exit status 0),
 `incorrect` (1) or `incomplete` (2). A proof it cannot read is an error on
@@ -33,11 +42,12 @@ the message names the depth and `--depth`.
 
 ## The parts
 
-| Part | Where | Proved later? |
+| Part | Where | Verified? |
 | --- | --- | --- |
-| The compiled checker: rules, typing, the state of assumptions and steps, the final test | `generated/cpc-checker` (crate `pathos-compiled-checker`) | That is the plan: Charon and Aeneas translate all of it to Lean that compiles ([aeneas.md](aeneas.md)); nothing is proved yet |
-| The front end: lexer, parser, elaboration | `crates/pathos-syntax`, `-term`, `-check`, `-elab`, shared with `pathos-eo` | No, as logos's parser is not |
-| The adapter: from the front end's terms and commands to the compiled checker's | `crates/pathos/src/adapter.rs` | No |
+| The compiled checker: rules, typing, the state of assumptions and steps, the final test | `generated/cpc-checker` (crate `pathos-compiled-checker`) | Yes. Charon and Aeneas translate all of it but `num.rs` (whose functions are specified by assumptions) and `front.rs`, and `check_proof_correct` is about that Lean ([proofs.md](proofs.md)) |
+| The checker's thread, and what works on names and text | `generated/cpc-checker/src/front.rs`, with `names.rs` | No: not translated. `Store::check_proof` runs the proved `check_proof_inner` on a thread with a larger stack |
+| The front end: lexer, parser, elaboration | `crates/pathos-syntax`, `-term`, `-check`, `-elab`, shared with `pathos-eo` | No, as logos's parser is outside logos's theorem; compared with Ethos ([ethos-differences.md](ethos-differences.md)) |
+| The adapter: from the front end's terms and commands to the compiled checker's | `crates/pathos/src/adapter.rs` | No; compared with logos ("Comparing with logos", below) |
 
 `generated/cpc-checker` is generated code and is never edited by hand.
 `scripts/generate-cpc` writes it, from the commit of Ethos's main branch
@@ -160,8 +170,8 @@ one command at a time, to say which command the checker does not accept. It
 is kept in `explain.rs`, apart from the adapter, and never decides a
 verdict.
 
-Since milestone 28 the crate is written for Charon and Aeneas
-([aeneas.md](aeneas.md)): its generated functions are in modules
+The crate is written for Charon and Aeneas ([aeneas.md](aeneas.md)), as
+it has been since milestone 28: its generated functions are in modules
 `generated::part0` to `part12`, still reached as `generated::f`, and the
 literal's variants are `Lit::Boolean` and `Lit::Str`. `Store::named`,
 `Constructor::from_name` and the other functions that work on names are
@@ -176,7 +186,8 @@ why no proof or command line reaches it; `scripts/check-panics` keeps that
 list tied to the commit it was made at. `scripts/fuzz-cpc` runs `pathos` on
 mutated proofs of the harness's safe corpus and reports every run that ends
 otherwise than in a verdict or an error. The generated checker is not part
-of that audit.
+of that audit; it is what the proofs are about ([proofs.md](proofs.md),
+"What is proved").
 
 One consequence for what `pathos` reads: a constructor, selector, tester or
 updater of a parametric datatype used at an instance of another datatype,
@@ -193,6 +204,14 @@ differ; with `--perf` it also times `pathos-eo`, `pathos-eo` with a
 snapshot, and Ethos. Every run is under a memory cap and a time limit.
 
 ## Measurements
+
+These figures are dated: they were measured once, on 2026-11-18, before
+the proofs, and not since. Among what has changed: the checker's stack
+and default depth (16,384 then, 262,144 now, since Ethos `60e3e86c`),
+the CPC it is compiled from (logos `a3232131` then, `184a08ac` now, which
+translates `lambda`), and the generator and runtime (for example how lists
+are built, cvc5/ethos#303 and #304). `scripts/compare-logos` measures them
+again.
 
 On the development machine (Linux x86-64, 20 cores), on 2026-11-18, with
 the checker generated from Ethos `cc027fc` (branch `m28-aeneas` of the
