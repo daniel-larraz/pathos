@@ -316,13 +316,13 @@ jobs:
         uses: msys2/setup-msys2@v2
         if: runner.os == 'Windows' && runner.arch == 'X64'
         with:
-          msystem: MINGW64
+          msystem: CLANG64
           path-type: inherit
           install: |
             make
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-gmp
+            mingw-w64-clang-x86_64-cmake
+            mingw-w64-clang-x86_64-clang
+            mingw-w64-clang-x86_64-gmp
 
       - name: Install Packages (Windows arm64)
         uses: msys2/setup-msys2@v2
@@ -366,7 +366,10 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ethos/tools/difftest/work/ref
-          key: ethos-ref-${{ steps.pins.outputs.reference_rev }}-${{ steps.pins.outputs.harness_commit }}-${{ matrix.name }}
+          # Windows x86_64's Ethos is built with MSYS2's CLANG64 since
+          # 2026-12-04 (MINGW64 before): one built with MINGW64's gcc needs that
+          # environment's DLLs, so it must not be restored.
+          key: ethos-ref-${{ steps.pins.outputs.reference_rev }}-${{ steps.pins.outputs.harness_commit }}-${{ matrix.name }}${{ matrix.name == 'windows-x86_64' && '-clang64' || '' }}
 
       - name: Build the reference Ethos
         if: ${{ !cancelled() }}
