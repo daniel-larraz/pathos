@@ -8,14 +8,6 @@
 #                  command-line cases and the regressions under the --stats
 #                  options, using the harness pinned in difftest.env
 #
-#   - eoc:         pathos-eoc against the reference ethos-eoc, through eoc's
-#                  driver: every case of the Ethos test signatures (all the
-#                  stages), and of logos's CPC the whole-signature cases
-#                  (lean --all and the two desugar runs): 1,055 cases, two
-#                  minutes on four local cores. The per-rule cases of CPC
-#                  (2,452) are left to scripts/difftest eoc, run locally:
-#                  the whole gate is about four times the work.
-#
 #   - platforms:   on each of the six platforms Ethos's own CI builds on
 #                  (the same runners, GMP installed the same way but on
 #                  macOS, where it is Homebrew's current one): build
@@ -223,86 +215,6 @@ jobs:
             difftest-bignum-report.json
           if-no-files-found: ignore
 
-  eoc:
-    name: Agreement with ethos-eoc on the compiler stages
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Read the pins in difftest.env
-        id: pins
-        run: |
-          source difftest.env
-          echo "harness_repo=${HARNESS_REPO#https://github.com/}" >> "$GITHUB_OUTPUT"
-          echo "harness_commit=$HARNESS_COMMIT" >> "$GITHUB_OUTPUT"
-          # the eoc gate's own pins, which may stay behind the checker's
-          # (as scripts/difftest eoc reads them)
-          eoc_logos_rev="${EOC_LOGOS_REV:-$LOGOS_REV}"
-          logos_dir=ethos/tools/difftest/work/logos
-          [[ "$eoc_logos_rev" == "$LOGOS_REV" ]] || logos_dir="$logos_dir-${eoc_logos_rev:0:12}"
-          echo "reference_rev=${EOC_REFERENCE_REV:-$REFERENCE_REV}" >> "$GITHUB_OUTPUT"
-          echo "logos_repo=$LOGOS_REPO" >> "$GITHUB_OUTPUT"
-          echo "logos_rev=$eoc_logos_rev" >> "$GITHUB_OUTPUT"
-          echo "logos_dir=$logos_dir" >> "$GITHUB_OUTPUT"
-
-      - name: Check out the harness
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ steps.pins.outputs.harness_repo }}
-          ref: ${{ steps.pins.outputs.harness_commit }}
-          path: ethos
-          # build-ref needs the reference revision, an ancestor of the harness
-          fetch-depth: 0
-
-      - name: Check out logos where the harness looks for it
-        run: |
-          git clone --quiet "${{ steps.pins.outputs.logos_repo }}" "${{ steps.pins.outputs.logos_dir }}"
-          git -C "${{ steps.pins.outputs.logos_dir }}" checkout --quiet "${{ steps.pins.outputs.logos_rev }}"
-
-      - name: Install the reference's build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake libgmp-dev
-
-      # The same directory as in the regressions job, here with ethos-eoc
-      # built in it as well, so under a key of its own.
-      - name: Cache the reference Ethos and ethos-eoc builds
-        uses: actions/cache@v6
-        with:
-          path: ethos/tools/difftest/work/ref
-          key: ethos-ref-eoc-${{ steps.pins.outputs.reference_rev }}-ubuntu-24.04
-
-      - name: Build the reference Ethos and ethos-eoc
-        run: python3 ethos/tools/difftest/difftest.py build-ref ${{ steps.pins.outputs.reference_rev }} --eoc
-
-      - name: Install Rust
-        run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
-
-      # Saved by main's runs only (branches restore main's): the repository
-      # has 10 GB of cache, which the Proofs workflow's Lean caches need.
-      - uses: Swatinem/rust-cache@v2
-        with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-
-      # Every case but the per-rule ones of logos's CPC.
-      - name: Compare pathos-eoc with ethos-eoc
-        env:
-          ETHOS_HARNESS: ${{ github.workspace }}/ethos
-        run: >-
-          scripts/difftest eoc
-          --filter '^eoc/(?!logos/)|^eoc/logos/(lean-all|desugar|desugar-eo)$'
-          --show-all --report difftest-eoc-report.json
-
-      - name: Keep the comparison report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: difftest-eoc-report
-          path: difftest-eoc-report.json
-          if-no-files-found: ignore
-
   platforms:
     strategy:
       fail-fast: false
@@ -503,11 +415,10 @@ jobs:
             --ref "${{ steps.pins.outputs.ref_dir }}/build/src/ethos$exe" \
             --cand "target/release/pathos-eo$exe" --work target/platform-probe
 
-      # scripts/unsafe-reach lists the dependency lines that pathos-eo,
-      # pathos-eoc and pathos reach, so its output changes only with
-      # Cargo.lock, a Cargo.toml, the source of the crates or of the
-      # generated CPC checker, the toolchain (the weekly run), the script
-      # or this file. Compared with main for a run on demand, with the base for a
+      # scripts/unsafe-reach lists the dependency lines that pathos-eo and
+      # pathos reach, so its output changes only with Cargo.lock, a
+      # Cargo.toml, the source of the crates or of the generated CPC
+      # checker, the toolchain (the weekly run), the script or this file. Compared with main for a run on demand, with the base for a
       # pull request, and with the previous commit of main for a push; if
       # the comparison fails or lists 300 files (GitHub's cap), it runs.
       - name: Decide whether to list the dependency code

@@ -4,8 +4,7 @@
 # `drift` compares pathos's main with the current main of
 # https://github.com/cvc5/ethos (not with the pinned REFERENCE_REV, which
 # is ci.yml's job) on Linux x86-64, with scripts/drift: that Ethos's own
-# tests/, the command-line cases, bignum, the fuzzing findings, and
-# ethos-eoc on the test signatures and on the CPC of logos's main. It is
+# tests/, the command-line cases, bignum and the fuzzing findings. It is
 # red when something differs, which means: Ethos has changed in a way
 # pathos does not follow yet. The summary names the Ethos commit and lists
 # what differs; the JSON reports are artifacts. What to do then is in
@@ -47,7 +46,7 @@ on:
         description: The revision of cvc5/ethos to compare with (branch, tag or commit)
         default: main
       logos_rev:
-        description: The revision of logos for the eoc comparison, and the one the logos job compares with the pin
+        description: The revision of logos the logos job compares with the pin
         default: main
       logos_pin:
         description: The logos revision the logos job takes as the pin (empty for LOGOS_REV)
@@ -134,8 +133,7 @@ jobs:
         env:
           ETHOS_HARNESS: ${{ github.workspace }}/ethos
           ETHOS_REV: ${{ inputs.ethos_rev || 'main' }}
-          LOGOS_REV: ${{ inputs.logos_rev || 'main' }}
-        run: scripts/drift --rev "$ETHOS_REV" --logos-rev "$LOGOS_REV" --summary "$GITHUB_STEP_SUMMARY"
+        run: scripts/drift --rev "$ETHOS_REV" --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the reports
         if: always()

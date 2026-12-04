@@ -4,7 +4,7 @@
 #
 #   scripts/unsafe-reach [cargo build options...]
 #
-# Builds pathos-eo, pathos-eoc and pathos (the CPC checker) in release mode
+# Builds pathos-eo and pathos (the CPC checker) in release mode
 # with debug information (into target/unsafe-reach, so the normal build is
 # left alone), disassembles each
 # binary, and maps every instruction to its source lines with addr2line -i,
@@ -77,13 +77,13 @@ echo "target: $(rustc -vV | sed -n 's/^host: //p'); tools: $objdump, $addr2line"
 
 CARGO_TARGET_DIR="$target" CARGO_PROFILE_RELEASE_DEBUG=2 \
   cargo build --locked --release --quiet --manifest-path "$root/Cargo.toml" \
-  -p pathos-eo -p pathos-eoc -p pathos "$@"
+  -p pathos-eo -p pathos "$@"
 
-for bin in pathos-eo pathos-eoc pathos; do
+for bin in pathos-eo pathos; do
   exe_path="$target/release/$bin$exe"
   # macOS: the tools look in <binary>.dSYM for a file with the binary's
-  # name, and the one cargo leaves there for pathos-eoc is named after the
-  # crate (pathos_eoc-<hash>)
+  # name, and the one cargo leaves there may be named after the crate
+  # (e.g. pathos_eo-<hash>)
   dwarf="$exe_path.dSYM/Contents/Resources/DWARF"
   if [[ -d "$dwarf" && ! -e "$dwarf/$bin" ]]; then
     ls "$dwarf"

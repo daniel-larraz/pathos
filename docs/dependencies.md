@@ -106,9 +106,10 @@ same on rationals. All the calls are in `crates/pathos-term/src/num.rs`.
 
 Three kinds of evidence, each rerunnable.
 
-1. **What is in the binaries.** `scripts/unsafe-reach` builds `pathos-eo`,
-   `pathos-eoc` and `pathos` in release mode with debug information (the
-   numbers below are from the first two; for `pathos`, see above),
+1. **What is in the binaries.** `scripts/unsafe-reach` builds `pathos-eo`
+   and `pathos` in release mode with debug information (the numbers below
+   are from `pathos-eo` and `pathos-eoc`, the compiler stages pathos had
+   until 2026-12-03; for `pathos`, see above),
    disassembles them,
    and maps every instruction to its source lines, including the lines of
    the functions inlined there (`addr2line -i`). The linker drops every

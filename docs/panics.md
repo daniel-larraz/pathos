@@ -14,7 +14,7 @@ appendix of [evidence.md](evidence.md).
 It is two audits. The last section, "pathos (the CPC checker)", is the
 audit of `crates/pathos` at the commit that section names, and a script
 checks its rows against that commit. Everything before it is the audit of
-the other six crates at commit `cd5face` on branch `m14`, whose line
+the other crates at commit `cd5face` on branch `m14`, whose line
 numbers are that commit's; what later milestones changed is said in notes,
 in the rows or beside the tables, and the generated checker that `pathos`
 calls (`generated/cpc-checker`) is in neither.
@@ -32,7 +32,7 @@ rest.
 
 ## What was looked for
 
-In each of the six crates, outside `#[cfg(test)]` modules and `tests/`:
+In each of those crates, outside `#[cfg(test)]` modules and `tests/`:
 `panic!`, `unreachable!`, `unimplemented!`, `todo!`, `assert!`,
 `assert_eq!`, `debug_assert!`, `.expect(`, `.unwrap()`; indexing and
 slicing of slices, vectors, arrays, maps and strings; `TermStore::child`,
@@ -52,7 +52,7 @@ an index.
 ## How
 
 Each site was read back to where input enters (the lexer, the parser, the
-evaluator, the snapshot reader, the files the eoc stages read), and the
+evaluator, the snapshot reader), and the
 invariant that protects it is given with the line that establishes it.
 Reading was backed by runs, on release and debug builds:
 
@@ -63,25 +63,19 @@ Reading was backed by runs, on release and debug builds:
   arguments from a pool of degenerate terms, directly, through a macro and
   through a program (about 83,000 runs); 281 hand-written malformed
   commands; nesting 1,000,000 deep of applications, `let`, annotations and
-  program calls;
-- for `pathos-eoc`: about 115 hand-written adversarial signatures on all
-  seven stages, 4,000 fuzzed definition files for `model-smt`, every
-  regression on every stage, and missing or unwritable files and
-  directories, each compared with `ethos-eoc`.
+  program calls.
 
 ## Result
 
-366 rows.
+225 rows.
 
 | Verdict | Rows | Meaning |
 | --- | --- | --- |
-| Safe | 256 | No input reaches it; the row says why. |
-| Safe (fixed in this milestone) | 9 | Input reached it; now an error or a defined result. See below. |
-| Ethos's fatal error | 51 | `pathos-eoc` only: the place where the C++ stage calls `EO_FATAL` or fails an `AlwaysAssert`. It returns an error with Ethos's text, not a panic. |
-| Error where Ethos reads out of bounds | 5 | `pathos-eoc` only: an error with pathos's own text where the C++ would index past a term's children. |
+| Safe | 175 | No input reaches it; the row says why. |
+| Safe (fixed in this milestone) | 7 | Input reached it; now an error or a defined result. See below. |
 | Safe (was: crafted snapshot) | 16 | Was reached only through a snapshot file made on purpose, with a checksum that fits, holding a state no signature gives. The reader now rejects such a file, or the place cannot fail; each row says which. |
 | Safe (was: crafted snapshot, debug build only) | 7 | The same, where only a debug build panicked (a counter read from the snapshot overflowed, or a character above 255 reached the output). |
-| Stack | 8 | Recursion whose depth the input controls; the process aborts with `has overflowed its stack`. Ethos crashes on the same inputs. |
+| Stack | 6 | Recursion whose depth the input controls; the process aborts with `has overflowed its stack`. Ethos crashes on the same inputs. |
 | Resource | 14 | Memory or time the input can make arbitrarily large; the process aborts when an allocation fails, or is killed. Ethos behaves alike. |
 
 ### Fixed in this milestone
@@ -100,7 +94,6 @@ of any gate.
 | `(eo::extract b 0 4294967295)` on a bit-vector of width 2^32 - 1 | Panic in debug builds (overflow); release builds gave Ethos's result | Ethos's result in both |
 | `)` and then `(` inside an s-expression being skipped, e.g. `(set-option :x )(` | Panic in debug builds (overflow); release builds gave Ethos's error | Ethos's error in both |
 | An input with 2^32 newlines | Overflow of the line number in debug builds (not run) | Wraps, as in release builds |
-| `trim-defs` on a command nested 60,000 deep | 11 s (Ethos: 0.02 s), and a stack overflow when the tree was freed with a 1 MiB stack | 0.03 s; 1,000,000 deep in 0.3 s (Ethos crashes from about 120,000) |
 
 ### Open
 
@@ -116,7 +109,7 @@ none of them a panic from text input, and one was closed:
    wrap. Each row says what holds it now, with its test. A forged snapshot
    can still hold a rule that proves anything, as an edited signature file
    can: that is a question of trust, not of panics.
-2. **Stack** (8 rows). Three recursions remain, each of which Ethos has
+2. **Stack** (6 rows). Three recursions remain, each of which Ethos has
    too: typing a term evaluates its type and `eo::typeof` types a term;
    building an application builds its constructor term's application; an
    include is read inside the command that names it. On every shape tried,
@@ -510,206 +503,6 @@ such panic.
 | 132, 237 | `latin1::encode`, whose `debug_assert!` is at latin1.rs:24 | Safe (was: crafted snapshot, debug build only) | From text every string is input bytes decoded one char per byte, plus ASCII. Needs a snapshot output line or name with a character above 255. Demonstrated in a debug build through snapshot.rs:339. **Now `Reader::str` rejects a string with a character above U+00FF, so no such name or line is read; test `a_store_with_a_name_that_is_not_latin_1_is_rejected`.** |
 | 194, 219, 226-229 | paths and arguments that are not UTF-8 | Safe | Arguments are read with `args_os` and paths built with `OsString::from_vec`. |
 | 209-218 | `RefCell`: `borrow_mut` in the two closures, `borrow` at line 218 | Safe | The closures run only inside `include_file` (main.rs:217); `write_snapshot(&self, ..)` cannot call them while the `borrow` is held. |
-
-## pathos-eoc
-
-### src/main.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 65 | `&args[i]` | Safe | The loop condition at main.rs:64 is `i < args.len()`. |
-| 189, 225, 226 | `let _ = w.write_all(..)`, `out.flush()` | Safe | The results are discarded, so a closed stdout or stderr cannot panic; the crate has no `println!` or `eprintln!`. |
-| 218-221 | `args_os()` with `latin1::decode` | Safe | Arguments are decoded byte by byte; nothing unwraps a UTF-8 conversion. |
-| 229-232 | `Err(e)` arm of `main` | Ethos's fatal error | Every `Error` is printed and becomes exit status 1; Ethos prints the same text after its `Fatal failure within` line and aborts (base/check.h:90, docs/ethos-differences.md:36-37). |
-
-### src/std_plugin.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 21-30 | `std::fs::read`, `std::fs::write` | Safe | `read_text` returns `Option` and `write_text` returns `bool`; no I/O result is unwrapped. |
-| 43 | `&path[..pos]` | Safe | `pos` comes from `path.rfind('/')` at std_plugin.rs:40, so it is a char boundary inside the string. |
-| 81, 124, 127 | `unwrap_or(0)`, `unwrap_or_default()` | Safe | These forms cannot panic. |
-| 234 | `self.type_var_counter += 1` | Safe | A counter of generated type variables, one step per call. |
-| 70 | `Error::fatal` (path is not a directory) | Ethos's fatal error | plugins/std_plugin.cpp:102, same text. |
-| 79 | `Error::fatal` (cannot create directory) | Ethos's fatal error | plugins/std_plugin.cpp:109, same text including the errno. |
-| 138, 143 | `Error::fatal` (no resource root, no output root) | Ethos's fatal error | plugins/std_plugin.cpp:232 and :236. |
-| 180 | `Error::fatal` (resource to copy is missing) | Ethos's fatal error | plugins/std_plugin.cpp:212, same text. |
-| 186 | `Error::fatal` (copy cannot be written) | Ethos's fatal error | plugins/std_plugin.cpp:218. |
-| 206 | `Error::fatal` (template is missing) | Ethos's fatal error | plugins/std_plugin.cpp:166, same text. |
-| 225 | `Error::fatal` (output cannot be written) | Ethos's fatal error | plugins/std_plugin.cpp:196, same text. |
-| 311 | `Error::fatal` (Boolean literal kind) | Ethos's fatal error | plugins/std_plugin.cpp:331; the parser rejects `<boolean>` before a stage sees it. |
-
-### src/defs_reader.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 26-30 | `File::open(..).ok()?`, `let _ = read_to_end(..)` | Safe | A file that cannot be opened is `None` and a failed read keeps what was read. |
-| 130, 135 | `text.get(from..to)`, `text.get(from..)` | Safe | `sub` and `find_from` use `get`, which returns `None` for a bad range or a non-boundary; every cut of a `str` in the file goes through them. |
-| 143, 144 | `b[i]`, `b[i + 1]` | Safe | The same condition at defs_reader.rs:143 tests `i < n` first and `i + 1 >= n` before the second index. |
-| 151, 163, 188, 190 | `b[i]` | Safe | Guarded by the loop conditions at defs_reader.rs:151, :162 and :187. |
-| 170 | `depth.wrapping_sub(1)` | Safe | Wraps on purpose, as the unsigned counter of the C++ does. |
-| 195 | `i = e - 1` | Safe | `e` is the `i + 1` that `form_end` returns at defs_reader.rs:172, so it is at least 1. |
-| 206, 209, 213, 223 | `b[k]`, `b[i]`, `b[j]` | Safe | `k` ranges over `1..n`, and the loops test `i < n`, `j < n` and `j < b.len()` first. |
-| 236, 241 | `b[i]`, `b[j]` | Safe | Guarded by `i < n` at defs_reader.rs:235 and `j < n` at :241. |
-| 245 | `i = j - 1` | Safe | `b[i]` is `$`, a name character, so the loop at defs_reader.rs:241 leaves `j >= i + 1`. |
-| 255 | `form.len().saturating_sub(1)` | Safe | Saturating. |
-| 573, 597, 602 | `placed[i]` | Safe | `placed` is `vec![false; blocks.len()]` (defs_reader.rs:570) and `i` comes from `blocks.iter().enumerate()`. |
-| 590, 591, 593, 594 | `blocks[o]`, `placed[o]` | Safe | `o` comes from the `owner` map, filled at defs_reader.rs:563-566 with indices of the same slice. |
-| 315 | `Error::fatal` (no aggregates) | Ethos's fatal error | plugins/model_smt/defs_reader.cpp:467. |
-| 468, 478, 494 | `Error::fatal` (malformed head line) | Ethos's fatal error | plugins/model_smt/defs_reader.cpp:398, :409 and :424. |
-
-### src/model_smt.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 75 | `txt.replace_range(pos..pos + guarded.len(), ..)` | Safe | `pos` is where `txt.find(&guarded)` matched (model_smt.rs:70), so both ends are char boundaries inside `txt`. |
-| 71 | `Error::fatal` (placeholder missing) | Ethos's fatal error | plugins/model_smt/model_smt.cpp:248, same text. |
-| 118 | `Error::fatal` (no model semantics) | Ethos's fatal error | plugins/model_smt/model_smt.cpp:72, same text. |
-| 134, 140, 147 | `Error::fatal` (reading the two signatures) | Ethos's fatal error | plugins/model_smt/model_smt.cpp:88, :94 and :99, same text. |
-| 227 | `Error::fatal` (template missing) | Ethos's fatal error | plugins/model_smt/model_smt.cpp:262. |
-| 260 | `Error::fatal` (unexpanded `$eoc_` name) | Ethos's fatal error | plugins/model_smt/model_smt.cpp:308. |
-| 267 | `Error::fatal` (output cannot be written) | Ethos's fatal error | plugins/model_smt/model_smt.cpp:316, same text. |
-
-### src/native_layer.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 89 | slice pattern `[name, needs, deps @ ..]` | Safe | A `let .. else`; a line with fewer than two words takes the error branch. |
-| 130 | `self.defs[index]` | Safe | `index` comes from `self.of`, set at native_layer.rs:95 to `defs.len()` just before the push at :96; `defs` never shrinks. |
-| 172 | `out.truncate(out.trim_end_matches('\n').len())` | Safe | The length of a prefix of `out`, which is a char boundary. |
-| 51 | `Error::fatal` (layer cannot be read) | Ethos's fatal error | plugins/native_layer.cpp:26, same text. |
-| 83 | `Error::fatal` (not a line of the layer) | Ethos's fatal error | plugins/native_layer.cpp:48, same text. |
-| 90 | `Error::fatal` (block without name and scope) | Ethos's fatal error | plugins/native_layer.cpp:65, same text. |
-| 104 | `Error::fatal` (no block) | Ethos's fatal error | plugins/native_layer.cpp:78, same text. |
-| 134 | `Error::fatal` (scope cannot see the block) | Ethos's fatal error | plugins/native_layer.cpp:106, same text. |
-
-### src/meta_reduce.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 128, 179, 208, 265, 280, 340 | `.get(2)`, `.last()?`, `.first()`, `let &[vars, body] = .. else` | Safe | Checked accessors and a refutable slice pattern. |
-| 165, 169 | `children[1]`, `children[0]` | Safe | `children.len() <= 1` short-circuits at meta_reduce.rs:164 and returns before either index. |
-| 184, 185 | `children[1]`, `children[0]` | Safe | `children.len() == 2 &&` precedes them at meta_reduce.rs:183. |
-| 195, 202 | `children[1]` | Safe | `children.len() != 2` at meta_reduce.rs:194 returns the error first. |
-| 191, 288 | `unwrap_or(..)` | Safe | Cannot panic. |
-| 75 | `Error::fatal` (no prefix for meta-kind) | Ethos's fatal error | plugins/utils.cpp:61. |
-| 197 | `Error::fatal` (bad embed type application) | Ethos's fatal error | plugins/meta_reduce_plugin.cpp:244, same text. |
-
-### src/linear_patterns.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 66, 156 | `prog_count += 1`, `*n += 1` | Safe | Counters, one step per case or occurrence. |
-| 87 | `defappc[0] = new_prog` | Safe | `defappc` starts as `vec![curr_prog]` at linear_patterns.rs:70. |
-| 109 | `children[0] = prog` | Safe | `child(ck, pat, 0)?` at linear_patterns.rs:105 has already shown the pattern has a first child. |
-| 183-185, 189-191 | `let .. else { return pat }` | Safe | The branches that cannot be reached return a value; there is no `unreachable!`. |
-| 23 (via 28, at 48, 49, 76, 105) | `malformed` | Error where Ethos reads out of bounds | A case or pattern without the child the C++ indexes unchecked stops the stage with `LinearPattern: unexpected term: ...`. |
-| 97, 111, 196 | `ck.mk_expr(Kind::PROGRAM, &curr_cases)`, `ck.store.mk(..)` | Safe | `TermStore::mk` panics only for an atomic kind (`pathos-term/src/store.rs:443`). Lines 97 and 111 pass the constants `PROGRAM` and `APPLY`; line 196 passes the kind of a term that has children (`linear_patterns.rs:164` sets terms without children aside), which is a compound kind. `mk_expr` accepts an empty list of cases. |
-
-### src/trim_defs.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 36, 45 | `self.chars.get(self.pos)` | Safe | Checked access. |
-| 49 | `self.pos.saturating_sub(1)` | Safe | Saturating. |
-| 174, 178 | `depth += 1`, `depth -= 1` | Safe | An `i64` that moves by one per parenthesis read. |
-| 192-197, 212-219 | `struct SExpr` and its `Drop` | Safe (fixed in this milestone) | `drop` moves the children to a worklist (trim_defs.rs:214-216), so each node is dropped with no children left and the stack does not grow with the nesting; the derived drop it replaces recursed once per level. |
-| 221-258 | `parse_sexpr`: `open.push`, `open.pop()`, `open.last_mut()` | Safe (fixed in this milestone) | The open lists are a `Vec<SExpr>` used only through `push`, `pop` and `last_mut` (trim_defs.rs:232, :236, :239, :250), with no index; the `list_at` walk from the root on every token, which made the parse quadratic in the depth, is gone. |
-| 264 | `&symbol[1..symbol.len() - 1]` | Safe | trim_defs.rs:263 requires `len() >= 2` and a `\|` at each end, each one byte, so both cuts are boundaries. |
-| 282 | `chars.len() - 1` | Safe | `chars.len() < 2` returns at trim_defs.rs:279. |
-| 286, 287 | `chars[i]`, `chars[i + 1]` | Safe | The loop keeps `i < n` and tests `i + 1 < n` first; `chars` is a `Vec<char>`, so there is no boundary to miss. |
-| 355, 358 | `constructor.children[0]`, `constructor.children[1..]` | Safe | An empty `children` is skipped at trim_defs.rs:352. |
-| 397 | `root.children[0]` | Safe | An empty `root.children` returns the error at trim_defs.rs:394. |
-| 538 | `self.id_counter += 1` | Safe | A counter of symbols. |
-| 562, 564, 569 | `self.commands[cid]`, `self.cmd_defined_syms[cid]`, `self.cmd_syms[cid]` | Safe | `cid` ranges over `0..self.commands.len()` and the three vectors are pushed together at trim_defs.rs:552-554. |
-| 630, 645, 658 | `self.cmd_syms[cid]` | Safe | Every stored id is `self.commands.len()` taken at trim_defs.rs:532 before the push at :552 (stored at :543, :547, :550). |
-| 681, 684 | `self.commands[cid]` | Safe | `retained` holds only those ids. |
-| 67 (via 114, 129, 187, 229, 237, 243, 251, 395, 398) | `malformed` | Ethos's fatal error | plugins/trim_defs/trim_defs.cpp:43 (in a command) and :46 (in the input), same text. |
-| 280 | `Error::fatal` (invalid internal string token) | Ethos's fatal error | plugins/trim_defs/trim_defs.cpp:291; a string token always carries both quotes (trim_defs.rs:98-116), so it is not reached. |
-| 587 | `Error::fatal` (file cannot be reopened) | Ethos's fatal error | The text Ethos prints for a file it cannot open (src/input.cpp:27). |
-| 607 | `Error::fatal` (no target) | Ethos's fatal error | plugins/trim_defs/trim_defs.cpp:666, same text. |
-| 618 | `Error::fatal` (target not found) | Ethos's fatal error | plugins/trim_defs/trim_defs.cpp:680, same text. |
-| 639 | `Error::fatal` (symbol without defining command) | Ethos's fatal error | plugins/trim_defs/trim_defs.cpp:711; an id exists only with a command that defines it (trim_defs.rs:543), so it is not reached. |
-| 690 | `Error::fatal` (output cannot be written) | Ethos's fatal error | plugins/trim_defs/trim_defs.cpp:779, same text. |
-
-### src/desugar.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 194, 201, 208 | `*count += 1`, `oid + 1` | Safe | Counters of symbols that share a name. |
-| 259, 431, 656 | `.first()`, `.split_last()` with `else` | Safe | An empty child list takes the error branch. |
-| 291 | `tvars[*i]` | Safe | `tvars.len() >= *i` holds throughout: `*i` starts at 0 in each call and grows by one at desugar.rs:293, and when the two are equal the branch at :288-289 pushes instead of indexing. |
-| 505 | `n.to_u32() as usize` | Safe | Taken only when `n.fits_u32()`; each step of the loop at desugar.rs:510 is `child(ck, ct, i)?`, which stops at the first missing child. |
-| 556, 661, 699, 913, 917 | `+= 1` | Safe | Counters of arguments and parameters. |
-| 582 | `parser_term_arity -= 1` | Safe | Guarded by `parser_term_arity > 0` at desugar.rs:579. |
-| 1103 | `&types[..types.len().saturating_sub(1)]` | Safe | The end saturates at 0. |
-| 1113 | `nargs.saturating_sub(1)` | Safe | Saturating. |
-| 1125, 1158 | `nargs - i + 1`, `npremises - i + 1` | Safe | `i` ranges over `1..=nargs` and `1..=npremises`. |
-| 1070, 1071 | `ck.get_literal_type_rule(k, self_term, None)` | Stack | A literal type rule that asks for the type of `eo::self`, e.g. `(declare-consts <numeral> (eo::typeof eo::self))`, recurses without end in pathos-check (crates/pathos-check/src/typing.rs:62-86) and overflows the stack; Ethos overflows on the same input. |
-| 121 (via 126, 131 and their callers) | `malformed` | Error where Ethos reads out of bounds | A term without the type or child the C++ takes for granted stops the stage with `Desugar: unexpected term: ...` (docs/ethos-differences.md:237-239). |
-| 182 | `Error::fatal` (used before it was initialized) | Error where Ethos reads out of bounds | `syms` is set by `initialize` (desugar.rs:1238) before any hook runs; the C++ has no such check. |
-| 1035 | `Error::fatal` (Boolean literal kind) | Ethos's fatal error | plugins/desugar/desugar.cpp:1362; the parser rejects `<boolean>` first. |
-| 1117 | `Error::fatal` (more than 10 arguments) | Ethos's fatal error | plugins/desugar/desugar_checker.cpp:70, same text. |
-| 1137 | `Error::fatal` (premise list without nil) | Ethos's fatal error | plugins/desugar/desugar_checker.cpp:103, same text. |
-| 1150 | `Error::fatal` (more than 8 premises) | Ethos's fatal error | plugins/desugar/desugar_checker.cpp:116, same text. |
-| 1191 | `Error::fatal` (checker template missing) | Ethos's fatal error | plugins/desugar/desugar_checker.cpp:160, same text. |
-| 1297 | `Error::fatal` (malformed exclusion directive) | Ethos's fatal error | plugins/desugar/desugar.cpp:1152, same text. |
-| 1307 | `Error::fatal` (unknown exclusion kind) | Ethos's fatal error | plugins/desugar/desugar.cpp:1169, same text. |
-| 1361 | `Error::fatal` (template missing) | Ethos's fatal error | plugins/desugar/desugar.cpp:1082, same text. |
-| 1405 | `Error::fatal` (output cannot be written) | Ethos's fatal error | plugins/desugar/desugar.cpp:1127. |
-
-(Milestone 29, which follows Ethos `b8d65127`, added two fatal errors to this file, at the places where the C++ now calls `EO_FATAL`: for an operator declared `:left-assoc-nil` or `:left-assoc-non-singleton-nil`, in `finalize_declaration`, and for a type rule for `<decimal>` or `<hexadecimal>` literals, in `literal_type_rule`. Each returns an error with Ethos's text. They have no line at the audited commit and are not counted in the table of results.)
-| 262, 264, 707 | `ck.store.mk(kind, &children)` | Safe | `TermStore::mk` panics only for an atomic kind (`pathos-term/src/store.rs:443`). Line 262 passes `APPLY`, line 707 `APPLY` or `APPLY_OPAQUE`, and line 264 the kind of a term one of whose children changed, so a term with children, of a compound kind. |
-
-### src/smt_meta.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 58 | `self.npush += 1` | Safe | A counter. |
-| 188, 205, 209, 233, 263 | `unwrap_or_default()`, `.first()?`, slice pattern, `.last()` | Safe | Checked accessors. |
-| 564 | `i + 1 - print_arg_start` | Safe | `.skip(print_arg_start)` at smt_meta.rs:563 gives `i >= print_arg_start`. |
-| 654, 676 | `children[0]` | Safe | An empty `children` is handled at smt_meta.rs:633. |
-| 693 | `.enumerate().skip(cstart).rev()` | Safe | No index; a `cstart` past the end gives an empty iterator. |
-| 750 | `vctx_args[i]` | Safe | `vctx_args` has one entry per element of `types` (smt_meta.rs:730-732) and `i` ranges over all but the last. |
-| 792 | `&args[j - 1]` | Safe | `j >= 1` by `.skip(1)`, and smt_meta.rs:785-790 rejects a case head with more children than `nargs`, while `args.len() == nargs - 1`. |
-| 862 | `num_children(ct).saturating_sub(1)` | Safe | Saturating, and `child(ck, ct, nopq_args)?` follows at smt_meta.rs:863. |
-| 970 | `&types[..types.len().saturating_sub(1)]` | Safe | The end saturates at 0. |
-| 315 | `ck.get_literal_type_rule(k, gt, None)` | Stack | The same recursion in pathos-check as at desugar.rs:1070, reached when a constant named `$emb_Numeral`, `$emb_Rational`, `$emb_Binary` or `$emb_String` is declared under such a rule; Ethos overflows too. |
-| 32 (via 37, 42, 456, 728, 786, 953, 960) | `malformed` | Error where Ethos reads out of bounds | The C++ guards these with `Assert`, a no-op in release (e.g. plugins/smt_meta/smt_meta_reduce.cpp:329, :927), and then reads outside the term; pathos stops with `SmtMetaReduce: unexpected term: ...` (docs/ethos-differences.md:240). |
-| 866 | `Error::fatal` (ambiguous symbol) | Ethos's fatal error | The `AlwaysAssert` at plugins/smt_meta/smt_meta_reduce.cpp:837, with pathos's own wording (docs/ethos-differences.md:240-243). |
-
-### src/lean_meta.rs
-
-| Line | Construct | Verdict | Why |
-|---|---|---|---|
-| 74 | `self.rest.split_at(end)` | Safe | `end` is where `find(SPACES)` matched, or the length. |
-| 91 | `digits.split_at(end)` | Safe | `end` is where `find(..)` matched, or the length. |
-| 95, 98 | `checked_mul(10)?`, `checked_add(..)?`, `wrapping_neg()` | Safe | A number too large for `u64` is `None`; the negation wraps on purpose, as the C++ does. |
-| 483 | `line.get(3..)` | Safe | Checked. |
-| 542, 1148, 1162 | `num_children(..).wrapping_sub(1)` | Safe | The result is printed, passed to `child(..)?` (lean_meta.rs:1148, :1163) or compared with `MAX_INDEX_ARITY` (:1171); it never indexes unchecked. |
-| 657 | `inner.len().wrapping_sub(1)` | Safe | Only compared with the result of `find`. |
-| 707, 751, 761 | `unwrap_or(0)`, `for _ in 0..n` | Safe | Cannot panic. |
-| 901 | `vctx_args[nargs - 1]` | Safe | `types.split_last()` at lean_meta.rs:895-900 returns the error for an empty `types`, and `vctx_args` has the same length. |
-| 995, 1013 | `vctx_args[macro_start_arg - 1]`, `types[macro_start_arg - 1]` | Safe | `macro_start_arg` starts at 1 (lean_meta.rs:993) and the loop runs while it is below `nargs` (:994). |
-| 1018 | `&types[macro_start_arg - 1..nargs - 1]` | Safe | `1 <= macro_start_arg <= nargs` after the loop and `nargs >= 1`. |
-| 1050 | `vctx_args[i - 1]` | Safe | `i` ranges over `macro_start_arg..nargs`, so it is at least 1 and below the length. |
-| 1183 | `self.embed_top_dt[uarity]` | Safe | `uarity > MAX_INDEX_ARITY` returns the error at lean_meta.rs:1171, which also covers the wrapped value from :542. |
-| 1198 | `Vec::with_capacity(nopq_args)` | Safe | `nopq_args` is a child index that `child(ck, ct, n)?` accepted at lean_meta.rs:1163. |
-| 1276 | `TITLES[n]` | Safe | `n` enumerates `embed_top_dt`, which has the same `MAX_INDEX_ARITY + 1` elements (lean_meta.rs:282, :1248). |
-| 1364, 1465 | `for i in 0..op.index_arity` | Safe | The count comes from an echo, but only operators that pass `is_emitted_parser_op` get here (lean_meta.rs:1492, :1341), and those have at most 5 indices (:1171, :1182). |
-| 1538, 2029, 2030 | `self.embed_top_dt[1]`, `self.embed_top_dt[0]` | Safe | Constant indices into an array of 6. |
-| 1182, 1226, 1232, 1238 | `uarity as u64`, `+= 1` | Safe | A widening cast and counters of constructors. |
-| 41 (via 51, 56, 896, 1027) | `malformed` | Error where Ethos reads out of bounds | A term without the type or child the C++ indexes unchecked stops the stage with `LeanMetaReduce: unexpected term: ...`. |
-| 446 | `Error::fatal` (termination clauses cannot be read) | Ethos's fatal error | plugins/lean_meta/lean_meta_reduce.cpp:129, same text. |
-| 467 | `Error::fatal` (clause names the native layer) | Ethos's fatal error | plugins/lean_meta/lean_meta_reduce.cpp:150, same text. |
-| 604 | `check_failure` (string literal with quote or backslash) | Ethos's fatal error | `AlwaysAssert` at plugins/lean_meta/lean_meta_reduce.cpp:400, same text. |
-| 629, 639 | `check_failure` (not an opaque application, not a native application) | Ethos's fatal error | `AlwaysAssert` at plugins/lean_meta/lean_meta_reduce.cpp:435 and :437, same text. |
-| 658 | `check_failure` (quoted native string) | Ethos's fatal error | `AlwaysAssert` at plugins/lean_meta/lean_meta_reduce.cpp:450, same text. |
-| 943 | `check_failure` (linear-pattern program name) | Ethos's fatal error | `AlwaysAssert` at plugins/lean_meta/lean_meta_reduce.cpp:843, same text. |
-| 1172 | `check_failure` (more than 5 indices) | Ethos's fatal error | `AlwaysAssert` at plugins/lean_meta/lean_meta_reduce.cpp:1275, same text. |
-| 1193 | `check_failure` (ambiguous symbol) | Ethos's fatal error | `AlwaysAssert` at plugins/lean_meta/lean_meta_reduce.cpp:1291. |
-| 1985 | `Error::fatal` (program not found) | Ethos's fatal error | plugins/lean_meta/lean_meta_reduce.cpp:2195, same text. |
-| 1994 | `Error::fatal` (malformed program name) | Ethos's fatal error | plugins/lean_meta/lean_meta_reduce.cpp:2205, same text. |
 
 ## pathos (the CPC checker)
 

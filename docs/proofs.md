@@ -1004,7 +1004,7 @@ gains nothing yet: `$eo_typeof` calls `$eo_typeof_@from_bools`, which
 uses `eo::add`, so the programs with `eo::typeof` wait on the arithmetic
 of milestone 7 (the trust decision), not on anything cheap; the survey of
 stage 5 counted it as cheap. The CPC is compiled from logos `bdcbd95f`, the
-revision the proofs pin and the eoc gate uses (`LOGOS_REV`); before the
+revision the proofs pin (`LOGOS_REV`); before the
 reference moved to Ethos `bde41a79` it was logos `a3232131`, with 478 of
 1,086.
 **76 of CpcMini's 82 programs (all 76 the gate counts)** have one, the four of the pilot among them; only the six datatype operators have none, the four of the pilot
@@ -1232,7 +1232,7 @@ gives `true`, or an error.
   (`Store.Grows`, whose budget never goes up).
 - **`charge` and the runtime fix.** `charge` used to compute
   `self.calls += count` after a saturating test against `limits.calls`.
-  With `limits.calls` at `u64::MAX` (what pathos-eoc's adapter sets,
+  With `limits.calls` at `u64::MAX` (what `pathos`'s adapter sets,
   panics.md, `adapter.rs:140-142`) the test let a sum past `u64::MAX`
   through, and the addition overflowed. pathos builds with
   `overflow-checks = true` (Cargo.toml), so that is a panic in release

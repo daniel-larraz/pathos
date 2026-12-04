@@ -130,7 +130,7 @@ Ethos behaviour that depends on the platform, and that pathos follows:
 | --- | --- | --- | --- |
 | A CR before a LF is not part of the input: positions, string literals and `echo` are as if the file had LF line ends. A CR before anything else stays | Windows | Every stream is opened in text mode, and the C runtime translates | `pathos_syntax::textmode` |
 | A Ctrl-Z byte (`0x1A`) ends a file or standard input; what follows is not read | Windows | Text mode again | the same |
-| Every line written ends in CR LF: standard output, standard error, and the files the eoc stages write | Windows | Text mode again | the same |
+| Every line written ends in CR LF: standard output and standard error | Windows | Text mode again | the same |
 | The file named on the command line or in an `include` is looked up in the file system first and is known from then on by its full name: `Error: D:\dir\sub\f.eo:3.4: ...` where the other platforms print the name as given | Windows | `Filepath` is a `std::filesystem::path` there (`USE_CPP_FILESYSTEM`), and `makeCanonical` is `std::filesystem::canonical` | `path::resolve` |
 | Spaces around an include's name are part of the name | Windows | Only the string implementation of `Filepath` trims | the same |
 | Both `/` and `\` separate directories, and the same file under two spellings, or in another case, is included once | Windows | `canonical` gives one name per file | the same |
@@ -288,87 +288,3 @@ the compiled checker (and logos) calls the desugared programs
 `$eo_dt_constructors` and `$eo_dt_selectors`, which look the datatype up in
 its block with `$eo_dd_lookup` / `$eo_dd_resolve`. They can differ where
 that lookup does (as in the row above); no other difference is known.
-
-### pathos-eoc (the compiler stages)
-
-`pathos-eoc` is `ethos-eoc` (`plugins/main_eoc.cpp`) with all its stages:
-`desugar`, `desugar-vc`, `trim-defs`, `model-smt`, `smt-meta`,
-`smt-meta-sygus` and `lean-meta`.
-
-**What it mirrors since `e51f527c`.** `pathos-eoc` follows the eoc gate's
-reference, `EOC_REFERENCE_REV` in `difftest.env` (`bde41a79`, now the same
-as `REFERENCE_REV`), with logos at `EOC_LOGOS_REV` (`bdcbd95f`). The eoc
-gate has pins of its own so that it may stay behind the checker's
-reference: `pathos-eoc` is a lower priority than `pathos`.
-- Mirrored from cvc5/ethos#282 (fallback cases, parallel bind):
-  - lean-meta gives an ordering key to the datatypes the semantics
-    configuration marks `:ordered` (the `-- ordered` lines of
-    `smt_termination.lean`), and no others;
-  - the SMT syntax datatypes derive no `Ord`;
-  - model-smt writes the cases of a program named after an aggregate
-    after every block's cases.
-- Mirrored from cvc5/ethos#286: lean-meta and smt-meta print an
-  evaluatable function type with `__eo_mk_apply` / `$eo_mk_apply`.
-- Mirrored from cvc5/ethos#289: lean-meta's two new outputs, which the eoc
-  gate compares like the others.
-  - `lean_meta_case_defs_gen.lean`: each case of each program as a Lean
-    function, from the case's pattern made linear (`linearize_case`).
-  - `lean_meta_embedding_gen.json`: the embedding's constructors.
-  - #289's rust-meta trace needs no mirror: `pathos-eoc` has no rust-meta,
-    and the gate runs none.
-- #282's changes to `tools/eoc` are in the driver and the semantics
-  compiler, which both binaries run, and its changes to the templates and
-  `.eo`/`.eos` files are read from the reference checkout. Neither needs a
-  mirror.
-- Against `bde41a79`'s `ethos-eoc`, with logos at `LOGOS_REV`
-  (`bdcbd95f`), all 3,551 eoc cases agree: Ethos's test signatures, and
-  logos's whole-CPC and per-rule cases. 766 of them compare the two
-  outputs of #289.
-
-What differs from the C++:
-
-- `ethos-eoc` falls back on the source and build directories CMake
-  compiled into it when `ETHOS_PLUGIN_ROOT` or `ETHOS_PLUGIN_OUTPUT_DIR` is
-  not set. `pathos-eoc` has the same fallback, from the environment of its
-  own build: build it with `ETHOS_PLUGIN_SOURCE_DIR` (the Ethos source
-  tree) and `ETHOS_PLUGIN_OUTPUT_DIR` (`<build directory>/out`) set, as
-  `crates/pathos-eoc/src/std_plugin.rs` shows. The environment variables at
-  run time take precedence, as in Ethos. A `pathos-eoc` built without them
-  has no fallback and fails with Ethos's message (`StdPlugin: unable to
-  determine the plugin resource root`, or `... output root`). eoc's driver
-  sets neither variable, so a binary the driver runs outside the harness
-  must be built with the fallback.
-- Where a C++ stage aborts inside a hook, the stage here returns an error,
-  which is reported when the command being read ends. Anything the rest of
-  that command prints comes before the error, where in Ethos it would not
-  be printed at all. Not seen in the eoc gate.
-- Hooks raised inside the checker (a constructor kind, a program) reach
-  the stage when the parser raises its next hook or the command ends, not
-  at once, and what a stage does to the state raises no hooks for the stage
-  itself. No eoc stage of the reference changes the state from a hook
-  (they make terms and read the symbol table), and `smt-meta`, which prints
-  each program when it is told of it, gives the same output. See
-  `crates/pathos-elab/src/plugin.rs`.
-- Where the C++ indexes a term's children on the strength of an assertion
-  (which a release build does not check), the stage stops with `Desugar:
-  unexpected term: ...`. Ethos would read outside the term.
-- The same for `smt-meta`: `SmtMetaReduce: unexpected term: ...`. Its one
-  checked assertion in the C++ (`AlwaysAssert`, on a symbol that is still
-  ambiguous after desugaring) is an error here with pathos's own wording.
-  Not reached in the gate.
-- `model-smt`: the C++'s `failed to read resource` and `failed to write
-  output` errors could not be provoked in the reference, so pathos has no
-  case for them; a write that fails says `failed to open output`.
-- `smt-meta-sygus` orders one map by the addresses of terms
-  (`d_grefs` in `smt_meta_sygus.cpp`). The order does not reach the output:
-  each entry writes to a grammar of its own, and the grammars they name
-  exist by then. pathos visits the entries in the order of their terms.
-- `lean-meta`: where the C++ would read outside a term or through a null
-  expression (a case head shorter than its program's type, a constant
-  without a type, a case without a body), the stage stops with
-  `LeanMetaReduce: unexpected term: ...` or `LinearPattern: unexpected
-  term: ...`. Its checked assertions (`AlwaysAssert`) print Ethos's text.
-  Several of its containers are ordered by address in the C++; none is
-  iterated in a way that reaches the output.
-- `trim-defs`: `ethos-eoc` overflows its stack on a command nested about
-  120,000 parentheses deep; `pathos-eoc` reads it.

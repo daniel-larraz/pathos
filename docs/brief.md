@@ -211,7 +211,9 @@ intended; everything between gates is not.
     10 ms pathos spends loading CPC, on proofs whose median is 25 ms in
     Ethos. The option names are a proposal: the Ethos developers may want
     others, so keep them in one place.
-11. **eoc: the plugin interface and the first stages.** Ethos's compiler
+11. **eoc: the plugin interface and the first stages.** (Milestones 11 to
+    13 built `pathos-eoc`, which was removed on 2026-12-03; see
+    [evidence.md](evidence.md).) Ethos's compiler
     plugins (`plugins/`) run in `ethos-eoc`, which eoc's Python driver
     (`tools/eoc/driver.py`) calls once per stage. Add:
     - a `Plugin` trait with Ethos's hooks (`src/plugin.h`: include, bind,

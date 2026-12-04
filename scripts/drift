@@ -5,19 +5,16 @@
 # REFERENCE_REV (difftest.env); this says whether Ethos has since changed
 # in a way pathos does not follow.
 #
-#   scripts/drift [--rev REV] [--ethos REPO] [--logos-rev REV] [--logos REPO]
-#                 [--work DIR] [--summary FILE]
+#   scripts/drift [--rev REV] [--ethos REPO] [--work DIR] [--summary FILE]
 #
 #   --rev        the Ethos revision to compare with (default: main)
 #   --ethos      the Ethos repository, a URL or a local clone
 #                (default: https://github.com/cvc5/ethos)
-#   --logos-rev  the logos revision for the eoc comparison (default: main)
-#   --logos      the logos repository (default: LOGOS_REPO of difftest.env)
 #   --work       where to clone, build and write reports (default:
 #                target/drift; kept between runs, so a revision is built once)
 #   --summary    also append the summary, in Markdown, to this file
 #
-# It builds Ethos and ethos-eoc at that revision with the pinned harness's
+# It builds Ethos at that revision with the pinned harness's
 # build-ref, builds pathos from this tree, and runs the harness's
 # difftest.py directly (scripts/difftest insists on the pins):
 #
@@ -25,8 +22,6 @@
 #   cli     the command-line cases, and those tests under the --stats options
 #   bignum  arithmetic on large numbers
 #   fuzz    the saved fuzzing findings, replayed on that revision's tests
-#   eoc     ethos-eoc against pathos-eoc on that revision's test signatures,
-#           and on logos's CPC (lean --all and the two desugar runs)
 #
 # Nothing pinned is changed, and nothing is written into the harness
 # checkout. Exits 0 if every comparison agrees, 1 if one differs or could
@@ -53,16 +48,12 @@ fail() { echo "scripts/drift: $*" >&2; exit 2; }
 
 rev=main
 ethos_repo=https://github.com/cvc5/ethos
-logos_rev=main
-logos_repo="$LOGOS_REPO"
 work="$root/target/drift"
 summary_file=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --rev) rev="$2"; shift 2 ;;
     --ethos) ethos_repo="$2"; shift 2 ;;
-    --logos-rev) logos_rev="$2"; shift 2 ;;
-    --logos) logos_repo="$2"; shift 2 ;;
     --work) work="$2"; shift 2 ;;
     --summary) summary_file="$2"; shift 2 ;;
     *) fail "unknown argument: $1 (see the header of this script)" ;;
@@ -88,7 +79,7 @@ mkdir -p "$reports"
 # `dir` is used only if git says it is the top of a repository of its own.
 # Otherwise (it is missing, or left without its .git, as a cache that
 # restores target/ leaves it) every `git -C "$dir"` below would act on the
-# repository around it, this pathos checkout, and check Ethos or logos out
+# repository around it, this pathos checkout, and check Ethos out
 # in its place; so it is cloned afresh.
 checkout() {
   local repo="$1" dir="$2" rev="$3"
@@ -109,24 +100,20 @@ checkout() {
 
 ethos_commit="$(checkout "$ethos_repo" "$work/ethos" "$rev")" ||
   fail "cannot get revision $rev of $ethos_repo"
-logos_commit="$(checkout "$logos_repo" "$work/logos" "$logos_rev")" ||
-  fail "cannot get revision $logos_rev of $logos_repo"
 ethos_date="$(git -C "$work/ethos" show -s --format=%cs "$ethos_commit")"
 ethos_subject="$(git -C "$work/ethos" show -s --format=%s "$ethos_commit")"
 
 ref_dir="$work/ref/${ethos_commit:0:12}"
 ref="$ref_dir/build/src/ethos"
-refeoc="$ref_dir/build-eoc/ethos-eoc"
 src="$ref_dir/src"
 
 # name|what it compares, in the order they run and are reported
 steps=(
-  "build|Ethos and ethos-eoc at that commit, and pathos, build"
+  "build|Ethos at that commit, and pathos, build"
   "tests|that commit's own tests/"
   "cli|the command-line cases, and those tests under the --stats options"
   "bignum|arithmetic on large numbers"
   "fuzz|the saved fuzzing findings"
-  "eoc|ethos-eoc and pathos-eoc on the test signatures and logos's CPC"
 )
 status_of() { cat "$reports/$1.status" 2>/dev/null || echo "not run"; }
 
@@ -145,9 +132,9 @@ compare() {
 
 build() {
   python3 "$dt/difftest.py" build-ref "$ethos_commit" --repo "$work/ethos" \
-    --out "$work/ref" --eoc || return 2
+    --out "$work/ref" || return 2
   cargo build --locked --release --quiet --manifest-path "$root/Cargo.toml" \
-    --bin pathos-eo --bin pathos-eoc || return 2
+    --bin pathos-eo || return 2
 }
 
 fuzz() {
@@ -171,10 +158,6 @@ if [[ "$(status_of build)" == agree ]]; then
     --report "$reports/cli.json"
   compare bignum "${run[@]}" --bignum --report "$reports/bignum.json"
   compare fuzz fuzz
-  compare eoc python3 "$dt/difftest.py" eoc --ref "$refeoc" \
-    --cand "$root/target/release/pathos-eoc" --src "$src" --logos "$work/logos" \
-    --filter '^eoc/(?!logos/)|^eoc/logos/(lean-all|desugar|desugar-eo)$' \
-    --show-all --report "$reports/eoc.json"
 fi
 
 # The summary.
@@ -192,7 +175,7 @@ bad=0
       "$(git -C "$work/ethos" rev-list --count "$REFERENCE_REV..$ethos_commit" 2>/dev/null || echo "?")" \
       "commit(s) ahead of it, $(git -C "$work/ethos" rev-list --count "$ethos_commit..$REFERENCE_REV" 2>/dev/null || echo "?") behind."
   fi
-  echo "pathos: \`$(git -C "$root" rev-parse HEAD)\`; logos: \`$logos_commit\`;" \
+  echo "pathos: \`$(git -C "$root" rev-parse HEAD)\`;" \
     "harness: \`$HARNESS_COMMIT\`."
   echo
   echo "| Comparison | On | Result |"
