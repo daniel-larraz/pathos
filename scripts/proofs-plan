@@ -5,15 +5,18 @@ run side by side (.github/workflows/proofs.yml).
   scripts/proofs-plan parts
   scripts/proofs-plan base
   scripts/proofs-plan stale [--out DIR] [--batches K] [--min-gain MIN] < OUT-OF-DATE
+  scripts/proofs-plan times LOG... > proofs-cpc/part-seconds.tsv
 
 The generated proofs, the `CpcProofs.Part*` modules (written by Ethos's
 rust-meta), are nearly all of the build's work (88 %, 2026-12-03), and they
 import only `CpcProofs.Head` and what it imports (the translated checker,
 the library, logos's calculus), and a few of them each other: proofgen
-splits a long function's proofs into parts that import the previous part (a
-chain: Part5 .. Part16, `$eo_cmd_step_proven`, a fifth of the parts' work).
-So, once what the parts import is built (the base), the parts can be built
-in several jobs, a chain whole in one.
+splits a long function's proofs into parts, and a part that combines its
+cases imports the parts whose theorems it names (Part5 .. Part16,
+`$eo_cmd_step_proven`, a fifth of the parts' work: Part5 .. Part9 import
+none, Part10 .. Part16 some of them). So, once what the parts import is
+built (the base), the parts can be built in several jobs, a group of parts
+that import each other in one.
 
 `parts` prints the parts' module names, one a line.
 
@@ -26,19 +29,21 @@ not those that import it: the parts that import one, transitively, are out
 of date too), estimates their work, and prints a JSON object:
 
 - `parts`, `groups`: how many parts are left, and how many groups of parts
-  that import each other (chains, and single parts);
+  that import each other, and single parts;
 - `work`: their estimated minutes of Lean, and `longest`, the longest
-  group's (a chain is built one part after another);
+  group's, as two Lean processes would build it;
 - `unknown`: modules out of date that are not parts (the base is not built);
-- `batches`: the batches' numbers, for a job matrix: K = min(--batches
-  (default 4), ceil(work / 60), groups), at least 2;
+- `batches`: the batches' numbers, for a job matrix: K, the fewest batches
+  (at least 2, at most --batches, default 6, and the groups) whose
+  simulated longest batch is within 2 minutes of the shortest that any
+  such K gives (each batch is a runner of its own, with minutes of setup);
 - `gain`: the minutes that K batches would save, by the estimate: the parts
   take about max(work / 2, longest) in one job with two Lean processes, and
-  max(work / (2 K), longest) in K;
+  the simulated longest batch in K;
 - `fan_out`: whether to build them in the batch jobs: when the gain is more
   than MIN minutes (default 13, what a fan-out costs: the batches' setup,
   passing the builds on, the final job's setup and download; so about 35
-  minutes of work at K = 4, and never for a chain alone), and nothing is
+  minutes of work at K = 4, and never for one group alone), and nothing is
   unknown. Otherwise the base job builds them itself (and `batches` is
   empty).
 
@@ -48,12 +53,20 @@ proofgen's part numbers change from one generation to the next. They are
 placed longest first, each in the batch whose simulated build (two Lean
 processes, as PROOFS_JOBS) ends earliest with it.
 
-A part's work is estimated from its source's size, 0.65 s a KiB (the
-from-scratch build of 2026-12-03, run 47253696474: 231 minutes of Lean for
-21 MB of parts, on a standard runner with two Lean processes). Part by part
-the estimate is rough (proofgen cuts the parts at about 350 kB; the largest
-took 744 s, the median 100 s), but its sums are what the plan uses, and the
-batches' builds are bound by the longest chain, whatever the balance.
+A part's work is what proofs-cpc/part-seconds.tsv measured: Lake's time
+for the part in a from-scratch build on a standard runner with two Lean
+processes, keyed by the part's first theorem (proofgen's part numbers change
+from one generation to the next, its theorems' names do not), and scaled by
+how its source's size changed since. A part the table does not know is
+estimated from its source's size, 0.65 s a KiB (the from-scratch build of
+2026-12-03, run 47253696474: 231 minutes of Lean for 21 MB of parts), which
+is rough part by part (correlation 0.4 with the measured times: the largest
+took 744 s, the median 100 s).
+
+`times` writes that table from the logs of a from-scratch build (each
+batch's, the lines where Lake says `Built CpcProofs.Part<k> (<time>)`), for
+the parts as they are now: run it on a cold run's logs after a change of
+proofgen or a re-pin that changes the parts a lot (docs/maintaining.md).
 """
 
 import argparse
@@ -69,6 +82,8 @@ PROJECT = ROOT / "proofs-cpc"
 PARTS = PROJECT / "CpcProofs"
 PART = re.compile(r"CpcProofs\.Part\d+$")
 SECONDS_PER_KIB = 0.65
+TIMES = PROJECT / "part-seconds.tsv"
+FIRST = re.compile(r"^theorem ([^\s(:{\[]+)", re.M)
 JOBS = 2
 
 IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.']+)")
@@ -100,18 +115,38 @@ def imports(module):
     return result
 
 
+def first_theorem(module):
+    m = FIRST.search(source(module).read_text())
+    return m.group(1) if m else ""
+
+
+def measured():
+    """The table of measured times: first theorem -> (seconds, bytes)."""
+    table = {}
+    if TIMES.is_file():
+        for line in TIMES.read_text().splitlines():
+            if line and not line.startswith("#"):
+                name, seconds, size = line.split("\t")
+                table[name] = (float(seconds), int(size))
+    return table
+
+
 def parts():
     """Each part: its imports among the parts, its other imports, and its
     estimated seconds."""
     names = sorted((f"CpcProofs.{p.stem}" for p in PARTS.glob("Part*.lean")),
                    key=lambda m: int(m[len("CpcProofs.Part"):]))
+    table = measured()
     info = {}
     for m in names:
         imps = imports(m)
+        size = source(m).stat().st_size
+        seconds, was = table.get(first_theorem(m), (None, 0))
         info[m] = {
             "parts": [i for i in imps if PART.match(i)],
             "other": [i for i in imps if not PART.match(i)],
-            "seconds": source(m).stat().st_size / 1024 * SECONDS_PER_KIB,
+            "seconds": (seconds * size / was if seconds is not None and was
+                        else size / 1024 * SECONDS_PER_KIB),
         }
     for m, i in info.items():
         missing = [p for p in i["parts"] if p not in info]
@@ -206,15 +241,22 @@ def stale(args):
     work = sum(info[m]["seconds"] for m in out_of_date) / 60
     longest = simulate(set(groups[0]), info) if groups else 0.0
     # Built here, the parts take about max(work / JOBS, longest); in K
-    # batches, max(work / (JOBS K), longest), plus the fan-out's own cost.
-    k = max(2, min(args.batches, math.ceil(work / 60), len(groups)))
-    gain = max(work / JOBS, longest) - max(work / (JOBS * k), longest)
+    # batches, the longest batch's simulated build, plus the fan-out's own
+    # cost.
+    def assign(k):
+        batches = [[] for _ in range(k)]
+        for g in groups:
+            best = min(range(k), key=lambda b: (simulate(set(batches[b] + g), info), len(batches[b])))
+            batches[best] += g
+        return batches, max(simulate(set(b), info) for b in batches)
+
+    tried = {k: assign(k) for k in range(2, max(2, min(args.batches, len(groups))) + 1)} if groups else {}
+    shortest = min((t for _, t in tried.values()), default=0.0)
+    k = min((k for k, (_, t) in tried.items() if t <= shortest + 2), default=2)
+    gain = max(work / JOBS, longest) - (tried[k][1] if tried else 0.0)
     fan_out = gain > args.min_gain and len(groups) > 1 and not unknown
+    batches = tried[k][0] if fan_out else []
     k = k if fan_out else 0
-    batches = [[] for _ in range(k)]
-    for g in groups if k else []:
-        best = min(range(k), key=lambda b: (simulate(set(batches[b] + g), info), len(batches[b])))
-        batches[best] += g
     plan = {
         "fan_out": fan_out,
         "batches": list(range(1, k + 1)),
@@ -249,6 +291,21 @@ def stale(args):
             dict(plan, members={b: mods for b, mods in enumerate(batches, 1)}), indent=1) + "\n")
 
 
+def times(args):
+    """The table of measured times from build logs (see the docstring)."""
+    built = re.compile(r"Built (CpcProofs\.Part\d+) \((\d+(?:\.\d+)?)(m?s)\)")
+    seconds = {}
+    for log in args.logs:
+        for m in built.finditer(Path(log).read_text(errors="replace")):
+            seconds[m.group(1)] = float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+    names = [m for m in parts() if m in seconds]
+    print("# first theorem of a part\tseconds (from scratch, standard runner, two Lean "
+          "processes)\tbytes of its source then; written by scripts/proofs-plan times")
+    for m in names:
+        print(f"{first_theorem(m)}\t{seconds[m]:.1f}\t{source(m).stat().st_size}")
+    print(f"proofs-plan: {len(names)} of {len(parts())} parts timed", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -256,10 +313,12 @@ def main():
     sub.add_parser("base")
     s = sub.add_parser("stale")
     s.add_argument("--out")
-    s.add_argument("--batches", type=int, default=4)
+    s.add_argument("--batches", type=int, default=6)
     s.add_argument("--min-gain", type=float, default=13)
+    t = sub.add_parser("times")
+    t.add_argument("logs", nargs="+")
     args = ap.parse_args()
-    {"parts": all_parts, "base": base, "stale": stale}[args.cmd](args)
+    {"parts": all_parts, "base": base, "stale": stale, "times": times}[args.cmd](args)
 
 
 if __name__ == "__main__":

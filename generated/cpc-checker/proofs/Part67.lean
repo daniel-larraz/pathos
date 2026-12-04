@@ -1,5 +1,7 @@
 module
 public import $PROOFS$.Head
+public import $PROOFS$.Part64
+public import $PROOFS$.Part65
 public import $PROOFS$.Part66
 public import $CHECKER$
 public import $CALC$.Logos

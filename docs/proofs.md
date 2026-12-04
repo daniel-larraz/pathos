@@ -1627,22 +1627,28 @@ cached and built incrementally:
   `batch`, `final`; CpcMini's in a job of their own, `mini`, side by side).
   From scratch they are about 4 h 20 min of Lean, 88 % of it in the
   generated proofs, the 88 `CpcProofs.Part*` modules, which import
-  `CpcProofs.Head` (and what it imports: 81 modules, about 23 minutes) and,
-  in chains that proofgen makes of one long function, each other. `base`
-  builds `Head`, lists the parts out of date (`lake build --no-build`, and
-  what imports them), and `scripts/proofs-plan` estimates their work from
-  their sources' sizes (0.65 s a KiB). When that saves more than 13 minutes,
-  what passing the builds between jobs costs, they are split into up to 4
-  batches (chains whole, the longest groups first, each where the batch's
-  simulated build ends earliest), each built by a job from the base's build
+  `CpcProofs.Head` (and what it imports: 81 modules, about 17 minutes) and,
+  where proofgen splits one long function, the parts whose theorems they
+  name. `base` builds `Head`, lists the parts out of date (`lake build
+  --no-build`, and what imports them), and `scripts/proofs-plan` estimates
+  their work from their measured times (`proofs-cpc/part-seconds.tsv`, by
+  each part's first theorem, scaled by its size; 0.65 s a KiB for a part it
+  does not know). When that saves more than 13 minutes, what passing the
+  builds between jobs costs, they are split into up to 6 batches (as few as
+  come within 2 minutes of the best; parts that import each other in one,
+  the longest groups first, each where the batch's simulated build ends
+  earliest), each built by a job from the base's build
   (`scripts/proofs-archive`, artifacts of the run); `final` merges them,
   fails if any part is not built (rather than build it there, for hours),
   builds the root and the `Top` modules, runs the audit and saves.
   Otherwise `base` does all of that itself: a run with nothing to build is
-  two jobs of minutes. From scratch the longest batch is the chain
-  `Part5` .. `Part16` (`$eo_cmd_step_proven`, about 47 minutes); a
-  proofgen that let the case parts of one function import only `Head`
-  would take it to about 23.
+  two jobs of minutes. From scratch the plan makes 5 batches of about 24
+  minutes of Lean each on two processes; the longest group, `Part5` ..
+  `Part16` (`$eo_cmd_step_proven`), is about 24 since its case parts
+  (`Part5` .. `Part9`) import only `Head` (about 47 when each part imported
+  the one before). After a proofgen change or a re-pin that changes the
+  parts a lot, `scripts/proofs-plan times` on a from-scratch run's batch
+  logs rewrites the table.
 - **logos's proofs** are built by up to three jobs in a row (each
   `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
   saves what Lake finished and the next job continues; an interrupted

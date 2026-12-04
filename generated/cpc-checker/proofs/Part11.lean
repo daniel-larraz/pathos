@@ -1,6 +1,9 @@
 module
 public import $PROOFS$.Head
-public import $PROOFS$.Part10
+public import $PROOFS$.Part6
+public import $PROOFS$.Part7
+public import $PROOFS$.Part8
+public import $PROOFS$.Part9
 public import $CHECKER$
 public import $CALC$.Logos
 import all $CALC$.Logos

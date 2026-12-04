@@ -1618,25 +1618,32 @@ class Generator:
         limits = self.cfg.get("parts", {})
         most = limits.get("programs", PROOFS_PER_PART)
         budget = limits.get("bytes", 0)
-        # A program larger than the budget goes over several parts, each
-        # importing the one before (its last theorems use the first): what
-        # Lean keeps of a module's theorems is most of a part's memory.
+        # A program larger than the budget goes over several parts: what
+        # Lean keeps of a module's theorems is most of a part's memory. Each
+        # imports the earlier parts of the program whose theorems it names
+        # (the case theorems name none; the theorems that combine them come
+        # last), so that the parts of the cases build side by side.
         parts, size = [], 0
-        after = set()
+        needs = {}
         for t in light:
             n = len(t.encode("utf-8"))
             if budget and n > budget:
+                first = len(parts)
                 chunk, held = [], 0
                 for u in theorem_units(t):
                     m = len(u.encode("utf-8"))
                     if chunk and held + m > budget:
                         parts.append(["".join(chunk)])
                         chunk, held = [], 0
-                        after.add(len(parts))
                     chunk.append(u)
                     held += m
                 parts.append(["".join(chunk)])
                 size = budget
+                defined = {k: set(re.findall(r"^theorem ([^\s(:{\[]+)", parts[k][0], re.M))
+                           for k in range(first, len(parts))}
+                for k in range(first + 1, len(parts)):
+                    used = set(re.findall(r"[A-Za-z_][A-Za-z0-9_.'!?]*", parts[k][0]))
+                    needs[k] = [j for j in range(first, k) if defined[j] & used]
                 continue
             if (not parts or len(parts[-1]) >= most
                     or (budget and parts[-1] and size + n > budget)):
@@ -1648,7 +1655,7 @@ class Generator:
         for k, part in enumerate(parts):
             files["proofs/Part%d.lean" % k] = (
                 "module\npublic import $PROOFS$.Head\n"
-                + ("public import $PROOFS$.Part%d\n" % (k - 1) if k in after else "")
+                + "".join("public import $PROOFS$.Part%d\n" % j for j in needs.get(k, []))
                 + imports + "\n"
                 + doc + PART_OPTIONS + pre + "".join(part) + end)
             root.append("public import $PROOFS$.Part%d\n" % k)

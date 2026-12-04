@@ -1,6 +1,9 @@
 module
 public import CpcProofs.Head
-public import CpcProofs.Part10
+public import CpcProofs.Part6
+public import CpcProofs.Part7
+public import CpcProofs.Part8
+public import CpcProofs.Part9
 public import CpcChecker
 public import Cpc.Logos
 import all Cpc.Logos

@@ -32,15 +32,14 @@
 #    that is all; a run with nothing to build is `mini` and `base` alone.
 #    Many (from scratch, a re-pin, a changed library lemma): it passes its
 #    build on, as an artifact of the run (scripts/proofs-archive), to
-# 2. `batch`, up to 4 jobs (the input `batches`), each building a share of
-#    the parts out of date (parts that import each other, a chain, in one
-#    job); then
+# 2. `batch`, up to 6 jobs (the input `batches`), each building a share of
+#    the parts out of date (parts that import each other in one job); then
 # 3. `final` merges the base's and the batches' builds, checks that every
 #    part is built, builds the rest (seconds), runs the audit and saves.
 #
-# From scratch, the longest batch is the chain Part5 .. Part16 (about 47
-# minutes): the stage of pathos's proofs is expected to take about 1 h 40 min,
-# against 2 h 42 min in one job (run 47253696474).
+# From scratch the plan makes 5 batches of about 24 minutes of Lean each
+# (scripts/proofs-plan, from the measured times in proofs-cpc/
+# part-seconds.tsv), against 2 h 42 min in one job (run 47253696474).
 #
 # pathos's own built proofs (proofs/ and proofs-cpc/'s build directories)
 # are cached too, by main's runs: a run restores the most recent and Lake
@@ -82,7 +81,7 @@ on:
       batches:
         description: "At most this many jobs build the generated proofs side by side"
         type: number
-        default: 4
+        default: 6
 
 # One run a ref at a time: the jobs of a run continue each other's builds
 # through the cache, and remove the entries they supersede.
@@ -217,8 +216,8 @@ jobs:
   # CpcProofs parts) import, `CpcProofs.Head` and all before it (81
   # modules, about 23 minutes from scratch), and asks Lake which parts are
   # out of date. If they are few (scripts/proofs-plan: less than about 35
-  # minutes of Lean, or a chain of parts alone, which is built one part
-  # after another anyway), it builds them and the rest itself, with the
+  # minutes of Lean, or one group of parts that import each other alone),
+  # it builds them and the rest itself, with the
   # audit, and saves: a run with nothing to build is this job (and `mini`)
   # alone. Otherwise it passes its build on to the batches.
   base:
@@ -286,7 +285,7 @@ jobs:
       - name: What is left?
         id: left
         env:
-          BATCHES: ${{ inputs.batches || 4 }}
+          BATCHES: ${{ inputs.batches || 6 }}
         run: |
           names="$(scripts/proofs-plan parts)"
           mapfile -t parts <<< "$names"
@@ -387,9 +386,9 @@ jobs:
           sort -k2 -n "$RUNNER_TEMP/memory.log" | tail -n 1 | awk '{print "peak memory in use: " $2 " MiB (at " $1 " UTC)"}'
           df -h /
 
-  # The parts out of date, in batches (scripts/proofs-plan: chains of parts
-  # whole, balanced by the size of their sources; 4 from scratch, the
-  # longest being the chain Part5 .. Part16, about 47 minutes). Each unpacks
+  # The parts out of date, in batches (scripts/proofs-plan: parts that
+  # import each other in one batch, balanced by their measured times; 5 from
+  # scratch, of about 24 minutes of Lean each). Each unpacks
   # the base's build, builds its parts, and passes on the files it added.
   # No two batches build the same module.
   batch:

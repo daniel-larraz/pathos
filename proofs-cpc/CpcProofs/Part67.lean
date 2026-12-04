@@ -1,5 +1,7 @@
 module
 public import CpcProofs.Head
+public import CpcProofs.Part64
+public import CpcProofs.Part65
 public import CpcProofs.Part66
 public import CpcChecker
 public import Cpc.Logos
