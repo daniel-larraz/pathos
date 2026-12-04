@@ -165,11 +165,18 @@ When the job is red, re-pin on a branch of its own:
    instead of building them for hours; [proofs.md](proofs.md), "Building
    it", has what that costs in trust and what happens when there is no
    such build.
+6. If the generated proofs changed a lot (many parts, or proofgen itself),
+   dispatch the Proofs workflow with `fresh` once the branch is green, and
+   write its batches' times into `proofs-cpc/part-seconds.tsv`
+   (`scripts/proofs-plan times` on the batch jobs' logs), which the plan
+   uses to balance the batches ([proofs.md](proofs.md), "Building it").
 
-logos's own CI has built only a sample of its rules' proofs, and twice a
-logos revision whose proofs did not build was found by pathos's Proofs
-run (`2db2e487` and `0302791e`; [history/proofs-journal.md](history/proofs-journal.md)).
-A build that logos publishes is of all of them.
+Until cvc5/logos#544 (2026-12-03) logos's own CI built only a sample of
+its rules' proofs, and twice a logos revision whose proofs did not build
+was found by pathos's Proofs run (`2db2e487` and `0302791e`;
+[history/proofs-journal.md](history/proofs-journal.md)). Since then it
+builds all of them on every pull request that is ready for review and on
+`main`, and a build that logos publishes is of all of them.
 
 ## Job conditions in the Proofs workflow
 
