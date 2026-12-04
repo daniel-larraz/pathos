@@ -17,8 +17,9 @@
 #                  scripts/platform-probe (line endings, file names, stack
 #                  depths) and scripts/unsafe-reach. Release binaries are
 #                  linked statically where Ethos's are (not on macOS) and
-#                  uploaded on pushes to main. scripts/unsafe-reach (about
-#                  ten minutes a platform) runs only when what it measures
+#                  uploaded (pathos-eo and pathos, scripts/package) on
+#                  pushes to main and on runs on demand. scripts/unsafe-reach
+#                  (about ten minutes a platform) runs only when what it measures
 #                  may have changed: Cargo.lock, a Cargo.toml, the source of
 #                  the crates or of the generated CPC checker, the script
 #                  or this file; and every week, for a new stable Rust, and on
@@ -512,13 +513,14 @@ jobs:
             difftest-crlf-report.json
           if-no-files-found: ignore
 
-      # As Ethos does: the release binary of each platform, with the licences.
-      - name: Prepare the binary
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      # As Ethos does: the release binaries of each platform (pathos-eo and
+      # pathos), with the licences.
+      - name: Prepare the binaries
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
         run: scripts/package artifact
 
-      - name: Upload the binary
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Upload the binaries
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: pathos-${{ matrix.name }}

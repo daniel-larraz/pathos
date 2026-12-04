@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Puts what a release of pathos consists of into a directory, as Ethos's
-# .github/actions/upload-artifact does for ethos: the release binary, the
-# licence, and the licences of the code linked into it.
+# .github/actions/upload-artifact does for ethos: the release binaries
+# (pathos-eo, and pathos, the checker for CPC proofs), the licence, and the
+# licences of the code linked into them.
 #
 #   scripts/package <directory>
 #
@@ -21,7 +22,7 @@ case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) exe=".exe"; root="$(cygpath -m "$roo
 python="$(command -v python3 || command -v python)"
 
 mkdir -p "$out/licenses"
-cp "$root/target/release/pathos-eo$exe" "$root/LICENSE" "$out/"
+cp "$root/target/release/pathos-eo$exe" "$root/target/release/pathos$exe" "$root/LICENSE" "$out/"
 # the licence of malachite, whose crates do not ship its text (see LICENSE)
 cp "$root/licenses/lgpl-3.0.txt" "$out/licenses/"
 cargo metadata --locked --format-version 1 --manifest-path "$root/Cargo.toml" |

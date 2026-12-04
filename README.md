@@ -164,8 +164,8 @@ cvc5 build and up to 24 GB of memory, so they run locally.
 harness's cvc5 proofs, also locally.
 
 CI's release binaries for the six platforms (the `pathos-<platform>`
-artifacts of the runs on `main`, with the licence notices) hold
-`pathos-eo` only, so far (`scripts/package`).
+artifacts of the runs on `main`, with the licence notices) hold `pathos`
+and `pathos-eo` (`scripts/package`).
 
 ## Keeping up with Ethos and logos
 
