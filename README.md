@@ -103,9 +103,10 @@ measured 2026-11-16, [docs/history/evidence.md](docs/history/evidence.md)).
 
 **The proofs.** The Proofs workflow
 ([proofs.yml](.github/workflows/proofs.yml), nightly and on demand) builds
-CpcMini's proofs and the full CPC's, each with `scripts/proofs-build`,
-which ends with the axiom audit (`scripts/proofs-axioms`: no `sorry`, no
-axiom outside `proofs/axioms-allowed.txt`). The top-level theorem imports
+CpcMini's proofs and the full CPC's with `scripts/proofs-build` (the full
+CPC's split over up to four jobs side by side), and each ends with the
+axiom audit (`scripts/proofs-axioms`: no `sorry`, no axiom outside
+`proofs/axioms-allowed.txt`). The top-level theorem imports
 logos's proof of every rule of CPC, about five hours of Lean on a
 standard runner; [logos-proofs.yml](.github/workflows/logos-proofs.yml)
 first downloads the build of those proofs that logos's CI publishes for

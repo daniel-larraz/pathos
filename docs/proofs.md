@@ -1510,7 +1510,7 @@ cached and built incrementally:
   that built it did. A run dispatched with `fresh`, and every Sunday's
   scheduled run (04:47 UTC), build them all again, so no restored module
   goes more than a week without a check of its own. Branches restore
-  main's build and never save one (one copy fits GitHub's 10 GB of cache).
+  main's build; when a branch saves one is under "The cache's 10 GB" below.
 - **The full CPC's proofs in several jobs** (proofs.yml's `base`,
   `batch`, `final`; CpcMini's in a job of their own, `mini`, side by side).
   From scratch they are about 4 h 20 min of Lean, 88 % of it in the
@@ -1537,6 +1537,13 @@ cached and built incrementally:
   the one before). After a proofgen change or a re-pin that changes the
   parts a lot, `scripts/proofs-plan times` on a from-scratch run's batch
   logs rewrites the table.
+  Measured on 2026-12-04 (logos's proofs restored): from scratch, 81
+  minutes with four batches, each part importing the one before (run
+  47285747865: `base` 33, batches 29 to 40, `final` 4), where the single
+  job took 162; 66 minutes with the parts importing only what they use and
+  five batches planned from measured times (run 47356507824: `base` 19,
+  batches 25 to 39, `final` 3, on runners about a fifth slower than the
+  first run's); with nothing to build, 9 (run 47298371020, `base` 3).
 - **logos's proofs** are built by up to three jobs in a row (each
   `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
   saves what Lake finished and the next job continues; an interrupted
@@ -1573,9 +1580,11 @@ cached and built incrementally:
   that the two never coexist; logos's after it, as losing it costs hours),
   and only main saves the packages. pathos's proofs are saved by main, and
   by a branch only when its build did not finish (failed, cancelled, or
-  stopped at 270 minutes, the CPC step's limit within the job's 300), so
-  that a rerun resumes: on 2026-12-03 a branch's from-scratch build took
-  over 4 hours. A branch saves its build of logos's proofs so that its jobs
+  stopped at a step's limit: the base's build step stops at 180 minutes,
+  a batch's at 270 within its job's 330), so that a rerun resumes: on
+  2026-12-03 a branch's from-scratch build, then in one job, took over
+  4 hours. The batches pass their builds to `final` as artifacts of the
+  run and do not save to the cache themselves. A branch saves its build of logos's proofs so that its jobs
   continue each other, and a failed run's next run resumes; a green run
   removes all of its branch's entries (proofs.yml's `cache-cleanup` job).
   Without that, every branch with a Proofs run kept about 4 GB, and on
