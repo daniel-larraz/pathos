@@ -1,0 +1,3 @@
+# The witnesses hold raw tabs, carriage returns, control characters and
+# UTF-8 inside literals: their bytes are the test, whatever the platform.
+*.cpc -text

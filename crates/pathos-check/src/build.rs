@@ -5,7 +5,7 @@
 //! chaining, opaque arguments, overloads), reduces applications of macros and
 //! programs, and evaluates `eo::` operators.
 
-use pathos_term::{Kind, NodeKind, SymbolKind, Term};
+use pathos_term::{Kind, Lit, NodeKind, SymbolKind, Term};
 
 use crate::attr::Attr;
 use crate::checker::{Checker, Ctx};
@@ -82,9 +82,17 @@ impl Checker {
         self.mk_expr(Kind::APPLY, &largs)
     }
 
-    /// The variable `(eo::var "name" type)`.
+    /// The variable `(eo::var "name" type)`. Its name is `name` read as a
+    /// string literal, as in Ethos: escapes are decoded and characters
+    /// outside printable ASCII dropped.
     pub fn get_bound_var(&mut self, name: &str, ty: Term) -> Term {
         let ename = self.mk_string_literal(name);
+        self.mk_expr(Kind::VARIABLE, &[ename, ty])
+    }
+
+    /// The variable `(eo::var name type)`, for a name given as code points.
+    pub fn mk_bound_var(&mut self, name: pathos_term::EoString, ty: Term) -> Term {
+        let ename = self.store.mk_lit(Lit::String(name));
         self.mk_expr(Kind::VARIABLE, &[ename, ty])
     }
 

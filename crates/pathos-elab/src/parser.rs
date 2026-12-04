@@ -30,7 +30,10 @@ impl<'a> Parser<'a> {
     ) -> Parser<'a> {
         // `let` is only lexed outside signatures, `Type` only inside
         let lex_let = !is_signature && st.ck.opts.parse_let;
-        let lex = Lexer::new(input, input_name, lex_let, is_signature);
+        let mut lex = Lexer::new(input, input_name, lex_let, is_signature);
+        if st.ck.opts.keep_all_chars {
+            lex.set_keep_all_chars();
+        }
         Parser {
             lex,
             st,

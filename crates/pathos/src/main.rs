@@ -89,8 +89,13 @@ fn parse_args(args: &[String]) -> Option<Invocation> {
 
 /// A state that holds CPC, with the adapter attached and what it builds.
 fn prepare(caching: bool) -> Result<(State, Rc<RefCell<adapter::Built>>)> {
+    prepare_with(Options::cpc_checker(), caching)
+}
+
+/// [`prepare`] under other options: the image is only for `pathos`'s.
+fn prepare_with(opts: Options, caching: bool) -> Result<(State, Rc<RefCell<adapter::Built>>)> {
     let mut st = State::new(
-        Options::default(),
+        opts,
         Box::new(|line| write_line(std::io::stderr().lock(), line)),
         Box::new(|line| write_line(std::io::stdout().lock(), line)),
     );
@@ -167,7 +172,7 @@ mod tests {
     use super::*;
 
     fn new_state() -> State {
-        State::new(Options::default(), Box::new(|_| {}), Box::new(|_| {}))
+        State::new(Options::cpc_checker(), Box::new(|_| {}), Box::new(|_| {}))
     }
 
     #[test]
@@ -213,8 +218,18 @@ mod tests {
 
     /// The verdict on a proof given as text, or the error.
     fn verdict(proof: &str) -> std::result::Result<Verdict, String> {
-        let (mut st, built) = prepare(true).map_err(|e| e.to_string())?;
-        Parser::new(&mut st, proof.as_bytes().to_vec(), "t.cpc", false, false)
+        verdict_with(Options::cpc_checker(), proof)
+    }
+
+    /// [`verdict`] with the front end under other options.
+    fn verdict_with(opts: Options, proof: &str) -> std::result::Result<Verdict, String> {
+        verdict_of_bytes(opts, proof.as_bytes().to_vec())
+    }
+
+    /// [`verdict_with`] for a proof given as bytes.
+    fn verdict_of_bytes(opts: Options, proof: Vec<u8>) -> std::result::Result<Verdict, String> {
+        let (mut st, built) = prepare_with(opts, true).map_err(|e| e.to_string())?;
+        Parser::new(&mut st, proof, "t.cpc", false, false)
             .parse_all()
             .map_err(|e| e.to_string())?;
         built.borrow_mut().check().map_err(|e| e.to_string())
@@ -449,6 +464,65 @@ mod tests {
              (step @p2 false :rule contra :premises (@p1 @a))\n"
         );
         assert_eq!(verdict(&own), Ok(Verdict::Correct));
+    }
+
+    /// A refutation of `(not (= lhs rhs))` by `refl`: correct exactly when
+    /// the front end reads `lhs` and `rhs` as the same term.
+    fn same_term(decls: &str, lhs: &str, rhs: &str) -> String {
+        format!(
+            "{decls}(assume @a (not (= {lhs} {rhs})))\n\
+             (step @p1 (= {lhs} {rhs}) :rule refl :args ({lhs}))\n\
+             (step @p2 false :rule contra :premises (@p1 @a))\n"
+        )
+    }
+
+    /// Ethos drops a raw tab in a string literal and in a variable's name;
+    /// `pathos` keeps it, as logos does.
+    #[test]
+    fn raw_characters_are_kept_in_strings_and_names() {
+        for (lhs, rhs) in [
+            ("\"a\tb\"", "\"ab\""),
+            (
+                "(forall ((|a\tb| Int)) (= |a\tb| |a\tb|))",
+                "(forall ((ab Int)) (= ab ab))",
+            ),
+        ] {
+            let proof = same_term("", lhs, rhs);
+            assert_eq!(verdict(&proof), Ok(Verdict::Incorrect), "{lhs}");
+            assert_eq!(
+                verdict_with(Options::default(), &proof),
+                Ok(Verdict::Correct),
+                "{lhs}"
+            );
+        }
+        // a raw character is its code point, so it equals its escape
+        let proof = same_term("", "\"a\tb\u{e9}\"", "\"a\\u{9}b\\u{e9}\"");
+        assert_eq!(verdict(&proof), Ok(Verdict::Correct));
+        // and a string literal must be UTF-8, as logos's whole input must
+        let bad = same_term("", "\"a\"", "\"b\"").replace("\"a\"", "\"a\u{ff}\"");
+        let bad = pathos_syntax::latin1::encode(&bad);
+        let e = verdict_of_bytes(Options::cpc_checker(), bad).unwrap_err();
+        assert!(e.contains("UTF-8"), "{e}");
+    }
+
+    /// logos gives each application of a sort constructor a sort of its
+    /// own, whatever the constructor's arity.
+    #[test]
+    fn sort_constructors_of_any_arity_give_sorts() {
+        for (arity, sort) in [
+            (1, "(Foo U)"),
+            (2, "(Foo U U)"),
+            (3, "(Foo U (Foo U U U) U)"),
+        ] {
+            let decls = format!(
+                "(declare-sort U 0)\n(declare-sort Foo {arity})\n(declare-const c {sort})\n"
+            );
+            assert_eq!(
+                verdict(&same_term(&decls, "c", "c")),
+                Ok(Verdict::Correct),
+                "{sort}"
+            );
+        }
     }
 
     /// The compiler writes the hyphens of a rule's name as underscores. No

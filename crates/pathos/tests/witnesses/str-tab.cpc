@@ -1,0 +1,3 @@
+(assume @a (not (= "a	b" "ab")))
+(step @p1 (= "ab" "ab") :rule refl :args ("ab"))
+(step @p2 false :rule contra :premises (@p1 @a))

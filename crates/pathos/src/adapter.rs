@@ -272,21 +272,58 @@ impl Built {
         matches!(st.ck.store.kind(t), Kind::Symbol(SymbolKind::Const)) && t.id() < self.boundary
     }
 
-    /// Whether `t` is a sort constructor the proof declares: a constant
-    /// whose type is a function to `Type`.
+    /// The arity of `t` if it is a sort constructor the proof declares: a
+    /// constant whose type is `(-> Type ... Type Type)`, as `declare-sort`
+    /// with a positive arity gives it. The front end nests function types,
+    /// `(-> Type (-> Type Type))`, so the type is followed down to its
+    /// result.
+    fn sort_constructor_arity(&self, st: &State, t: Term) -> Option<usize> {
+        let store = &st.ck.store;
+        if !matches!(store.kind(t), Kind::Symbol(SymbolKind::Const))
+            || t.id() < self.boundary
+            || self.datatypes.contains_key(&t)
+        {
+            return None;
+        }
+        let mut ty = store.ty(t)?;
+        let mut arity = 0;
+        while store.kind(ty) == Kind::Node(NodeKind::FunctionType) {
+            let &[arg, result] = store.children(ty) else {
+                return None;
+            };
+            if store.kind(arg) != Kind::Type {
+                return None;
+            }
+            arity += 1;
+            ty = result;
+        }
+        (arity > 0 && store.kind(ty) == Kind::Type).then_some(arity)
+    }
+
     fn is_sort_constructor(&self, st: &State, t: Term) -> bool {
-        matches!(st.ck.store.kind(t), Kind::Symbol(SymbolKind::Const))
-            && t.id() >= self.boundary
-            && !self.datatypes.contains_key(&t)
-            && st.ck.store.ty(t).is_some_and(|ty| {
-                st.ck.store.kind(ty) == Kind::Node(NodeKind::FunctionType)
-                    && st
-                        .ck
-                        .store
-                        .children(ty)
-                        .last()
-                        .is_some_and(|&r| st.ck.store.kind(r) == Kind::Type)
-            })
+        self.sort_constructor_arity(st, t).is_some()
+    }
+
+    /// Whether `t` is a sort constructor the proof declares applied to as
+    /// many arguments as it takes. logos gives each such application a sort
+    /// of its own (`normalizeSort`); one applied to fewer is no sort.
+    fn is_sort(&self, st: &State, t: Term, head: Term) -> bool {
+        let Some(arity) = self.sort_constructor_arity(st, head) else {
+            return false;
+        };
+        // the arguments are counted down the curried application, which
+        // for a sort is `arity` applications deep
+        let store = &st.ck.store;
+        let mut x = t;
+        let mut args = 0;
+        while store.kind(x) == Kind::APPLY && args <= arity {
+            let Some(&f) = store.children(x).first() else {
+                return false;
+            };
+            args += 1;
+            x = f;
+        }
+        x == head && args == arity
     }
 
     fn shape(&mut self, st: &State, t: Term) -> Result<Shape> {
@@ -296,7 +333,7 @@ impl Built {
         Ok(match store.kind(t) {
             Kind::Node(NodeKind::Apply | NodeKind::ApplyOpaque) => {
                 let f = children[0];
-                if store.kind(t) == Kind::APPLY && self.is_sort_constructor(st, head) {
+                if store.kind(t) == Kind::APPLY && self.is_sort(st, t, head) {
                     // an application of a sort constructor is a sort of its own
                     return Ok(Shape::Leaf);
                 }

@@ -1,0 +1,3 @@
+(assume @a (not (= "é" "\u{e9}")))
+(step @p1 (= "é" "\u{e9}") :rule refl :args ("é"))
+(step @p2 false :rule contra :premises (@p1 @a))

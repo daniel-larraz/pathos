@@ -27,6 +27,18 @@ pub fn encode(s: &str) -> Vec<u8> {
         .collect()
 }
 
+/// The text that bytes held as by [`decode`] stand for when read as UTF-8,
+/// as logos reads its input; `None` if they are not UTF-8. `pathos` reads
+/// string literals and the names of bound variables this way, where Ethos
+/// and `pathos-eo` work on the bytes.
+pub fn decode_utf8(s: &str) -> Option<String> {
+    let bytes = s
+        .chars()
+        .map(|c| u8::try_from(u32::from(c)).ok())
+        .collect::<Option<Vec<u8>>>()?;
+    String::from_utf8(bytes).ok()
+}
+
 /// A file name, a command-line argument or an environment variable as text.
 ///
 /// On Unix these are bytes, and Ethos takes them as they are, so this is
@@ -75,6 +87,16 @@ mod tests {
         let bytes: Vec<u8> = (0..=255).collect();
         assert_eq!(encode(&decode(&bytes)), bytes);
         assert_eq!(decode(b"abc"), "abc");
+    }
+
+    #[test]
+    fn utf8_is_decoded() {
+        assert_eq!(
+            decode_utf8(&decode("a\u{e9}\t".as_bytes())).as_deref(),
+            Some("a\u{e9}\t")
+        );
+        assert_eq!(decode_utf8(&decode(b"a\xe9")), None);
+        assert_eq!(decode_utf8("\u{100}"), None);
     }
 
     #[test]

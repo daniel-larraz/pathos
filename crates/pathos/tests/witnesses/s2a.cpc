@@ -1,0 +1,6 @@
+(declare-sort U 0)
+(declare-sort Foo 2)
+(declare-const c (Foo U U))
+(assume @a (not (= c c)))
+(step @p1 (= c c) :rule refl :args (c))
+(step @p2 false :rule contra :premises (@p1 @a))

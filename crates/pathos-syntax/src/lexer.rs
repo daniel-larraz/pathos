@@ -102,6 +102,10 @@ pub struct Lexer {
     /// The input is standard input, which Ethos reads one character at a
     /// time with `std::istream::get`. See `read_next_char`.
     is_stream: bool,
+    /// Every byte up to the closing quote belongs to a string literal, as
+    /// in logos: no control character is refused and a NUL does not end
+    /// the token. Not Ethos's behaviour: only `pathos` asks for it.
+    keep_all_chars: bool,
 }
 
 impl Lexer {
@@ -122,6 +126,7 @@ impl Lexer {
             lex_let,
             lex_type,
             is_stream: false,
+            keep_all_chars: false,
         }
     }
 
@@ -129,6 +134,11 @@ impl Lexer {
     /// is then a character everywhere, and never the end of the input.
     pub fn set_stream(&mut self) {
         self.is_stream = true;
+    }
+
+    /// Lets string literals hold every byte (see the field).
+    pub fn set_keep_all_chars(&mut self) {
+        self.keep_all_chars = true;
     }
 
     /// The text of the last token read from the input. After a peek this is
@@ -208,7 +218,8 @@ impl Lexer {
         let ret = self.compute_next_token();
         // Ethos hands the token's text out as a C string, so everyone who
         // reads it sees it end at its first NUL character.
-        if let Some(nul) = self.token.find('\0') {
+        let keeps_nul = self.keep_all_chars && matches!(ret, Ok(Token::StringLiteral));
+        if !keeps_nul && let Some(nul) = self.token.find('\0') {
             self.token.truncate(nul);
         }
         ret
@@ -320,7 +331,7 @@ impl Lexer {
                 ch = self.next_char();
                 if ch == EOF {
                     return Ok(Token::UnterminatedStringLiteral);
-                } else if !is_class(ch, PRINTABLE) {
+                } else if !self.keep_all_chars && !is_class(ch, PRINTABLE) {
                     return Err(self.parse_error(
                         "Control characters other than whitespace are not permitted in string \
                          literals, they must be encoded as escape sequences",

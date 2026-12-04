@@ -71,11 +71,13 @@ three `malachite` crates at the versions pathos pins.
    state in the binary (`State::signature_image`), so a run starts from that
    state in about 3 ms. The proof's own `include` and `reference` commands
    are read and ignored, as in logos.
-2. **The front end reads the proof** against that signature exactly as
-   `pathos-eo` would: it resolves names and overloads, expands `define` and
-   `let`, desugars applications by the operators' attributes, computes nil
+2. **The front end reads the proof** against that signature as `pathos-eo`
+   would: it resolves names and overloads, expands `define` and `let`,
+   desugars applications by the operators' attributes, computes nil
    terminators, and types every term. An ill-typed or malformed proof is an
-   error here, with Ethos's message.
+   error here, with Ethos's message. Where Ethos's reading of a literal or
+   a name is a bug, `pathos` reads as logos does instead: see "Where the
+   front end of `pathos` differs from `pathos-eo`'s" below.
 3. **The adapter writes the checker's input.** It is a plugin of the front
    end (`pathos_elab::Plugin`). For each `assume` it converts the formula
    and adds it to the assumption list. For each `assume-push`, `step` and
@@ -98,7 +100,7 @@ distinct term.
 | `Bool`, `Type`, `(-> A B)` | `$emb_Bool`, `$emb_Type`, `$emb_FunType` applied to `A` and `B` |
 | A bound variable `(eo::var "x" T)` | `$emb_Var` |
 | A constant the proof declares | `$emb_UConst` with a number and its type |
-| A sort the proof declares, or an application of a sort constructor it declares | `$emb_USort` with a number |
+| A sort the proof declares, or a sort constructor it declares (`declare-sort` with an arity of 1 or more) applied to all its arguments: one for each distinct application, as in logos (`normalizeSort`) | `$emb_USort` with a number |
 | A datatype, a constructor, a selector | `$emb_DatatypeType`, `$emb_DtCons`, `$emb_DtSel` with the declaration of the whole block |
 
 Constants and sorts are numbered from 1 in the order they are first used.
@@ -133,6 +135,39 @@ step states. A step without a stated conclusion is checked by the compiled
 checker all the same; to know which formula it leaves in the state, the
 adapter lets the interpreter compute it.
 
+## Where the front end of `pathos` differs from `pathos-eo`'s
+
+`pathos` reads with `Options::cpc_checker()`: Ethos's defaults, and one
+option that is not Ethos's and that `pathos-eo` never sets
+([daniel-larraz/pathos#1](https://github.com/daniel-larraz/pathos/issues/1)).
+
+- **`keep_all_chars`: every character of a string literal, and of a bound
+  variable's name, is kept.** Ethos drops each character outside printable
+  ASCII (`addCharToInternal` builds an error message for it and discards
+  it), so `"a<tab>b"` is `"ab"`, and `|a<tab>b|` and `ab` are one variable;
+  it refuses the other control characters and the bytes from 128 up in a
+  literal. logos reads its input as UTF-8 and keeps every character, as
+  SMT-LIB 2.6 does: a raw tab is the code point 9, the same string as
+  `"\u{9}"`, and `"é"` is `"\u{e9}"`. So does `pathos`: the lexer lets a
+  string literal hold any byte up to its closing quote (a NUL included),
+  the literal is decoded as UTF-8 (one that is not UTF-8 is an error, as it
+  is for logos, which cannot read such a file at all), and `\u` escapes are
+  decoded as before. A bound variable's name is the symbol as written,
+  decoded as UTF-8, without escapes, as logos has it; Ethos reads it as a
+  string literal.
+- **Not yet: capture.** Bound variables are `(eo::var "x" T)`, one for
+  each name and type, and `let` and `define` substitute without renaming,
+  so in `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` the
+  inner binder captures the outer `x` that `y` stands for, and the term is
+  `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Ethos and logos read it
+  the same way, and so does `pathos` for now: it accepts a refutation of the
+  two being equal, a proof of a false statement. This is a known issue
+  (issue #1), being fixed separately.
+
+`pathos-eo` keeps Ethos's reading of literals and names (see
+[ethos-differences.md](ethos-differences.md), "Ethos behaviour that pathos
+reproduces").
+
 ## Where `pathos` and logos read a proof differently
 
 The aim is the same verdict, not the same terms: constants are numbered in
@@ -147,6 +182,8 @@ logos keeps with their bars (`|x|`) are plain names here.
 | An ill-typed term | Read; the checker rejects the step (`incorrect`) | Error from the front end, with Ethos's message |
 | A use of a parametric datatype that logos's parser cannot resolve | The term is stuck: `incorrect` | Read, when the types determine the instance |
 | A symbol the proof declares under the name of a CPC operator | Chosen by type | Chosen by Ethos's overloading |
+| A control character other than whitespace in a quoted symbol, or a byte from 128 up in a symbol that is not quoted | Read | Error, from Ethos's lexer |
+| `(declare-const F (-> Type Type))` applied, `(F U)` | An application of a constant: no SMT-LIB translation, `incomplete` | A sort, as for `(declare-sort F 1)`: the front end does not tell the two apart |
 
 ## What depends on the stage
 

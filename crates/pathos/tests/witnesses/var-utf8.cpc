@@ -1,0 +1,3 @@
+(assume @a (not (= (forall ((|é| Int)) (forall ((|è| Int)) (= |é| |è|))) (forall ((|è| Int)) (forall ((|è| Int)) (= |è| |è|))))))
+(step @p1 (= (forall ((|é| Int)) (forall ((|è| Int)) (= |é| |è|))) (forall ((|è| Int)) (forall ((|è| Int)) (= |è| |è|)))) :rule refl :args ((forall ((|é| Int)) (forall ((|è| Int)) (= |é| |è|)))))
+(step @p2 false :rule contra :premises (@p1 @a))

@@ -28,6 +28,12 @@ pub struct Options {
     /// higher-order equality `(= f (lambda (x) t))` instead of
     /// `(forall (x) (= (f x) t))`.
     pub reference_define_fun_ho: bool,
+    /// Keep every character of a string literal and of a bound variable's
+    /// name, as logos does, instead of dropping those outside printable
+    /// ASCII as Ethos does (see [`pathos_term::EoString::parse_keeping_all`]).
+    /// Not an option of Ethos: `pathos` sets it ([`Options::cpc_checker`]),
+    /// `pathos-eo` never does.
+    pub keep_all_chars: bool,
 }
 
 impl Default for Options {
@@ -44,11 +50,22 @@ impl Default for Options {
             normalize_hexadecimal: true,
             normalize_numeral: false,
             reference_define_fun_ho: false,
+            keep_all_chars: false,
         }
     }
 }
 
 impl Options {
+    /// The options `pathos`, the checker of CPC proofs, reads with: Ethos's
+    /// defaults, and where Ethos's reading of a term is a bug, logos's
+    /// (`keep_all_chars`).
+    pub fn cpc_checker() -> Options {
+        Options {
+            keep_all_chars: true,
+            ..Options::default()
+        }
+    }
+
     /// Sets the option named `key`. Returns false for an unknown option.
     pub fn set_option(&mut self, key: &str, val: bool) -> bool {
         match key {

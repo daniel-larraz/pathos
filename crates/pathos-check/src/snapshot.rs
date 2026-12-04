@@ -25,6 +25,7 @@ impl Options {
             self.normalize_hexadecimal,
             self.normalize_numeral,
             self.reference_define_fun_ho,
+            self.keep_all_chars,
         ]
         .map(u8::from)
         .to_vec();

@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use pathos_check::Attr;
-use pathos_syntax::{Result, Token};
+use pathos_syntax::{Result, Token, latin1};
 use pathos_term::{BitVec, EoString, Integer, Kind, Lit, LitKind, Rational, SymbolKind, Term};
 
 use crate::parser::Parser;
@@ -413,7 +413,15 @@ impl Parser<'_> {
             Token::BinaryLiteral => BitVec::parse(&text[2..], 2).map(Lit::Binary),
             Token::StringLiteral => {
                 let s = self.unescape_string(&text)?;
-                Some(Lit::String(EoString::parse(&s, true)))
+                if opts.keep_all_chars {
+                    // every character, as logos reads it: as UTF-8
+                    let Some(s) = latin1::decode_utf8(&s) else {
+                        return Err(self.lex.parse_error("Expected a string literal in UTF-8"));
+                    };
+                    Some(Lit::String(EoString::parse_keeping_all(&s, true)))
+                } else {
+                    Some(Lit::String(EoString::parse(&s, true)))
+                }
             }
             Token::Type => return Ok(self.st.ck.mk_type()),
             Token::BoolType => return Ok(self.st.ck.mk_bool_type()),
@@ -580,7 +588,19 @@ impl Parser<'_> {
             let v;
             let mut is_implicit = false;
             if k == ParamList::Binder {
-                v = self.st.ck.get_bound_var(&name, t);
+                v = if self.st.ck.opts.keep_all_chars {
+                    // the name as it is written, as logos has it: neither
+                    // escapes decoded nor characters dropped
+                    let Some(name) = latin1::decode_utf8(&name) else {
+                        return Err(self.lex.parse_error("Expected a symbol in UTF-8"));
+                    };
+                    let points = name.chars().map(u32::from).collect();
+                    self.st
+                        .ck
+                        .mk_bound_var(EoString::from_code_points(points), t)
+                } else {
+                    self.st.ck.get_bound_var(&name, t)
+                };
                 self.bind(&name, v)?;
             } else {
                 // all other parameter lists make fresh parameters
@@ -715,7 +735,8 @@ impl Parser<'_> {
         let Some(inner) = strip_ends(s) else {
             return Err(self.lex.parse_error("Malformed string literal"));
         };
-        if inner.chars().any(|c| u32::from(c) > 127) {
+        // logos keeps them, and so does `pathos` (`keep_all_chars`)
+        if !self.st.ck.opts.keep_all_chars && inner.chars().any(|c| u32::from(c) > 127) {
             return Err(self.lex.parse_error(
                 "Extended/unprintable characters are not part of SMT-LIB, and they must be \
                  encoded as escape sequences",

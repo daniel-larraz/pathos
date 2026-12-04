@@ -1,0 +1,68 @@
+//! The witnesses of daniel-larraz/pathos#1, and the like, run through the
+//! `pathos` binary: proofs whose verdict once differed from logos's (at
+//! `LOGOS_REV`). Each file is read as it is, byte for byte: some hold raw
+//! tabs, line feeds, carriage returns, control characters and UTF-8 inside
+//! string literals or quoted symbols (`.gitattributes` keeps them so).
+//!
+//! - `str-*`: a string literal keeps every character, as in logos, where
+//!   Ethos drops those outside printable ASCII (and refuses those from 128
+//!   up and the control characters other than whitespace).
+//! - `var-*`: so does the name of a bound variable: `|a<tab>b|` and `ab`
+//!   are different variables.
+//! - `s2a`: a sort constructor of arity 2 applied is a sort, as in logos.
+
+use std::path::Path;
+use std::process::Command;
+
+/// Each witness with the verdict `pathos` gives, which is logos's.
+const WITNESSES: &[(&str, &str)] = &[
+    ("str-tab.cpc", "incorrect"),
+    ("str-nl.cpc", "incorrect"),
+    ("str-cr.cpc", "incorrect"),
+    ("str-ctrl.cpc", "incorrect"),
+    ("str-tab-escaped.cpc", "incorrect"),
+    ("str-utf8.cpc", "incorrect"),
+    ("str-utf8-escaped.cpc", "correct"),
+    ("var-tab.cpc", "incorrect"),
+    ("var-utf8.cpc", "incorrect"),
+    ("s2a.cpc", "correct"),
+];
+
+#[test]
+fn the_witnesses_get_their_verdicts() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/witnesses");
+    for &(file, expected) in WITNESSES {
+        let out = Command::new(env!("CARGO_BIN_EXE_pathos"))
+            .arg(dir.join(file))
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8_lossy(&out.stdout);
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        assert_eq!(
+            stdout.trim_end_matches(['\n', '\r']),
+            expected,
+            "{file}: {stderr}"
+        );
+        let status = match expected {
+            "correct" => 0,
+            "incorrect" => 1,
+            _ => 2,
+        };
+        assert_eq!(out.status.code(), Some(status), "{file}");
+    }
+}
+
+/// Every witness file is listed above.
+#[test]
+fn every_witness_is_run() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/witnesses");
+    let mut files: Vec<String> = std::fs::read_dir(dir)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+        .filter(|f| f.ends_with(".cpc"))
+        .collect();
+    files.sort();
+    let mut listed: Vec<String> = WITNESSES.iter().map(|(f, _)| f.to_string()).collect();
+    listed.sort();
+    assert_eq!(files, listed);
+}
