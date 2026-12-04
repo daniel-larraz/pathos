@@ -218,6 +218,17 @@ fn a_macro_application_without_capture_is_read_as_ethos_reads_it() {
     );
 }
 
+/// The binders of a macro's body are found on its term, so a variable list
+/// given as a term counts there (logos, reading the body again, binds no
+/// name for it and would capture).
+#[test]
+fn a_macro_body_binding_with_a_list_term_is_checked_too() {
+    refused(
+        "(define f ((y Int)) (forall (@list (@var \"x\" Int)) (= (@var \"x\" Int) y)))
+(define t () (forall ((x Int)) (f x)))",
+    );
+}
+
 /// A macro reached otherwise than by its name, here through `as`, is
 /// applied to arguments that are taken to mention every variable in scope.
 #[test]
