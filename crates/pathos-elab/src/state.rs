@@ -9,6 +9,7 @@ use pathos_syntax::{Error, Result};
 use pathos_term::codec::{Reader, Writer};
 use pathos_term::{EvalOp, Integer, Kind, Term, max_code_point};
 
+use crate::capture::Tracker;
 use crate::path;
 use crate::plugin::Plugin;
 use crate::snapshot::{Recording, Snapshot};
@@ -52,6 +53,8 @@ pub struct State {
     pub(crate) used_snapshot: bool,
     pub(crate) plugin: Option<Box<dyn Plugin>>,
     pub(crate) plugin_error: Option<Error>,
+    /// What `Options::refuse_capture` needs to know; untouched without it.
+    pub(crate) capture: Tracker,
 }
 
 impl State {
@@ -81,6 +84,7 @@ impl State {
             used_snapshot: false,
             plugin: None,
             plugin_error: None,
+            capture: Tracker::default(),
         };
         st.bind_builtin("->", Kind::FUNCTION_TYPE);
         st.bind_builtin("_", Kind::APPLY);
@@ -133,6 +137,7 @@ impl State {
         self.decls.clear();
         self.decls_size_ctx.clear();
         self.last_step_proves_false_at_level_zero = false;
+        self.capture.clear();
         self.clear_reference_asserts();
         if !in_reference {
             self.includes.clear();
@@ -144,12 +149,18 @@ impl State {
 
     pub fn push_scope(&mut self) {
         self.decls_size_ctx.push(self.decls.len());
+        if self.ck.opts.refuse_capture {
+            self.capture.push_scope();
+        }
         self.with_plugin(|p, st| p.push_scope(st));
     }
 
     /// Unbinds the symbols bound since the matching `push_scope`.
     pub fn pop_scope(&mut self) -> Result<()> {
         self.with_plugin(|p, st| p.pop_scope(st));
+        if self.ck.opts.refuse_capture {
+            self.capture.pop_scope(&self.ck);
+        }
         let Some(last_size) = self.decls_size_ctx.pop() else {
             return Err(Error::fatal("State::popScope: empty context"));
         };

@@ -1,11 +1,13 @@
 //! Parsing terms (`expr_parser.cpp` in Ethos).
 
 use std::collections::BTreeMap;
+use std::rc::Rc;
 
 use pathos_check::Attr;
 use pathos_syntax::{Result, Token, latin1};
 use pathos_term::{BitVec, EoString, Integer, Kind, Lit, LitKind, Rational, SymbolKind, Term};
 
+use crate::capture::Tracker;
 use crate::parser::Parser;
 
 /// The attributes read for one term, with their values, in the order of the
@@ -54,11 +56,19 @@ enum ParseCtx {
     TermAnnotateBody,
 }
 
+/// A binding of a `let` being read: its name, its value once read, and
+/// the bound variables the value mentions (`refuse_capture`).
+type LetBinding = (String, Option<Term>, Rc<[Term]>);
+
 struct StackFrame {
     ctx: ParseCtx,
     /// The scopes to close when the frame is done.
     nscopes: usize,
     args: Vec<Term>,
+    /// For the application of a macro, with `refuse_capture`: the name it
+    /// was applied by, and the bound variables each argument read so far
+    /// mentions.
+    macro_args: Option<(String, Vec<Rc<[Term]>>)>,
 }
 
 fn attr_of_keyword(key: &str) -> Option<Attr> {
@@ -104,8 +114,9 @@ impl Parser<'_> {
         // parsed for it
         let mut needs_update_ctx = false;
         let mut pstack: Vec<StackFrame> = Vec::new();
-        // the bindings of each let being parsed
-        let mut let_binders: Vec<Vec<(String, Option<Term>)>> = Vec::new();
+        // the bindings of each let being parsed, with the bound variables
+        // each value mentions (`refuse_capture`)
+        let mut let_binders: Vec<Vec<LetBinding>> = Vec::new();
         loop {
             let mut tok = self.lex.next_token()?;
             match tok {
@@ -117,6 +128,7 @@ impl Parser<'_> {
                                 ctx: ParseCtx::LetNextBind,
                                 nscopes: 0,
                                 args: Vec::new(),
+                                macro_args: None,
                             });
                             needs_update_ctx = true;
                             let_binders.push(Vec::new());
@@ -125,6 +137,7 @@ impl Parser<'_> {
                             ctx: ParseCtx::TermAnnotateBody,
                             nscopes: 0,
                             args: Vec::new(),
+                            macro_args: None,
                         }),
                         Token::Lparen | Token::Symbol | Token::QuotedSymbol => {
                             if tok == Token::Lparen {
@@ -133,6 +146,7 @@ impl Parser<'_> {
                                     ctx: ParseCtx::NextArg,
                                     nscopes: 0,
                                     args: Vec::new(),
+                                    macro_args: None,
                                 });
                                 tok = self.lex.next_token()?;
                                 let head = self.token_str_to_symbol(tok)?;
@@ -176,6 +190,9 @@ impl Parser<'_> {
                     {
                         return Err(self.lex.parse_error("Expected an operator for _"));
                     }
+                    if self.st.ck.opts.refuse_capture {
+                        self.check_macro_application(&sf)?;
+                    }
                     let app = self.st.ck.mk_expr(Kind::APPLY, &sf.args);
                     // A variable has a name and a type. This is checked
                     // here because code that takes variables apart assumes
@@ -204,6 +221,13 @@ impl Parser<'_> {
                 Token::Symbol | Token::QuotedSymbol => {
                     let name = self.token_str_to_symbol(tok)?;
                     let v = self.get_var(&name)?;
+                    // the symbol of an `as` is resolved among overloads
+                    let resolving = pstack.last().is_some_and(|sf| {
+                        sf.ctx == ParseCtx::NextArg
+                            && sf.args.len() == 1
+                            && Some(sf.args[0]) == self.st.get_var("as")
+                    });
+                    self.note_use(&name, v, resolving)?;
                     if self.st.ck.store.kind(v) == Kind::BUILTIN_CONST {
                         return Err(self
                             .lex
@@ -222,6 +246,11 @@ impl Parser<'_> {
                     ParseCtx::NextArg => {
                         if let Some(t) = ret.take() {
                             pstack[top].args.push(t);
+                            if let Some((_, vars)) = &mut pstack[top].macro_args {
+                                // the argument is read: the next one begins
+                                vars.push(self.st.capture.end_term());
+                                self.st.capture.begin_term();
+                            }
                         }
                     }
                     ParseCtx::LetNextBind => {
@@ -229,6 +258,9 @@ impl Parser<'_> {
                             // the term is the value of the last binding
                             if let Some(b) = let_binders.last_mut().and_then(|bs| bs.last_mut()) {
                                 b.1 = Some(t);
+                                if self.st.ck.opts.refuse_capture {
+                                    b.2 = self.st.capture.end_term();
+                                }
                             }
                             self.lex.eat_token(Token::Rparen)?;
                         } else {
@@ -239,7 +271,10 @@ impl Parser<'_> {
                             // another binding: its value is parsed next
                             let name = self.parse_symbol()?;
                             if let Some(bs) = let_binders.last_mut() {
-                                bs.push((name, None));
+                                bs.push((name, None, Rc::from([])));
+                            }
+                            if self.st.ck.opts.refuse_capture {
+                                self.st.capture.begin_term();
                             }
                         } else {
                             // the body is parsed next, with the bindings in
@@ -247,9 +282,12 @@ impl Parser<'_> {
                             pstack[top].ctx = ParseCtx::LetBody;
                             pstack[top].nscopes += 1;
                             self.st.push_scope();
-                            for (name, value) in let_binders.pop().unwrap_or_default() {
+                            for (name, value, vars) in let_binders.pop().unwrap_or_default() {
                                 if let Some(value) = value {
                                     self.bind(&name, value)?;
+                                    if self.st.ck.opts.refuse_capture {
+                                        self.st.capture.bind_let(&name, vars);
+                                    }
                                 }
                             }
                         }
@@ -323,10 +361,12 @@ impl Parser<'_> {
                 ctx: ParseCtx::NextArg,
                 nscopes: 0,
                 args: Vec::new(),
+                macro_args: None,
             });
             return Ok(None);
         }
         let v = self.get_var(&name)?;
+        self.note_use(&name, v, true)?;
         let mut args = vec![v];
         let mut nscopes = 0;
         // After a binder, a variable list in double parentheses is read and
@@ -364,10 +404,21 @@ impl Parser<'_> {
                 self.lex.reinsert_token(tok);
             }
         }
+        // The arguments of a macro are read noting the bound variables each
+        // mentions. Whatever the number of arguments, since an overload
+        // may be chosen by it.
+        let macro_args =
+            if self.st.ck.opts.refuse_capture && nscopes == 0 && self.may_reduce_macro(v) {
+                self.st.capture.begin_term();
+                Some((name, Vec::new()))
+            } else {
+                None
+            };
         pstack.push(StackFrame {
             ctx: ParseCtx::NextArg,
             nscopes,
             args,
+            macro_args,
         });
         Ok(None)
     }
@@ -602,6 +653,9 @@ impl Parser<'_> {
                     self.st.ck.get_bound_var(&name, t)
                 };
                 self.bind(&name, v)?;
+                if self.st.ck.opts.refuse_capture {
+                    self.st.capture.bind_var(&self.st.ck, &name, v);
+                }
             } else {
                 // all other parameter lists make fresh parameters
                 v = self.st.ck.mk_symbol(SymbolKind::Param, &name, t);
@@ -645,6 +699,9 @@ impl Parser<'_> {
         }
         for (name, &(v, _)) in names.iter().zip(&let_list) {
             self.bind(name, v)?;
+            if self.st.ck.opts.refuse_capture {
+                self.st.capture.bind_var(&self.st.ck, name, v);
+            }
         }
         Ok(let_list)
     }
@@ -875,6 +932,91 @@ impl Parser<'_> {
             "<string>" => LitKind::String,
             _ => return Err(self.lex.parse_error(format!("Unknown literal kind {name}"))),
         })
+    }
+
+    /// Notes a use of the symbol `name`, bound to `v`, for
+    /// `refuse_capture`: an error if the term it stands for would be
+    /// captured here. `resolving`: see `Tracker::note_use`.
+    fn note_use(&mut self, name: &str, v: Term, resolving: bool) -> Result<()> {
+        if !self.st.ck.opts.refuse_capture {
+            return Ok(());
+        }
+        let st = &mut *self.st;
+        match st.capture.note_use(&st.ck, name, v, resolving) {
+            Ok(()) => Ok(()),
+            Err(c) => Err(self.lex.parse_error(format!(
+                "Cannot substitute {name} here: it stands for a term mentioning the bound \
+                 variable {x}, which a binder between its definition and this use rebinds, so \
+                 {x} would be captured",
+                x = c.var
+            ))),
+        }
+    }
+
+    /// Whether an application headed by `v` may be the application of a
+    /// macro, with some number of arguments.
+    fn may_reduce_macro(&self, v: Term) -> bool {
+        let ck = &self.st.ck;
+        ck.store.kind(v) == Kind::LAMBDA
+            || ck.overload_name(v).is_some_and(|on| {
+                ck.overloads_of(on)
+                    .iter()
+                    .any(|&o| ck.store.kind(o) == Kind::LAMBDA)
+            })
+    }
+
+    /// For `refuse_capture`, before the application in `sf` is built: an
+    /// error if it reduces a macro whose body would capture a bound
+    /// variable an argument mentions. Arguments read without noting what
+    /// they mention are taken to mention every variable in scope.
+    fn check_macro_application(&mut self, sf: &StackFrame) -> Result<()> {
+        let (named, vars) = match &sf.macro_args {
+            Some((name, vars)) => {
+                // what the closing parenthesis ended is no argument
+                self.st.capture.end_term();
+                (Some(name.as_str()), Some(vars))
+            }
+            None => {
+                let ck = &self.st.ck;
+                let hd = sf.args[0];
+                if !matches!(ck.store.kind(hd), Kind::LAMBDA | Kind::AS_RETURN)
+                    && ck.overload_name(hd).is_none()
+                {
+                    return Ok(());
+                }
+                (None, None)
+            }
+        };
+        let nargs = sf.args.len() - 1;
+        let cands = Tracker::macro_candidates(&self.st.ck, sf.args[0], nargs);
+        for lambda in cands {
+            let args: Vec<Option<Rc<[Term]>>> = match vars {
+                Some(vs) => vs.iter().map(|v| Some(v.clone())).collect(),
+                None => vec![None; nargs],
+            };
+            let st = &mut *self.st;
+            if let Err((i, c)) = st.capture.check_application(&st.ck, lambda, &args) {
+                let msg = match named {
+                    Some(f) => format!(
+                        "Cannot apply {f} here: its argument {} mentions the bound variable \
+                         {x}, which a binder in the body of {f} rebinds, so {x} would be captured",
+                        i + 1,
+                        x = c.var
+                    ),
+                    // the head is not a name, as in ((as f T) a): what the
+                    // arguments mention is not known
+                    None => format!(
+                        "Cannot apply this macro here: its argument {} may mention the bound \
+                         variable {x}, which a binder in the body of the macro rebinds, so {x} \
+                         would be captured",
+                        i + 1,
+                        x = c.var
+                    ),
+                };
+                return Err(self.lex.parse_error(msg));
+            }
+        }
+        Ok(())
     }
 
     /// The term a symbol is bound to; an error if it is not bound.

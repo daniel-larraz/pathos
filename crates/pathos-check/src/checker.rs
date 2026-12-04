@@ -34,6 +34,13 @@ pub struct Options {
     /// Not an option of Ethos: `pathos` sets it ([`Options::cpc_checker`]),
     /// `pathos-eo` never does.
     pub keep_all_chars: bool,
+    /// Refuse, with a parse error, a `let` name or a macro argument whose
+    /// term mentions a bound variable that a binder between it and its use
+    /// rebinds, where substituting it would capture that variable, as
+    /// logos does (cvc5/logos#552). Ethos substitutes and captures. Not an
+    /// option of Ethos: `pathos` sets it ([`Options::cpc_checker`]),
+    /// `pathos-eo` never does.
+    pub refuse_capture: bool,
 }
 
 impl Default for Options {
@@ -51,6 +58,7 @@ impl Default for Options {
             normalize_numeral: false,
             reference_define_fun_ho: false,
             keep_all_chars: false,
+            refuse_capture: false,
         }
     }
 }
@@ -58,10 +66,11 @@ impl Default for Options {
 impl Options {
     /// The options `pathos`, the checker of CPC proofs, reads with: Ethos's
     /// defaults, and where Ethos's reading of a term is a bug, logos's
-    /// (`keep_all_chars`).
+    /// (`keep_all_chars`, `refuse_capture`).
     pub fn cpc_checker() -> Options {
         Options {
             keep_all_chars: true,
+            refuse_capture: true,
             ..Options::default()
         }
     }
@@ -346,6 +355,15 @@ impl Checker {
             ov.push(prev);
         }
         ov.push(e);
+    }
+
+    /// The name under whose overloads applications of `t` are resolved, if
+    /// `t` was ever bound as an overload ([`Checker::add_overload`]).
+    pub fn overload_name(&self, t: Term) -> Option<&str> {
+        match self.app.get(&t) {
+            Some(ai) if ai.overloaded => Some(&ai.overload_name),
+            _ => None,
+        }
     }
 
     /// The terms `name` is bound to, oldest first, if there are several.

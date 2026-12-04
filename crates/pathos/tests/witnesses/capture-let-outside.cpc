@@ -1,0 +1,4 @@
+(declare-const P (-> Int Bool))
+(assume @a (not (= (forall ((x Int)) (let ((y x)) (and (P y) (forall ((x Int)) (P x))))) (forall ((x Int)) (and (P x) (forall ((x Int)) (P x)))))))
+(step @p1 (= (forall ((x Int)) (let ((y x)) (and (P y) (forall ((x Int)) (P x))))) (forall ((x Int)) (and (P x) (forall ((x Int)) (P x))))) :rule refl :args ((forall ((x Int)) (and (P x) (forall ((x Int)) (P x))))))
+(step @p2 false :rule contra :premises (@p1 @a))

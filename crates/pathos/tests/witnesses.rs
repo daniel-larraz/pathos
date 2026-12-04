@@ -10,6 +10,11 @@
 //! - `var-*`: so does the name of a bound variable: `|a<tab>b|` and `ab`
 //!   are different variables.
 //! - `s2a`: a sort constructor of arity 2 applied is a sort, as in logos.
+//! - `capture-*`: a `let` value or a macro argument that a binder would
+//!   capture is refused, with a parse error and no verdict, as in logos
+//!   (cvc5/logos#552); Ethos, and `pathos` before, captured it and found
+//!   the refutations of these satisfiable assumptions `correct`. Those
+//!   that do not capture are read as before.
 
 use std::path::Path;
 use std::process::Command;
@@ -26,7 +31,25 @@ const WITNESSES: &[(&str, &str)] = &[
     ("var-tab.cpc", "incorrect"),
     ("var-utf8.cpc", "incorrect"),
     ("s2a.cpc", "correct"),
+    ("capture-let.cpc", REFUSED),
+    ("capture-exists.cpc", REFUSED),
+    ("capture-nested-let.cpc", REFUSED),
+    ("capture-def.cpc", REFUSED),
+    ("capture-def-under-let.cpc", REFUSED),
+    ("capture-def-bv.cpc", REFUSED),
+    ("capture-def-as.cpc", REFUSED),
+    ("capture-let-unused.cpc", "correct"),
+    ("capture-dead-let.cpc", "correct"),
+    ("capture-let-outside.cpc", "correct"),
+    ("capture-let-closed.cpc", "correct"),
+    ("capture-list-binder.cpc", "correct"),
+    ("capture-list-binder-let.cpc", "correct"),
+    ("capture-def-closed.cpc", "correct"),
 ];
+
+/// No verdict: the front end refuses the proof, since reading it would
+/// capture a variable.
+const REFUSED: &str = "refused";
 
 #[test]
 fn the_witnesses_get_their_verdicts() {
@@ -38,6 +61,12 @@ fn the_witnesses_get_their_verdicts() {
             .unwrap();
         let stdout = String::from_utf8_lossy(&out.stdout);
         let stderr = String::from_utf8_lossy(&out.stderr);
+        if expected == REFUSED {
+            assert_eq!(stdout, "", "{file}");
+            assert!(stderr.contains("would be captured"), "{file}: {stderr}");
+            assert_eq!(out.status.code(), Some(1), "{file}");
+            continue;
+        }
         assert_eq!(
             stdout.trim_end_matches(['\n', '\r']),
             expected,

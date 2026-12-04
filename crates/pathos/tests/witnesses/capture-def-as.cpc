@@ -1,0 +1,4 @@
+(define f ((y Int)) (forall ((x Int)) (= x y)))
+(assume @a (not (= (forall ((x Int)) ((as f Bool) x)) (forall ((x Int)) (forall ((x Int)) (= x x))))))
+(step @p1 (= (forall ((x Int)) ((as f Bool) x)) (forall ((x Int)) (forall ((x Int)) (= x x)))) :rule refl :args ((forall ((x Int)) (forall ((x Int)) (= x x)))))
+(step @p2 false :rule contra :premises (@p1 @a))

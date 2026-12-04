@@ -5,6 +5,7 @@
 //! [`pathos_check::Checker`]. A [`Parser`] reads one input and runs its
 //! commands on the state; [`include_file`] does that for a file.
 
+mod capture;
 mod cmd_parser;
 mod expr_parser;
 mod parser;

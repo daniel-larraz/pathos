@@ -26,6 +26,7 @@ impl Options {
             self.normalize_numeral,
             self.reference_define_fun_ho,
             self.keep_all_chars,
+            self.refuse_capture,
         ]
         .map(u8::from)
         .to_vec();

@@ -1,0 +1,4 @@
+(define f ((w Int) (y (BitVec w))) (forall ((x (BitVec w))) (= x y)))
+(assume @a (not (= (forall ((x (BitVec 4))) (f 4 x)) (forall ((x (BitVec 4))) (forall ((x (BitVec 4))) (= x x))))))
+(step @p1 (= (forall ((x (BitVec 4))) (f 4 x)) (forall ((x (BitVec 4))) (forall ((x (BitVec 4))) (= x x)))) :rule refl :args ((forall ((x (BitVec 4))) (forall ((x (BitVec 4))) (= x x)))))
+(step @p2 false :rule contra :premises (@p1 @a))

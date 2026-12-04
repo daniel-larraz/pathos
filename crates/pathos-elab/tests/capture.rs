@@ -1,0 +1,267 @@
+//! `Options::refuse_capture`, which `pathos` reads with: a `let` value or a
+//! macro argument that a binder would capture is refused, as in logos
+//! (cvc5/logos#552); anything else is read as Ethos reads it. Without the
+//! option, as in `pathos-eo`, every input here is read as Ethos reads it.
+
+use pathos_check::Options;
+use pathos_elab::{Parser, State};
+use pathos_term::Term;
+
+const CPC: &[u8] = include_bytes!("../../../generated/cpc-checker/Cpc.cached.eo");
+
+const PRELUDE: &str = "(declare-const P (-> Int Bool))
+(declare-const Q (-> Int Int Bool))
+";
+
+/// Reads `input` after CPC and [`PRELUDE`], and gives the term `t` is
+/// defined as, or the error.
+fn read(opts: Options, input: &str) -> Result<(State, Term), String> {
+    let mut st = State::new(opts, Box::new(|_| {}), Box::new(|_| {}));
+    Parser::new(&mut st, CPC.to_vec(), "Cpc.eo", true, false)
+        .parse_all()
+        .map_err(|e| e.to_string())?;
+    let proof = format!("{PRELUDE}{input}");
+    Parser::new(&mut st, proof.into_bytes(), "t.cpc", false, false)
+        .parse_all()
+        .map_err(|e| e.to_string())?;
+    let t = st.get_var("t").ok_or("t is not defined")?;
+    Ok((st, t))
+}
+
+/// `t` as `pathos` reads it, shown.
+fn cpc(input: &str) -> Result<String, String> {
+    let (st, t) = read(Options::cpc_checker(), input)?;
+    Ok(st.ck.show(t))
+}
+
+/// `t` as Ethos (and `pathos-eo`) reads it, shown.
+fn ethos(input: &str) -> String {
+    let (st, t) = read(Options::default(), input).unwrap();
+    st.ck.show(t)
+}
+
+/// `pathos` refuses the input, with the message of a capture, while Ethos
+/// reads it.
+#[track_caller]
+fn refused(input: &str) {
+    let e = cpc(input).unwrap_err();
+    assert!(e.contains("would be captured"), "{e}");
+    ethos(input);
+}
+
+/// `pathos` reads the input as Ethos does.
+#[track_caller]
+fn accepted(input: &str) {
+    assert_eq!(cpc(input), Ok(ethos(input)), "{input}");
+}
+
+#[test]
+fn a_let_value_used_under_a_binder_of_its_variable_is_refused() {
+    refused("(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y)))))");
+    refused("(define t () (exists ((x Int)) (let ((y x)) (exists ((x Int)) (not (= y x))))))");
+    // the inner binder binds other variables too
+    refused("(define t () (forall ((x Int)) (let ((y x)) (forall ((z Int) (x Int)) (Q z y)))))");
+    let e = cpc("(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y)))))")
+        .unwrap_err();
+    assert_eq!(
+        e,
+        "Error: t.cpc:3.68: Cannot substitute y here: it stands for a term mentioning the \
+         bound variable x, which a binder between its definition and this use rebinds, so x \
+         would be captured\n"
+    );
+}
+
+#[test]
+fn capture_through_a_chain_of_lets_is_refused() {
+    refused(
+        "(define t () (forall ((x Int)) (let ((y x)) (let ((z y)) (forall ((x Int)) (P z))))))",
+    );
+    // the inner let is under the inner binder: z is bound after it, and
+    // its value y is the captured one
+    refused(
+        "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (let ((z x)) \
+         (forall ((x Int)) (= x z)))))))",
+    );
+    refused("(define t () (forall ((x Int)) (let ((y (+ x 1))) (forall ((x Int)) (P y)))))");
+}
+
+#[test]
+fn a_variable_free_outside_its_own_binder_in_a_value_is_carried() {
+    refused(
+        "(define t () (forall ((x Int)) (let ((y (and (P x) (forall ((x Int)) (P x))))) \
+         (forall ((x Int)) y))))",
+    );
+}
+
+#[test]
+fn a_binder_of_the_same_name_and_another_type_is_refused_too() {
+    refused("(define t () (forall ((x Int)) (let ((y x)) (forall ((x Bool)) (and x (P y))))))");
+}
+
+#[test]
+fn a_let_without_capture_is_read_as_ethos_reads_it() {
+    // y is never used under the inner binder (a dead let)
+    accepted(
+        "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x (@var \"x\" Int))))))",
+    );
+    assert_eq!(
+        cpc(
+            "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x (@var \"x\" Int))))))"
+        ),
+        cpc("(define t () (forall ((x Int)) (forall ((x Int)) (= x x))))"),
+    );
+    // used only outside the inner binder
+    accepted("(define t () (forall ((x Int)) (let ((y x)) (and (P y) (forall ((x Int)) (P x))))))");
+    // the inner binder binds another name
+    accepted("(define t () (forall ((x Int)) (let ((y x)) (forall ((z Int)) (Q y z)))))");
+    // values mentioning no bound variable, or only their own
+    accepted("(define t () (forall ((x Int)) (let ((y 1)) (forall ((x Int)) (Q y x)))))");
+    accepted("(define t () (let ((y (forall ((x Int)) (P x)))) (forall ((x Int)) (and y (P x)))))");
+    // a let outside every binder, as cvc5 writes them
+    accepted("(define t () (let ((y 1)) (forall ((x Int)) (Q y x))))");
+    // a let under the binder it uses, and used there
+    accepted("(define t () (forall ((x Int)) (let ((y (+ x 1))) (P y))))");
+    // a binder variable used under a binder of another variable
+    accepted("(define t () (forall ((x Int)) (forall ((z Int)) (Q x z))))");
+    // nested binders of one name, as cvc5 writes them
+    accepted(
+        "(define t () (forall ((x Int)) (and (P x) (forall ((x Int)) (P x)) (exists ((x Int)) \
+         (P x)))))",
+    );
+}
+
+/// A shadowed `let` name may still be chosen by overloading, at the head of
+/// an application or in `as`: there it counts too.
+#[test]
+fn a_shadowed_let_name_counts_where_overloading_may_choose_it() {
+    // the inner y is the one meant: no overloading
+    accepted(
+        "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (let ((y 1)) (P y))))))",
+    );
+    // (as y Int) may choose either y
+    refused(
+        "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (let ((y true)) \
+         (P (as y Int)))))))",
+    );
+}
+
+/// A variable list given as a term, `(@list ...)`, binds no name, as in
+/// logos (`parseBinderApp` reads only a sorted variable list): the terms
+/// in it are read as written, and `(@var "x" Int)` is the variable it
+/// names, wherever it occurs.
+#[test]
+fn a_variable_list_given_as_a_term_binds_no_name() {
+    accepted(
+        "(define t () (forall ((x Int)) (let ((v (@var \"x\" Int))) (forall (@list v) (P v)))))",
+    );
+    accepted(
+        "(define t () (forall ((x Int)) (let ((y x)) (forall (@list (@var \"x\" Int)) (Q y x)))))",
+    );
+}
+
+#[test]
+fn a_macro_argument_a_binder_of_its_body_captures_is_refused() {
+    let f = "(define f ((y Int)) (forall ((x Int)) (= x y)))\n";
+    refused(&format!("{f}(define t () (forall ((x Int)) (f x)))"));
+    // the argument is the let value: same thing
+    refused(&format!(
+        "{f}(define t () (forall ((x Int)) (let ((y x)) (f y))))"
+    ));
+    // under a let that is never used, the argument is the inner x
+    refused(&format!(
+        "{f}(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (f x)))))"
+    ));
+    // a binder of the body whose type depends on a parameter
+    refused(
+        "(define f ((w Int) (y (BitVec w))) (forall ((x (BitVec w))) (= x y)))
+(define t () (forall ((x (BitVec 4))) (f 4 x)))",
+    );
+    // through another macro, whose body is f's applied
+    refused(&format!(
+        "{f}(define g ((z Int)) (and (P z) (f z)))\n(define t () (forall ((x Int)) (g x)))"
+    ));
+    // a let that stands for the macro
+    refused(&format!(
+        "{f}(define t () (forall ((x Int)) (let ((h f)) (h x))))"
+    ));
+    // through a let in the body of the macro
+    refused(
+        "(define f ((y Int)) (let ((z y)) (forall ((x Int)) (= x z))))
+(define t () (forall ((x Int)) (f x)))",
+    );
+    let e = cpc(&format!("{f}(define t () (forall ((x Int)) (f x)))")).unwrap_err();
+    assert_eq!(
+        e,
+        "Error: t.cpc:4.36: Cannot apply f here: its argument 1 mentions the bound variable x, \
+         which a binder in the body of f rebinds, so x would be captured\n"
+    );
+}
+
+#[test]
+fn a_macro_application_without_capture_is_read_as_ethos_reads_it() {
+    let f = "(define f ((y Int)) (forall ((x Int)) (= x y)))\n";
+    accepted(&format!("{f}(define t () (forall ((z Int)) (f z)))"));
+    accepted(&format!("{f}(define t () (forall ((x Int)) (f 1)))"));
+    accepted(&format!("{f}(define t () (f 1))"));
+    // an argument that binds x itself
+    accepted(&format!(
+        "{f}(define t () (forall ((x Int)) (f (ite (forall ((x Int)) (P x)) 1 0))))"
+    ));
+    // the parameter does not occur under the binder
+    accepted(
+        "(define f ((y Int)) (and (P y) (forall ((x Int)) (P x))))
+(define t () (forall ((x Int)) (f x)))",
+    );
+    accepted(
+        "(define f ((a Bool)) (not a))
+(define t () (forall ((x Int)) (f (P x))))",
+    );
+}
+
+/// A macro reached otherwise than by its name, here through `as`, is
+/// applied to arguments that are taken to mention every variable in scope.
+#[test]
+fn a_macro_applied_through_as_is_checked_against_every_variable_in_scope() {
+    let f = "(define f ((y Int)) (forall ((x Int)) (= x y)))\n";
+    let e = cpc(&format!(
+        "{f}(define t () (forall ((x Int)) ((as f Bool) x)))"
+    ))
+    .unwrap_err();
+    assert!(e.contains("Cannot apply this macro here"), "{e}");
+    refused(&format!(
+        "{f}(define t () (forall ((x Int)) ((as f Bool) 1)))"
+    ));
+    accepted(&format!(
+        "{f}(define t () (forall ((z Int)) ((as f Bool) z)))"
+    ));
+}
+
+/// A binder of the body whose variable list is a parameter may bind
+/// anything: an argument mentioning a bound variable is refused.
+#[test]
+fn a_variable_list_that_is_a_parameter_may_capture_anything() {
+    let f = "(define f ((vs @List) (y Int)) (forall vs (P y)))\n";
+    refused(&format!(
+        "{f}(define t () (forall ((x Int)) (f (@list (@var \"x\" Int)) x)))"
+    ));
+    refused(&format!(
+        "{f}(define t () (forall ((x Int)) (f (@list (@var \"z\" Int)) x)))"
+    ));
+    // even its own variable list, if that is a bound name
+    refused(&format!(
+        "{f}(define t () (forall ((x Int)) (f (@list x) 1)))"
+    ));
+    accepted(&format!(
+        "{f}(define t () (forall ((x Int)) (f (@list (@var \"x\" Int)) 1)))"
+    ));
+}
+
+/// The signature's macros are checked as the proof's are.
+#[test]
+fn the_signatures_macros_are_checked_too() {
+    refused(
+        "(define t () (forall ((@var.str_index String)) \
+         ($str_reduction_pred_case_conv @var.str_index \"a\" true)))",
+    );
+    accepted("(define t () (forall ((s String)) ($str_reduction_pred_case_conv s \"a\" true)))");
+}
