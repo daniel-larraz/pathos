@@ -170,3 +170,15 @@ logos's own CI has built only a sample of its rules' proofs, and twice a
 logos revision whose proofs did not build was found by pathos's Proofs
 run (`2db2e487` and `0302791e`; [history/proofs-journal.md](history/proofs-journal.md)).
 A build that logos publishes is of all of them.
+
+## Job conditions in the Proofs workflow
+
+`logos-proofs-2` and `logos-proofs-3` are skipped whenever the first job
+finds logos's proofs built, which is most runs. In GitHub Actions, a job's
+`if:` without a status function means `success() && …`, and `success()` is
+false whenever any job before it, however far up, was skipped. So every
+job that runs after them must say `!cancelled()` (or `always()`) and test
+the results it depends on explicitly, e.g.
+`!cancelled() && needs.proofs.result == 'success'`. On 2026-12-03 and
+2026-12-04 the branch cleanup and the batches of the parallel build were
+silently skipped for want of it.
