@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Splits CI's build of the full CPC's proofs (proofs-cpc/) into jobs that
+run side by side (.github/workflows/proofs.yml).
+
+  scripts/proofs-plan parts
+  scripts/proofs-plan base
+  scripts/proofs-plan stale [--out DIR] [--batches K] [--min-gain MIN] < OUT-OF-DATE
+
+The generated proofs, the `CpcProofs.Part*` modules (written by Ethos's
+rust-meta), are nearly all of the build's work (88 %, 2026-12-03), and they
+import only `CpcProofs.Head` and what it imports (the translated checker,
+the library, logos's calculus), and a few of them each other: proofgen
+splits a long function's proofs into parts that import the previous part (a
+chain: Part5 .. Part16, `$eo_cmd_step_proven`, a fifth of the parts' work).
+So, once what the parts import is built (the base), the parts can be built
+in several jobs, a chain whole in one.
+
+`parts` prints the parts' module names, one a line.
+
+`base` prints the targets that build the base: `CpcProofs.Head`, and any
+other module of the project that a part imports (none, 2026-12-03).
+
+`stale` reads the modules that `lake build --no-build` found out of date
+among the parts, once the base is built (Lake names a module out of date,
+not those that import it: the parts that import one, transitively, are out
+of date too), estimates their work, and prints a JSON object:
+
+- `parts`, `groups`: how many parts are left, and how many groups of parts
+  that import each other (chains, and single parts);
+- `work`: their estimated minutes of Lean, and `longest`, the longest
+  group's (a chain is built one part after another);
+- `unknown`: modules out of date that are not parts (the base is not built);
+- `batches`: the batches' numbers, for a job matrix: K = min(--batches
+  (default 4), ceil(work / 60), groups), at least 2;
+- `gain`: the minutes that K batches would save, by the estimate: the parts
+  take about max(work / 2, longest) in one job with two Lean processes, and
+  max(work / (2 K), longest) in K;
+- `fan_out`: whether to build them in the batch jobs: when the gain is more
+  than MIN minutes (default 13, what a fan-out costs: the batches' setup,
+  passing the builds on, the final job's setup and download; so about 35
+  minutes of work at K = 4, and never for a chain alone), and nothing is
+  unknown. Otherwise the base job builds them itself (and `batches` is
+  empty).
+
+and writes, with --out, DIR/batch-<k>.txt (the parts of batch k, one a line),
+DIR/stale.txt (every part out of date) and DIR/plan.json. The groups are computed from the imports every run, as
+proofgen's part numbers change from one generation to the next. They are
+placed longest first, each in the batch whose simulated build (two Lean
+processes, as PROOFS_JOBS) ends earliest with it.
+
+A part's work is estimated from its source's size, 0.65 s a KiB (the
+from-scratch build of 2026-12-03, run 47253696474: 231 minutes of Lean for
+21 MB of parts, on a standard runner with two Lean processes). Part by part
+the estimate is rough (proofgen cuts the parts at about 350 kB; the largest
+took 744 s, the median 100 s), but its sums are what the plan uses, and the
+batches' builds are bound by the longest chain, whatever the balance.
+"""
+
+import argparse
+import heapq
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PROJECT = ROOT / "proofs-cpc"
+PARTS = PROJECT / "CpcProofs"
+PART = re.compile(r"CpcProofs\.Part\d+$")
+SECONDS_PER_KIB = 0.65
+JOBS = 2
+
+IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.']+)")
+
+
+def source(module):
+    return PROJECT.joinpath(*module.split(".")).with_suffix(".lean")
+
+
+def imports(module):
+    """The modules MODULE imports, from its header (the lines before its
+    first declaration)."""
+    result = []
+    in_comment = 0
+    for line in source(module).read_text().splitlines():
+        s = line.strip()
+        if in_comment:
+            in_comment += s.count("/-") - s.count("-/")
+            continue
+        if s.startswith("/-"):
+            in_comment = s.count("/-") - s.count("-/")
+            continue
+        if not s or s.startswith("--") or s == "module":
+            continue
+        m = IMPORT.match(line)
+        if not m:
+            break
+        result.append(m.group(1))
+    return result
+
+
+def parts():
+    """Each part: its imports among the parts, its other imports, and its
+    estimated seconds."""
+    names = sorted((f"CpcProofs.{p.stem}" for p in PARTS.glob("Part*.lean")),
+                   key=lambda m: int(m[len("CpcProofs.Part"):]))
+    info = {}
+    for m in names:
+        imps = imports(m)
+        info[m] = {
+            "parts": [i for i in imps if PART.match(i)],
+            "other": [i for i in imps if not PART.match(i)],
+            "seconds": source(m).stat().st_size / 1024 * SECONDS_PER_KIB,
+        }
+    for m, i in info.items():
+        missing = [p for p in i["parts"] if p not in info]
+        if missing:
+            sys.exit(f"scripts/proofs-plan: {m} imports {', '.join(missing)}, which is not there")
+    return info
+
+
+def all_parts(_args):
+    print("\n".join(parts()))
+
+
+def base(_args):
+    info = parts()
+    targets = {"CpcProofs.Head"}
+    for i in info.values():
+        # the project's own modules (logos's and the packages' have no
+        # source here)
+        targets.update(o for o in i["other"] if source(o).is_file())
+    print("\n".join(sorted(targets)))
+
+
+def simulate(mods, info):
+    """The minutes JOBS Lean processes take to build MODS, a set of parts
+    closed under the imports among them, critical path first."""
+    deps = {m: [d for d in info[m]["parts"] if d in mods] for m in mods}
+    users = {m: [] for m in mods}
+    for m, ds in deps.items():
+        for d in ds:
+            users[d].append(m)
+    tail = {}
+
+    def t(m):
+        if m not in tail:
+            tail[m] = info[m]["seconds"] + max((t(u) for u in users[m]), default=0)
+        return tail[m]
+
+    left = {m: len(ds) for m, ds in deps.items()}
+    ready = [(-t(m), m) for m in mods if left[m] == 0]
+    heapq.heapify(ready)
+    running, now, free = [], 0.0, JOBS
+    while ready or running:
+        while ready and free:
+            _, m = heapq.heappop(ready)
+            heapq.heappush(running, (now + info[m]["seconds"], m))
+            free -= 1
+        now, m = heapq.heappop(running)
+        free += 1
+        for u in users[m]:
+            left[u] -= 1
+            if left[u] == 0:
+                heapq.heappush(ready, (-t(u), u))
+    return now / 60
+
+
+def stale(args):
+    info = parts()
+    out_of_date, unknown = set(), []
+    for line in sys.stdin:
+        m = line.strip()
+        if not m:
+            continue
+        if m in info:
+            out_of_date.add(m)
+        else:
+            unknown.append(m)
+    # and what imports them
+    changed = True
+    while changed:
+        changed = False
+        for m, i in info.items():
+            if m not in out_of_date and any(p in out_of_date for p in i["parts"]):
+                out_of_date.add(m)
+                changed = True
+    # the groups: parts connected by their imports
+    group = {m: m for m in out_of_date}
+
+    def find(m):
+        while group[m] != m:
+            group[m] = group[group[m]]
+            m = group[m]
+        return m
+
+    for m in out_of_date:
+        for p in info[m]["parts"]:
+            if p in out_of_date:
+                group[find(m)] = find(p)
+    groups = {}
+    for m in sorted(out_of_date, key=lambda m: int(m[len("CpcProofs.Part"):])):
+        groups.setdefault(find(m), []).append(m)
+    groups = sorted(groups.values(), key=lambda g: -simulate(set(g), info))
+    work = sum(info[m]["seconds"] for m in out_of_date) / 60
+    longest = simulate(set(groups[0]), info) if groups else 0.0
+    # Built here, the parts take about max(work / JOBS, longest); in K
+    # batches, max(work / (JOBS K), longest), plus the fan-out's own cost.
+    k = max(2, min(args.batches, math.ceil(work / 60), len(groups)))
+    gain = max(work / JOBS, longest) - max(work / (JOBS * k), longest)
+    fan_out = gain > args.min_gain and len(groups) > 1 and not unknown
+    k = k if fan_out else 0
+    batches = [[] for _ in range(k)]
+    for g in groups if k else []:
+        best = min(range(k), key=lambda b: (simulate(set(batches[b] + g), info), len(batches[b])))
+        batches[best] += g
+    plan = {
+        "fan_out": fan_out,
+        "batches": list(range(1, k + 1)),
+        "parts": len(out_of_date),
+        "groups": len(groups),
+        "work": round(work, 1),
+        "longest": round(longest, 1),
+        "gain": round(gain, 1),
+        "unknown": unknown,
+    }
+    print(json.dumps(plan))
+    short = lambda m: m[len("CpcProofs."):]
+    print(f"proofs-plan: {len(out_of_date)} parts out of date, {len(groups)} groups, about "
+          f"{work:.0f} minutes of Lean; the longest group: {short(groups[0][0])} .. "
+          f"{short(groups[0][-1])} ({len(groups[0])} parts), about {longest:.0f} minutes"
+          if groups else "proofs-plan: no part out of date", file=sys.stderr)
+    if unknown:
+        print(f"proofs-plan: out of date, and not parts: {' '.join(unknown)}", file=sys.stderr)
+    if args.out:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        for old in out.glob("batch-*.txt"):
+            old.unlink()
+        (out / "stale.txt").write_text("".join(m + "\n" for m in sorted(out_of_date)))
+        for b, mods in enumerate(batches, 1):
+            (out / f"batch-{b}.txt").write_text("".join(m + "\n" for m in mods))
+            print(f"proofs-plan: batch {b}: {len(mods)} parts, about "
+                  f"{sum(info[m]['seconds'] for m in mods) / 60:.0f} minutes of Lean, "
+                  f"{simulate(set(mods), info):.0f} on {JOBS} processes: "
+                  f"{' '.join(short(m) for m in mods)}", file=sys.stderr)
+        (out / "plan.json").write_text(json.dumps(
+            dict(plan, members={b: mods for b, mods in enumerate(batches, 1)}), indent=1) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("parts")
+    sub.add_parser("base")
+    s = sub.add_parser("stale")
+    s.add_argument("--out")
+    s.add_argument("--batches", type=int, default=4)
+    s.add_argument("--min-gain", type=float, default=13)
+    args = ap.parse_args()
+    {"parts": all_parts, "base": base, "stale": stale}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

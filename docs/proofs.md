@@ -1623,6 +1623,26 @@ cached and built incrementally:
   scheduled run (04:47 UTC), build them all again, so no restored module
   goes more than a week without a check of its own. Branches restore
   main's build and never save one (one copy fits GitHub's 10 GB of cache).
+- **The full CPC's proofs in several jobs** (proofs.yml's `base`,
+  `batch`, `final`; CpcMini's in a job of their own, `mini`, side by side).
+  From scratch they are about 4 h 20 min of Lean, 88 % of it in the
+  generated proofs, the 88 `CpcProofs.Part*` modules, which import
+  `CpcProofs.Head` (and what it imports: 81 modules, about 23 minutes) and,
+  in chains that proofgen makes of one long function, each other. `base`
+  builds `Head`, lists the parts out of date (`lake build --no-build`, and
+  what imports them), and `scripts/proofs-plan` estimates their work from
+  their sources' sizes (0.65 s a KiB). When that saves more than 13 minutes,
+  what passing the builds between jobs costs, they are split into up to 4
+  batches (chains whole, the longest groups first, each where the batch's
+  simulated build ends earliest), each built by a job from the base's build
+  (`scripts/proofs-archive`, artifacts of the run); `final` merges them,
+  fails if any part is not built (rather than build it there, for hours),
+  builds the root and the `Top` modules, runs the audit and saves.
+  Otherwise `base` does all of that itself: a run with nothing to build is
+  two jobs of minutes. From scratch the longest batch is the chain
+  `Part5` .. `Part16` (`$eo_cmd_step_proven`, about 47 minutes); a
+  proofgen that let the case parts of one function import only `Head`
+  would take it to about 23.
 - **logos's proofs** are built by up to three jobs in a row (each
   `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
   saves what Lake finished and the next job continues; an interrupted

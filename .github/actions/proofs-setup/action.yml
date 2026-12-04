@@ -1,0 +1,84 @@
+# What every job of proofs.yml's build of pathos's proofs does first, after
+# checking out the repository: Lean (elan), the Lean packages (Mathlib,
+# Aeneas's library, logos's sources) and logos's built proofs, as the logos
+# jobs left them in the cache, and the keys of pathos's own cache entries.
+# It also starts a record of the runner's memory use (memory-report, below,
+# prints its peak).
+#
+# No "Free disk space" (as logos-proofs.yml has): a job of pathos's build
+# needs about 25 GB at most (the single job of 2026-12-03 went from 57 to
+# 63 GB used after freeing 19), and a standard runner had 88 GB free.
+name: proofs setup
+description: Lean, the packages and logos's proofs for a job of pathos's proofs
+
+outputs:
+  pathos:
+    description: "The prefix of the cache entries of the full CPC's proofs"
+    value: ${{ steps.key.outputs.pathos }}
+  mini:
+    description: "The prefix of the cache entries of CpcMini's proofs"
+    value: ${{ steps.key.outputs.mini }}
+
+runs:
+  using: composite
+  steps:
+    # The memory in use, every 10 seconds, until the job ends (a job's
+    # processes are stopped then): Lean's peak is what PROOFS_MEMORY_MAX
+    # must hold.
+    - name: Record the memory use
+      shell: bash
+      run: |
+        df -h /
+        nohup bash -c 'while :; do
+            echo "$(date -u +%H:%M:%S) $(awk "/^MemTotal:/ {t = \$2} /^MemAvailable:/ {a = \$2} END {print int((t - a) / 1024)}" /proc/meminfo)"
+            sleep 10
+          done' > "$RUNNER_TEMP/memory.log" 2>&1 &
+
+    - name: Install elan
+      shell: bash
+      run: |
+        curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+          | sh -s -- -y --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+    # The packages the first logos job saved (restored only).
+    - name: Restore the Lean packages
+      uses: actions/cache/restore@v6
+      with:
+        path: |
+          proofs/.lake/packages
+          !proofs/.lake/packages/LogosVerification/.lake/build
+          !proofs/.lake/packages/LogosVerification/verification/.lake/build
+        key: lean-packages-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}
+
+    - name: The cache's keys
+      id: key
+      shell: bash
+      run: |
+        source proofs/pins.env
+        echo "prefix=logos-proofs-$LOGOS_PROOFS_REV-$LEAN_VERSION-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}-" >> "$GITHUB_OUTPUT"
+        echo "pathos=pathos-proofs-$LEAN_VERSION-" >> "$GITHUB_OUTPUT"
+        echo "mini=pathos-proofs-mini-$LEAN_VERSION-" >> "$GITHUB_OUTPUT"
+
+    # What the logos jobs built or found, for these pins exactly. A miss
+    # fails here: these jobs do not build logos's proofs.
+    - name: Restore logos's proofs
+      uses: actions/cache/restore@v6
+      with:
+        path: |
+          proofs/.lake/packages/LogosVerification/.lake/build
+          proofs/.lake/packages/LogosVerification/verification/.lake/build
+        key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}
+        restore-keys: ${{ steps.key.outputs.prefix }}
+        fail-on-cache-miss: true
+
+    - name: Are logos's proofs built?
+      shell: bash
+      run: |
+        # the packages, and Mathlib's built modules if the packages' cache missed
+        (cd proofs && lake env true &&
+          { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; })
+        scripts/logos-proofs-build --check || {
+          echo "::error::logos's proofs are not complete in the cache: see the logos-proofs job"
+          exit 1
+        }

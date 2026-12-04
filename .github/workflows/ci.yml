@@ -84,11 +84,15 @@ jobs:
       # pins, that the checker crate is built with overflow checks in
       # release (the Lean the proofs are about fails on overflow), and that
       # each translation (MiniChecker, CpcChecker) was made from its crate
-      # as it is (the stamp --translate writes). No Lean is needed.
+      # as it is (the stamp --translate writes). And the plan of the
+      # Proofs workflow's parallel build, from scratch (scripts/proofs-plan:
+      # the generated proofs' imports). No Lean is needed.
       - name: The proofs' pins, the overflow checks and the translations
         run: |
           scripts/proofs-build --no-build
           scripts/proofs-build --cpc --no-build
+          scripts/proofs-plan base
+          scripts/proofs-plan parts | scripts/proofs-plan stale --out target/proofs-plan
 
       - name: Clippy
         run: cargo clippy --locked --all-targets -- -D warnings

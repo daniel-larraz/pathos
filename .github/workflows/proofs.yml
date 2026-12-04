@@ -1,6 +1,6 @@
 # Builds the Lean proofs: CpcMini's (proofs/, the regression gate of the
 # shared library) and the full CPC's (proofs-cpc/, stage 5 of milestone 32),
-# each with scripts/proofs-build, which also runs the axiom audit
+# each with scripts/proofs-build, and runs the axiom audit over each
 # (scripts/proofs-axioms).
 #
 # Nightly, and on demand: the CPC's translation alone is about 500,000
@@ -13,31 +13,56 @@
 # is built by up to three jobs in a row (logos-proofs.yml, called below:
 # each builds for at most 150 minutes, saves what it built and lets the next
 # continue; a warm cache makes the first a check and the others skipped),
-# so that no job comes near GitHub's 6 hours, and cached; the proofs job
-# restores it and never builds it. Before building, the first job fetches
+# so that no job comes near GitHub's 6 hours, and cached; pathos's jobs
+# restore it and never build it. Before building, the first job fetches
 # the build logos's CI published for the pinned revision, if any (the
 # pre-release build-<rev> of cvc5/logos: scripts/logos-proofs-fetch), but
 # not in a from-scratch run (`fresh`, and the weekly one).
 #
+# pathos's own proofs, once logos's are there: CpcMini's in one job
+# (`mini`, minutes), side by side with the full CPC's, which, from scratch,
+# take about 4 h 20 min of Lean (2026-12-03), 88 % of it in the generated
+# proofs (the 88 CpcProofs parts, which import little but CpcProofs.Head),
+# and so are built by several jobs (scripts/proofs-plan):
+#
+# 1. `base` builds what the parts import (CpcProofs.Head and all before it,
+#    about 23 minutes from scratch) and asks Lake which parts are out of
+#    date. Few (an estimated gain of less than 13 minutes, the cost of
+#    fanning out): it builds them and the rest itself, with the audit, and
+#    that is all; a run with nothing to build is `mini` and `base` alone.
+#    Many (from scratch, a re-pin, a changed library lemma): it passes its
+#    build on, as an artifact of the run (scripts/proofs-archive), to
+# 2. `batch`, up to 4 jobs (the input `batches`), each building a share of
+#    the parts out of date (parts that import each other, a chain, in one
+#    job); then
+# 3. `final` merges the base's and the batches' builds, checks that every
+#    part is built, builds the rest (seconds), runs the audit and saves.
+#
+# From scratch, the longest batch is the chain Part5 .. Part16 (about 47
+# minutes): the stage of pathos's proofs is expected to take about 1 h 40 min,
+# against 2 h 42 min in one job (run 47253696474).
+#
 # pathos's own built proofs (proofs/ and proofs-cpc/'s build directories)
 # are cached too, by main's runs: a run restores the most recent and Lake
-# rebuilds only the modules whose sources, or what they import, changed
-# (its decision is by hashes, not by the files' times: docs/proofs.md,
-# "Building it"). The axiom audit runs over every theorem all the same: it
-# reads the built modules, restored or not. Dispatched with `fresh`, the
-# run builds them from scratch (and, on main, saves that).
+# rebuilds only the modules whose sources, or what they import, changed (its
+# decision is by hashes, not by the files' times: docs/proofs.md, "Building
+# it"). The axiom audit runs over every theorem all the same: it reads the
+# built modules, restored or not. Dispatched with `fresh`, the run builds
+# them from scratch (and, on main, saves that).
 #
 # The cache: GitHub's 10 GB a repository, least recently used entries
 # evicted beyond that. Compressed, the Lean packages are 2.1 GiB, logos's
-# proofs 2.0 GiB, pathos's 1.7 GiB (CpcMini's 50 MB of it): with the other
-# workflows' caches (about 2.4 GB), about 8.7 GB. Each is kept once, by
-# main: a save removes the ref's superseded entries (scripts/ci-cache-prune),
-# only main saves the packages; pathos's proofs are saved by main, and by a
-# branch only when its build did not finish (so that a rerun resumes); a
-# branch keeps its build of logos's proofs only while it is needed, between
-# the jobs of a run and after a failed run; a green run removes all of the
-# branch's entries (the `cache-cleanup` job). Otherwise every branch with a
-# run would keep about 4 GB, and evict main's entries. Should logos's proofs be evicted all the
+# proofs 2.0 GiB, pathos's 1.7 GiB (CpcMini's 50 MB, an entry of its own):
+# with the other workflows' caches (about 2.4 GB), about 8.7 GB. Each is
+# kept once, by main: a save removes the ref's superseded entries
+# (scripts/ci-cache-prune), only main saves the packages; pathos's proofs
+# are saved by main, and by a branch only when its build did not finish, so
+# that a rerun resumes (by the job that ends the build: `base`, or `final`
+# when there were batches; `mini` for CpcMini's); a branch keeps its build
+# of logos's proofs only while it is needed, between the jobs of a run and
+# after a failed run; a green run removes all of the branch's entries (the
+# `cache-cleanup` job). Otherwise every branch with a run would keep about 4
+# GB, and evict main's entries. Should logos's proofs be evicted all the
 # same, the next run builds them again within the jobs above: slower, not
 # failing.
 name: Proofs
@@ -54,6 +79,10 @@ on:
         description: "Build pathos's proofs from scratch (not from the cache)"
         type: boolean
         default: false
+      batches:
+        description: "At most this many jobs build the generated proofs side by side"
+        type: number
+        default: 4
 
 # One run a ref at a time: the jobs of a run continue each other's builds
 # through the cache, and remove the entries they supersede.
@@ -112,19 +141,99 @@ jobs:
       fetch: ${{ !inputs.fresh && github.event.schedule != '47 4 * * 0' }}
       last: true
 
-  proofs:
-    name: Lean proofs (CpcMini, and the full CPC)
+  # CpcMini's proofs, side by side with the full CPC's (minutes), with
+  # their audit, and their own cache entry (50 MB).
+  mini:
+    name: Lean proofs (CpcMini)
     needs: [logos-proofs-1, logos-proofs-2, logos-proofs-3]
     # (the later logos jobs are skipped when the first finds the proofs
     # built; a failed one stops here)
     if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-24.04
-    # From scratch, about 2 h 45 min (2026-12-02).
-    timeout-minutes: 300
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      # to remove the superseded cache entry
+      actions: write
+    env:
+      PROOFS_JOBS: "2"
+      PROOFS_MEMORY_MAX: "14G"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up
+        id: setup
+        uses: ./.github/actions/proofs-setup
+
+      # main's most recent build (this branch's first, if it has any).
+      - name: Restore CpcMini's proofs
+        if: ${{ !inputs.fresh && github.event.schedule != '47 4 * * 0' }}
+        uses: actions/cache/restore@v6
+        with:
+          path: proofs/.lake/build
+          key: ${{ steps.setup.outputs.mini }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.setup.outputs.mini }}
+
+      # (with the axiom audit over all its theorems)
+      - name: CpcMini's proofs
+        id: mini
+        timeout-minutes: 90
+        run: mkdir -p target && scripts/proofs-build 2>&1 | tee target/proofs-build-mini.log
+
+      # By the rules of the full CPC's entry (`base`, below).
+      - name: Was anything built?
+        id: built
+        if: >-
+          always() && steps.mini.outcome != 'skipped'
+          && (github.ref == 'refs/heads/main' || steps.mini.outcome != 'success')
+        run: |
+          if grep -qs ' Built ' target/proofs-build-mini.log; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            echo "nothing built: the cache stays as it is"
+          fi
+
+      - name: Remove the previous build of CpcMini's proofs
+        if: always() && steps.built.outputs.built == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci-cache-prune "${{ steps.setup.outputs.mini }}"
+
+      - name: Save CpcMini's proofs
+        if: always() && steps.built.outputs.built == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: proofs/.lake/build
+          key: ${{ steps.setup.outputs.mini }}${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Memory and disk
+        if: always()
+        run: |
+          sort -k2 -n "$RUNNER_TEMP/memory.log" | tail -n 1 | awk '{print "peak memory in use: " $2 " MiB (at " $1 " UTC)"}'
+          df -h /
+
+  # The full CPC's proofs. This job builds what the generated proofs (the
+  # CpcProofs parts) import, `CpcProofs.Head` and all before it (81
+  # modules, about 23 minutes from scratch), and asks Lake which parts are
+  # out of date. If they are few (scripts/proofs-plan: less than about 35
+  # minutes of Lean, or a chain of parts alone, which is built one part
+  # after another anyway), it builds them and the rest itself, with the
+  # audit, and saves: a run with nothing to build is this job (and `mini`)
+  # alone. Otherwise it passes its build on to the batches.
+  base:
+    name: Lean proofs (the full CPC; base)
+    needs: [logos-proofs-1, logos-proofs-2, logos-proofs-3]
+    if: ${{ !cancelled() && !failure() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
     permissions:
       contents: read
       # to remove the superseded cache entry of pathos's proofs
       actions: write
+    outputs:
+      fan_out: ${{ steps.left.outputs.fan_out }}
+      batches: ${{ steps.left.outputs.batches }}
     env:
       # Two Lean processes at a time: the runner has 16 GB, and the largest
       # modules need about 4 GiB each.
@@ -138,63 +247,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The runner's disk: the Lean builds need about 25 GB (Mathlib and
-      # Aeneas's library, logos's proofs about 8, proofs/ and proofs-cpc/
-      # about 15), more than a standard runner has free.
-      - name: Free disk space
-        run: |
-          df -h /
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
-            /opt/hostedtoolcache/CodeQL
-          df -h /
+      - name: Set up
+        id: setup
+        uses: ./.github/actions/proofs-setup
 
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
-            | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      # The packages the first job saved (restored only).
-      - name: Restore the Lean packages
-        uses: actions/cache/restore@v6
-        with:
-          path: |
-            proofs/.lake/packages
-            !proofs/.lake/packages/LogosVerification/.lake/build
-            !proofs/.lake/packages/LogosVerification/verification/.lake/build
-          key: lean-packages-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}
-
-      - name: The cache's key
-        id: key
-        run: |
-          source proofs/pins.env
-          echo "prefix=logos-proofs-$LOGOS_PROOFS_REV-$LEAN_VERSION-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}-" >> "$GITHUB_OUTPUT"
-          echo "pathos=pathos-proofs-$LEAN_VERSION-" >> "$GITHUB_OUTPUT"
-
-      # What the logos jobs built or found, for these pins exactly. A miss
-      # fails here: this job does not build logos's proofs.
-      - name: Restore logos's proofs
-        uses: actions/cache/restore@v6
-        with:
-          path: |
-            proofs/.lake/packages/LogosVerification/.lake/build
-            proofs/.lake/packages/LogosVerification/verification/.lake/build
-          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}
-          restore-keys: ${{ steps.key.outputs.prefix }}
-          fail-on-cache-miss: true
-
-      - name: Are logos's proofs built?
-        run: |
-          # the packages, and Mathlib's built modules if the packages' cache missed
-          (cd proofs && lake env true &&
-            { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; })
-          scripts/logos-proofs-build --check || {
-            echo "::error::logos's proofs are not complete in the cache: see the logos-proofs job"
-            exit 1
-          }
-
-      # pathos's own built proofs: main's most recent (this branch's first,
-      # if it has any), for any pins; Lake rebuilds what changed.
+      # The full CPC's built proofs: main's most recent (this branch's
+      # first, if it has any), for any pins; Lake rebuilds what changed.
+      # (The paths are those of the entries saved before CpcMini's proofs
+      # had an entry of their own, `mini` above: actions/cache matches an
+      # entry by its paths too, and this keeps those usable. CpcMini's,
+      # restored with them, are removed below, so that the entries saved
+      # now hold the full CPC's alone. At the next Lean version, which
+      # rebuilds everything anyway, the path of CpcMini's can go.)
       - name: Restore pathos's proofs
         if: ${{ !inputs.fresh && github.event.schedule != '47 4 * * 0' }}
         uses: actions/cache/restore@v6
@@ -202,27 +266,86 @@ jobs:
           path: |
             proofs/.lake/build
             proofs-cpc/.lake/build
-          key: ${{ steps.key.outputs.pathos }}${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: ${{ steps.key.outputs.pathos }}
+          key: ${{ steps.setup.outputs.pathos }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.setup.outputs.pathos }}
 
-      # (each with the axiom audit over all its theorems; Lake's output is
-      # kept to tell whether anything was built)
-      - name: CpcMini's proofs
-        id: mini
-        run: mkdir -p target && scripts/proofs-build 2>&1 | tee target/proofs-build-mini.log
+      # (Lake's output is kept to tell whether anything was built)
+      - name: The base
+        id: base
+        timeout-minutes: 120
+        run: |
+          rm -rf proofs/.lake/build
+          mkdir -p target
+          targets="$(scripts/proofs-plan base)"
+          mapfile -t base <<< "$targets"
+          scripts/proofs-build --cpc --no-audit "${base[@]}" 2>&1 | tee target/proofs-build-base.log
 
-      # Stopped at 270 minutes, within the job's 300, so that a build that
-      # runs long still saves what it built (below) and the next run resumes:
-      # a job's own timeout would end it before the save.
-      - name: The full CPC's proofs
-        id: cpc
-        timeout-minutes: 270
+      # Lake names a module out of date, not those that import it
+      # (scripts/proofs-plan adds them). Should Lake fail otherwise, the
+      # unknown entry makes this job build everything itself.
+      - name: What is left?
+        id: left
+        env:
+          BATCHES: ${{ inputs.batches || 4 }}
+        run: |
+          names="$(scripts/proofs-plan parts)"
+          mapfile -t parts <<< "$names"
+          rc=0
+          (cd proofs-cpc && lake build --no-build "${parts[@]}") > target/no-build.out 2>&1 || rc=$?
+          sed -n '/^Some required targets logged failures:/,$ s/^- //p' target/no-build.out > target/out-of-date.txt
+          if [ "$rc" -ne 0 ] && [ ! -s target/out-of-date.txt ]; then
+            cat target/no-build.out
+            echo "(lake build --no-build failed)" > target/out-of-date.txt
+          fi
+          scripts/proofs-plan stale --out target/plan --batches "$BATCHES" < target/out-of-date.txt > target/left.json
+          cat target/left.json
+          echo "fan_out=$(jq -r .fan_out target/left.json)" >> "$GITHUB_OUTPUT"
+          echo "batches=$(jq -c .batches target/left.json)" >> "$GITHUB_OUTPUT"
+
+      # Few left: this job builds them and the rest (the root, the top
+      # modules), with the audit (scripts/proofs-axioms, over every theorem,
+      # built here or restored). Stopped at 180 minutes, so that the job
+      # saves what it built (below) within its 330, and the next run resumes.
+      - name: The rest
+        id: rest
+        if: steps.left.outputs.fan_out == 'false'
+        timeout-minutes: 180
         run: scripts/proofs-build --cpc 2>&1 | tee target/proofs-build-cpc.log
 
+      # Many: its build, without the files of the parts out of date (a
+      # warm run's restored build has the parts that are not), for the
+      # batches and `final`.
+      - name: Pack the base for the batches
+        id: pack
+        if: steps.left.outputs.fan_out == 'true'
+        run: scripts/proofs-archive create "$RUNNER_TEMP/proofs-base.tar.zst" --without target/plan/stale.txt
+
+      - name: Upload the base
+        id: upload
+        if: steps.pack.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofs-base
+          path: ${{ runner.temp }}/proofs-base.tar.zst
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+
+      - name: Upload the plan
+        id: upload-plan
+        if: steps.pack.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofs-plan
+          path: target/plan
+          retention-days: 3
+          overwrite: true
+
       # Saved when anything was built, even if a proof then failed or the
-      # run was cancelled or stopped: the next run resumes from it. By main's
-      # runs always (others restore main's); by a branch's only when its
-      # build did not finish, so that a rerun of a build longer than a job
+      # run was cancelled or stopped: the next run resumes from it; unless
+      # the batches carry on from it (`final` saves then). By main's runs
+      # always (others restore main's); by a branch's only when its build
+      # did not finish, so that a rerun of a build longer than a job
       # resumes instead of starting again (a finished one would only take
       # the cache's room). The previous entry of the ref is removed first,
       # so that the cache never holds both (should the save fail, the next
@@ -230,11 +353,13 @@ jobs:
       - name: Was anything built?
         id: built
         if: >-
-          always() && steps.mini.outcome != 'skipped'
-          && (github.ref == 'refs/heads/main' || steps.mini.outcome != 'success'
-              || steps.cpc.outcome != 'success')
+          always() && steps.base.outcome != 'skipped'
+          && (steps.left.outputs.fan_out != 'true' || steps.upload.outcome != 'success'
+              || steps.upload-plan.outcome != 'success')
+          && (github.ref == 'refs/heads/main' || steps.base.outcome != 'success'
+              || steps.rest.outcome != 'success')
         run: |
-          if grep -qs ' Built ' target/proofs-build-mini.log target/proofs-build-cpc.log; then
+          if grep -qs ' Built ' target/proofs-build-base.log target/proofs-build-cpc.log; then
             echo "built=true" >> "$GITHUB_OUTPUT"
           else
             echo "built=false" >> "$GITHUB_OUTPUT"
@@ -245,7 +370,7 @@ jobs:
         if: always() && steps.built.outputs.built == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/ci-cache-prune "${{ steps.key.outputs.pathos }}"
+        run: scripts/ci-cache-prune "${{ steps.setup.outputs.pathos }}"
 
       - name: Save pathos's proofs
         if: always() && steps.built.outputs.built == 'true'
@@ -254,11 +379,230 @@ jobs:
           path: |
             proofs/.lake/build
             proofs-cpc/.lake/build
-          key: ${{ steps.key.outputs.pathos }}${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ steps.setup.outputs.pathos }}${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Disk
+      - name: Memory and disk
         if: always()
-        run: df -h /
+        run: |
+          sort -k2 -n "$RUNNER_TEMP/memory.log" | tail -n 1 | awk '{print "peak memory in use: " $2 " MiB (at " $1 " UTC)"}'
+          df -h /
+
+  # The parts out of date, in batches (scripts/proofs-plan: chains of parts
+  # whole, balanced by the size of their sources; 4 from scratch, the
+  # longest being the chain Part5 .. Part16, about 47 minutes). Each unpacks
+  # the base's build, builds its parts, and passes on the files it added.
+  # No two batches build the same module.
+  batch:
+    name: Lean proofs (the full CPC; batch ${{ matrix.batch }})
+    needs: base
+    # With !cancelled(), not the implicit success(): that is false whenever a
+    # job before base was skipped, and logos-proofs-2 and -3 are skipped
+    # whenever the first finds logos's proofs built (a cold run of
+    # 2026-12-04 skipped every batch that way).
+    if: >-
+      ${{ !cancelled() && needs.base.result == 'success'
+      && needs.base.outputs.fan_out == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: ${{ fromJSON(needs.base.outputs.batches) }}
+    env:
+      PROOFS_JOBS: "2"
+      PROOFS_MEMORY_MAX: "14G"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up
+        uses: ./.github/actions/proofs-setup
+
+      - name: Download the base
+        uses: actions/download-artifact@v4
+        with:
+          name: proofs-base
+          path: ${{ runner.temp }}/base
+
+      - name: Download the plan
+        uses: actions/download-artifact@v4
+        with:
+          name: proofs-plan
+          path: ${{ runner.temp }}/plan
+
+      # On a rerun, what this batch built before.
+      - name: Download this batch's earlier build
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: proofs-batch-${{ matrix.batch }}
+          path: ${{ runner.temp }}/earlier
+
+      - name: Unpack them
+        id: unpack
+        run: |
+          mkdir -p target
+          scripts/proofs-archive extract "$RUNNER_TEMP/base/proofs-base.tar.zst"
+          scripts/proofs-archive list target/base.list
+          if [ -f "$RUNNER_TEMP/earlier/proofs-batch.tar.zst" ]; then
+            scripts/proofs-archive extract "$RUNNER_TEMP/earlier/proofs-batch.tar.zst"
+          fi
+          cp "$RUNNER_TEMP/plan/batch-${{ matrix.batch }}.txt" target/batch.txt
+          rm -rf "$RUNNER_TEMP/base" "$RUNNER_TEMP/plan" "$RUNNER_TEMP/earlier"
+
+      # Stopped at 270 minutes, within the job's 330, so that what it built
+      # is passed on (below) and a rerun resumes from it.
+      - name: Batch ${{ matrix.batch }}
+        timeout-minutes: 270
+        run: |
+          mapfile -t parts < target/batch.txt
+          echo "${#parts[@]} parts: ${parts[*]}"
+          scripts/proofs-build --cpc --no-audit "${parts[@]}" 2>&1 | tee target/proofs-build-batch.log
+
+      # Every job writes the CPC instance of the library itself
+      # (scripts/proofs-instance), and Lake takes the base's build as its
+      # own only if that is the same.
+      - name: Was only this batch built?
+        if: always()
+        run: |
+          others="$(sed -n 's/.* Built \([^ ]*\) .*/\1/p' target/proofs-build-batch.log | grep -vxF -f target/batch.txt || true)"
+          if [ -n "$others" ]; then
+            echo "::warning::built here, though not of this batch: $(echo $others)"
+          else
+            echo "only this batch's parts were built"
+          fi
+
+      # What this job built, finished or not (failed or cancelled): `final`
+      # gathers it, and a rerun resumes from it.
+      - name: Pack what this batch built
+        id: pack
+        if: always() && steps.unpack.outcome == 'success'
+        run: scripts/proofs-archive create "$RUNNER_TEMP/proofs-batch.tar.zst" --since target/base.list
+
+      - name: Upload it
+        if: always() && steps.pack.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofs-batch-${{ matrix.batch }}
+          path: ${{ runner.temp }}/proofs-batch.tar.zst
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+
+      - name: Memory and disk
+        if: always()
+        run: |
+          sort -k2 -n "$RUNNER_TEMP/memory.log" | tail -n 1 | awk '{print "peak memory in use: " $2 " MiB (at " $1 " UTC)"}'
+          df -h /
+
+  # The base's build and the batches', merged; then the rest (the root of
+  # the generated proofs, the top modules: seconds) and the audit, which
+  # needs every module. Also when a batch failed or the run was cancelled:
+  # then it builds nothing, and saves what was built, for a rerun or the
+  # next run to resume from.
+  final:
+    name: Lean proofs (the full CPC; final)
+    needs: [base, batch]
+    if: always() && needs.base.outputs.fan_out == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      # to remove the superseded cache entry of pathos's proofs
+      actions: write
+    env:
+      PROOFS_JOBS: "2"
+      PROOFS_MEMORY_MAX: "14G"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up
+        id: setup
+        uses: ./.github/actions/proofs-setup
+
+      - name: Download the builds
+        uses: actions/download-artifact@v4
+        with:
+          pattern: proofs-*
+          path: ${{ runner.temp }}/builds
+
+      # The base first. The batches built disjoint sets of modules; the
+      # script warns of a file in two of them.
+      - name: Unpack them
+        id: unpack
+        run: |
+          shopt -s nullglob
+          mkdir -p target
+          scripts/proofs-archive extract "$RUNNER_TEMP/builds/proofs-base/proofs-base.tar.zst" \
+            "$RUNNER_TEMP"/builds/proofs-batch-*/proofs-batch.tar.zst
+          rm -rf "$RUNNER_TEMP/builds"
+
+      # Every part built: otherwise the build below would build the missing
+      # ones here, one job, for up to hours, and the batches be for nothing.
+      - name: Is every part built?
+        id: complete
+        if: needs.batch.result == 'success' && !cancelled()
+        run: |
+          names="$(scripts/proofs-plan parts)"
+          mapfile -t parts <<< "$names"
+          # what scripts/proofs-build --cpc does before building
+          scripts/proofs-build --cpc --no-build
+          (cd proofs && lake env true)
+          scripts/proofs-instance
+          [ -L proofs-cpc/.lake/packages ] || ln -s ../../proofs/.lake/packages proofs-cpc/.lake/packages
+          if ! (cd proofs-cpc && lake build --no-build CpcProofs.Head "${parts[@]}") > target/no-build.out 2>&1; then
+            sed -n '/^Some required targets logged failures:/,$p' target/no-build.out
+            echo "::error::modules are not built after the batches (above): the base and the batches do not agree"
+            exit 1
+          fi
+          echo "the base and every part are built"
+
+      - name: The rest, and the audit
+        id: cpc
+        if: steps.complete.outcome == 'success'
+        timeout-minutes: 60
+        run: scripts/proofs-build --cpc 2>&1 | tee target/proofs-build-cpc.log
+
+      # Not when the builds could not be gathered: an empty build would
+      # supersede the ref's last one. Otherwise by the rules of `base`.
+      - name: Save?
+        id: built
+        if: >-
+          always() && steps.unpack.outcome == 'success'
+          && (github.ref == 'refs/heads/main' || steps.cpc.outcome != 'success')
+        run: echo "built=true" >> "$GITHUB_OUTPUT"
+
+      - name: Remove the previous build of pathos's proofs
+        if: always() && steps.built.outputs.built == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci-cache-prune "${{ steps.setup.outputs.pathos }}"
+
+      - name: Save pathos's proofs
+        if: always() && steps.built.outputs.built == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            proofs/.lake/build
+            proofs-cpc/.lake/build
+          key: ${{ steps.setup.outputs.pathos }}${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Memory and disk
+        if: always()
+        run: |
+          sort -k2 -n "$RUNNER_TEMP/memory.log" | tail -n 1 | awk '{print "peak memory in use: " $2 " MiB (at " $1 " UTC)"}'
+          df -h /
+
+      - name: Did the batches pass?
+        if: always()
+        env:
+          BATCHES: ${{ needs.batch.result }}
+        run: |
+          if [ "$BATCHES" != success ]; then
+            echo "::error::a batch did not pass ($BATCHES): its errors are in its log. What was built is saved, and re-running the failed jobs resumes from it."
+            exit 1
+          fi
 
   # A branch's green run: its cache entries are no longer needed (a later
   # run restores main's, or builds again), so it removes them, leaving the
@@ -266,13 +610,12 @@ jobs:
   # that the next resumes.
   cache-cleanup:
     name: Remove this branch's cache entries
-    needs: proofs
-    # Not `success()`: it is false whenever a job before it was skipped, and
-    # logos-proofs-2 and -3 are skipped whenever the first job finds
-    # logos's proofs built.
+    needs: [mini, base, batch, final]
     if: >-
-      ${{ !cancelled() && needs.proofs.result == 'success'
-      && github.ref != 'refs/heads/main' }}
+      !cancelled() && github.ref != 'refs/heads/main'
+      && needs.mini.result == 'success' && needs.base.result == 'success'
+      && (needs.final.result == 'success'
+          || (needs.final.result == 'skipped' && needs.base.outputs.fan_out != 'true'))
     runs-on: ubuntu-24.04
     permissions:
       contents: read

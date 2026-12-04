@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Packs and unpacks the full CPC's build of pathos's proofs
+# (proofs-cpc/.lake/build) for the jobs of CI's Proofs workflow, which pass
+# their builds to each other as artifacts (.github/workflows/proofs.yml).
+#
+#   scripts/proofs-archive list LIST
+#       Write the files of the build, sorted, one a line, to LIST, and their
+#       checksums to LIST.sums.
+#   scripts/proofs-archive create ARCHIVE [--since LIST] [--without PARTS]
+#       Pack the build into ARCHIVE (tar, zstd): all of it; with --since,
+#       only the files not in LIST (what this job built on top of what it
+#       unpacked: files of LIST whose contents changed since are reported, as
+#       warnings, as the jobs build disjoint sets of modules); with --without, not the
+#       files of the modules named in PARTS (one a line: the parts out of
+#       date, which the batches build again).
+#   scripts/proofs-archive extract ARCHIVE...
+#       Unpack each ARCHIVE in turn. A file in more than one is reported, as
+#       a warning; the last one's copy is kept.
+#
+# Each module's outputs (.olean and the rest, .ilean, .trace, .c, their
+# .hash files) are files of their own, so a build that is the union of the
+# jobs' is what one job building it all would have left, and Lake takes it
+# as such: it decides by the hashes in the .trace files (docs/proofs.md,
+# "Building it").
+
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+build=proofs-cpc/.lake/build
+
+warn() {
+  if [[ "${GITHUB_ACTIONS:-}" == true ]]; then echo "::warning::$*"; else echo "warning: $*" >&2; fi
+}
+
+list_build() {
+  [[ ! -d "$build" ]] || find "$build" -type f | LC_ALL=C sort
+}
+
+case "${1:-}" in
+  list)
+    [[ $# -eq 2 ]] || { echo "usage: scripts/proofs-archive list LIST" >&2; exit 2; }
+    list_build > "$2"
+    # and their checksums, for `create --since`
+    (cd "$root" && tr '\n' '\0' < "$2" | xargs -0 -r sha1sum) > "$2.sums"
+    echo "proofs-archive: $(wc -l < "$2") files in the build"
+    ;;
+  create)
+    [[ $# -ge 2 ]] || { echo "usage: scripts/proofs-archive create ARCHIVE [--since LIST] [--without PARTS]" >&2; exit 2; }
+    archive="$2"; shift 2
+    since=""; without=""
+    while [[ $# -gt 0 ]]; do
+      case "$1" in
+        --since) since="$2"; shift 2 ;;
+        --without) without="$2"; shift 2 ;;
+        *) echo "scripts/proofs-archive: unknown argument $1" >&2; exit 2 ;;
+      esac
+    done
+    files="$(mktemp)"
+    list_build > "$files"
+    if [[ -n "$since" ]]; then
+      LC_ALL=C comm -13 "$since" "$files" > "$files.new"
+      mv "$files.new" "$files"
+      # (by their contents: Lake updates the times of the files it finds
+      # built, when the sources are newer, as in a fresh checkout)
+      if [[ -f "$since.sums" ]]; then
+        (sha1sum -c --quiet "$since.sums" 2>/dev/null || true) | sed -n 's/: FAILED.*//p' > "$files.changed"
+        changed="$(wc -l < "$files.changed")"
+        head -n 20 "$files.changed" | while read -r f; do
+          warn "changed here, though unpacked from another job: $f"
+        done
+        [[ "$changed" -eq 0 ]] || warn "$changed files of the unpacked build were changed or removed by this job"
+        rm -f "$files.changed"
+      fi
+    fi
+    if [[ -n "$without" ]]; then
+      # a module's files: <dir>/CpcProofs/PartN.<ext>, for each of its outputs
+      sed -n 's/^CpcProofs\.\(Part[0-9]*\)$/\/CpcProofs\/\1./p' "$without" > "$files.pat"
+      if [[ -s "$files.pat" ]]; then
+        grep -vF -f "$files.pat" "$files" > "$files.new" || true
+        echo "proofs-archive: left out $(($(wc -l < "$files") - $(wc -l < "$files.new"))) files of $(wc -l < "$files.pat") parts out of date"
+        mv "$files.new" "$files"
+      fi
+      rm -f "$files.pat"
+    fi
+    tar -cf - -T "$files" | zstd -q -T0 -3 -o "$archive" -f
+    echo "proofs-archive: packed $(wc -l < "$files") files into $archive ($(du -h "$archive" | cut -f1))"
+    rm -f "$files"
+    ;;
+  extract)
+    shift
+    [[ $# -gt 0 ]] || { echo "usage: scripts/proofs-archive extract ARCHIVE..." >&2; exit 2; }
+    seen="$(mktemp)"
+    for archive in "$@"; do
+      names="$(mktemp)"
+      zstd -q -dc "$archive" | tar -xvf - | LC_ALL=C sort > "$names"
+      echo "proofs-archive: unpacked $(wc -l < "$names") files from $archive ($(du -h "$archive" | cut -f1))"
+      dup="$(LC_ALL=C comm -12 "$seen" "$names" | wc -l)"
+      [[ "$dup" -eq 0 ]] ||
+        warn "$dup files of $archive were in an archive unpacked before it, e.g. $(LC_ALL=C comm -12 "$seen" "$names" | head -3 | tr '\n' ' ')"
+      LC_ALL=C sort -u "$seen" "$names" -o "$seen"
+      rm -f "$names"
+    done
+    rm -f "$seen"
+    ;;
+  *)
+    sed -n '2,/^$/p' "$0" >&2
+    exit 2
+    ;;
+esac
