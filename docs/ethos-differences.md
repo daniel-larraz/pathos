@@ -5,11 +5,12 @@ pathos reproduces, because pathos must behave exactly like the reference
 (see [brief.md](brief.md)). The second is where pathos does not behave like
 Ethos.
 
-The reference is Ethos `8d0e4872` (cvc5/ethos main, 2026-11-30). Its
+The reference is Ethos `6a4c7d13` (cvc5/ethos main, 2026-12-03). Its
 checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
 configurable maximum code point), #292 (`define-fun` in reference files),
 #296 and #297 (`eo::concat` and `eo::extract` past `2^32 - 1` characters or
-bits are errors) and #278 (`as` on symbols that are not ambiguous). "Probed"
+bits are errors), #278 (`as` on symbols that are not ambiguous) and #301
+(the datatypes of one `declare-datatypes` must have distinct names). "Probed"
 means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 

@@ -388,6 +388,13 @@ impl Parser<'_> {
             while self.lex.eat_token_choice(Token::Lparen, Token::Rparen)? {
                 let name = self.parse_symbol()?;
                 let arity = self.parse_integer_numeral()? as usize;
+                // The sorts declared in one block must be distinct, as in
+                // SMT-LIB (Ethos #301).
+                if dnames.contains(&name) {
+                    return Err(self.lex.parse_error(format!(
+                        "Datatype {name} is declared more than once in the same declare-datatypes"
+                    )));
+                }
                 dnames.push(name);
                 arities.push(arity);
                 self.lex.eat_token(Token::Rparen)?;

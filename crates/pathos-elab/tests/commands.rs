@@ -466,6 +466,23 @@ fn as_on_a_symbol_that_is_not_ambiguous_needs_a_ground_type() {
     assert_eq!(r.result, Ok(false));
 }
 
+/// The datatypes of one `declare-datatypes` have distinct names (Ethos
+/// #301); the error is at the repeated one's arity, whatever the arities.
+#[test]
+fn declare_datatypes_rejects_a_name_declared_twice() {
+    let r = run("(declare-datatypes ((D 0) (E 0) (D 1)) (((a)) ((b)) ((c))))");
+    assert_eq!(
+        r.result,
+        Err(
+            "Error: t.eo:1.36: Datatype D is declared more than once in the same \
+             declare-datatypes\n"
+                .to_string()
+        )
+    );
+    let r = run("(declare-datatypes ((D 0) (E 0)) (((a)) ((b))))");
+    assert_eq!(r.result, Ok(false));
+}
+
 /// The value of an option is optional.
 #[test]
 fn an_option_without_a_value() {
