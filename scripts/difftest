@@ -3,7 +3,7 @@
 #
 #   scripts/difftest <gate> [difftest.py run options...]
 #
-# Gates (docs/brief.md, "Milestones"):
+# Gates (docs/history/brief.md, "Milestones"):
 #   gate1    the 30 smallest regressions (docs/gates/gate1.txt)
 #   tests    all of Ethos's regressions                      (gate 2)
 #   gate3    the 10 smallest cvc5 proofs (docs/gates/gate3.txt)

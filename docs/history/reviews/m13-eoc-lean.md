@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). A review of a milestone of pathos as a Rust replacement for Ethos, which it no longer aims to be. See the [README](../../../README.md) and [trust.md](../../trust.md) for what pathos is now.
+
 # Review: milestone 13, lean-meta and the end of the eoc port
 
 Reviewed branch `m13` at 0ddbb85 (commits cfc9e66 and 0ddbb85).

@@ -1,7 +1,9 @@
+> **Historical** (moved here 2026-12-03). A handoff of 2026-11-21, during the proofs; what it lists as remaining is done ([proofs.md](../proofs.md), "The top-level theorem"). Paths under `~/Projects/...` are of a local working directory, not of this repository. See the [README](../../README.md) and [trust.md](../trust.md) for what pathos is now.
+
 # Milestone 32: where the work stands
 
 Rewritten on 2026-11-21 for whoever continues (Fable, the week after).
-Start here; [proofs.md](proofs.md), "Generated proofs", "What is trusted"
+Start here; [proofs.md](../proofs.md), "Generated proofs", "What is trusted"
 and "The top-level theorem", has the report. Everything is on pathos `m32`
 and upstream Ethos. pathos pins the Ethos commit in `scripts/generate-cpc`
 (`default_rev`, `mini_default_rev`): Ethos main `bde41a79`, cvc5/ethos#289.

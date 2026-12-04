@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). A review of a milestone of pathos as a Rust replacement for Ethos, which it no longer aims to be. See the [README](../../../README.md) and [trust.md](../../trust.md) for what pathos is now.
+
 # Review: milestone 1 term store
 
 Reviewed 2026-11-13, at `m1-spike` commit `f898b94`, file

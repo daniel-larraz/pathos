@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). The milestone plan of pathos as a Rust replacement for Ethos, which it no longer aims to be; it binds no work now. See the [README](../../README.md) and [trust.md](../trust.md) for what pathos is now.
+
 # pathos: brief
 
 pathos is a reimplementation of the [Ethos](https://github.com/cvc5/ethos)

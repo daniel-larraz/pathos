@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). A review of a milestone of pathos as a Rust replacement for Ethos, which it no longer aims to be. See the [README](../../../README.md) and [trust.md](../../trust.md) for what pathos is now.
+
 # Review: milestone 11, the plugin interface and the first eoc stages
 
 Reviewed commits a7d8aa1 and fa6bc22 on branch `m11`.

@@ -1,4 +1,4 @@
-//! Micro-benchmark of the term store (milestone 1 in docs/brief.md).
+//! Micro-benchmark of the term store (milestone 1 in docs/history/brief.md).
 //!
 //! Interns about 4 million terms shaped like those of a proof: almost all
 //! are binary applications `((f a) b)` of a few hundred function symbols to

@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). A review of a milestone of pathos as a Rust replacement for Ethos, which it no longer aims to be. See the [README](../../../README.md) and [trust.md](../../trust.md) for what pathos is now.
+
 # Review: milestone 12, model-smt and smt-meta
 
 Reviewed branch `m12` at f19d78d (commits 2dbcd9b to f19d78d).

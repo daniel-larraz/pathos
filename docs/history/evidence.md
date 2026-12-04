@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). The case for replacing Ethos, written for the Ethos developers; pathos no longer aims to replace Ethos. Its two sections on keeping up with Ethos and logos are maintained in [maintaining.md](../maintaining.md); the rest is the record of what was measured. See the [README](../../README.md) and [trust.md](../trust.md) for what pathos is now.
+
 # pathos: the evidence for replacing Ethos
 
 **2026-12-03: `pathos-eoc` removed.** pathos no longer aims to replace
@@ -52,14 +54,14 @@ not anything the figures measure.
   is there for it, does.
   What could go wrong there is a wrong product, not a memory error, and
   the `bignum` cases check the products on every platform. The versions are pinned.
-  [dependencies.md](dependencies.md) has the trace, how to rerun it
+  [dependencies.md](../dependencies.md) has the trace, how to rerun it
   (`scripts/unsafe-reach`), why each reachable `unsafe` line is sound, and
   the build options that were considered.
 - **Bad input gives an error, never undefined behaviour.** Where Ethos reads
   past the end of a vector or crashes (the first group of differences
   below), pathos reports an error. Indexing is bounds-checked: the worst a
   mistake in pathos can do is stop the program with a message (a "panic").
-  [panics.md](panics.md) goes through all 366 places that could panic and
+  [panics.md](../panics.md) goes through all 366 places that could panic and
   says why input does not reach each; the ones a signature or proof did
   reach were found by that review and fixed. A section of its own does the
   same for the 67 places of `pathos`, the checker for CPC, at a later
@@ -182,7 +184,7 @@ each, and runs there:
   above 127, how files are named, found and printed, and the depth of the
   three recursions;
 - `scripts/unsafe-reach`, for the per-platform tables of
-  [dependencies.md](dependencies.md).
+  [dependencies.md](../dependencies.md).
 
 Results of CI run 43637950215 (commit `69f7ece`, 2026-11-14); every step
 of every job passed:
@@ -205,7 +207,7 @@ writes text with CR LF and Ctrl-Z handling, resolves file names through
 the file system and prints them in full, and takes the null device for a
 terminal; on Linux arm64 the byte `0xFF` is an ordinary character. pathos
 does on each platform what Ethos does there
-([ethos-differences.md](ethos-differences.md), "By platform"). What it
+([ethos-differences.md](../ethos-differences.md), "By platform"). What it
 cannot match is a crash: on Windows Ethos ends on an uncaught C++
 exception when a file does not exist, and pathos reports `Couldn't open
 file`; the harness accepts those four cases by name.
@@ -335,7 +337,7 @@ night's report; `--pin <rev>` takes another revision as the pin.
 ## Where pathos differs from Ethos
 
 The full list, with the Ethos source location of each item, is
-[ethos-differences.md](ethos-differences.md). It also lists 16 behaviours
+[ethos-differences.md](../ethos-differences.md). It also lists 16 behaviours
 of Ethos that look like bugs and that pathos reproduces on purpose (for
 example, the character after a one-letter keyword is lost). Those that
 contradict the user manual or change what is accepted or printed, and the
@@ -401,7 +403,7 @@ is in the corpus; the fuzzing runs found most of them.
    on purpose can hold a rule that proves anything, exactly as an edited
    signature file can. (It cannot make the checker panic: the reader
    rejects a state that no signature gives where the checker would rely on
-   it; [panics.md](panics.md), "Open".) Should a snapshot be trusted like
+   it; [panics.md](../panics.md), "Open".) Should a snapshot be trusted like
    the signature it was made from, or does it need more than a checksum,
    such as a signature of its own?
 2. **Should the evaluation hooks stay?** Ethos's plugin interface lets a

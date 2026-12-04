@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). A review of a milestone of pathos as a Rust replacement for Ethos, which it no longer aims to be. See the [README](../../../README.md) and [trust.md](../../trust.md) for what pathos is now.
+
 # Review: milestone 15, every platform Ethos supports
 
 Reviewed branch `m15` at 77e289a (commits d23c2b1 to 77e289a, with the

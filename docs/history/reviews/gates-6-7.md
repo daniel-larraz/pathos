@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). A review of a milestone of pathos as a Rust replacement for Ethos, which it no longer aims to be. See the [README](../../../README.md) and [trust.md](../../trust.md) for what pathos is now.
+
 # Gates 6 and 7: large proofs and options
 
 Run 2026-11-13 on `main`, with harness `daniel-larraz/ethos` `5c93fa35`, by a

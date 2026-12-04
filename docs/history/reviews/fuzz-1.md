@@ -1,3 +1,5 @@
+> **Historical** (moved here 2026-12-03). A review of a milestone of pathos as a Rust replacement for Ethos, which it no longer aims to be. See the [README](../../../README.md) and [trust.md](../../trust.md) for what pathos is now.
+
 # Fuzzing, first run: findings for milestone 8
 
 Run 2026-11-14 by a separate Claude session (Opus 5.5), with the harness's new

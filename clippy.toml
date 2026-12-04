@@ -1,5 +1,5 @@
 # pathos holds input bytes as the chars with the same numbers (Latin-1; see
-# crates/pathos-syntax/src/latin1.rs and docs/reviews/m1-term-store.md).
+# crates/pathos-syntax/src/latin1.rs and docs/history/reviews/m1-term-store.md).
 # Ethos works on bytes, so the methods below, which follow Unicode, would
 # treat bytes 0x80 to 0xFF differently from Ethos. Use the is_ascii_* and
 # *_matches forms. If one of these is really needed, allow it at that line

@@ -1,6 +1,6 @@
 //! End-to-end checks of small inputs. The expected messages and warnings are
 //! what the reference Ethos binary prints for the same input in a file named
-//! `t.eo` (see docs/brief.md, "The reference"), without the final newline
+//! `t.eo` (see docs/history/brief.md, "The reference"), without the final newline
 //! that the binary adds.
 
 use std::cell::RefCell;
@@ -200,7 +200,7 @@ fn deep_terms_do_not_overflow_the_stack() {
     assert!(err.ends_with("      Type: Int\n  Expected: Bool\n\n"));
 }
 
-// The tests below come from the first fuzzing run (docs/reviews/fuzz-1.md).
+// The tests below come from the first fuzzing run (docs/history/reviews/fuzz-1.md).
 
 #[test]
 fn eo_var_takes_two_arguments() {
