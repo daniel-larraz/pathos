@@ -433,6 +433,7 @@ jobs:
 
       # On a rerun, what this batch built before.
       - name: Download this batch's earlier build
+        if: ${{ github.run_attempt != '1' }}
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
