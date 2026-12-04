@@ -40,7 +40,7 @@ since, and would bumping the pin take more than bumping it? It
    and runs `cargo check` on it;
 4. compares, between the two revisions, the text of the logos declarations
    that pathos's end-to-end theorem is stated with: every declaration of
-   the files below that proofs/PathosProofs/Top*.lean or the Masks name
+   the files below that proofs/PathosProofs/Top.lean and TopCore.lean name
    (correct___eo_is_refutation, eo_satisfiability, the three hypotheses,
    the checker, ...). For a theorem, its statement; for the others, the
    whole declaration;
@@ -78,10 +78,7 @@ LEAN_ROOTS = ("Cpc/", "CpcMini/")
 DECL_FILES = ("Spec.lean", "TranslationChecks.lean", "Logos.lean",
               "SmtTranslate.lean", "SmtModel.lean", "Proofs/Checker.lean")
 PATHOS_THEOREM_FILES = ("proofs/PathosProofs/Top.lean",
-                        "proofs/PathosProofs/TopCore.lean",
-                        "proofs/PathosProofs/TopArgs.lean",
-                        "proofs/PathosProofs/Masks.lean",
-                        "proofs-cpc/PathosProofsCpc/Masks.lean")
+                        "proofs/PathosProofs/TopCore.lean")
 
 
 def fail(msg):
@@ -517,7 +514,7 @@ def main():
         out.append("### The declarations the end-to-end theorem is stated with")
         out.append("")
         names = sorted({r[2] for r in rows})
-        out.append(f"{len(rows)} declarations of logos named by proofs/PathosProofs/Top*.lean and the Masks"
+        out.append(f"{len(rows)} declarations of logos named by proofs/PathosProofs/Top.lean and TopCore.lean"
                    f" ({len(names)} names, in Cpc/ and CpcMini/; a theorem by its statement): "
                    + (f"**{len(moved)} changed**." if moved else "none changed."))
         out.append("")
@@ -536,7 +533,7 @@ def main():
         # step 5
         if errors:
             out.append(f"**Red: a re-pin to `{short(main_c)}` needs more than a bump** ("
-                       + "; ".join(errors) + "). See \"Keeping up with logos\" in docs/evidence.md.")
+                       + "; ".join(errors) + "). See \"Keeping up with logos\" in docs/maintaining.md.")
             verdict = 1
         else:
             notices.append(f"logos {a.main} ({short(main_c)}) is {ahead} commit(s) ahead of the pin; "

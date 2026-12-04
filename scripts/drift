@@ -201,7 +201,7 @@ bad=0
     echo "Nothing differs."
   else
     echo "Something differs: Ethos at this commit does something pathos does not" \
-      "follow. See \"Keeping up with Ethos\" in docs/evidence.md for what to do."
+      "follow. See \"Keeping up with Ethos\" in docs/maintaining.md for what to do."
     for step in "${steps[@]}"; do
       name="${step%%|*}"
       [[ "$(status_of "$name")" == agree || ! -f "$reports/$name.log" ]] && continue

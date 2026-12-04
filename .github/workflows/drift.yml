@@ -8,7 +8,7 @@
 # red when something differs, which means: Ethos has changed in a way
 # pathos does not follow yet. The summary names the Ethos commit and lists
 # what differs; the JSON reports are artifacts. What to do then is in
-# docs/evidence.md, "Keeping up with Ethos".
+# docs/maintaining.md, "Keeping up with Ethos".
 #
 # `logos` (a few minutes, no Lean) says, with scripts/logos-drift, whether
 # cvc5/logos's main has moved from LOGOS_REV (difftest.env) and what that
@@ -20,7 +20,7 @@
 # stated with changed. It is red when a re-pin would need more than a bump
 # (the checker differs or does not build, logos moved to another Ethos, a
 # declaration changed), and green, with a notice, when only proofs and
-# other files moved. See docs/evidence.md, "Keeping up with logos".
+# other files moved. See docs/maintaining.md, "Keeping up with logos".
 #
 # On demand, `ethos_rev` and `logos_rev` compare with other revisions,
 # `logos_pin` takes another logos revision as the pin (e.g. an older one,
