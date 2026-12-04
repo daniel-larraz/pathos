@@ -1981,7 +1981,7 @@ class Generator:
         return "".join(o)
 
     def print_cache_sem(self, why):
-        c = ["module\npublic import $CHECKER$\npublic import $CALC$.Logos\n"
+        c = ["module\npublic import $CHECKER$.Runtime\npublic import $CALC$.Logos\n"
              "public import $CALC$.SmtTranslate\npublic import $CALC$.SmtModel\n"
              "public import $CMD_TRANSLATION$\npublic import PathosProofs.Store.Rep\n\n"
              "/-!\n# What the cache of program results holds\n\n"
@@ -2060,7 +2060,7 @@ GENERATED_LINTERS = ("set_option linter.unusedSimpArgs false\n"
 
 EMBED_HEADER = """module
 
-public import $CHECKER$
+public import $CHECKER$.Runtime
 public import PathosProofs.Store.Tree
 public import $EO_CALC$.Logos
 import all $EO_CALC$.Logos
@@ -2105,7 +2105,7 @@ end pathos_compiled_checker.Embed
 """
 CTORS_HEADER = """module
 
-public import $CHECKER$
+public import $CHECKER$.Runtime
 public import $CALC$.Logos
 import all $CALC$.Logos
 public import PathosProofs.Runtime.Node

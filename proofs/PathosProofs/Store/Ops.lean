@@ -1,5 +1,5 @@
 module
-public import MiniChecker
+public import MiniChecker.Runtime
 public import PathosProofs.Util
 public import CpcMini.Logos
 public import PathosProofs.Store.Intern

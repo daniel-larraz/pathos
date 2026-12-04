@@ -1,6 +1,6 @@
 module
 
-public import CpcChecker
+public import CpcChecker.Runtime
 public import PathosProofs.Store.Tree
 public import Cpc.Logos
 import all Cpc.Logos

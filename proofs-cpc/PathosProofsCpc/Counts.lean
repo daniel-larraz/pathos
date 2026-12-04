@@ -1,5 +1,5 @@
 module
-public import CpcChecker
+public import CpcChecker.Runtime
 public import PathosProofs.Store.Table
 
 /-!

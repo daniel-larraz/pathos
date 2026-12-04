@@ -1,5 +1,5 @@
 module
-public import MiniChecker
+public import MiniChecker.Runtime
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.Data.Int.Bitwise
 

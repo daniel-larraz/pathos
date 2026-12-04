@@ -1,3 +1,3 @@
 module
-public import MiniChecker
+public import MiniChecker.Runtime
 public import CpcMini.Proofs.Checker

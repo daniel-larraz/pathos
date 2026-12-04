@@ -1,5 +1,5 @@
 module
-public import MiniChecker
+public import MiniChecker.Runtime
 public import CpcMini.Logos
 public import CpcMini.SmtTranslate
 public import CpcMini.SmtModel

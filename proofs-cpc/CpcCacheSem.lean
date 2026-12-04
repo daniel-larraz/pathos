@@ -1,5 +1,5 @@
 module
-public import CpcChecker
+public import CpcChecker.Runtime
 public import Cpc.Logos
 public import Cpc.SmtTranslate
 public import Cpc.SmtModel

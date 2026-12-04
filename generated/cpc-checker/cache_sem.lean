@@ -1,5 +1,5 @@
 module
-public import $CHECKER$
+public import $CHECKER$.Runtime
 public import $CALC$.Logos
 public import $CALC$.SmtTranslate
 public import $CALC$.SmtModel

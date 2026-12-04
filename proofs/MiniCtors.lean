@@ -1,6 +1,6 @@
 module
 
-public import MiniChecker
+public import MiniChecker.Runtime
 public import CpcMini.Logos
 import all CpcMini.Logos
 public import PathosProofs.Runtime.Node

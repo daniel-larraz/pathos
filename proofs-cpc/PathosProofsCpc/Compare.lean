@@ -1,5 +1,5 @@
 module
-public import CpcChecker
+public import CpcChecker.Runtime
 public import Cpc.Logos
 import all Cpc.Logos
 public import PathosProofs.Runtime.Builtins
