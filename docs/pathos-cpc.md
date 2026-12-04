@@ -137,8 +137,8 @@ adapter lets the interpreter compute it.
 
 ## Where the front end of `pathos` differs from `pathos-eo`'s
 
-`pathos` reads with `Options::cpc_checker()`: Ethos's defaults, and one
-option that is not Ethos's and that `pathos-eo` never sets
+`pathos` reads with `Options::cpc_checker()`: Ethos's defaults, and two
+options that are not Ethos's and that `pathos-eo` never sets
 ([daniel-larraz/pathos#1](https://github.com/daniel-larraz/pathos/issues/1)).
 
 - **`keep_all_chars`: every character of a string literal, and of a bound
@@ -155,16 +155,60 @@ option that is not Ethos's and that `pathos-eo` never sets
   decoded as before. A bound variable's name is the symbol as written,
   decoded as UTF-8, without escapes, as logos has it; Ethos reads it as a
   string literal.
-- **Not yet: capture.** Bound variables are `(eo::var "x" T)`, one for
-  each name and type, and `let` and `define` substitute without renaming,
-  so in `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` the
-  inner binder captures the outer `x` that `y` stands for, and the term is
-  `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Ethos and logos read it
-  the same way, and so does `pathos` for now: it accepts a refutation of the
-  two being equal, a proof of a false statement. This is a known issue
-  (issue #1), being fixed separately.
+- **`refuse_capture`: a `let` value or a macro argument that a binder
+  would capture is refused**, with a parse error, as logos does since
+  [cvc5/logos#552](https://github.com/cvc5/logos/pull/552). Bound
+  variables are `(eo::var "x" T)`, one for each name and type, and `let`
+  and a `define` with parameters substitute without renaming, so in
+  `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` the inner
+  binder would capture the outer `x` that `y` stands for, and the term
+  would be `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Ethos reads it
+  so, and so did `pathos` and logos before: they accepted a refutation of
+  the two being equal, a proof of a false statement. SMT-LIB renames the
+  inner variable; a checker cannot, since a step's conclusion has to match
+  the assumptions as written, so `pathos` refuses the input instead:
 
-`pathos-eo` keeps Ethos's reading of literals and names (see
+  ```
+  Error: t.cpc:1.74: Cannot substitute y here: it stands for a term mentioning the bound variable x, which a binder between its definition and this use rebinds, so x would be captured
+  ```
+
+  on standard error, with exit status 1 and no verdict, as for any other
+  proof the front end cannot read. The tracking is lexical, as logos's
+  (`crates/pathos-elab/src/capture.rs`). Each name a binder binds carries
+  its variable, and each `let` name the bound variables its value mentions
+  (those bound inside the value do not count), with the number of binders
+  around the `let`; a use of the name under a newer binder that rebinds one
+  of those variables is refused. A macro's body is a term by the time it is
+  applied, so the binders around each parameter's occurrences are found on
+  that term, once per macro, and an argument of a direct application that
+  mentions a variable one of them rebinds is refused (`Cannot apply f here:
+  its argument 1 mentions the bound variable x, ...`); the signature's
+  macros are checked as the proof's are. Each limit errs on the side of
+  refusing:
+
+  - variables are compared by name, so an inner binder of the same name
+    and another type is refused too;
+  - a macro reached otherwise than by its name, as in `((as f Bool) a)`,
+    is taken to have arguments that mention every variable in scope, and
+    a binder of a macro's body whose variable list is a parameter is taken
+    to capture any variable;
+  - where overloading may pick a shadowed binding of a name (the head of
+    an application, or the symbol of an `as`), every binding counts.
+
+  Nothing else changes: a value used only outside the inner binder, a
+  value that mentions no bound variable, or a `let` never used under the
+  inner binder is read exactly as before. A variable list given as a term,
+  `(forall (@list v) F)` (with `v` a `let` name for `(@var "x" Int)`, or
+  the `@var` itself), binds no name, as in logos, whose parser too binds
+  names only for a sorted variable list: the variables in it are the terms
+  written there, as cvc5 means them. The difference from cvc5's own parser
+  (which, by default, renames a binder whose variable occurs in an
+  enclosing `let` value, whether or not the `let` name is used beneath it,
+  and warns) is as in logos's `docs/smt-lib-conformance.md`. The witnesses
+  are in `crates/pathos/tests/witnesses` (`capture-*`), and the cases in
+  `crates/pathos-elab/tests/capture.rs`.
+
+`pathos-eo` keeps Ethos's reading of literals and names, and its capture (see
 [ethos-differences.md](ethos-differences.md), "Ethos behaviour that pathos
 reproduces").
 
@@ -184,6 +228,7 @@ logos keeps with their bars (`|x|`) are plain names here.
 | A symbol the proof declares under the name of a CPC operator | Chosen by type | Chosen by Ethos's overloading |
 | A control character other than whitespace in a quoted symbol, or a byte from 128 up in a symbol that is not quoted | Read | Error, from Ethos's lexer |
 | `(declare-const F (-> Type Type))` applied, `(F U)` | An application of a constant: no SMT-LIB translation, `incomplete` | A sort, as for `(declare-sort F 1)`: the front end does not tell the two apart |
+| A macro whose body binds `x` with a variable list given as a term, `(forall (@list (@var "x" Int)) ...)`, applied to an argument that mentions a bound `x` | Read: the argument is captured (logos binds names only for a sorted variable list) | Refused: the binders of a macro's body are found on its term, whatever syntax made them |
 
 ## What depends on the stage
 
