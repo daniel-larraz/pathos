@@ -31,6 +31,7 @@ program proofs, translates them to Lean again, and says what changed.
 
 The pins it moves (scripts/proofs-build checks that they agree):
 
+    difftest.env               LOGOS_REV (its only line written)
     proofs/pins.env            LOGOS_PROOFS_REV
     proofs/lakefile.toml, proofs-cpc/lakefile.toml        LogosVerification's rev
     proofs/lake-manifest.json, proofs-cpc/lake-manifest.json   its rev and inputRev
@@ -39,12 +40,11 @@ The pins it moves (scripts/proofs-build checks that they agree):
     generated/cpc-checker/GENERATED.md, generated/cpcmini-checker/GENERATED.md
                                (written by scripts/generate-cpc and generate-mini)
 
-Never moved (Daniel, 2026-12-05): nothing in difftest.env, which is the
-user's to change (so not its LOGOS_REV either, nor REFERENCE_REV,
-HARNESS_COMMIT or any EOC_* pin: the summary names LOGOS_REV as a pin to
-move by hand), and not Lean, Mathlib or Aeneas (proofs/pins.env but for
-LOGOS_PROOFS_REV, the lean-toolchain files). `run` fails if any of these
-changed. If logos at the new revision builds with another Lean, Mathlib or
+Never moved (Daniel, 2026-12-05): anything in difftest.env but LOGOS_REV,
+which is the user's to change (REFERENCE_REV, HARNESS_COMMIT, LOGOS_REPO,
+every other line), and not Lean, Mathlib or Aeneas (proofs/pins.env but for
+LOGOS_PROOFS_REV, the lean-toolchain files). `run` fails (`untouchable`)
+if any of these changed. If logos at the new revision builds with another Lean, Mathlib or
 Aeneas (its verification/lean-toolchain and lake-manifest.json), the re-pin
 is not mechanical and this stops, red, with that reason.
 
@@ -192,11 +192,12 @@ SCRIPT_VARS = {"default_rev": "ethos", "mini_default_rev": "ethos", "mini_logos_
 NOTE_RE = r"^\| {who} \(.*\| `([0-9a-f]{{40}})` \|$"
 
 
-# A pin this script never writes: difftest.env is the user's to change
-# (Daniel, 2026-12-05). The summary names it when it is not the logos pin.
-MANUAL_PINS = {"difftest.env LOGOS_REV": ("difftest.env", "LOGOS_REV", "logos")}
-# Nor these, which a re-pin must not need: Lean, Mathlib, Aeneas, Charon.
-UNTOUCHABLE = ["difftest.env", "proofs/lean-toolchain", "proofs-cpc/lean-toolchain"]
+# What a re-pin must not change (Daniel, 2026-12-05): difftest.env but for
+# its LOGOS_REV line (the user's to change: REFERENCE_REV, HARNESS_COMMIT,
+# LOGOS_REPO, every other line, byte for byte), and Lean, Mathlib, Aeneas
+# and Charon.
+UNTOUCHABLE = ["proofs/lean-toolchain", "proofs-cpc/lean-toolchain"]
+LOGOS_REV_RE = r"^LOGOS_REV=\S*$"
 FIXED_PINS = ("LEAN_VERSION", "MATHLIB_REV", "AENEAS_REPO", "AENEAS_REV", "CHARON_REV", "LOGOS_PROOFS_REPO")
 
 
@@ -204,6 +205,7 @@ def read_pins(read=tree_reader):
     """Every place this script writes a pin: {place: (kind, value)}, read
     with `read` (the tree, or a revision: rev_reader)."""
     pins = {}
+    pins["difftest.env LOGOS_REV"] = ("logos", env_of(read("difftest.env") or "").get("LOGOS_REV"))
     pins["proofs/pins.env LOGOS_PROOFS_REV"] = ("logos", env_of(read("proofs/pins.env") or "").get("LOGOS_PROOFS_REV"))
     for proj in ("proofs", "proofs-cpc"):
         m = re.search(LAKE_RE, read(f"{proj}/lakefile.toml") or "")
@@ -227,13 +229,13 @@ def read_pins(read=tree_reader):
     return pins
 
 
-def read_manual_pins(read=tree_reader):
-    return {place: (kind, env_of(read(f) or "").get(var)) for place, (f, var, kind) in MANUAL_PINS.items()}
-
-
 def untouchable_state(read=tree_reader):
     """What a re-pin must leave as it is (UNTOUCHABLE, FIXED_PINS)."""
     state = {f: read(f) for f in UNTOUCHABLE}
+    # every line of difftest.env but LOGOS_REV's, as it is
+    env = read("difftest.env")
+    state["difftest.env (but LOGOS_REV)"] = None if env is None else \
+        re.sub(LOGOS_REV_RE, "LOGOS_REV=", env, count=1, flags=re.M)
     env = env_of(read("proofs/pins.env") or "")
     state.update({f"proofs/pins.env {k}": env.get(k) for k in FIXED_PINS})
     return state
@@ -319,8 +321,8 @@ def sub_once(path, pattern, repl, flags=0):
 
 
 def move_pins(logos, ethos):
-    """Writes every pin but the notes (which the generators write) and the
-    manual ones (MANUAL_PINS)."""
+    """Writes every pin but the notes (which the generators write)."""
+    sub_once("difftest.env", LOGOS_REV_RE, f"LOGOS_REV={logos}", re.M)
     sub_once("proofs/pins.env", r"^LOGOS_PROOFS_REV=\S*$", f"LOGOS_PROOFS_REV={logos}", re.M)
     for proj in ("proofs", "proofs-cpc"):
         sub_once(f"{proj}/lakefile.toml", LAKE_RE, lambda m: m.group(1) + logos + m.group(3))
@@ -445,7 +447,6 @@ def plan(a):
                         f"{short(ethos_old)} is not a descendant of it")
     want = {"logos": logos_new, "ethos": ethos_new}
     stale = sorted(place for place, (kind, v) in pins.items() if v != want[kind])
-    manual = sorted(place for place, (kind, v) in read_manual_pins().items() if v != want[kind])
     return {
         "logos": {"repo": logos_repo, "old": pins["proofs/pins.env LOGOS_PROOFS_REV"][1], "new": logos_new,
                   "ref": a.logos_rev},
@@ -453,9 +454,6 @@ def plan(a):
                   "logos_pins": pinned_by_logos, "applied": applied, "why": note},
         "lean_problems": lean_pins_problems(lc, logos_new),
         "stale_pins": stale,
-        # pins this script does not write that are not at the target
-        # (difftest.env's LOGOS_REV): for a person to move
-        "manual_pins_stale": manual,
         "up_to_date": not stale,
         "logos_clone": str(lc),
     }
@@ -502,16 +500,10 @@ def stamp_ok(calc):
 
 
 def moved_pins(before):
-    """The pins that differ between revision `before` and the tree, and the
-    manual ones that are not at the tree's logos pin: {place: (old, new)}."""
+    """The pins that differ between revision `before` and the tree:
+    {place: (old, new)}."""
     old, new = read_pins(rev_reader(before)), read_pins()
-    moved = {place: (old[place][1], new[place][1]) for place in new if old.get(place, (0, None))[1] != new[place][1]}
-    want = {"logos": new["proofs/pins.env LOGOS_PROOFS_REV"][1],
-            "ethos": new["scripts/generate-cpc default_rev"][1]}
-    for place, (kind, v) in read_manual_pins().items():
-        if v != want[kind]:
-            moved[place] = (v, want[kind])
-    return moved
+    return {place: (old[place][1], new[place][1]) for place in new if old.get(place, (0, None))[1] != new[place][1]}
 
 
 def report(before, logos_clone=None):
@@ -573,9 +565,7 @@ def report(before, logos_clone=None):
         if upstream is None and removed:
             out["problems"].append(f"{name}: could not read logos {short(logos_new)} to check the removed programs")
     moved = moved_pins(before)
-    manual = {p: v for p, v in moved.items() if p in MANUAL_PINS}
-    out["pins_moved"] = {p: {"old": o, "new": n} for p, (o, n) in moved.items() if p not in MANUAL_PINS}
-    out["manual_pins"] = {p: {"now": o, "want": n} for p, (o, n) in manual.items()}
+    out["pins_moved"] = {p: {"old": o, "new": n} for p, (o, n) in moved.items()}
     out["pin_comments"] = pin_comments(moved)
     # what differs from `before`, committed or not
     changed = git(ROOT, "diff", "--name-only", before, "--", ".").splitlines()
@@ -663,18 +653,14 @@ def markdown(summary):
 
 
 def before_merging(r):
-    """What a person must do before merging: the manual pins, and the
-    comments beside the pins that moved (Daniel, 2026-12-05)."""
+    """What a person must do before merging: the comments beside the pins
+    that moved (Daniel, 2026-12-05)."""
     o = []
-    manual, comments = r.get("manual_pins") or {}, r.get("pin_comments") or []
-    if not manual and not comments:
+    comments = r.get("pin_comments") or []
+    if not comments:
         return o
-    o.append("**Before merging**, by hand (the dry run does not write these):")
+    o.append("**Before merging**, by hand (the dry run does not rewrite comments):")
     o.append("")
-    for place, v in sorted(manual.items()):
-        f, var, _ = MANUAL_PINS[place]
-        o.append(f"- [ ] `{f}`: `{var}={v['want']}` (now `{short(v['now'])}`; difftest.env is not written by "
-                 "scripts/repin)")
     if comments:
         o.append(f"- [ ] the comments beside the pins that moved ({len(comments)} lines; they still describe "
                  "the old revisions where they name them):")

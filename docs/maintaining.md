@@ -143,8 +143,7 @@ time; the checker has 1,134 programs at `0fddfb6b`.
 ### Re-pinning
 
 When the job is red, re-pin on a branch of its own (`scripts/repin` does
-steps 1 to 4 but for `difftest.env` (`LOGOS_REV`, `REFERENCE_REV`) and the
-hand-written proofs; the re-pin dry run below tries them every night):
+steps 1 to 4 but for `REFERENCE_REV` and the hand-written proofs; the re-pin dry run below tries them every night):
 
 1. If logos moved to another Ethos, move `scripts/generate-cpc`'s Ethos
    first (and `REFERENCE_REV`, as the previous section says, if the
@@ -197,9 +196,9 @@ scripts/repin plan                         # what would move; changes nothing
 scripts/repin comments --before main       # the comments beside the pins that moved
 ```
 
-It moves the pins that `scripts/proofs-build` checks (`LOGOS_PROOFS_REV`,
-both lakefiles and manifests) and `scripts/generate-cpc`'s Ethos and
-CpcMini logos, regenerates both checkers with their program proofs
+It moves `LOGOS_REV`, the pins that `scripts/proofs-build` checks
+(`LOGOS_PROOFS_REV`, both lakefiles and manifests) and
+`scripts/generate-cpc`'s Ethos and CpcMini logos, regenerates both checkers with their program proofs
 (`scripts/generate-cpc`, `generate-mini`), translates each crate that
 changed with the Charon and Aeneas that `scripts/aeneas-setup` installed in
 DIR (`scripts/proofs-build [--cpc] --translate DIR --write`), and prints a
@@ -209,16 +208,17 @@ Daniel on 2026-12-05:
 - **The generator's Ethos** is the one logos pins (`ETHOS_VERSION` in its
   `install/get-eo-compiler.sh`), unless pathos's current one descends from
   it, which then stays; the summary says which of the two applied.
-- **It never moves** anything in `difftest.env` (so not `LOGOS_REV`, nor
-  `REFERENCE_REV` or `HARNESS_COMMIT`: `difftest.env` is the user's to
-  change), nor Lean, Mathlib or Aeneas, and it fails if any of them
+- **In `difftest.env` it moves only `LOGOS_REV`**, with the other logos
+  pins; every other line (`REFERENCE_REV`, `HARNESS_COMMIT`, `LOGOS_REPO`,
+  ...) is the user's to change and must stay byte for byte as it is. It
+  never moves Lean, Mathlib or Aeneas either, and it fails if any of these
   changed. If logos at the new revision builds with another Lean, Mathlib
   or Aeneas, the re-pin is red with that reason: it is not mechanical.
 - **What a person must still do** is listed under "Before merging" in the
-  summary and in the pull request: `LOGOS_REV` in `difftest.env`, and
-  every comment beside a pin that moved (as `file:line` and its text:
-  the comment block above the pin, and any other comment of those files
-  that names an old revision), which still describes the old revisions.
+  summary and in the pull request: every comment beside a pin that moved
+  (as `file:line` and its text: the comment block above the pin, and any
+  other comment of those files that names an old revision), which still
+  describes the old revisions.
 - **A removed program** counts as removed upstream when logos no longer
   declares it, or declares it as a `define` (as cvc5/logos#540 did with
   `$poly_mul_mon`); the summary lists the two apart. One that logos still
