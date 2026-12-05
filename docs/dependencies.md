@@ -115,7 +115,13 @@ Three kinds of evidence, each rerunnable.
    until 2026-12-03; for `pathos`, see above),
    disassembles them,
    and maps every instruction to its source lines, including the lines of
-   the functions inlined there (`addr2line -i`). The linker drops every
+   the functions inlined there: the lines `addr2line -i` gives. On Linux
+   and macOS it reads them from the DWARF (the rows of the line tables
+   that cover an instruction, and the call sites of the inlined functions
+   whose ranges hold one), which finds the same lines as running
+   `addr2line -i` on every instruction, much faster; on Windows it runs
+   `addr2line -i`. `UNSAFE_REACH_CHECK=1` runs both ways and compares
+   them. The linker drops every
    function nothing refers to. So a source line of a dependency that has no
    instruction in a binary cannot run, whatever the input. This is where
    "no code in the binaries" in the table comes from, and the counts of

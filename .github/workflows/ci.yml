@@ -19,7 +19,7 @@
 #                  linked statically where Ethos's are (not on macOS) and
 #                  uploaded (pathos-eo and pathos, scripts/package) on
 #                  pushes to main and on runs on demand. scripts/unsafe-reach
-#                  (about ten minutes a platform) runs only when what it measures
+#                  (a few minutes a platform) runs only when what it measures
 #                  may have changed: Cargo.lock, a Cargo.toml, the source of
 #                  the crates or of the generated CPC checker, the script
 #                  or this file; and every week, for a new stable Rust, and on
@@ -460,16 +460,20 @@ jobs:
           echo "run=$run" >> "$GITHUB_OUTPUT"
           echo "scripts/unsafe-reach: $run ($EVENT)"
 
-      # LLVM's addr2line on Linux: binutils 2.38's, on these runners, is far
-      # slower on pathos's debug information. scripts/unsafe-reach finds a
-      # versioned one (llvm-addr2line-<n>) by itself.
-      - name: Find LLVM's addr2line (Linux)
+      # LLVM's llvm-dwarfdump on Linux, which scripts/unsafe-reach reads the
+      # DWARF with, and its addr2line, for the other method: binutils
+      # 2.38's, on these runners, is far slower on pathos's debug
+      # information. The script finds versioned ones (llvm-dwarfdump-<n>)
+      # by itself.
+      - name: Find LLVM's llvm-dwarfdump and addr2line (Linux)
         if: ${{ !cancelled() && runner.os == 'Linux' && steps.reach.outputs.run == 'true' }}
         run: |
-          if ! ls /usr/bin/llvm-addr2line* /usr/lib/llvm-*/bin/llvm-addr2line > /dev/null 2>&1; then
+          if ! ls /usr/bin/llvm-dwarfdump* /usr/lib/llvm-*/bin/llvm-dwarfdump > /dev/null 2>&1 ||
+             ! ls /usr/bin/llvm-addr2line* /usr/lib/llvm-*/bin/llvm-addr2line > /dev/null 2>&1; then
             sudo apt-get update -q && sudo apt-get install -y llvm
           fi
-          ls /usr/bin/llvm-addr2line* /usr/lib/llvm-*/bin/llvm-addr2line 2>/dev/null || true
+          ls /usr/bin/llvm-dwarfdump* /usr/lib/llvm-*/bin/llvm-dwarfdump \
+            /usr/bin/llvm-addr2line* /usr/lib/llvm-*/bin/llvm-addr2line 2>/dev/null || true
 
       # LLVM's tools where binutils cannot read the binaries: Homebrew's on
       # macOS, and on Windows those of MSYS2 or of the runner's LLVM.
@@ -477,11 +481,12 @@ jobs:
         if: ${{ !cancelled() && runner.os == 'macOS' && steps.reach.outputs.run == 'true' }}
         run: |
           dir="$(ls -d /opt/homebrew/opt/llvm*/bin /usr/local/opt/llvm*/bin 2>/dev/null | sort | tail -1 || true)"
-          if [[ -z "$dir" || ! -x "$dir/llvm-addr2line" ]]; then
+          if [[ -z "$dir" || ! -x "$dir/llvm-addr2line" || ! -x "$dir/llvm-dwarfdump" ]]; then
             brew install llvm
             dir="$(brew --prefix llvm)/bin"
           fi
           echo "OBJDUMP=$dir/llvm-objdump" >> $GITHUB_ENV
+          echo "DWARFDUMP=$dir/llvm-dwarfdump" >> $GITHUB_ENV
           echo "ADDR2LINE=$dir/llvm-addr2line" >> $GITHUB_ENV
 
       - name: Find a disassembler (Windows)
