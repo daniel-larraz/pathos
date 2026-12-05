@@ -11,7 +11,8 @@ first is behaviour of Ethos that looks like a bug and that pathos
 reproduces, so as to stay comparable with the reference. The second is
 where pathos does not behave like Ethos.
 
-The reference is Ethos `10a4a049` (cvc5/ethos main, 2026-12-04). Its
+The reference is Ethos `97ce8fce` (cvc5/ethos main, 2026-12-04; #311, a
+trace line, after `10a4a049`). Its
 checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
 configurable maximum code point), #292 (`define-fun` in reference files),
 #296 and #297 (`eo::concat` and `eo::extract` past `2^32 - 1` characters or
