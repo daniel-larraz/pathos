@@ -1,0 +1,683 @@
+# The re-pin dry run: tries the re-pin to logos main, and the Ethos that
+# logos pins, on a throwaway branch, runs CI and Proofs on it, and opens a
+# pull request to main only when everything is green. It moves nothing on
+# main by itself: the pull request is for a person to finish and merge.
+#
+# One attempt goes through several runs of this workflow, as no job may
+# wait for Proofs:
+#
+#   1. start (the nightly schedule, or on demand): `plan` resolves logos
+#      main and its Ethos (scripts/repin plan). If they are the pins, or
+#      the attempt for them is in flight or judged, nothing happens. If
+#      logos moved and its CI has not published the build of its proofs
+#      for the new revision yet (the pre-release build-<rev> of cvc5/logos,
+#      which Proofs fetches: scripts/logos-proofs-fetch), it waits: nothing
+#      happens, and the next night tries again (on demand, input
+#      without_release: build starts all the same, and Proofs builds
+#      logos's proofs itself). Otherwise `repin` runs scripts/repin (the
+#      pins, both checkers and their program proofs regenerated, translated
+#      with Charon and Aeneas, whose build is cached), commits the result
+#      on top of the commit this run is on, force-pushes it to
+#      repin/dry-run, sets the commit status `repin-dry-run` to pending and
+#      dispatches CI and Proofs on that branch, Proofs not fresh (logos's
+#      proofs fetched, pathos's restored from main's cache and rebuilt
+#      where they changed). GitHub starts no workflow for a push made with
+#      the run's token, but it does for a dispatch. A re-pin whose step
+#      fails (generation, translation, logos on another Lean, Mathlib or
+#      Aeneas, a pin it must not move) is red at once: the commit is pushed
+#      all the same, for a look, with the status failure, and nothing is
+#      dispatched. One that only breaks the rule for programs still goes
+#      through CI and Proofs, so that the red verdict also names the proofs
+#      that break.
+#   2. wait (every two hours): `plan` finds the attempt's CI and Proofs
+#      runs (by the commit) and says how far they are. These runs never
+#      start an attempt.
+#   3. verdict (the first two-hourly run after both finished): `verdict`
+#      reads the logs of the Proofs run (each job's, as GitHub keeps them:
+#      CpcMini's audit in its job, the full CPC's in `final`, or in `base`
+#      when there were no batches; the modules that failed in any of them,
+#      logos's in the logos jobs), applies the rule (scripts/repin
+#      verdict), writes the report as the run's summary, sets the commit
+#      status, and if green force-pushes the commit to repin/pr and opens
+#      the pull request from it, or updates the open one. Red or green, it
+#      then removes repin/dry-run's cache entries.
+#
+# The rule for green (Daniel, 2026-12-01): CI green; Proofs green; the axiom
+# audit of both projects says no sorry and no axiom outside
+# proofs/axioms-allowed.txt, with the assumptions of main's last green
+# Proofs run (its logs; else 31 for CpcMini and 33 for CPC, as now); every
+# program of each regenerated checker has a generated proof unless it had
+# none at the old pin either (CPC: N of N); and the number of programs drops
+# only for programs that logos no longer declares, or declares as a define
+# (Daniel, 2026-12-05; the report lists the two apart). Hand-written proofs
+# that break make Proofs red, and the report names the modules that failed.
+#
+# What it never moves (Daniel, 2026-12-05): nothing in difftest.env (so not
+# REFERENCE_REV, HARNESS_COMMIT, nor LOGOS_REV), and not Lean, Mathlib or
+# Aeneas; logos on another Lean, Mathlib or Aeneas makes the attempt red
+# with that reason. The Ethos that generates the checkers is the one logos
+# pins (ETHOS_VERSION), or pathos's current one if that descends from it;
+# the report says which. The pull request lists what a person must still do
+# before merging: LOGOS_REV in difftest.env, and every comment beside a pin
+# that moved (file:line and text), which the dry run does not rewrite.
+#
+# A new attempt starts when logos main or its Ethos moves; after a red
+# verdict, also when this branch (main) has moved since the attempt, as the
+# fix may be on main. An attempt in flight is never replaced unless forced.
+# The attempt's commit carries trailers (Repin-Logos, Repin-Ethos,
+# Repin-Base) that the next runs read; the branch holds only the latest.
+#
+# What an attempt costs (standard runners; times of 2026-12-02 to 12-05):
+#   - repin: generation about 1 minute, translation about 45 (Aeneas on
+#     CPC), the tools' build on a cache miss about 40.
+#   - Proofs, with logos's build fetched from its release (the usual case):
+#     the logos job minutes (about 2 GB downloaded). The Lean packages are
+#     not cached for the branch's new manifest (only main saves them), so
+#     each job fetches Mathlib's cache and builds Aeneas's library: minutes
+#     each. pathos's proofs come from main's cache and are rebuilt where the
+#     re-pin changed them: from about 10 minutes (nothing to build) to about
+#     70 (every generated part, in batches: run 47356507824).
+#   - Proofs without logos's release (without_release: build): logos's
+#     proofs are built by up to three jobs of 150 minutes, from main's
+#     cached build of the old revision (Lake rebuilds what changed in
+#     logos); all of them, cold, took 4 h 59 min (2026-12-02). So up to
+#     about 7 more hours, over more two-hourly runs.
+#   - CI: as on any branch (about 30 minutes).
+#
+# The cache (GitHub's 10 GB a repository, least recently used evicted
+# beyond): CI on repin/dry-run saves nothing of its own (only main saves the
+# Rust caches, and the reference Ethos's entry is keyed by REFERENCE_REV,
+# which the dry run does not move). Proofs on repin/dry-run saves logos's
+# proofs for the new revision (about 2 GB) between its jobs, and pathos's
+# proofs when its build did not finish (about 1.7 GB); its `cache-cleanup`
+# job removes them after a green run, and this workflow removes whatever is
+# left at the verdict, red or green, and when the re-pin itself is red
+# (scripts/ci-cache-prune, as cache-cleanup does; input keep_caches keeps
+# them). The tools' cache (Charon and Aeneas, about 300 MB) is this
+# workflow's, on main: one entry for their pins.
+#
+# While this file is not on the default branch (testing): the schedules do
+# not run; dispatch it on its branch (`gh workflow run repin-dry-run.yml
+# --ref <branch> -f mode=...`), and the base of the attempt is that branch.
+# No pull request is opened from a run that is not on the default branch,
+# unless input pull_request is `yes`.
+name: Re-pin dry run
+
+on:
+  schedule:
+    # Nightly, after Drift (03:17 UTC) has reported on logos: start.
+    - cron: "37 5 * * *"
+    # Every two hours: follow the attempt in flight; never starts one.
+    - cron: "7 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto: start an attempt if needed, else follow the one in flight; resume: only follow"
+        type: choice
+        options: [auto, resume]
+        default: auto
+      logos_rev:
+        description: "The logos revision to re-pin to"
+        type: string
+        default: main
+      ethos_rev:
+        description: "The Ethos commit to generate with (empty: what logos pins, or the current pin if it descends from that)"
+        type: string
+        default: ""
+      force:
+        description: "Start a new attempt even if one is in flight or judged, or nothing moved"
+        type: boolean
+        default: false
+      without_release:
+        description: "If logos has not published the build of its proofs for the revision: wait, or build them in Proofs (hours)"
+        type: choice
+        options: [wait, build]
+        default: wait
+      pull_request:
+        description: "Open the pull request when green (default: only on the default branch)"
+        type: choice
+        options: [default, "yes", "no"]
+        default: default
+      keep_caches:
+        description: "Keep repin/dry-run's cache entries after the verdict"
+        type: boolean
+        default: false
+
+# One run at a time: each reads and moves the state of repin/dry-run.
+concurrency:
+  group: repin-dry-run
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  ATTEMPT_BRANCH: repin/dry-run
+  PR_BRANCH: repin/pr
+  STATUS_CONTEXT: repin-dry-run
+  # Where logos's CI publishes the build of its proofs (build-<rev>), as
+  # scripts/logos-proofs-fetch reads it.
+  LOGOS_RELEASE_REPO: cvc5/logos
+  # The assumptions of the axiom audit when main's logs are not at hand.
+  EXPECT_ASSUMPTIONS: CpcMini=31,CPC=33
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    name: What to do
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      statuses: read
+    outputs:
+      action: ${{ steps.decide.outputs.action }}
+      logos: ${{ steps.decide.outputs.logos }}
+      ethos: ${{ steps.decide.outputs.ethos }}
+      attempt: ${{ steps.decide.outputs.attempt }}
+      ci_run: ${{ steps.decide.outputs.ci_run }}
+      proofs_run: ${{ steps.decide.outputs.proofs_run }}
+      dispatch: ${{ steps.decide.outputs.dispatch }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The revisions
+        env:
+          LOGOS_REV_IN: ${{ inputs.logos_rev || 'main' }}
+          ETHOS_REV_IN: ${{ inputs.ethos_rev }}
+        run: |
+          mkdir -p target
+          scripts/repin plan --logos-rev "$LOGOS_REV_IN" \
+            ${ETHOS_REV_IN:+--ethos-rev "$ETHOS_REV_IN"} --json target/plan.json
+
+      - name: The attempt in flight, and what to do
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE_IN: ${{ inputs.mode }}
+          FORCE: ${{ inputs.force || false }}
+          WITHOUT_RELEASE: ${{ inputs.without_release || 'wait' }}
+        run: |
+          R="$GITHUB_REPOSITORY"
+          mode="${MODE_IN:-auto}"
+          [[ "$EVENT" == schedule && "$SCHEDULE" == "7 */2 * * *" ]] && mode=resume
+          logos="$(jq -r .logos.new target/plan.json)"
+          logos_old="$(jq -r .logos.old target/plan.json)"
+          ethos="$(jq -r .ethos.new target/plan.json)"
+          ethos_why="$(jq -r .ethos.why target/plan.json)"
+          up="$(jq -r .up_to_date target/plan.json)"
+          echo "logos=$logos" >> "$GITHUB_OUTPUT"
+          echo "ethos=$ethos" >> "$GITHUB_OUTPUT"
+          trailer() { sed -n "s/^$1: *\([0-9a-f]\{40\}\)$/\1/p" <<< "$msg" | tail -n 1; }
+
+          attempt="" msg="" a_logos="" a_ethos="" a_base="" state="" ci="" proofs=""
+          if json="$(gh api "repos/$R/commits/$ATTEMPT_BRANCH" 2>/dev/null)"; then
+            attempt="$(jq -r .sha <<< "$json")"
+            msg="$(jq -r .commit.message <<< "$json")"
+            a_logos="$(trailer Repin-Logos)"; a_ethos="$(trailer Repin-Ethos)"; a_base="$(trailer Repin-Base)"
+            state="$(gh api "repos/$R/commits/$attempt/status" \
+              --jq "[.statuses[] | select(.context == \"$STATUS_CONTEXT\")][0].state // \"\"")"
+            run_of() {
+              gh api "repos/$R/actions/workflows/$1/runs?head_sha=$attempt&event=workflow_dispatch&per_page=1" \
+                --jq '.workflow_runs[0] | if . == null then "" else "\(.id) \(.status) \(.conclusion // "")" end'
+            }
+            ci="$(run_of ci.yml)"; proofs="$(run_of proofs.yml)"
+          fi
+          echo "attempt=$attempt" >> "$GITHUB_OUTPUT"
+          echo "ci_run=${ci%% *}" >> "$GITHUB_OUTPUT"
+          echo "proofs_run=${proofs%% *}" >> "$GITHUB_OUTPUT"
+
+          # (CI and Proofs: none, running or done)
+          phase() { [[ -z "$1" ]] && echo none || { [[ "$(cut -d' ' -f2 <<< "$1")" == completed ]] && echo done || echo running; }; }
+          ci_p="$(phase "$ci")"; proofs_p="$(phase "$proofs")"
+          action=none why="" dispatch="" release=""
+          if [[ -n "$attempt" && "$state" == pending ]]; then
+            if [[ "$ci_p" == done && "$proofs_p" == done ]]; then
+              action=verdict why="CI and Proofs of the attempt are done"
+            elif [[ "$ci_p" == none || "$proofs_p" == none ]]; then
+              action=dispatch why="the attempt has no CI or Proofs run"
+              [[ "$ci_p" == none ]] && dispatch+="ci.yml "
+              [[ "$proofs_p" == none ]] && dispatch+="proofs.yml "
+            else
+              action=wait why="CI ($ci_p) and Proofs ($proofs_p) of the attempt are not done"
+            fi
+          fi
+          if [[ "$action" == none || ("$FORCE" == true && "$mode" == auto) ]]; then
+            same=false
+            [[ "$a_logos" == "$logos" && "$a_ethos" == "$ethos" ]] && same=true
+            if [[ "$mode" == resume ]]; then
+              action=none why="no attempt in flight (resume only)"
+            elif [[ "$FORCE" == true ]]; then
+              action=start why="forced"
+            elif [[ "$up" == true ]]; then
+              action=none why="logos ${logos:0:12} and Ethos ${ethos:0:12} are the pins"
+            elif $same && [[ "$state" == success ]]; then
+              action=none why="the attempt for these revisions is green (on ${a_base:0:12})"
+            elif $same && [[ "$state" == failure && "$a_base" == "$GITHUB_SHA" ]]; then
+              action=none why="the attempt for these revisions on this commit is red"
+            else
+              action=start why="logos ${logos:0:12} / Ethos ${ethos:0:12} not tried on ${GITHUB_SHA:0:12}"
+            fi
+            # A new logos revision: Proofs fetches the build of its proofs
+            # that logos's CI publishes; without one, wait (or build).
+            if [[ "$action" == start && "$logos" != "$logos_old" ]]; then
+              tag="build-$logos"
+              if gh api "repos/$LOGOS_RELEASE_REPO/releases/tags/$tag" \
+                  --jq '[.assets[].name] | index("SHA256SUMS") != null' 2>/dev/null | grep -qx true; then
+                release="published ($LOGOS_RELEASE_REPO $tag)"
+              elif [[ "$WITHOUT_RELEASE" == build ]]; then
+                release="not published ($LOGOS_RELEASE_REPO $tag): Proofs builds logos's proofs (hours)"
+              else
+                release="not published ($LOGOS_RELEASE_REPO $tag)"
+                action=none
+                why="logos ${logos:0:12} has no published build of its proofs yet (release $tag of $LOGOS_RELEASE_REPO, which logos's CI publishes for each commit of its main whose proofs it built): waiting; the next nightly run tries again (or dispatch with without_release: build)"
+              fi
+            fi
+          fi
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+          echo "dispatch=$dispatch" >> "$GITHUB_OUTPUT"
+          manual="$(jq -r '.manual_pins_stale | join(", ")' target/plan.json)"
+          {
+            echo "## Re-pin dry run: $action"
+            echo
+            echo "$why. Mode $mode; logos \`${logos:0:12}\` (pinned: \`${logos_old:0:12}\`), Ethos \`${ethos:0:12}\`: $ethos_why. Pins up to date: $up."
+            if [[ -n "$release" ]]; then echo; echo "logos's build of its proofs: $release."; fi
+            if [[ -n "$manual" ]]; then echo; echo "Not at the logos pin, to move by hand: $manual."; fi
+            if [[ -n "$attempt" ]]; then
+              echo
+              echo "Attempt on \`$ATTEMPT_BRANCH\`: \`${attempt:0:12}\` (logos \`${a_logos:0:12}\`, Ethos \`${a_ethos:0:12}\`, on \`${a_base:0:12}\`), status ${state:-none}."
+              if [[ -n "$ci" ]]; then echo "- CI: $GITHUB_SERVER_URL/$R/actions/runs/${ci%% *} ($ci_p ${ci##* })"; fi
+              if [[ -n "$proofs" ]]; then echo "- Proofs: $GITHUB_SERVER_URL/$R/actions/runs/${proofs%% *} ($proofs_p ${proofs##* })"; fi
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # A new attempt.
+  repin:
+    name: Re-pin on the throwaway branch
+    needs: plan
+    if: needs.plan.outputs.action == 'start'
+    runs-on: ubuntu-24.04
+    # Generation about 1 minute, translation about 45 (Aeneas on CPC), the
+    # tools' build, on a cache miss, about 40.
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+      statuses: write
+    env:
+      TOOLS: ${{ github.workspace }}/../aeneas-tools
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install the generator's build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake libgmp-dev
+
+      - name: The tools' pins
+        id: tools
+        run: |
+          source proofs/pins.env
+          mkdir -p "$TOOLS"
+          echo "dir=$(cd "$TOOLS" && pwd)" >> "$GITHUB_OUTPUT"
+          echo "key=aeneas-tools-$AENEAS_REV-$CHARON_REV-${{ hashFiles('scripts/aeneas-setup') }}" >> "$GITHUB_OUTPUT"
+
+      # Only the programs and Charon's toolchain file: the sources and the
+      # opam switch (several GB) are not needed to run them.
+      - name: Restore Charon and Aeneas
+        id: restore-tools
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ${{ steps.tools.outputs.dir }}/bin
+            ${{ steps.tools.outputs.dir }}/versions.txt
+            ${{ steps.tools.outputs.dir }}/aeneas/bin
+            ${{ steps.tools.outputs.dir }}/aeneas/charon/bin
+            ${{ steps.tools.outputs.dir }}/aeneas/charon/charon/rust-toolchain
+          key: ${{ steps.tools.outputs.key }}
+
+      - name: Build Charon and Aeneas
+        if: steps.restore-tools.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get install -y opam
+          opam init --bare --disable-sandboxing --yes --no-setup
+          scripts/aeneas-setup "$TOOLS" --jobs 4
+
+      - name: Save Charon and Aeneas
+        if: steps.restore-tools.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ${{ steps.tools.outputs.dir }}/bin
+            ${{ steps.tools.outputs.dir }}/versions.txt
+            ${{ steps.tools.outputs.dir }}/aeneas/bin
+            ${{ steps.tools.outputs.dir }}/aeneas/charon/bin
+            ${{ steps.tools.outputs.dir }}/aeneas/charon/charon/rust-toolchain
+          key: ${{ steps.tools.outputs.key }}
+
+      # Charon is a driver of the nightly Rust compiler its rust-toolchain
+      # names (aeneas-setup's build installs it; a restored build does not).
+      - name: Charon's Rust toolchain
+        run: |
+          python3 - "$TOOLS/aeneas/charon/charon/rust-toolchain" > toolchain.txt <<'EOF'
+          import sys, tomllib
+          t = tomllib.load(open(sys.argv[1], "rb"))["toolchain"]
+          print(t["channel"], ",".join(t.get("components", [])))
+          EOF
+          read -r channel components < toolchain.txt && rm toolchain.txt
+          rustup toolchain install "$channel" --profile minimal --component "$components"
+          cat "$TOOLS/versions.txt"
+
+      - name: Re-pin
+        id: repin
+        env:
+          LOGOS: ${{ needs.plan.outputs.logos }}
+          ETHOS: ${{ needs.plan.outputs.ethos }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          rc=0
+          force=(); [[ "$FORCE" == true ]] && force=(--force)
+          scripts/repin --logos-rev "$LOGOS" --ethos-rev "$ETHOS" --tools "$TOOLS" "${force[@]}" \
+            --json target/repin/summary.json --markdown target/repin/summary.md || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          [[ $rc -le 1 ]] || { echo "::error::scripts/repin could not run (exit $rc)"; exit "$rc"; }
+          # every step done (the rule may still be broken: then CI and
+          # Proofs run all the same, to report the rest, and the verdict
+          # is red)
+          echo "done=$([[ "$(jq -r .status target/repin/summary.json)" == repinned ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      # (only when forced: otherwise no attempt is replaced in flight)
+      - name: Cancel the previous attempt's runs
+        run: |
+          for w in ci.yml proofs.yml; do
+            gh run list -w "$w" -b "$ATTEMPT_BRANCH" -e workflow_dispatch -L 20 --json databaseId,status \
+              --jq '.[] | select(.status != "completed") | .databaseId' |
+            while read -r id; do gh run cancel "$id" && echo "cancelled $w run $id"; done
+          done
+
+      - name: Commit and push to the throwaway branch
+        id: push
+        env:
+          LOGOS: ${{ needs.plan.outputs.logos }}
+          ETHOS: ${{ needs.plan.outputs.ethos }}
+          DONE: ${{ steps.repin.outputs.done }}
+        run: |
+          s="$(jq -r .status target/repin/summary.json)"
+          {
+            echo "Re-pin logos ${LOGOS:0:8} and the checkers' Ethos ${ETHOS:0:8} (dry run)"
+            echo
+            echo "Written by .github/workflows/repin-dry-run.yml with scripts/repin:"
+            echo "status $s; $(jq -r '[.report.calculi // {} | to_entries[] | "\(.key) \(.value.programs_before) -> \(.value.programs_after) programs, \(.value.proved_after) with a generated proof"] | join("; ")' target/repin/summary.json)."
+            echo "The generator's Ethos: $(jq -r .plan.ethos.why target/repin/summary.json)."
+            jq -r '(.report.problems // [])[] | "- " + .' target/repin/summary.json
+            echo "Left for a person before merging: $(jq -r '[(.report.manual_pins // {} | keys[]), "\(.report.pin_comments // [] | length) comment lines beside the pins"] | join("; ")' target/repin/summary.json)."
+            echo
+            echo "Repin-Logos: $LOGOS"
+            echo "Repin-Ethos: $ETHOS"
+            echo "Repin-Base: $GITHUB_SHA"
+            echo "Repin-Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > target/repin/message.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet --allow-empty -F target/repin/message.txt
+          # A force-push over an attempt on an older main may be refused when
+          # main changed a workflow file since (the run's token may not
+          # write workflows): then the branch is made anew.
+          if ! git push --quiet --force origin "HEAD:refs/heads/$ATTEMPT_BRANCH"; then
+            git push --quiet origin ":refs/heads/$ATTEMPT_BRANCH"
+            git push --quiet origin "HEAD:refs/heads/$ATTEMPT_BRANCH"
+          fi
+          sha="$(git rev-parse HEAD)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [[ "$DONE" == true ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$sha" -f state=pending -f context="$STATUS_CONTEXT" \
+              -f description="re-pinned; CI and Proofs running" -f target_url="$url" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$sha" -f state=failure -f context="$STATUS_CONTEXT" \
+              -f description="the re-pin itself is red ($s)" -f target_url="$url" > /dev/null
+          fi
+
+      # Proofs not fresh: logos's proofs fetched from logos's release (or
+      # restored), pathos's restored from main's cache and rebuilt where
+      # the re-pin changed them.
+      - name: Dispatch CI and Proofs on the throwaway branch
+        if: steps.repin.outputs.done == 'true'
+        run: |
+          gh workflow run ci.yml --ref "$ATTEMPT_BRANCH"
+          gh workflow run proofs.yml --ref "$ATTEMPT_BRANCH" -f fresh=false
+
+      # A red re-pin is a verdict too: what an earlier attempt left in the
+      # cache goes (as in the verdict job, below).
+      - name: Remove the throwaway branch's cache entries
+        if: always() && steps.repin.outputs.done == 'false' && inputs.keep_caches != true
+        run: |
+          for prefix in logos-proofs- lean-packages- pathos-proofs-; do
+            GITHUB_REF="refs/heads/$ATTEMPT_BRANCH" scripts/ci-cache-prune "$prefix"
+          done
+
+      - name: Report
+        if: always()
+        env:
+          DONE: ${{ steps.repin.outputs.done }}
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          {
+            echo "## Re-pin: ${SHA:0:12} on \`$ATTEMPT_BRANCH\`"
+            echo
+            cat target/repin/summary.md 2>/dev/null || echo "scripts/repin wrote no summary."
+            echo
+            if [[ "$DONE" == true ]]; then
+              echo "CI and Proofs are dispatched on \`$ATTEMPT_BRANCH\`; a later run of this workflow gives the verdict."
+            else
+              echo "**Red**: nothing is dispatched. The commit is on \`$ATTEMPT_BRANCH\` for a look."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repin
+          path: |
+            target/repin/*.log
+            target/repin/*.json
+            target/repin/*.md
+            target/repin/generate-*/driver.log
+            target/repin/generate-*/lean.diff
+            target/proofs-build-*/*.log
+            target/proofs-build-*/check.diff
+          if-no-files-found: ignore
+
+      - name: Red?
+        if: steps.repin.outputs.done == 'false'
+        run: |
+          echo "::error title=re-pin dry run::the re-pin to logos ${{ needs.plan.outputs.logos }} failed; see the summary"
+          exit 1
+
+  # The attempt's CI or Proofs never started (a failed dispatch).
+  dispatch:
+    name: Dispatch what is missing
+    needs: plan
+    if: needs.plan.outputs.action == 'dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WORKFLOWS: ${{ needs.plan.outputs.dispatch }}
+    steps:
+      - run: |
+          for w in $WORKFLOWS; do
+            extra=(); [[ "$w" == proofs.yml ]] && extra=(-f fresh=false)
+            gh workflow run "$w" -R "$GITHUB_REPOSITORY" --ref "$ATTEMPT_BRANCH" "${extra[@]}"
+          done
+
+  verdict:
+    name: Verdict
+    needs: plan
+    if: needs.plan.outputs.action == 'verdict'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATTEMPT: ${{ needs.plan.outputs.attempt }}
+      CI_RUN: ${{ needs.plan.outputs.ci_run }}
+      PROOFS_RUN: ${{ needs.plan.outputs.proofs_run }}
+      PULL_REQUEST: ${{ inputs.pull_request || 'default' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.attempt }}
+          fetch-depth: 2
+
+      # The programs before and after, from the commit and its parent; the
+      # pins that moved and the comments beside them.
+      - name: The re-pin's report
+        run: |
+          scripts/repin report --before HEAD~1 --json target/repin/report.json \
+            --markdown target/repin/report.md || true
+
+      # Each job's log, as GitHub keeps them (a file a job), of the
+      # attempt's Proofs run and of main's last green one (the trust base
+      # the attempt must keep).
+      - name: The logs of CI and Proofs
+        id: runs
+        run: |
+          R="$GITHUB_REPOSITORY"
+          main="$(gh api "repos/$R" --jq .default_branch)"
+          echo "default_branch=$main" >> "$GITHUB_OUTPUT"
+          conclusion() { gh run view "$1" -R "$R" --json conclusion --jq .conclusion; }
+          failed() { gh run view "$1" -R "$R" --json jobs --jq '[.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out") | .name] | join(", ")'; }
+          logs() { mkdir -p "$2" && gh api "repos/$R/actions/runs/$1/logs" > "$2.zip" && unzip -q -o "$2.zip" -d "$2"; }
+          echo "ci=$(conclusion "$CI_RUN")" >> "$GITHUB_OUTPUT"
+          echo "ci_failed=$(failed "$CI_RUN")" >> "$GITHUB_OUTPUT"
+          echo "proofs=$(conclusion "$PROOFS_RUN")" >> "$GITHUB_OUTPUT"
+          echo "proofs_failed=$(failed "$PROOFS_RUN")" >> "$GITHUB_OUTPUT"
+          logs "$PROOFS_RUN" target/proofs-logs || echo "::warning::no logs of Proofs run $PROOFS_RUN"
+          id="$(gh run list -R "$R" -w proofs.yml -b "$main" -s success -L 1 --json databaseId --jq '.[0].databaseId // ""')"
+          if [[ -n "$id" ]] && logs "$id" target/baseline-logs; then
+            echo "baseline=$id" >> "$GITHUB_OUTPUT"
+          else
+            rm -rf target/baseline-logs
+            echo "::warning::no logs of a green Proofs run of $main: the audit is held to $EXPECT_ASSUMPTIONS"
+          fi
+
+      - name: The rule
+        id: verdict
+        env:
+          CI: ${{ steps.runs.outputs.ci }}
+          CI_FAILED: ${{ steps.runs.outputs.ci_failed }}
+          PROOFS: ${{ steps.runs.outputs.proofs }}
+          PROOFS_FAILED: ${{ steps.runs.outputs.proofs_failed }}
+          BASELINE: ${{ steps.runs.outputs.baseline }}
+        run: |
+          baseline=(); [[ -d target/baseline-logs ]] && baseline=(--baseline-logs target/baseline-logs)
+          rc=0
+          scripts/repin verdict --report target/repin/report.json --ci "$CI" --ci-failed "$CI_FAILED" \
+            --proofs "$PROOFS" --proofs-failed "$PROOFS_FAILED" --proofs-logs target/proofs-logs \
+            "${baseline[@]}" --expect "$EXPECT_ASSUMPTIONS" --markdown target/repin/verdict.md || rc=$?
+          [[ $rc -le 1 ]] || exit "$rc"
+          echo "green=$([[ $rc == 0 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [[ $rc == 0 ]]; then state=success desc="green: CI, Proofs, trust base, proofs of the programs"
+          else state=failure desc="red: see the verdict"; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$ATTEMPT" -f state="$state" -f context="$STATUS_CONTEXT" \
+            -f description="$desc" -f target_url="$url" > /dev/null
+          run_url() { echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$1"; }
+          base_note=""
+          if [[ -n "$BASELINE" ]]; then base_note="; the audit of main from $(run_url "$BASELINE")"; fi
+          {
+            echo "## Re-pin dry run: verdict on ${ATTEMPT:0:12}"
+            echo
+            # (the commit's message: the programs, which Ethos generates and why)
+            git log -1 --format=%B HEAD | sed '/^Repin-[A-Za-z]*: /d'
+            cat target/repin/verdict.md
+            echo
+            echo "### The re-pin"
+            echo
+            cat target/repin/report.md 2>/dev/null || true
+            echo
+            echo "CI: $(run_url "$CI_RUN"); Proofs: $(run_url "$PROOFS_RUN")$base_note."
+          } > target/repin/body.md
+          cat target/repin/body.md >> "$GITHUB_STEP_SUMMARY"
+
+      # The commit as it is (its checks, the dispatched CI and Proofs, are
+      # the commit's, so the pull request shows them; a push with the run's
+      # token starts no workflow).
+      - name: Open or update the pull request
+        if: >-
+          steps.verdict.outputs.green == 'true' && (env.PULL_REQUEST == 'yes'
+          || (env.PULL_REQUEST == 'default' && github.ref_name == steps.runs.outputs.default_branch))
+        env:
+          MAIN: ${{ steps.runs.outputs.default_branch }}
+        run: |
+          # (may be refused when main changed a workflow file since the
+          # branch's last commit: then the branch, and its pull request, are
+          # made anew)
+          if ! git push --quiet --force origin "$ATTEMPT:refs/heads/$PR_BRANCH"; then
+            git push --quiet origin ":refs/heads/$PR_BRANCH"
+            git push --quiet origin "$ATTEMPT:refs/heads/$PR_BRANCH"
+          fi
+          {
+            cat target/repin/body.md
+            echo
+            echo "Opened by .github/workflows/repin-dry-run.yml. It moves nothing in difftest.env"
+            echo "(REFERENCE_REV, HARNESS_COMMIT, LOGOS_REV), nor Lean, Mathlib or Aeneas."
+            echo "\"Before merging\" above lists what a person must still do: LOGOS_REV, and the"
+            echo "comments beside the pins that moved, which still describe the old revisions."
+          } > target/repin/pr.md
+          title="$(git log -1 --format=%s "$ATTEMPT" | sed 's/ (dry run)$//')"
+          pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head "$PR_BRANCH" --state open --json number --jq '.[0].number // ""')"
+          if [[ -n "$pr" ]]; then
+            gh pr edit "$pr" -R "$GITHUB_REPOSITORY" --title "$title" --body-file target/repin/pr.md
+            echo "Updated pull request #$pr." >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr create -R "$GITHUB_REPOSITORY" --base "$MAIN" --head "$PR_BRANCH" --title "$title" \
+              --body-file target/repin/pr.md
+          fi
+
+      - name: Green, but no pull request from this branch
+        if: >-
+          steps.verdict.outputs.green == 'true' && !(env.PULL_REQUEST == 'yes'
+          || (env.PULL_REQUEST == 'default' && github.ref_name == steps.runs.outputs.default_branch))
+        run: echo "Green; no pull request (run on ${GITHUB_REF_NAME}, input pull_request '$PULL_REQUEST')." >> "$GITHUB_STEP_SUMMARY"
+
+      # Red or green (Daniel, 2026-12-05): what Proofs left for
+      # repin/dry-run (logos's proofs for the new revision, pathos's
+      # unfinished build), which main cannot restore. The same prefixes as
+      # proofs.yml's cache-cleanup, for the attempt's ref (after a green
+      # Proofs run that job has removed them already).
+      - name: Remove the throwaway branch's cache entries
+        if: always() && inputs.keep_caches != true
+        run: |
+          ref="refs/heads/$ATTEMPT_BRANCH"
+          for prefix in logos-proofs- lean-packages- pathos-proofs-; do
+            GITHUB_REF="$ref" scripts/ci-cache-prune "$prefix"
+          done
+          left="$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/caches" -f ref="$ref" -F per_page=100 \
+            --jq '[.actions_caches[].key] | join(", ")' || true)"
+          if [[ -n "$left" ]]; then echo "::warning::cache entries of $ref left: $left"; fi
+
+      - name: Red?
+        if: steps.verdict.outputs.green == 'false'
+        run: |
+          echo "::error title=re-pin dry run::the re-pin ${ATTEMPT:0:12} is red; see the summary"
+          exit 1

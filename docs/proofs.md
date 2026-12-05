@@ -1625,7 +1625,9 @@ cached and built incrementally:
   4 hours. The batches pass their builds to `final` as artifacts of the
   run and do not save to the cache themselves. A branch saves its build of logos's proofs so that its jobs
   continue each other, and a failed run's next run resumes; a green run
-  removes all of its branch's entries (proofs.yml's `cache-cleanup` job).
+  removes all of its branch's entries (proofs.yml's `cache-cleanup` job;
+  for the re-pin dry run's branch, its verdict, red or green:
+  [maintaining.md](maintaining.md)).
   Without that, every branch with a Proofs run kept about 4 GB, and on
   2026-12-03 a re-pin branch and two others evicted all of main's entries.
 

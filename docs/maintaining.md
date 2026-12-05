@@ -142,7 +142,9 @@ time; the checker has 1,134 programs at `0fddfb6b`.
 
 ### Re-pinning
 
-When the job is red, re-pin on a branch of its own:
+When the job is red, re-pin on a branch of its own (`scripts/repin` does
+steps 1 to 4 but for `difftest.env` (`LOGOS_REV`, `REFERENCE_REV`) and the
+hand-written proofs; the re-pin dry run below tries them every night):
 
 1. If logos moved to another Ethos, move `scripts/generate-cpc`'s Ethos
    first (and `REFERENCE_REV`, as the previous section says, if the
@@ -179,6 +181,87 @@ was found by pathos's Proofs run (`2db2e487` and `0302791e`;
 [history/proofs-journal.md](history/proofs-journal.md)). Since then it
 builds all of them on every pull request that is ready for review and on
 `main`, and a build that logos publishes is of all of them.
+
+### The re-pin dry run
+
+When logos `main` moves, [repin-dry-run.yml](../.github/workflows/repin-dry-run.yml)
+("Re-pin dry run") tries the re-pin on a throwaway branch and opens a pull
+request only when nothing in it needs more than a person's finishing
+touches (below). Its tool, `scripts/repin`, is also how a re-pin is done
+by hand:
+
+```sh
+scripts/repin --tools DIR                  # to logos main and the Ethos it pins
+scripts/repin --logos-rev R --ethos-rev E --tools DIR
+scripts/repin plan                         # what would move; changes nothing
+scripts/repin comments --before main       # the comments beside the pins that moved
+```
+
+It moves the pins that `scripts/proofs-build` checks (`LOGOS_PROOFS_REV`,
+both lakefiles and manifests) and `scripts/generate-cpc`'s Ethos and
+CpcMini logos, regenerates both checkers with their program proofs
+(`scripts/generate-cpc`, `generate-mini`), translates each crate that
+changed with the Charon and Aeneas that `scripts/aeneas-setup` installed in
+DIR (`scripts/proofs-build [--cpc] --translate DIR --write`), and prints a
+summary, also as JSON (`--json`). Run again, it does nothing. Decided by
+Daniel on 2026-12-05:
+
+- **The generator's Ethos** is the one logos pins (`ETHOS_VERSION` in its
+  `install/get-eo-compiler.sh`), unless pathos's current one descends from
+  it, which then stays; the summary says which of the two applied.
+- **It never moves** anything in `difftest.env` (so not `LOGOS_REV`, nor
+  `REFERENCE_REV` or `HARNESS_COMMIT`: `difftest.env` is the user's to
+  change), nor Lean, Mathlib or Aeneas, and it fails if any of them
+  changed. If logos at the new revision builds with another Lean, Mathlib
+  or Aeneas, the re-pin is red with that reason: it is not mechanical.
+- **What a person must still do** is listed under "Before merging" in the
+  summary and in the pull request: `LOGOS_REV` in `difftest.env`, and
+  every comment beside a pin that moved (as `file:line` and its text:
+  the comment block above the pin, and any other comment of those files
+  that names an old revision), which still describes the old revisions.
+- **A removed program** counts as removed upstream when logos no longer
+  declares it, or declares it as a `define` (as cvc5/logos#540 did with
+  `$poly_mul_mon`); the summary lists the two apart. One that logos still
+  declares as a program or a rule makes the re-pin red.
+
+The workflow starts an attempt nightly (05:37 UTC, after Drift) and on
+demand, when logos `main` or its Ethos is not the pin: it runs
+`scripts/repin` on top of `main`, force-pushes the commit to the throwaway
+branch `repin/dry-run` and dispatches CI and Proofs (not fresh) on it. If
+logos has not yet published the build of its proofs for the new revision
+(the release `build-<commit>` that Proofs fetches; above, step 5), it
+waits for the next night instead of making Proofs build them for hours (a
+dispatch with `without_release: build` does not wait). Every two hours it
+looks at the attempt's runs (the commit status `repin-dry-run` says
+pending, success or failure), and when both are done it gives the
+verdict, from the logs of every job of the Proofs run (CpcMini's audit in
+its job, the full CPC's in `final`, or in `base` when there were no
+batches, the modules that failed in any of them). **Green** is all of:
+
+- CI and Proofs green;
+- the axiom audit of both projects: no `sorry`, no axiom outside
+  `proofs/axioms-allowed.txt`, and the same assumptions as main's last
+  green Proofs run (31 for CpcMini, 33 for CPC now);
+- every program of each regenerated checker has a generated proof, unless
+  it had none before either (CPC: all of them);
+- the number of programs drops only for programs removed upstream (above).
+
+Then it pushes the same commit to `repin/pr` and opens a pull request to
+`main` (or updates the open one); its checks are the dry run's CI and
+Proofs, as they are the commit's. Anything else is **red**: the run's
+summary says what (the modules whose proofs failed, the programs, the
+audit), the commit stays on `repin/dry-run` for a look, and no pull request
+is opened. A red re-pin is tried again when logos, its Ethos or `main`
+moves. Red or green, the verdict removes `repin/dry-run`'s cache entries
+(logos's proofs for the new revision, about 2 GB, and pathos's unfinished
+build), which main cannot use; so does a re-pin that is red before CI and
+Proofs.
+
+An attempt costs about an hour of the re-pin job (most of it Aeneas on the
+CPC crate) and, with logos's build fetched, a Proofs run of 10 to 70
+minutes after the logos job (more when the re-pin changed many generated
+parts); with logos's proofs built instead, up to about 7 hours more. The
+workflow's header comment has the details.
 
 ## Job conditions in the Proofs workflow
 
