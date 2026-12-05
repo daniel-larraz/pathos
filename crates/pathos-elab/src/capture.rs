@@ -22,9 +22,10 @@
 //!   name was bound that rebinds `x`, is refused ([`Tracker::note_use`]).
 //! - A macro's body was read where it was defined, and is a term by now: for
 //!   each parameter, the binders around its occurrences in the body are
-//!   found on that term ([`Tracker::lambda_captures`]); an application
-//!   whose head has parameters may become any binder, and is taken to
-//!   capture anything. An argument of a
+//!   found on that term ([`Tracker::lambda_captures`]). An application
+//!   whose head is another parameter is a binder or not by the term the
+//!   macro is applied to for it ([`classify_head`]); one whose head is not
+//!   ground for another reason may become any binder. An argument of a
 //!   direct application is read noting what it mentions, and is refused if
 //!   one of those binders rebinds a variable it mentions. In other forms,
 //!   `((as f T) a)` and the like, each argument is taken to mention every
@@ -51,13 +52,50 @@ enum Carry {
 }
 
 /// The binders around the occurrences of one parameter in a macro's body.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) enum Captures {
-    /// The names (string literals) of the variables they bind.
-    Names(Vec<Term>),
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Captures {
     /// Some binder's variables are not known until the macro is applied:
     /// any variable may be captured.
-    All,
+    all: bool,
+    /// The names (string literals) of the variables they bind.
+    names: Vec<Term>,
+    /// The applications around the occurrences whose head is another
+    /// parameter: they are binders, or not, by the term the macro is applied
+    /// to there.
+    heads: Vec<HeadUse>,
+}
+
+/// An application `(h t1 ... tn)` in a macro's body whose head `h` (at the
+/// end of its spine of applications) is the macro's parameter `head`, around
+/// an occurrence of a parameter in `ti`, `i` = `pos`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct HeadUse {
+    head: usize,
+    pos: usize,
+    args: Rc<[Term]>,
+}
+
+/// What a term put at the head of an application may be.
+enum HeadValue {
+    /// Not a binder, and nothing that becomes one.
+    NotBinder,
+    /// A binder (`:binder` or `:let-binder`), with its variable list if the
+    /// term gives it (`(forall L)`).
+    Binder(Option<Term>),
+    /// A macro, which is a binder where its body is one.
+    Macro(Term),
+    /// Not known: it may become any binder.
+    Unknown,
+}
+
+/// A refused application of a macro.
+pub(crate) struct Refusal {
+    /// The argument that would be captured, from 0.
+    pub(crate) arg: usize,
+    pub(crate) capture: Capture,
+    /// If the binder is the term given for a parameter that the body
+    /// applies: that argument (from 0), the parameter's name and the term.
+    pub(crate) via: Option<(usize, String, String)>,
 }
 
 /// What a scope changed, to undo when it ends.
@@ -298,15 +336,18 @@ impl Tracker {
         cands
     }
 
-    /// Checks an application of the macro `lambda` to arguments that
-    /// mention `args` (each `None`: unknown, so every variable in scope).
+    /// Checks an application of the macro `lambda` to the terms `terms`,
+    /// which mention `args` (each `None`: unknown, so every variable in
+    /// scope).
     pub(crate) fn check_application(
         &mut self,
         ck: &Checker,
         lambda: Term,
+        terms: &[Term],
         args: &[Option<Rc<[Term]>>],
-    ) -> Result<(), (usize, Capture)> {
+    ) -> Result<(), Refusal> {
         let caps = self.lambda_captures(ck, lambda);
+        let params = ck.store.children(ck.store.child(lambda, 0)).to_vec();
         for (i, (cap, vars)) in caps.iter().zip(args).enumerate() {
             let in_scope;
             let vars: &[Term] = match vars {
@@ -316,23 +357,84 @@ impl Tracker {
                     &in_scope
                 }
             };
-            let hit = match cap {
-                Captures::All => vars.first().copied(),
-                Captures::Names(names) => vars
-                    .iter()
-                    .copied()
-                    .find(|&x| names.contains(&var_name(ck, x))),
+            if vars.is_empty() {
+                continue;
+            }
+            let refuse = |x: Term, via| Refusal {
+                arg: i,
+                capture: Capture {
+                    var: show_name(ck, var_name(ck, x)),
+                },
+                via,
             };
-            if let Some(x) = hit {
-                return Err((
-                    i,
-                    Capture {
-                        var: show_name(ck, var_name(ck, x)),
-                    },
-                ));
+            if let Some(x) = hit(ck, cap.all, &cap.names, vars) {
+                return Err(refuse(x, None));
+            }
+            for hu in &cap.heads {
+                let Some(&value) = terms.get(hu.head) else {
+                    return Err(refuse(vars[0], None));
+                };
+                let (all, names) = self.head_binds(ck, value, hu, 0);
+                if let Some(x) = hit(ck, all, &names, vars) {
+                    let pname = ck
+                        .store
+                        .symbol_name(params[hu.head])
+                        .unwrap_or_default()
+                        .to_string();
+                    return Err(refuse(x, Some((hu.head, pname, ck.show(value)))));
+                }
             }
         }
         Ok(())
+    }
+
+    /// What the application `hu` binds when the macro's parameter at its
+    /// head is given `value`: everything, or the variables named. `depth`
+    /// counts the macros given as heads followed so far.
+    fn head_binds(
+        &mut self,
+        ck: &Checker,
+        value: Term,
+        hu: &HeadUse,
+        depth: usize,
+    ) -> (bool, Vec<Term>) {
+        match classify_head(ck, value) {
+            HeadValue::NotBinder => (false, Vec::new()),
+            HeadValue::Unknown => (true, Vec::new()),
+            HeadValue::Binder(list) => {
+                // the list the term gives, or else the application's first
+                // argument
+                match list.or_else(|| hu.args.first().copied()) {
+                    Some(l) if ck.store.is_ground(l) => (false, variables_in(ck, l)),
+                    _ => (true, Vec::new()),
+                }
+            }
+            HeadValue::Macro(m) => {
+                // A macro at the head stays unapplied, since evaluation does
+                // not reduce macros; it is taken to be applied all the same,
+                // to the application's arguments, if they are as many.
+                let nparams = ck.store.num_children(ck.store.child(m, 0));
+                if nparams != hu.args.len() {
+                    return (false, Vec::new());
+                }
+                if depth > 16 {
+                    return (true, Vec::new());
+                }
+                let caps = self.lambda_captures(ck, m);
+                let cap = &caps[hu.pos];
+                let mut all = cap.all;
+                let mut names = cap.names.clone();
+                for inner in &cap.heads {
+                    let Some(&v) = hu.args.get(inner.head) else {
+                        return (true, Vec::new());
+                    };
+                    let (a, ns) = self.head_binds(ck, v, inner, depth + 1);
+                    all |= a;
+                    names.extend(ns);
+                }
+                (all, names)
+            }
+        }
     }
 
     /// For each parameter of the macro `lambda`, the binders of its body
@@ -347,52 +449,37 @@ impl Tracker {
     }
 }
 
-/// The variables bound by `t`, if it may be a binder application. Its
-/// head is found by following the heads of its applications (`(b L F ...)`,
-/// `((b L) F)`, `(((b L) F) G)`, ...). For a head with the `:binder` or
-/// `:let-binder` attribute, the variables of `L`, its first argument.
-/// `Some(None)` if the variables are not known until the macro is applied:
-/// `L` has parameters, or the head itself does (a parameter, or an
-/// `eo::ite` choosing between binders), so that it may become any binder.
-fn bound_by(ck: &Checker, t: Term) -> Option<Option<Vec<Term>>> {
-    if ck.store.kind(t) != Kind::APPLY || ck.store.num_children(t) < 2 {
-        return None;
+/// The first variable of `vars` whose name a binder binds: any, with
+/// `all`, or one of `names`.
+fn hit(ck: &Checker, all: bool, names: &[Term], vars: &[Term]) -> Option<Term> {
+    if all {
+        return vars.first().copied();
     }
-    // the innermost application of the spine, and the head
-    let mut app = t;
-    loop {
-        let hd = ck.store.child(app, 0);
-        if ck.store.kind(hd) == Kind::APPLY && ck.store.num_children(hd) >= 1 {
-            app = hd;
-        } else {
-            break;
-        }
+    vars.iter()
+        .copied()
+        .find(|&x| names.contains(&var_name(ck, x)))
+}
+
+/// The head of `t` at the end of its spine of applications, and the
+/// arguments along it in order: `(((h a) b) c)` and `(h a b c)` give `h`
+/// and `[a, b, c]`.
+fn spine(ck: &Checker, t: Term) -> (Term, Vec<Term>) {
+    let mut apps = Vec::new();
+    let mut cur = t;
+    while ck.store.kind(cur) == Kind::APPLY && ck.store.num_children(cur) >= 1 {
+        apps.push(cur);
+        cur = ck.store.child(cur, 0);
     }
-    let hd = ck.store.child(app, 0);
-    if !ck.store.is_ground(hd) {
-        return Some(None);
+    let mut args = Vec::new();
+    for &a in apps.iter().rev() {
+        args.extend_from_slice(&ck.store.children(a)[1..]);
     }
-    if !matches!(ck.attribute_kind(hd), Attr::Binder | Attr::LetBinder) {
-        return None;
-    }
-    let list = if ck.store.num_children(app) >= 2 {
-        ck.store.child(app, 1)
-    } else {
-        // `((b) L ...)`: the first argument is in the next application out
-        let mut outer = t;
-        loop {
-            let inner = ck.store.child(outer, 0);
-            if inner == app {
-                break;
-            }
-            outer = inner;
-        }
-        ck.store.child(outer, 1)
-    };
-    if !ck.store.is_ground(list) {
-        return Some(None);
-    }
-    // every variable in the list, those of let-binder values included
+    (cur, args)
+}
+
+/// The names of the variables in `list`, those of let-binder values
+/// included.
+fn variables_in(ck: &Checker, list: Term) -> Vec<Term> {
     let mut names = Vec::new();
     let mut seen = HashSet::new();
     let mut stack = vec![list];
@@ -406,7 +493,72 @@ fn bound_by(ck: &Checker, t: Term) -> Option<Option<Vec<Term>>> {
             stack.extend_from_slice(ck.store.children(cur));
         }
     }
-    Some(Some(names))
+    names
+}
+
+fn is_binder(ck: &Checker, h: Term) -> bool {
+    matches!(ck.attribute_kind(h), Attr::Binder | Attr::LetBinder)
+}
+
+/// What `v`, a term given for a parameter a macro's body applies, is.
+fn classify_head(ck: &Checker, v: Term) -> HeadValue {
+    // a macro has its parameters, and is not ground
+    if ck.store.kind(v) == Kind::LAMBDA {
+        return HeadValue::Macro(v);
+    }
+    if !ck.store.is_ground(v) || ck.store.is_evaluatable(v) {
+        return HeadValue::Unknown;
+    }
+    let (h, args) = spine(ck, v);
+    if is_binder(ck, h) {
+        return HeadValue::Binder(args.first().copied());
+    }
+    match ck.store.kind(h) {
+        // a declared or builtin symbol, or a literal: not a binder, and
+        // nothing that evaluation turns into one
+        Kind::CONST | Kind::BUILTIN_CONST | Kind::Lit(_) => HeadValue::NotBinder,
+        Kind::VARIABLE => HeadValue::NotBinder,
+        _ => HeadValue::Unknown,
+    }
+}
+
+/// What a subterm of a macro's body binds, for the parameters in it.
+enum Bound {
+    /// The variables named.
+    Names(Vec<Term>),
+    /// Any variable: the binder's variables, or its head, are not known
+    /// until the macro is applied.
+    All,
+    /// It is an application whose head is the parameter given, applied to
+    /// these arguments: a binder or not by the term given for it.
+    Head(Term, Vec<Term>),
+}
+
+/// What `t` binds, if it may be a binder application. Its head is found by
+/// following the heads of its applications (`(b L F ...)`, `((b L) F)`,
+/// `(((b L) F) G)`, ...). A head with the `:binder` or `:let-binder`
+/// attribute binds the variables of `L`, its first argument (all, if `L` has
+/// parameters). A head that is a parameter is a binder or not by the term
+/// given for it ([`Bound::Head`]); one that is not ground for another
+/// reason (an `eo::ite` choosing between binders) may become any binder.
+fn bound_by(ck: &Checker, t: Term) -> Option<Bound> {
+    if ck.store.kind(t) != Kind::APPLY || ck.store.num_children(t) < 2 {
+        return None;
+    }
+    let (hd, args) = spine(ck, t);
+    if ck.store.kind(hd) == Kind::PARAM {
+        return Some(Bound::Head(hd, args));
+    }
+    if !ck.store.is_ground(hd) {
+        return Some(Bound::All);
+    }
+    if !is_binder(ck, hd) {
+        return None;
+    }
+    match args.first() {
+        Some(&list) if ck.store.is_ground(list) => Some(Bound::Names(variables_in(ck, list))),
+        _ => Some(Bound::All),
+    }
 }
 
 /// [`Tracker::lambda_captures`], computed.
@@ -414,7 +566,8 @@ fn captures_of(ck: &Checker, lambda: Term) -> Vec<Captures> {
     let params = ck.store.children(ck.store.child(lambda, 0)).to_vec();
     let body = ck.store.child(lambda, 1);
     let index: HashMap<Term, usize> = params.iter().enumerate().map(|(i, &p)| (p, i)).collect();
-    let mut caps: Vec<Option<HashSet<Term>>> = vec![Some(HashSet::new()); params.len()];
+    let mut caps: Vec<Captures> = vec![Captures::default(); params.len()];
+    let mut names: Vec<HashSet<Term>> = vec![HashSet::new(); params.len()];
     // The parameters occurring in each subterm, computed bottom-up over the
     // body's DAG; ground subterms have none.
     let mut occ: HashMap<Term, Rc<[usize]>> = HashMap::new();
@@ -445,27 +598,52 @@ fn captures_of(ck: &Checker, lambda: Term) -> Vec<Captures> {
         }
         here.sort_unstable();
         here.dedup();
-        if !here.is_empty()
-            && let Some(bound) = bound_by(ck, cur)
-        {
-            for &i in &here {
-                match (&bound, &mut caps[i]) {
-                    (None, c) => *c = None,
-                    (Some(_), None) => {}
-                    (Some(names), Some(set)) => set.extend(names.iter().copied()),
+        if !here.is_empty() {
+            match bound_by(ck, cur) {
+                None => {}
+                Some(Bound::All) => {
+                    for &i in &here {
+                        caps[i].all = true;
+                    }
+                }
+                Some(Bound::Names(ns)) => {
+                    for &i in &here {
+                        names[i].extend(ns.iter().copied());
+                    }
+                }
+                Some(Bound::Head(h, args)) => {
+                    let Some(&head) = index.get(&h) else {
+                        // a parameter of something else, as an implicit one
+                        for &i in &here {
+                            caps[i].all = true;
+                        }
+                        occ.insert(cur, here.into());
+                        continue;
+                    };
+                    let args: Rc<[Term]> = args.into();
+                    for (pos, &a) in args.iter().enumerate() {
+                        let Some(o) = occ.get(&a).cloned() else {
+                            continue;
+                        };
+                        for &i in o.iter() {
+                            let hu = HeadUse {
+                                head,
+                                pos,
+                                args: args.clone(),
+                            };
+                            if !caps[i].heads.contains(&hu) {
+                                caps[i].heads.push(hu);
+                            }
+                        }
+                    }
                 }
             }
         }
         occ.insert(cur, here.into());
     }
-    caps.into_iter()
-        .map(|c| match c {
-            None => Captures::All,
-            Some(set) => {
-                let mut names: Vec<Term> = set.into_iter().collect();
-                names.sort();
-                Captures::Names(names)
-            }
-        })
-        .collect()
+    for (c, ns) in caps.iter_mut().zip(names) {
+        c.names = ns.into_iter().collect();
+        c.names.sort();
+    }
+    caps
 }

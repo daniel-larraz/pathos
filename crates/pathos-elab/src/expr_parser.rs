@@ -995,22 +995,30 @@ impl Parser<'_> {
                 None => vec![None; nargs],
             };
             let st = &mut *self.st;
-            if let Err((i, c)) = st.capture.check_application(&st.ck, lambda, &args) {
-                let msg = match named {
-                    Some(f) => format!(
-                        "Cannot apply {f} here: its argument {} mentions the bound variable \
-                         {x}, which a binder in the body of {f} rebinds, so {x} would be captured",
-                        i + 1,
-                        x = c.var
+            if let Err(r) = st
+                .capture
+                .check_application(&st.ck, lambda, &sf.args[1..], &args)
+            {
+                let (i, x) = (r.arg + 1, r.capture.var);
+                let f = named.map_or_else(|| "this macro".to_string(), |n| n.to_string());
+                let msg = match (named, r.via) {
+                    (_, Some((j, h, value))) => format!(
+                        "Cannot apply {f} here: its argument {i} mentions the bound variable \
+                         {x}, and its argument {}, {value}, given for the parameter {h} that the \
+                         body of {f} applies, is or may become a binder of {x}, so {x} would be \
+                         captured",
+                        j + 1
+                    ),
+                    (Some(_), None) => format!(
+                        "Cannot apply {f} here: its argument {i} mentions the bound variable \
+                         {x}, which a binder in the body of {f} rebinds, so {x} would be captured"
                     ),
                     // the head is not a name, as in ((as f T) a): what the
                     // arguments mention is not known
-                    None => format!(
-                        "Cannot apply this macro here: its argument {} may mention the bound \
+                    (None, None) => format!(
+                        "Cannot apply this macro here: its argument {i} may mention the bound \
                          variable {x}, which a binder in the body of the macro rebinds, so {x} \
-                         would be captured",
-                        i + 1,
-                        x = c.var
+                         would be captured"
                     ),
                 };
                 return Err(self.lex.parse_error(msg));

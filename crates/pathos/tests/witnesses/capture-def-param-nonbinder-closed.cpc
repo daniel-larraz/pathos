@@ -1,0 +1,5 @@
+(declare-const p (-> Int Bool))
+(define m ((h (-> Int Bool)) (a Int)) (h a))
+(assume @a (not (= (m p 3) (p 3))))
+(step @p1 (= (m p 3) (p 3)) :rule refl :args ((m p 3)))
+(step @p2 false :rule contra :premises (@p1 @a))

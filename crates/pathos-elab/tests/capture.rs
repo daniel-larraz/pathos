@@ -285,9 +285,10 @@ fn the_signatures_macros_are_checked_too() {
     accepted("(define t () (forall ((s String)) ($str_reduction_pred_case_conv s \"a\" true)))");
 }
 
-/// A binder of a macro's body whose head is not known until the macro is
-/// applied (a parameter, or an `eo::ite` choosing between binders) may
-/// become any binder: every parameter under it is taken to be captured.
+/// A binder of a macro's body whose head is a parameter is a binder by the
+/// term given for it; a head not known until the macro is applied for
+/// another reason (an `eo::ite` choosing between binders) may become any
+/// binder.
 #[test]
 fn a_binder_whose_head_is_a_parameter_may_capture_anything() {
     // the binder is the argument Q
@@ -314,10 +315,10 @@ fn a_binder_whose_head_is_a_parameter_may_capture_anything() {
          (_ (eo::ite c forall exists) (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))
 (define t () (forall ((x Int)) (g true x)))",
     );
-    // a function parameter applied: it may be a binder too
+    // a function parameter applied to a binder's term
     refused(
-        "(define g ((h (-> Int Bool)) (a Int)) (h a))
-(define t () (forall ((x Int)) (g (P) x)))",
+        "(define g ((h (-> Bool Bool)) (a Int)) (h (= (eo::var \"x\" Int) a)))
+(define t () (forall ((x Int)) (g (forall (@list (eo::var \"x\" Int))) x)))",
     );
     // arguments that mention no bound variable are still accepted
     accepted(
@@ -404,4 +405,65 @@ fn a_proof_uses_only_the_commands_logos_reads() {
     }
     // without attributes, as cvc5 writes them
     accepted("(declare-const c Int)\n(define d () (+ c 1))\n(define t () (= d 2))");
+}
+
+/// An application in a macro's body whose head is a parameter is a binder
+/// only if the term given for that parameter is one, or may become one.
+#[test]
+fn a_parameter_at_the_head_binds_only_what_it_is_given() {
+    let m = "(define m ((h (-> Int Bool)) (a Int)) (h a))\n";
+    // a declared constant, an operator: no binder
+    accepted(&format!("{m}(define t () (forall ((x Int)) (m P x)))"));
+    accepted(&format!("{m}(define t () (forall ((x Int)) (m (Q 1) x)))"));
+    accepted(&format!("{m}(define t () (m P 3))"));
+    let mb = "(define mb ((h (-> Bool Bool)) (b Bool)) (h b))\n";
+    accepted(&format!(
+        "{mb}(define t () (forall ((x Int)) (mb not (P x))))"
+    ));
+    // a binder whose list does not have x
+    accepted(&format!(
+        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (eo::var \"z\" Int))) (P x))))"
+    ));
+    // a binder whose list has x
+    let e = cpc(&format!(
+        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (eo::var \"x\" Int))) (P x))))"
+    ))
+    .unwrap_err();
+    assert!(
+        e.contains("its argument 1, ") && e.contains("given for the parameter h"),
+        "{e}"
+    );
+    refused(&format!(
+        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (eo::var \"x\" Int))) (P x))))"
+    ));
+    // a macro given for the parameter: a binder where its body is one
+    let nb = "(define nb ((c Int)) (P c))\n";
+    accepted(&format!("{m}{nb}(define t () (forall ((x Int)) (m nb x)))"));
+    let bm = "(define bm ((c Int)) (forall ((x Int)) (= x c)))\n";
+    refused(&format!("{m}{bm}(define t () (forall ((x Int)) (m bm x)))"));
+    accepted(&format!("{m}{bm}(define t () (forall ((z Int)) (m bm z)))"));
+}
+
+/// A macro that gives its own parameter to another macro as the head: the
+/// body is the other macro's, with the parameter at the head.
+#[test]
+fn a_parameter_given_on_as_a_head_is_followed() {
+    let m = "(define m ((h (-> Int Bool)) (a Int)) (h a))
+(define m2 ((k (-> Int Bool)) (b Int)) (and true (m k b)))
+";
+    accepted(&format!("{m}(define t () (forall ((x Int)) (m2 P x)))"));
+    let bm = "(define bm ((c Int)) (forall ((x Int)) (= x c)))\n";
+    refused(&format!(
+        "{m}{bm}(define t () (forall ((x Int)) (m2 bm x)))"
+    ));
+    // a macro whose body applies its own parameter, given as the head
+    let m3 = "(define ap ((h (-> Bool Bool)) (b Bool)) (h b))
+(define m3 ((q (-> Bool Bool)) (b Bool)) (ap q b))
+";
+    accepted(&format!(
+        "{m3}(define t () (forall ((x Int)) (m3 not (P x))))"
+    ));
+    refused(&format!(
+        "{m3}(define t () (forall ((x Int)) (m3 (exists (@list (eo::var \"x\" Int))) (P x))))"
+    ));
 }

@@ -191,10 +191,26 @@ options that are not Ethos's and that `pathos-eo` never sets
   - a macro reached otherwise than by its name, as in `((as f Bool) a)`,
     is taken to have arguments that mention every variable in scope, and
     a binder of a macro's body whose variable list is a parameter is taken
-    to capture any variable, and so is any application in the body whose
-    head is not known until the macro is applied (a parameter, as in
-    `(Q (@list (eo::var "x" Int)) a)` applied to `forall`, or an `eo::ite`
-    choosing between binders), since it may become a binder;
+    to capture any variable, and so is an application in the body whose
+    head is not ground for a reason other than being a parameter (an
+    `eo::ite` choosing between binders), since it may become a binder;
+  - an application in a macro's body whose head is one of the macro's
+    parameters, as `(h a)` or `(Q (@list (eo::var "x" Int)) a)`, is judged
+    by the term the macro is applied to for that parameter: a constant
+    with `:binder` or `:let-binder`, or an application of one such as
+    `(forall L)`, binds the variables of its list (or of the application's
+    first argument); a term that is not ground, or that cannot be classified
+    (one that evaluates, say), may bind any; a declared or builtin
+    constant, a literal or a variable, or an application of one, binds
+    none; and a macro binds what its body binds around its parameter in
+    that position, followed through macros given on in the same way (a
+    macro at the head is not reduced by evaluation, so this only errs on
+    the side of refusing). So `(m p x)` with `(define m ((h (-> Int Bool))
+    (a Int)) (h a))` and a declared `p` is read as `(p x)`, while
+    `(m forall …)` or a macro whose body binds `x` around its parameter is
+    refused, with a message that names the parameter and the term given
+    for it (`… its argument 1, forall, given for the parameter Q that the
+    body of g applies, is or may become a binder of x …`);
   - where overloading may pick a shadowed binding of a name (the head of
     an application, or the symbol of an `as`), every binding counts.
 
@@ -232,7 +248,25 @@ options that are not Ethos's and that `pathos-eo` never sets
   proof declares could bind in ways `refuse_capture` does not follow, and
   none of these is in a proof cvc5 prints (none in the 1,251 proofs of the
   corpus). `declare-fun` and `set-info` are not commands of a Eunoia
-  proof, for Ethos or `pathos`, outside reference files.
+  proof, for Ethos or `pathos`, outside reference files (see below).
+- **Not changed: `declare-fun` is an error in a proof.** `pathos` reads
+  proofs with `pathos-eo`'s front end, which follows Ethos, and in Ethos's
+  `src/cmd_parser.cpp` (lines 50-63 at `REFERENCE_REV`, and 101 for `get-`) `declare-fun`,
+  `assert`, `define-fun`, `define-const`, `define-sort`, `check-sat`,
+  `check-sat-assuming`, `reset-assertions`, `set-logic`, `set-info` and the
+  `get-` commands are command names only when `d_isReference` is set, that
+  is in a reference (`.smt2`) file; `command_token` in
+  `crates/pathos-elab/src/cmd_parser.rs` copies that (`is_reference`). In a
+  proof, `(declare-fun f (Int) Int)` gives the error "Expected Eunoia
+  command, got `declare-fun` (SYMBOL)." logos reads `(declare-fun n (args) ty)` in a
+  proof as a symbol of type `(-> args… ty)` (`Logos/Parser/Core.lean`,
+  line 1495). cvc5's proofs declare their symbols with `declare-const` and
+  a `->` type: of the 1,251 proofs of the corpus (the five directories of
+  the verdict comparison), 0 use `declare-fun` and 1,178 use
+  `declare-const` (375 of the 400 in `corpus/`). The difference costs
+  completeness only, never soundness: `pathos` stops with an error instead
+  of giving a verdict. A proof written by hand can say `(declare-const n
+  (-> args… ty))` instead, which both read alike.
 
 `pathos-eo` keeps Ethos's reading of literals and names, and its capture (see
 [ethos-differences.md](ethos-differences.md), "Ethos behaviour that pathos
@@ -249,7 +283,7 @@ logos keeps with their bars (`|x|`) are plain names here.
 | A rule logos leaves out (`trust`, the rules about `lambda`); with the CPC of logos `a3232131`, also a term with `lambda` | Parse error | Error: the checker for CPC has no symbol, or no rule, of that name |
 | An `assume` after the first step | Parse error | Error, for the same reason: the checker takes the assumptions first |
 | `set-info` | Parse error | Error: not a command of a Eunoia proof (`Expected Eunoia command`) |
-| `declare-fun` | Read | Error, as for `set-info` |
+| `declare-fun` | Read, as a symbol of type `(-> args… ty)` | Error, as for `set-info`: in Ethos's front end it is a command of reference files only. Completeness only; `(declare-const n (-> args… ty))` is read by both. See above |
 | `set-option`, `declare-parameterized-const`, `program`, `declare-rule`, `declare-consts`, `echo`, `exit`, `reset`; `declare-const` or `define` with attributes | Parse error | Error, for the same reason (`logos_commands`) |
 | An ill-typed term | Read; the checker rejects the step (`incorrect`) | Error from the front end, with Ethos's message |
 | A use of a parametric datatype that logos's parser cannot resolve | The term is stuck: `incorrect` | Read, when the types determine the instance |
