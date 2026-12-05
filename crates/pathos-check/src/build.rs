@@ -545,7 +545,10 @@ impl Checker {
             let mut x = None;
             if let Some(ai) = self.app_info(hd) {
                 let (attr, cons) = (ai.attr, ai.cons);
-                let cons_term = self.compute_constructor_term(attr, cons, children);
+                // the constructor term of this overload, computed with it as
+                // the head, not with the operator the caller resolved, whose
+                // type may be unrelated (cvc5/ethos#307)
+                let cons_term = self.compute_constructor_term(attr, cons, &vchildren);
                 x = self.mk_apply_attr(attr, cons, &vchildren, cons_term);
             }
             let x = match x {

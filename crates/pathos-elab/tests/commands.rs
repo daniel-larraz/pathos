@@ -178,6 +178,25 @@ fn reference_files_read_smt_lib() {
     assert_eq!(r.result, Ok(false));
 }
 
+/// The nil of an overloaded operator whose `:right-assoc-nil` depends on its
+/// parameters is computed for the overload being tried (Ethos #307,
+/// overload-param-nil.eo): not for the operator first resolved, here a
+/// constant of type `Type`.
+#[test]
+fn overloads_compute_their_own_parameterized_nil() {
+    let r = run(
+        "(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const BitVec (-> Int Type))
+(declare-consts <binary> (BitVec (eo::len eo::self)))
+(declare-parameterized-const bvor ((m Int :implicit)) (-> (BitVec m) (BitVec m) (BitVec m)) :right-assoc-nil (eo::to_bin m 0))
+(declare-const bvor Type)
+(define y () (bvor #b01))
+(declare-const z (eo::requires (eo::typeof y) (BitVec 2) Bool))",
+    );
+    assert_eq!(r.result, Ok(false));
+}
+
 #[test]
 fn deep_terms_do_not_overflow_the_stack() {
     // 200,000 nested applications: parsed, typed and printed iteratively.
