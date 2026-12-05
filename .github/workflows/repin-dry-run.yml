@@ -105,6 +105,11 @@
 name: Re-pin dry run
 
 on:
+  # TESTING ONLY, drop this commit before merging: a push to the branch
+  # starts a run (mode auto), which also makes GitHub know the workflow,
+  # so that it can be dispatched on the branch.
+  push:
+    branches: [repin-dry-run-3]
   schedule:
     # Nightly, after Drift (03:17 UTC) has reported on logos: start.
     - cron: "37 5 * * *"
