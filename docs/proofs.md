@@ -212,7 +212,7 @@ error).
 
 The builtins CpcMini's logos lacks, proved for CPC in
 `proofs-cpc/PathosProofsCpc/` and emitted by `scripts/proofgen` where a
-program calls them. (Every one of CPC's 1,130 programs has a generated
+program calls them. (Every one of CPC's 1,134 programs has a generated
 proof now; the counts of each stage are in the journal.)
 
 - **Lists** (`Lists.lean`): `eo::list_len`, `list_rev`, `list_nth`,
@@ -923,7 +923,7 @@ into `proofs-cpc/`, where they are built under the axiom audit
 or the first thing in it that the generator has no line of proof for, and
 `proofs-cpc/unproved.toml` lists the programs whose generated proof is held
 back because it does not build, each with why. At the pins (logos
-`184a08ac`, the checker from Ethos `6a4c7d13`) all 1,130 programs of CPC
+`0fddfb6b`, the checker from Ethos `604726b5`) all 1,134 programs of CPC
 are `generated`, and `unproved.toml` lists none.
 
 For CpcMini, `generated/cpcmini-checker/proofs.tsv` gives 85 of its 91
@@ -1410,9 +1410,9 @@ takes, directly.
 
 **It is unconditional**, for CpcMini (since 2026-11-21) and for the full
 CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
-`184a08ac` and the checkers from Ethos `6a4c7d13`, the Proofs workflow
-built and audited both on 2026-12-03 (run 47253696474, on `fecf160`, with
-logos's proofs from the build logos's CI published for `184a08ac`).
+`0fddfb6b` and the checkers from Ethos `604726b5`, the Proofs workflow
+built and audited both on 2026-12-04 (run 47468565770, on `742441b`, with
+logos's proofs from the build logos's CI published for `0fddfb6b`).
 - `check_proof_correct_of_spec` is the same theorem from any proofs of
   the specs of `$eo_checker_is_refutation` (`CheckerIsRefutationSpec`) and,
   since the re-pin to logos `0302791e` and Ethos `ece35e51` (2026-12-02),
@@ -1421,7 +1421,7 @@ logos's proofs from the build logos's CI published for `184a08ac`).
 - `check_proof_correct` gives it the generated ones,
   `fun n => (specs n).eo__24eo_5fchecker_5fis_5frefutation` and
   `fun n => (specs n).eo__24eo_5ftranslatable_5fproof`; for CPC, every one
-  of its 1,130 programs is proved, for CpcMini 85 of 91 (the other six are
+  of its 1,134 programs is proved, for CpcMini 85 of 91 (the other six are
   datatype helpers that nothing of CpcMini's reaches and that have no logos
   function).
 - So the theorem has no hypothesis beyond the store's invariant, the
@@ -1431,7 +1431,7 @@ logos's proofs from the build logos's CI published for `184a08ac`).
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
   of the library uses: in the run above, 9,742 theorems of CpcMini's
-  library on 31 assumptions and 33 declarations, and 87,191 of the CPC's
+  library on 31 assumptions and 33 declarations, and 87,425 of the CPC's
   on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
   `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
   assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
@@ -1443,10 +1443,9 @@ logos's proofs from the build logos's CI published for `184a08ac`).
 - **logos's definitions** (`eo_satisfiability`, the SMT model, the
   checker's functions, and since cvc5/logos#542 its generated translation
   checks, `Cpc/CmdTranslation.lean`, which its `cmdTranslationOk` is
-  defined by) and its proofs, at `184a08ac` (`LOGOS_PROOFS_REV`; its Lean
-  is that of `94cf461e`). For a build of its proofs downloaded from logos's
-  release rather than built here (below, "In CI"), also the logos CI run
-  that built it. Its
+  defined by) and its proofs, at `0fddfb6b` (`LOGOS_PROOFS_REV`). For a
+  build of its proofs downloaded from logos's release rather than built
+  here (below, "In CI"), also the logos CI run that built it. Its
   `correct___eo_is_refutation` rests on Lean's three axioms only.
 - **The boundary**, unverified:
   - `Store::check_proof` runs `check_proof_inner` on a thread with a

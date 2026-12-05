@@ -11,7 +11,7 @@ with no `sorry`, that whenever the compiled checker returns `Correct` on a
 list of assumptions and a proof, the assumptions are unsatisfiable as
 logos defines it (`check_proof_correct_64` in `PathosProofs.Top`, on a
 64-bit platform). The proof imports logos's own soundness proofs, and
-every one of the checker's 1,130 programs is proved.
+every one of the checker's 1,134 programs is proved.
 
 What the theorem does not cover, and so what is trusted: the front end
 that reads the proof file and builds the checker's input (pathos's parser
