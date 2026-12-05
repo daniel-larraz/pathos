@@ -1560,6 +1560,29 @@ cached and built incrementally:
   generated function import the translated checker's runtime
   (`CpcChecker.Runtime`), not all of `CpcChecker`, and so no longer wait
   for its 13 parts, which build one after another (run 47333019186).
+  Those 13 parts (with `CpcChecker.Runtime` before them, about 13 minutes
+  in a row) are now the base's longest chain, and the order of Lake's
+  targets does not start them first: Lake starts a module when what it
+  imports is built, first come first served (Lean's task queue, one
+  priority), so each part waited behind the modules that were ready before
+  it (run 47483958381: the CpcCtors parts went first, `Part3` waited about
+  4 minutes, and `Part11` and `Part12` ended the base alone). So the base
+  step builds with `scripts/proofs-build --first CpcChecker`: the runtime
+  and Aeneas's library first, then the checker's parts by a Lake of their
+  own, one Lean process, beside a Lake with one Lean process for every
+  module that does not import `CpcChecker` (`scripts/proofs-plan first`:
+  the two share no module left to build), then the rest. Measured
+  2026-12-05 from scratch (logos's proofs fetched): the base step 18 min
+  31 s (run 47496240331), against 20 min 56 s on a runner as fast (run
+  47468565770, the modules' times within 1 %: the base's Lean after
+  Aeneas's library 882 s against 968), its Lean ending with the chain; the
+  peak 9.1 GB instead of 12.4, as no two CpcCtors parts (6.5 to 8.1 GB
+  each, the most of any module) run at once. Three Lean processes (two
+  beside the chain, run 47496238581) took 18 min 20 s and 892 s: the chain
+  is the bound, and with three processes on the runner's 4 cores its parts
+  took longer (`Part0` 190 s against 141, `Part2` and `Part3` twice as
+  long), while two CpcCtors parts side by side made a peak of 12.5 GB
+  under the 14 GB cap (their peaks, 7.8 and 7.4 GB, did not coincide).
 - **logos's proofs** are built by up to three jobs in a row (each
   `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
   saves what Lake finished and the next job continues; an interrupted

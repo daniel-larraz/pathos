@@ -29,7 +29,10 @@
 #                      a module when it is ready, first come first served,
 #                      so a long chain of imports (the translated checker's
 #                      parts) otherwise waits behind the modules ready before
-#                      it
+#                      it. Both Lakes run with PROOFS_JOBS - 1 (at least 1)
+#                      as LEAN_NUM_THREADS, which is also the threads of
+#                      each Lean process; MODULE's runs one at a time as
+#                      long as its modules import one another
 #   TARGET...          what to build (default: the project's default targets)
 #
 # The checks: lean-toolchain, lakefile.toml and lake-manifest.json name the

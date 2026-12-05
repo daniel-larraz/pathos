@@ -26,7 +26,7 @@
 # and so are built by several jobs (scripts/proofs-plan):
 #
 # 1. `base` builds what the parts import (CpcProofs.Head and all before it,
-#    about 23 minutes from scratch) and asks Lake which parts are out of
+#    about 21 minutes from scratch) and asks Lake which parts are out of
 #    date. Few (an estimated gain of less than 13 minutes, the cost of
 #    fanning out): it builds them and the rest itself, with the audit, and
 #    that is all; a run with nothing to build is `mini` and `base` alone.
@@ -214,7 +214,7 @@ jobs:
 
   # The full CPC's proofs. This job builds what the generated proofs (the
   # CpcProofs parts) import, `CpcProofs.Head` and all before it (81
-  # modules, about 23 minutes from scratch), and asks Lake which parts are
+  # modules, about 21 minutes from scratch), and asks Lake which parts are
   # out of date. If they are few (scripts/proofs-plan: less than about 35
   # minutes of Lean, or one group of parts that import each other alone),
   # it builds them and the rest itself, with the
@@ -235,7 +235,8 @@ jobs:
       batches: ${{ steps.left.outputs.batches }}
     env:
       # Two Lean processes at a time: the runner has 16 GB, and the largest
-      # modules need about 4 GiB each (the base's own step: three).
+      # modules need up to 8 GiB each (the CpcCtors parts, measured in run
+      # 47496238581). Three were no faster in the base (below).
       PROOFS_JOBS: "2"
       # scripts/proofs-build runs Lake in a scope of PROOFS_MEMORY_MAX (8G by
       # default, a developer machine's share), which systemd stops when it
@@ -271,13 +272,14 @@ jobs:
       # (Lake's output is kept to tell whether anything was built.) The
       # translated checker first (--first): its 13 parts import one another
       # and take about 13 minutes in a row, the base's longest chain, so
-      # they get a Lean process of their own, beside two for the other
-      # modules (scripts/proofs-build).
+      # they get a Lean process of their own, beside one for the other
+      # modules (scripts/proofs-build). From scratch, the base's Lean then
+      # ends with the chain (about 14 minutes after the runtime), whatever
+      # the other process does: a third process only slowed the chain down
+      # (4 cores) and put two CpcCtors parts side by side (docs/proofs.md).
       - name: The base
         id: base
         timeout-minutes: 120
-        env:
-          PROOFS_JOBS: "3"
         run: |
           rm -rf proofs/.lake/build
           mkdir -p target
