@@ -99,13 +99,15 @@ source "$root/difftest.env"
 # translation_checks.eo instead of hand-written masks (#302), which logos
 # pins since cvc5/logos#542, and the runtime's eo::list_concat consing the
 # first list's elements onto the second list instead of building both again
-# (#304, which changes the runtime only, so the Lean is still logos's).
-default_rev=6a4c7d13147de9268138c301781c0d45238313fa
+# (#304, which changes the runtime only, so the Lean is still logos's), and
+# lean_meta's template of logos's parser writing string literals as code
+# points (#308), which logos pins since cvc5/logos#553.
+default_rev=604726b5e21c392daf3b5002d58a5d48ae121251
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=6a4c7d13147de9268138c301781c0d45238313fa
-mini_logos_rev=184a08ac699f0200f9cc2ca5125b85c3001dd2fb
+mini_default_rev=604726b5e21c392daf3b5002d58a5d48ae121251
+mini_logos_rev=0fddfb6b9a5a1deb6fd931b68c32ec10b69e30da
 
 me=generate-cpc
 fail() { echo "scripts/$me: $*" >&2; exit 2; }

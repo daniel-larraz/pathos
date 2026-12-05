@@ -1030,12 +1030,12 @@ theorem body_eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize_spec (n : Nat) (ih :
 theorem eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize.Spec n := by
   intro s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3
   unfold eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 816#u32 _ [a0, a1, a2, a3] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 820#u32 _ [a0, a1, a2, a3] rfl
     (fun s1 => body_eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize s1 a0 a1 a2 a3) (fun s' t => Represents.rep s' t (__eo_typeof__at_quantifiers_skolemize x_a0 x_a1 x_a2 x_a3))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, b1, b2, b3, y0, y1, y2, y3, hargs, hb0, hb1, hb2, hb3, hr⟩ := ProgramSem.of_816 hsem
+      obtain ⟨b0, b1, b2, b3, y0, y1, y2, y3, hargs, hb0, hb1, hb2, hb3, hr⟩ := ProgramSem.of_820 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl, rfl, rfl, rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
@@ -1045,7 +1045,7 @@ theorem eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize_spec (n : Nat) (ih : ∀ 
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_816 ⟨a0, a1, a2, a3, x_a0, x_a1, x_a2, x_a3, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, Rep.mono hpre h_a3, h⟩)
+      exact ProgramSem.to_820 ⟨a0, a1, a2, a3, x_a0, x_a1, x_a2, x_a3, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, Rep.mono hpre h_a2, Rep.mono hpre h_a3, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24eo_5ftypeof_5f_40quantifiers_5fskolemize_spec m (ih m hm) s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn) (by congr_one h_a2 hn) (by congr_one h_a3 hn)))
   rintro ⟨r, s'⟩ h

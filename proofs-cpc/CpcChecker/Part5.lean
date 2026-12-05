@@ -445,7 +445,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1102#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1106#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -457,7 +457,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1102#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1106#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -943,7 +943,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1093#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1097#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -955,7 +955,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1093#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1097#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -1310,7 +1310,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1092#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1096#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -1322,7 +1322,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1092#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1096#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -1466,7 +1466,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox_5fword
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1104#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1108#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -1477,7 +1477,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox_5fword
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1104#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1108#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -1719,7 +1719,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1103#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1107#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -1730,7 +1730,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1103#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1107#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -6207,7 +6207,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1085#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1089#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -6219,7 +6219,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec_5fsmallest
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1085#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1089#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -6494,7 +6494,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-    let (r1, s3) ← Store.cached_program s1 1084#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1088#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -6506,7 +6506,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-          let (r2, s7) ← Store.cache_program s5 1084#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1088#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -8291,7 +8291,7 @@ def generated.part5.eo__24str_5feval_5freplace_5fre_5fall_5frec
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 1082#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1086#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -8304,7 +8304,7 @@ def generated.part5.eo__24str_5feval_5freplace_5fre_5fall_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 1082#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1086#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -9665,7 +9665,7 @@ def generated.part5.eo__24seq_5fsubsequence_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1010#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1014#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -9676,7 +9676,7 @@ def generated.part5.eo__24seq_5fsubsequence_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1010#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1014#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -10679,7 +10679,7 @@ def generated.part5.eo__24seq_5fis_5fprefix
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1009#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1013#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -10690,7 +10690,7 @@ def generated.part5.eo__24seq_5fis_5fprefix
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1009#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1013#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -10716,7 +10716,7 @@ def generated.part5.eo__24seq_5ffind
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1007#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1011#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -10726,7 +10726,7 @@ def generated.part5.eo__24seq_5ffind
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1007#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1011#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -11660,7 +11660,7 @@ def generated.part5.eo__24seq_5feval_5freplace_5fall_5frec
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 1006#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1010#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -11673,7 +11673,7 @@ def generated.part5.eo__24seq_5feval_5freplace_5fall_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 1006#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1010#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -12991,7 +12991,7 @@ def generated.part5.eo__24seq_5feval
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1005#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1009#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -13001,7 +13001,7 @@ def generated.part5.eo__24seq_5feval
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1005#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1009#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -14225,7 +14225,7 @@ def generated.part5.eo__24set_5funion_5fto_5flist
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1012#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1016#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -14236,7 +14236,7 @@ def generated.part5.eo__24set_5funion_5fto_5flist
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1012#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1016#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -14480,7 +14480,7 @@ def generated.part5.eo__24eval_5fsets_5finter
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 899#u32 s2
+    let (r1, s3) ← Store.cached_program s1 903#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -14491,7 +14491,7 @@ def generated.part5.eo__24eval_5fsets_5finter
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 899#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 903#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -14791,7 +14791,7 @@ def generated.part5.eo__24eval_5fsets_5fminus
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 900#u32 s2
+    let (r1, s3) ← Store.cached_program s1 904#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -14802,7 +14802,7 @@ def generated.part5.eo__24eval_5fsets_5fminus
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 900#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 904#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -16557,7 +16557,7 @@ def generated.part5.eo__24substitute_5fsimul_5frec
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 1122#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1126#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -16569,7 +16569,7 @@ def generated.part5.eo__24substitute_5fsimul_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 1122#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1126#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -17033,7 +17033,7 @@ def generated.part5.eo__24is_5finstantiation
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 928#u32 s2
+    let (r1, s3) ← Store.cached_program s1 932#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -17044,7 +17044,7 @@ def generated.part5.eo__24is_5finstantiation
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 928#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 932#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -17450,7 +17450,7 @@ def generated.part5.eo__24mk_5fskolems
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 971#u32 s2
+    let (r1, s3) ← Store.cached_program s1 975#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -17461,7 +17461,7 @@ def generated.part5.eo__24mk_5fskolems
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 971#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 975#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -18449,7 +18449,7 @@ def generated.part5.eo__24is_5frenaming_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 934#u32 s2
+    let (r1, s3) ← Store.cached_program s1 938#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -18460,7 +18460,7 @@ def generated.part5.eo__24is_5frenaming_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 934#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 938#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -18506,7 +18506,7 @@ def generated.part5.eo__24is_5fvar_5flist
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 937#u32 s2
+    let (r1, s3) ← Store.cached_program s1 941#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -18516,7 +18516,7 @@ def generated.part5.eo__24is_5fvar_5flist
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 937#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 941#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -20268,7 +20268,7 @@ def generated.part5.eo__24mk_5fquant_5fmerge_5fprenex
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 963#u32 s2
+    let (r1, s3) ← Store.cached_program s1 967#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -20279,7 +20279,7 @@ def generated.part5.eo__24mk_5fquant_5fmerge_5fprenex
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 963#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 967#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -20711,7 +20711,7 @@ def generated.part5.eo__24mk_5fquant_5fminiscope_5fand
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 964#u32 s2
+    let (r1, s3) ← Store.cached_program s1 968#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -20722,7 +20722,7 @@ def generated.part5.eo__24mk_5fquant_5fminiscope_5fand
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 964#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 968#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -21154,7 +21154,7 @@ def generated.part5.eo__24is_5fquant_5fminiscope_5for
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 933#u32 s2
+    let (r1, s3) ← Store.cached_program s1 937#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -21165,7 +21165,7 @@ def generated.part5.eo__24is_5fquant_5fminiscope_5for
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 933#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 937#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -23685,7 +23685,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit_5fconj
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 932#u32 s2
+    let (r1, s3) ← Store.cached_program s1 936#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -23698,7 +23698,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit_5fconj
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 932#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 936#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -24328,7 +24328,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 931#u32 s2
+    let (r1, s3) ← Store.cached_program s1 935#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -24340,7 +24340,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 931#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 935#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -24812,7 +24812,7 @@ def generated.part5.eo__24mk_5fdt_5fsplit
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 958#u32 s2
+    let (r1, s3) ← Store.cached_program s1 962#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -24823,7 +24823,7 @@ def generated.part5.eo__24mk_5fdt_5fsplit
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 958#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 962#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -25154,7 +25154,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5ftuple_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 957#u32 s2
+    let (r1, s3) ← Store.cached_program s1 961#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -25165,7 +25165,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5ftuple_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 957#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 961#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -25742,7 +25742,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 955#u32 s2
+    let (r1, s3) ← Store.cached_program s1 959#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -25753,7 +25753,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 955#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 959#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -27106,7 +27106,7 @@ def generated.part5.eo__24mk_5fdt_5fcons_5feq
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 952#u32 s2
+    let (r1, s3) ← Store.cached_program s1 956#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -27117,7 +27117,7 @@ def generated.part5.eo__24mk_5fdt_5fcons_5feq
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 952#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 956#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -28457,7 +28457,7 @@ def generated.part5.eo__24tuple_5fcollapse_5fupdater_5frhs
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1126#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1130#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -28469,7 +28469,7 @@ def generated.part5.eo__24tuple_5fcollapse_5fupdater_5frhs
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1126#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1130#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -29134,7 +29134,7 @@ def generated.part5.eo__24tuple_5fupdater_5felim_5frhs
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1128#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1132#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -29145,7 +29145,7 @@ def generated.part5.eo__24tuple_5fupdater_5felim_5frhs
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1128#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1132#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)

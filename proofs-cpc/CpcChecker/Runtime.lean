@@ -1487,7 +1487,7 @@ def CheckError.Insts.CoreFmtDisplay : core.fmt.Display CheckError := {
 }
 
 /-- [pathos_compiled_checker::schema::Constructor]
-    Source: 'src/schema.rs', lines 3:0-1077:1
+    Source: 'src/schema.rs', lines 3:0-1081:1
     Visibility: public -/
 @[discriminant isize]
 inductive schema.Constructor where
@@ -2040,6 +2040,8 @@ inductive schema.Constructor where
 | eo__24emb_5fr_2estr_5findexof_5fre_5femp_5fre : schema.Constructor
 | eo__24emb_5fr_2estr_5findexof_5fre_5feval : schema.Constructor
 | eo__24emb_5fr_2estr_5findexof_5fre_5fnone : schema.Constructor
+| eo__24emb_5fr_2estr_5findexof_5fre_5foob : schema.Constructor
+| eo__24emb_5fr_2estr_5findexof_5fre_5foob2 : schema.Constructor
 | eo__24emb_5fr_2estr_5findexof_5fself : schema.Constructor
 | eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre : schema.Constructor
 | eo__24emb_5fr_2estr_5findexof_5fstrip_5fprefix_5flen : schema.Constructor
@@ -2107,6 +2109,8 @@ inductive schema.Constructor where
 | eo__24emb_5fr_2estr_5freplace_5fre_5fnone : schema.Constructor
 | eo__24emb_5fr_2estr_5freplace_5fself : schema.Constructor
 | eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp : schema.Constructor
+| eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx : schema.Constructor
+| eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle : schema.Constructor
 | eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen : schema.Constructor
 | eo__24emb_5fr_2estr_5fsubstr_5fcombine1 : schema.Constructor
 | eo__24emb_5fr_2estr_5fsubstr_5fcombine2 : schema.Constructor
@@ -2596,7 +2600,7 @@ inductive lit.Lit where
 | Str : eostring.EoString → lit.Lit
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::code]:
-    Source: 'src/schema.rs', lines 1086:0-2160:2
+    Source: 'src/schema.rs', lines 1090:0-2168:2
     Visibility: public -/
 def schema.Constructor.code (self : schema.Constructor) : Result Std.U32 := do
   match self with
@@ -3286,611 +3290,617 @@ def schema.Constructor.code (self : schema.Constructor) : Result Std.U32 := do
     ok 539#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5feval => ok 540#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5fnone => ok 541#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself => ok 542#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob => ok 542#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob2 => ok 543#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself => ok 544#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre =>
-    ok 543#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fprefix_5flen =>
-    ok 544#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fsym_5flen =>
     ok 545#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fis_5fdigit_5felim => ok 546#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fconcat_5frec => ok 547#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fprefix_5flen =>
+    ok 546#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fsym_5flen =>
+    ok 547#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fis_5fdigit_5felim => ok 548#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fconcat_5frec => ok 549#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fbase =>
-    ok 548#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fconcat_5frec =>
-    ok 549#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5freplace_5fall_5finv =>
     ok 550#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5freplace_5finv => ok 551#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fsubstr_5fin_5frange =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fconcat_5frec =>
+    ok 551#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5freplace_5fall_5finv =>
     ok 552#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fupdate_5finv => ok 553#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f1 =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5freplace_5finv => ok 553#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fsubstr_5fin_5frange =>
     ok 554#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fupdate_5finv => ok 555#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f1 =>
+    ok 556#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f2 =>
-    ok 555#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ffalse => ok 556#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue => ok 557#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty => ok 558#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty_5feq => ok 559#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fid => ok 560#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim => ok 561#u32
+    ok 557#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ffalse => ok 558#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue => ok 559#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty => ok 560#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty_5feq => ok 561#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fid => ok 562#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim => ok 563#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fendpoints_5fctn =>
-    ok 562#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fendpoints_5findexof =>
-    ok 563#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fendpoints_5freplace =>
     ok 564#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fsplit_5fctn =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fendpoints_5findexof =>
     ok 565#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5felim => ok 566#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5feq => ok 567#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5fone => ok 568#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fendpoints_5freplace =>
+    ok 566#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fsplit_5fctn =>
+    ok 567#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5felim => ok 568#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5feq => ok 569#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5fone => ok 570#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fite1 =>
-    ok 569#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fite2 =>
-    ok 570#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fself =>
     ok 571#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5flen_5fid =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fite2 =>
     ok 572#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fself =>
+    ok 573#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5flen_5fid =>
+    ok 574#u32
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5flookahead_5fid_5fsimp
     =>
-    ok 573#u32
+    ok 575#u32
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5finv_5fno_5fctn1
     =>
-    ok 574#u32
+    ok 576#u32
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5finv_5fno_5fctn2
     =>
-    ok 575#u32
+    ok 577#u32
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5finv_5fno_5fctn3
     =>
-    ok 576#u32
+    ok 578#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5fself =>
-    ok 577#u32
+    ok 579#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5ftgt_5fno_5fctn
     =>
-    ok 578#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fno_5fctn =>
-    ok 579#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fself =>
     ok 580#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fempty =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fno_5fctn =>
     ok 581#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind => ok 582#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind_5fpre =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fself =>
+    ok 582#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fempty =>
     ok 583#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fid => ok 584#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fno_5fcontains =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind => ok 584#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind_5fpre =>
     ok 585#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fself => ok 586#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn => ok 587#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fid => ok 586#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fno_5fcontains =>
+    ok 587#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fself => ok 588#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn => ok 589#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn_5ffalse =>
-    ok 588#u32
+    ok 590#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5femp_5fctn_5fsrc =>
-    ok 589#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fempty => ok 590#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase =>
     ok 591#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fempty => ok 592#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase =>
+    ok 593#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat =>
-    ok 592#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fpre => ok 593#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fid => ok 594#u32
+    ok 594#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fpre => ok 595#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fid => ok 596#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains =>
-    ok 595#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fone_5fpre => ok 596#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix => ok 597#u32
+    ok 597#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fone_5fpre => ok 598#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix => ok 599#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat =>
-    ok 598#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5feval =>
-    ok 599#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5fnone =>
     ok 600#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5feval => ok 601#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone => ok 602#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself => ok 603#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5feval =>
+    ok 601#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5fnone =>
+    ok 602#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5feval => ok 603#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone => ok 604#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself => ok 605#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp =>
-    ok 604#u32
+    ok 606#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx =>
+    ok 607#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle =>
+    ok 608#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen
     =>
-    ok 605#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine1 => ok 606#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine2 => ok 607#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine3 => ok 608#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine4 => ok 609#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fconcat1 => ok 610#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fconcat2 => ok 611#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn => ok 612#u32
+    ok 609#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine1 => ok 610#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine2 => ok 611#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine3 => ok 612#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine4 => ok 613#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fconcat1 => ok 614#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fconcat2 => ok 615#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn => ok 616#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn_5fcontra =>
-    ok 613#u32
+    ok 617#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5frange =>
-    ok 614#u32
+    ok 618#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5fstart =>
-    ok 615#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5fstart_5fneg =>
-    ok 616#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5fstr => ok 617#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5feq_5fempty => ok 618#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5feq_5fempty_5fleq_5flen =>
     ok 619#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5ffull => ok 620#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5ffull_5feq => ok 621#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5finclude =>
-    ok 622#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5finclude_5fpre =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5fstart_5fneg =>
+    ok 620#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5fstr => ok 621#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5feq_5fempty => ok 622#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5feq_5fempty_5fleq_5flen =>
     ok 623#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5fnorm => ok 624#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5freplace => ok 625#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5ffull => ok 624#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5ffull_5feq => ok 625#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5finclude =>
+    ok 626#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5finclude_5fpre =>
+    ok 627#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5fnorm => ok 628#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5freplace => ok 629#u32
   |
     schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fsubstr_5fstart_5fgeq_5flen
     =>
-    ok 626#u32
+    ok 630#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fz_5feq_5fempty_5fleq =>
-    ok 627#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5felim => ok 628#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5feq => ok 629#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5fone => ok 630#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fint_5fconcat_5fneg_5fone =>
     ok 631#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fconcat => ok 632#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5felim => ok 632#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5feq => ok 633#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5fone => ok 634#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fint_5fconcat_5fneg_5fone =>
+    ok 635#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fconcat => ok 636#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5ffrom_5fint =>
-    ok 633#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fidem => ok 634#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5flen => ok 635#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fupper => ok 636#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fconcat => ok 637#u32
+    ok 637#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fidem => ok 638#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5flen => ok 639#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fupper => ok 640#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fconcat => ok 641#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5ffrom_5fint =>
-    ok 638#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fidem => ok 639#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flen => ok 640#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flower => ok 641#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5fconcat_5ffit =>
     ok 642#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fidem => ok 643#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flen => ok 644#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flower => ok 645#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5fconcat_5ffit =>
+    ok 646#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5fconcat_5ffit0 =>
-    ok 643#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5ffit => ok 644#u32
+    ok 647#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5ffit => ok 648#u32
   | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5fin_5ffirst_5fconcat =>
-    ok 645#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5foob => ok 646#u32
-  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5frev => ok 647#u32
-  | schema.Constructor.eo__24emb_5fr_2estring_5fcode_5finj => ok 648#u32
-  | schema.Constructor.eo__24emb_5fr_2estring_5fdecompose => ok 649#u32
-  | schema.Constructor.eo__24emb_5fr_2estring_5feager_5freduction => ok 650#u32
-  | schema.Constructor.eo__24emb_5fr_2estring_5fext => ok 651#u32
+    ok 649#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5foob => ok 650#u32
+  | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5frev => ok 651#u32
+  | schema.Constructor.eo__24emb_5fr_2estring_5fcode_5finj => ok 652#u32
+  | schema.Constructor.eo__24emb_5fr_2estring_5fdecompose => ok 653#u32
+  | schema.Constructor.eo__24emb_5fr_2estring_5feager_5freduction => ok 654#u32
+  | schema.Constructor.eo__24emb_5fr_2estring_5fext => ok 655#u32
   | schema.Constructor.eo__24emb_5fr_2estring_5flength_5fnon_5fempty =>
-    ok 652#u32
-  | schema.Constructor.eo__24emb_5fr_2estring_5flength_5fpos => ok 653#u32
-  | schema.Constructor.eo__24emb_5fr_2estring_5freduction => ok 654#u32
-  | schema.Constructor.eo__24emb_5fr_2estring_5fseq_5funit_5finj => ok 655#u32
-  | schema.Constructor.eo__24emb_5fr_2esymm => ok 656#u32
-  | schema.Constructor.eo__24emb_5fr_2etrans => ok 657#u32
-  | schema.Constructor.eo__24emb_5fr_2etrue_5felim => ok 658#u32
-  | schema.Constructor.eo__24emb_5fr_2etrue_5fintro => ok 659#u32
-  | schema.Constructor.eo__24emb_5fr_2eubv_5fto_5fint_5felim => ok 660#u32
-  | schema.Constructor.eo__24emb_5fr_2eubv_5fto_5fint_5frange => ok 661#u32
-  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fgeq_5felim => ok 662#u32
-  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv => ok 663#u32
+    ok 656#u32
+  | schema.Constructor.eo__24emb_5fr_2estring_5flength_5fpos => ok 657#u32
+  | schema.Constructor.eo__24emb_5fr_2estring_5freduction => ok 658#u32
+  | schema.Constructor.eo__24emb_5fr_2estring_5fseq_5funit_5finj => ok 659#u32
+  | schema.Constructor.eo__24emb_5fr_2esymm => ok 660#u32
+  | schema.Constructor.eo__24emb_5fr_2etrans => ok 661#u32
+  | schema.Constructor.eo__24emb_5fr_2etrue_5felim => ok 662#u32
+  | schema.Constructor.eo__24emb_5fr_2etrue_5fintro => ok 663#u32
+  | schema.Constructor.eo__24emb_5fr_2eubv_5fto_5fint_5felim => ok 664#u32
+  | schema.Constructor.eo__24emb_5fr_2eubv_5fto_5fint_5frange => ok 665#u32
+  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fgeq_5felim => ok 666#u32
+  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv => ok 667#u32
   | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv_5fextend =>
-    ok 664#u32
-  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv_5fextract =>
-    ok 665#u32
-  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbv2nat => ok 666#u32
-  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvule_5fequiv =>
-    ok 667#u32
-  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvult_5fequiv =>
     ok 668#u32
-  | schema.Constructor.eo__24emb_5fr_2euf_5fsbv_5fto_5fint_5felim => ok 669#u32
-  | schema.Constructor.eo__24emb_5fr_2exor_5felim1 => ok 670#u32
-  | schema.Constructor.eo__24emb_5fr_2exor_5felim2 => ok 671#u32
-  | schema.Constructor.eo__24emb_5frsm_2eallchar => ok 672#u32
-  | schema.Constructor.eo__24emb_5frsm_2echar => ok 673#u32
-  | schema.Constructor.eo__24emb_5frsm_2ecomp => ok 674#u32
-  | schema.Constructor.eo__24emb_5frsm_2econcat => ok 675#u32
-  | schema.Constructor.eo__24emb_5frsm_2eempty => ok 676#u32
-  | schema.Constructor.eo__24emb_5frsm_2eepsilon => ok 677#u32
-  | schema.Constructor.eo__24emb_5frsm_2einter => ok 678#u32
-  | schema.Constructor.eo__24emb_5frsm_2erange => ok 679#u32
-  | schema.Constructor.eo__24emb_5frsm_2estar => ok 680#u32
-  | schema.Constructor.eo__24emb_5frsm_2eunion => ok 681#u32
-  | schema.Constructor.eo__24emb_5fs_2eStuck => ok 682#u32
-  | schema.Constructor.eo__24emb_5fs_2econs => ok 683#u32
-  | schema.Constructor.eo__24emb_5fs_2enil => ok 684#u32
-  | schema.Constructor.eo__24emb_5fsbd_2econs => ok 685#u32
-  | schema.Constructor.eo__24emb_5fsbd_2enil => ok 686#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_2a => ok 687#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_2b => ok 688#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_2d => ok 689#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_2f => ok 690#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_2f_5ftotal => ok 691#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3c => ok 692#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3c_3d => ok 693#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3d => ok 694#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok 695#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3e => ok 696#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3e_3d => ok 697#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_40purify => ok 698#u32
+  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv_5fextract =>
+    ok 669#u32
+  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbv2nat => ok 670#u32
+  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvule_5fequiv =>
+    ok 671#u32
+  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvult_5fequiv =>
+    ok 672#u32
+  | schema.Constructor.eo__24emb_5fr_2euf_5fsbv_5fto_5fint_5felim => ok 673#u32
+  | schema.Constructor.eo__24emb_5fr_2exor_5felim1 => ok 674#u32
+  | schema.Constructor.eo__24emb_5fr_2exor_5felim2 => ok 675#u32
+  | schema.Constructor.eo__24emb_5frsm_2eallchar => ok 676#u32
+  | schema.Constructor.eo__24emb_5frsm_2echar => ok 677#u32
+  | schema.Constructor.eo__24emb_5frsm_2ecomp => ok 678#u32
+  | schema.Constructor.eo__24emb_5frsm_2econcat => ok 679#u32
+  | schema.Constructor.eo__24emb_5frsm_2eempty => ok 680#u32
+  | schema.Constructor.eo__24emb_5frsm_2eepsilon => ok 681#u32
+  | schema.Constructor.eo__24emb_5frsm_2einter => ok 682#u32
+  | schema.Constructor.eo__24emb_5frsm_2erange => ok 683#u32
+  | schema.Constructor.eo__24emb_5frsm_2estar => ok 684#u32
+  | schema.Constructor.eo__24emb_5frsm_2eunion => ok 685#u32
+  | schema.Constructor.eo__24emb_5fs_2eStuck => ok 686#u32
+  | schema.Constructor.eo__24emb_5fs_2econs => ok 687#u32
+  | schema.Constructor.eo__24emb_5fs_2enil => ok 688#u32
+  | schema.Constructor.eo__24emb_5fsbd_2econs => ok 689#u32
+  | schema.Constructor.eo__24emb_5fsbd_2enil => ok 690#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_2a => ok 691#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_2b => ok 692#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_2d => ok 693#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_2f => ok 694#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_2f_5ftotal => ok 695#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3c => ok 696#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3c_3d => ok 697#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3d => ok 698#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok 699#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3e => ok 700#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3e_3d => ok 701#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_40purify => ok 702#u32
   | schema.Constructor.eo__24emb_5fsm_2e_40strings_5foccur_5findex =>
-    ok 699#u32
+    ok 703#u32
   | schema.Constructor.eo__24emb_5fsm_2e_40strings_5foccur_5findex_5fre =>
-    ok 700#u32
-  | schema.Constructor.eo__24emb_5fsm_2eApply => ok 701#u32
-  | schema.Constructor.eo__24emb_5fsm_2eBinary => ok 702#u32
-  | schema.Constructor.eo__24emb_5fsm_2eBoolean => ok 703#u32
-  | schema.Constructor.eo__24emb_5fsm_2eDtCons => ok 704#u32
-  | schema.Constructor.eo__24emb_5fsm_2eDtSel => ok 705#u32
-  | schema.Constructor.eo__24emb_5fsm_2eDtTester => ok 706#u32
-  | schema.Constructor.eo__24emb_5fsm_2eNone => ok 707#u32
-  | schema.Constructor.eo__24emb_5fsm_2eNumeral => ok 708#u32
-  | schema.Constructor.eo__24emb_5fsm_2eRational => ok 709#u32
-  | schema.Constructor.eo__24emb_5fsm_2eString => ok 710#u32
-  | schema.Constructor.eo__24emb_5fsm_2eUConst => ok 711#u32
-  | schema.Constructor.eo__24emb_5fsm_2eVar => ok 712#u32
-  | schema.Constructor.eo__24emb_5fsm_2eabs => ok 713#u32
-  | schema.Constructor.eo__24emb_5fsm_2eand => ok 714#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebind => ok 715#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvadd => ok 716#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvand => ok 717#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvashr => ok 718#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvcomp => ok 719#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvlshr => ok 720#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvmul => ok 721#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvnand => ok 722#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvneg => ok 723#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvnego => ok 724#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvnor => ok 725#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvnot => ok 726#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvor => ok 727#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsaddo => ok 728#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsdiv => ok 729#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsdivo => ok 730#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsge => ok 731#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsgt => ok 732#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvshl => ok 733#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsle => ok 734#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvslt => ok 735#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsmod => ok 736#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsmulo => ok 737#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsrem => ok 738#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvssubo => ok 739#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvsub => ok 740#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvuaddo => ok 741#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvudiv => ok 742#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvuge => ok 743#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvugt => ok 744#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvule => ok 745#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvult => ok 746#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvumulo => ok 747#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvurem => ok 748#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvusubo => ok 749#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvxnor => ok 750#u32
-  | schema.Constructor.eo__24emb_5fsm_2ebvxor => ok 751#u32
-  | schema.Constructor.eo__24emb_5fsm_2echoice => ok 752#u32
-  | schema.Constructor.eo__24emb_5fsm_2econcat => ok 753#u32
-  | schema.Constructor.eo__24emb_5fsm_2ediv => ok 754#u32
-  | schema.Constructor.eo__24emb_5fsm_2ediv_5ftotal => ok 755#u32
-  | schema.Constructor.eo__24emb_5fsm_2edivisible => ok 756#u32
-  | schema.Constructor.eo__24emb_5fsm_2eexists => ok 757#u32
-  | schema.Constructor.eo__24emb_5fsm_2eextract => ok 758#u32
-  | schema.Constructor.eo__24emb_5fsm_2eforall => ok 759#u32
-  | schema.Constructor.eo__24emb_5fsm_2eint_2elog2 => ok 760#u32
-  | schema.Constructor.eo__24emb_5fsm_2eint_2epow2 => ok 761#u32
-  | schema.Constructor.eo__24emb_5fsm_2eint_5fto_5fbv => ok 762#u32
-  | schema.Constructor.eo__24emb_5fsm_2eis_5fint => ok 763#u32
-  | schema.Constructor.eo__24emb_5fsm_2eite => ok 764#u32
-  | schema.Constructor.eo__24emb_5fsm_2elam => ok 765#u32
-  | schema.Constructor.eo__24emb_5fsm_2emap_5fdiff => ok 766#u32
-  | schema.Constructor.eo__24emb_5fsm_2emod => ok 767#u32
-  | schema.Constructor.eo__24emb_5fsm_2emod_5ftotal => ok 768#u32
-  | schema.Constructor.eo__24emb_5fsm_2enot => ok 769#u32
-  | schema.Constructor.eo__24emb_5fsm_2eor => ok 770#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2e_2a => ok 771#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2e_2b => ok 772#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2e_2b_2b => ok 773#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2e_5e => ok 774#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2eall => ok 775#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2eallchar => ok 776#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2ecomp => ok 777#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2ediff => ok 778#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2einter => ok 779#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2eloop => ok 780#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2enone => ok 781#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2eopt => ok 782#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2erange => ok 783#u32
-  | schema.Constructor.eo__24emb_5fsm_2ere_2eunion => ok 784#u32
-  | schema.Constructor.eo__24emb_5fsm_2erepeat => ok 785#u32
-  | schema.Constructor.eo__24emb_5fsm_2erotate_5fleft => ok 786#u32
-  | schema.Constructor.eo__24emb_5fsm_2erotate_5fright => ok 787#u32
-  | schema.Constructor.eo__24emb_5fsm_2esbv_5fto_5fint => ok 788#u32
-  | schema.Constructor.eo__24emb_5fsm_2eselect => ok 789#u32
-  | schema.Constructor.eo__24emb_5fsm_2eseq_2eempty => ok 790#u32
-  | schema.Constructor.eo__24emb_5fsm_2eseq_2enth => ok 791#u32
-  | schema.Constructor.eo__24emb_5fsm_2eseq_2eunit => ok 792#u32
-  | schema.Constructor.eo__24emb_5fsm_2eseq_5fdiff => ok 793#u32
-  | schema.Constructor.eo__24emb_5fsm_2eset_2eempty => ok 794#u32
-  | schema.Constructor.eo__24emb_5fsm_2eset_2einter => ok 795#u32
-  | schema.Constructor.eo__24emb_5fsm_2eset_2emember => ok 796#u32
-  | schema.Constructor.eo__24emb_5fsm_2eset_2eminus => ok 797#u32
-  | schema.Constructor.eo__24emb_5fsm_2eset_2esingleton => ok 798#u32
-  | schema.Constructor.eo__24emb_5fsm_2eset_2esubset => ok 799#u32
-  | schema.Constructor.eo__24emb_5fsm_2eset_2eunion => ok 800#u32
-  | schema.Constructor.eo__24emb_5fsm_2esign_5fextend => ok 801#u32
-  | schema.Constructor.eo__24emb_5fsm_2estore => ok 802#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2e_2b_2b => ok 803#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2e_3c => ok 804#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2e_3c_3d => ok 805#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eat => ok 806#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2econtains => ok 807#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fcode => ok 808#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fint => ok 809#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2ein_5fre => ok 810#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eindexof => ok 811#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eindexof_5fre => ok 812#u32
+    ok 704#u32
+  | schema.Constructor.eo__24emb_5fsm_2eApply => ok 705#u32
+  | schema.Constructor.eo__24emb_5fsm_2eBinary => ok 706#u32
+  | schema.Constructor.eo__24emb_5fsm_2eBoolean => ok 707#u32
+  | schema.Constructor.eo__24emb_5fsm_2eDtCons => ok 708#u32
+  | schema.Constructor.eo__24emb_5fsm_2eDtSel => ok 709#u32
+  | schema.Constructor.eo__24emb_5fsm_2eDtTester => ok 710#u32
+  | schema.Constructor.eo__24emb_5fsm_2eNone => ok 711#u32
+  | schema.Constructor.eo__24emb_5fsm_2eNumeral => ok 712#u32
+  | schema.Constructor.eo__24emb_5fsm_2eRational => ok 713#u32
+  | schema.Constructor.eo__24emb_5fsm_2eString => ok 714#u32
+  | schema.Constructor.eo__24emb_5fsm_2eUConst => ok 715#u32
+  | schema.Constructor.eo__24emb_5fsm_2eVar => ok 716#u32
+  | schema.Constructor.eo__24emb_5fsm_2eabs => ok 717#u32
+  | schema.Constructor.eo__24emb_5fsm_2eand => ok 718#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebind => ok 719#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvadd => ok 720#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvand => ok 721#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvashr => ok 722#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvcomp => ok 723#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvlshr => ok 724#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvmul => ok 725#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvnand => ok 726#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvneg => ok 727#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvnego => ok 728#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvnor => ok 729#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvnot => ok 730#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvor => ok 731#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsaddo => ok 732#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsdiv => ok 733#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsdivo => ok 734#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsge => ok 735#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsgt => ok 736#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvshl => ok 737#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsle => ok 738#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvslt => ok 739#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsmod => ok 740#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsmulo => ok 741#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsrem => ok 742#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvssubo => ok 743#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvsub => ok 744#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvuaddo => ok 745#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvudiv => ok 746#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvuge => ok 747#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvugt => ok 748#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvule => ok 749#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvult => ok 750#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvumulo => ok 751#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvurem => ok 752#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvusubo => ok 753#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvxnor => ok 754#u32
+  | schema.Constructor.eo__24emb_5fsm_2ebvxor => ok 755#u32
+  | schema.Constructor.eo__24emb_5fsm_2echoice => ok 756#u32
+  | schema.Constructor.eo__24emb_5fsm_2econcat => ok 757#u32
+  | schema.Constructor.eo__24emb_5fsm_2ediv => ok 758#u32
+  | schema.Constructor.eo__24emb_5fsm_2ediv_5ftotal => ok 759#u32
+  | schema.Constructor.eo__24emb_5fsm_2edivisible => ok 760#u32
+  | schema.Constructor.eo__24emb_5fsm_2eexists => ok 761#u32
+  | schema.Constructor.eo__24emb_5fsm_2eextract => ok 762#u32
+  | schema.Constructor.eo__24emb_5fsm_2eforall => ok 763#u32
+  | schema.Constructor.eo__24emb_5fsm_2eint_2elog2 => ok 764#u32
+  | schema.Constructor.eo__24emb_5fsm_2eint_2epow2 => ok 765#u32
+  | schema.Constructor.eo__24emb_5fsm_2eint_5fto_5fbv => ok 766#u32
+  | schema.Constructor.eo__24emb_5fsm_2eis_5fint => ok 767#u32
+  | schema.Constructor.eo__24emb_5fsm_2eite => ok 768#u32
+  | schema.Constructor.eo__24emb_5fsm_2elam => ok 769#u32
+  | schema.Constructor.eo__24emb_5fsm_2emap_5fdiff => ok 770#u32
+  | schema.Constructor.eo__24emb_5fsm_2emod => ok 771#u32
+  | schema.Constructor.eo__24emb_5fsm_2emod_5ftotal => ok 772#u32
+  | schema.Constructor.eo__24emb_5fsm_2enot => ok 773#u32
+  | schema.Constructor.eo__24emb_5fsm_2eor => ok 774#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2e_2a => ok 775#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2e_2b => ok 776#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2e_2b_2b => ok 777#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2e_5e => ok 778#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2eall => ok 779#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2eallchar => ok 780#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2ecomp => ok 781#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2ediff => ok 782#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2einter => ok 783#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2eloop => ok 784#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2enone => ok 785#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2eopt => ok 786#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2erange => ok 787#u32
+  | schema.Constructor.eo__24emb_5fsm_2ere_2eunion => ok 788#u32
+  | schema.Constructor.eo__24emb_5fsm_2erepeat => ok 789#u32
+  | schema.Constructor.eo__24emb_5fsm_2erotate_5fleft => ok 790#u32
+  | schema.Constructor.eo__24emb_5fsm_2erotate_5fright => ok 791#u32
+  | schema.Constructor.eo__24emb_5fsm_2esbv_5fto_5fint => ok 792#u32
+  | schema.Constructor.eo__24emb_5fsm_2eselect => ok 793#u32
+  | schema.Constructor.eo__24emb_5fsm_2eseq_2eempty => ok 794#u32
+  | schema.Constructor.eo__24emb_5fsm_2eseq_2enth => ok 795#u32
+  | schema.Constructor.eo__24emb_5fsm_2eseq_2eunit => ok 796#u32
+  | schema.Constructor.eo__24emb_5fsm_2eseq_5fdiff => ok 797#u32
+  | schema.Constructor.eo__24emb_5fsm_2eset_2eempty => ok 798#u32
+  | schema.Constructor.eo__24emb_5fsm_2eset_2einter => ok 799#u32
+  | schema.Constructor.eo__24emb_5fsm_2eset_2emember => ok 800#u32
+  | schema.Constructor.eo__24emb_5fsm_2eset_2eminus => ok 801#u32
+  | schema.Constructor.eo__24emb_5fsm_2eset_2esingleton => ok 802#u32
+  | schema.Constructor.eo__24emb_5fsm_2eset_2esubset => ok 803#u32
+  | schema.Constructor.eo__24emb_5fsm_2eset_2eunion => ok 804#u32
+  | schema.Constructor.eo__24emb_5fsm_2esign_5fextend => ok 805#u32
+  | schema.Constructor.eo__24emb_5fsm_2estore => ok 806#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2e_2b_2b => ok 807#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2e_3c => ok 808#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2e_3c_3d => ok 809#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eat => ok 810#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2econtains => ok 811#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fcode => ok 812#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2efrom_5fint => ok 813#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2ein_5fre => ok 814#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eindexof => ok 815#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eindexof_5fre => ok 816#u32
   | schema.Constructor.eo__24emb_5fsm_2estr_2eindexof_5fre_5fsplit =>
-    ok 813#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eis_5fdigit => ok 814#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2elen => ok 815#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eprefixof => ok 816#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace => ok 817#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace_5fall => ok 818#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace_5fre => ok 819#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace_5fre_5fall => ok 820#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2erev => ok 821#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2esubstr => ok 822#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2esuffixof => ok 823#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fcode => ok 824#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fint => ok 825#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5flower => ok 826#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fre => ok 827#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fupper => ok 828#u32
-  | schema.Constructor.eo__24emb_5fsm_2estr_2eupdate => ok 829#u32
-  | schema.Constructor.eo__24emb_5fsm_2eto_5fint => ok 830#u32
-  | schema.Constructor.eo__24emb_5fsm_2eto_5freal => ok 831#u32
-  | schema.Constructor.eo__24emb_5fsm_2eubv_5fto_5fint => ok 832#u32
-  | schema.Constructor.eo__24emb_5fsm_2euneg => ok 833#u32
-  | schema.Constructor.eo__24emb_5fsm_2exor => ok 834#u32
-  | schema.Constructor.eo__24emb_5fsm_2ezero_5fextend => ok 835#u32
-  | schema.Constructor.eo__24emb_5fso_2eassume => ok 836#u32
-  | schema.Constructor.eo__24emb_5fso_2eassume_5fpush => ok 837#u32
-  | schema.Constructor.eo__24emb_5fso_2eproven => ok 838#u32
-  | schema.Constructor.eo__24emb_5fssm_2econs => ok 839#u32
-  | schema.Constructor.eo__24emb_5fssm_2eempty => ok 840#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eBitVec => ok 841#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eBool => ok 842#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eChar => ok 843#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eDatatype => ok 844#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok 845#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok 846#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eInt => ok 847#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eMap => ok 848#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eNone => ok 849#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eReal => ok 850#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eRegLan => ok 851#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok 852#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eSet => ok 853#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok 854#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok 855#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eApply => ok 856#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eBinary => ok 857#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eBoolean => ok 858#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eChar => ok 859#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok 860#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eFun => ok 861#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eMap => ok 862#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok 863#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok 864#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eReal => ok 865#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eRegLan => ok 866#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok 867#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eSet => ok 868#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok 869#u32
-  | schema.Constructor.eo__24eo_5fCmd => ok 870#u32
-  | schema.Constructor.eo__24eo_5fList => ok 871#u32
-  | schema.Constructor.eo__24eo_5fList_5fcons => ok 872#u32
-  | schema.Constructor.eo__24eo_5fList_5fnil => ok 873#u32
-  | schema.Constructor.eo__24eo_5fProof => ok 874#u32
-  | schema.Constructor.eo__24eo_5fRule => ok 875#u32
-  | schema.Constructor.eo__24eo_5fTerm => ok 876#u32
-  | schema.Constructor.eo__24eo_5fpf => ok 877#u32
-  | schema.Constructor.eo__24eoo_5f_2d_2e2 => ok 878#u32
-  | schema.Constructor.eo__24smt_5fMap => ok 879#u32
-  | schema.Constructor.eo__24smt_5fSeq => ok 880#u32
-  | schema.Constructor.eo__24smt_5fTerm => ok 881#u32
-  | schema.Constructor.eo__24smt_5fType => ok 882#u32
-  | schema.Constructor.eo__24smt_5fValue => ok 883#u32
-  | schema.Constructor.eo__2a => ok 884#u32
-  | schema.Constructor.eo__2b => ok 885#u32
-  | schema.Constructor.eo__2d => ok 886#u32
-  | schema.Constructor.eo__2f => ok 887#u32
-  | schema.Constructor.eo__2f_5ftotal => ok 888#u32
-  | schema.Constructor.eo__3c => ok 889#u32
-  | schema.Constructor.eo__3c_3d => ok 890#u32
-  | schema.Constructor.eo__3d => ok 891#u32
-  | schema.Constructor.eo__3d_3e => ok 892#u32
-  | schema.Constructor.eo__3e => ok 893#u32
-  | schema.Constructor.eo__3e_3d => ok 894#u32
-  | schema.Constructor.eo__40_40Monomial => ok 895#u32
-  | schema.Constructor.eo__40_40Pair => ok 896#u32
-  | schema.Constructor.eo__40_40Polynomial => ok 897#u32
-  | schema.Constructor.eo__40_40TypedList => ok 898#u32
-  | schema.Constructor.eo__40_40TypedList_2econs => ok 899#u32
-  | schema.Constructor.eo__40_40TypedList_2enil => ok 900#u32
-  | schema.Constructor.eo__40_40aci_5fsorted => ok 901#u32
-  | schema.Constructor.eo__40_40mon => ok 902#u32
-  | schema.Constructor.eo__40_40pair => ok 903#u32
-  | schema.Constructor.eo__40_40poly => ok 904#u32
-  | schema.Constructor.eo__40_40poly_2ezero => ok 905#u32
-  | schema.Constructor.eo__40array_5fdeq_5fdiff => ok 906#u32
-  | schema.Constructor.eo__40bit => ok 907#u32
-  | schema.Constructor.eo__40bvsize => ok 908#u32
-  | schema.Constructor.eo__40const => ok 909#u32
-  | schema.Constructor.eo__40div_5fby_5fzero => ok 910#u32
-  | schema.Constructor.eo__40from_5fbools => ok 911#u32
-  | schema.Constructor.eo__40int_5fdiv_5fby_5fzero => ok 912#u32
-  | schema.Constructor.eo__40mod_5fby_5fzero => ok 913#u32
-  | schema.Constructor.eo__40purify => ok 914#u32
-  | schema.Constructor.eo__40quantifiers_5fskolemize => ok 915#u32
-  | schema.Constructor.eo__40re_5funfold_5fpos_5fcomponent => ok 916#u32
-  | schema.Constructor.eo__40sets_5fdeq_5fdiff => ok 917#u32
-  | schema.Constructor.eo__40strings_5fdeq_5fdiff => ok 918#u32
-  | schema.Constructor.eo__40strings_5fitos_5fresult => ok 919#u32
-  | schema.Constructor.eo__40strings_5fnum_5foccur => ok 920#u32
-  | schema.Constructor.eo__40strings_5fnum_5foccur_5fre => ok 921#u32
-  | schema.Constructor.eo__40strings_5foccur_5findex => ok 922#u32
-  | schema.Constructor.eo__40strings_5foccur_5findex_5fre => ok 923#u32
-  | schema.Constructor.eo__40strings_5freplace_5fall_5fresult => ok 924#u32
+    ok 817#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eis_5fdigit => ok 818#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2elen => ok 819#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eprefixof => ok 820#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace => ok 821#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace_5fall => ok 822#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace_5fre => ok 823#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2ereplace_5fre_5fall => ok 824#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2erev => ok 825#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2esubstr => ok 826#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2esuffixof => ok 827#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fcode => ok 828#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fint => ok 829#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5flower => ok 830#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fre => ok 831#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eto_5fupper => ok 832#u32
+  | schema.Constructor.eo__24emb_5fsm_2estr_2eupdate => ok 833#u32
+  | schema.Constructor.eo__24emb_5fsm_2eto_5fint => ok 834#u32
+  | schema.Constructor.eo__24emb_5fsm_2eto_5freal => ok 835#u32
+  | schema.Constructor.eo__24emb_5fsm_2eubv_5fto_5fint => ok 836#u32
+  | schema.Constructor.eo__24emb_5fsm_2euneg => ok 837#u32
+  | schema.Constructor.eo__24emb_5fsm_2exor => ok 838#u32
+  | schema.Constructor.eo__24emb_5fsm_2ezero_5fextend => ok 839#u32
+  | schema.Constructor.eo__24emb_5fso_2eassume => ok 840#u32
+  | schema.Constructor.eo__24emb_5fso_2eassume_5fpush => ok 841#u32
+  | schema.Constructor.eo__24emb_5fso_2eproven => ok 842#u32
+  | schema.Constructor.eo__24emb_5fssm_2econs => ok 843#u32
+  | schema.Constructor.eo__24emb_5fssm_2eempty => ok 844#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eBitVec => ok 845#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eBool => ok 846#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eChar => ok 847#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eDatatype => ok 848#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok 849#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok 850#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eInt => ok 851#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eMap => ok 852#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eNone => ok 853#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eReal => ok 854#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eRegLan => ok 855#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok 856#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eSet => ok 857#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok 858#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok 859#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eApply => ok 860#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eBinary => ok 861#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eBoolean => ok 862#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eChar => ok 863#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok 864#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eFun => ok 865#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eMap => ok 866#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok 867#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok 868#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eReal => ok 869#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eRegLan => ok 870#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok 871#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eSet => ok 872#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok 873#u32
+  | schema.Constructor.eo__24eo_5fCmd => ok 874#u32
+  | schema.Constructor.eo__24eo_5fList => ok 875#u32
+  | schema.Constructor.eo__24eo_5fList_5fcons => ok 876#u32
+  | schema.Constructor.eo__24eo_5fList_5fnil => ok 877#u32
+  | schema.Constructor.eo__24eo_5fProof => ok 878#u32
+  | schema.Constructor.eo__24eo_5fRule => ok 879#u32
+  | schema.Constructor.eo__24eo_5fTerm => ok 880#u32
+  | schema.Constructor.eo__24eo_5fpf => ok 881#u32
+  | schema.Constructor.eo__24eoo_5f_2d_2e2 => ok 882#u32
+  | schema.Constructor.eo__24smt_5fMap => ok 883#u32
+  | schema.Constructor.eo__24smt_5fSeq => ok 884#u32
+  | schema.Constructor.eo__24smt_5fTerm => ok 885#u32
+  | schema.Constructor.eo__24smt_5fType => ok 886#u32
+  | schema.Constructor.eo__24smt_5fValue => ok 887#u32
+  | schema.Constructor.eo__2a => ok 888#u32
+  | schema.Constructor.eo__2b => ok 889#u32
+  | schema.Constructor.eo__2d => ok 890#u32
+  | schema.Constructor.eo__2f => ok 891#u32
+  | schema.Constructor.eo__2f_5ftotal => ok 892#u32
+  | schema.Constructor.eo__3c => ok 893#u32
+  | schema.Constructor.eo__3c_3d => ok 894#u32
+  | schema.Constructor.eo__3d => ok 895#u32
+  | schema.Constructor.eo__3d_3e => ok 896#u32
+  | schema.Constructor.eo__3e => ok 897#u32
+  | schema.Constructor.eo__3e_3d => ok 898#u32
+  | schema.Constructor.eo__40_40Monomial => ok 899#u32
+  | schema.Constructor.eo__40_40Pair => ok 900#u32
+  | schema.Constructor.eo__40_40Polynomial => ok 901#u32
+  | schema.Constructor.eo__40_40TypedList => ok 902#u32
+  | schema.Constructor.eo__40_40TypedList_2econs => ok 903#u32
+  | schema.Constructor.eo__40_40TypedList_2enil => ok 904#u32
+  | schema.Constructor.eo__40_40aci_5fsorted => ok 905#u32
+  | schema.Constructor.eo__40_40mon => ok 906#u32
+  | schema.Constructor.eo__40_40pair => ok 907#u32
+  | schema.Constructor.eo__40_40poly => ok 908#u32
+  | schema.Constructor.eo__40_40poly_2ezero => ok 909#u32
+  | schema.Constructor.eo__40array_5fdeq_5fdiff => ok 910#u32
+  | schema.Constructor.eo__40bit => ok 911#u32
+  | schema.Constructor.eo__40bvsize => ok 912#u32
+  | schema.Constructor.eo__40const => ok 913#u32
+  | schema.Constructor.eo__40div_5fby_5fzero => ok 914#u32
+  | schema.Constructor.eo__40from_5fbools => ok 915#u32
+  | schema.Constructor.eo__40int_5fdiv_5fby_5fzero => ok 916#u32
+  | schema.Constructor.eo__40mod_5fby_5fzero => ok 917#u32
+  | schema.Constructor.eo__40purify => ok 918#u32
+  | schema.Constructor.eo__40quantifiers_5fskolemize => ok 919#u32
+  | schema.Constructor.eo__40re_5funfold_5fpos_5fcomponent => ok 920#u32
+  | schema.Constructor.eo__40sets_5fdeq_5fdiff => ok 921#u32
+  | schema.Constructor.eo__40strings_5fdeq_5fdiff => ok 922#u32
+  | schema.Constructor.eo__40strings_5fitos_5fresult => ok 923#u32
+  | schema.Constructor.eo__40strings_5fnum_5foccur => ok 924#u32
+  | schema.Constructor.eo__40strings_5fnum_5foccur_5fre => ok 925#u32
+  | schema.Constructor.eo__40strings_5foccur_5findex => ok 926#u32
+  | schema.Constructor.eo__40strings_5foccur_5findex_5fre => ok 927#u32
+  | schema.Constructor.eo__40strings_5freplace_5fall_5fresult => ok 928#u32
   | schema.Constructor.eo__40strings_5freplace_5fre_5fall_5fresult =>
-    ok 925#u32
-  | schema.Constructor.eo__40strings_5fstoi_5fnon_5fdigit => ok 926#u32
-  | schema.Constructor.eo__40strings_5fstoi_5fresult => ok 927#u32
-  | schema.Constructor.eo__40witness_5fstring_5flength => ok 928#u32
-  | schema.Constructor.eo_Array => ok 929#u32
-  | schema.Constructor.eo_BitVec => ok 930#u32
-  | schema.Constructor.eo_Char => ok 931#u32
-  | schema.Constructor.eo_Int => ok 932#u32
-  | schema.Constructor.eo_Real => ok 933#u32
-  | schema.Constructor.eo_RegLan => ok 934#u32
-  | schema.Constructor.eo_Seq => ok 935#u32
-  | schema.Constructor.eo_Set => ok 936#u32
-  | schema.Constructor.eo_Tuple => ok 937#u32
-  | schema.Constructor.eo_UnitTuple => ok 938#u32
-  | schema.Constructor.eo_abs => ok 939#u32
-  | schema.Constructor.eo_and => ok 940#u32
-  | schema.Constructor.eo_bvadd => ok 941#u32
-  | schema.Constructor.eo_bvand => ok 942#u32
-  | schema.Constructor.eo_bvashr => ok 943#u32
-  | schema.Constructor.eo_bvcomp => ok 944#u32
-  | schema.Constructor.eo_bvite => ok 945#u32
-  | schema.Constructor.eo_bvlshr => ok 946#u32
-  | schema.Constructor.eo_bvmul => ok 947#u32
-  | schema.Constructor.eo_bvnand => ok 948#u32
-  | schema.Constructor.eo_bvneg => ok 949#u32
-  | schema.Constructor.eo_bvnego => ok 950#u32
-  | schema.Constructor.eo_bvnor => ok 951#u32
-  | schema.Constructor.eo_bvnot => ok 952#u32
-  | schema.Constructor.eo_bvor => ok 953#u32
-  | schema.Constructor.eo_bvredand => ok 954#u32
-  | schema.Constructor.eo_bvredor => ok 955#u32
-  | schema.Constructor.eo_bvsaddo => ok 956#u32
-  | schema.Constructor.eo_bvsdiv => ok 957#u32
-  | schema.Constructor.eo_bvsdivo => ok 958#u32
-  | schema.Constructor.eo_bvsge => ok 959#u32
-  | schema.Constructor.eo_bvsgt => ok 960#u32
-  | schema.Constructor.eo_bvshl => ok 961#u32
-  | schema.Constructor.eo_bvsle => ok 962#u32
-  | schema.Constructor.eo_bvslt => ok 963#u32
-  | schema.Constructor.eo_bvsltbv => ok 964#u32
-  | schema.Constructor.eo_bvsmod => ok 965#u32
-  | schema.Constructor.eo_bvsmulo => ok 966#u32
-  | schema.Constructor.eo_bvsrem => ok 967#u32
-  | schema.Constructor.eo_bvssubo => ok 968#u32
-  | schema.Constructor.eo_bvsub => ok 969#u32
-  | schema.Constructor.eo_bvuaddo => ok 970#u32
-  | schema.Constructor.eo_bvudiv => ok 971#u32
-  | schema.Constructor.eo_bvuge => ok 972#u32
-  | schema.Constructor.eo_bvugt => ok 973#u32
-  | schema.Constructor.eo_bvule => ok 974#u32
-  | schema.Constructor.eo_bvult => ok 975#u32
-  | schema.Constructor.eo_bvultbv => ok 976#u32
-  | schema.Constructor.eo_bvumulo => ok 977#u32
-  | schema.Constructor.eo_bvurem => ok 978#u32
-  | schema.Constructor.eo_bvusubo => ok 979#u32
-  | schema.Constructor.eo_bvxnor => ok 980#u32
-  | schema.Constructor.eo_bvxor => ok 981#u32
-  | schema.Constructor.eo_concat => ok 982#u32
-  | schema.Constructor.eo_distinct => ok 983#u32
-  | schema.Constructor.eo_div => ok 984#u32
-  | schema.Constructor.eo_div_5ftotal => ok 985#u32
-  | schema.Constructor.eo_divisible => ok 986#u32
-  | schema.Constructor.eo_exists => ok 987#u32
-  | schema.Constructor.eo_extract => ok 988#u32
-  | schema.Constructor.eo_forall => ok 989#u32
-  | schema.Constructor.eo_int_2eispow2 => ok 990#u32
-  | schema.Constructor.eo_int_2elog2 => ok 991#u32
-  | schema.Constructor.eo_int_2epow2 => ok 992#u32
-  | schema.Constructor.eo_int_5fto_5fbv => ok 993#u32
-  | schema.Constructor.eo_is => ok 994#u32
-  | schema.Constructor.eo_is_5fint => ok 995#u32
-  | schema.Constructor.eo_ite => ok 996#u32
-  | schema.Constructor.eo_lambda => ok 997#u32
-  | schema.Constructor.eo_mod => ok 998#u32
-  | schema.Constructor.eo_mod_5ftotal => ok 999#u32
-  | schema.Constructor.eo_not => ok 1000#u32
-  | schema.Constructor.eo_or => ok 1001#u32
-  | schema.Constructor.eo_re_2e_2a => ok 1002#u32
-  | schema.Constructor.eo_re_2e_2b => ok 1003#u32
-  | schema.Constructor.eo_re_2e_2b_2b => ok 1004#u32
-  | schema.Constructor.eo_re_2e_5e => ok 1005#u32
-  | schema.Constructor.eo_re_2eall => ok 1006#u32
-  | schema.Constructor.eo_re_2eallchar => ok 1007#u32
-  | schema.Constructor.eo_re_2ecomp => ok 1008#u32
-  | schema.Constructor.eo_re_2ediff => ok 1009#u32
-  | schema.Constructor.eo_re_2einter => ok 1010#u32
-  | schema.Constructor.eo_re_2eloop => ok 1011#u32
-  | schema.Constructor.eo_re_2enone => ok 1012#u32
-  | schema.Constructor.eo_re_2eopt => ok 1013#u32
-  | schema.Constructor.eo_re_2erange => ok 1014#u32
-  | schema.Constructor.eo_re_2eunion => ok 1015#u32
-  | schema.Constructor.eo_repeat => ok 1016#u32
-  | schema.Constructor.eo_rotate_5fleft => ok 1017#u32
-  | schema.Constructor.eo_rotate_5fright => ok 1018#u32
-  | schema.Constructor.eo_sbv_5fto_5fint => ok 1019#u32
-  | schema.Constructor.eo_select => ok 1020#u32
-  | schema.Constructor.eo_seq_2eempty => ok 1021#u32
-  | schema.Constructor.eo_seq_2enth => ok 1022#u32
-  | schema.Constructor.eo_seq_2eunit => ok 1023#u32
-  | schema.Constructor.eo_set_2echoose => ok 1024#u32
-  | schema.Constructor.eo_set_2eempty => ok 1025#u32
-  | schema.Constructor.eo_set_2einsert => ok 1026#u32
-  | schema.Constructor.eo_set_2einter => ok 1027#u32
-  | schema.Constructor.eo_set_2eis_5fempty => ok 1028#u32
-  | schema.Constructor.eo_set_2eis_5fsingleton => ok 1029#u32
-  | schema.Constructor.eo_set_2emember => ok 1030#u32
-  | schema.Constructor.eo_set_2eminus => ok 1031#u32
-  | schema.Constructor.eo_set_2esingleton => ok 1032#u32
-  | schema.Constructor.eo_set_2esubset => ok 1033#u32
-  | schema.Constructor.eo_set_2eunion => ok 1034#u32
-  | schema.Constructor.eo_sign_5fextend => ok 1035#u32
-  | schema.Constructor.eo_store => ok 1036#u32
-  | schema.Constructor.eo_str_2e_2b_2b => ok 1037#u32
-  | schema.Constructor.eo_str_2e_3c => ok 1038#u32
-  | schema.Constructor.eo_str_2e_3c_3d => ok 1039#u32
-  | schema.Constructor.eo_str_2eat => ok 1040#u32
-  | schema.Constructor.eo_str_2econtains => ok 1041#u32
-  | schema.Constructor.eo_str_2efrom_5fcode => ok 1042#u32
-  | schema.Constructor.eo_str_2efrom_5fint => ok 1043#u32
-  | schema.Constructor.eo_str_2ein_5fre => ok 1044#u32
-  | schema.Constructor.eo_str_2eindexof => ok 1045#u32
-  | schema.Constructor.eo_str_2eindexof_5fre => ok 1046#u32
-  | schema.Constructor.eo_str_2eis_5fdigit => ok 1047#u32
-  | schema.Constructor.eo_str_2elen => ok 1048#u32
-  | schema.Constructor.eo_str_2eprefixof => ok 1049#u32
-  | schema.Constructor.eo_str_2ereplace => ok 1050#u32
-  | schema.Constructor.eo_str_2ereplace_5fall => ok 1051#u32
-  | schema.Constructor.eo_str_2ereplace_5fre => ok 1052#u32
-  | schema.Constructor.eo_str_2ereplace_5fre_5fall => ok 1053#u32
-  | schema.Constructor.eo_str_2erev => ok 1054#u32
-  | schema.Constructor.eo_str_2esubstr => ok 1055#u32
-  | schema.Constructor.eo_str_2esuffixof => ok 1056#u32
-  | schema.Constructor.eo_str_2eto_5fcode => ok 1057#u32
-  | schema.Constructor.eo_str_2eto_5fint => ok 1058#u32
-  | schema.Constructor.eo_str_2eto_5flower => ok 1059#u32
-  | schema.Constructor.eo_str_2eto_5fre => ok 1060#u32
-  | schema.Constructor.eo_str_2eto_5fupper => ok 1061#u32
-  | schema.Constructor.eo_str_2eupdate => ok 1062#u32
-  | schema.Constructor.eo_to_5fint => ok 1063#u32
-  | schema.Constructor.eo_to_5freal => ok 1064#u32
-  | schema.Constructor.eo_tuple => ok 1065#u32
-  | schema.Constructor.eo_tuple_2eselect => ok 1066#u32
-  | schema.Constructor.eo_tuple_2eunit => ok 1067#u32
-  | schema.Constructor.eo_tuple_2eupdate => ok 1068#u32
-  | schema.Constructor.eo_ubv_5fto_5fint => ok 1069#u32
-  | schema.Constructor.eo_update => ok 1070#u32
-  | schema.Constructor.eo_xor => ok 1071#u32
-  | schema.Constructor.eo_zero_5fextend => ok 1072#u32
+    ok 929#u32
+  | schema.Constructor.eo__40strings_5fstoi_5fnon_5fdigit => ok 930#u32
+  | schema.Constructor.eo__40strings_5fstoi_5fresult => ok 931#u32
+  | schema.Constructor.eo__40witness_5fstring_5flength => ok 932#u32
+  | schema.Constructor.eo_Array => ok 933#u32
+  | schema.Constructor.eo_BitVec => ok 934#u32
+  | schema.Constructor.eo_Char => ok 935#u32
+  | schema.Constructor.eo_Int => ok 936#u32
+  | schema.Constructor.eo_Real => ok 937#u32
+  | schema.Constructor.eo_RegLan => ok 938#u32
+  | schema.Constructor.eo_Seq => ok 939#u32
+  | schema.Constructor.eo_Set => ok 940#u32
+  | schema.Constructor.eo_Tuple => ok 941#u32
+  | schema.Constructor.eo_UnitTuple => ok 942#u32
+  | schema.Constructor.eo_abs => ok 943#u32
+  | schema.Constructor.eo_and => ok 944#u32
+  | schema.Constructor.eo_bvadd => ok 945#u32
+  | schema.Constructor.eo_bvand => ok 946#u32
+  | schema.Constructor.eo_bvashr => ok 947#u32
+  | schema.Constructor.eo_bvcomp => ok 948#u32
+  | schema.Constructor.eo_bvite => ok 949#u32
+  | schema.Constructor.eo_bvlshr => ok 950#u32
+  | schema.Constructor.eo_bvmul => ok 951#u32
+  | schema.Constructor.eo_bvnand => ok 952#u32
+  | schema.Constructor.eo_bvneg => ok 953#u32
+  | schema.Constructor.eo_bvnego => ok 954#u32
+  | schema.Constructor.eo_bvnor => ok 955#u32
+  | schema.Constructor.eo_bvnot => ok 956#u32
+  | schema.Constructor.eo_bvor => ok 957#u32
+  | schema.Constructor.eo_bvredand => ok 958#u32
+  | schema.Constructor.eo_bvredor => ok 959#u32
+  | schema.Constructor.eo_bvsaddo => ok 960#u32
+  | schema.Constructor.eo_bvsdiv => ok 961#u32
+  | schema.Constructor.eo_bvsdivo => ok 962#u32
+  | schema.Constructor.eo_bvsge => ok 963#u32
+  | schema.Constructor.eo_bvsgt => ok 964#u32
+  | schema.Constructor.eo_bvshl => ok 965#u32
+  | schema.Constructor.eo_bvsle => ok 966#u32
+  | schema.Constructor.eo_bvslt => ok 967#u32
+  | schema.Constructor.eo_bvsltbv => ok 968#u32
+  | schema.Constructor.eo_bvsmod => ok 969#u32
+  | schema.Constructor.eo_bvsmulo => ok 970#u32
+  | schema.Constructor.eo_bvsrem => ok 971#u32
+  | schema.Constructor.eo_bvssubo => ok 972#u32
+  | schema.Constructor.eo_bvsub => ok 973#u32
+  | schema.Constructor.eo_bvuaddo => ok 974#u32
+  | schema.Constructor.eo_bvudiv => ok 975#u32
+  | schema.Constructor.eo_bvuge => ok 976#u32
+  | schema.Constructor.eo_bvugt => ok 977#u32
+  | schema.Constructor.eo_bvule => ok 978#u32
+  | schema.Constructor.eo_bvult => ok 979#u32
+  | schema.Constructor.eo_bvultbv => ok 980#u32
+  | schema.Constructor.eo_bvumulo => ok 981#u32
+  | schema.Constructor.eo_bvurem => ok 982#u32
+  | schema.Constructor.eo_bvusubo => ok 983#u32
+  | schema.Constructor.eo_bvxnor => ok 984#u32
+  | schema.Constructor.eo_bvxor => ok 985#u32
+  | schema.Constructor.eo_concat => ok 986#u32
+  | schema.Constructor.eo_distinct => ok 987#u32
+  | schema.Constructor.eo_div => ok 988#u32
+  | schema.Constructor.eo_div_5ftotal => ok 989#u32
+  | schema.Constructor.eo_divisible => ok 990#u32
+  | schema.Constructor.eo_exists => ok 991#u32
+  | schema.Constructor.eo_extract => ok 992#u32
+  | schema.Constructor.eo_forall => ok 993#u32
+  | schema.Constructor.eo_int_2eispow2 => ok 994#u32
+  | schema.Constructor.eo_int_2elog2 => ok 995#u32
+  | schema.Constructor.eo_int_2epow2 => ok 996#u32
+  | schema.Constructor.eo_int_5fto_5fbv => ok 997#u32
+  | schema.Constructor.eo_is => ok 998#u32
+  | schema.Constructor.eo_is_5fint => ok 999#u32
+  | schema.Constructor.eo_ite => ok 1000#u32
+  | schema.Constructor.eo_lambda => ok 1001#u32
+  | schema.Constructor.eo_mod => ok 1002#u32
+  | schema.Constructor.eo_mod_5ftotal => ok 1003#u32
+  | schema.Constructor.eo_not => ok 1004#u32
+  | schema.Constructor.eo_or => ok 1005#u32
+  | schema.Constructor.eo_re_2e_2a => ok 1006#u32
+  | schema.Constructor.eo_re_2e_2b => ok 1007#u32
+  | schema.Constructor.eo_re_2e_2b_2b => ok 1008#u32
+  | schema.Constructor.eo_re_2e_5e => ok 1009#u32
+  | schema.Constructor.eo_re_2eall => ok 1010#u32
+  | schema.Constructor.eo_re_2eallchar => ok 1011#u32
+  | schema.Constructor.eo_re_2ecomp => ok 1012#u32
+  | schema.Constructor.eo_re_2ediff => ok 1013#u32
+  | schema.Constructor.eo_re_2einter => ok 1014#u32
+  | schema.Constructor.eo_re_2eloop => ok 1015#u32
+  | schema.Constructor.eo_re_2enone => ok 1016#u32
+  | schema.Constructor.eo_re_2eopt => ok 1017#u32
+  | schema.Constructor.eo_re_2erange => ok 1018#u32
+  | schema.Constructor.eo_re_2eunion => ok 1019#u32
+  | schema.Constructor.eo_repeat => ok 1020#u32
+  | schema.Constructor.eo_rotate_5fleft => ok 1021#u32
+  | schema.Constructor.eo_rotate_5fright => ok 1022#u32
+  | schema.Constructor.eo_sbv_5fto_5fint => ok 1023#u32
+  | schema.Constructor.eo_select => ok 1024#u32
+  | schema.Constructor.eo_seq_2eempty => ok 1025#u32
+  | schema.Constructor.eo_seq_2enth => ok 1026#u32
+  | schema.Constructor.eo_seq_2eunit => ok 1027#u32
+  | schema.Constructor.eo_set_2echoose => ok 1028#u32
+  | schema.Constructor.eo_set_2eempty => ok 1029#u32
+  | schema.Constructor.eo_set_2einsert => ok 1030#u32
+  | schema.Constructor.eo_set_2einter => ok 1031#u32
+  | schema.Constructor.eo_set_2eis_5fempty => ok 1032#u32
+  | schema.Constructor.eo_set_2eis_5fsingleton => ok 1033#u32
+  | schema.Constructor.eo_set_2emember => ok 1034#u32
+  | schema.Constructor.eo_set_2eminus => ok 1035#u32
+  | schema.Constructor.eo_set_2esingleton => ok 1036#u32
+  | schema.Constructor.eo_set_2esubset => ok 1037#u32
+  | schema.Constructor.eo_set_2eunion => ok 1038#u32
+  | schema.Constructor.eo_sign_5fextend => ok 1039#u32
+  | schema.Constructor.eo_store => ok 1040#u32
+  | schema.Constructor.eo_str_2e_2b_2b => ok 1041#u32
+  | schema.Constructor.eo_str_2e_3c => ok 1042#u32
+  | schema.Constructor.eo_str_2e_3c_3d => ok 1043#u32
+  | schema.Constructor.eo_str_2eat => ok 1044#u32
+  | schema.Constructor.eo_str_2econtains => ok 1045#u32
+  | schema.Constructor.eo_str_2efrom_5fcode => ok 1046#u32
+  | schema.Constructor.eo_str_2efrom_5fint => ok 1047#u32
+  | schema.Constructor.eo_str_2ein_5fre => ok 1048#u32
+  | schema.Constructor.eo_str_2eindexof => ok 1049#u32
+  | schema.Constructor.eo_str_2eindexof_5fre => ok 1050#u32
+  | schema.Constructor.eo_str_2eis_5fdigit => ok 1051#u32
+  | schema.Constructor.eo_str_2elen => ok 1052#u32
+  | schema.Constructor.eo_str_2eprefixof => ok 1053#u32
+  | schema.Constructor.eo_str_2ereplace => ok 1054#u32
+  | schema.Constructor.eo_str_2ereplace_5fall => ok 1055#u32
+  | schema.Constructor.eo_str_2ereplace_5fre => ok 1056#u32
+  | schema.Constructor.eo_str_2ereplace_5fre_5fall => ok 1057#u32
+  | schema.Constructor.eo_str_2erev => ok 1058#u32
+  | schema.Constructor.eo_str_2esubstr => ok 1059#u32
+  | schema.Constructor.eo_str_2esuffixof => ok 1060#u32
+  | schema.Constructor.eo_str_2eto_5fcode => ok 1061#u32
+  | schema.Constructor.eo_str_2eto_5fint => ok 1062#u32
+  | schema.Constructor.eo_str_2eto_5flower => ok 1063#u32
+  | schema.Constructor.eo_str_2eto_5fre => ok 1064#u32
+  | schema.Constructor.eo_str_2eto_5fupper => ok 1065#u32
+  | schema.Constructor.eo_str_2eupdate => ok 1066#u32
+  | schema.Constructor.eo_to_5fint => ok 1067#u32
+  | schema.Constructor.eo_to_5freal => ok 1068#u32
+  | schema.Constructor.eo_tuple => ok 1069#u32
+  | schema.Constructor.eo_tuple_2eselect => ok 1070#u32
+  | schema.Constructor.eo_tuple_2eunit => ok 1071#u32
+  | schema.Constructor.eo_tuple_2eupdate => ok 1072#u32
+  | schema.Constructor.eo_ubv_5fto_5fint => ok 1073#u32
+  | schema.Constructor.eo_update => ok 1074#u32
+  | schema.Constructor.eo_xor => ok 1075#u32
+  | schema.Constructor.eo_zero_5fextend => ok 1076#u32
 
 /-- [pathos_compiled_checker::Limits]
     Source: 'src/lib.rs', lines 137:0-141:1
@@ -3967,7 +3977,7 @@ inductive Embedding where
 | Data : Embedding
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::embedding]:
-    Source: 'src/schema.rs', lines 4512:0-4525:24
+    Source: 'src/schema.rs', lines 4528:0-4541:24
     Visibility: public -/
 def schema.Constructor.embedding
   (self : schema.Constructor) : Result Embedding := do
@@ -4822,6 +4832,10 @@ def schema.Constructor.embedding
     ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5fnone =>
     ok Embedding.Data
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob =>
+    ok Embedding.Data
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob2 =>
+    ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself =>
     ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre =>
@@ -4951,6 +4965,10 @@ def schema.Constructor.embedding
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself =>
     ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp =>
+    ok Embedding.Data
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx =>
+    ok Embedding.Data
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle =>
     ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen
     =>
@@ -5483,7 +5501,7 @@ def schema.Constructor.embedding
   | schema.Constructor.eo_zero_5fextend => ok Embedding.Data
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::arity]:
-    Source: 'src/schema.rs', lines 2353:0-3427:2
+    Source: 'src/schema.rs', lines 2361:0-3439:2
     Visibility: public -/
 def schema.Constructor.arity
   (self : schema.Constructor) : Result Std.Usize := do
@@ -6176,6 +6194,8 @@ def schema.Constructor.arity
     ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5feval => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5fnone => ok 0#usize
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob => ok 0#usize
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob2 => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre =>
     ok 0#usize
@@ -6284,6 +6304,10 @@ def schema.Constructor.arity
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp =>
+    ok 0#usize
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx =>
+    ok 0#usize
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle =>
     ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen
     =>
@@ -6783,7 +6807,7 @@ def schema.Constructor.arity
   | schema.Constructor.eo_zero_5fextend => ok 1#usize
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::is_user]:
-    Source: 'src/schema.rs', lines 2161:0-2352:14
+    Source: 'src/schema.rs', lines 2169:0-2360:14
     Visibility: public -/
 def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
   match self with
@@ -7435,6 +7459,8 @@ def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
     ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5feval => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5fnone => ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob => ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob2 => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre =>
     ok false
@@ -7538,6 +7564,9 @@ def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp =>
+    ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx => ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle =>
     ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen
     =>
@@ -12963,7 +12992,7 @@ def literal_cmp
       ok (core.result.Result.Ok o)
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::of_embedding]:
-    Source: 'src/schema.rs', lines 4527:0-4536:13
+    Source: 'src/schema.rs', lines 4543:0-4552:13
     Visibility: public -/
 def schema.Constructor.of_embedding
   (e : Embedding) : Result (Option schema.Constructor) := do
@@ -12980,7 +13009,7 @@ def schema.Constructor.of_embedding
   | Embedding.Data => ok none
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::order_key]:
-    Source: 'src/schema.rs', lines 3437:0-4511:2
+    Source: 'src/schema.rs', lines 3449:0-4527:2
     Visibility: public -/
 def schema.Constructor.order_key
   (self : schema.Constructor) : Result (Std.Usize × Std.Usize) := do
@@ -13010,13 +13039,13 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fal_2econs => ok (243#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fal_2enil => ok (242#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fcmd_2eassume_5fpush =>
-    ok (878#usize, 0#usize)
+    ok (882#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fcmd_2echeck_5fproven =>
-    ok (879#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmd_2estep => ok (880#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmd_2estep_5fpop => ok (881#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmdl_2econs => ok (883#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmdl_2enil => ok (882#usize, 0#usize)
+    ok (883#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmd_2estep => ok (884#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmd_2estep_5fpop => ok (885#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmdl_2econs => ok (887#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmdl_2enil => ok (886#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fdd_2econs => ok (223#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fdd_2enil => ok (222#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fdt_2enull => ok (220#usize, 0#usize)
@@ -13033,8 +13062,8 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5findl_2enil => ok (240#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fmsm_2econs => ok (204#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fmsm_2edefault => ok (205#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eabsorb => ok (876#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eaci_5fnorm => ok (875#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eabsorb => ok (880#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eaci_5fnorm => ok (879#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ealpha_5fequiv => ok (392#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eand_5felim => ok (265#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eand_5fintro => ok (266#usize, 0#usize)
@@ -13566,9 +13595,9 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2econg => ok (312#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2econtra => ok (264#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2edistinct_5fbinary_5felim =>
-    ok (864#usize, 0#usize)
+    ok (868#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2edistinct_5fcard_5fconflict =>
-    ok (877#usize, 0#usize)
+    ok (881#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2edistinct_5felim =>
     ok (320#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2edistinct_5ffalse =>
@@ -13576,7 +13605,7 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2edistinct_5ftrue =>
     ok (321#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2edistinct_5fvalues =>
-    ok (874#usize, 0#usize)
+    ok (878#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2edt_5fcollapse_5fselector =>
     ok (404#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2edt_5fcollapse_5ftester =>
@@ -13595,15 +13624,15 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2edt_5fupdater_5felim =>
     ok (411#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eeq_5fcond_5fdeq =>
-    ok (862#usize, 0#usize)
+    ok (866#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eeq_5fite_5flift =>
-    ok (863#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eeq_5frefl => ok (860#usize, 0#usize)
+    ok (867#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eeq_5frefl => ok (864#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eeq_5fresolve => ok (261#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eeq_5fsymm => ok (861#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eeq_5fsymm => ok (865#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eequiv_5felim1 => ok (271#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eequiv_5felim2 => ok (272#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eevaluate => ok (873#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eevaluate => ok (877#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eexists_5felim => ok (394#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eexists_5fstring_5flength =>
     ok (351#usize, 0#usize)
@@ -13703,77 +13732,77 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2equant_5fvar_5freordering =>
     ok (393#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fall_5felim =>
-    ok (802#usize, 0#usize)
+    ok (806#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fchar_5fin_5fstr_5fstar =>
-    ok (859#usize, 0#usize)
+    ok (863#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fconcat => ok (355#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fconcat_5fmerge =>
-    ok (811#usize, 0#usize)
+    ok (815#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fconcat_5fstar_5fnullable1 =>
-    ok (809#usize, 0#usize)
+    ok (813#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fconcat_5fstar_5fnullable2 =>
-    ok (810#usize, 0#usize)
+    ok (814#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fconcat_5fstar_5frepeat =>
-    ok (808#usize, 0#usize)
+    ok (812#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fconcat_5fstar_5fswap =>
-    ok (807#usize, 0#usize)
+    ok (811#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fdiff_5felim =>
-    ok (804#usize, 0#usize)
+    ok (808#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5feq_5felim =>
     ok (367#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fin_5fcomp =>
-    ok (852#usize, 0#usize)
+    ok (856#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fin_5fcstring =>
-    ok (851#usize, 0#usize)
+    ok (855#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fin_5fempty =>
-    ok (848#usize, 0#usize)
+    ok (852#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fin_5fsigma =>
-    ok (849#usize, 0#usize)
+    ok (853#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fin_5fsigma_5fstar =>
-    ok (850#usize, 0#usize)
+    ok (854#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5finter => ok (354#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5finter_5fall =>
-    ok (815#usize, 0#usize)
+    ok (819#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5finter_5fconst_5fconst_5fconflict =>
-    ok (829#usize, 0#usize)
+    ok (833#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5finter_5fconst_5felim =>
-    ok (814#usize, 0#usize)
+    ok (818#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5finter_5fcstring =>
-    ok (827#usize, 0#usize)
+    ok (831#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5finter_5fcstring_5fneg =>
-    ok (828#usize, 0#usize)
+    ok (832#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5finter_5finclusion =>
     ok (368#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5floop_5felim =>
     ok (366#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5floop_5fneg =>
-    ok (825#usize, 0#usize)
+    ok (829#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5floop_5fstar =>
-    ok (826#usize, 0#usize)
+    ok (830#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fopt_5felim =>
-    ok (803#usize, 0#usize)
+    ok (807#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5fplus_5felim =>
-    ok (805#usize, 0#usize)
+    ok (809#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5frange_5femp =>
-    ok (820#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5frange_5fnon_5fsingleton_5f1 =>
-    ok (821#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5frange_5fnon_5fsingleton_5f2 =>
-    ok (822#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5frange_5frefl =>
-    ok (819#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5frepeat_5felim =>
-    ok (806#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5femp =>
-    ok (817#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5fnone =>
-    ok (816#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5fstar =>
-    ok (818#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5funion_5fchar =>
-    ok (823#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5funion_5fdrop_5femp =>
     ok (824#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5frange_5fnon_5fsingleton_5f1 =>
+    ok (825#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5frange_5fnon_5fsingleton_5f2 =>
+    ok (826#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5frange_5frefl =>
+    ok (823#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5frepeat_5felim =>
+    ok (810#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5femp =>
+    ok (821#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5fnone =>
+    ok (820#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5fstar =>
+    ok (822#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5funion_5fchar =>
+    ok (827#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2ere_5fstar_5funion_5fdrop_5femp =>
+    ok (828#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5funfold_5fneg =>
     ok (358#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5funfold_5fneg_5fconcat_5ffixed =>
@@ -13781,9 +13810,9 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2ere_5funfold_5fpos =>
     ok (356#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5funion_5fall =>
-    ok (812#usize, 0#usize)
+    ok (816#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5funion_5fconst_5felim =>
-    ok (813#usize, 0#usize)
+    ok (817#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2ere_5funion_5finclusion =>
     ok (369#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2erefl => ok (309#usize, 0#usize)
@@ -13793,21 +13822,21 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2eseq_5feval_5fop =>
     ok (381#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eseq_5flen_5frev =>
-    ok (833#usize, 0#usize)
+    ok (837#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2eseq_5flen_5funit =>
-    ok (843#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eseq_5fnth_5fconcat_5funit =>
-    ok (845#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eseq_5fnth_5fconcat_5funit_5fgen =>
-    ok (846#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eseq_5fnth_5funit =>
-    ok (844#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eseq_5frev_5fconcat =>
-    ok (835#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eseq_5frev_5frev =>
-    ok (834#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2eseq_5frev_5funit =>
     ok (847#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eseq_5fnth_5fconcat_5funit =>
+    ok (849#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eseq_5fnth_5fconcat_5funit_5fgen =>
+    ok (850#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eseq_5fnth_5funit =>
+    ok (848#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eseq_5frev_5fconcat =>
+    ok (839#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eseq_5frev_5frev =>
+    ok (838#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2eseq_5frev_5funit =>
+    ok (851#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2esets_5fchoose_5fmember =>
     ok (384#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2esets_5fchoose_5fsingleton =>
@@ -13899,19 +13928,19 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frefl =>
     ok (708#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fchar =>
-    ok (785#usize, 0#usize)
+    ok (789#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fself =>
-    ok (788#usize, 0#usize)
+    ok (792#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fself_5ftgt_5fchar
     =>
-    ok (786#usize, 0#usize)
+    ok (790#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fself_5ftgt_5fleq_5fone
     =>
-    ok (787#usize, 0#usize)
+    ok (791#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5ftgt =>
-    ok (789#usize, 0#usize)
+    ok (793#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fsplit_5fchar =>
     ok (711#usize, 0#usize)
   |
@@ -13933,94 +13962,98 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5feq_5flen_5ffalse =>
     ok (666#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5feq_5frepl_5femp_5ftgt_5fnemp =>
-    ok (840#usize, 0#usize)
+    ok (844#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5feq_5frepl_5flen_5fone_5femp_5fprefix
     =>
-    ok (839#usize, 0#usize)
+    ok (843#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5feq_5frepl_5fnemp_5fsrc_5femp =>
-    ok (841#usize, 0#usize)
+    ok (845#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5feq_5frepl_5fno_5fchange =>
-    ok (837#usize, 0#usize)
+    ok (841#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5feq_5frepl_5fself_5femp =>
-    ok (836#usize, 0#usize)
+    ok (840#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5feq_5frepl_5fself_5fsrc =>
-    ok (842#usize, 0#usize)
+    ok (846#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5feq_5frepl_5ftgt_5feq_5flen =>
-    ok (838#usize, 0#usize)
+    ok (842#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5ffrom_5fint_5fno_5fctn_5fnondigit
     =>
-    ok (777#usize, 0#usize)
+    ok (781#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5fconcat_5fstar_5fchar =>
     ok (370#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5fconsume =>
     ok (365#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5fcontains =>
-    ok (856#usize, 0#usize)
+    ok (860#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5feval =>
     ok (364#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5ffrom_5fint_5fdig_5frange
     =>
-    ok (858#usize, 0#usize)
+    ok (862#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5ffrom_5fint_5fnemp_5fdig_5frange
     =>
-    ok (857#usize, 0#usize)
+    ok (861#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5finter_5felim =>
-    ok (854#usize, 0#usize)
+    ok (858#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5frange_5felim =>
-    ok (855#usize, 0#usize)
+    ok (859#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5fsigma =>
     ok (371#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5fsigma_5fstar =>
     ok (372#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5funion_5felim =>
-    ok (853#usize, 0#usize)
+    ok (857#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fcontains_5fconcat_5fpre
     =>
-    ok (749#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fcontains_5fpre =>
-    ok (748#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5feq_5firr =>
-    ok (754#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5ffind_5femp =>
-    ok (753#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen =>
-    ok (744#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen_5foob =>
     ok (751#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen_5foob2 =>
-    ok (752#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fno_5fcontains =>
-    ok (741#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5foob =>
-    ok (742#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5foob2 =>
-    ok (743#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fprefix_5fconcat =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fcontains_5fpre =>
     ok (750#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5femp_5fre =>
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5feq_5firr =>
     ok (756#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5ffind_5femp =>
+    ok (755#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen =>
+    ok (746#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen_5foob =>
+    ok (753#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen_5foob2 =>
+    ok (754#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fno_5fcontains =>
+    ok (743#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5foob =>
+    ok (744#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5foob2 =>
+    ok (745#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fprefix_5fconcat =>
+    ok (752#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5femp_5fre =>
+    ok (760#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5feval =>
     ok (378#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5fnone =>
-    ok (755#usize, 0#usize)
+    ok (759#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob =>
+    ok (757#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob2 =>
+    ok (758#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself =>
-    ok (740#usize, 0#usize)
+    ok (742#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre =>
-    ok (745#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fprefix_5flen =>
-    ok (746#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fsym_5flen =>
     ok (747#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fprefix_5flen =>
+    ok (748#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fsym_5flen =>
+    ok (749#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fis_5fdigit_5felim =>
-    ok (768#usize, 0#usize)
+    ok (772#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fconcat_5frec =>
-    ok (737#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fbase =>
     ok (739#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fbase =>
+    ok (741#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fconcat_5frec =>
-    ok (738#usize, 0#usize)
+    ok (740#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5flen_5freplace_5fall_5finv =>
     ok (676#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5flen_5freplace_5finv =>
@@ -14030,21 +14063,21 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5flen_5fupdate_5finv =>
     ok (677#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f1 =>
-    ok (774#usize, 0#usize)
+    ok (778#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f2 =>
-    ok (775#usize, 0#usize)
+    ok (779#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ffalse =>
-    ok (772#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue =>
-    ok (773#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty =>
-    ok (769#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty_5feq =>
-    ok (770#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fid =>
-    ok (771#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim =>
     ok (776#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue =>
+    ok (777#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty =>
+    ok (773#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty_5feq =>
+    ok (774#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fid =>
+    ok (775#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim =>
+    ok (780#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fendpoints_5fctn =>
     ok (375#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5foverlap_5fendpoints_5findexof =>
@@ -14060,56 +14093,56 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5fone =>
     ok (697#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fite1 =>
-    ok (799#usize, 0#usize)
+    ok (803#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fite2 =>
-    ok (800#usize, 0#usize)
+    ok (804#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fdual_5fself =>
-    ok (798#usize, 0#usize)
+    ok (802#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5flen_5fid =>
-    ok (790#usize, 0#usize)
+    ok (794#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5flookahead_5fid_5fsimp
     =>
-    ok (801#usize, 0#usize)
+    ok (805#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5finv_5fno_5fctn1
     =>
-    ok (795#usize, 0#usize)
+    ok (799#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5finv_5fno_5fctn2
     =>
-    ok (796#usize, 0#usize)
+    ok (800#usize, 0#usize)
   |
     schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5finv_5fno_5fctn3
     =>
-    ok (797#usize, 0#usize)
+    ok (801#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5fself =>
-    ok (794#usize, 0#usize)
+    ok (798#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5ftgt_5fno_5fctn
     =>
-    ok (791#usize, 0#usize)
+    ok (795#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fno_5fctn =>
-    ok (793#usize, 0#usize)
+    ok (797#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fself =>
-    ok (792#usize, 0#usize)
+    ok (796#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fempty =>
-    ok (732#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind =>
-    ok (731#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind_5fpre =>
-    ok (730#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fid =>
-    ok (733#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fno_5fcontains =>
-    ok (729#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fself =>
     ok (734#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind =>
+    ok (733#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind_5fpre =>
+    ok (732#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fid =>
+    ok (735#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fno_5fcontains =>
+    ok (731#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fself =>
+    ok (736#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn =>
-    ok (780#usize, 0#usize)
+    ok (784#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn_5ffalse =>
-    ok (781#usize, 0#usize)
+    ok (785#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5femp_5fctn_5fsrc =>
-    ok (783#usize, 0#usize)
+    ok (787#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fempty =>
     ok (726#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase =>
@@ -14117,13 +14150,13 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat =>
     ok (725#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fpre =>
-    ok (728#usize, 0#usize)
+    ok (730#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fid =>
     ok (720#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains =>
     ok (723#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fone_5fpre =>
-    ok (727#usize, 0#usize)
+    ok (729#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix =>
     ok (721#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat =>
@@ -14131,18 +14164,22 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5feval =>
     ok (380#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5fnone =>
-    ok (736#usize, 0#usize)
+    ok (738#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5feval =>
     ok (379#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone =>
-    ok (735#usize, 0#usize)
+    ok (737#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself =>
     ok (719#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp =>
-    ok (782#usize, 0#usize)
+    ok (786#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx =>
+    ok (727#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle =>
+    ok (728#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen
     =>
-    ok (784#usize, 0#usize)
+    ok (788#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine1 =>
     ok (699#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fcombine2 =>
@@ -14156,9 +14193,9 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fconcat2 =>
     ok (704#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn =>
-    ok (779#usize, 0#usize)
+    ok (783#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn_5fcontra =>
-    ok (778#usize, 0#usize)
+    ok (782#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5frange =>
     ok (668#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fempty_5fstart =>
@@ -14176,11 +14213,11 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5ffull_5feq =>
     ok (707#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5finclude =>
-    ok (830#usize, 0#usize)
+    ok (834#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5finclude_5fpre =>
-    ok (831#usize, 0#usize)
+    ok (835#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5flen_5fnorm =>
-    ok (832#usize, 0#usize)
+    ok (836#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5freplace =>
     ok (705#usize, 0#usize)
   |
@@ -14196,27 +14233,27 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5fone =>
     ok (698#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fint_5fconcat_5fneg_5fone =>
-    ok (767#usize, 0#usize)
+    ok (771#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fconcat =>
-    ok (757#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5ffrom_5fint =>
-    ok (765#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fidem =>
-    ok (760#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5flen =>
-    ok (763#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fupper =>
-    ok (759#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fconcat =>
-    ok (758#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5ffrom_5fint =>
-    ok (766#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fidem =>
-    ok (762#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flen =>
-    ok (764#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flower =>
     ok (761#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5ffrom_5fint =>
+    ok (769#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fidem =>
+    ok (764#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5flen =>
+    ok (767#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fupper =>
+    ok (763#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fconcat =>
+    ok (762#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5ffrom_5fint =>
+    ok (770#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fidem =>
+    ok (766#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flen =>
+    ok (768#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flower =>
+    ok (765#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5fconcat_5ffit =>
     ok (682#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2estr_5fupdate_5fconcat_5ffit0 =>
@@ -14253,21 +14290,21 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fr_2eubv_5fto_5fint_5frange =>
     ok (386#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fgeq_5felim =>
-    ok (869#usize, 0#usize)
+    ok (873#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv =>
-    ok (865#usize, 0#usize)
+    ok (869#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv_5fextend =>
-    ok (866#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv_5fextract =>
-    ok (867#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbv2nat =>
-    ok (868#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvule_5fequiv =>
-    ok (871#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvult_5fequiv =>
     ok (870#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2euf_5fsbv_5fto_5fint_5felim =>
+  | schema.Constructor.eo__24emb_5fr_2euf_5fbv2nat_5fint2bv_5fextract =>
+    ok (871#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbv2nat =>
     ok (872#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvule_5fequiv =>
+    ok (875#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2euf_5fint2bv_5fbvult_5fequiv =>
+    ok (874#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2euf_5fsbv_5fto_5fint_5felim =>
+    ok (876#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2exor_5felim1 => ok (275#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fr_2exor_5felim2 => ok (276#usize, 0#usize)
   | schema.Constructor.eo__24emb_5frsm_2eallchar => ok (212#usize, 0#usize)
@@ -19662,7 +19699,7 @@ def multiset_select
   multiset_select_loop xs paired counts (alloc.vec.Vec.new Term) 0#usize
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::is_left_assoc]:
-    Source: 'src/schema.rs', lines 3428:0-3436:14
+    Source: 'src/schema.rs', lines 3440:0-3448:14
     Visibility: public -/
 def schema.Constructor.is_left_assoc
   (self : schema.Constructor) : Result Bool := do
@@ -20315,6 +20352,8 @@ def schema.Constructor.is_left_assoc
     ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5feval => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5fnone => ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob => ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob2 => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre =>
     ok false
@@ -20418,6 +20457,9 @@ def schema.Constructor.is_left_assoc
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself => ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp =>
+    ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx => ok false
+  | schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle =>
     ok false
   | schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen
     =>
@@ -21445,7 +21487,7 @@ def TermData.Insts.CoreCloneClone : core.clone.Clone TermData := {
 }
 
 /-- [pathos_compiled_checker::front::names::{impl core::fmt::Debug for pathos_compiled_checker::schema::Constructor}::fmt]:
-    Source: 'src/names.rs', lines 2156:0-3230:4
+    Source: 'src/names.rs', lines 2164:0-3242:4
     Visibility: public -/
 axiom schema.Constructor.Insts.CoreFmtDebug.fmt
   :
@@ -21453,7 +21495,7 @@ axiom schema.Constructor.Insts.CoreFmtDebug.fmt
     Unit core.fmt.Error) × core.fmt.Formatter)
 
 /-- Trait implementation: [pathos_compiled_checker::front::names::{impl core::fmt::Debug for pathos_compiled_checker::schema::Constructor}]
-    Source: 'src/names.rs', lines 2155:0-3231:1 -/
+    Source: 'src/names.rs', lines 2163:0-3243:1 -/
 @[reducible]
 def schema.Constructor.Insts.CoreFmtDebug : core.fmt.Debug schema.Constructor
   := {
@@ -21571,7 +21613,7 @@ def TermData.Insts.CoreMarkerStructuralPartialEq :
 }
 
 /-- [pathos_compiled_checker::schema::{impl core::cmp::PartialEq<pathos_compiled_checker::schema::Constructor> for pathos_compiled_checker::schema::Constructor}::eq]:
-    Source: 'src/schema.rs', lines 1081:0-1081:66
+    Source: 'src/schema.rs', lines 1085:0-1085:66
     Visibility: public -/
 def schema.Constructor.Insts.CoreCmpPartialEqConstructor.eq
   (self : schema.Constructor) (other : schema.Constructor) : Result Bool := do
@@ -21580,7 +21622,7 @@ def schema.Constructor.Insts.CoreCmpPartialEqConstructor.eq
   ok (i = i1)
 
 /-- Trait implementation: [pathos_compiled_checker::schema::{impl core::cmp::PartialEq<pathos_compiled_checker::schema::Constructor> for pathos_compiled_checker::schema::Constructor}]
-    Source: 'src/schema.rs', lines 1080:0-1082:1 -/
+    Source: 'src/schema.rs', lines 1084:0-1086:1 -/
 @[reducible]
 impl_def schema.Constructor.Insts.CoreCmpPartialEqConstructor :
   core.cmp.PartialEq schema.Constructor schema.Constructor := {
@@ -21838,10 +21880,10 @@ impl_def Verdict.Insts.CoreCmpEq : core.cmp.Eq Verdict := {
 }
 
 /-- [pathos_compiled_checker::schema::CONSTRUCTOR_COUNT]
-    Source: 'src/schema.rs', lines 1079:0-1079:42
+    Source: 'src/schema.rs', lines 1083:0-1083:42
     Visibility: public -/
 @[global_simps, irreducible]
-def schema.CONSTRUCTOR_COUNT : Std.Usize := 1073#usize
+def schema.CONSTRUCTOR_COUNT : Std.Usize := 1077#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::new]:
     Source: 'src/lib.rs', lines 227:4-243:5
@@ -22579,7 +22621,7 @@ def schema.Constructor.Insts.CoreMarkerCopy : core.marker.Copy
 }
 
 /-- Trait implementation: [pathos_compiled_checker::schema::{impl core::cmp::Eq for pathos_compiled_checker::schema::Constructor}]
-    Source: 'src/schema.rs', lines 1083:0-1083:26 -/
+    Source: 'src/schema.rs', lines 1087:0-1087:26 -/
 @[reducible]
 impl_def schema.Constructor.Insts.CoreCmpEq : core.cmp.Eq schema.Constructor
   := {
