@@ -2,8 +2,8 @@
 # Builds proofs/, the Lean project of the proofs about the compiled checker,
 # after checking that it is pinned as proofs/pins.env says.
 #
-#   scripts/proofs-build [--cpc] [--translate TOOLS] [--no-build] [--no-audit]
-#                        [--first MODULE] [TARGET...]
+#   scripts/proofs-build [--cpc] [--translate TOOLS [--write]] [--no-build]
+#                        [--no-audit] [--first MODULE] [TARGET...]
 #
 #   --cpc              the full CPC's project, proofs-cpc/, instead of
 #                      proofs/ (CpcMini's): its checker CpcChecker is
@@ -17,6 +17,10 @@
 #                      fail if it is not what the repository holds; if it
 #                      is, write the stamp of its inputs (MiniChecker.stamp,
 #                      or with --cpc CpcChecker.stamp)
+#   --write            with --translate: if the translation differs, replace
+#                      the repository's with it (and write the stamp)
+#                      instead of failing: after the crate was regenerated
+#                      (scripts/repin)
 #   --no-build         only the checks
 #   --no-audit         build, but not the axiom audit (which needs every
 #                      module: for CI's jobs that build only some)
@@ -62,6 +66,7 @@ source "$proofs/pins.env"
 fail() { echo "scripts/proofs-build: $*" >&2; exit 2; }
 
 tools=""
+write=false
 build=true
 audit=true
 targets=()
@@ -71,6 +76,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --cpc) cpc=true; shift ;;
     --translate) tools="$2"; shift 2 ;;
+    --write) write=true; shift ;;
     --no-build) build=false; shift ;;
     --no-audit) audit=false; shift ;;
     --first) first="$2"; shift 2 ;;
@@ -146,6 +152,7 @@ text = re.sub(r"#.*", "", open(sys.argv[1]).read())
 m = re.search(r"^\[profile\.release\.package\.pathos-compiled-checker\]\n((?:(?!\[).*\n?)*)", text, re.M)
 sys.exit(0 if m and re.search(r"^\s*overflow-checks\s*=\s*true\s*$", m.group(1), re.M) else 1)
 EOF
+$write && [[ -z "$tools" ]] && fail "--write goes with --translate"
 [[ "$problems" -eq 0 ]] || fail "$problems places disagree with proofs/pins.env or with what the proofs assume"
 echo "proofs-build: Lean $LEAN_VERSION, Mathlib ${MATHLIB_REV:0:12}, Aeneas ${AENEAS_REV:0:12}, logos ${LOGOS_PROOFS_REV:0:12}: as pinned"
 
@@ -193,6 +200,12 @@ if [[ -n "$tools" ]]; then
   if diff -r "$work/stitched/$checker" "$project/$checker" > "$work/check.diff" &&
     diff "$work/stitched/$checker.lean" "$project/$checker.lean" >> "$work/check.diff"; then
     echo "proofs-build: $rel/$checker is what Charon and Aeneas write for generated/$crate"
+    write_stamp
+  elif $write; then
+    rm -rf "${project:?}/$checker"
+    cp -r "$work/stitched/$checker" "$project/$checker"
+    cp "$work/stitched/$checker.lean" "$project/$checker.lean"
+    echo "proofs-build: wrote $rel/$checker, what Charon and Aeneas write for generated/$crate ($(grep -c . "$work/check.diff") lines of difference)"
     write_stamp
   else
     head -n 20 "$work/check.diff"
