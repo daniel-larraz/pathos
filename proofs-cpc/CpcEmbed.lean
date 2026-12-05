@@ -699,140 +699,128 @@ end
 mutual
 theorem dec_enc_Datatype : (x : Eo.Datatype) → emb_Datatype x → dec_Datatype (enc_Datatype x) = some x
   | Eo.Datatype.null, h => by
-    simp only [enc_Datatype]
-    unfold dec_Datatype
     rfl
   | Eo.Datatype.sum x0 x1, h => by
     simp only [emb_Datatype] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Datatype]
-    unfold dec_Datatype
-    simp only [Option.bind_eq_bind, dec_enc_DatatypeCons x0 h0, dec_enc_Datatype x1 h1, Option.bind_some]
+    show (Option.bind (dec_DatatypeCons (enc_DatatypeCons x0)) fun y0 => Option.bind (dec_Datatype (enc_Datatype x1)) fun y1 => some (Eo.Datatype.sum y0 y1)) = _
+    simp only [dec_enc_DatatypeCons x0 h0, dec_enc_Datatype x1 h1, Option.bind_some]
 theorem dec_enc_DatatypeCons : (x : Eo.DatatypeCons) → emb_DatatypeCons x → dec_DatatypeCons (enc_DatatypeCons x) = some x
   | Eo.DatatypeCons.unit, h => by
-    simp only [enc_DatatypeCons]
-    unfold dec_DatatypeCons
     rfl
   | Eo.DatatypeCons.cons x0 x1, h => by
     simp only [emb_DatatypeCons] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_DatatypeCons]
-    unfold dec_DatatypeCons
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_DatatypeCons x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_DatatypeCons (enc_DatatypeCons x1)) fun y1 => some (Eo.DatatypeCons.cons y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_DatatypeCons x1 h1, Option.bind_some]
 theorem dec_enc_DatatypeDecl : (x : Eo.DatatypeDecl) → emb_DatatypeDecl x → dec_DatatypeDecl (enc_DatatypeDecl x) = some x
   | Eo.DatatypeDecl.nil, h => by
-    simp only [enc_DatatypeDecl]
-    unfold dec_DatatypeDecl
     rfl
   | Eo.DatatypeDecl.cons x0 x1 x2, h => by
     simp only [emb_DatatypeDecl] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_DatatypeDecl]
-    unfold dec_DatatypeDecl
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_Datatype x1 h1, dec_enc_DatatypeDecl x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_Datatype (enc_Datatype x1)) fun y1 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x2)) fun y2 => some (Eo.DatatypeDecl.cons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_Datatype x1 h1, dec_enc_DatatypeDecl x2 h2, Option.bind_some]
 theorem dec_enc_Term : (x : Eo.Term) → emb_Term x → dec_Term (enc_Term x) = some x
   | Eo.Term.UOp x0, h => by
-    cases x0 <;> (simp only [enc_Term, uop]; unfold dec_Term; rfl)
+    cases x0 <;> rfl
   | Eo.Term.UOp1 x0 x1, h => by
     simp only [emb_Term] at h
     have h1 := h
-    cases x0 <;> (simp only [enc_Term, uop1]; unfold dec_Term; simp only [Option.bind_eq_bind, dec_enc_Term x1 h1, Option.bind_some])
+    have e : dec_Term (enc_Term (Eo.Term.UOp1 x0 x1)) =
+        (Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.UOp1 x0 y1)) := by
+      cases x0 <;> rfl
+    rw [e]
+    simp only [dec_enc_Term x1 h1, Option.bind_some]
   | Eo.Term.UOp2 x0 x1 x2, h => by
     simp only [emb_Term] at h
     obtain ⟨h1, h2⟩ := h
-    cases x0 <;> (simp only [enc_Term, uop2]; unfold dec_Term; simp only [Option.bind_eq_bind, dec_enc_Term x1 h1, dec_enc_Term x2 h2, Option.bind_some])
+    have e : dec_Term (enc_Term (Eo.Term.UOp2 x0 x1 x2)) =
+        (Option.bind (dec_Term (enc_Term x1)) fun y1 => Option.bind (dec_Term (enc_Term x2)) fun y2 => some (Eo.Term.UOp2 x0 y1 y2)) := by
+      cases x0 <;> rfl
+    rw [e]
+    simp only [dec_enc_Term x1 h1, dec_enc_Term x2 h2, Option.bind_some]
   | Eo.Term.UOp3 x0 x1 x2 x3, h => by
     simp only [emb_Term] at h
     obtain ⟨h1, h2, h3⟩ := h
-    cases x0 <;> (simp only [enc_Term, uop3]; unfold dec_Term; simp only [Option.bind_eq_bind, dec_enc_Term x1 h1, dec_enc_Term x2 h2, dec_enc_Term x3 h3, Option.bind_some])
+    have e : dec_Term (enc_Term (Eo.Term.UOp3 x0 x1 x2 x3)) =
+        (Option.bind (dec_Term (enc_Term x1)) fun y1 => Option.bind (dec_Term (enc_Term x2)) fun y2 => Option.bind (dec_Term (enc_Term x3)) fun y3 => some (Eo.Term.UOp3 x0 y1 y2 y3)) := by
+      cases x0 <;> rfl
+    rw [e]
+    simp only [dec_enc_Term x1 h1, dec_enc_Term x2 h2, dec_enc_Term x3 h3, Option.bind_some]
   | Eo.Term.__eo_List, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.__eo_List_nil, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.__eo_List_cons, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Bool, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Boolean x0, h => by
-    simp [enc_Term, dec_Term]
+    rfl
   | Eo.Term.Numeral x0, h => by
-    simp [enc_Term, dec_Term, num.Integer.toInt_ofInt]
+    show some (Eo.Term.Numeral (num.Integer.ofInt x0).toInt) = _
+    simp only [num.Integer.toInt_ofInt]
   | Eo.Term.Rational x0, h => by
-    simp [enc_Term, dec_Term, num.Rational.toRat_ofRat]
+    show some (Eo.Term.Rational (num.Rational.ofRat x0).toRat) = _
+    simp only [num.Rational.toRat_ofRat]
   | Eo.Term.String x0, h => by
-    simp [enc_Term, dec_Term, Tree.strTo_strOf x0 h]
+    show some (Eo.Term.String (Tree.strTo (Tree.strOf x0))) = _
+    simp only [Tree.strTo_strOf x0 h]
   | Eo.Term.Binary x0 x1, h => by
-    simp [enc_Term, dec_Term, Tree.bvW_bvOf x0 x1 h, Tree.bvV_bvOf x0 x1 h]
+    show some (Eo.Term.Binary (Tree.bvW (Tree.bvOf x0 x1)) (Tree.bvV (Tree.bvOf x0 x1))) = _
+    simp only [Tree.bvW_bvOf x0 x1 h, Tree.bvV_bvOf x0 x1 h]
   | Eo.Term.Type, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Stuck, h => by
-    simp [enc_Term, dec_Term]
+    rfl
   | Eo.Term.Apply x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp [enc_Term, dec_Term, dec_enc_Term x0 h0, dec_enc_Term x1 h1]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.Apply y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
   | Eo.Term.FunType, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Var x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.Var y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
   | Eo.Term.DatatypeType x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x1)) fun y1 => some (Eo.Term.DatatypeType y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Option.bind_some]
   | Eo.Term.DatatypeTypeRef x0, h => by
     simp only [emb_Term] at h
     have h0 := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => some (Eo.Term.DatatypeTypeRef y0)) = _
+    simp only [Tree.dec_encStr x0 h0, Option.bind_some]
   | Eo.Term.DtcAppType x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.DtcAppType y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
   | Eo.Term.DtCons x0 x1 x2, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => some (Eo.Term.DtCons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
   | Eo.Term.DtSel x0 x1 x2 x3, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1, h2, h3⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => Option.bind (Tree.decNat (Tree.encNat x3)) fun y3 => some (Eo.Term.DtSel y0 y1 y2 y3)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
   | Eo.Term.USort x0, h => by
     simp only [emb_Term] at h
     have h0 := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => some (Eo.Term.USort y0)) = _
+    simp only [Tree.dec_encNat x0 h0, Option.bind_some]
   | Eo.Term.UConst x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, dec_enc_Term x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.UConst y0 y1)) = _
+    simp only [Tree.dec_encNat x0 h0, dec_enc_Term x1 h1, Option.bind_some]
 end
 
 theorem inv_Datatype_null {x : Eo.Datatype} {ts : List Tree}
@@ -841,10 +829,10 @@ theorem inv_Datatype_null {x : Eo.Datatype} {ts : List Tree}
   have hd := dec_enc_Datatype x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Datatype at hd
+  · change (some (Eo.Datatype.null)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Datatype_sum {x : Eo.Datatype} {ts : List Tree}
@@ -853,16 +841,16 @@ theorem inv_Datatype_sum {x : Eo.Datatype} {ts : List Tree}
   have hd := dec_enc_Datatype x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Datatype at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_DatatypeCons t0) fun y0 => Option.bind (dec_Datatype t1) fun y1 => some (Eo.Datatype.sum y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Datatype, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeCons_unit {x : Eo.DatatypeCons} {ts : List Tree}
@@ -871,10 +859,10 @@ theorem inv_DatatypeCons_unit {x : Eo.DatatypeCons} {ts : List Tree}
   have hd := dec_enc_DatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_DatatypeCons at hd
+  · change (some (Eo.DatatypeCons.unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeCons_cons {x : Eo.DatatypeCons} {ts : List Tree}
@@ -883,16 +871,16 @@ theorem inv_DatatypeCons_cons {x : Eo.DatatypeCons} {ts : List Tree}
   have hd := dec_enc_DatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeCons at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_DatatypeCons t1) fun y1 => some (Eo.DatatypeCons.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_DatatypeCons, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeDecl_nil {x : Eo.DatatypeDecl} {ts : List Tree}
@@ -901,10 +889,10 @@ theorem inv_DatatypeDecl_nil {x : Eo.DatatypeDecl} {ts : List Tree}
   have hd := dec_enc_DatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_DatatypeDecl at hd
+  · change (some (Eo.DatatypeDecl.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeDecl_cons {x : Eo.DatatypeDecl} {ts : List Tree}
@@ -913,18 +901,18 @@ theorem inv_DatatypeDecl_cons {x : Eo.DatatypeDecl} {ts : List Tree}
   have hd := dec_enc_DatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeDecl at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_Datatype t1) fun y1 => Option.bind (dec_DatatypeDecl t2) fun y2 => some (Eo.DatatypeDecl.cons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_DatatypeDecl, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_repeat {x : Eo.Term} {ts : List Tree}
@@ -933,14 +921,14 @@ theorem inv_Term_UOp1_repeat {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.repeat y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_zero_extend {x : Eo.Term} {ts : List Tree}
@@ -949,14 +937,14 @@ theorem inv_Term_UOp1_zero_extend {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.zero_extend y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_sign_extend {x : Eo.Term} {ts : List Tree}
@@ -965,14 +953,14 @@ theorem inv_Term_UOp1_sign_extend {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.sign_extend y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_rotate_left {x : Eo.Term} {ts : List Tree}
@@ -981,14 +969,14 @@ theorem inv_Term_UOp1_rotate_left {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.rotate_left y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_rotate_right {x : Eo.Term} {ts : List Tree}
@@ -997,14 +985,14 @@ theorem inv_Term_UOp1_rotate_right {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.rotate_right y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1__at_bit {x : Eo.Term} {ts : List Tree}
@@ -1013,14 +1001,14 @@ theorem inv_Term_UOp1__at_bit {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1._at_bit y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_seq_empty {x : Eo.Term} {ts : List Tree}
@@ -1029,14 +1017,14 @@ theorem inv_Term_UOp1_seq_empty {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.seq_empty y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_re_exp {x : Eo.Term} {ts : List Tree}
@@ -1045,14 +1033,14 @@ theorem inv_Term_UOp1_re_exp {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.re_exp y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_is {x : Eo.Term} {ts : List Tree}
@@ -1061,14 +1049,14 @@ theorem inv_Term_UOp1_is {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.is y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_update {x : Eo.Term} {ts : List Tree}
@@ -1077,14 +1065,14 @@ theorem inv_Term_UOp1_update {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.update y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_tuple_select {x : Eo.Term} {ts : List Tree}
@@ -1093,14 +1081,14 @@ theorem inv_Term_UOp1_tuple_select {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.tuple_select y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_tuple_update {x : Eo.Term} {ts : List Tree}
@@ -1109,14 +1097,14 @@ theorem inv_Term_UOp1_tuple_update {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.tuple_update y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_set_empty {x : Eo.Term} {ts : List Tree}
@@ -1125,14 +1113,14 @@ theorem inv_Term_UOp1_set_empty {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.set_empty y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp1_int_to_bv {x : Eo.Term} {ts : List Tree}
@@ -1141,14 +1129,14 @@ theorem inv_Term_UOp1_int_to_bv {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Term.UOp1 Eo.UserOp1.int_to_bv y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, uop1, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp2_extract {x : Eo.Term} {ts : List Tree}
@@ -1157,16 +1145,16 @@ theorem inv_Term_UOp2_extract {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.UOp2 Eo.UserOp2.extract y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, uop2, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp2_re_loop {x : Eo.Term} {ts : List Tree}
@@ -1175,16 +1163,16 @@ theorem inv_Term_UOp2_re_loop {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.UOp2 Eo.UserOp2.re_loop y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, uop2, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp2__at_quantifiers_skolemize {x : Eo.Term} {ts : List Tree}
@@ -1193,16 +1181,16 @@ theorem inv_Term_UOp2__at_quantifiers_skolemize {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.UOp2 Eo.UserOp2._at_quantifiers_skolemize y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, uop2, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp2__at_const {x : Eo.Term} {ts : List Tree}
@@ -1211,16 +1199,16 @@ theorem inv_Term_UOp2__at_const {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.UOp2 Eo.UserOp2._at_const y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, uop2, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp3__at_re_unfold_pos_component {x : Eo.Term} {ts : List Tree}
@@ -1229,18 +1217,18 @@ theorem inv_Term_UOp3__at_re_unfold_pos_component {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => Option.bind (dec_Term t2) fun y2 => some (Eo.Term.UOp3 Eo.UserOp3._at_re_unfold_pos_component y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_Term, uop3, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UOp3__at_witness_string_length {x : Eo.Term} {ts : List Tree}
@@ -1249,18 +1237,18 @@ theorem inv_Term_UOp3__at_witness_string_length {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => Option.bind (dec_Term t2) fun y2 => some (Eo.Term.UOp3 Eo.UserOp3._at_witness_string_length y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_Term, uop3, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term___eo_List {x : Eo.Term} {ts : List Tree}
@@ -1269,10 +1257,10 @@ theorem inv_Term___eo_List {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.__eo_List)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term___eo_List_nil {x : Eo.Term} {ts : List Tree}
@@ -1281,10 +1269,10 @@ theorem inv_Term___eo_List_nil {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.__eo_List_nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term___eo_List_cons {x : Eo.Term} {ts : List Tree}
@@ -1293,10 +1281,10 @@ theorem inv_Term___eo_List_cons {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.__eo_List_cons)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Bool {x : Eo.Term} {ts : List Tree}
@@ -1305,10 +1293,10 @@ theorem inv_Term_Bool {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.Bool)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Type {x : Eo.Term} {ts : List Tree}
@@ -1317,10 +1305,10 @@ theorem inv_Term_Type {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.Type)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Stuck {x : Eo.Term} (h : enc_Term x = Tree.stuck) : x = Eo.Term.Stuck := by
@@ -1336,10 +1324,10 @@ theorem inv_Term_FunType {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.FunType)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Var {x : Eo.Term} {ts : List Tree}
@@ -1348,16 +1336,16 @@ theorem inv_Term_Var {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.Var y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DatatypeType {x : Eo.Term} {ts : List Tree}
@@ -1366,16 +1354,16 @@ theorem inv_Term_DatatypeType {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_DatatypeDecl t1) fun y1 => some (Eo.Term.DatatypeType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DatatypeTypeRef {x : Eo.Term} {ts : List Tree}
@@ -1384,14 +1372,14 @@ theorem inv_Term_DatatypeTypeRef {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => some (Eo.Term.DatatypeTypeRef y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DtcAppType {x : Eo.Term} {ts : List Tree}
@@ -1400,16 +1388,16 @@ theorem inv_Term_DtcAppType {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.DtcAppType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DtCons {x : Eo.Term} {ts : List Tree}
@@ -1418,18 +1406,18 @@ theorem inv_Term_DtCons {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_DatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => some (Eo.Term.DtCons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DtSel {x : Eo.Term} {ts : List Tree}
@@ -1438,20 +1426,20 @@ theorem inv_Term_DtSel {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨_, _⟩⟩⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_DatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => Option.bind (Tree.decNat t3) fun y3 => some (Eo.Term.DtSel y0 y1 y2 y3)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, x3, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_USort {x : Eo.Term} {ts : List Tree}
@@ -1460,14 +1448,14 @@ theorem inv_Term_USort {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => some (Eo.Term.USort y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UConst {x : Eo.Term} {ts : List Tree}
@@ -1476,16 +1464,16 @@ theorem inv_Term_UConst {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.UConst y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_lit {x : Eo.Term} {l : lit.Lit} (h : enc_Term x = Tree.lit l) :
@@ -1495,45 +1483,6 @@ theorem inv_Term_lit {x : Eo.Term} {l : lit.Lit} (h : enc_Term x = Tree.lit l) :
       (∃ x0, x = Eo.Term.String x0 ∧ l = lit.Lit.Str (Tree.strOf x0)) ∨
       (∃ x0 x1, x = Eo.Term.Binary x0 x1 ∧ l = lit.Lit.Binary (Tree.bvOf x0 x1)) := by
   cases x <;> simp_all [enc_Term]
-
-theorem enc_Datatype_node {x : Eo.Datatype} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_Datatype x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «null» =>
-    simp only [enc_Datatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sum» =>
-    simp only [enc_Datatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_DatatypeCons_node {x : Eo.DatatypeCons} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_DatatypeCons x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «unit» =>
-    simp only [enc_DatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_DatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_DatatypeDecl_node {x : Eo.DatatypeDecl} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_DatatypeDecl x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_DatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_DatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 theorem enc_Term_node {x : Eo.Term} {c : schema.Constructor} {ts : List Tree}
     (h : enc_Term x = Tree.node c ts) :
@@ -1678,15 +1627,12 @@ end
 mutual
 theorem dec_enc_CArgList : (x : Eo.CArgList) → emb_CArgList x → dec_CArgList (enc_CArgList x) = some x
   | Eo.CArgList.nil, h => by
-    simp only [enc_CArgList]
-    unfold dec_CArgList
     rfl
   | Eo.CArgList.cons x0 x1, h => by
     simp only [emb_CArgList] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CArgList]
-    unfold dec_CArgList
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_CArgList x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_CArgList (enc_CArgList x1)) fun y1 => some (Eo.CArgList.cons y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_CArgList x1 h1, Option.bind_some]
 end
 
 theorem inv_CArgList_nil {x : Eo.CArgList} {ts : List Tree}
@@ -1695,10 +1641,10 @@ theorem inv_CArgList_nil {x : Eo.CArgList} {ts : List Tree}
   have hd := dec_enc_CArgList x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CArgList at hd
+  · change (some (Eo.CArgList.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CArgList_cons {x : Eo.CArgList} {ts : List Tree}
@@ -1707,30 +1653,17 @@ theorem inv_CArgList_cons {x : Eo.CArgList} {ts : List Tree}
   have hd := dec_enc_CArgList x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CArgList at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_CArgList t1) fun y1 => some (Eo.CArgList.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CArgList, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CArgList_node {x : Eo.CArgList} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CArgList x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CArgList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CArgList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CArgList := ⟨enc_CArgList, dec_CArgList, emb_CArgList, dec_enc_CArgList⟩
 
@@ -1765,15 +1698,12 @@ end
 mutual
 theorem dec_enc_CIndexList : (x : Eo.CIndexList) → emb_CIndexList x → dec_CIndexList (enc_CIndexList x) = some x
   | Eo.CIndexList.nil, h => by
-    simp only [enc_CIndexList]
-    unfold dec_CIndexList
     rfl
   | Eo.CIndexList.cons x0 x1, h => by
     simp only [emb_CIndexList] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CIndexList]
-    unfold dec_CIndexList
-    simp only [Option.bind_eq_bind, Tree.dec_encInt x0 h0, dec_enc_CIndexList x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decInt (Tree.encInt x0)) fun y0 => Option.bind (dec_CIndexList (enc_CIndexList x1)) fun y1 => some (Eo.CIndexList.cons y0 y1)) = _
+    simp only [Tree.dec_encInt x0 h0, dec_enc_CIndexList x1 h1, Option.bind_some]
 end
 
 theorem inv_CIndexList_nil {x : Eo.CIndexList} {ts : List Tree}
@@ -1782,10 +1712,10 @@ theorem inv_CIndexList_nil {x : Eo.CIndexList} {ts : List Tree}
   have hd := dec_enc_CIndexList x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CIndexList at hd
+  · change (some (Eo.CIndexList.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CIndexList_cons {x : Eo.CIndexList} {ts : List Tree}
@@ -1794,30 +1724,17 @@ theorem inv_CIndexList_cons {x : Eo.CIndexList} {ts : List Tree}
   have hd := dec_enc_CIndexList x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CIndexList at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decInt t0) fun y0 => Option.bind (dec_CIndexList t1) fun y1 => some (Eo.CIndexList.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CIndexList, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CIndexList_node {x : Eo.CIndexList} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CIndexList x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CIndexList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CIndexList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CIndexList := ⟨enc_CIndexList, dec_CIndexList, emb_CIndexList, dec_enc_CIndexList⟩
 
@@ -3733,2524 +3650,1264 @@ end
 mutual
 theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule x) = some x
   | Eo.CRule.scope, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.process_scope, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.split, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.resolution, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.chain_resolution, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.chain_m_resolution, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.factoring, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.reordering, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.eq_resolve, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.modus_ponens, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_not_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.contra, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.and_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.and_intro, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_or_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.implies_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_implies_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_implies_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.equiv_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.equiv_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_equiv_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_equiv_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.xor_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.xor_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_xor_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_xor_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_ite_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_ite_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.not_and, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_and_pos, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_and_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_or_pos, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_or_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_implies_pos, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_implies_neg1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_implies_neg2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_equiv_pos1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_equiv_pos2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_equiv_neg1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_equiv_neg2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_xor_pos1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_xor_pos2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_xor_neg1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_xor_neg2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_ite_pos1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_ite_pos2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_ite_pos3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_ite_neg1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_ite_neg2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cnf_ite_neg3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arrays_read_over_write, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arrays_read_over_write_contra, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arrays_read_over_write_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arrays_ext, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.refl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.symm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.trans, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.cong, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.nary_cong, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.pairwise_cong, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.true_intro, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.true_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.false_intro, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.false_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ho_cong, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.distinct_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.distinct_true, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.distinct_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_sum_ub, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mult_pos, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mult_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_trichotomy, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.int_tight_ub, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.int_tight_lb, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mult_tangent, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mult_sign, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mult_abs_comparison, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_reduction, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_poly_norm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_poly_norm_rel, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_repeat_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_smulo_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_umulo_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_bitwise_slicing, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_bitblast_step, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_poly_norm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_poly_norm_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_length_pos, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_length_non_empty, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.concat_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.concat_unify, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.concat_csplit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.concat_split, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.concat_lprop, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.concat_cprop, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_decompose, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.exists_string_length, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_code_inj, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_seq_unit_inj, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_inter, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_unfold_pos, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_unfold_neg_concat_fixed, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_unfold_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_ext, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_reduction, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.string_eager_reduction, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_string_pred_entail, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_string_pred_safe_approx, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_eval, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_consume, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_loop_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_eq_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_inter_inclusion, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_union_inclusion, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_concat_star_char, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_sigma, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_sigma_star, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_ctn_multiset_subset, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_overlap_split_ctn, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_overlap_endpoints_ctn, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_overlap_endpoints_indexof, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_overlap_endpoints_replace, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_re_eval, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_re_eval, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_re_all_eval, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_eval_op, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_singleton_inj, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_ext, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_choose_member, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_eval_op, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ubv_to_int_range, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ubv_to_int_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.int_to_bv_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.instantiate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.skolemize, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.skolem_intro, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.alpha_equiv, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_var_reordering, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.exists_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_unused_vars, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_merge_prenex, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_miniscope_and, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_miniscope_or, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_miniscope_ite, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_var_elim_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.quant_dt_split, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_split, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_inst, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_collapse_selector, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_collapse_tester, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_collapse_tester_singleton, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_cons_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_cons_eq_clash, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_cycle, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_collapse_updater, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.dt_updater_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_div_total_zero_real, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_div_total_zero_int, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_div_total, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_div_total_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_div_total_zero, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_div_total_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_mod_total, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_mod_total_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_mod_total_zero, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_mod_total_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_div_total_over_mod, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_elim_gt, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_elim_lt, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_elim_int_gt, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_elim_int_lt, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_elim_leq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_leq_norm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_geq_tighten, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_geq_norm1_int, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_geq_norm1_real, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_eq_elim_real, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_eq_elim_int, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_to_int_elim_to_real, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_is_int_elim_to_real, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_div_int_to_real, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_div_total_int_to_real, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mod_over_mod_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mod_over_mod, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_mod_over_mod_mult, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_eq_conflict, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_int_geq_tighten, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_divisible_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_abs_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_abs_int_gt, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_abs_real_gt, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_geq_ite_lift, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_leq_ite_lift, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_min_lt1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_min_lt2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_max_geq1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.arith_max_geq2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.array_read_over_write, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.array_read_over_write2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.array_store_overwrite, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.array_store_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.array_read_over_write_split, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.array_store_swap, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_double_not_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_not_true, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_not_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_eq_true, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_eq_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_eq_nrefl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_impl_false1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_impl_false2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_impl_true1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_impl_true2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_impl_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_dual_impl_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_and_conf, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_and_conf2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_or_taut, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_or_taut2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_or_de_morgan, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_implies_de_morgan, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_and_de_morgan, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_or_and_distrib, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_implies_or_distrib, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_xor_refl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_xor_nrefl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_xor_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_xor_true, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_xor_comm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_xor_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_not_xor_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_not_eq_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_not_eq_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_neg_branch, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_then_true, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_else_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_then_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_else_true, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_then_lookahead_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_else_lookahead_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_then_lookahead_not_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_else_lookahead_not_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_expand, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bool_not_ite_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_true_cond, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_false_cond, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_not_cond, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_eq_branch, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_then_lookahead, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_else_lookahead, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_then_neg_lookahead, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.ite_else_neg_lookahead, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_concat_extract_merge, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_extract, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_whole, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_concat_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_concat_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_concat_3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_concat_4, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_eq_extract_elim1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_eq_extract_elim2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_eq_extract_elim3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_not, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_sign_extend_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_sign_extend_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_sign_extend_3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_not_xor, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_and_simplify_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_and_simplify_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_or_simplify_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_or_simplify_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_simplify_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_simplify_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_simplify_3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ult_add_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_mult_slt_mult_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_mult_slt_mult_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_commutative_xor, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_commutative_comp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_zero_extend_eliminate_0, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_eliminate_0, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_not_neq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ult_ones, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_concat_merge_const, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_commutative_add, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sub_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_width_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_width_one_not, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_eq_xor_solve, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_eq_not_solve, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ugt_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_uge_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sgt_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sge_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sle_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_redor_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_redand_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ule_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_comp_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_rotate_left_eliminate_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_rotate_left_eliminate_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_rotate_right_eliminate_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_rotate_right_eliminate_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_nand_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_nor_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xnor_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sdiv_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_zero_extend_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_uaddo_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_saddo_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sdivo_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_smod_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_srem_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_usubo_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ssubo_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_nego_eliminate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_equal_children, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_const_cond_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_const_cond_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_const_children_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_const_children_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_equal_cond_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_equal_cond_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_equal_cond_3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_merge_then_if, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_merge_else_if, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_merge_then_else, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ite_merge_else_else, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_shl_by_const_0, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_shl_by_const_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_shl_by_const_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_lshr_by_const_0, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_lshr_by_const_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_lshr_by_const_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ashr_by_const_0, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ashr_by_const_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ashr_by_const_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_and_concat_pullup, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_or_concat_pullup, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_concat_pullup, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_and_concat_pullup2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_or_concat_pullup2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_concat_pullup2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_and_concat_pullup3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_or_concat_pullup3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_concat_pullup3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_duplicate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_ones, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_xor_not, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_not_idemp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ult_zero_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ult_zero_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ult_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_lt_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ule_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ule_zero, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_zero_ule, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sle_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ule_max, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_not_ult, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_mult_pow2_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_mult_pow2_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_mult_pow2_2b, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_extract_mult_leading_bit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_udiv_pow2_not_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_udiv_zero, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_udiv_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_urem_pow2_not_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_urem_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_urem_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_shl_zero, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_lshr_zero, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ashr_zero, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ugt_urem, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_ult_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_merge_sign_extend_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_merge_sign_extend_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_eq_const_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_eq_const_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_zero_extend_ult_const_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_zero_extend_ult_const_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_ult_const_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_ult_const_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_ult_const_3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.bv_sign_extend_ult_const_4, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_eq_singleton_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_member_singleton, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_member_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_subset_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_insert_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_union_comm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_inter_comm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_inter_emp1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_inter_emp2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_minus_emp1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_minus_emp2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_union_emp1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_union_emp2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_inter_member, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_minus_member, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_union_member, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_choose_singleton, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_minus_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_union_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_inter_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_is_empty_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.sets_is_singleton_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_ctn_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_ctn_full_false1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_ctn_full_false2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_len_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_empty_str, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_empty_range, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_empty_start, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_empty_start_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_substr_start_geq_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_eq_empty, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_z_eq_empty_leq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_eq_empty_leq_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_len_replace_inv, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_len_replace_all_inv, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_len_update_inv, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_update_oob, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_update_rev, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_update_fit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_update_concat_fit0, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_update_concat_fit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_update_in_first_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_len_substr_in_range, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_clash, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_clash_rev, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_clash2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_clash2_rev, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_unify, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_unify_rev, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_unify_base, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_concat_unify_base_rev, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_prefixof_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_suffixof_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_prefixof_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_suffixof_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_prefixof_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_suffixof_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_combine1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_combine2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_combine3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_combine4, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_concat1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_concat2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_replace, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_full, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_full_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_refl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_concat_find, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_concat_find_contra, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_split_char, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_leq_len_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_cnst_split_leq_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_strip_from_int_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_strip_from_int_post, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_char, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_at_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_id, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_prefix, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_prefix_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_no_contains, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_find_base, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_find_first_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_empty, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_substr_idx, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_substr_idx_single, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_one_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_find_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_all_no_contains, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_all_find_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_all_find, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_all_empty, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_all_id, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_all_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_re_none, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_re_all_none, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_len_concat_rec, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_len_eq_zero_concat_rec, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_len_eq_zero_base, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_no_contains, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_oob, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_oob2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_strip_char_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_strip_prefix_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_strip_sym_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_contains_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_contains_concat_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_prefix_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_len_oob, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_len_oob2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_find_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_eq_irr, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_re_oob, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_re_oob2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_re_none, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_indexof_re_emp_re, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_lower_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_upper_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_lower_upper, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_lower_idem, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_upper_lower, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_upper_idem, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_lower_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_upper_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_lower_from_int, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_upper_from_int, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_to_int_concat_neg_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_is_digit_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_leq_empty, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_leq_empty_eq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_leq_id, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_leq_concat_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_leq_concat_true, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_leq_concat_base_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_leq_concat_base_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_lt_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_from_int_no_ctn_nondigit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_ctn_contra, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_ctn, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_dual_ctn, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_dual_ctn_false, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_self_ctn_simp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_replace_emp_ctn_src, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_char_start_eq_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_repl_char, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_repl_self_tgt_char, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_repl_self_tgt_leq_one, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_repl_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_contains_repl_tgt, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_len_id, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_src_tgt_no_ctn, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_tgt_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_tgt_no_ctn, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_src_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_src_inv_no_ctn1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_src_inv_no_ctn2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_src_inv_no_ctn3, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_dual_self, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_dual_ite1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_dual_ite2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_repl_repl_lookahead_id_simp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_all_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_opt_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_diff_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_plus_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_repeat_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_concat_star_swap, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_concat_star_repeat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_concat_star_nullable1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_concat_star_nullable2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_concat_merge, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_union_all, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_union_const_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_inter_const_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_inter_all, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_star_none, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_star_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_star_star, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_range_refl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_range_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_range_non_singleton_1, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_range_non_singleton_2, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_star_union_char, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_star_union_drop_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_loop_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_loop_star, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_inter_cstring, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_inter_cstring_neg, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_inter_const_const_conflict, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_len_include, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_len_include_pre, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_substr_len_norm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_len_rev, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_rev_rev, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_rev_concat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_repl_self_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_repl_no_change, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_repl_tgt_eq_len, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_repl_len_one_emp_prefix, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_repl_emp_tgt_nemp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_repl_nemp_src_emp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_eq_repl_self_src, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_len_unit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_nth_unit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_nth_concat_unit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_nth_concat_unit_gen, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.seq_rev_unit, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_in_empty, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_in_sigma, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_in_sigma_star, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_in_cstring, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_in_comp, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_union_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_inter_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_range_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_contains, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_from_int_nemp_dig_range, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.str_in_re_from_int_dig_range, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.re_char_in_str_star, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.eq_refl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.eq_symm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.eq_cond_deq, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.eq_ite_lift, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.distinct_binary_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_bv2nat_int2bv, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_bv2nat_int2bv_extend, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_bv2nat_int2bv_extract, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_int2bv_bv2nat, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_bv2nat_geq_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_int2bv_bvult_equiv, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_int2bv_bvule_equiv, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.uf_sbv_to_int_elim, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.evaluate, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.distinct_values, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.aci_norm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.absorb, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.distinct_card_conflict, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
 end
 
@@ -6260,10 +4917,10 @@ theorem inv_CRule_scope {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.scope)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_process_scope {x : Eo.CRule} {ts : List Tree}
@@ -6272,10 +4929,10 @@ theorem inv_CRule_process_scope {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.process_scope)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_eq {x : Eo.CRule} {ts : List Tree}
@@ -6284,10 +4941,10 @@ theorem inv_CRule_ite_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_split {x : Eo.CRule} {ts : List Tree}
@@ -6296,10 +4953,10 @@ theorem inv_CRule_split {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.split)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_resolution {x : Eo.CRule} {ts : List Tree}
@@ -6308,10 +4965,10 @@ theorem inv_CRule_resolution {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.resolution)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_chain_resolution {x : Eo.CRule} {ts : List Tree}
@@ -6320,10 +4977,10 @@ theorem inv_CRule_chain_resolution {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.chain_resolution)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_chain_m_resolution {x : Eo.CRule} {ts : List Tree}
@@ -6332,10 +4989,10 @@ theorem inv_CRule_chain_m_resolution {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.chain_m_resolution)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_factoring {x : Eo.CRule} {ts : List Tree}
@@ -6344,10 +5001,10 @@ theorem inv_CRule_factoring {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.factoring)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_reordering {x : Eo.CRule} {ts : List Tree}
@@ -6356,10 +5013,10 @@ theorem inv_CRule_reordering {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.reordering)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_eq_resolve {x : Eo.CRule} {ts : List Tree}
@@ -6368,10 +5025,10 @@ theorem inv_CRule_eq_resolve {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.eq_resolve)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_modus_ponens {x : Eo.CRule} {ts : List Tree}
@@ -6380,10 +5037,10 @@ theorem inv_CRule_modus_ponens {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.modus_ponens)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_not_elim {x : Eo.CRule} {ts : List Tree}
@@ -6392,10 +5049,10 @@ theorem inv_CRule_not_not_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_not_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_contra {x : Eo.CRule} {ts : List Tree}
@@ -6404,10 +5061,10 @@ theorem inv_CRule_contra {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.contra)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_and_elim {x : Eo.CRule} {ts : List Tree}
@@ -6416,10 +5073,10 @@ theorem inv_CRule_and_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.and_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_and_intro {x : Eo.CRule} {ts : List Tree}
@@ -6428,10 +5085,10 @@ theorem inv_CRule_and_intro {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.and_intro)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_or_elim {x : Eo.CRule} {ts : List Tree}
@@ -6440,10 +5097,10 @@ theorem inv_CRule_not_or_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_or_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_implies_elim {x : Eo.CRule} {ts : List Tree}
@@ -6452,10 +5109,10 @@ theorem inv_CRule_implies_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.implies_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_implies_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -6464,10 +5121,10 @@ theorem inv_CRule_not_implies_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_implies_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_implies_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -6476,10 +5133,10 @@ theorem inv_CRule_not_implies_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_implies_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_equiv_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -6488,10 +5145,10 @@ theorem inv_CRule_equiv_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.equiv_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_equiv_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -6500,10 +5157,10 @@ theorem inv_CRule_equiv_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.equiv_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_equiv_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -6512,10 +5169,10 @@ theorem inv_CRule_not_equiv_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_equiv_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_equiv_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -6524,10 +5181,10 @@ theorem inv_CRule_not_equiv_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_equiv_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_xor_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -6536,10 +5193,10 @@ theorem inv_CRule_xor_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.xor_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_xor_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -6548,10 +5205,10 @@ theorem inv_CRule_xor_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.xor_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_xor_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -6560,10 +5217,10 @@ theorem inv_CRule_not_xor_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_xor_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_xor_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -6572,10 +5229,10 @@ theorem inv_CRule_not_xor_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_xor_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -6584,10 +5241,10 @@ theorem inv_CRule_ite_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -6596,10 +5253,10 @@ theorem inv_CRule_ite_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_ite_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -6608,10 +5265,10 @@ theorem inv_CRule_not_ite_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_ite_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_ite_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -6620,10 +5277,10 @@ theorem inv_CRule_not_ite_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_ite_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_not_and {x : Eo.CRule} {ts : List Tree}
@@ -6632,10 +5289,10 @@ theorem inv_CRule_not_and {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.not_and)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_and_pos {x : Eo.CRule} {ts : List Tree}
@@ -6644,10 +5301,10 @@ theorem inv_CRule_cnf_and_pos {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_and_pos)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_and_neg {x : Eo.CRule} {ts : List Tree}
@@ -6656,10 +5313,10 @@ theorem inv_CRule_cnf_and_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_and_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_or_pos {x : Eo.CRule} {ts : List Tree}
@@ -6668,10 +5325,10 @@ theorem inv_CRule_cnf_or_pos {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_or_pos)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_or_neg {x : Eo.CRule} {ts : List Tree}
@@ -6680,10 +5337,10 @@ theorem inv_CRule_cnf_or_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_or_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_implies_pos {x : Eo.CRule} {ts : List Tree}
@@ -6692,10 +5349,10 @@ theorem inv_CRule_cnf_implies_pos {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_implies_pos)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_implies_neg1 {x : Eo.CRule} {ts : List Tree}
@@ -6704,10 +5361,10 @@ theorem inv_CRule_cnf_implies_neg1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_implies_neg1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_implies_neg2 {x : Eo.CRule} {ts : List Tree}
@@ -6716,10 +5373,10 @@ theorem inv_CRule_cnf_implies_neg2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_implies_neg2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_equiv_pos1 {x : Eo.CRule} {ts : List Tree}
@@ -6728,10 +5385,10 @@ theorem inv_CRule_cnf_equiv_pos1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_equiv_pos1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_equiv_pos2 {x : Eo.CRule} {ts : List Tree}
@@ -6740,10 +5397,10 @@ theorem inv_CRule_cnf_equiv_pos2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_equiv_pos2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_equiv_neg1 {x : Eo.CRule} {ts : List Tree}
@@ -6752,10 +5409,10 @@ theorem inv_CRule_cnf_equiv_neg1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_equiv_neg1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_equiv_neg2 {x : Eo.CRule} {ts : List Tree}
@@ -6764,10 +5421,10 @@ theorem inv_CRule_cnf_equiv_neg2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_equiv_neg2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_xor_pos1 {x : Eo.CRule} {ts : List Tree}
@@ -6776,10 +5433,10 @@ theorem inv_CRule_cnf_xor_pos1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_xor_pos1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_xor_pos2 {x : Eo.CRule} {ts : List Tree}
@@ -6788,10 +5445,10 @@ theorem inv_CRule_cnf_xor_pos2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_xor_pos2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_xor_neg1 {x : Eo.CRule} {ts : List Tree}
@@ -6800,10 +5457,10 @@ theorem inv_CRule_cnf_xor_neg1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_xor_neg1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_xor_neg2 {x : Eo.CRule} {ts : List Tree}
@@ -6812,10 +5469,10 @@ theorem inv_CRule_cnf_xor_neg2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_xor_neg2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_ite_pos1 {x : Eo.CRule} {ts : List Tree}
@@ -6824,10 +5481,10 @@ theorem inv_CRule_cnf_ite_pos1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_ite_pos1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_ite_pos2 {x : Eo.CRule} {ts : List Tree}
@@ -6836,10 +5493,10 @@ theorem inv_CRule_cnf_ite_pos2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_ite_pos2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_ite_pos3 {x : Eo.CRule} {ts : List Tree}
@@ -6848,10 +5505,10 @@ theorem inv_CRule_cnf_ite_pos3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_ite_pos3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_ite_neg1 {x : Eo.CRule} {ts : List Tree}
@@ -6860,10 +5517,10 @@ theorem inv_CRule_cnf_ite_neg1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_ite_neg1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_ite_neg2 {x : Eo.CRule} {ts : List Tree}
@@ -6872,10 +5529,10 @@ theorem inv_CRule_cnf_ite_neg2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_ite_neg2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cnf_ite_neg3 {x : Eo.CRule} {ts : List Tree}
@@ -6884,10 +5541,10 @@ theorem inv_CRule_cnf_ite_neg3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cnf_ite_neg3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arrays_read_over_write {x : Eo.CRule} {ts : List Tree}
@@ -6896,10 +5553,10 @@ theorem inv_CRule_arrays_read_over_write {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arrays_read_over_write)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arrays_read_over_write_contra {x : Eo.CRule} {ts : List Tree}
@@ -6908,10 +5565,10 @@ theorem inv_CRule_arrays_read_over_write_contra {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arrays_read_over_write_contra)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arrays_read_over_write_1 {x : Eo.CRule} {ts : List Tree}
@@ -6920,10 +5577,10 @@ theorem inv_CRule_arrays_read_over_write_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arrays_read_over_write_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arrays_ext {x : Eo.CRule} {ts : List Tree}
@@ -6932,10 +5589,10 @@ theorem inv_CRule_arrays_ext {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arrays_ext)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_refl {x : Eo.CRule} {ts : List Tree}
@@ -6944,10 +5601,10 @@ theorem inv_CRule_refl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.refl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_symm {x : Eo.CRule} {ts : List Tree}
@@ -6956,10 +5613,10 @@ theorem inv_CRule_symm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.symm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_trans {x : Eo.CRule} {ts : List Tree}
@@ -6968,10 +5625,10 @@ theorem inv_CRule_trans {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.trans)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_cong {x : Eo.CRule} {ts : List Tree}
@@ -6980,10 +5637,10 @@ theorem inv_CRule_cong {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.cong)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_nary_cong {x : Eo.CRule} {ts : List Tree}
@@ -6992,10 +5649,10 @@ theorem inv_CRule_nary_cong {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.nary_cong)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_pairwise_cong {x : Eo.CRule} {ts : List Tree}
@@ -7004,10 +5661,10 @@ theorem inv_CRule_pairwise_cong {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.pairwise_cong)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_true_intro {x : Eo.CRule} {ts : List Tree}
@@ -7016,10 +5673,10 @@ theorem inv_CRule_true_intro {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.true_intro)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_true_elim {x : Eo.CRule} {ts : List Tree}
@@ -7028,10 +5685,10 @@ theorem inv_CRule_true_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.true_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_false_intro {x : Eo.CRule} {ts : List Tree}
@@ -7040,10 +5697,10 @@ theorem inv_CRule_false_intro {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.false_intro)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_false_elim {x : Eo.CRule} {ts : List Tree}
@@ -7052,10 +5709,10 @@ theorem inv_CRule_false_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.false_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ho_cong {x : Eo.CRule} {ts : List Tree}
@@ -7064,10 +5721,10 @@ theorem inv_CRule_ho_cong {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ho_cong)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_distinct_elim {x : Eo.CRule} {ts : List Tree}
@@ -7076,10 +5733,10 @@ theorem inv_CRule_distinct_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.distinct_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_distinct_true {x : Eo.CRule} {ts : List Tree}
@@ -7088,10 +5745,10 @@ theorem inv_CRule_distinct_true {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.distinct_true)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_distinct_false {x : Eo.CRule} {ts : List Tree}
@@ -7100,10 +5757,10 @@ theorem inv_CRule_distinct_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.distinct_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_sum_ub {x : Eo.CRule} {ts : List Tree}
@@ -7112,10 +5769,10 @@ theorem inv_CRule_arith_sum_ub {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_sum_ub)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mult_pos {x : Eo.CRule} {ts : List Tree}
@@ -7124,10 +5781,10 @@ theorem inv_CRule_arith_mult_pos {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mult_pos)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mult_neg {x : Eo.CRule} {ts : List Tree}
@@ -7136,10 +5793,10 @@ theorem inv_CRule_arith_mult_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mult_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_trichotomy {x : Eo.CRule} {ts : List Tree}
@@ -7148,10 +5805,10 @@ theorem inv_CRule_arith_trichotomy {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_trichotomy)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_int_tight_ub {x : Eo.CRule} {ts : List Tree}
@@ -7160,10 +5817,10 @@ theorem inv_CRule_int_tight_ub {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.int_tight_ub)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_int_tight_lb {x : Eo.CRule} {ts : List Tree}
@@ -7172,10 +5829,10 @@ theorem inv_CRule_int_tight_lb {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.int_tight_lb)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mult_tangent {x : Eo.CRule} {ts : List Tree}
@@ -7184,10 +5841,10 @@ theorem inv_CRule_arith_mult_tangent {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mult_tangent)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mult_sign {x : Eo.CRule} {ts : List Tree}
@@ -7196,10 +5853,10 @@ theorem inv_CRule_arith_mult_sign {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mult_sign)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mult_abs_comparison {x : Eo.CRule} {ts : List Tree}
@@ -7208,10 +5865,10 @@ theorem inv_CRule_arith_mult_abs_comparison {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mult_abs_comparison)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_reduction {x : Eo.CRule} {ts : List Tree}
@@ -7220,10 +5877,10 @@ theorem inv_CRule_arith_reduction {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_reduction)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_poly_norm {x : Eo.CRule} {ts : List Tree}
@@ -7232,10 +5889,10 @@ theorem inv_CRule_arith_poly_norm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_poly_norm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_poly_norm_rel {x : Eo.CRule} {ts : List Tree}
@@ -7244,10 +5901,10 @@ theorem inv_CRule_arith_poly_norm_rel {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_poly_norm_rel)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_repeat_elim {x : Eo.CRule} {ts : List Tree}
@@ -7256,10 +5913,10 @@ theorem inv_CRule_bv_repeat_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_repeat_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_smulo_elim {x : Eo.CRule} {ts : List Tree}
@@ -7268,10 +5925,10 @@ theorem inv_CRule_bv_smulo_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_smulo_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_umulo_elim {x : Eo.CRule} {ts : List Tree}
@@ -7280,10 +5937,10 @@ theorem inv_CRule_bv_umulo_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_umulo_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_bitwise_slicing {x : Eo.CRule} {ts : List Tree}
@@ -7292,10 +5949,10 @@ theorem inv_CRule_bv_bitwise_slicing {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_bitwise_slicing)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_bitblast_step {x : Eo.CRule} {ts : List Tree}
@@ -7304,10 +5961,10 @@ theorem inv_CRule_bv_bitblast_step {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_bitblast_step)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_poly_norm {x : Eo.CRule} {ts : List Tree}
@@ -7316,10 +5973,10 @@ theorem inv_CRule_bv_poly_norm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_poly_norm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_poly_norm_eq {x : Eo.CRule} {ts : List Tree}
@@ -7328,10 +5985,10 @@ theorem inv_CRule_bv_poly_norm_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_poly_norm_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_length_pos {x : Eo.CRule} {ts : List Tree}
@@ -7340,10 +5997,10 @@ theorem inv_CRule_string_length_pos {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_length_pos)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_length_non_empty {x : Eo.CRule} {ts : List Tree}
@@ -7352,10 +6009,10 @@ theorem inv_CRule_string_length_non_empty {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_length_non_empty)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_concat_eq {x : Eo.CRule} {ts : List Tree}
@@ -7364,10 +6021,10 @@ theorem inv_CRule_concat_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.concat_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_concat_unify {x : Eo.CRule} {ts : List Tree}
@@ -7376,10 +6033,10 @@ theorem inv_CRule_concat_unify {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.concat_unify)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_concat_csplit {x : Eo.CRule} {ts : List Tree}
@@ -7388,10 +6045,10 @@ theorem inv_CRule_concat_csplit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.concat_csplit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_concat_split {x : Eo.CRule} {ts : List Tree}
@@ -7400,10 +6057,10 @@ theorem inv_CRule_concat_split {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.concat_split)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_concat_lprop {x : Eo.CRule} {ts : List Tree}
@@ -7412,10 +6069,10 @@ theorem inv_CRule_concat_lprop {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.concat_lprop)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_concat_cprop {x : Eo.CRule} {ts : List Tree}
@@ -7424,10 +6081,10 @@ theorem inv_CRule_concat_cprop {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.concat_cprop)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_decompose {x : Eo.CRule} {ts : List Tree}
@@ -7436,10 +6093,10 @@ theorem inv_CRule_string_decompose {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_decompose)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_exists_string_length {x : Eo.CRule} {ts : List Tree}
@@ -7448,10 +6105,10 @@ theorem inv_CRule_exists_string_length {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.exists_string_length)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_code_inj {x : Eo.CRule} {ts : List Tree}
@@ -7460,10 +6117,10 @@ theorem inv_CRule_string_code_inj {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_code_inj)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_seq_unit_inj {x : Eo.CRule} {ts : List Tree}
@@ -7472,10 +6129,10 @@ theorem inv_CRule_string_seq_unit_inj {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_seq_unit_inj)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_inter {x : Eo.CRule} {ts : List Tree}
@@ -7484,10 +6141,10 @@ theorem inv_CRule_re_inter {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_inter)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_concat {x : Eo.CRule} {ts : List Tree}
@@ -7496,10 +6153,10 @@ theorem inv_CRule_re_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_unfold_pos {x : Eo.CRule} {ts : List Tree}
@@ -7508,10 +6165,10 @@ theorem inv_CRule_re_unfold_pos {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_unfold_pos)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_unfold_neg_concat_fixed {x : Eo.CRule} {ts : List Tree}
@@ -7520,10 +6177,10 @@ theorem inv_CRule_re_unfold_neg_concat_fixed {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_unfold_neg_concat_fixed)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_unfold_neg {x : Eo.CRule} {ts : List Tree}
@@ -7532,10 +6189,10 @@ theorem inv_CRule_re_unfold_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_unfold_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_ext {x : Eo.CRule} {ts : List Tree}
@@ -7544,10 +6201,10 @@ theorem inv_CRule_string_ext {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_ext)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_reduction {x : Eo.CRule} {ts : List Tree}
@@ -7556,10 +6213,10 @@ theorem inv_CRule_string_reduction {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_reduction)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_string_eager_reduction {x : Eo.CRule} {ts : List Tree}
@@ -7568,10 +6225,10 @@ theorem inv_CRule_string_eager_reduction {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.string_eager_reduction)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_string_pred_entail {x : Eo.CRule} {ts : List Tree}
@@ -7580,10 +6237,10 @@ theorem inv_CRule_arith_string_pred_entail {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_string_pred_entail)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_string_pred_safe_approx {x : Eo.CRule} {ts : List Tree}
@@ -7592,10 +6249,10 @@ theorem inv_CRule_arith_string_pred_safe_approx {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_string_pred_safe_approx)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_eval {x : Eo.CRule} {ts : List Tree}
@@ -7604,10 +6261,10 @@ theorem inv_CRule_str_in_re_eval {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_eval)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_consume {x : Eo.CRule} {ts : List Tree}
@@ -7616,10 +6273,10 @@ theorem inv_CRule_str_in_re_consume {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_consume)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_loop_elim {x : Eo.CRule} {ts : List Tree}
@@ -7628,10 +6285,10 @@ theorem inv_CRule_re_loop_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_loop_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_eq_elim {x : Eo.CRule} {ts : List Tree}
@@ -7640,10 +6297,10 @@ theorem inv_CRule_re_eq_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_eq_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_inter_inclusion {x : Eo.CRule} {ts : List Tree}
@@ -7652,10 +6309,10 @@ theorem inv_CRule_re_inter_inclusion {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_inter_inclusion)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_union_inclusion {x : Eo.CRule} {ts : List Tree}
@@ -7664,10 +6321,10 @@ theorem inv_CRule_re_union_inclusion {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_union_inclusion)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_concat_star_char {x : Eo.CRule} {ts : List Tree}
@@ -7676,10 +6333,10 @@ theorem inv_CRule_str_in_re_concat_star_char {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_concat_star_char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_sigma {x : Eo.CRule} {ts : List Tree}
@@ -7688,10 +6345,10 @@ theorem inv_CRule_str_in_re_sigma {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_sigma)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_sigma_star {x : Eo.CRule} {ts : List Tree}
@@ -7700,10 +6357,10 @@ theorem inv_CRule_str_in_re_sigma_star {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_sigma_star)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_ctn_multiset_subset {x : Eo.CRule} {ts : List Tree}
@@ -7712,10 +6369,10 @@ theorem inv_CRule_str_ctn_multiset_subset {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_ctn_multiset_subset)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_overlap_split_ctn {x : Eo.CRule} {ts : List Tree}
@@ -7724,10 +6381,10 @@ theorem inv_CRule_str_overlap_split_ctn {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_overlap_split_ctn)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_overlap_endpoints_ctn {x : Eo.CRule} {ts : List Tree}
@@ -7736,10 +6393,10 @@ theorem inv_CRule_str_overlap_endpoints_ctn {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_overlap_endpoints_ctn)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_overlap_endpoints_indexof {x : Eo.CRule} {ts : List Tree}
@@ -7748,10 +6405,10 @@ theorem inv_CRule_str_overlap_endpoints_indexof {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_overlap_endpoints_indexof)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_overlap_endpoints_replace {x : Eo.CRule} {ts : List Tree}
@@ -7760,10 +6417,10 @@ theorem inv_CRule_str_overlap_endpoints_replace {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_overlap_endpoints_replace)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_re_eval {x : Eo.CRule} {ts : List Tree}
@@ -7772,10 +6429,10 @@ theorem inv_CRule_str_indexof_re_eval {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_re_eval)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_re_eval {x : Eo.CRule} {ts : List Tree}
@@ -7784,10 +6441,10 @@ theorem inv_CRule_str_replace_re_eval {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_re_eval)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_re_all_eval {x : Eo.CRule} {ts : List Tree}
@@ -7796,10 +6453,10 @@ theorem inv_CRule_str_replace_re_all_eval {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_re_all_eval)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_eval_op {x : Eo.CRule} {ts : List Tree}
@@ -7808,10 +6465,10 @@ theorem inv_CRule_seq_eval_op {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_eval_op)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_singleton_inj {x : Eo.CRule} {ts : List Tree}
@@ -7820,10 +6477,10 @@ theorem inv_CRule_sets_singleton_inj {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_singleton_inj)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_ext {x : Eo.CRule} {ts : List Tree}
@@ -7832,10 +6489,10 @@ theorem inv_CRule_sets_ext {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_ext)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_choose_member {x : Eo.CRule} {ts : List Tree}
@@ -7844,10 +6501,10 @@ theorem inv_CRule_sets_choose_member {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_choose_member)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_eval_op {x : Eo.CRule} {ts : List Tree}
@@ -7856,10 +6513,10 @@ theorem inv_CRule_sets_eval_op {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_eval_op)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ubv_to_int_range {x : Eo.CRule} {ts : List Tree}
@@ -7868,10 +6525,10 @@ theorem inv_CRule_ubv_to_int_range {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ubv_to_int_range)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ubv_to_int_elim {x : Eo.CRule} {ts : List Tree}
@@ -7880,10 +6537,10 @@ theorem inv_CRule_ubv_to_int_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ubv_to_int_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_int_to_bv_elim {x : Eo.CRule} {ts : List Tree}
@@ -7892,10 +6549,10 @@ theorem inv_CRule_int_to_bv_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.int_to_bv_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_instantiate {x : Eo.CRule} {ts : List Tree}
@@ -7904,10 +6561,10 @@ theorem inv_CRule_instantiate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.instantiate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_skolemize {x : Eo.CRule} {ts : List Tree}
@@ -7916,10 +6573,10 @@ theorem inv_CRule_skolemize {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.skolemize)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_skolem_intro {x : Eo.CRule} {ts : List Tree}
@@ -7928,10 +6585,10 @@ theorem inv_CRule_skolem_intro {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.skolem_intro)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_alpha_equiv {x : Eo.CRule} {ts : List Tree}
@@ -7940,10 +6597,10 @@ theorem inv_CRule_alpha_equiv {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.alpha_equiv)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_var_reordering {x : Eo.CRule} {ts : List Tree}
@@ -7952,10 +6609,10 @@ theorem inv_CRule_quant_var_reordering {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_var_reordering)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_exists_elim {x : Eo.CRule} {ts : List Tree}
@@ -7964,10 +6621,10 @@ theorem inv_CRule_exists_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.exists_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_unused_vars {x : Eo.CRule} {ts : List Tree}
@@ -7976,10 +6633,10 @@ theorem inv_CRule_quant_unused_vars {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_unused_vars)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_merge_prenex {x : Eo.CRule} {ts : List Tree}
@@ -7988,10 +6645,10 @@ theorem inv_CRule_quant_merge_prenex {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_merge_prenex)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_miniscope_and {x : Eo.CRule} {ts : List Tree}
@@ -8000,10 +6657,10 @@ theorem inv_CRule_quant_miniscope_and {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_miniscope_and)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_miniscope_or {x : Eo.CRule} {ts : List Tree}
@@ -8012,10 +6669,10 @@ theorem inv_CRule_quant_miniscope_or {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_miniscope_or)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_miniscope_ite {x : Eo.CRule} {ts : List Tree}
@@ -8024,10 +6681,10 @@ theorem inv_CRule_quant_miniscope_ite {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_miniscope_ite)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_var_elim_eq {x : Eo.CRule} {ts : List Tree}
@@ -8036,10 +6693,10 @@ theorem inv_CRule_quant_var_elim_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_var_elim_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_quant_dt_split {x : Eo.CRule} {ts : List Tree}
@@ -8048,10 +6705,10 @@ theorem inv_CRule_quant_dt_split {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.quant_dt_split)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_split {x : Eo.CRule} {ts : List Tree}
@@ -8060,10 +6717,10 @@ theorem inv_CRule_dt_split {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_split)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_inst {x : Eo.CRule} {ts : List Tree}
@@ -8072,10 +6729,10 @@ theorem inv_CRule_dt_inst {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_inst)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_collapse_selector {x : Eo.CRule} {ts : List Tree}
@@ -8084,10 +6741,10 @@ theorem inv_CRule_dt_collapse_selector {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_collapse_selector)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_collapse_tester {x : Eo.CRule} {ts : List Tree}
@@ -8096,10 +6753,10 @@ theorem inv_CRule_dt_collapse_tester {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_collapse_tester)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_collapse_tester_singleton {x : Eo.CRule} {ts : List Tree}
@@ -8108,10 +6765,10 @@ theorem inv_CRule_dt_collapse_tester_singleton {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_collapse_tester_singleton)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_cons_eq {x : Eo.CRule} {ts : List Tree}
@@ -8120,10 +6777,10 @@ theorem inv_CRule_dt_cons_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_cons_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_cons_eq_clash {x : Eo.CRule} {ts : List Tree}
@@ -8132,10 +6789,10 @@ theorem inv_CRule_dt_cons_eq_clash {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_cons_eq_clash)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_cycle {x : Eo.CRule} {ts : List Tree}
@@ -8144,10 +6801,10 @@ theorem inv_CRule_dt_cycle {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_cycle)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_collapse_updater {x : Eo.CRule} {ts : List Tree}
@@ -8156,10 +6813,10 @@ theorem inv_CRule_dt_collapse_updater {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_collapse_updater)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_dt_updater_elim {x : Eo.CRule} {ts : List Tree}
@@ -8168,10 +6825,10 @@ theorem inv_CRule_dt_updater_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.dt_updater_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_div_total_zero_real {x : Eo.CRule} {ts : List Tree}
@@ -8180,10 +6837,10 @@ theorem inv_CRule_arith_div_total_zero_real {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_div_total_zero_real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_div_total_zero_int {x : Eo.CRule} {ts : List Tree}
@@ -8192,10 +6849,10 @@ theorem inv_CRule_arith_div_total_zero_int {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_div_total_zero_int)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_div_total {x : Eo.CRule} {ts : List Tree}
@@ -8204,10 +6861,10 @@ theorem inv_CRule_arith_int_div_total {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_div_total)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_div_total_one {x : Eo.CRule} {ts : List Tree}
@@ -8216,10 +6873,10 @@ theorem inv_CRule_arith_int_div_total_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_div_total_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_div_total_zero {x : Eo.CRule} {ts : List Tree}
@@ -8228,10 +6885,10 @@ theorem inv_CRule_arith_int_div_total_zero {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_div_total_zero)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_div_total_neg {x : Eo.CRule} {ts : List Tree}
@@ -8240,10 +6897,10 @@ theorem inv_CRule_arith_int_div_total_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_div_total_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_mod_total {x : Eo.CRule} {ts : List Tree}
@@ -8252,10 +6909,10 @@ theorem inv_CRule_arith_int_mod_total {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_mod_total)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_mod_total_one {x : Eo.CRule} {ts : List Tree}
@@ -8264,10 +6921,10 @@ theorem inv_CRule_arith_int_mod_total_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_mod_total_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_mod_total_zero {x : Eo.CRule} {ts : List Tree}
@@ -8276,10 +6933,10 @@ theorem inv_CRule_arith_int_mod_total_zero {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_mod_total_zero)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_mod_total_neg {x : Eo.CRule} {ts : List Tree}
@@ -8288,10 +6945,10 @@ theorem inv_CRule_arith_int_mod_total_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_mod_total_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_div_total_over_mod {x : Eo.CRule} {ts : List Tree}
@@ -8300,10 +6957,10 @@ theorem inv_CRule_arith_int_div_total_over_mod {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_div_total_over_mod)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_elim_gt {x : Eo.CRule} {ts : List Tree}
@@ -8312,10 +6969,10 @@ theorem inv_CRule_arith_elim_gt {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_elim_gt)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_elim_lt {x : Eo.CRule} {ts : List Tree}
@@ -8324,10 +6981,10 @@ theorem inv_CRule_arith_elim_lt {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_elim_lt)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_elim_int_gt {x : Eo.CRule} {ts : List Tree}
@@ -8336,10 +6993,10 @@ theorem inv_CRule_arith_elim_int_gt {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_elim_int_gt)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_elim_int_lt {x : Eo.CRule} {ts : List Tree}
@@ -8348,10 +7005,10 @@ theorem inv_CRule_arith_elim_int_lt {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_elim_int_lt)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_elim_leq {x : Eo.CRule} {ts : List Tree}
@@ -8360,10 +7017,10 @@ theorem inv_CRule_arith_elim_leq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_elim_leq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_leq_norm {x : Eo.CRule} {ts : List Tree}
@@ -8372,10 +7029,10 @@ theorem inv_CRule_arith_leq_norm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_leq_norm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_geq_tighten {x : Eo.CRule} {ts : List Tree}
@@ -8384,10 +7041,10 @@ theorem inv_CRule_arith_geq_tighten {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_geq_tighten)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_geq_norm1_int {x : Eo.CRule} {ts : List Tree}
@@ -8396,10 +7053,10 @@ theorem inv_CRule_arith_geq_norm1_int {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_geq_norm1_int)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_geq_norm1_real {x : Eo.CRule} {ts : List Tree}
@@ -8408,10 +7065,10 @@ theorem inv_CRule_arith_geq_norm1_real {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_geq_norm1_real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_eq_elim_real {x : Eo.CRule} {ts : List Tree}
@@ -8420,10 +7077,10 @@ theorem inv_CRule_arith_eq_elim_real {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_eq_elim_real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_eq_elim_int {x : Eo.CRule} {ts : List Tree}
@@ -8432,10 +7089,10 @@ theorem inv_CRule_arith_eq_elim_int {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_eq_elim_int)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_to_int_elim_to_real {x : Eo.CRule} {ts : List Tree}
@@ -8444,10 +7101,10 @@ theorem inv_CRule_arith_to_int_elim_to_real {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_to_int_elim_to_real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_is_int_elim_to_real {x : Eo.CRule} {ts : List Tree}
@@ -8456,10 +7113,10 @@ theorem inv_CRule_arith_is_int_elim_to_real {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_is_int_elim_to_real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_div_int_to_real {x : Eo.CRule} {ts : List Tree}
@@ -8468,10 +7125,10 @@ theorem inv_CRule_arith_div_int_to_real {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_div_int_to_real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_div_total_int_to_real {x : Eo.CRule} {ts : List Tree}
@@ -8480,10 +7137,10 @@ theorem inv_CRule_arith_div_total_int_to_real {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_div_total_int_to_real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mod_over_mod_1 {x : Eo.CRule} {ts : List Tree}
@@ -8492,10 +7149,10 @@ theorem inv_CRule_arith_mod_over_mod_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mod_over_mod_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mod_over_mod {x : Eo.CRule} {ts : List Tree}
@@ -8504,10 +7161,10 @@ theorem inv_CRule_arith_mod_over_mod {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mod_over_mod)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_mod_over_mod_mult {x : Eo.CRule} {ts : List Tree}
@@ -8516,10 +7173,10 @@ theorem inv_CRule_arith_mod_over_mod_mult {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_mod_over_mod_mult)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_eq_conflict {x : Eo.CRule} {ts : List Tree}
@@ -8528,10 +7185,10 @@ theorem inv_CRule_arith_int_eq_conflict {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_eq_conflict)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_int_geq_tighten {x : Eo.CRule} {ts : List Tree}
@@ -8540,10 +7197,10 @@ theorem inv_CRule_arith_int_geq_tighten {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_int_geq_tighten)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_divisible_elim {x : Eo.CRule} {ts : List Tree}
@@ -8552,10 +7209,10 @@ theorem inv_CRule_arith_divisible_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_divisible_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_abs_eq {x : Eo.CRule} {ts : List Tree}
@@ -8564,10 +7221,10 @@ theorem inv_CRule_arith_abs_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_abs_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_abs_int_gt {x : Eo.CRule} {ts : List Tree}
@@ -8576,10 +7233,10 @@ theorem inv_CRule_arith_abs_int_gt {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_abs_int_gt)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_abs_real_gt {x : Eo.CRule} {ts : List Tree}
@@ -8588,10 +7245,10 @@ theorem inv_CRule_arith_abs_real_gt {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_abs_real_gt)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_geq_ite_lift {x : Eo.CRule} {ts : List Tree}
@@ -8600,10 +7257,10 @@ theorem inv_CRule_arith_geq_ite_lift {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_geq_ite_lift)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_leq_ite_lift {x : Eo.CRule} {ts : List Tree}
@@ -8612,10 +7269,10 @@ theorem inv_CRule_arith_leq_ite_lift {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_leq_ite_lift)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_min_lt1 {x : Eo.CRule} {ts : List Tree}
@@ -8624,10 +7281,10 @@ theorem inv_CRule_arith_min_lt1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_min_lt1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_min_lt2 {x : Eo.CRule} {ts : List Tree}
@@ -8636,10 +7293,10 @@ theorem inv_CRule_arith_min_lt2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_min_lt2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_max_geq1 {x : Eo.CRule} {ts : List Tree}
@@ -8648,10 +7305,10 @@ theorem inv_CRule_arith_max_geq1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_max_geq1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_arith_max_geq2 {x : Eo.CRule} {ts : List Tree}
@@ -8660,10 +7317,10 @@ theorem inv_CRule_arith_max_geq2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.arith_max_geq2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_array_read_over_write {x : Eo.CRule} {ts : List Tree}
@@ -8672,10 +7329,10 @@ theorem inv_CRule_array_read_over_write {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.array_read_over_write)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_array_read_over_write2 {x : Eo.CRule} {ts : List Tree}
@@ -8684,10 +7341,10 @@ theorem inv_CRule_array_read_over_write2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.array_read_over_write2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_array_store_overwrite {x : Eo.CRule} {ts : List Tree}
@@ -8696,10 +7353,10 @@ theorem inv_CRule_array_store_overwrite {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.array_store_overwrite)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_array_store_self {x : Eo.CRule} {ts : List Tree}
@@ -8708,10 +7365,10 @@ theorem inv_CRule_array_store_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.array_store_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_array_read_over_write_split {x : Eo.CRule} {ts : List Tree}
@@ -8720,10 +7377,10 @@ theorem inv_CRule_array_read_over_write_split {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.array_read_over_write_split)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_array_store_swap {x : Eo.CRule} {ts : List Tree}
@@ -8732,10 +7389,10 @@ theorem inv_CRule_array_store_swap {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.array_store_swap)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_double_not_elim {x : Eo.CRule} {ts : List Tree}
@@ -8744,10 +7401,10 @@ theorem inv_CRule_bool_double_not_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_double_not_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_not_true {x : Eo.CRule} {ts : List Tree}
@@ -8756,10 +7413,10 @@ theorem inv_CRule_bool_not_true {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_not_true)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_not_false {x : Eo.CRule} {ts : List Tree}
@@ -8768,10 +7425,10 @@ theorem inv_CRule_bool_not_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_not_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_eq_true {x : Eo.CRule} {ts : List Tree}
@@ -8780,10 +7437,10 @@ theorem inv_CRule_bool_eq_true {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_eq_true)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_eq_false {x : Eo.CRule} {ts : List Tree}
@@ -8792,10 +7449,10 @@ theorem inv_CRule_bool_eq_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_eq_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_eq_nrefl {x : Eo.CRule} {ts : List Tree}
@@ -8804,10 +7461,10 @@ theorem inv_CRule_bool_eq_nrefl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_eq_nrefl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_impl_false1 {x : Eo.CRule} {ts : List Tree}
@@ -8816,10 +7473,10 @@ theorem inv_CRule_bool_impl_false1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_impl_false1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_impl_false2 {x : Eo.CRule} {ts : List Tree}
@@ -8828,10 +7485,10 @@ theorem inv_CRule_bool_impl_false2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_impl_false2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_impl_true1 {x : Eo.CRule} {ts : List Tree}
@@ -8840,10 +7497,10 @@ theorem inv_CRule_bool_impl_true1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_impl_true1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_impl_true2 {x : Eo.CRule} {ts : List Tree}
@@ -8852,10 +7509,10 @@ theorem inv_CRule_bool_impl_true2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_impl_true2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_impl_elim {x : Eo.CRule} {ts : List Tree}
@@ -8864,10 +7521,10 @@ theorem inv_CRule_bool_impl_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_impl_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_dual_impl_eq {x : Eo.CRule} {ts : List Tree}
@@ -8876,10 +7533,10 @@ theorem inv_CRule_bool_dual_impl_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_dual_impl_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_and_conf {x : Eo.CRule} {ts : List Tree}
@@ -8888,10 +7545,10 @@ theorem inv_CRule_bool_and_conf {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_and_conf)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_and_conf2 {x : Eo.CRule} {ts : List Tree}
@@ -8900,10 +7557,10 @@ theorem inv_CRule_bool_and_conf2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_and_conf2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_or_taut {x : Eo.CRule} {ts : List Tree}
@@ -8912,10 +7569,10 @@ theorem inv_CRule_bool_or_taut {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_or_taut)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_or_taut2 {x : Eo.CRule} {ts : List Tree}
@@ -8924,10 +7581,10 @@ theorem inv_CRule_bool_or_taut2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_or_taut2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_or_de_morgan {x : Eo.CRule} {ts : List Tree}
@@ -8936,10 +7593,10 @@ theorem inv_CRule_bool_or_de_morgan {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_or_de_morgan)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_implies_de_morgan {x : Eo.CRule} {ts : List Tree}
@@ -8948,10 +7605,10 @@ theorem inv_CRule_bool_implies_de_morgan {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_implies_de_morgan)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_and_de_morgan {x : Eo.CRule} {ts : List Tree}
@@ -8960,10 +7617,10 @@ theorem inv_CRule_bool_and_de_morgan {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_and_de_morgan)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_or_and_distrib {x : Eo.CRule} {ts : List Tree}
@@ -8972,10 +7629,10 @@ theorem inv_CRule_bool_or_and_distrib {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_or_and_distrib)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_implies_or_distrib {x : Eo.CRule} {ts : List Tree}
@@ -8984,10 +7641,10 @@ theorem inv_CRule_bool_implies_or_distrib {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_implies_or_distrib)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_xor_refl {x : Eo.CRule} {ts : List Tree}
@@ -8996,10 +7653,10 @@ theorem inv_CRule_bool_xor_refl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_xor_refl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_xor_nrefl {x : Eo.CRule} {ts : List Tree}
@@ -9008,10 +7665,10 @@ theorem inv_CRule_bool_xor_nrefl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_xor_nrefl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_xor_false {x : Eo.CRule} {ts : List Tree}
@@ -9020,10 +7677,10 @@ theorem inv_CRule_bool_xor_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_xor_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_xor_true {x : Eo.CRule} {ts : List Tree}
@@ -9032,10 +7689,10 @@ theorem inv_CRule_bool_xor_true {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_xor_true)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_xor_comm {x : Eo.CRule} {ts : List Tree}
@@ -9044,10 +7701,10 @@ theorem inv_CRule_bool_xor_comm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_xor_comm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_xor_elim {x : Eo.CRule} {ts : List Tree}
@@ -9056,10 +7713,10 @@ theorem inv_CRule_bool_xor_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_xor_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_not_xor_elim {x : Eo.CRule} {ts : List Tree}
@@ -9068,10 +7725,10 @@ theorem inv_CRule_bool_not_xor_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_not_xor_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_not_eq_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -9080,10 +7737,10 @@ theorem inv_CRule_bool_not_eq_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_not_eq_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_not_eq_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -9092,10 +7749,10 @@ theorem inv_CRule_bool_not_eq_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_not_eq_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_neg_branch {x : Eo.CRule} {ts : List Tree}
@@ -9104,10 +7761,10 @@ theorem inv_CRule_ite_neg_branch {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_neg_branch)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_then_true {x : Eo.CRule} {ts : List Tree}
@@ -9116,10 +7773,10 @@ theorem inv_CRule_ite_then_true {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_then_true)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_else_false {x : Eo.CRule} {ts : List Tree}
@@ -9128,10 +7785,10 @@ theorem inv_CRule_ite_else_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_else_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_then_false {x : Eo.CRule} {ts : List Tree}
@@ -9140,10 +7797,10 @@ theorem inv_CRule_ite_then_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_then_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_else_true {x : Eo.CRule} {ts : List Tree}
@@ -9152,10 +7809,10 @@ theorem inv_CRule_ite_else_true {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_else_true)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_then_lookahead_self {x : Eo.CRule} {ts : List Tree}
@@ -9164,10 +7821,10 @@ theorem inv_CRule_ite_then_lookahead_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_then_lookahead_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_else_lookahead_self {x : Eo.CRule} {ts : List Tree}
@@ -9176,10 +7833,10 @@ theorem inv_CRule_ite_else_lookahead_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_else_lookahead_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_then_lookahead_not_self {x : Eo.CRule} {ts : List Tree}
@@ -9188,10 +7845,10 @@ theorem inv_CRule_ite_then_lookahead_not_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_then_lookahead_not_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_else_lookahead_not_self {x : Eo.CRule} {ts : List Tree}
@@ -9200,10 +7857,10 @@ theorem inv_CRule_ite_else_lookahead_not_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_else_lookahead_not_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_expand {x : Eo.CRule} {ts : List Tree}
@@ -9212,10 +7869,10 @@ theorem inv_CRule_ite_expand {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_expand)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bool_not_ite_elim {x : Eo.CRule} {ts : List Tree}
@@ -9224,10 +7881,10 @@ theorem inv_CRule_bool_not_ite_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bool_not_ite_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_true_cond {x : Eo.CRule} {ts : List Tree}
@@ -9236,10 +7893,10 @@ theorem inv_CRule_ite_true_cond {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_true_cond)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_false_cond {x : Eo.CRule} {ts : List Tree}
@@ -9248,10 +7905,10 @@ theorem inv_CRule_ite_false_cond {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_false_cond)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_not_cond {x : Eo.CRule} {ts : List Tree}
@@ -9260,10 +7917,10 @@ theorem inv_CRule_ite_not_cond {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_not_cond)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_eq_branch {x : Eo.CRule} {ts : List Tree}
@@ -9272,10 +7929,10 @@ theorem inv_CRule_ite_eq_branch {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_eq_branch)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_then_lookahead {x : Eo.CRule} {ts : List Tree}
@@ -9284,10 +7941,10 @@ theorem inv_CRule_ite_then_lookahead {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_then_lookahead)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_else_lookahead {x : Eo.CRule} {ts : List Tree}
@@ -9296,10 +7953,10 @@ theorem inv_CRule_ite_else_lookahead {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_else_lookahead)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_then_neg_lookahead {x : Eo.CRule} {ts : List Tree}
@@ -9308,10 +7965,10 @@ theorem inv_CRule_ite_then_neg_lookahead {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_then_neg_lookahead)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_ite_else_neg_lookahead {x : Eo.CRule} {ts : List Tree}
@@ -9320,10 +7977,10 @@ theorem inv_CRule_ite_else_neg_lookahead {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.ite_else_neg_lookahead)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_concat_extract_merge {x : Eo.CRule} {ts : List Tree}
@@ -9332,10 +7989,10 @@ theorem inv_CRule_bv_concat_extract_merge {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_concat_extract_merge)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_extract {x : Eo.CRule} {ts : List Tree}
@@ -9344,10 +8001,10 @@ theorem inv_CRule_bv_extract_extract {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_extract)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_whole {x : Eo.CRule} {ts : List Tree}
@@ -9356,10 +8013,10 @@ theorem inv_CRule_bv_extract_whole {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_whole)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_concat_1 {x : Eo.CRule} {ts : List Tree}
@@ -9368,10 +8025,10 @@ theorem inv_CRule_bv_extract_concat_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_concat_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_concat_2 {x : Eo.CRule} {ts : List Tree}
@@ -9380,10 +8037,10 @@ theorem inv_CRule_bv_extract_concat_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_concat_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_concat_3 {x : Eo.CRule} {ts : List Tree}
@@ -9392,10 +8049,10 @@ theorem inv_CRule_bv_extract_concat_3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_concat_3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_concat_4 {x : Eo.CRule} {ts : List Tree}
@@ -9404,10 +8061,10 @@ theorem inv_CRule_bv_extract_concat_4 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_concat_4)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_eq_extract_elim1 {x : Eo.CRule} {ts : List Tree}
@@ -9416,10 +8073,10 @@ theorem inv_CRule_bv_eq_extract_elim1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_eq_extract_elim1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_eq_extract_elim2 {x : Eo.CRule} {ts : List Tree}
@@ -9428,10 +8085,10 @@ theorem inv_CRule_bv_eq_extract_elim2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_eq_extract_elim2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_eq_extract_elim3 {x : Eo.CRule} {ts : List Tree}
@@ -9440,10 +8097,10 @@ theorem inv_CRule_bv_eq_extract_elim3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_eq_extract_elim3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_not {x : Eo.CRule} {ts : List Tree}
@@ -9452,10 +8109,10 @@ theorem inv_CRule_bv_extract_not {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_not)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_sign_extend_1 {x : Eo.CRule} {ts : List Tree}
@@ -9464,10 +8121,10 @@ theorem inv_CRule_bv_extract_sign_extend_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_sign_extend_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_sign_extend_2 {x : Eo.CRule} {ts : List Tree}
@@ -9476,10 +8133,10 @@ theorem inv_CRule_bv_extract_sign_extend_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_sign_extend_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_sign_extend_3 {x : Eo.CRule} {ts : List Tree}
@@ -9488,10 +8145,10 @@ theorem inv_CRule_bv_extract_sign_extend_3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_sign_extend_3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_not_xor {x : Eo.CRule} {ts : List Tree}
@@ -9500,10 +8157,10 @@ theorem inv_CRule_bv_not_xor {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_not_xor)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_and_simplify_1 {x : Eo.CRule} {ts : List Tree}
@@ -9512,10 +8169,10 @@ theorem inv_CRule_bv_and_simplify_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_and_simplify_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_and_simplify_2 {x : Eo.CRule} {ts : List Tree}
@@ -9524,10 +8181,10 @@ theorem inv_CRule_bv_and_simplify_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_and_simplify_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_or_simplify_1 {x : Eo.CRule} {ts : List Tree}
@@ -9536,10 +8193,10 @@ theorem inv_CRule_bv_or_simplify_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_or_simplify_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_or_simplify_2 {x : Eo.CRule} {ts : List Tree}
@@ -9548,10 +8205,10 @@ theorem inv_CRule_bv_or_simplify_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_or_simplify_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_simplify_1 {x : Eo.CRule} {ts : List Tree}
@@ -9560,10 +8217,10 @@ theorem inv_CRule_bv_xor_simplify_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_simplify_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_simplify_2 {x : Eo.CRule} {ts : List Tree}
@@ -9572,10 +8229,10 @@ theorem inv_CRule_bv_xor_simplify_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_simplify_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_simplify_3 {x : Eo.CRule} {ts : List Tree}
@@ -9584,10 +8241,10 @@ theorem inv_CRule_bv_xor_simplify_3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_simplify_3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ult_add_one {x : Eo.CRule} {ts : List Tree}
@@ -9596,10 +8253,10 @@ theorem inv_CRule_bv_ult_add_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ult_add_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_mult_slt_mult_1 {x : Eo.CRule} {ts : List Tree}
@@ -9608,10 +8265,10 @@ theorem inv_CRule_bv_mult_slt_mult_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_mult_slt_mult_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_mult_slt_mult_2 {x : Eo.CRule} {ts : List Tree}
@@ -9620,10 +8277,10 @@ theorem inv_CRule_bv_mult_slt_mult_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_mult_slt_mult_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_commutative_xor {x : Eo.CRule} {ts : List Tree}
@@ -9632,10 +8289,10 @@ theorem inv_CRule_bv_commutative_xor {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_commutative_xor)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_commutative_comp {x : Eo.CRule} {ts : List Tree}
@@ -9644,10 +8301,10 @@ theorem inv_CRule_bv_commutative_comp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_commutative_comp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_zero_extend_eliminate_0 {x : Eo.CRule} {ts : List Tree}
@@ -9656,10 +8313,10 @@ theorem inv_CRule_bv_zero_extend_eliminate_0 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_zero_extend_eliminate_0)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sign_extend_eliminate_0 {x : Eo.CRule} {ts : List Tree}
@@ -9668,10 +8325,10 @@ theorem inv_CRule_bv_sign_extend_eliminate_0 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sign_extend_eliminate_0)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_not_neq {x : Eo.CRule} {ts : List Tree}
@@ -9680,10 +8337,10 @@ theorem inv_CRule_bv_not_neq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_not_neq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ult_ones {x : Eo.CRule} {ts : List Tree}
@@ -9692,10 +8349,10 @@ theorem inv_CRule_bv_ult_ones {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ult_ones)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_concat_merge_const {x : Eo.CRule} {ts : List Tree}
@@ -9704,10 +8361,10 @@ theorem inv_CRule_bv_concat_merge_const {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_concat_merge_const)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_commutative_add {x : Eo.CRule} {ts : List Tree}
@@ -9716,10 +8373,10 @@ theorem inv_CRule_bv_commutative_add {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_commutative_add)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sub_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9728,10 +8385,10 @@ theorem inv_CRule_bv_sub_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sub_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_width_one {x : Eo.CRule} {ts : List Tree}
@@ -9740,10 +8397,10 @@ theorem inv_CRule_bv_ite_width_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_width_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_width_one_not {x : Eo.CRule} {ts : List Tree}
@@ -9752,10 +8409,10 @@ theorem inv_CRule_bv_ite_width_one_not {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_width_one_not)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_eq_xor_solve {x : Eo.CRule} {ts : List Tree}
@@ -9764,10 +8421,10 @@ theorem inv_CRule_bv_eq_xor_solve {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_eq_xor_solve)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_eq_not_solve {x : Eo.CRule} {ts : List Tree}
@@ -9776,10 +8433,10 @@ theorem inv_CRule_bv_eq_not_solve {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_eq_not_solve)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ugt_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9788,10 +8445,10 @@ theorem inv_CRule_bv_ugt_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ugt_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_uge_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9800,10 +8457,10 @@ theorem inv_CRule_bv_uge_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_uge_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sgt_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9812,10 +8469,10 @@ theorem inv_CRule_bv_sgt_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sgt_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sge_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9824,10 +8481,10 @@ theorem inv_CRule_bv_sge_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sge_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sle_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9836,10 +8493,10 @@ theorem inv_CRule_bv_sle_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sle_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_redor_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9848,10 +8505,10 @@ theorem inv_CRule_bv_redor_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_redor_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_redand_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9860,10 +8517,10 @@ theorem inv_CRule_bv_redand_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_redand_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ule_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9872,10 +8529,10 @@ theorem inv_CRule_bv_ule_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ule_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_comp_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9884,10 +8541,10 @@ theorem inv_CRule_bv_comp_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_comp_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_rotate_left_eliminate_1 {x : Eo.CRule} {ts : List Tree}
@@ -9896,10 +8553,10 @@ theorem inv_CRule_bv_rotate_left_eliminate_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_rotate_left_eliminate_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_rotate_left_eliminate_2 {x : Eo.CRule} {ts : List Tree}
@@ -9908,10 +8565,10 @@ theorem inv_CRule_bv_rotate_left_eliminate_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_rotate_left_eliminate_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_rotate_right_eliminate_1 {x : Eo.CRule} {ts : List Tree}
@@ -9920,10 +8577,10 @@ theorem inv_CRule_bv_rotate_right_eliminate_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_rotate_right_eliminate_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_rotate_right_eliminate_2 {x : Eo.CRule} {ts : List Tree}
@@ -9932,10 +8589,10 @@ theorem inv_CRule_bv_rotate_right_eliminate_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_rotate_right_eliminate_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_nand_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9944,10 +8601,10 @@ theorem inv_CRule_bv_nand_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_nand_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_nor_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9956,10 +8613,10 @@ theorem inv_CRule_bv_nor_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_nor_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xnor_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9968,10 +8625,10 @@ theorem inv_CRule_bv_xnor_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xnor_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sdiv_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9980,10 +8637,10 @@ theorem inv_CRule_bv_sdiv_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sdiv_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_zero_extend_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -9992,10 +8649,10 @@ theorem inv_CRule_bv_zero_extend_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_zero_extend_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_uaddo_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10004,10 +8661,10 @@ theorem inv_CRule_bv_uaddo_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_uaddo_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_saddo_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10016,10 +8673,10 @@ theorem inv_CRule_bv_saddo_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_saddo_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sdivo_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10028,10 +8685,10 @@ theorem inv_CRule_bv_sdivo_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sdivo_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_smod_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10040,10 +8697,10 @@ theorem inv_CRule_bv_smod_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_smod_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_srem_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10052,10 +8709,10 @@ theorem inv_CRule_bv_srem_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_srem_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_usubo_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10064,10 +8721,10 @@ theorem inv_CRule_bv_usubo_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_usubo_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ssubo_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10076,10 +8733,10 @@ theorem inv_CRule_bv_ssubo_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ssubo_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_nego_eliminate {x : Eo.CRule} {ts : List Tree}
@@ -10088,10 +8745,10 @@ theorem inv_CRule_bv_nego_eliminate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_nego_eliminate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_equal_children {x : Eo.CRule} {ts : List Tree}
@@ -10100,10 +8757,10 @@ theorem inv_CRule_bv_ite_equal_children {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_equal_children)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_const_cond_1 {x : Eo.CRule} {ts : List Tree}
@@ -10112,10 +8769,10 @@ theorem inv_CRule_bv_ite_const_cond_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_const_cond_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_const_cond_2 {x : Eo.CRule} {ts : List Tree}
@@ -10124,10 +8781,10 @@ theorem inv_CRule_bv_ite_const_cond_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_const_cond_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_const_children_1 {x : Eo.CRule} {ts : List Tree}
@@ -10136,10 +8793,10 @@ theorem inv_CRule_bv_ite_const_children_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_const_children_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_const_children_2 {x : Eo.CRule} {ts : List Tree}
@@ -10148,10 +8805,10 @@ theorem inv_CRule_bv_ite_const_children_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_const_children_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_equal_cond_1 {x : Eo.CRule} {ts : List Tree}
@@ -10160,10 +8817,10 @@ theorem inv_CRule_bv_ite_equal_cond_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_equal_cond_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_equal_cond_2 {x : Eo.CRule} {ts : List Tree}
@@ -10172,10 +8829,10 @@ theorem inv_CRule_bv_ite_equal_cond_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_equal_cond_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_equal_cond_3 {x : Eo.CRule} {ts : List Tree}
@@ -10184,10 +8841,10 @@ theorem inv_CRule_bv_ite_equal_cond_3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_equal_cond_3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_merge_then_if {x : Eo.CRule} {ts : List Tree}
@@ -10196,10 +8853,10 @@ theorem inv_CRule_bv_ite_merge_then_if {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_merge_then_if)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_merge_else_if {x : Eo.CRule} {ts : List Tree}
@@ -10208,10 +8865,10 @@ theorem inv_CRule_bv_ite_merge_else_if {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_merge_else_if)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_merge_then_else {x : Eo.CRule} {ts : List Tree}
@@ -10220,10 +8877,10 @@ theorem inv_CRule_bv_ite_merge_then_else {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_merge_then_else)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ite_merge_else_else {x : Eo.CRule} {ts : List Tree}
@@ -10232,10 +8889,10 @@ theorem inv_CRule_bv_ite_merge_else_else {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ite_merge_else_else)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_shl_by_const_0 {x : Eo.CRule} {ts : List Tree}
@@ -10244,10 +8901,10 @@ theorem inv_CRule_bv_shl_by_const_0 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_shl_by_const_0)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_shl_by_const_1 {x : Eo.CRule} {ts : List Tree}
@@ -10256,10 +8913,10 @@ theorem inv_CRule_bv_shl_by_const_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_shl_by_const_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_shl_by_const_2 {x : Eo.CRule} {ts : List Tree}
@@ -10268,10 +8925,10 @@ theorem inv_CRule_bv_shl_by_const_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_shl_by_const_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_lshr_by_const_0 {x : Eo.CRule} {ts : List Tree}
@@ -10280,10 +8937,10 @@ theorem inv_CRule_bv_lshr_by_const_0 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_lshr_by_const_0)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_lshr_by_const_1 {x : Eo.CRule} {ts : List Tree}
@@ -10292,10 +8949,10 @@ theorem inv_CRule_bv_lshr_by_const_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_lshr_by_const_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_lshr_by_const_2 {x : Eo.CRule} {ts : List Tree}
@@ -10304,10 +8961,10 @@ theorem inv_CRule_bv_lshr_by_const_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_lshr_by_const_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ashr_by_const_0 {x : Eo.CRule} {ts : List Tree}
@@ -10316,10 +8973,10 @@ theorem inv_CRule_bv_ashr_by_const_0 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ashr_by_const_0)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ashr_by_const_1 {x : Eo.CRule} {ts : List Tree}
@@ -10328,10 +8985,10 @@ theorem inv_CRule_bv_ashr_by_const_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ashr_by_const_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ashr_by_const_2 {x : Eo.CRule} {ts : List Tree}
@@ -10340,10 +8997,10 @@ theorem inv_CRule_bv_ashr_by_const_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ashr_by_const_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_and_concat_pullup {x : Eo.CRule} {ts : List Tree}
@@ -10352,10 +9009,10 @@ theorem inv_CRule_bv_and_concat_pullup {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_and_concat_pullup)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_or_concat_pullup {x : Eo.CRule} {ts : List Tree}
@@ -10364,10 +9021,10 @@ theorem inv_CRule_bv_or_concat_pullup {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_or_concat_pullup)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_concat_pullup {x : Eo.CRule} {ts : List Tree}
@@ -10376,10 +9033,10 @@ theorem inv_CRule_bv_xor_concat_pullup {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_concat_pullup)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_and_concat_pullup2 {x : Eo.CRule} {ts : List Tree}
@@ -10388,10 +9045,10 @@ theorem inv_CRule_bv_and_concat_pullup2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_and_concat_pullup2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_or_concat_pullup2 {x : Eo.CRule} {ts : List Tree}
@@ -10400,10 +9057,10 @@ theorem inv_CRule_bv_or_concat_pullup2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_or_concat_pullup2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_concat_pullup2 {x : Eo.CRule} {ts : List Tree}
@@ -10412,10 +9069,10 @@ theorem inv_CRule_bv_xor_concat_pullup2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_concat_pullup2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_and_concat_pullup3 {x : Eo.CRule} {ts : List Tree}
@@ -10424,10 +9081,10 @@ theorem inv_CRule_bv_and_concat_pullup3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_and_concat_pullup3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_or_concat_pullup3 {x : Eo.CRule} {ts : List Tree}
@@ -10436,10 +9093,10 @@ theorem inv_CRule_bv_or_concat_pullup3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_or_concat_pullup3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_concat_pullup3 {x : Eo.CRule} {ts : List Tree}
@@ -10448,10 +9105,10 @@ theorem inv_CRule_bv_xor_concat_pullup3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_concat_pullup3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_duplicate {x : Eo.CRule} {ts : List Tree}
@@ -10460,10 +9117,10 @@ theorem inv_CRule_bv_xor_duplicate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_duplicate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_ones {x : Eo.CRule} {ts : List Tree}
@@ -10472,10 +9129,10 @@ theorem inv_CRule_bv_xor_ones {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_ones)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_xor_not {x : Eo.CRule} {ts : List Tree}
@@ -10484,10 +9141,10 @@ theorem inv_CRule_bv_xor_not {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_xor_not)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_not_idemp {x : Eo.CRule} {ts : List Tree}
@@ -10496,10 +9153,10 @@ theorem inv_CRule_bv_not_idemp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_not_idemp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ult_zero_1 {x : Eo.CRule} {ts : List Tree}
@@ -10508,10 +9165,10 @@ theorem inv_CRule_bv_ult_zero_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ult_zero_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ult_zero_2 {x : Eo.CRule} {ts : List Tree}
@@ -10520,10 +9177,10 @@ theorem inv_CRule_bv_ult_zero_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ult_zero_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ult_self {x : Eo.CRule} {ts : List Tree}
@@ -10532,10 +9189,10 @@ theorem inv_CRule_bv_ult_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ult_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_lt_self {x : Eo.CRule} {ts : List Tree}
@@ -10544,10 +9201,10 @@ theorem inv_CRule_bv_lt_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_lt_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ule_self {x : Eo.CRule} {ts : List Tree}
@@ -10556,10 +9213,10 @@ theorem inv_CRule_bv_ule_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ule_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ule_zero {x : Eo.CRule} {ts : List Tree}
@@ -10568,10 +9225,10 @@ theorem inv_CRule_bv_ule_zero {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ule_zero)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_zero_ule {x : Eo.CRule} {ts : List Tree}
@@ -10580,10 +9237,10 @@ theorem inv_CRule_bv_zero_ule {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_zero_ule)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sle_self {x : Eo.CRule} {ts : List Tree}
@@ -10592,10 +9249,10 @@ theorem inv_CRule_bv_sle_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sle_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ule_max {x : Eo.CRule} {ts : List Tree}
@@ -10604,10 +9261,10 @@ theorem inv_CRule_bv_ule_max {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ule_max)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_not_ult {x : Eo.CRule} {ts : List Tree}
@@ -10616,10 +9273,10 @@ theorem inv_CRule_bv_not_ult {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_not_ult)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_mult_pow2_1 {x : Eo.CRule} {ts : List Tree}
@@ -10628,10 +9285,10 @@ theorem inv_CRule_bv_mult_pow2_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_mult_pow2_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_mult_pow2_2 {x : Eo.CRule} {ts : List Tree}
@@ -10640,10 +9297,10 @@ theorem inv_CRule_bv_mult_pow2_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_mult_pow2_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_mult_pow2_2b {x : Eo.CRule} {ts : List Tree}
@@ -10652,10 +9309,10 @@ theorem inv_CRule_bv_mult_pow2_2b {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_mult_pow2_2b)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_extract_mult_leading_bit {x : Eo.CRule} {ts : List Tree}
@@ -10664,10 +9321,10 @@ theorem inv_CRule_bv_extract_mult_leading_bit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_extract_mult_leading_bit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_udiv_pow2_not_one {x : Eo.CRule} {ts : List Tree}
@@ -10676,10 +9333,10 @@ theorem inv_CRule_bv_udiv_pow2_not_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_udiv_pow2_not_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_udiv_zero {x : Eo.CRule} {ts : List Tree}
@@ -10688,10 +9345,10 @@ theorem inv_CRule_bv_udiv_zero {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_udiv_zero)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_udiv_one {x : Eo.CRule} {ts : List Tree}
@@ -10700,10 +9357,10 @@ theorem inv_CRule_bv_udiv_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_udiv_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_urem_pow2_not_one {x : Eo.CRule} {ts : List Tree}
@@ -10712,10 +9369,10 @@ theorem inv_CRule_bv_urem_pow2_not_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_urem_pow2_not_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_urem_one {x : Eo.CRule} {ts : List Tree}
@@ -10724,10 +9381,10 @@ theorem inv_CRule_bv_urem_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_urem_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_urem_self {x : Eo.CRule} {ts : List Tree}
@@ -10736,10 +9393,10 @@ theorem inv_CRule_bv_urem_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_urem_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_shl_zero {x : Eo.CRule} {ts : List Tree}
@@ -10748,10 +9405,10 @@ theorem inv_CRule_bv_shl_zero {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_shl_zero)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_lshr_zero {x : Eo.CRule} {ts : List Tree}
@@ -10760,10 +9417,10 @@ theorem inv_CRule_bv_lshr_zero {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_lshr_zero)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ashr_zero {x : Eo.CRule} {ts : List Tree}
@@ -10772,10 +9429,10 @@ theorem inv_CRule_bv_ashr_zero {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ashr_zero)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ugt_urem {x : Eo.CRule} {ts : List Tree}
@@ -10784,10 +9441,10 @@ theorem inv_CRule_bv_ugt_urem {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ugt_urem)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_ult_one {x : Eo.CRule} {ts : List Tree}
@@ -10796,10 +9453,10 @@ theorem inv_CRule_bv_ult_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_ult_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_merge_sign_extend_1 {x : Eo.CRule} {ts : List Tree}
@@ -10808,10 +9465,10 @@ theorem inv_CRule_bv_merge_sign_extend_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_merge_sign_extend_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_merge_sign_extend_2 {x : Eo.CRule} {ts : List Tree}
@@ -10820,10 +9477,10 @@ theorem inv_CRule_bv_merge_sign_extend_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_merge_sign_extend_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sign_extend_eq_const_1 {x : Eo.CRule} {ts : List Tree}
@@ -10832,10 +9489,10 @@ theorem inv_CRule_bv_sign_extend_eq_const_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sign_extend_eq_const_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sign_extend_eq_const_2 {x : Eo.CRule} {ts : List Tree}
@@ -10844,10 +9501,10 @@ theorem inv_CRule_bv_sign_extend_eq_const_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sign_extend_eq_const_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_zero_extend_ult_const_1 {x : Eo.CRule} {ts : List Tree}
@@ -10856,10 +9513,10 @@ theorem inv_CRule_bv_zero_extend_ult_const_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_zero_extend_ult_const_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_zero_extend_ult_const_2 {x : Eo.CRule} {ts : List Tree}
@@ -10868,10 +9525,10 @@ theorem inv_CRule_bv_zero_extend_ult_const_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_zero_extend_ult_const_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sign_extend_ult_const_1 {x : Eo.CRule} {ts : List Tree}
@@ -10880,10 +9537,10 @@ theorem inv_CRule_bv_sign_extend_ult_const_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sign_extend_ult_const_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sign_extend_ult_const_2 {x : Eo.CRule} {ts : List Tree}
@@ -10892,10 +9549,10 @@ theorem inv_CRule_bv_sign_extend_ult_const_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sign_extend_ult_const_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sign_extend_ult_const_3 {x : Eo.CRule} {ts : List Tree}
@@ -10904,10 +9561,10 @@ theorem inv_CRule_bv_sign_extend_ult_const_3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sign_extend_ult_const_3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_bv_sign_extend_ult_const_4 {x : Eo.CRule} {ts : List Tree}
@@ -10916,10 +9573,10 @@ theorem inv_CRule_bv_sign_extend_ult_const_4 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.bv_sign_extend_ult_const_4)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_eq_singleton_emp {x : Eo.CRule} {ts : List Tree}
@@ -10928,10 +9585,10 @@ theorem inv_CRule_sets_eq_singleton_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_eq_singleton_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_member_singleton {x : Eo.CRule} {ts : List Tree}
@@ -10940,10 +9597,10 @@ theorem inv_CRule_sets_member_singleton {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_member_singleton)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_member_emp {x : Eo.CRule} {ts : List Tree}
@@ -10952,10 +9609,10 @@ theorem inv_CRule_sets_member_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_member_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_subset_elim {x : Eo.CRule} {ts : List Tree}
@@ -10964,10 +9621,10 @@ theorem inv_CRule_sets_subset_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_subset_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_insert_elim {x : Eo.CRule} {ts : List Tree}
@@ -10976,10 +9633,10 @@ theorem inv_CRule_sets_insert_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_insert_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_union_comm {x : Eo.CRule} {ts : List Tree}
@@ -10988,10 +9645,10 @@ theorem inv_CRule_sets_union_comm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_union_comm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_inter_comm {x : Eo.CRule} {ts : List Tree}
@@ -11000,10 +9657,10 @@ theorem inv_CRule_sets_inter_comm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_inter_comm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_inter_emp1 {x : Eo.CRule} {ts : List Tree}
@@ -11012,10 +9669,10 @@ theorem inv_CRule_sets_inter_emp1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_inter_emp1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_inter_emp2 {x : Eo.CRule} {ts : List Tree}
@@ -11024,10 +9681,10 @@ theorem inv_CRule_sets_inter_emp2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_inter_emp2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_minus_emp1 {x : Eo.CRule} {ts : List Tree}
@@ -11036,10 +9693,10 @@ theorem inv_CRule_sets_minus_emp1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_minus_emp1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_minus_emp2 {x : Eo.CRule} {ts : List Tree}
@@ -11048,10 +9705,10 @@ theorem inv_CRule_sets_minus_emp2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_minus_emp2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_union_emp1 {x : Eo.CRule} {ts : List Tree}
@@ -11060,10 +9717,10 @@ theorem inv_CRule_sets_union_emp1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_union_emp1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_union_emp2 {x : Eo.CRule} {ts : List Tree}
@@ -11072,10 +9729,10 @@ theorem inv_CRule_sets_union_emp2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_union_emp2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_inter_member {x : Eo.CRule} {ts : List Tree}
@@ -11084,10 +9741,10 @@ theorem inv_CRule_sets_inter_member {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_inter_member)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_minus_member {x : Eo.CRule} {ts : List Tree}
@@ -11096,10 +9753,10 @@ theorem inv_CRule_sets_minus_member {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_minus_member)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_union_member {x : Eo.CRule} {ts : List Tree}
@@ -11108,10 +9765,10 @@ theorem inv_CRule_sets_union_member {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_union_member)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_choose_singleton {x : Eo.CRule} {ts : List Tree}
@@ -11120,10 +9777,10 @@ theorem inv_CRule_sets_choose_singleton {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_choose_singleton)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_minus_self {x : Eo.CRule} {ts : List Tree}
@@ -11132,10 +9789,10 @@ theorem inv_CRule_sets_minus_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_minus_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_union_self {x : Eo.CRule} {ts : List Tree}
@@ -11144,10 +9801,10 @@ theorem inv_CRule_sets_union_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_union_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_inter_self {x : Eo.CRule} {ts : List Tree}
@@ -11156,10 +9813,10 @@ theorem inv_CRule_sets_inter_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_inter_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_is_empty_elim {x : Eo.CRule} {ts : List Tree}
@@ -11168,10 +9825,10 @@ theorem inv_CRule_sets_is_empty_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_is_empty_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_sets_is_singleton_elim {x : Eo.CRule} {ts : List Tree}
@@ -11180,10 +9837,10 @@ theorem inv_CRule_sets_is_singleton_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.sets_is_singleton_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_ctn_false {x : Eo.CRule} {ts : List Tree}
@@ -11192,10 +9849,10 @@ theorem inv_CRule_str_eq_ctn_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_ctn_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_ctn_full_false1 {x : Eo.CRule} {ts : List Tree}
@@ -11204,10 +9861,10 @@ theorem inv_CRule_str_eq_ctn_full_false1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_ctn_full_false1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_ctn_full_false2 {x : Eo.CRule} {ts : List Tree}
@@ -11216,10 +9873,10 @@ theorem inv_CRule_str_eq_ctn_full_false2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_ctn_full_false2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_len_false {x : Eo.CRule} {ts : List Tree}
@@ -11228,10 +9885,10 @@ theorem inv_CRule_str_eq_len_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_len_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_empty_str {x : Eo.CRule} {ts : List Tree}
@@ -11240,10 +9897,10 @@ theorem inv_CRule_str_substr_empty_str {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_empty_str)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_empty_range {x : Eo.CRule} {ts : List Tree}
@@ -11252,10 +9909,10 @@ theorem inv_CRule_str_substr_empty_range {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_empty_range)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_empty_start {x : Eo.CRule} {ts : List Tree}
@@ -11264,10 +9921,10 @@ theorem inv_CRule_str_substr_empty_start {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_empty_start)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_empty_start_neg {x : Eo.CRule} {ts : List Tree}
@@ -11276,10 +9933,10 @@ theorem inv_CRule_str_substr_empty_start_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_empty_start_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_substr_start_geq_len {x : Eo.CRule} {ts : List Tree}
@@ -11288,10 +9945,10 @@ theorem inv_CRule_str_substr_substr_start_geq_len {x : Eo.CRule} {ts : List Tree
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_substr_start_geq_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_eq_empty {x : Eo.CRule} {ts : List Tree}
@@ -11300,10 +9957,10 @@ theorem inv_CRule_str_substr_eq_empty {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_eq_empty)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_z_eq_empty_leq {x : Eo.CRule} {ts : List Tree}
@@ -11312,10 +9969,10 @@ theorem inv_CRule_str_substr_z_eq_empty_leq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_z_eq_empty_leq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_eq_empty_leq_len {x : Eo.CRule} {ts : List Tree}
@@ -11324,10 +9981,10 @@ theorem inv_CRule_str_substr_eq_empty_leq_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_eq_empty_leq_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_len_replace_inv {x : Eo.CRule} {ts : List Tree}
@@ -11336,10 +9993,10 @@ theorem inv_CRule_str_len_replace_inv {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_len_replace_inv)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_len_replace_all_inv {x : Eo.CRule} {ts : List Tree}
@@ -11348,10 +10005,10 @@ theorem inv_CRule_str_len_replace_all_inv {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_len_replace_all_inv)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_len_update_inv {x : Eo.CRule} {ts : List Tree}
@@ -11360,10 +10017,10 @@ theorem inv_CRule_str_len_update_inv {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_len_update_inv)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_update_oob {x : Eo.CRule} {ts : List Tree}
@@ -11372,10 +10029,10 @@ theorem inv_CRule_str_update_oob {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_update_oob)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_update_rev {x : Eo.CRule} {ts : List Tree}
@@ -11384,10 +10041,10 @@ theorem inv_CRule_str_update_rev {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_update_rev)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_update_fit {x : Eo.CRule} {ts : List Tree}
@@ -11396,10 +10053,10 @@ theorem inv_CRule_str_update_fit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_update_fit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_update_concat_fit0 {x : Eo.CRule} {ts : List Tree}
@@ -11408,10 +10065,10 @@ theorem inv_CRule_str_update_concat_fit0 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_update_concat_fit0)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_update_concat_fit {x : Eo.CRule} {ts : List Tree}
@@ -11420,10 +10077,10 @@ theorem inv_CRule_str_update_concat_fit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_update_concat_fit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_update_in_first_concat {x : Eo.CRule} {ts : List Tree}
@@ -11432,10 +10089,10 @@ theorem inv_CRule_str_update_in_first_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_update_in_first_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_len_substr_in_range {x : Eo.CRule} {ts : List Tree}
@@ -11444,10 +10101,10 @@ theorem inv_CRule_str_len_substr_in_range {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_len_substr_in_range)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_clash {x : Eo.CRule} {ts : List Tree}
@@ -11456,10 +10113,10 @@ theorem inv_CRule_str_concat_clash {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_clash)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_clash_rev {x : Eo.CRule} {ts : List Tree}
@@ -11468,10 +10125,10 @@ theorem inv_CRule_str_concat_clash_rev {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_clash_rev)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_clash2 {x : Eo.CRule} {ts : List Tree}
@@ -11480,10 +10137,10 @@ theorem inv_CRule_str_concat_clash2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_clash2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_clash2_rev {x : Eo.CRule} {ts : List Tree}
@@ -11492,10 +10149,10 @@ theorem inv_CRule_str_concat_clash2_rev {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_clash2_rev)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_unify {x : Eo.CRule} {ts : List Tree}
@@ -11504,10 +10161,10 @@ theorem inv_CRule_str_concat_unify {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_unify)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_unify_rev {x : Eo.CRule} {ts : List Tree}
@@ -11516,10 +10173,10 @@ theorem inv_CRule_str_concat_unify_rev {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_unify_rev)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_unify_base {x : Eo.CRule} {ts : List Tree}
@@ -11528,10 +10185,10 @@ theorem inv_CRule_str_concat_unify_base {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_unify_base)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_concat_unify_base_rev {x : Eo.CRule} {ts : List Tree}
@@ -11540,10 +10197,10 @@ theorem inv_CRule_str_concat_unify_base_rev {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_concat_unify_base_rev)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_prefixof_elim {x : Eo.CRule} {ts : List Tree}
@@ -11552,10 +10209,10 @@ theorem inv_CRule_str_prefixof_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_prefixof_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_suffixof_elim {x : Eo.CRule} {ts : List Tree}
@@ -11564,10 +10221,10 @@ theorem inv_CRule_str_suffixof_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_suffixof_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_prefixof_eq {x : Eo.CRule} {ts : List Tree}
@@ -11576,10 +10233,10 @@ theorem inv_CRule_str_prefixof_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_prefixof_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_suffixof_eq {x : Eo.CRule} {ts : List Tree}
@@ -11588,10 +10245,10 @@ theorem inv_CRule_str_suffixof_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_suffixof_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_prefixof_one {x : Eo.CRule} {ts : List Tree}
@@ -11600,10 +10257,10 @@ theorem inv_CRule_str_prefixof_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_prefixof_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_suffixof_one {x : Eo.CRule} {ts : List Tree}
@@ -11612,10 +10269,10 @@ theorem inv_CRule_str_suffixof_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_suffixof_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_combine1 {x : Eo.CRule} {ts : List Tree}
@@ -11624,10 +10281,10 @@ theorem inv_CRule_str_substr_combine1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_combine1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_combine2 {x : Eo.CRule} {ts : List Tree}
@@ -11636,10 +10293,10 @@ theorem inv_CRule_str_substr_combine2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_combine2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_combine3 {x : Eo.CRule} {ts : List Tree}
@@ -11648,10 +10305,10 @@ theorem inv_CRule_str_substr_combine3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_combine3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_combine4 {x : Eo.CRule} {ts : List Tree}
@@ -11660,10 +10317,10 @@ theorem inv_CRule_str_substr_combine4 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_combine4)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_concat1 {x : Eo.CRule} {ts : List Tree}
@@ -11672,10 +10329,10 @@ theorem inv_CRule_str_substr_concat1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_concat1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_concat2 {x : Eo.CRule} {ts : List Tree}
@@ -11684,10 +10341,10 @@ theorem inv_CRule_str_substr_concat2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_concat2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_replace {x : Eo.CRule} {ts : List Tree}
@@ -11696,10 +10353,10 @@ theorem inv_CRule_str_substr_replace {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_replace)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_full {x : Eo.CRule} {ts : List Tree}
@@ -11708,10 +10365,10 @@ theorem inv_CRule_str_substr_full {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_full)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_full_eq {x : Eo.CRule} {ts : List Tree}
@@ -11720,10 +10377,10 @@ theorem inv_CRule_str_substr_full_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_full_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_refl {x : Eo.CRule} {ts : List Tree}
@@ -11732,10 +10389,10 @@ theorem inv_CRule_str_contains_refl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_refl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_concat_find {x : Eo.CRule} {ts : List Tree}
@@ -11744,10 +10401,10 @@ theorem inv_CRule_str_contains_concat_find {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_concat_find)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_concat_find_contra {x : Eo.CRule} {ts : List Tree}
@@ -11756,10 +10413,10 @@ theorem inv_CRule_str_contains_concat_find_contra {x : Eo.CRule} {ts : List Tree
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_concat_find_contra)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_split_char {x : Eo.CRule} {ts : List Tree}
@@ -11768,10 +10425,10 @@ theorem inv_CRule_str_contains_split_char {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_split_char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_leq_len_eq {x : Eo.CRule} {ts : List Tree}
@@ -11780,10 +10437,10 @@ theorem inv_CRule_str_contains_leq_len_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_leq_len_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_emp {x : Eo.CRule} {ts : List Tree}
@@ -11792,10 +10449,10 @@ theorem inv_CRule_str_contains_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_cnst_split_leq_one {x : Eo.CRule} {ts : List Tree}
@@ -11804,10 +10461,10 @@ theorem inv_CRule_str_contains_cnst_split_leq_one {x : Eo.CRule} {ts : List Tree
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_cnst_split_leq_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_strip_from_int_pre {x : Eo.CRule} {ts : List Tree}
@@ -11816,10 +10473,10 @@ theorem inv_CRule_str_contains_strip_from_int_pre {x : Eo.CRule} {ts : List Tree
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_strip_from_int_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_strip_from_int_post {x : Eo.CRule} {ts : List Tree}
@@ -11828,10 +10485,10 @@ theorem inv_CRule_str_contains_strip_from_int_post {x : Eo.CRule} {ts : List Tre
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_strip_from_int_post)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_char {x : Eo.CRule} {ts : List Tree}
@@ -11840,10 +10497,10 @@ theorem inv_CRule_str_contains_char {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_at_elim {x : Eo.CRule} {ts : List Tree}
@@ -11852,10 +10509,10 @@ theorem inv_CRule_str_at_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_at_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_self {x : Eo.CRule} {ts : List Tree}
@@ -11864,10 +10521,10 @@ theorem inv_CRule_str_replace_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_id {x : Eo.CRule} {ts : List Tree}
@@ -11876,10 +10533,10 @@ theorem inv_CRule_str_replace_id {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_id)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_prefix {x : Eo.CRule} {ts : List Tree}
@@ -11888,10 +10545,10 @@ theorem inv_CRule_str_replace_prefix {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_prefix)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_prefix_concat {x : Eo.CRule} {ts : List Tree}
@@ -11900,10 +10557,10 @@ theorem inv_CRule_str_replace_prefix_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_prefix_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_no_contains {x : Eo.CRule} {ts : List Tree}
@@ -11912,10 +10569,10 @@ theorem inv_CRule_str_replace_no_contains {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_no_contains)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_find_base {x : Eo.CRule} {ts : List Tree}
@@ -11924,10 +10581,10 @@ theorem inv_CRule_str_replace_find_base {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_find_base)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_find_first_concat {x : Eo.CRule} {ts : List Tree}
@@ -11936,10 +10593,10 @@ theorem inv_CRule_str_replace_find_first_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_find_first_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_empty {x : Eo.CRule} {ts : List Tree}
@@ -11948,10 +10605,10 @@ theorem inv_CRule_str_replace_empty {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_empty)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_substr_idx {x : Eo.CRule} {ts : List Tree}
@@ -11960,10 +10617,10 @@ theorem inv_CRule_str_replace_substr_idx {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_substr_idx)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_substr_idx_single {x : Eo.CRule} {ts : List Tree}
@@ -11972,10 +10629,10 @@ theorem inv_CRule_str_replace_substr_idx_single {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_substr_idx_single)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_one_pre {x : Eo.CRule} {ts : List Tree}
@@ -11984,10 +10641,10 @@ theorem inv_CRule_str_replace_one_pre {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_one_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_find_pre {x : Eo.CRule} {ts : List Tree}
@@ -11996,10 +10653,10 @@ theorem inv_CRule_str_replace_find_pre {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_find_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_all_no_contains {x : Eo.CRule} {ts : List Tree}
@@ -12008,10 +10665,10 @@ theorem inv_CRule_str_replace_all_no_contains {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_all_no_contains)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_all_find_pre {x : Eo.CRule} {ts : List Tree}
@@ -12020,10 +10677,10 @@ theorem inv_CRule_str_replace_all_find_pre {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_all_find_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_all_find {x : Eo.CRule} {ts : List Tree}
@@ -12032,10 +10689,10 @@ theorem inv_CRule_str_replace_all_find {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_all_find)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_all_empty {x : Eo.CRule} {ts : List Tree}
@@ -12044,10 +10701,10 @@ theorem inv_CRule_str_replace_all_empty {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_all_empty)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_all_id {x : Eo.CRule} {ts : List Tree}
@@ -12056,10 +10713,10 @@ theorem inv_CRule_str_replace_all_id {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_all_id)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_all_self {x : Eo.CRule} {ts : List Tree}
@@ -12068,10 +10725,10 @@ theorem inv_CRule_str_replace_all_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_all_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_re_none {x : Eo.CRule} {ts : List Tree}
@@ -12080,10 +10737,10 @@ theorem inv_CRule_str_replace_re_none {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_re_none)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_re_all_none {x : Eo.CRule} {ts : List Tree}
@@ -12092,10 +10749,10 @@ theorem inv_CRule_str_replace_re_all_none {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_re_all_none)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_len_concat_rec {x : Eo.CRule} {ts : List Tree}
@@ -12104,10 +10761,10 @@ theorem inv_CRule_str_len_concat_rec {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_len_concat_rec)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_len_eq_zero_concat_rec {x : Eo.CRule} {ts : List Tree}
@@ -12116,10 +10773,10 @@ theorem inv_CRule_str_len_eq_zero_concat_rec {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_len_eq_zero_concat_rec)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_len_eq_zero_base {x : Eo.CRule} {ts : List Tree}
@@ -12128,10 +10785,10 @@ theorem inv_CRule_str_len_eq_zero_base {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_len_eq_zero_base)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_self {x : Eo.CRule} {ts : List Tree}
@@ -12140,10 +10797,10 @@ theorem inv_CRule_str_indexof_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_no_contains {x : Eo.CRule} {ts : List Tree}
@@ -12152,10 +10809,10 @@ theorem inv_CRule_str_indexof_no_contains {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_no_contains)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_oob {x : Eo.CRule} {ts : List Tree}
@@ -12164,10 +10821,10 @@ theorem inv_CRule_str_indexof_oob {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_oob)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_oob2 {x : Eo.CRule} {ts : List Tree}
@@ -12176,10 +10833,10 @@ theorem inv_CRule_str_indexof_oob2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_oob2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_len {x : Eo.CRule} {ts : List Tree}
@@ -12188,10 +10845,10 @@ theorem inv_CRule_str_indexof_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_strip_char_pre {x : Eo.CRule} {ts : List Tree}
@@ -12200,10 +10857,10 @@ theorem inv_CRule_str_indexof_strip_char_pre {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_strip_char_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_strip_prefix_len {x : Eo.CRule} {ts : List Tree}
@@ -12212,10 +10869,10 @@ theorem inv_CRule_str_indexof_strip_prefix_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_strip_prefix_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_strip_sym_len {x : Eo.CRule} {ts : List Tree}
@@ -12224,10 +10881,10 @@ theorem inv_CRule_str_indexof_strip_sym_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_strip_sym_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_contains_pre {x : Eo.CRule} {ts : List Tree}
@@ -12236,10 +10893,10 @@ theorem inv_CRule_str_indexof_contains_pre {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_contains_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_contains_concat_pre {x : Eo.CRule} {ts : List Tree}
@@ -12248,10 +10905,10 @@ theorem inv_CRule_str_indexof_contains_concat_pre {x : Eo.CRule} {ts : List Tree
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_contains_concat_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_prefix_concat {x : Eo.CRule} {ts : List Tree}
@@ -12260,10 +10917,10 @@ theorem inv_CRule_str_indexof_prefix_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_prefix_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_len_oob {x : Eo.CRule} {ts : List Tree}
@@ -12272,10 +10929,10 @@ theorem inv_CRule_str_indexof_len_oob {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_len_oob)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_len_oob2 {x : Eo.CRule} {ts : List Tree}
@@ -12284,10 +10941,10 @@ theorem inv_CRule_str_indexof_len_oob2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_len_oob2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_find_emp {x : Eo.CRule} {ts : List Tree}
@@ -12296,10 +10953,10 @@ theorem inv_CRule_str_indexof_find_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_find_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_eq_irr {x : Eo.CRule} {ts : List Tree}
@@ -12308,10 +10965,10 @@ theorem inv_CRule_str_indexof_eq_irr {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_eq_irr)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_re_oob {x : Eo.CRule} {ts : List Tree}
@@ -12320,10 +10977,10 @@ theorem inv_CRule_str_indexof_re_oob {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_re_oob)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_re_oob2 {x : Eo.CRule} {ts : List Tree}
@@ -12332,10 +10989,10 @@ theorem inv_CRule_str_indexof_re_oob2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_re_oob2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_re_none {x : Eo.CRule} {ts : List Tree}
@@ -12344,10 +11001,10 @@ theorem inv_CRule_str_indexof_re_none {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_re_none)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_indexof_re_emp_re {x : Eo.CRule} {ts : List Tree}
@@ -12356,10 +11013,10 @@ theorem inv_CRule_str_indexof_re_emp_re {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_indexof_re_emp_re)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_lower_concat {x : Eo.CRule} {ts : List Tree}
@@ -12368,10 +11025,10 @@ theorem inv_CRule_str_to_lower_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_lower_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_upper_concat {x : Eo.CRule} {ts : List Tree}
@@ -12380,10 +11037,10 @@ theorem inv_CRule_str_to_upper_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_upper_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_lower_upper {x : Eo.CRule} {ts : List Tree}
@@ -12392,10 +11049,10 @@ theorem inv_CRule_str_to_lower_upper {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_lower_upper)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_lower_idem {x : Eo.CRule} {ts : List Tree}
@@ -12404,10 +11061,10 @@ theorem inv_CRule_str_to_lower_idem {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_lower_idem)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_upper_lower {x : Eo.CRule} {ts : List Tree}
@@ -12416,10 +11073,10 @@ theorem inv_CRule_str_to_upper_lower {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_upper_lower)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_upper_idem {x : Eo.CRule} {ts : List Tree}
@@ -12428,10 +11085,10 @@ theorem inv_CRule_str_to_upper_idem {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_upper_idem)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_lower_len {x : Eo.CRule} {ts : List Tree}
@@ -12440,10 +11097,10 @@ theorem inv_CRule_str_to_lower_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_lower_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_upper_len {x : Eo.CRule} {ts : List Tree}
@@ -12452,10 +11109,10 @@ theorem inv_CRule_str_to_upper_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_upper_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_lower_from_int {x : Eo.CRule} {ts : List Tree}
@@ -12464,10 +11121,10 @@ theorem inv_CRule_str_to_lower_from_int {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_lower_from_int)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_upper_from_int {x : Eo.CRule} {ts : List Tree}
@@ -12476,10 +11133,10 @@ theorem inv_CRule_str_to_upper_from_int {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_upper_from_int)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_to_int_concat_neg_one {x : Eo.CRule} {ts : List Tree}
@@ -12488,10 +11145,10 @@ theorem inv_CRule_str_to_int_concat_neg_one {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_to_int_concat_neg_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_is_digit_elim {x : Eo.CRule} {ts : List Tree}
@@ -12500,10 +11157,10 @@ theorem inv_CRule_str_is_digit_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_is_digit_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_leq_empty {x : Eo.CRule} {ts : List Tree}
@@ -12512,10 +11169,10 @@ theorem inv_CRule_str_leq_empty {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_leq_empty)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_leq_empty_eq {x : Eo.CRule} {ts : List Tree}
@@ -12524,10 +11181,10 @@ theorem inv_CRule_str_leq_empty_eq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_leq_empty_eq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_leq_id {x : Eo.CRule} {ts : List Tree}
@@ -12536,10 +11193,10 @@ theorem inv_CRule_str_leq_id {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_leq_id)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_leq_concat_false {x : Eo.CRule} {ts : List Tree}
@@ -12548,10 +11205,10 @@ theorem inv_CRule_str_leq_concat_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_leq_concat_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_leq_concat_true {x : Eo.CRule} {ts : List Tree}
@@ -12560,10 +11217,10 @@ theorem inv_CRule_str_leq_concat_true {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_leq_concat_true)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_leq_concat_base_1 {x : Eo.CRule} {ts : List Tree}
@@ -12572,10 +11229,10 @@ theorem inv_CRule_str_leq_concat_base_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_leq_concat_base_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_leq_concat_base_2 {x : Eo.CRule} {ts : List Tree}
@@ -12584,10 +11241,10 @@ theorem inv_CRule_str_leq_concat_base_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_leq_concat_base_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_lt_elim {x : Eo.CRule} {ts : List Tree}
@@ -12596,10 +11253,10 @@ theorem inv_CRule_str_lt_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_lt_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_from_int_no_ctn_nondigit {x : Eo.CRule} {ts : List Tree}
@@ -12608,10 +11265,10 @@ theorem inv_CRule_str_from_int_no_ctn_nondigit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_from_int_no_ctn_nondigit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_ctn_contra {x : Eo.CRule} {ts : List Tree}
@@ -12620,10 +11277,10 @@ theorem inv_CRule_str_substr_ctn_contra {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_ctn_contra)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_ctn {x : Eo.CRule} {ts : List Tree}
@@ -12632,10 +11289,10 @@ theorem inv_CRule_str_substr_ctn {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_ctn)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_dual_ctn {x : Eo.CRule} {ts : List Tree}
@@ -12644,10 +11301,10 @@ theorem inv_CRule_str_replace_dual_ctn {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_dual_ctn)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_dual_ctn_false {x : Eo.CRule} {ts : List Tree}
@@ -12656,10 +11313,10 @@ theorem inv_CRule_str_replace_dual_ctn_false {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_dual_ctn_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_self_ctn_simp {x : Eo.CRule} {ts : List Tree}
@@ -12668,10 +11325,10 @@ theorem inv_CRule_str_replace_self_ctn_simp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_self_ctn_simp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_replace_emp_ctn_src {x : Eo.CRule} {ts : List Tree}
@@ -12680,10 +11337,10 @@ theorem inv_CRule_str_replace_emp_ctn_src {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_replace_emp_ctn_src)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_char_start_eq_len {x : Eo.CRule} {ts : List Tree}
@@ -12692,10 +11349,10 @@ theorem inv_CRule_str_substr_char_start_eq_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_char_start_eq_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_repl_char {x : Eo.CRule} {ts : List Tree}
@@ -12704,10 +11361,10 @@ theorem inv_CRule_str_contains_repl_char {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_repl_char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_repl_self_tgt_char {x : Eo.CRule} {ts : List Tree}
@@ -12716,10 +11373,10 @@ theorem inv_CRule_str_contains_repl_self_tgt_char {x : Eo.CRule} {ts : List Tree
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_repl_self_tgt_char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_repl_self_tgt_leq_one {x : Eo.CRule} {ts : List Tree}
@@ -12728,10 +11385,10 @@ theorem inv_CRule_str_contains_repl_self_tgt_leq_one {x : Eo.CRule} {ts : List T
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_repl_self_tgt_leq_one)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_repl_self {x : Eo.CRule} {ts : List Tree}
@@ -12740,10 +11397,10 @@ theorem inv_CRule_str_contains_repl_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_repl_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_contains_repl_tgt {x : Eo.CRule} {ts : List Tree}
@@ -12752,10 +11409,10 @@ theorem inv_CRule_str_contains_repl_tgt {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_contains_repl_tgt)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_len_id {x : Eo.CRule} {ts : List Tree}
@@ -12764,10 +11421,10 @@ theorem inv_CRule_str_repl_repl_len_id {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_len_id)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_src_tgt_no_ctn {x : Eo.CRule} {ts : List Tree}
@@ -12776,10 +11433,10 @@ theorem inv_CRule_str_repl_repl_src_tgt_no_ctn {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_src_tgt_no_ctn)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_tgt_self {x : Eo.CRule} {ts : List Tree}
@@ -12788,10 +11445,10 @@ theorem inv_CRule_str_repl_repl_tgt_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_tgt_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_tgt_no_ctn {x : Eo.CRule} {ts : List Tree}
@@ -12800,10 +11457,10 @@ theorem inv_CRule_str_repl_repl_tgt_no_ctn {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_tgt_no_ctn)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_src_self {x : Eo.CRule} {ts : List Tree}
@@ -12812,10 +11469,10 @@ theorem inv_CRule_str_repl_repl_src_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_src_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_src_inv_no_ctn1 {x : Eo.CRule} {ts : List Tree}
@@ -12824,10 +11481,10 @@ theorem inv_CRule_str_repl_repl_src_inv_no_ctn1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_src_inv_no_ctn1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_src_inv_no_ctn2 {x : Eo.CRule} {ts : List Tree}
@@ -12836,10 +11493,10 @@ theorem inv_CRule_str_repl_repl_src_inv_no_ctn2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_src_inv_no_ctn2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_src_inv_no_ctn3 {x : Eo.CRule} {ts : List Tree}
@@ -12848,10 +11505,10 @@ theorem inv_CRule_str_repl_repl_src_inv_no_ctn3 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_src_inv_no_ctn3)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_dual_self {x : Eo.CRule} {ts : List Tree}
@@ -12860,10 +11517,10 @@ theorem inv_CRule_str_repl_repl_dual_self {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_dual_self)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_dual_ite1 {x : Eo.CRule} {ts : List Tree}
@@ -12872,10 +11529,10 @@ theorem inv_CRule_str_repl_repl_dual_ite1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_dual_ite1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_dual_ite2 {x : Eo.CRule} {ts : List Tree}
@@ -12884,10 +11541,10 @@ theorem inv_CRule_str_repl_repl_dual_ite2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_dual_ite2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_repl_repl_lookahead_id_simp {x : Eo.CRule} {ts : List Tree}
@@ -12896,10 +11553,10 @@ theorem inv_CRule_str_repl_repl_lookahead_id_simp {x : Eo.CRule} {ts : List Tree
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_repl_repl_lookahead_id_simp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_all_elim {x : Eo.CRule} {ts : List Tree}
@@ -12908,10 +11565,10 @@ theorem inv_CRule_re_all_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_all_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_opt_elim {x : Eo.CRule} {ts : List Tree}
@@ -12920,10 +11577,10 @@ theorem inv_CRule_re_opt_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_opt_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_diff_elim {x : Eo.CRule} {ts : List Tree}
@@ -12932,10 +11589,10 @@ theorem inv_CRule_re_diff_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_diff_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_plus_elim {x : Eo.CRule} {ts : List Tree}
@@ -12944,10 +11601,10 @@ theorem inv_CRule_re_plus_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_plus_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_repeat_elim {x : Eo.CRule} {ts : List Tree}
@@ -12956,10 +11613,10 @@ theorem inv_CRule_re_repeat_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_repeat_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_concat_star_swap {x : Eo.CRule} {ts : List Tree}
@@ -12968,10 +11625,10 @@ theorem inv_CRule_re_concat_star_swap {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_concat_star_swap)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_concat_star_repeat {x : Eo.CRule} {ts : List Tree}
@@ -12980,10 +11637,10 @@ theorem inv_CRule_re_concat_star_repeat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_concat_star_repeat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_concat_star_nullable1 {x : Eo.CRule} {ts : List Tree}
@@ -12992,10 +11649,10 @@ theorem inv_CRule_re_concat_star_nullable1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_concat_star_nullable1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_concat_star_nullable2 {x : Eo.CRule} {ts : List Tree}
@@ -13004,10 +11661,10 @@ theorem inv_CRule_re_concat_star_nullable2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_concat_star_nullable2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_concat_merge {x : Eo.CRule} {ts : List Tree}
@@ -13016,10 +11673,10 @@ theorem inv_CRule_re_concat_merge {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_concat_merge)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_union_all {x : Eo.CRule} {ts : List Tree}
@@ -13028,10 +11685,10 @@ theorem inv_CRule_re_union_all {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_union_all)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_union_const_elim {x : Eo.CRule} {ts : List Tree}
@@ -13040,10 +11697,10 @@ theorem inv_CRule_re_union_const_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_union_const_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_inter_const_elim {x : Eo.CRule} {ts : List Tree}
@@ -13052,10 +11709,10 @@ theorem inv_CRule_re_inter_const_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_inter_const_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_inter_all {x : Eo.CRule} {ts : List Tree}
@@ -13064,10 +11721,10 @@ theorem inv_CRule_re_inter_all {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_inter_all)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_star_none {x : Eo.CRule} {ts : List Tree}
@@ -13076,10 +11733,10 @@ theorem inv_CRule_re_star_none {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_star_none)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_star_emp {x : Eo.CRule} {ts : List Tree}
@@ -13088,10 +11745,10 @@ theorem inv_CRule_re_star_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_star_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_star_star {x : Eo.CRule} {ts : List Tree}
@@ -13100,10 +11757,10 @@ theorem inv_CRule_re_star_star {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_star_star)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_range_refl {x : Eo.CRule} {ts : List Tree}
@@ -13112,10 +11769,10 @@ theorem inv_CRule_re_range_refl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_range_refl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_range_emp {x : Eo.CRule} {ts : List Tree}
@@ -13124,10 +11781,10 @@ theorem inv_CRule_re_range_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_range_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_range_non_singleton_1 {x : Eo.CRule} {ts : List Tree}
@@ -13136,10 +11793,10 @@ theorem inv_CRule_re_range_non_singleton_1 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_range_non_singleton_1)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_range_non_singleton_2 {x : Eo.CRule} {ts : List Tree}
@@ -13148,10 +11805,10 @@ theorem inv_CRule_re_range_non_singleton_2 {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_range_non_singleton_2)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_star_union_char {x : Eo.CRule} {ts : List Tree}
@@ -13160,10 +11817,10 @@ theorem inv_CRule_re_star_union_char {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_star_union_char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_star_union_drop_emp {x : Eo.CRule} {ts : List Tree}
@@ -13172,10 +11829,10 @@ theorem inv_CRule_re_star_union_drop_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_star_union_drop_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_loop_neg {x : Eo.CRule} {ts : List Tree}
@@ -13184,10 +11841,10 @@ theorem inv_CRule_re_loop_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_loop_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_loop_star {x : Eo.CRule} {ts : List Tree}
@@ -13196,10 +11853,10 @@ theorem inv_CRule_re_loop_star {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_loop_star)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_inter_cstring {x : Eo.CRule} {ts : List Tree}
@@ -13208,10 +11865,10 @@ theorem inv_CRule_re_inter_cstring {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_inter_cstring)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_inter_cstring_neg {x : Eo.CRule} {ts : List Tree}
@@ -13220,10 +11877,10 @@ theorem inv_CRule_re_inter_cstring_neg {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_inter_cstring_neg)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_inter_const_const_conflict {x : Eo.CRule} {ts : List Tree}
@@ -13232,10 +11889,10 @@ theorem inv_CRule_re_inter_const_const_conflict {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_inter_const_const_conflict)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_len_include {x : Eo.CRule} {ts : List Tree}
@@ -13244,10 +11901,10 @@ theorem inv_CRule_str_substr_len_include {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_len_include)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_len_include_pre {x : Eo.CRule} {ts : List Tree}
@@ -13256,10 +11913,10 @@ theorem inv_CRule_str_substr_len_include_pre {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_len_include_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_substr_len_norm {x : Eo.CRule} {ts : List Tree}
@@ -13268,10 +11925,10 @@ theorem inv_CRule_str_substr_len_norm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_substr_len_norm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_len_rev {x : Eo.CRule} {ts : List Tree}
@@ -13280,10 +11937,10 @@ theorem inv_CRule_seq_len_rev {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_len_rev)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_rev_rev {x : Eo.CRule} {ts : List Tree}
@@ -13292,10 +11949,10 @@ theorem inv_CRule_seq_rev_rev {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_rev_rev)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_rev_concat {x : Eo.CRule} {ts : List Tree}
@@ -13304,10 +11961,10 @@ theorem inv_CRule_seq_rev_concat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_rev_concat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_repl_self_emp {x : Eo.CRule} {ts : List Tree}
@@ -13316,10 +11973,10 @@ theorem inv_CRule_str_eq_repl_self_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_repl_self_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_repl_no_change {x : Eo.CRule} {ts : List Tree}
@@ -13328,10 +11985,10 @@ theorem inv_CRule_str_eq_repl_no_change {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_repl_no_change)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_repl_tgt_eq_len {x : Eo.CRule} {ts : List Tree}
@@ -13340,10 +11997,10 @@ theorem inv_CRule_str_eq_repl_tgt_eq_len {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_repl_tgt_eq_len)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_repl_len_one_emp_prefix {x : Eo.CRule} {ts : List Tree}
@@ -13352,10 +12009,10 @@ theorem inv_CRule_str_eq_repl_len_one_emp_prefix {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_repl_len_one_emp_prefix)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_repl_emp_tgt_nemp {x : Eo.CRule} {ts : List Tree}
@@ -13364,10 +12021,10 @@ theorem inv_CRule_str_eq_repl_emp_tgt_nemp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_repl_emp_tgt_nemp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_repl_nemp_src_emp {x : Eo.CRule} {ts : List Tree}
@@ -13376,10 +12033,10 @@ theorem inv_CRule_str_eq_repl_nemp_src_emp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_repl_nemp_src_emp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_eq_repl_self_src {x : Eo.CRule} {ts : List Tree}
@@ -13388,10 +12045,10 @@ theorem inv_CRule_str_eq_repl_self_src {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_eq_repl_self_src)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_len_unit {x : Eo.CRule} {ts : List Tree}
@@ -13400,10 +12057,10 @@ theorem inv_CRule_seq_len_unit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_len_unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_nth_unit {x : Eo.CRule} {ts : List Tree}
@@ -13412,10 +12069,10 @@ theorem inv_CRule_seq_nth_unit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_nth_unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_nth_concat_unit {x : Eo.CRule} {ts : List Tree}
@@ -13424,10 +12081,10 @@ theorem inv_CRule_seq_nth_concat_unit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_nth_concat_unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_nth_concat_unit_gen {x : Eo.CRule} {ts : List Tree}
@@ -13436,10 +12093,10 @@ theorem inv_CRule_seq_nth_concat_unit_gen {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_nth_concat_unit_gen)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_seq_rev_unit {x : Eo.CRule} {ts : List Tree}
@@ -13448,10 +12105,10 @@ theorem inv_CRule_seq_rev_unit {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.seq_rev_unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_in_empty {x : Eo.CRule} {ts : List Tree}
@@ -13460,10 +12117,10 @@ theorem inv_CRule_re_in_empty {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_in_empty)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_in_sigma {x : Eo.CRule} {ts : List Tree}
@@ -13472,10 +12129,10 @@ theorem inv_CRule_re_in_sigma {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_in_sigma)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_in_sigma_star {x : Eo.CRule} {ts : List Tree}
@@ -13484,10 +12141,10 @@ theorem inv_CRule_re_in_sigma_star {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_in_sigma_star)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_in_cstring {x : Eo.CRule} {ts : List Tree}
@@ -13496,10 +12153,10 @@ theorem inv_CRule_re_in_cstring {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_in_cstring)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_in_comp {x : Eo.CRule} {ts : List Tree}
@@ -13508,10 +12165,10 @@ theorem inv_CRule_re_in_comp {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_in_comp)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_union_elim {x : Eo.CRule} {ts : List Tree}
@@ -13520,10 +12177,10 @@ theorem inv_CRule_str_in_re_union_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_union_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_inter_elim {x : Eo.CRule} {ts : List Tree}
@@ -13532,10 +12189,10 @@ theorem inv_CRule_str_in_re_inter_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_inter_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_range_elim {x : Eo.CRule} {ts : List Tree}
@@ -13544,10 +12201,10 @@ theorem inv_CRule_str_in_re_range_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_range_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_contains {x : Eo.CRule} {ts : List Tree}
@@ -13556,10 +12213,10 @@ theorem inv_CRule_str_in_re_contains {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_contains)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_from_int_nemp_dig_range {x : Eo.CRule} {ts : List Tree}
@@ -13568,10 +12225,10 @@ theorem inv_CRule_str_in_re_from_int_nemp_dig_range {x : Eo.CRule} {ts : List Tr
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_from_int_nemp_dig_range)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_str_in_re_from_int_dig_range {x : Eo.CRule} {ts : List Tree}
@@ -13580,10 +12237,10 @@ theorem inv_CRule_str_in_re_from_int_dig_range {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.str_in_re_from_int_dig_range)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_re_char_in_str_star {x : Eo.CRule} {ts : List Tree}
@@ -13592,10 +12249,10 @@ theorem inv_CRule_re_char_in_str_star {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.re_char_in_str_star)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_eq_refl {x : Eo.CRule} {ts : List Tree}
@@ -13604,10 +12261,10 @@ theorem inv_CRule_eq_refl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.eq_refl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_eq_symm {x : Eo.CRule} {ts : List Tree}
@@ -13616,10 +12273,10 @@ theorem inv_CRule_eq_symm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.eq_symm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_eq_cond_deq {x : Eo.CRule} {ts : List Tree}
@@ -13628,10 +12285,10 @@ theorem inv_CRule_eq_cond_deq {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.eq_cond_deq)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_eq_ite_lift {x : Eo.CRule} {ts : List Tree}
@@ -13640,10 +12297,10 @@ theorem inv_CRule_eq_ite_lift {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.eq_ite_lift)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_distinct_binary_elim {x : Eo.CRule} {ts : List Tree}
@@ -13652,10 +12309,10 @@ theorem inv_CRule_distinct_binary_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.distinct_binary_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_bv2nat_int2bv {x : Eo.CRule} {ts : List Tree}
@@ -13664,10 +12321,10 @@ theorem inv_CRule_uf_bv2nat_int2bv {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_bv2nat_int2bv)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_bv2nat_int2bv_extend {x : Eo.CRule} {ts : List Tree}
@@ -13676,10 +12333,10 @@ theorem inv_CRule_uf_bv2nat_int2bv_extend {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_bv2nat_int2bv_extend)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_bv2nat_int2bv_extract {x : Eo.CRule} {ts : List Tree}
@@ -13688,10 +12345,10 @@ theorem inv_CRule_uf_bv2nat_int2bv_extract {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_bv2nat_int2bv_extract)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_int2bv_bv2nat {x : Eo.CRule} {ts : List Tree}
@@ -13700,10 +12357,10 @@ theorem inv_CRule_uf_int2bv_bv2nat {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_int2bv_bv2nat)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_bv2nat_geq_elim {x : Eo.CRule} {ts : List Tree}
@@ -13712,10 +12369,10 @@ theorem inv_CRule_uf_bv2nat_geq_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_bv2nat_geq_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_int2bv_bvult_equiv {x : Eo.CRule} {ts : List Tree}
@@ -13724,10 +12381,10 @@ theorem inv_CRule_uf_int2bv_bvult_equiv {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_int2bv_bvult_equiv)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_int2bv_bvule_equiv {x : Eo.CRule} {ts : List Tree}
@@ -13736,10 +12393,10 @@ theorem inv_CRule_uf_int2bv_bvule_equiv {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_int2bv_bvule_equiv)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_uf_sbv_to_int_elim {x : Eo.CRule} {ts : List Tree}
@@ -13748,10 +12405,10 @@ theorem inv_CRule_uf_sbv_to_int_elim {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.uf_sbv_to_int_elim)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_evaluate {x : Eo.CRule} {ts : List Tree}
@@ -13760,10 +12417,10 @@ theorem inv_CRule_evaluate {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.evaluate)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_distinct_values {x : Eo.CRule} {ts : List Tree}
@@ -13772,10 +12429,10 @@ theorem inv_CRule_distinct_values {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.distinct_values)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_aci_norm {x : Eo.CRule} {ts : List Tree}
@@ -13784,10 +12441,10 @@ theorem inv_CRule_aci_norm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.aci_norm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_absorb {x : Eo.CRule} {ts : List Tree}
@@ -13796,10 +12453,10 @@ theorem inv_CRule_absorb {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.absorb)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_distinct_card_conflict {x : Eo.CRule} {ts : List Tree}
@@ -13808,2536 +12465,11 @@ theorem inv_CRule_distinct_card_conflict {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.distinct_card_conflict)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CRule_node {x : Eo.CRule} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CRule x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «scope» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «process_scope» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «split» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «resolution» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «chain_resolution» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «chain_m_resolution» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «factoring» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «reordering» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «eq_resolve» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «modus_ponens» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_not_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «contra» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «and_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «and_intro» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_or_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «implies_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_implies_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_implies_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «equiv_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «equiv_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_equiv_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_equiv_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «xor_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «xor_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_xor_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_xor_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_ite_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_ite_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not_and» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_and_pos» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_and_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_or_pos» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_or_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_implies_pos» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_implies_neg1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_implies_neg2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_equiv_pos1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_equiv_pos2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_equiv_neg1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_equiv_neg2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_xor_pos1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_xor_pos2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_xor_neg1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_xor_neg2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_ite_pos1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_ite_pos2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_ite_pos3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_ite_neg1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_ite_neg2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cnf_ite_neg3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arrays_read_over_write» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arrays_read_over_write_contra» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arrays_read_over_write_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arrays_ext» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «refl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «symm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «trans» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cong» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «nary_cong» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «pairwise_cong» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «true_intro» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «true_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «false_intro» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «false_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ho_cong» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «distinct_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «distinct_true» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «distinct_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_sum_ub» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mult_pos» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mult_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_trichotomy» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «int_tight_ub» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «int_tight_lb» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mult_tangent» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mult_sign» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mult_abs_comparison» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_reduction» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_poly_norm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_poly_norm_rel» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_repeat_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_smulo_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_umulo_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_bitwise_slicing» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_bitblast_step» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_poly_norm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_poly_norm_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_length_pos» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_length_non_empty» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «concat_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «concat_unify» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «concat_csplit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «concat_split» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «concat_lprop» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «concat_cprop» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_decompose» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «exists_string_length» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_code_inj» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_seq_unit_inj» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_unfold_pos» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_unfold_neg_concat_fixed» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_unfold_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_ext» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_reduction» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «string_eager_reduction» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_string_pred_entail» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_string_pred_safe_approx» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_eval» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_consume» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_loop_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_eq_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter_inclusion» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_union_inclusion» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_concat_star_char» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_sigma» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_sigma_star» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_ctn_multiset_subset» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_overlap_split_ctn» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_overlap_endpoints_ctn» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_overlap_endpoints_indexof» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_overlap_endpoints_replace» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_re_eval» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_re_eval» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_re_all_eval» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_eval_op» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_singleton_inj» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_ext» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_choose_member» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_eval_op» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ubv_to_int_range» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ubv_to_int_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «int_to_bv_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «instantiate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «skolemize» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «skolem_intro» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «alpha_equiv» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_var_reordering» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «exists_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_unused_vars» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_merge_prenex» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_miniscope_and» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_miniscope_or» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_miniscope_ite» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_var_elim_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «quant_dt_split» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_split» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_inst» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_collapse_selector» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_collapse_tester» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_collapse_tester_singleton» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_cons_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_cons_eq_clash» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_cycle» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_collapse_updater» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «dt_updater_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_div_total_zero_real» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_div_total_zero_int» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_div_total» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_div_total_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_div_total_zero» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_div_total_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_mod_total» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_mod_total_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_mod_total_zero» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_mod_total_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_div_total_over_mod» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_elim_gt» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_elim_lt» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_elim_int_gt» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_elim_int_lt» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_elim_leq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_leq_norm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_geq_tighten» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_geq_norm1_int» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_geq_norm1_real» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_eq_elim_real» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_eq_elim_int» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_to_int_elim_to_real» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_is_int_elim_to_real» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_div_int_to_real» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_div_total_int_to_real» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mod_over_mod_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mod_over_mod» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_mod_over_mod_mult» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_eq_conflict» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_int_geq_tighten» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_divisible_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_abs_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_abs_int_gt» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_abs_real_gt» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_geq_ite_lift» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_leq_ite_lift» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_min_lt1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_min_lt2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_max_geq1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «arith_max_geq2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «array_read_over_write» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «array_read_over_write2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «array_store_overwrite» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «array_store_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «array_read_over_write_split» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «array_store_swap» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_double_not_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_not_true» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_not_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_eq_true» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_eq_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_eq_nrefl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_impl_false1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_impl_false2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_impl_true1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_impl_true2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_impl_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_dual_impl_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_and_conf» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_and_conf2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_or_taut» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_or_taut2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_or_de_morgan» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_implies_de_morgan» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_and_de_morgan» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_or_and_distrib» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_implies_or_distrib» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_xor_refl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_xor_nrefl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_xor_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_xor_true» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_xor_comm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_xor_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_not_xor_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_not_eq_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_not_eq_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_neg_branch» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_then_true» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_else_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_then_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_else_true» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_then_lookahead_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_else_lookahead_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_then_lookahead_not_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_else_lookahead_not_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_expand» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bool_not_ite_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_true_cond» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_false_cond» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_not_cond» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_eq_branch» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_then_lookahead» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_else_lookahead» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_then_neg_lookahead» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite_else_neg_lookahead» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_concat_extract_merge» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_extract» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_whole» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_concat_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_concat_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_concat_3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_concat_4» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_eq_extract_elim1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_eq_extract_elim2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_eq_extract_elim3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_not» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_sign_extend_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_sign_extend_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_sign_extend_3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_not_xor» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_and_simplify_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_and_simplify_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_or_simplify_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_or_simplify_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_simplify_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_simplify_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_simplify_3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ult_add_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_mult_slt_mult_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_mult_slt_mult_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_commutative_xor» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_commutative_comp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_zero_extend_eliminate_0» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sign_extend_eliminate_0» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_not_neq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ult_ones» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_concat_merge_const» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_commutative_add» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sub_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_width_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_width_one_not» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_eq_xor_solve» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_eq_not_solve» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ugt_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_uge_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sgt_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sge_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sle_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_redor_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_redand_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ule_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_comp_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_rotate_left_eliminate_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_rotate_left_eliminate_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_rotate_right_eliminate_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_rotate_right_eliminate_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_nand_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_nor_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xnor_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sdiv_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_zero_extend_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_uaddo_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_saddo_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sdivo_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_smod_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_srem_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_usubo_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ssubo_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_nego_eliminate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_equal_children» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_const_cond_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_const_cond_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_const_children_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_const_children_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_equal_cond_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_equal_cond_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_equal_cond_3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_merge_then_if» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_merge_else_if» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_merge_then_else» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ite_merge_else_else» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_shl_by_const_0» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_shl_by_const_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_shl_by_const_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_lshr_by_const_0» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_lshr_by_const_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_lshr_by_const_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ashr_by_const_0» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ashr_by_const_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ashr_by_const_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_and_concat_pullup» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_or_concat_pullup» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_concat_pullup» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_and_concat_pullup2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_or_concat_pullup2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_concat_pullup2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_and_concat_pullup3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_or_concat_pullup3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_concat_pullup3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_duplicate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_ones» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_xor_not» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_not_idemp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ult_zero_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ult_zero_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ult_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_lt_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ule_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ule_zero» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_zero_ule» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sle_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ule_max» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_not_ult» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_mult_pow2_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_mult_pow2_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_mult_pow2_2b» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_extract_mult_leading_bit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_udiv_pow2_not_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_udiv_zero» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_udiv_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_urem_pow2_not_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_urem_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_urem_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_shl_zero» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_lshr_zero» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ashr_zero» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ugt_urem» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_ult_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_merge_sign_extend_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_merge_sign_extend_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sign_extend_eq_const_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sign_extend_eq_const_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_zero_extend_ult_const_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_zero_extend_ult_const_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sign_extend_ult_const_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sign_extend_ult_const_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sign_extend_ult_const_3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bv_sign_extend_ult_const_4» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_eq_singleton_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_member_singleton» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_member_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_subset_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_insert_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_union_comm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_inter_comm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_inter_emp1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_inter_emp2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_minus_emp1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_minus_emp2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_union_emp1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_union_emp2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_inter_member» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_minus_member» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_union_member» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_choose_singleton» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_minus_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_union_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_inter_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_is_empty_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sets_is_singleton_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_ctn_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_ctn_full_false1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_ctn_full_false2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_len_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_empty_str» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_empty_range» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_empty_start» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_empty_start_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_substr_start_geq_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_eq_empty» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_z_eq_empty_leq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_eq_empty_leq_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len_replace_inv» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len_replace_all_inv» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len_update_inv» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_update_oob» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_update_rev» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_update_fit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_update_concat_fit0» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_update_concat_fit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_update_in_first_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len_substr_in_range» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_clash» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_clash_rev» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_clash2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_clash2_rev» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_unify» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_unify_rev» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_unify_base» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat_unify_base_rev» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_prefixof_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_suffixof_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_prefixof_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_suffixof_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_prefixof_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_suffixof_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_combine1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_combine2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_combine3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_combine4» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_concat1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_concat2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_replace» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_full» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_full_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_refl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_concat_find» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_concat_find_contra» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_split_char» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_leq_len_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_cnst_split_leq_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_strip_from_int_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_strip_from_int_post» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_char» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_at_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_id» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_prefix» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_prefix_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_no_contains» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_find_base» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_find_first_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_empty» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_substr_idx» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_substr_idx_single» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_one_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_find_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_all_no_contains» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_all_find_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_all_find» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_all_empty» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_all_id» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_all_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_re_none» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_re_all_none» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len_concat_rec» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len_eq_zero_concat_rec» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len_eq_zero_base» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_no_contains» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_oob» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_oob2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_strip_char_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_strip_prefix_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_strip_sym_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_contains_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_contains_concat_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_prefix_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_len_oob» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_len_oob2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_find_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_eq_irr» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_re_oob» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_re_oob2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_re_none» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_re_emp_re» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_lower_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_upper_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_lower_upper» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_lower_idem» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_upper_lower» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_upper_idem» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_lower_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_upper_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_lower_from_int» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_upper_from_int» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_int_concat_neg_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_is_digit_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq_empty» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq_empty_eq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq_id» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq_concat_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq_concat_true» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq_concat_base_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq_concat_base_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_lt_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_from_int_no_ctn_nondigit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_ctn_contra» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_ctn» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_dual_ctn» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_dual_ctn_false» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_self_ctn_simp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_emp_ctn_src» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_char_start_eq_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_repl_char» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_repl_self_tgt_char» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_repl_self_tgt_leq_one» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_repl_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains_repl_tgt» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_len_id» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_src_tgt_no_ctn» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_tgt_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_tgt_no_ctn» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_src_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_src_inv_no_ctn1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_src_inv_no_ctn2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_src_inv_no_ctn3» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_dual_self» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_dual_ite1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_dual_ite2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_repl_repl_lookahead_id_simp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_all_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_opt_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_diff_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_plus_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_repeat_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_concat_star_swap» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_concat_star_repeat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_concat_star_nullable1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_concat_star_nullable2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_concat_merge» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_union_all» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_union_const_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter_const_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter_all» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_star_none» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_star_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_star_star» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_range_refl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_range_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_range_non_singleton_1» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_range_non_singleton_2» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_star_union_char» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_star_union_drop_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_loop_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_loop_star» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter_cstring» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter_cstring_neg» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter_const_const_conflict» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_len_include» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_len_include_pre» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr_len_norm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_len_rev» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_rev_rev» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_rev_concat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_repl_self_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_repl_no_change» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_repl_tgt_eq_len» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_repl_len_one_emp_prefix» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_repl_emp_tgt_nemp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_repl_nemp_src_emp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_eq_repl_self_src» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_len_unit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_nth_unit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_nth_concat_unit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_nth_concat_unit_gen» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_rev_unit» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_in_empty» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_in_sigma» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_in_sigma_star» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_in_cstring» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_in_comp» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_union_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_inter_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_range_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_contains» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_from_int_nemp_dig_range» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re_from_int_dig_range» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_char_in_str_star» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «eq_refl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «eq_symm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «eq_cond_deq» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «eq_ite_lift» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «distinct_binary_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_bv2nat_int2bv» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_bv2nat_int2bv_extend» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_bv2nat_int2bv_extract» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_int2bv_bv2nat» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_bv2nat_geq_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_int2bv_bvult_equiv» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_int2bv_bvule_equiv» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uf_sbv_to_int_elim» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «evaluate» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «distinct_values» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «aci_norm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «absorb» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «distinct_card_conflict» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CRule := ⟨enc_CRule, dec_CRule, emb_CRule, dec_enc_CRule⟩
 
@@ -16389,27 +12521,23 @@ theorem dec_enc_CCmd : (x : Eo.CCmd) → emb_CCmd x → dec_CCmd (enc_CCmd x) = 
   | Eo.CCmd.assume_push x0, h => by
     simp only [emb_CCmd] at h
     have h0 := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CCmd.assume_push y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CCmd.check_proven x0, h => by
     simp only [emb_CCmd] at h
     have h0 := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CCmd.check_proven y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CCmd.step x0 x1 x2, h => by
     simp only [emb_CCmd] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
+    show (Option.bind (dec_CRule (enc_CRule x0)) fun y0 => Option.bind (dec_CArgList (enc_CArgList x1)) fun y1 => Option.bind (dec_CIndexList (enc_CIndexList x2)) fun y2 => some (Eo.CCmd.step y0 y1 y2)) = _
+    simp only [dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
   | Eo.CCmd.step_pop x0 x1 x2, h => by
     simp only [emb_CCmd] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
+    show (Option.bind (dec_CRule (enc_CRule x0)) fun y0 => Option.bind (dec_CArgList (enc_CArgList x1)) fun y1 => Option.bind (dec_CIndexList (enc_CIndexList x2)) fun y2 => some (Eo.CCmd.step_pop y0 y1 y2)) = _
+    simp only [dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
 end
 
 theorem inv_CCmd_assume_push {x : Eo.CCmd} {ts : List Tree}
@@ -16418,14 +12546,14 @@ theorem inv_CCmd_assume_push {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CCmd.assume_push y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmd_check_proven {x : Eo.CCmd} {ts : List Tree}
@@ -16434,14 +12562,14 @@ theorem inv_CCmd_check_proven {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CCmd.check_proven y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmd_step {x : Eo.CCmd} {ts : List Tree}
@@ -16450,18 +12578,18 @@ theorem inv_CCmd_step {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CRule t0) fun y0 => Option.bind (dec_CArgList t1) fun y1 => Option.bind (dec_CIndexList t2) fun y2 => some (Eo.CCmd.step y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmd_step_pop {x : Eo.CCmd} {ts : List Tree}
@@ -16470,40 +12598,19 @@ theorem inv_CCmd_step_pop {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CRule t0) fun y0 => Option.bind (dec_CArgList t1) fun y1 => Option.bind (dec_CIndexList t2) fun y2 => some (Eo.CCmd.step_pop y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CCmd_node {x : Eo.CCmd} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CCmd x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «assume_push» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «check_proven» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «step» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «step_pop» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CCmd := ⟨enc_CCmd, dec_CCmd, emb_CCmd, dec_enc_CCmd⟩
 
@@ -16538,15 +12645,12 @@ end
 mutual
 theorem dec_enc_CCmdList : (x : Eo.CCmdList) → emb_CCmdList x → dec_CCmdList (enc_CCmdList x) = some x
   | Eo.CCmdList.nil, h => by
-    simp only [enc_CCmdList]
-    unfold dec_CCmdList
     rfl
   | Eo.CCmdList.cons x0 x1, h => by
     simp only [emb_CCmdList] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CCmdList]
-    unfold dec_CCmdList
-    simp only [Option.bind_eq_bind, dec_enc_CCmd x0 h0, dec_enc_CCmdList x1 h1, Option.bind_some]
+    show (Option.bind (dec_CCmd (enc_CCmd x0)) fun y0 => Option.bind (dec_CCmdList (enc_CCmdList x1)) fun y1 => some (Eo.CCmdList.cons y0 y1)) = _
+    simp only [dec_enc_CCmd x0 h0, dec_enc_CCmdList x1 h1, Option.bind_some]
 end
 
 theorem inv_CCmdList_nil {x : Eo.CCmdList} {ts : List Tree}
@@ -16555,10 +12659,10 @@ theorem inv_CCmdList_nil {x : Eo.CCmdList} {ts : List Tree}
   have hd := dec_enc_CCmdList x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CCmdList at hd
+  · change (some (Eo.CCmdList.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmdList_cons {x : Eo.CCmdList} {ts : List Tree}
@@ -16567,30 +12671,17 @@ theorem inv_CCmdList_cons {x : Eo.CCmdList} {ts : List Tree}
   have hd := dec_enc_CCmdList x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmdList at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CCmd t0) fun y0 => Option.bind (dec_CCmdList t1) fun y1 => some (Eo.CCmdList.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CCmdList, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CCmdList_node {x : Eo.CCmdList} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CCmdList x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CCmdList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CCmdList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CCmdList := ⟨enc_CCmdList, dec_CCmdList, emb_CCmdList, dec_enc_CCmdList⟩
 
@@ -16633,21 +12724,18 @@ theorem dec_enc_CStateObj : (x : Eo.CStateObj) → emb_CStateObj x → dec_CStat
   | Eo.CStateObj.assume x0, h => by
     simp only [emb_CStateObj] at h
     have h0 := h
-    simp only [enc_CStateObj]
-    unfold dec_CStateObj
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CStateObj.assume y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CStateObj.assume_push x0, h => by
     simp only [emb_CStateObj] at h
     have h0 := h
-    simp only [enc_CStateObj]
-    unfold dec_CStateObj
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CStateObj.assume_push y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CStateObj.proven x0, h => by
     simp only [emb_CStateObj] at h
     have h0 := h
-    simp only [enc_CStateObj]
-    unfold dec_CStateObj
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CStateObj.proven y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
 end
 
 theorem inv_CStateObj_assume {x : Eo.CStateObj} {ts : List Tree}
@@ -16656,14 +12744,14 @@ theorem inv_CStateObj_assume {x : Eo.CStateObj} {ts : List Tree}
   have hd := dec_enc_CStateObj x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CStateObj at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CStateObj.assume y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CStateObj, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CStateObj_assume_push {x : Eo.CStateObj} {ts : List Tree}
@@ -16672,14 +12760,14 @@ theorem inv_CStateObj_assume_push {x : Eo.CStateObj} {ts : List Tree}
   have hd := dec_enc_CStateObj x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CStateObj at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CStateObj.assume_push y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CStateObj, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CStateObj_proven {x : Eo.CStateObj} {ts : List Tree}
@@ -16688,32 +12776,15 @@ theorem inv_CStateObj_proven {x : Eo.CStateObj} {ts : List Tree}
   have hd := dec_enc_CStateObj x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CStateObj at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CStateObj.proven y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CStateObj, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CStateObj_node {x : Eo.CStateObj} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CStateObj x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «assume» =>
-    simp only [enc_CStateObj, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «assume_push» =>
-    simp only [enc_CStateObj, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «proven» =>
-    simp only [enc_CStateObj, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CStateObj := ⟨enc_CStateObj, dec_CStateObj, emb_CStateObj, dec_enc_CStateObj⟩
 
@@ -16751,19 +12822,14 @@ end
 mutual
 theorem dec_enc_CState : (x : Eo.CState) → emb_CState x → dec_CState (enc_CState x) = some x
   | Eo.CState.nil, h => by
-    simp only [enc_CState]
-    unfold dec_CState
     rfl
   | Eo.CState.Stuck, h => by
-    simp only [enc_CState]
-    unfold dec_CState
     rfl
   | Eo.CState.cons x0 x1, h => by
     simp only [emb_CState] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CState]
-    unfold dec_CState
-    simp only [Option.bind_eq_bind, dec_enc_CStateObj x0 h0, dec_enc_CState x1 h1, Option.bind_some]
+    show (Option.bind (dec_CStateObj (enc_CStateObj x0)) fun y0 => Option.bind (dec_CState (enc_CState x1)) fun y1 => some (Eo.CState.cons y0 y1)) = _
+    simp only [dec_enc_CStateObj x0 h0, dec_enc_CState x1 h1, Option.bind_some]
 end
 
 theorem inv_CState_nil {x : Eo.CState} {ts : List Tree}
@@ -16772,10 +12838,10 @@ theorem inv_CState_nil {x : Eo.CState} {ts : List Tree}
   have hd := dec_enc_CState x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CState at hd
+  · change (some (Eo.CState.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CState_Stuck {x : Eo.CState} {ts : List Tree}
@@ -16784,10 +12850,10 @@ theorem inv_CState_Stuck {x : Eo.CState} {ts : List Tree}
   have hd := dec_enc_CState x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CState at hd
+  · change (some (Eo.CState.Stuck)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CState_cons {x : Eo.CState} {ts : List Tree}
@@ -16796,34 +12862,17 @@ theorem inv_CState_cons {x : Eo.CState} {ts : List Tree}
   have hd := dec_enc_CState x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CState at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CStateObj t0) fun y0 => Option.bind (dec_CState t1) fun y1 => some (Eo.CState.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CState, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CState_node {x : Eo.CState} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CState x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CState, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Stuck» =>
-    simp only [enc_CState, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CState, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CState := ⟨enc_CState, dec_CState, emb_CState, dec_enc_CState⟩
 
@@ -16859,11 +12908,10 @@ theorem dec_enc_Proof : (x : Eo.Proof) → emb_Proof x → dec_Proof (enc_Proof 
   | Eo.Proof.pf x0, h => by
     simp only [emb_Proof] at h
     have h0 := h
-    simp only [enc_Proof]
-    unfold dec_Proof
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.Proof.pf y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.Proof.Stuck, h => by
-    simp [enc_Proof, dec_Proof]
+    rfl
 end
 
 theorem inv_Proof_pf {x : Eo.Proof} {ts : List Tree}
@@ -16872,29 +12920,18 @@ theorem inv_Proof_pf {x : Eo.Proof} {ts : List Tree}
   have hd := dec_enc_Proof x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Proof at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Proof at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Proof.pf y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Proof, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Proof at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Proof_Stuck {x : Eo.Proof} (h : enc_Proof x = Tree.stuck) : x = Eo.Proof.Stuck := by
   cases x <;> simp_all [enc_Proof]
-
-theorem enc_Proof_node {x : Eo.Proof} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_Proof x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «pf» =>
-    simp only [enc_Proof, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Stuck» =>
-    simp [enc_Proof] at h
 
 instance : Embedded Eo.Proof := ⟨enc_Proof, dec_Proof, emb_Proof, dec_enc_Proof⟩
 
@@ -17036,116 +13073,86 @@ end
 mutual
 theorem dec_enc_SmtDatatype : (x : Smtm.SmtDatatype) → emb_SmtDatatype x → dec_SmtDatatype (enc_SmtDatatype x) = some x
   | Smtm.SmtDatatype.null, h => by
-    simp only [enc_SmtDatatype]
-    unfold dec_SmtDatatype
     rfl
   | Smtm.SmtDatatype.sum x0 x1, h => by
     simp only [emb_SmtDatatype] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtDatatype]
-    unfold dec_SmtDatatype
-    simp only [Option.bind_eq_bind, dec_enc_SmtDatatypeCons x0 h0, dec_enc_SmtDatatype x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtDatatypeCons (enc_SmtDatatypeCons x0)) fun y0 => Option.bind (dec_SmtDatatype (enc_SmtDatatype x1)) fun y1 => some (Smtm.SmtDatatype.sum y0 y1)) = _
+    simp only [dec_enc_SmtDatatypeCons x0 h0, dec_enc_SmtDatatype x1 h1, Option.bind_some]
 theorem dec_enc_SmtDatatypeCons : (x : Smtm.SmtDatatypeCons) → emb_SmtDatatypeCons x → dec_SmtDatatypeCons (enc_SmtDatatypeCons x) = some x
   | Smtm.SmtDatatypeCons.unit, h => by
-    simp only [enc_SmtDatatypeCons]
-    unfold dec_SmtDatatypeCons
     rfl
   | Smtm.SmtDatatypeCons.cons x0 x1, h => by
     simp only [emb_SmtDatatypeCons] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtDatatypeCons]
-    unfold dec_SmtDatatypeCons
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtDatatypeCons x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtDatatypeCons (enc_SmtDatatypeCons x1)) fun y1 => some (Smtm.SmtDatatypeCons.cons y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtDatatypeCons x1 h1, Option.bind_some]
 theorem dec_enc_SmtDatatypeDecl : (x : Smtm.SmtDatatypeDecl) → emb_SmtDatatypeDecl x → dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x) = some x
   | Smtm.SmtDatatypeDecl.nil, h => by
-    simp only [enc_SmtDatatypeDecl]
-    unfold dec_SmtDatatypeDecl
     rfl
   | Smtm.SmtDatatypeDecl.cons x0 x1 x2, h => by
     simp only [emb_SmtDatatypeDecl] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtDatatypeDecl]
-    unfold dec_SmtDatatypeDecl
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatype x1 h1, dec_enc_SmtDatatypeDecl x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatype (enc_SmtDatatype x1)) fun y1 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x2)) fun y2 => some (Smtm.SmtDatatypeDecl.cons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatype x1 h1, dec_enc_SmtDatatypeDecl x2 h2, Option.bind_some]
 theorem dec_enc_SmtType : (x : Smtm.SmtType) → emb_SmtType x → dec_SmtType (enc_SmtType x) = some x
   | Smtm.SmtType.None, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Bool, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Int, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Real, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.RegLan, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.BitVec x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => some (Smtm.SmtType.BitVec y0)) = _
+    simp only [Tree.dec_encNat x0 h0, Option.bind_some]
   | Smtm.SmtType.Map x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtType.Map y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtType.Set x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => some (Smtm.SmtType.Set y0)) = _
+    simp only [dec_enc_SmtType x0 h0, Option.bind_some]
   | Smtm.SmtType.Seq x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => some (Smtm.SmtType.Seq y0)) = _
+    simp only [dec_enc_SmtType x0 h0, Option.bind_some]
   | Smtm.SmtType.Char, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Datatype x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => some (Smtm.SmtType.Datatype y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Option.bind_some]
   | Smtm.SmtType.TypeRef x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => some (Smtm.SmtType.TypeRef y0)) = _
+    simp only [Tree.dec_encStr x0 h0, Option.bind_some]
   | Smtm.SmtType.USort x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => some (Smtm.SmtType.USort y0)) = _
+    simp only [Tree.dec_encNat x0 h0, Option.bind_some]
   | Smtm.SmtType.FunType x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtType.FunType y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtType.DtcAppType x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtType.DtcAppType y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
 end
 
 theorem inv_SmtDatatype_null {x : Smtm.SmtDatatype} {ts : List Tree}
@@ -17154,10 +13161,10 @@ theorem inv_SmtDatatype_null {x : Smtm.SmtDatatype} {ts : List Tree}
   have hd := dec_enc_SmtDatatype x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtDatatype at hd
+  · change (some (Smtm.SmtDatatype.null)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatype_sum {x : Smtm.SmtDatatype} {ts : List Tree}
@@ -17166,16 +13173,16 @@ theorem inv_SmtDatatype_sum {x : Smtm.SmtDatatype} {ts : List Tree}
   have hd := dec_enc_SmtDatatype x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatype at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtDatatypeCons t0) fun y0 => Option.bind (dec_SmtDatatype t1) fun y1 => some (Smtm.SmtDatatype.sum y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtDatatype, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeCons_unit {x : Smtm.SmtDatatypeCons} {ts : List Tree}
@@ -17184,10 +13191,10 @@ theorem inv_SmtDatatypeCons_unit {x : Smtm.SmtDatatypeCons} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change (some (Smtm.SmtDatatypeCons.unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeCons_cons {x : Smtm.SmtDatatypeCons} {ts : List Tree}
@@ -17196,16 +13203,16 @@ theorem inv_SmtDatatypeCons_cons {x : Smtm.SmtDatatypeCons} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeCons at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtDatatypeCons t1) fun y1 => some (Smtm.SmtDatatypeCons.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtDatatypeCons, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeDecl_nil {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
@@ -17214,10 +13221,10 @@ theorem inv_SmtDatatypeDecl_nil {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change (some (Smtm.SmtDatatypeDecl.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeDecl_cons {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
@@ -17226,18 +13233,18 @@ theorem inv_SmtDatatypeDecl_cons {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeDecl at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatype t1) fun y1 => Option.bind (dec_SmtDatatypeDecl t2) fun y2 => some (Smtm.SmtDatatypeDecl.cons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtDatatypeDecl, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_None {x : Smtm.SmtType} {ts : List Tree}
@@ -17246,10 +13253,10 @@ theorem inv_SmtType_None {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.None)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Bool {x : Smtm.SmtType} {ts : List Tree}
@@ -17258,10 +13265,10 @@ theorem inv_SmtType_Bool {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Bool)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Int {x : Smtm.SmtType} {ts : List Tree}
@@ -17270,10 +13277,10 @@ theorem inv_SmtType_Int {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Int)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Real {x : Smtm.SmtType} {ts : List Tree}
@@ -17282,10 +13289,10 @@ theorem inv_SmtType_Real {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_RegLan {x : Smtm.SmtType} {ts : List Tree}
@@ -17294,10 +13301,10 @@ theorem inv_SmtType_RegLan {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.RegLan)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_BitVec {x : Smtm.SmtType} {ts : List Tree}
@@ -17306,14 +13313,14 @@ theorem inv_SmtType_BitVec {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => some (Smtm.SmtType.BitVec y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Map {x : Smtm.SmtType} {ts : List Tree}
@@ -17322,16 +13329,16 @@ theorem inv_SmtType_Map {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtType.Map y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Set {x : Smtm.SmtType} {ts : List Tree}
@@ -17340,14 +13347,14 @@ theorem inv_SmtType_Set {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => some (Smtm.SmtType.Set y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Seq {x : Smtm.SmtType} {ts : List Tree}
@@ -17356,14 +13363,14 @@ theorem inv_SmtType_Seq {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => some (Smtm.SmtType.Seq y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Char {x : Smtm.SmtType} {ts : List Tree}
@@ -17372,10 +13379,10 @@ theorem inv_SmtType_Char {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Datatype {x : Smtm.SmtType} {ts : List Tree}
@@ -17384,16 +13391,16 @@ theorem inv_SmtType_Datatype {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => some (Smtm.SmtType.Datatype y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_TypeRef {x : Smtm.SmtType} {ts : List Tree}
@@ -17402,14 +13409,14 @@ theorem inv_SmtType_TypeRef {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => some (Smtm.SmtType.TypeRef y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_USort {x : Smtm.SmtType} {ts : List Tree}
@@ -17418,14 +13425,14 @@ theorem inv_SmtType_USort {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => some (Smtm.SmtType.USort y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_FunType {x : Smtm.SmtType} {ts : List Tree}
@@ -17434,16 +13441,16 @@ theorem inv_SmtType_FunType {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtType.FunType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_DtcAppType {x : Smtm.SmtType} {ts : List Tree}
@@ -17452,121 +13459,17 @@ theorem inv_SmtType_DtcAppType {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtType.DtcAppType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_SmtDatatype_node {x : Smtm.SmtDatatype} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtDatatype x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «null» =>
-    simp only [enc_SmtDatatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sum» =>
-    simp only [enc_SmtDatatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_SmtDatatypeCons_node {x : Smtm.SmtDatatypeCons} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtDatatypeCons x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «unit» =>
-    simp only [enc_SmtDatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_SmtDatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_SmtDatatypeDecl_node {x : Smtm.SmtDatatypeDecl} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtDatatypeDecl x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_SmtDatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_SmtDatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_SmtType_node {x : Smtm.SmtType} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtType x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «None» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Bool» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Int» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Real» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «RegLan» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «BitVec» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Map» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Set» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Seq» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Char» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Datatype» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «TypeRef» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «USort» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «FunType» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtcAppType» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Smtm.SmtDatatype := ⟨enc_SmtDatatype, dec_SmtDatatype, emb_SmtDatatype, dec_enc_SmtDatatype⟩
 
@@ -18494,902 +14397,746 @@ end
 mutual
 theorem dec_enc_SmtBindings : (x : Smtm.SmtBindings) → emb_SmtBindings x → dec_SmtBindings (enc_SmtBindings x) = some x
   | Smtm.SmtBindings.nil, h => by
-    simp only [enc_SmtBindings]
-    unfold dec_SmtBindings
     rfl
   | Smtm.SmtBindings.cons x0 x1 x2 x3, h => by
     simp only [emb_SmtBindings] at h
     obtain ⟨h0, h1, h2, h3⟩ := h
-    simp only [enc_SmtBindings]
-    unfold dec_SmtBindings
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, dec_enc_SmtBindings x3 h3, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => Option.bind (dec_SmtBindings (enc_SmtBindings x3)) fun y3 => some (Smtm.SmtBindings.cons y0 y1 y2 y3)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, dec_enc_SmtBindings x3 h3, Option.bind_some]
 theorem dec_enc_SmtTerm : (x : Smtm.SmtTerm) → emb_SmtTerm x → dec_SmtTerm (enc_SmtTerm x) = some x
   | Smtm.SmtTerm.None, h => by
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
     rfl
   | Smtm.SmtTerm.Boolean x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encBool x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decBool (Tree.encBool x0)) fun y0 => some (Smtm.SmtTerm.Boolean y0)) = _
+    simp only [Tree.dec_encBool x0 h0, Option.bind_some]
   | Smtm.SmtTerm.Numeral x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encInt x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decInt (Tree.encInt x0)) fun y0 => some (Smtm.SmtTerm.Numeral y0)) = _
+    simp only [Tree.dec_encInt x0 h0, Option.bind_some]
   | Smtm.SmtTerm.Rational x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encRat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decRat (Tree.encRat x0)) fun y0 => some (Smtm.SmtTerm.Rational y0)) = _
+    simp only [Tree.dec_encRat x0 h0, Option.bind_some]
   | Smtm.SmtTerm.String x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => some (Smtm.SmtTerm.String y0)) = _
+    simp only [Tree.dec_encStr x0 h0, Option.bind_some]
   | Smtm.SmtTerm.Binary x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encInt x0 h0, Tree.dec_encInt x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decInt (Tree.encInt x0)) fun y0 => Option.bind (Tree.decInt (Tree.encInt x1)) fun y1 => some (Smtm.SmtTerm.Binary y0 y1)) = _
+    simp only [Tree.dec_encInt x0 h0, Tree.dec_encInt x1 h1, Option.bind_some]
   | Smtm.SmtTerm.Apply x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.Apply y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.Var x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtTerm.Var y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtTerm.DtCons x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => some (Smtm.SmtTerm.DtCons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
   | Smtm.SmtTerm.DtSel x0 x1 x2 x3, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2, h3⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => Option.bind (Tree.decNat (Tree.encNat x3)) fun y3 => some (Smtm.SmtTerm.DtSel y0 y1 y2 y3)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
   | Smtm.SmtTerm.DtTester x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => some (Smtm.SmtTerm.DtTester y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
   | Smtm.SmtTerm.UConst x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtTerm.UConst y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtTerm.ite x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.ite y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.not x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.not y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.or x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.or y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.and x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.and y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.imp x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.imp y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.xor x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.xor y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.eq x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.eq y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.lam x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.lam y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm._at_purify x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm._at_purify y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.plus x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.plus y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.neg x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.neg y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.mult x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.mult y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.lt x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.lt y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.leq x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.leq y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.gt x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.gt y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.geq x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.geq y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.to_real x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.to_real y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.to_int x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.to_int y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.is_int x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.is_int y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.abs x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.abs y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.uneg x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.uneg y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.div x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.div y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.mod x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.mod y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.divisible x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.divisible y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.int_pow2 x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.int_pow2 y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.int_log2 x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.int_log2 y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.div_total x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.div_total y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.mod_total x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.mod_total y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.select x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.select y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.store x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.store y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.map_diff x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.map_diff y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.concat x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.concat y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.extract x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.extract y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.repeat x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.repeat y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvnot x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.bvnot y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.bvand x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvand y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvor x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvor y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvnand x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvnand y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvnor x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvnor y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvxor x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvxor y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvxnor x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvxnor y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvcomp x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvcomp y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvneg x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.bvneg y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.bvadd x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvadd y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvmul x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvmul y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvudiv x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvudiv y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvurem x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvurem y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsub x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsub y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsdiv x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsdiv y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsrem x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsrem y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsmod x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsmod y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvult x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvult y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvule x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvule y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvugt x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvugt y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvuge x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvuge y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvslt x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvslt y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsle x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsle y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsgt x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsgt y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsge x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsge y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvshl x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvshl y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvlshr x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvlshr y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvashr x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvashr y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.zero_extend x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.zero_extend y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.sign_extend x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.sign_extend y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.rotate_left x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.rotate_left y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.rotate_right x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.rotate_right y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvuaddo x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvuaddo y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvnego x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.bvnego y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.bvsaddo x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsaddo y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvumulo x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvumulo y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsmulo x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsmulo y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvusubo x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvusubo y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvssubo x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvssubo y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.bvsdivo x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bvsdivo y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.seq_empty x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => some (Smtm.SmtTerm.seq_empty y0)) = _
+    simp only [dec_enc_SmtType x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_len x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_len y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_concat x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_concat y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_substr x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_substr y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_contains x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_contains y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_replace x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_replace y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_indexof x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_indexof y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_at x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_at y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_prefixof x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_prefixof y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_suffixof x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_suffixof y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_rev x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_rev y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_update x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_update y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_to_lower x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_to_lower y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_to_upper x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_to_upper y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_to_code x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_to_code y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_from_code x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_from_code y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_is_digit x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_is_digit y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_to_int x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_to_int y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_from_int x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_from_int y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.str_lt x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_lt y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_leq x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_leq y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_replace_all x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_replace_all y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_replace_re x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_replace_re y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_replace_re_all x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_replace_re_all y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_indexof_re x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_indexof_re y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.re_allchar, h => by
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
     rfl
   | Smtm.SmtTerm.re_none, h => by
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
     rfl
   | Smtm.SmtTerm.re_all, h => by
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
     rfl
   | Smtm.SmtTerm.str_to_re x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.str_to_re y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.re_mult x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.re_mult y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.re_plus x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.re_plus y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.re_exp x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.re_exp y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.re_opt x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.re_opt y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.re_comp x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.re_comp y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.re_range x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.re_range y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.re_concat x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.re_concat y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.re_inter x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.re_inter y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.re_union x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.re_union y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.re_diff x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.re_diff y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.re_loop x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.re_loop y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.str_in_re x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.str_in_re y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.seq_unit x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.seq_unit y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.seq_nth x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.seq_nth y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.str_indexof_re_split x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.str_indexof_re_split y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.seq_diff x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.seq_diff y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm._at_strings_occur_index x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm._at_strings_occur_index y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm._at_strings_occur_index_re x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm._at_strings_occur_index_re y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.choice x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.choice y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.set_empty x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => some (Smtm.SmtTerm.set_empty y0)) = _
+    simp only [dec_enc_SmtType x0 h0, Option.bind_some]
   | Smtm.SmtTerm.set_singleton x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.set_singleton y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.set_union x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.set_union y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.set_inter x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.set_inter y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.set_minus x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.set_minus y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.set_member x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.set_member y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.set_subset x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.set_subset y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.qdiv x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.qdiv y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.qdiv_total x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.qdiv_total y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.forall x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.forall y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.exists x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.exists y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
   | Smtm.SmtTerm.bind x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtBindings x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtBindings (enc_SmtBindings x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.bind y0 y1)) = _
+    simp only [dec_enc_SmtBindings x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.int_to_bv x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.int_to_bv y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.ubv_to_int x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.ubv_to_int y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.sbv_to_int x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.sbv_to_int y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
 end
 
 theorem inv_SmtBindings_nil {x : Smtm.SmtBindings} {ts : List Tree}
@@ -19398,10 +15145,10 @@ theorem inv_SmtBindings_nil {x : Smtm.SmtBindings} {ts : List Tree}
   have hd := dec_enc_SmtBindings x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtBindings at hd
+  · change (some (Smtm.SmtBindings.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtBindings at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtBindings_cons {x : Smtm.SmtBindings} {ts : List Tree}
@@ -19410,20 +15157,20 @@ theorem inv_SmtBindings_cons {x : Smtm.SmtBindings} {ts : List Tree}
   have hd := dec_enc_SmtBindings x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨_, _⟩⟩⟩⟩⟩
-  · unfold dec_SmtBindings at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtBindings at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtBindings at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtBindings at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtBindings at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => Option.bind (dec_SmtBindings t3) fun y3 => some (Smtm.SmtBindings.cons y0 y1 y2 y3)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, x3, -, rfl⟩ := hd
     simp only [enc_SmtBindings, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, _, rfl, h.symm⟩
-  · unfold dec_SmtBindings at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_None {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19432,10 +15179,10 @@ theorem inv_SmtTerm_None {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtTerm at hd
+  · change (some (Smtm.SmtTerm.None)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Boolean {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19444,14 +15191,14 @@ theorem inv_SmtTerm_Boolean {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decBool t0) fun y0 => some (Smtm.SmtTerm.Boolean y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Numeral {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19460,14 +15207,14 @@ theorem inv_SmtTerm_Numeral {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decInt t0) fun y0 => some (Smtm.SmtTerm.Numeral y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Rational {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19476,14 +15223,14 @@ theorem inv_SmtTerm_Rational {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decRat t0) fun y0 => some (Smtm.SmtTerm.Rational y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_String {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19492,14 +15239,14 @@ theorem inv_SmtTerm_String {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => some (Smtm.SmtTerm.String y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Binary {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19508,16 +15255,16 @@ theorem inv_SmtTerm_Binary {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decInt t0) fun y0 => Option.bind (Tree.decInt t1) fun y1 => some (Smtm.SmtTerm.Binary y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Apply {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19526,16 +15273,16 @@ theorem inv_SmtTerm_Apply {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.Apply y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Var {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19544,16 +15291,16 @@ theorem inv_SmtTerm_Var {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtTerm.Var y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_DtCons {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19562,18 +15309,18 @@ theorem inv_SmtTerm_DtCons {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => some (Smtm.SmtTerm.DtCons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_DtSel {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19582,20 +15329,20 @@ theorem inv_SmtTerm_DtSel {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨_, _⟩⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => Option.bind (Tree.decNat t3) fun y3 => some (Smtm.SmtTerm.DtSel y0 y1 y2 y3)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, x3, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_DtTester {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19604,18 +15351,18 @@ theorem inv_SmtTerm_DtTester {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => some (Smtm.SmtTerm.DtTester y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_UConst {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19624,16 +15371,16 @@ theorem inv_SmtTerm_UConst {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtTerm.UConst y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_ite {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19642,18 +15389,18 @@ theorem inv_SmtTerm_ite {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.ite y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_not {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19662,14 +15409,14 @@ theorem inv_SmtTerm_not {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.not y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_or {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19678,16 +15425,16 @@ theorem inv_SmtTerm_or {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.or y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_and {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19696,16 +15443,16 @@ theorem inv_SmtTerm_and {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.and y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_imp {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19714,16 +15461,16 @@ theorem inv_SmtTerm_imp {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.imp y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_xor {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19732,16 +15479,16 @@ theorem inv_SmtTerm_xor {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.xor y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_eq {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19750,16 +15497,16 @@ theorem inv_SmtTerm_eq {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.eq y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_lam {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19768,18 +15515,18 @@ theorem inv_SmtTerm_lam {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.lam y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm__at_purify {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19788,14 +15535,14 @@ theorem inv_SmtTerm__at_purify {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm._at_purify y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_plus {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19804,16 +15551,16 @@ theorem inv_SmtTerm_plus {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.plus y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_neg {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19822,16 +15569,16 @@ theorem inv_SmtTerm_neg {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.neg y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_mult {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19840,16 +15587,16 @@ theorem inv_SmtTerm_mult {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.mult y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_lt {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19858,16 +15605,16 @@ theorem inv_SmtTerm_lt {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.lt y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_leq {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19876,16 +15623,16 @@ theorem inv_SmtTerm_leq {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.leq y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_gt {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19894,16 +15641,16 @@ theorem inv_SmtTerm_gt {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.gt y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_geq {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19912,16 +15659,16 @@ theorem inv_SmtTerm_geq {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.geq y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_to_real {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19930,14 +15677,14 @@ theorem inv_SmtTerm_to_real {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.to_real y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_to_int {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19946,14 +15693,14 @@ theorem inv_SmtTerm_to_int {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.to_int y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_is_int {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19962,14 +15709,14 @@ theorem inv_SmtTerm_is_int {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.is_int y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_abs {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19978,14 +15725,14 @@ theorem inv_SmtTerm_abs {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.abs y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_uneg {x : Smtm.SmtTerm} {ts : List Tree}
@@ -19994,14 +15741,14 @@ theorem inv_SmtTerm_uneg {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.uneg y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_div {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20010,16 +15757,16 @@ theorem inv_SmtTerm_div {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.div y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_mod {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20028,16 +15775,16 @@ theorem inv_SmtTerm_mod {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.mod y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_divisible {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20046,16 +15793,16 @@ theorem inv_SmtTerm_divisible {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.divisible y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_int_pow2 {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20064,14 +15811,14 @@ theorem inv_SmtTerm_int_pow2 {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.int_pow2 y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_int_log2 {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20080,14 +15827,14 @@ theorem inv_SmtTerm_int_log2 {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.int_log2 y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_div_total {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20096,16 +15843,16 @@ theorem inv_SmtTerm_div_total {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.div_total y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_mod_total {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20114,16 +15861,16 @@ theorem inv_SmtTerm_mod_total {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.mod_total y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_select {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20132,16 +15879,16 @@ theorem inv_SmtTerm_select {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.select y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_store {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20150,18 +15897,18 @@ theorem inv_SmtTerm_store {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.store y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_map_diff {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20170,16 +15917,16 @@ theorem inv_SmtTerm_map_diff {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.map_diff y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_concat {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20188,16 +15935,16 @@ theorem inv_SmtTerm_concat {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.concat y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_extract {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20206,18 +15953,18 @@ theorem inv_SmtTerm_extract {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.extract y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_repeat {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20226,16 +15973,16 @@ theorem inv_SmtTerm_repeat {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.repeat y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvnot {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20244,14 +15991,14 @@ theorem inv_SmtTerm_bvnot {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.bvnot y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvand {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20260,16 +16007,16 @@ theorem inv_SmtTerm_bvand {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvand y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvor {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20278,16 +16025,16 @@ theorem inv_SmtTerm_bvor {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvor y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvnand {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20296,16 +16043,16 @@ theorem inv_SmtTerm_bvnand {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvnand y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvnor {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20314,16 +16061,16 @@ theorem inv_SmtTerm_bvnor {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvnor y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvxor {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20332,16 +16079,16 @@ theorem inv_SmtTerm_bvxor {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvxor y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvxnor {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20350,16 +16097,16 @@ theorem inv_SmtTerm_bvxnor {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvxnor y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvcomp {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20368,16 +16115,16 @@ theorem inv_SmtTerm_bvcomp {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvcomp y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvneg {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20386,14 +16133,14 @@ theorem inv_SmtTerm_bvneg {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.bvneg y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvadd {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20402,16 +16149,16 @@ theorem inv_SmtTerm_bvadd {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvadd y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvmul {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20420,16 +16167,16 @@ theorem inv_SmtTerm_bvmul {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvmul y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvudiv {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20438,16 +16185,16 @@ theorem inv_SmtTerm_bvudiv {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvudiv y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvurem {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20456,16 +16203,16 @@ theorem inv_SmtTerm_bvurem {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvurem y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsub {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20474,16 +16221,16 @@ theorem inv_SmtTerm_bvsub {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsub y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsdiv {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20492,16 +16239,16 @@ theorem inv_SmtTerm_bvsdiv {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsdiv y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsrem {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20510,16 +16257,16 @@ theorem inv_SmtTerm_bvsrem {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsrem y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsmod {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20528,16 +16275,16 @@ theorem inv_SmtTerm_bvsmod {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsmod y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvult {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20546,16 +16293,16 @@ theorem inv_SmtTerm_bvult {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvult y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvule {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20564,16 +16311,16 @@ theorem inv_SmtTerm_bvule {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvule y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvugt {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20582,16 +16329,16 @@ theorem inv_SmtTerm_bvugt {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvugt y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvuge {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20600,16 +16347,16 @@ theorem inv_SmtTerm_bvuge {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvuge y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvslt {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20618,16 +16365,16 @@ theorem inv_SmtTerm_bvslt {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvslt y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsle {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20636,16 +16383,16 @@ theorem inv_SmtTerm_bvsle {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsle y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsgt {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20654,16 +16401,16 @@ theorem inv_SmtTerm_bvsgt {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsgt y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsge {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20672,16 +16419,16 @@ theorem inv_SmtTerm_bvsge {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsge y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvshl {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20690,16 +16437,16 @@ theorem inv_SmtTerm_bvshl {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvshl y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvlshr {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20708,16 +16455,16 @@ theorem inv_SmtTerm_bvlshr {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvlshr y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvashr {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20726,16 +16473,16 @@ theorem inv_SmtTerm_bvashr {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvashr y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_zero_extend {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20744,16 +16491,16 @@ theorem inv_SmtTerm_zero_extend {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.zero_extend y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_sign_extend {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20762,16 +16509,16 @@ theorem inv_SmtTerm_sign_extend {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.sign_extend y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_rotate_left {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20780,16 +16527,16 @@ theorem inv_SmtTerm_rotate_left {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.rotate_left y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_rotate_right {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20798,16 +16545,16 @@ theorem inv_SmtTerm_rotate_right {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.rotate_right y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvuaddo {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20816,16 +16563,16 @@ theorem inv_SmtTerm_bvuaddo {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvuaddo y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvnego {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20834,14 +16581,14 @@ theorem inv_SmtTerm_bvnego {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.bvnego y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsaddo {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20850,16 +16597,16 @@ theorem inv_SmtTerm_bvsaddo {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsaddo y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvumulo {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20868,16 +16615,16 @@ theorem inv_SmtTerm_bvumulo {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvumulo y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsmulo {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20886,16 +16633,16 @@ theorem inv_SmtTerm_bvsmulo {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsmulo y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvusubo {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20904,16 +16651,16 @@ theorem inv_SmtTerm_bvusubo {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvusubo y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvssubo {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20922,16 +16669,16 @@ theorem inv_SmtTerm_bvssubo {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvssubo y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bvsdivo {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20940,16 +16687,16 @@ theorem inv_SmtTerm_bvsdivo {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bvsdivo y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_seq_empty {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20958,14 +16705,14 @@ theorem inv_SmtTerm_seq_empty {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => some (Smtm.SmtTerm.seq_empty y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_len {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20974,14 +16721,14 @@ theorem inv_SmtTerm_str_len {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_len y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_concat {x : Smtm.SmtTerm} {ts : List Tree}
@@ -20990,16 +16737,16 @@ theorem inv_SmtTerm_str_concat {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_concat y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_substr {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21008,18 +16755,18 @@ theorem inv_SmtTerm_str_substr {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_substr y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_contains {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21028,16 +16775,16 @@ theorem inv_SmtTerm_str_contains {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_contains y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_replace {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21046,18 +16793,18 @@ theorem inv_SmtTerm_str_replace {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_replace y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_indexof {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21066,18 +16813,18 @@ theorem inv_SmtTerm_str_indexof {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_indexof y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_at {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21086,16 +16833,16 @@ theorem inv_SmtTerm_str_at {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_at y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_prefixof {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21104,16 +16851,16 @@ theorem inv_SmtTerm_str_prefixof {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_prefixof y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_suffixof {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21122,16 +16869,16 @@ theorem inv_SmtTerm_str_suffixof {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_suffixof y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_rev {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21140,14 +16887,14 @@ theorem inv_SmtTerm_str_rev {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_rev y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_update {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21156,18 +16903,18 @@ theorem inv_SmtTerm_str_update {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_update y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_to_lower {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21176,14 +16923,14 @@ theorem inv_SmtTerm_str_to_lower {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_to_lower y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_to_upper {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21192,14 +16939,14 @@ theorem inv_SmtTerm_str_to_upper {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_to_upper y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_to_code {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21208,14 +16955,14 @@ theorem inv_SmtTerm_str_to_code {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_to_code y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_from_code {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21224,14 +16971,14 @@ theorem inv_SmtTerm_str_from_code {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_from_code y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_is_digit {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21240,14 +16987,14 @@ theorem inv_SmtTerm_str_is_digit {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_is_digit y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_to_int {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21256,14 +17003,14 @@ theorem inv_SmtTerm_str_to_int {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_to_int y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_from_int {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21272,14 +17019,14 @@ theorem inv_SmtTerm_str_from_int {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_from_int y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_lt {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21288,16 +17035,16 @@ theorem inv_SmtTerm_str_lt {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_lt y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_leq {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21306,16 +17053,16 @@ theorem inv_SmtTerm_str_leq {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_leq y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_replace_all {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21324,18 +17071,18 @@ theorem inv_SmtTerm_str_replace_all {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_replace_all y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_replace_re {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21344,18 +17091,18 @@ theorem inv_SmtTerm_str_replace_re {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_replace_re y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_replace_re_all {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21364,18 +17111,18 @@ theorem inv_SmtTerm_str_replace_re_all {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_replace_re_all y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_indexof_re {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21384,18 +17131,18 @@ theorem inv_SmtTerm_str_indexof_re {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_indexof_re y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_allchar {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21404,10 +17151,10 @@ theorem inv_SmtTerm_re_allchar {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtTerm at hd
+  · change (some (Smtm.SmtTerm.re_allchar)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_none {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21416,10 +17163,10 @@ theorem inv_SmtTerm_re_none {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtTerm at hd
+  · change (some (Smtm.SmtTerm.re_none)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_all {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21428,10 +17175,10 @@ theorem inv_SmtTerm_re_all {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtTerm at hd
+  · change (some (Smtm.SmtTerm.re_all)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_to_re {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21440,14 +17187,14 @@ theorem inv_SmtTerm_str_to_re {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.str_to_re y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_mult {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21456,14 +17203,14 @@ theorem inv_SmtTerm_re_mult {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.re_mult y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_plus {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21472,14 +17219,14 @@ theorem inv_SmtTerm_re_plus {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.re_plus y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_exp {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21488,16 +17235,16 @@ theorem inv_SmtTerm_re_exp {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.re_exp y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_opt {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21506,14 +17253,14 @@ theorem inv_SmtTerm_re_opt {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.re_opt y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_comp {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21522,14 +17269,14 @@ theorem inv_SmtTerm_re_comp {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.re_comp y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_range {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21538,16 +17285,16 @@ theorem inv_SmtTerm_re_range {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.re_range y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_concat {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21556,16 +17303,16 @@ theorem inv_SmtTerm_re_concat {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.re_concat y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_inter {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21574,16 +17321,16 @@ theorem inv_SmtTerm_re_inter {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.re_inter y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_union {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21592,16 +17339,16 @@ theorem inv_SmtTerm_re_union {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.re_union y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_diff {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21610,16 +17357,16 @@ theorem inv_SmtTerm_re_diff {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.re_diff y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_re_loop {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21628,18 +17375,18 @@ theorem inv_SmtTerm_re_loop {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.re_loop y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_in_re {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21648,16 +17395,16 @@ theorem inv_SmtTerm_str_in_re {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.str_in_re y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_seq_unit {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21666,14 +17413,14 @@ theorem inv_SmtTerm_seq_unit {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.seq_unit y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_seq_nth {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21682,16 +17429,16 @@ theorem inv_SmtTerm_seq_nth {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.seq_nth y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_str_indexof_re_split {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21700,18 +17447,18 @@ theorem inv_SmtTerm_str_indexof_re_split {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.str_indexof_re_split y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_seq_diff {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21720,16 +17467,16 @@ theorem inv_SmtTerm_seq_diff {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.seq_diff y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm__at_strings_occur_index {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21738,18 +17485,18 @@ theorem inv_SmtTerm__at_strings_occur_index {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm._at_strings_occur_index y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm__at_strings_occur_index_re {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21758,18 +17505,18 @@ theorem inv_SmtTerm__at_strings_occur_index_re {x : Smtm.SmtTerm} {ts : List Tre
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm._at_strings_occur_index_re y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_choice {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21778,18 +17525,18 @@ theorem inv_SmtTerm_choice {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.choice y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_set_empty {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21798,14 +17545,14 @@ theorem inv_SmtTerm_set_empty {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => some (Smtm.SmtTerm.set_empty y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_set_singleton {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21814,14 +17561,14 @@ theorem inv_SmtTerm_set_singleton {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.set_singleton y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_set_union {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21830,16 +17577,16 @@ theorem inv_SmtTerm_set_union {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.set_union y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_set_inter {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21848,16 +17595,16 @@ theorem inv_SmtTerm_set_inter {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.set_inter y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_set_minus {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21866,16 +17613,16 @@ theorem inv_SmtTerm_set_minus {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.set_minus y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_set_member {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21884,16 +17631,16 @@ theorem inv_SmtTerm_set_member {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.set_member y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_set_subset {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21902,16 +17649,16 @@ theorem inv_SmtTerm_set_subset {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.set_subset y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_qdiv {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21920,16 +17667,16 @@ theorem inv_SmtTerm_qdiv {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.qdiv y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_qdiv_total {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21938,16 +17685,16 @@ theorem inv_SmtTerm_qdiv_total {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.qdiv_total y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_forall {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21956,18 +17703,18 @@ theorem inv_SmtTerm_forall {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.forall y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_exists {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21976,18 +17723,18 @@ theorem inv_SmtTerm_exists {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.exists y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_bind {x : Smtm.SmtTerm} {ts : List Tree}
@@ -21996,16 +17743,16 @@ theorem inv_SmtTerm_bind {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtBindings t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.bind y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_int_to_bv {x : Smtm.SmtTerm} {ts : List Tree}
@@ -22014,16 +17761,16 @@ theorem inv_SmtTerm_int_to_bv {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.int_to_bv y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_ubv_to_int {x : Smtm.SmtTerm} {ts : List Tree}
@@ -22032,14 +17779,14 @@ theorem inv_SmtTerm_ubv_to_int {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.ubv_to_int y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_sbv_to_int {x : Smtm.SmtTerm} {ts : List Tree}
@@ -22048,629 +17795,15 @@ theorem inv_SmtTerm_sbv_to_int {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.sbv_to_int y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_SmtBindings_node {x : Smtm.SmtBindings} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtBindings x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_SmtBindings, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_SmtBindings, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_SmtTerm_node {x : Smtm.SmtTerm} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtTerm x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «None» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Boolean» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Numeral» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Rational» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «String» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Binary» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Apply» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Var» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtCons» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtSel» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtTester» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «UConst» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «or» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «and» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «imp» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «xor» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «eq» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «lam» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «_at_purify» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «plus» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «neg» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «mult» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «lt» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «leq» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «gt» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «geq» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «to_real» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «to_int» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «is_int» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «abs» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «uneg» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «div» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «mod» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «divisible» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «int_pow2» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «int_log2» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «div_total» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «mod_total» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «select» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «store» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «map_diff» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «concat» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «extract» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «repeat» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvnot» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvand» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvor» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvnand» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvnor» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvxor» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvxnor» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvcomp» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvneg» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvadd» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvmul» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvudiv» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvurem» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsub» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsdiv» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsrem» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsmod» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvult» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvule» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvugt» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvuge» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvslt» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsle» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsgt» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsge» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvshl» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvlshr» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvashr» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «zero_extend» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sign_extend» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «rotate_left» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «rotate_right» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvuaddo» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvnego» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsaddo» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvumulo» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsmulo» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvusubo» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvssubo» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bvsdivo» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_empty» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_len» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_concat» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_substr» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_contains» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_at» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_prefixof» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_suffixof» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_rev» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_update» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_lower» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_upper» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_code» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_from_code» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_is_digit» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_int» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_from_int» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_lt» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_leq» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_all» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_re» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_replace_re_all» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_re» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_allchar» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_none» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_all» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_to_re» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_mult» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_plus» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_exp» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_opt» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_comp» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_range» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_concat» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_inter» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_union» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_diff» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «re_loop» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_in_re» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_unit» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_nth» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «str_indexof_re_split» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «seq_diff» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «_at_strings_occur_index» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «_at_strings_occur_index_re» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «choice» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «set_empty» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «set_singleton» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «set_union» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «set_inter» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «set_minus» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «set_member» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «set_subset» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «qdiv» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «qdiv_total» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «forall» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «exists» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «bind» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «int_to_bv» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ubv_to_int» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sbv_to_int» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Smtm.SmtBindings := ⟨enc_SmtBindings, dec_SmtBindings, emb_SmtBindings, dec_enc_SmtBindings⟩
 

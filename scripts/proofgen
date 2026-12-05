@@ -2660,6 +2660,22 @@ def embedding(table, calc_lean=None):
                                         for i, f in enumerate(c.fields)))
                 o.append("\n")
         o.append("end\n\n")
+        def dec_chain(fields, ts, k, first=0):
+            # The decoder's `do` block for a node, as the Option.bind chain
+            # it is by definition: the fields' decoders on the trees `ts`,
+            # then `some` of the constructor `k` on the results
+            vs = ["y%d" % (i + first) for i in range(len(fields))]
+            r = "some (" + k + "".join(" " + v for v in vs) + ")"
+            for f, t, v in reversed(list(zip(fields, ts, vs))):
+                r = "Option.bind (" + field_dec(f) + " " + t + ") fun " + v + " => " + r
+            return "(" + r + ")"
+
+        # `dec_enc` and the inversions below never unfold `dec_<T>` by its
+        # equation lemmas: for a decoder with hundreds of node alternatives
+        # (`dec_Term`, `dec_SmtTerm`) Lean takes minutes to generate them.
+        # The decoder on a given constructor's tree reduces by definition,
+        # so each step is a `show`/`change` (or `rfl`) that the definitional
+        # unfolding checks, at the cost of that one alternative.
         o.append("mutual\n")
         for ty in scc:
             q = qualified(ty)
@@ -2668,70 +2684,61 @@ def embedding(table, calc_lean=None):
             for c in by_type[ty]:
                 o.append("  | " + head(c, q) + ", h => by\n")
                 s = c.sname
-                lemmas = ""
+                k = q + "." + c.cname
                 if uop_k(s) is not None:
-                    # per operator: its node, the decoder unfolded once, and
-                    # the indices' own `dec_enc`
+                    # per operator: its node reduced by the decoder (for
+                    # each operator, by definition), then the indices' own
+                    # `dec_enc`
                     n = uop_k(s)
+                    if n == 0:
+                        o.append("    cases x0 <;> rfl\n")
+                        continue
                     if n == 1:
                         o.append("    simp only [emb_" + ty + "] at h\n    have h1 := h\n")
-                    elif n > 1:
+                    else:
                         o.append("    simp only [emb_" + ty + "] at h\n    obtain ⟨"
                                  + ", ".join("h%d" % i for i in range(1, n + 1)) + "⟩ := h\n")
-                    o.append("    cases x0 <;> (simp only [enc_" + ty + ", uop" + uop_suffix(n)
-                             + "]; unfold dec_" + ty)
-                    if n == 0:
-                        o.append("; rfl)\n")
-                    else:
-                        o.append("; simp only [Option.bind_eq_bind, "
-                                 + ", ".join(field_lemma(c.fields[i], "x%d" % i, "h%d" % i)
-                                             for i in range(1, n + 1)) + ", Option.bind_some])\n")
+                    fs = c.fields[1:]
+                    o.append("    have e : dec_" + ty + " (enc_" + ty + " (" + head(c, q) + ")) =\n"
+                             "        " + dec_chain(fs, [field_enc(f, "x%d" % (i + 1))
+                                                         for i, f in enumerate(fs)],
+                                                    k + " x0", 1)
+                             + " := by\n      cases x0 <;> rfl\n    rw [e]\n"
+                             "    simp only [" + ", ".join(field_lemma(c.fields[i], "x%d" % i, "h%d" % i)
+                                                       for i in range(1, n + 1))
+                             + ", Option.bind_some]\n")
                     continue
-                if s == "$emb_String":
-                    lemmas = ", Tree.strTo_strOf x0 h"
-                elif s == "$emb_Binary":
-                    lemmas = ", Tree.bvW_bvOf x0 x1 h, Tree.bvV_bvOf x0 x1 h"
-                elif s == "$emb_Numeral":
-                    lemmas = ", num.Integer.toInt_ofInt"
-                elif s == "$emb_Rational":
-                    lemmas = ", num.Rational.toRat_ofRat"
-                elif s not in LITS and s not in ("$emb_Stuck", "$emb_Apply"):
-                    # a node: the decoder, unfolded once, reduced on the
-                    # constructor, and the fields' own `dec_enc`
-                    k = len(c.fields)
-                    if k > 0:
-                        o.append("    simp only [emb_" + ty + "] at h\n")
-                    if k == 1:
-                        o.append("    have h0 := h\n")
-                    elif k > 1:
-                        o.append("    obtain ⟨" + ", ".join("h%d" % i for i in range(k))
-                                 + "⟩ := h\n")
-                    o.append("    simp only [enc_" + ty + "]\n    unfold dec_" + ty + "\n")
-                    if k == 0:
-                        o.append("    rfl\n")
-                    if k > 0:
-                        o.append("    simp only [Option.bind_eq_bind, "
-                                 + ", ".join(field_lemma(f, "x%d" % i, "h%d" % i)
-                                             for i, f in enumerate(c.fields))
-                                 + ", Option.bind_some]\n")
+                if s in ("$emb_Stuck", "$emb_Boolean") or (s not in LITS and not c.fields):
+                    o.append("    rfl\n")
                     continue
-                elif s not in LITS:
-                    k = len(c.fields)
-                    if k > 0:
-                        o.append("    simp only [emb_" + ty + "] at h\n")
-                    if k == 1:
-                        o.append("    have h0 := h\n")
-                    elif k > 1:
-                        o.append("    obtain ⟨" + ", ".join("h%d" % i for i in range(k))
-                                 + "⟩ := h\n")
-                    for i, f in enumerate(c.fields):
-                        lemmas += ", " + field_lemma(f, "x%d" % i, "h%d" % i)
-                o.append("    simp [enc_" + ty + ", dec_" + ty + lemmas + "]\n")
+                if s in LITS:
+                    v, lem = {
+                        "$emb_Numeral": ("(num.Integer.ofInt x0).toInt", "num.Integer.toInt_ofInt"),
+                        "$emb_Rational": ("(num.Rational.ofRat x0).toRat", "num.Rational.toRat_ofRat"),
+                        "$emb_String": ("(Tree.strTo (Tree.strOf x0))", "Tree.strTo_strOf x0 h"),
+                        "$emb_Binary": ("(Tree.bvW (Tree.bvOf x0 x1)) (Tree.bvV (Tree.bvOf x0 x1))",
+                                        "Tree.bvW_bvOf x0 x1 h, Tree.bvV_bvOf x0 x1 h")}[s]
+                    o.append("    show some (" + k + " " + v + ") = _\n    simp only [" + lem + "]\n")
+                    continue
+                # a node or an application: the decoder reduced on the
+                # constructor, and the fields' own `dec_enc`
+                n = len(c.fields)
+                o.append("    simp only [emb_" + ty + "] at h\n")
+                if n == 1:
+                    o.append("    have h0 := h\n")
+                else:
+                    o.append("    obtain ⟨" + ", ".join("h%d" % i for i in range(n)) + "⟩ := h\n")
+                o.append("    show " + dec_chain(c.fields, [field_enc(f, "x%d" % i)
+                                                         for i, f in enumerate(c.fields)], k)
+                         + " = _\n    simp only ["
+                         + ", ".join(field_lemma(f, "x%d" % i, "h%d" % i)
+                                     for i, f in enumerate(c.fields))
+                         + ", Option.bind_some]\n")
         o.append("end\n\n")
         def node_inversion(ty, q, name, cid, k, fields, unfold=""):
-            # From `dec_enc`: the decoder, unfolded once and reduced on the
-            # constructor, reads the fields back. No case split over the
-            # datatype: linear in its constructors.
+            # From `dec_enc`: the decoder, reduced on the constructor, reads
+            # the fields back. No case split over the datatype: linear in
+            # its constructors.
             n = len(fields)
             vs = "".join(" x%d" % i for i in range(n))
             encs = ", ".join(field_enc(f, "x%d" % i) for i, f in enumerate(fields))
@@ -2750,14 +2757,14 @@ def embedding(table, calc_lean=None):
                 shape = "_ | ⟨" + ("t%d" % i if i < n else "_") + ", " + shape + "⟩"
             o.append(" := by\n  have hd := dec_enc_" + ty + " x he\n  rw [h] at hd\n"
                      "  rcases ts with " + shape + "\n")
-            bad = "  · unfold dec_" + ty + " at hd\n    cases hd\n"
+            bad = "  · change none = _ at hd\n    cases hd\n"
             o.append(bad * n)
-            o.append("  · unfold dec_" + ty + " at hd\n")
+            o.append("  · change " + dec_chain(fields, ["t%d" % i for i in range(n)], k)
+                     + " = _ at hd\n")
             if not fields:
                 o.append("    cases hd\n    exact ⟨rfl, rfl⟩\n")
             else:
-                o.append("    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, "
-                         "Option.some.injEq] at hd\n    obtain ⟨"
+                o.append("    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd\n    obtain ⟨"
                          + "".join("x%d, -, " % i for i in range(n))
                          + "rfl⟩ := hd\n    simp only [enc_" + ty + unfold
                          + ", Tree.node.injEq, true_and] at h\n    exact ⟨"
@@ -2807,8 +2814,13 @@ def embedding(table, calc_lean=None):
                          + "\n")
         # The constructor of a node that `enc` makes is a data or a variable
         # constructor, never an object literal's or the stuck term's: one
-        # split over the datatype, each case a step (linear).
+        # split over the datatype, each case a step (linear). Only Term's
+        # is used (by Store/Rep.lean and the testers), so only Term's is
+        # written: the others cost seconds each (CRule's, a 626-case split,
+        # about 14) for nothing.
         for ty in scc:
+            if ty != "Term":
+                continue
             q = qualified(ty)
             o.append("theorem enc_" + ty + "_node {x : " + q + "} {c : schema.Constructor} "
                      "{ts : List Tree}\n    (h : enc_" + ty + " x = Tree.node c ts) :\n"

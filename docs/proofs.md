@@ -673,6 +673,15 @@ the default 200,000 heartbeats, so `proofs-cpc/lakefile.toml` passes
 unfold `__eo_typeof` (below), nor will they `__eo_cmd_step_proven`, which
 is not recursive: its definition unfolds without a lemma.
 
+The embedding's decoders are the same case: making `dec_Term`'s equation
+lemma (a match on several hundred node shapes) took about 104 s locally,
+and `dec_SmtTerm`'s 35 s, over half of `CpcEmbed`'s build. The generated
+`dec_enc_<T>` and `inv_<T>_<c>` lemmas therefore never `unfold` a
+decoder: on one constructor's tree the decoder reduces by definition, so
+each step is a `show` or `change` to that alternative's `Option.bind`
+chain (or `rfl`, or `cases op <;> rfl` for the user operators), which
+Lean checks by definitional unfolding.
+
 ### Large functions: `logos_eq_large`
 
 `$eo_typeof`'s `rust_eq` (logos's function is the first of 208 cases that

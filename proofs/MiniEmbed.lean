@@ -241,128 +241,104 @@ end
 mutual
 theorem dec_enc_Datatype : (x : Eo.Datatype) → emb_Datatype x → dec_Datatype (enc_Datatype x) = some x
   | Eo.Datatype.null, h => by
-    simp only [enc_Datatype]
-    unfold dec_Datatype
     rfl
   | Eo.Datatype.sum x0 x1, h => by
     simp only [emb_Datatype] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Datatype]
-    unfold dec_Datatype
-    simp only [Option.bind_eq_bind, dec_enc_DatatypeCons x0 h0, dec_enc_Datatype x1 h1, Option.bind_some]
+    show (Option.bind (dec_DatatypeCons (enc_DatatypeCons x0)) fun y0 => Option.bind (dec_Datatype (enc_Datatype x1)) fun y1 => some (Eo.Datatype.sum y0 y1)) = _
+    simp only [dec_enc_DatatypeCons x0 h0, dec_enc_Datatype x1 h1, Option.bind_some]
 theorem dec_enc_DatatypeCons : (x : Eo.DatatypeCons) → emb_DatatypeCons x → dec_DatatypeCons (enc_DatatypeCons x) = some x
   | Eo.DatatypeCons.unit, h => by
-    simp only [enc_DatatypeCons]
-    unfold dec_DatatypeCons
     rfl
   | Eo.DatatypeCons.cons x0 x1, h => by
     simp only [emb_DatatypeCons] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_DatatypeCons]
-    unfold dec_DatatypeCons
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_DatatypeCons x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_DatatypeCons (enc_DatatypeCons x1)) fun y1 => some (Eo.DatatypeCons.cons y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_DatatypeCons x1 h1, Option.bind_some]
 theorem dec_enc_DatatypeDecl : (x : Eo.DatatypeDecl) → emb_DatatypeDecl x → dec_DatatypeDecl (enc_DatatypeDecl x) = some x
   | Eo.DatatypeDecl.nil, h => by
-    simp only [enc_DatatypeDecl]
-    unfold dec_DatatypeDecl
     rfl
   | Eo.DatatypeDecl.cons x0 x1 x2, h => by
     simp only [emb_DatatypeDecl] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_DatatypeDecl]
-    unfold dec_DatatypeDecl
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_Datatype x1 h1, dec_enc_DatatypeDecl x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_Datatype (enc_Datatype x1)) fun y1 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x2)) fun y2 => some (Eo.DatatypeDecl.cons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_Datatype x1 h1, dec_enc_DatatypeDecl x2 h2, Option.bind_some]
 theorem dec_enc_Term : (x : Eo.Term) → emb_Term x → dec_Term (enc_Term x) = some x
   | Eo.Term.UOp x0, h => by
-    cases x0 <;> (simp only [enc_Term, uop]; unfold dec_Term; rfl)
+    cases x0 <;> rfl
   | Eo.Term.__eo_List, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.__eo_List_nil, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.__eo_List_cons, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Bool, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Boolean x0, h => by
-    simp [enc_Term, dec_Term]
+    rfl
   | Eo.Term.Numeral x0, h => by
-    simp [enc_Term, dec_Term, num.Integer.toInt_ofInt]
+    show some (Eo.Term.Numeral (num.Integer.ofInt x0).toInt) = _
+    simp only [num.Integer.toInt_ofInt]
   | Eo.Term.Rational x0, h => by
-    simp [enc_Term, dec_Term, num.Rational.toRat_ofRat]
+    show some (Eo.Term.Rational (num.Rational.ofRat x0).toRat) = _
+    simp only [num.Rational.toRat_ofRat]
   | Eo.Term.String x0, h => by
-    simp [enc_Term, dec_Term, Tree.strTo_strOf x0 h]
+    show some (Eo.Term.String (Tree.strTo (Tree.strOf x0))) = _
+    simp only [Tree.strTo_strOf x0 h]
   | Eo.Term.Binary x0 x1, h => by
-    simp [enc_Term, dec_Term, Tree.bvW_bvOf x0 x1 h, Tree.bvV_bvOf x0 x1 h]
+    show some (Eo.Term.Binary (Tree.bvW (Tree.bvOf x0 x1)) (Tree.bvV (Tree.bvOf x0 x1))) = _
+    simp only [Tree.bvW_bvOf x0 x1 h, Tree.bvV_bvOf x0 x1 h]
   | Eo.Term.Type, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Stuck, h => by
-    simp [enc_Term, dec_Term]
+    rfl
   | Eo.Term.Apply x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp [enc_Term, dec_Term, dec_enc_Term x0 h0, dec_enc_Term x1 h1]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.Apply y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
   | Eo.Term.FunType, h => by
-    simp only [enc_Term]
-    unfold dec_Term
     rfl
   | Eo.Term.Var x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.Var y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
   | Eo.Term.DatatypeType x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x1)) fun y1 => some (Eo.Term.DatatypeType y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Option.bind_some]
   | Eo.Term.DatatypeTypeRef x0, h => by
     simp only [emb_Term] at h
     have h0 := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => some (Eo.Term.DatatypeTypeRef y0)) = _
+    simp only [Tree.dec_encStr x0 h0, Option.bind_some]
   | Eo.Term.DtcAppType x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.DtcAppType y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_Term x1 h1, Option.bind_some]
   | Eo.Term.DtCons x0 x1 x2, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => some (Eo.Term.DtCons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
   | Eo.Term.DtSel x0 x1 x2 x3, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1, h2, h3⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_DatatypeDecl (enc_DatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => Option.bind (Tree.decNat (Tree.encNat x3)) fun y3 => some (Eo.Term.DtSel y0 y1 y2 y3)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_DatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
   | Eo.Term.USort x0, h => by
     simp only [emb_Term] at h
     have h0 := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => some (Eo.Term.USort y0)) = _
+    simp only [Tree.dec_encNat x0 h0, Option.bind_some]
   | Eo.Term.UConst x0 x1, h => by
     simp only [emb_Term] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_Term]
-    unfold dec_Term
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, dec_enc_Term x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => Option.bind (dec_Term (enc_Term x1)) fun y1 => some (Eo.Term.UConst y0 y1)) = _
+    simp only [Tree.dec_encNat x0 h0, dec_enc_Term x1 h1, Option.bind_some]
 end
 
 theorem inv_Datatype_null {x : Eo.Datatype} {ts : List Tree}
@@ -371,10 +347,10 @@ theorem inv_Datatype_null {x : Eo.Datatype} {ts : List Tree}
   have hd := dec_enc_Datatype x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Datatype at hd
+  · change (some (Eo.Datatype.null)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Datatype_sum {x : Eo.Datatype} {ts : List Tree}
@@ -383,16 +359,16 @@ theorem inv_Datatype_sum {x : Eo.Datatype} {ts : List Tree}
   have hd := dec_enc_Datatype x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Datatype at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_DatatypeCons t0) fun y0 => Option.bind (dec_Datatype t1) fun y1 => some (Eo.Datatype.sum y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Datatype, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Datatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeCons_unit {x : Eo.DatatypeCons} {ts : List Tree}
@@ -401,10 +377,10 @@ theorem inv_DatatypeCons_unit {x : Eo.DatatypeCons} {ts : List Tree}
   have hd := dec_enc_DatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_DatatypeCons at hd
+  · change (some (Eo.DatatypeCons.unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeCons_cons {x : Eo.DatatypeCons} {ts : List Tree}
@@ -413,16 +389,16 @@ theorem inv_DatatypeCons_cons {x : Eo.DatatypeCons} {ts : List Tree}
   have hd := dec_enc_DatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeCons at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_DatatypeCons t1) fun y1 => some (Eo.DatatypeCons.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_DatatypeCons, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_DatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeDecl_nil {x : Eo.DatatypeDecl} {ts : List Tree}
@@ -431,10 +407,10 @@ theorem inv_DatatypeDecl_nil {x : Eo.DatatypeDecl} {ts : List Tree}
   have hd := dec_enc_DatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_DatatypeDecl at hd
+  · change (some (Eo.DatatypeDecl.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_DatatypeDecl_cons {x : Eo.DatatypeDecl} {ts : List Tree}
@@ -443,18 +419,18 @@ theorem inv_DatatypeDecl_cons {x : Eo.DatatypeDecl} {ts : List Tree}
   have hd := dec_enc_DatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_DatatypeDecl at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_Datatype t1) fun y1 => Option.bind (dec_DatatypeDecl t2) fun y2 => some (Eo.DatatypeDecl.cons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_DatatypeDecl, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_DatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term___eo_List {x : Eo.Term} {ts : List Tree}
@@ -463,10 +439,10 @@ theorem inv_Term___eo_List {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.__eo_List)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term___eo_List_nil {x : Eo.Term} {ts : List Tree}
@@ -475,10 +451,10 @@ theorem inv_Term___eo_List_nil {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.__eo_List_nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term___eo_List_cons {x : Eo.Term} {ts : List Tree}
@@ -487,10 +463,10 @@ theorem inv_Term___eo_List_cons {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.__eo_List_cons)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Bool {x : Eo.Term} {ts : List Tree}
@@ -499,10 +475,10 @@ theorem inv_Term_Bool {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.Bool)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Type {x : Eo.Term} {ts : List Tree}
@@ -511,10 +487,10 @@ theorem inv_Term_Type {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.Type)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Stuck {x : Eo.Term} (h : enc_Term x = Tree.stuck) : x = Eo.Term.Stuck := by
@@ -530,10 +506,10 @@ theorem inv_Term_FunType {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_Term at hd
+  · change (some (Eo.Term.FunType)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_Var {x : Eo.Term} {ts : List Tree}
@@ -542,16 +518,16 @@ theorem inv_Term_Var {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.Var y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DatatypeType {x : Eo.Term} {ts : List Tree}
@@ -560,16 +536,16 @@ theorem inv_Term_DatatypeType {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_DatatypeDecl t1) fun y1 => some (Eo.Term.DatatypeType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DatatypeTypeRef {x : Eo.Term} {ts : List Tree}
@@ -578,14 +554,14 @@ theorem inv_Term_DatatypeTypeRef {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => some (Eo.Term.DatatypeTypeRef y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DtcAppType {x : Eo.Term} {ts : List Tree}
@@ -594,16 +570,16 @@ theorem inv_Term_DtcAppType {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.DtcAppType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DtCons {x : Eo.Term} {ts : List Tree}
@@ -612,18 +588,18 @@ theorem inv_Term_DtCons {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_DatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => some (Eo.Term.DtCons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_DtSel {x : Eo.Term} {ts : List Tree}
@@ -632,20 +608,20 @@ theorem inv_Term_DtSel {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨_, _⟩⟩⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_DatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => Option.bind (Tree.decNat t3) fun y3 => some (Eo.Term.DtSel y0 y1 y2 y3)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, x3, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_USort {x : Eo.Term} {ts : List Tree}
@@ -654,14 +630,14 @@ theorem inv_Term_USort {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => some (Eo.Term.USort y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_UConst {x : Eo.Term} {ts : List Tree}
@@ -670,16 +646,16 @@ theorem inv_Term_UConst {x : Eo.Term} {ts : List Tree}
   have hd := dec_enc_Term x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Term at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => Option.bind (dec_Term t1) fun y1 => some (Eo.Term.UConst y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_Term, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_Term at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Term_lit {x : Eo.Term} {l : lit.Lit} (h : enc_Term x = Tree.lit l) :
@@ -689,45 +665,6 @@ theorem inv_Term_lit {x : Eo.Term} {l : lit.Lit} (h : enc_Term x = Tree.lit l) :
       (∃ x0, x = Eo.Term.String x0 ∧ l = lit.Lit.Str (Tree.strOf x0)) ∨
       (∃ x0 x1, x = Eo.Term.Binary x0 x1 ∧ l = lit.Lit.Binary (Tree.bvOf x0 x1)) := by
   cases x <;> simp_all [enc_Term]
-
-theorem enc_Datatype_node {x : Eo.Datatype} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_Datatype x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «null» =>
-    simp only [enc_Datatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sum» =>
-    simp only [enc_Datatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_DatatypeCons_node {x : Eo.DatatypeCons} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_DatatypeCons x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «unit» =>
-    simp only [enc_DatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_DatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_DatatypeDecl_node {x : Eo.DatatypeDecl} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_DatatypeDecl x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_DatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_DatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 theorem enc_Term_node {x : Eo.Term} {c : schema.Constructor} {ts : List Tree}
     (h : enc_Term x = Tree.node c ts) :
@@ -857,15 +794,12 @@ end
 mutual
 theorem dec_enc_CArgList : (x : Eo.CArgList) → emb_CArgList x → dec_CArgList (enc_CArgList x) = some x
   | Eo.CArgList.nil, h => by
-    simp only [enc_CArgList]
-    unfold dec_CArgList
     rfl
   | Eo.CArgList.cons x0 x1, h => by
     simp only [emb_CArgList] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CArgList]
-    unfold dec_CArgList
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, dec_enc_CArgList x1 h1, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => Option.bind (dec_CArgList (enc_CArgList x1)) fun y1 => some (Eo.CArgList.cons y0 y1)) = _
+    simp only [dec_enc_Term x0 h0, dec_enc_CArgList x1 h1, Option.bind_some]
 end
 
 theorem inv_CArgList_nil {x : Eo.CArgList} {ts : List Tree}
@@ -874,10 +808,10 @@ theorem inv_CArgList_nil {x : Eo.CArgList} {ts : List Tree}
   have hd := dec_enc_CArgList x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CArgList at hd
+  · change (some (Eo.CArgList.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CArgList_cons {x : Eo.CArgList} {ts : List Tree}
@@ -886,30 +820,17 @@ theorem inv_CArgList_cons {x : Eo.CArgList} {ts : List Tree}
   have hd := dec_enc_CArgList x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CArgList at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => Option.bind (dec_CArgList t1) fun y1 => some (Eo.CArgList.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CArgList, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CArgList at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CArgList_node {x : Eo.CArgList} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CArgList x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CArgList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CArgList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CArgList := ⟨enc_CArgList, dec_CArgList, emb_CArgList, dec_enc_CArgList⟩
 
@@ -944,15 +865,12 @@ end
 mutual
 theorem dec_enc_CIndexList : (x : Eo.CIndexList) → emb_CIndexList x → dec_CIndexList (enc_CIndexList x) = some x
   | Eo.CIndexList.nil, h => by
-    simp only [enc_CIndexList]
-    unfold dec_CIndexList
     rfl
   | Eo.CIndexList.cons x0 x1, h => by
     simp only [emb_CIndexList] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CIndexList]
-    unfold dec_CIndexList
-    simp only [Option.bind_eq_bind, Tree.dec_encInt x0 h0, dec_enc_CIndexList x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decInt (Tree.encInt x0)) fun y0 => Option.bind (dec_CIndexList (enc_CIndexList x1)) fun y1 => some (Eo.CIndexList.cons y0 y1)) = _
+    simp only [Tree.dec_encInt x0 h0, dec_enc_CIndexList x1 h1, Option.bind_some]
 end
 
 theorem inv_CIndexList_nil {x : Eo.CIndexList} {ts : List Tree}
@@ -961,10 +879,10 @@ theorem inv_CIndexList_nil {x : Eo.CIndexList} {ts : List Tree}
   have hd := dec_enc_CIndexList x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CIndexList at hd
+  · change (some (Eo.CIndexList.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CIndexList_cons {x : Eo.CIndexList} {ts : List Tree}
@@ -973,30 +891,17 @@ theorem inv_CIndexList_cons {x : Eo.CIndexList} {ts : List Tree}
   have hd := dec_enc_CIndexList x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CIndexList at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decInt t0) fun y0 => Option.bind (dec_CIndexList t1) fun y1 => some (Eo.CIndexList.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CIndexList, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CIndexList at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CIndexList_node {x : Eo.CIndexList} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CIndexList x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CIndexList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CIndexList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CIndexList := ⟨enc_CIndexList, dec_CIndexList, emb_CIndexList, dec_enc_CIndexList⟩
 
@@ -1037,24 +942,14 @@ end
 mutual
 theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule x) = some x
   | Eo.CRule.scope, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.contra, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.refl, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.symm, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
   | Eo.CRule.trans, h => by
-    simp only [enc_CRule]
-    unfold dec_CRule
     rfl
 end
 
@@ -1064,10 +959,10 @@ theorem inv_CRule_scope {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.scope)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_contra {x : Eo.CRule} {ts : List Tree}
@@ -1076,10 +971,10 @@ theorem inv_CRule_contra {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.contra)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_refl {x : Eo.CRule} {ts : List Tree}
@@ -1088,10 +983,10 @@ theorem inv_CRule_refl {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.refl)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_symm {x : Eo.CRule} {ts : List Tree}
@@ -1100,10 +995,10 @@ theorem inv_CRule_symm {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.symm)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CRule_trans {x : Eo.CRule} {ts : List Tree}
@@ -1112,36 +1007,11 @@ theorem inv_CRule_trans {x : Eo.CRule} {ts : List Tree}
   have hd := dec_enc_CRule x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CRule at hd
+  · change (some (Eo.CRule.trans)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CRule at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CRule_node {x : Eo.CRule} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CRule x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «scope» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «contra» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «refl» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «symm» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «trans» =>
-    simp only [enc_CRule, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CRule := ⟨enc_CRule, dec_CRule, emb_CRule, dec_enc_CRule⟩
 
@@ -1193,27 +1063,23 @@ theorem dec_enc_CCmd : (x : Eo.CCmd) → emb_CCmd x → dec_CCmd (enc_CCmd x) = 
   | Eo.CCmd.assume_push x0, h => by
     simp only [emb_CCmd] at h
     have h0 := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CCmd.assume_push y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CCmd.check_proven x0, h => by
     simp only [emb_CCmd] at h
     have h0 := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CCmd.check_proven y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CCmd.step x0 x1 x2, h => by
     simp only [emb_CCmd] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
+    show (Option.bind (dec_CRule (enc_CRule x0)) fun y0 => Option.bind (dec_CArgList (enc_CArgList x1)) fun y1 => Option.bind (dec_CIndexList (enc_CIndexList x2)) fun y2 => some (Eo.CCmd.step y0 y1 y2)) = _
+    simp only [dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
   | Eo.CCmd.step_pop x0 x1 x2, h => by
     simp only [emb_CCmd] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_CCmd]
-    unfold dec_CCmd
-    simp only [Option.bind_eq_bind, dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
+    show (Option.bind (dec_CRule (enc_CRule x0)) fun y0 => Option.bind (dec_CArgList (enc_CArgList x1)) fun y1 => Option.bind (dec_CIndexList (enc_CIndexList x2)) fun y2 => some (Eo.CCmd.step_pop y0 y1 y2)) = _
+    simp only [dec_enc_CRule x0 h0, dec_enc_CArgList x1 h1, dec_enc_CIndexList x2 h2, Option.bind_some]
 end
 
 theorem inv_CCmd_assume_push {x : Eo.CCmd} {ts : List Tree}
@@ -1222,14 +1088,14 @@ theorem inv_CCmd_assume_push {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CCmd.assume_push y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmd_check_proven {x : Eo.CCmd} {ts : List Tree}
@@ -1238,14 +1104,14 @@ theorem inv_CCmd_check_proven {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CCmd.check_proven y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmd_step {x : Eo.CCmd} {ts : List Tree}
@@ -1254,18 +1120,18 @@ theorem inv_CCmd_step {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CRule t0) fun y0 => Option.bind (dec_CArgList t1) fun y1 => Option.bind (dec_CIndexList t2) fun y2 => some (Eo.CCmd.step y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmd_step_pop {x : Eo.CCmd} {ts : List Tree}
@@ -1274,40 +1140,19 @@ theorem inv_CCmd_step_pop {x : Eo.CCmd} {ts : List Tree}
   have hd := dec_enc_CCmd x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmd at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CRule t0) fun y0 => Option.bind (dec_CArgList t1) fun y1 => Option.bind (dec_CIndexList t2) fun y2 => some (Eo.CCmd.step_pop y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_CCmd, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_CCmd at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CCmd_node {x : Eo.CCmd} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CCmd x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «assume_push» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «check_proven» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «step» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «step_pop» =>
-    simp only [enc_CCmd, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CCmd := ⟨enc_CCmd, dec_CCmd, emb_CCmd, dec_enc_CCmd⟩
 
@@ -1342,15 +1187,12 @@ end
 mutual
 theorem dec_enc_CCmdList : (x : Eo.CCmdList) → emb_CCmdList x → dec_CCmdList (enc_CCmdList x) = some x
   | Eo.CCmdList.nil, h => by
-    simp only [enc_CCmdList]
-    unfold dec_CCmdList
     rfl
   | Eo.CCmdList.cons x0 x1, h => by
     simp only [emb_CCmdList] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CCmdList]
-    unfold dec_CCmdList
-    simp only [Option.bind_eq_bind, dec_enc_CCmd x0 h0, dec_enc_CCmdList x1 h1, Option.bind_some]
+    show (Option.bind (dec_CCmd (enc_CCmd x0)) fun y0 => Option.bind (dec_CCmdList (enc_CCmdList x1)) fun y1 => some (Eo.CCmdList.cons y0 y1)) = _
+    simp only [dec_enc_CCmd x0 h0, dec_enc_CCmdList x1 h1, Option.bind_some]
 end
 
 theorem inv_CCmdList_nil {x : Eo.CCmdList} {ts : List Tree}
@@ -1359,10 +1201,10 @@ theorem inv_CCmdList_nil {x : Eo.CCmdList} {ts : List Tree}
   have hd := dec_enc_CCmdList x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CCmdList at hd
+  · change (some (Eo.CCmdList.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CCmdList_cons {x : Eo.CCmdList} {ts : List Tree}
@@ -1371,30 +1213,17 @@ theorem inv_CCmdList_cons {x : Eo.CCmdList} {ts : List Tree}
   have hd := dec_enc_CCmdList x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CCmdList at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CCmd t0) fun y0 => Option.bind (dec_CCmdList t1) fun y1 => some (Eo.CCmdList.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CCmdList, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CCmdList at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CCmdList_node {x : Eo.CCmdList} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CCmdList x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CCmdList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CCmdList, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CCmdList := ⟨enc_CCmdList, dec_CCmdList, emb_CCmdList, dec_enc_CCmdList⟩
 
@@ -1437,21 +1266,18 @@ theorem dec_enc_CStateObj : (x : Eo.CStateObj) → emb_CStateObj x → dec_CStat
   | Eo.CStateObj.assume x0, h => by
     simp only [emb_CStateObj] at h
     have h0 := h
-    simp only [enc_CStateObj]
-    unfold dec_CStateObj
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CStateObj.assume y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CStateObj.assume_push x0, h => by
     simp only [emb_CStateObj] at h
     have h0 := h
-    simp only [enc_CStateObj]
-    unfold dec_CStateObj
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CStateObj.assume_push y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.CStateObj.proven x0, h => by
     simp only [emb_CStateObj] at h
     have h0 := h
-    simp only [enc_CStateObj]
-    unfold dec_CStateObj
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.CStateObj.proven y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
 end
 
 theorem inv_CStateObj_assume {x : Eo.CStateObj} {ts : List Tree}
@@ -1460,14 +1286,14 @@ theorem inv_CStateObj_assume {x : Eo.CStateObj} {ts : List Tree}
   have hd := dec_enc_CStateObj x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CStateObj at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CStateObj.assume y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CStateObj, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CStateObj_assume_push {x : Eo.CStateObj} {ts : List Tree}
@@ -1476,14 +1302,14 @@ theorem inv_CStateObj_assume_push {x : Eo.CStateObj} {ts : List Tree}
   have hd := dec_enc_CStateObj x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CStateObj at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CStateObj.assume_push y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CStateObj, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CStateObj_proven {x : Eo.CStateObj} {ts : List Tree}
@@ -1492,32 +1318,15 @@ theorem inv_CStateObj_proven {x : Eo.CStateObj} {ts : List Tree}
   have hd := dec_enc_CStateObj x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CStateObj at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.CStateObj.proven y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_CStateObj, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_CStateObj at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CStateObj_node {x : Eo.CStateObj} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CStateObj x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «assume» =>
-    simp only [enc_CStateObj, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «assume_push» =>
-    simp only [enc_CStateObj, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «proven» =>
-    simp only [enc_CStateObj, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CStateObj := ⟨enc_CStateObj, dec_CStateObj, emb_CStateObj, dec_enc_CStateObj⟩
 
@@ -1555,19 +1364,14 @@ end
 mutual
 theorem dec_enc_CState : (x : Eo.CState) → emb_CState x → dec_CState (enc_CState x) = some x
   | Eo.CState.nil, h => by
-    simp only [enc_CState]
-    unfold dec_CState
     rfl
   | Eo.CState.Stuck, h => by
-    simp only [enc_CState]
-    unfold dec_CState
     rfl
   | Eo.CState.cons x0 x1, h => by
     simp only [emb_CState] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_CState]
-    unfold dec_CState
-    simp only [Option.bind_eq_bind, dec_enc_CStateObj x0 h0, dec_enc_CState x1 h1, Option.bind_some]
+    show (Option.bind (dec_CStateObj (enc_CStateObj x0)) fun y0 => Option.bind (dec_CState (enc_CState x1)) fun y1 => some (Eo.CState.cons y0 y1)) = _
+    simp only [dec_enc_CStateObj x0 h0, dec_enc_CState x1 h1, Option.bind_some]
 end
 
 theorem inv_CState_nil {x : Eo.CState} {ts : List Tree}
@@ -1576,10 +1380,10 @@ theorem inv_CState_nil {x : Eo.CState} {ts : List Tree}
   have hd := dec_enc_CState x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CState at hd
+  · change (some (Eo.CState.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CState_Stuck {x : Eo.CState} {ts : List Tree}
@@ -1588,10 +1392,10 @@ theorem inv_CState_Stuck {x : Eo.CState} {ts : List Tree}
   have hd := dec_enc_CState x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_CState at hd
+  · change (some (Eo.CState.Stuck)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_CState_cons {x : Eo.CState} {ts : List Tree}
@@ -1600,34 +1404,17 @@ theorem inv_CState_cons {x : Eo.CState} {ts : List Tree}
   have hd := dec_enc_CState x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_CState at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_CStateObj t0) fun y0 => Option.bind (dec_CState t1) fun y1 => some (Eo.CState.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_CState, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_CState at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_CState_node {x : Eo.CState} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_CState x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_CState, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Stuck» =>
-    simp only [enc_CState, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_CState, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Eo.CState := ⟨enc_CState, dec_CState, emb_CState, dec_enc_CState⟩
 
@@ -1663,11 +1450,10 @@ theorem dec_enc_Proof : (x : Eo.Proof) → emb_Proof x → dec_Proof (enc_Proof 
   | Eo.Proof.pf x0, h => by
     simp only [emb_Proof] at h
     have h0 := h
-    simp only [enc_Proof]
-    unfold dec_Proof
-    simp only [Option.bind_eq_bind, dec_enc_Term x0 h0, Option.bind_some]
+    show (Option.bind (dec_Term (enc_Term x0)) fun y0 => some (Eo.Proof.pf y0)) = _
+    simp only [dec_enc_Term x0 h0, Option.bind_some]
   | Eo.Proof.Stuck, h => by
-    simp [enc_Proof, dec_Proof]
+    rfl
 end
 
 theorem inv_Proof_pf {x : Eo.Proof} {ts : List Tree}
@@ -1676,29 +1462,18 @@ theorem inv_Proof_pf {x : Eo.Proof} {ts : List Tree}
   have hd := dec_enc_Proof x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_Proof at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_Proof at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_Term t0) fun y0 => some (Eo.Proof.pf y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_Proof, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_Proof at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_Proof_Stuck {x : Eo.Proof} (h : enc_Proof x = Tree.stuck) : x = Eo.Proof.Stuck := by
   cases x <;> simp_all [enc_Proof]
-
-theorem enc_Proof_node {x : Eo.Proof} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_Proof x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «pf» =>
-    simp only [enc_Proof, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Stuck» =>
-    simp [enc_Proof] at h
 
 instance : Embedded Eo.Proof := ⟨enc_Proof, dec_Proof, emb_Proof, dec_enc_Proof⟩
 
@@ -1840,116 +1615,86 @@ end
 mutual
 theorem dec_enc_SmtDatatype : (x : Smtm.SmtDatatype) → emb_SmtDatatype x → dec_SmtDatatype (enc_SmtDatatype x) = some x
   | Smtm.SmtDatatype.null, h => by
-    simp only [enc_SmtDatatype]
-    unfold dec_SmtDatatype
     rfl
   | Smtm.SmtDatatype.sum x0 x1, h => by
     simp only [emb_SmtDatatype] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtDatatype]
-    unfold dec_SmtDatatype
-    simp only [Option.bind_eq_bind, dec_enc_SmtDatatypeCons x0 h0, dec_enc_SmtDatatype x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtDatatypeCons (enc_SmtDatatypeCons x0)) fun y0 => Option.bind (dec_SmtDatatype (enc_SmtDatatype x1)) fun y1 => some (Smtm.SmtDatatype.sum y0 y1)) = _
+    simp only [dec_enc_SmtDatatypeCons x0 h0, dec_enc_SmtDatatype x1 h1, Option.bind_some]
 theorem dec_enc_SmtDatatypeCons : (x : Smtm.SmtDatatypeCons) → emb_SmtDatatypeCons x → dec_SmtDatatypeCons (enc_SmtDatatypeCons x) = some x
   | Smtm.SmtDatatypeCons.unit, h => by
-    simp only [enc_SmtDatatypeCons]
-    unfold dec_SmtDatatypeCons
     rfl
   | Smtm.SmtDatatypeCons.cons x0 x1, h => by
     simp only [emb_SmtDatatypeCons] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtDatatypeCons]
-    unfold dec_SmtDatatypeCons
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtDatatypeCons x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtDatatypeCons (enc_SmtDatatypeCons x1)) fun y1 => some (Smtm.SmtDatatypeCons.cons y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtDatatypeCons x1 h1, Option.bind_some]
 theorem dec_enc_SmtDatatypeDecl : (x : Smtm.SmtDatatypeDecl) → emb_SmtDatatypeDecl x → dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x) = some x
   | Smtm.SmtDatatypeDecl.nil, h => by
-    simp only [enc_SmtDatatypeDecl]
-    unfold dec_SmtDatatypeDecl
     rfl
   | Smtm.SmtDatatypeDecl.cons x0 x1 x2, h => by
     simp only [emb_SmtDatatypeDecl] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtDatatypeDecl]
-    unfold dec_SmtDatatypeDecl
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatype x1 h1, dec_enc_SmtDatatypeDecl x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatype (enc_SmtDatatype x1)) fun y1 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x2)) fun y2 => some (Smtm.SmtDatatypeDecl.cons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatype x1 h1, dec_enc_SmtDatatypeDecl x2 h2, Option.bind_some]
 theorem dec_enc_SmtType : (x : Smtm.SmtType) → emb_SmtType x → dec_SmtType (enc_SmtType x) = some x
   | Smtm.SmtType.None, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Bool, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Int, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Real, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.RegLan, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.BitVec x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => some (Smtm.SmtType.BitVec y0)) = _
+    simp only [Tree.dec_encNat x0 h0, Option.bind_some]
   | Smtm.SmtType.Map x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtType.Map y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtType.Set x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => some (Smtm.SmtType.Set y0)) = _
+    simp only [dec_enc_SmtType x0 h0, Option.bind_some]
   | Smtm.SmtType.Seq x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => some (Smtm.SmtType.Seq y0)) = _
+    simp only [dec_enc_SmtType x0 h0, Option.bind_some]
   | Smtm.SmtType.Char, h => by
-    simp only [enc_SmtType]
-    unfold dec_SmtType
     rfl
   | Smtm.SmtType.Datatype x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => some (Smtm.SmtType.Datatype y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Option.bind_some]
   | Smtm.SmtType.TypeRef x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => some (Smtm.SmtType.TypeRef y0)) = _
+    simp only [Tree.dec_encStr x0 h0, Option.bind_some]
   | Smtm.SmtType.USort x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, Tree.dec_encNat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => some (Smtm.SmtType.USort y0)) = _
+    simp only [Tree.dec_encNat x0 h0, Option.bind_some]
   | Smtm.SmtType.FunType x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtType.FunType y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtType.DtcAppType x0 x1, h => by
     simp only [emb_SmtType] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtType]
-    unfold dec_SmtType
-    simp only [Option.bind_eq_bind, dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtType.DtcAppType y0 y1)) = _
+    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
 end
 
 theorem inv_SmtDatatype_null {x : Smtm.SmtDatatype} {ts : List Tree}
@@ -1958,10 +1703,10 @@ theorem inv_SmtDatatype_null {x : Smtm.SmtDatatype} {ts : List Tree}
   have hd := dec_enc_SmtDatatype x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtDatatype at hd
+  · change (some (Smtm.SmtDatatype.null)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatype_sum {x : Smtm.SmtDatatype} {ts : List Tree}
@@ -1970,16 +1715,16 @@ theorem inv_SmtDatatype_sum {x : Smtm.SmtDatatype} {ts : List Tree}
   have hd := dec_enc_SmtDatatype x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatype at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtDatatypeCons t0) fun y0 => Option.bind (dec_SmtDatatype t1) fun y1 => some (Smtm.SmtDatatype.sum y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtDatatype, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtDatatype at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeCons_unit {x : Smtm.SmtDatatypeCons} {ts : List Tree}
@@ -1988,10 +1733,10 @@ theorem inv_SmtDatatypeCons_unit {x : Smtm.SmtDatatypeCons} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change (some (Smtm.SmtDatatypeCons.unit)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeCons_cons {x : Smtm.SmtDatatypeCons} {ts : List Tree}
@@ -2000,16 +1745,16 @@ theorem inv_SmtDatatypeCons_cons {x : Smtm.SmtDatatypeCons} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeCons x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeCons at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtDatatypeCons t1) fun y1 => some (Smtm.SmtDatatypeCons.cons y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtDatatypeCons, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtDatatypeCons at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeDecl_nil {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
@@ -2018,10 +1763,10 @@ theorem inv_SmtDatatypeDecl_nil {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change (some (Smtm.SmtDatatypeDecl.nil)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtDatatypeDecl_cons {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
@@ -2030,18 +1775,18 @@ theorem inv_SmtDatatypeDecl_cons {x : Smtm.SmtDatatypeDecl} {ts : List Tree}
   have hd := dec_enc_SmtDatatypeDecl x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtDatatypeDecl at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatype t1) fun y1 => Option.bind (dec_SmtDatatypeDecl t2) fun y2 => some (Smtm.SmtDatatypeDecl.cons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtDatatypeDecl, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtDatatypeDecl at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_None {x : Smtm.SmtType} {ts : List Tree}
@@ -2050,10 +1795,10 @@ theorem inv_SmtType_None {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.None)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Bool {x : Smtm.SmtType} {ts : List Tree}
@@ -2062,10 +1807,10 @@ theorem inv_SmtType_Bool {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Bool)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Int {x : Smtm.SmtType} {ts : List Tree}
@@ -2074,10 +1819,10 @@ theorem inv_SmtType_Int {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Int)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Real {x : Smtm.SmtType} {ts : List Tree}
@@ -2086,10 +1831,10 @@ theorem inv_SmtType_Real {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Real)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_RegLan {x : Smtm.SmtType} {ts : List Tree}
@@ -2098,10 +1843,10 @@ theorem inv_SmtType_RegLan {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.RegLan)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_BitVec {x : Smtm.SmtType} {ts : List Tree}
@@ -2110,14 +1855,14 @@ theorem inv_SmtType_BitVec {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => some (Smtm.SmtType.BitVec y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Map {x : Smtm.SmtType} {ts : List Tree}
@@ -2126,16 +1871,16 @@ theorem inv_SmtType_Map {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtType.Map y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Set {x : Smtm.SmtType} {ts : List Tree}
@@ -2144,14 +1889,14 @@ theorem inv_SmtType_Set {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => some (Smtm.SmtType.Set y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Seq {x : Smtm.SmtType} {ts : List Tree}
@@ -2160,14 +1905,14 @@ theorem inv_SmtType_Seq {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => some (Smtm.SmtType.Seq y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Char {x : Smtm.SmtType} {ts : List Tree}
@@ -2176,10 +1921,10 @@ theorem inv_SmtType_Char {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtType at hd
+  · change (some (Smtm.SmtType.Char)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_Datatype {x : Smtm.SmtType} {ts : List Tree}
@@ -2188,16 +1933,16 @@ theorem inv_SmtType_Datatype {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => some (Smtm.SmtType.Datatype y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_TypeRef {x : Smtm.SmtType} {ts : List Tree}
@@ -2206,14 +1951,14 @@ theorem inv_SmtType_TypeRef {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => some (Smtm.SmtType.TypeRef y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_USort {x : Smtm.SmtType} {ts : List Tree}
@@ -2222,14 +1967,14 @@ theorem inv_SmtType_USort {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decNat t0) fun y0 => some (Smtm.SmtType.USort y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_FunType {x : Smtm.SmtType} {ts : List Tree}
@@ -2238,16 +1983,16 @@ theorem inv_SmtType_FunType {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtType.FunType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtType_DtcAppType {x : Smtm.SmtType} {ts : List Tree}
@@ -2256,121 +2001,17 @@ theorem inv_SmtType_DtcAppType {x : Smtm.SmtType} {ts : List Tree}
   have hd := dec_enc_SmtType x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtType at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtType.DtcAppType y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtType at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_SmtDatatype_node {x : Smtm.SmtDatatype} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtDatatype x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «null» =>
-    simp only [enc_SmtDatatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «sum» =>
-    simp only [enc_SmtDatatype, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_SmtDatatypeCons_node {x : Smtm.SmtDatatypeCons} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtDatatypeCons x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «unit» =>
-    simp only [enc_SmtDatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_SmtDatatypeCons, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_SmtDatatypeDecl_node {x : Smtm.SmtDatatypeDecl} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtDatatypeDecl x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «nil» =>
-    simp only [enc_SmtDatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «cons» =>
-    simp only [enc_SmtDatatypeDecl, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-
-theorem enc_SmtType_node {x : Smtm.SmtType} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtType x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «None» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Bool» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Int» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Real» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «RegLan» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «BitVec» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Map» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Set» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Seq» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Char» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Datatype» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «TypeRef» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «USort» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «FunType» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtcAppType» =>
-    simp only [enc_SmtType, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Smtm.SmtDatatype := ⟨enc_SmtDatatype, dec_SmtDatatype, emb_SmtDatatype, dec_enc_SmtDatatype⟩
 
@@ -2516,111 +2157,92 @@ end
 mutual
 theorem dec_enc_SmtTerm : (x : Smtm.SmtTerm) → emb_SmtTerm x → dec_SmtTerm (enc_SmtTerm x) = some x
   | Smtm.SmtTerm.None, h => by
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
     rfl
   | Smtm.SmtTerm.Boolean x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encBool x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decBool (Tree.encBool x0)) fun y0 => some (Smtm.SmtTerm.Boolean y0)) = _
+    simp only [Tree.dec_encBool x0 h0, Option.bind_some]
   | Smtm.SmtTerm.Numeral x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encInt x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decInt (Tree.encInt x0)) fun y0 => some (Smtm.SmtTerm.Numeral y0)) = _
+    simp only [Tree.dec_encInt x0 h0, Option.bind_some]
   | Smtm.SmtTerm.Rational x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encRat x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decRat (Tree.encRat x0)) fun y0 => some (Smtm.SmtTerm.Rational y0)) = _
+    simp only [Tree.dec_encRat x0 h0, Option.bind_some]
   | Smtm.SmtTerm.String x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => some (Smtm.SmtTerm.String y0)) = _
+    simp only [Tree.dec_encStr x0 h0, Option.bind_some]
   | Smtm.SmtTerm.Binary x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encInt x0 h0, Tree.dec_encInt x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decInt (Tree.encInt x0)) fun y0 => Option.bind (Tree.decInt (Tree.encInt x1)) fun y1 => some (Smtm.SmtTerm.Binary y0 y1)) = _
+    simp only [Tree.dec_encInt x0 h0, Tree.dec_encInt x1 h1, Option.bind_some]
   | Smtm.SmtTerm.Apply x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.Apply y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.Var x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtTerm.Var y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtTerm.DtCons x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => some (Smtm.SmtTerm.DtCons y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
   | Smtm.SmtTerm.DtSel x0 x1 x2 x3, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2, h3⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => Option.bind (Tree.decNat (Tree.encNat x3)) fun y3 => some (Smtm.SmtTerm.DtSel y0 y1 y2 y3)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Tree.dec_encNat x3 h3, Option.bind_some]
   | Smtm.SmtTerm.DtTester x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtDatatypeDecl (enc_SmtDatatypeDecl x1)) fun y1 => Option.bind (Tree.decNat (Tree.encNat x2)) fun y2 => some (Smtm.SmtTerm.DtTester y0 y1 y2)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtDatatypeDecl x1 h1, Tree.dec_encNat x2 h2, Option.bind_some]
   | Smtm.SmtTerm.UConst x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
+    show (Option.bind (Tree.decStr (Tree.encStr x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtTerm.UConst y0 y1)) = _
+    simp only [Tree.dec_encStr x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
   | Smtm.SmtTerm.not x0, h => by
     simp only [emb_SmtTerm] at h
     have h0 := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => some (Smtm.SmtTerm.not y0)) = _
+    simp only [dec_enc_SmtTerm x0 h0, Option.bind_some]
   | Smtm.SmtTerm.and x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.and y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.or x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.or y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.imp x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.imp y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.eq x0 x1, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => some (Smtm.SmtTerm.eq y0 y1)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, Option.bind_some]
   | Smtm.SmtTerm.ite x0 x1 x2, h => by
     simp only [emb_SmtTerm] at h
     obtain ⟨h0, h1, h2⟩ := h
-    simp only [enc_SmtTerm]
-    unfold dec_SmtTerm
-    simp only [Option.bind_eq_bind, dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
+    show (Option.bind (dec_SmtTerm (enc_SmtTerm x0)) fun y0 => Option.bind (dec_SmtTerm (enc_SmtTerm x1)) fun y1 => Option.bind (dec_SmtTerm (enc_SmtTerm x2)) fun y2 => some (Smtm.SmtTerm.ite y0 y1 y2)) = _
+    simp only [dec_enc_SmtTerm x0 h0, dec_enc_SmtTerm x1 h1, dec_enc_SmtTerm x2 h2, Option.bind_some]
 end
 
 theorem inv_SmtTerm_None {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2629,10 +2251,10 @@ theorem inv_SmtTerm_None {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
-  · unfold dec_SmtTerm at hd
+  · change (some (Smtm.SmtTerm.None)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Boolean {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2641,14 +2263,14 @@ theorem inv_SmtTerm_Boolean {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decBool t0) fun y0 => some (Smtm.SmtTerm.Boolean y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Numeral {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2657,14 +2279,14 @@ theorem inv_SmtTerm_Numeral {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decInt t0) fun y0 => some (Smtm.SmtTerm.Numeral y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Rational {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2673,14 +2295,14 @@ theorem inv_SmtTerm_Rational {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decRat t0) fun y0 => some (Smtm.SmtTerm.Rational y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_String {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2689,14 +2311,14 @@ theorem inv_SmtTerm_String {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => some (Smtm.SmtTerm.String y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Binary {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2705,16 +2327,16 @@ theorem inv_SmtTerm_Binary {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decInt t0) fun y0 => Option.bind (Tree.decInt t1) fun y1 => some (Smtm.SmtTerm.Binary y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Apply {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2723,16 +2345,16 @@ theorem inv_SmtTerm_Apply {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.Apply y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_Var {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2741,16 +2363,16 @@ theorem inv_SmtTerm_Var {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtTerm.Var y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_DtCons {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2759,18 +2381,18 @@ theorem inv_SmtTerm_DtCons {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => some (Smtm.SmtTerm.DtCons y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_DtSel {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2779,20 +2401,20 @@ theorem inv_SmtTerm_DtSel {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨_, _⟩⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => Option.bind (Tree.decNat t3) fun y3 => some (Smtm.SmtTerm.DtSel y0 y1 y2 y3)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, x3, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_DtTester {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2801,18 +2423,18 @@ theorem inv_SmtTerm_DtTester {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtDatatypeDecl t1) fun y1 => Option.bind (Tree.decNat t2) fun y2 => some (Smtm.SmtTerm.DtTester y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_UConst {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2821,16 +2443,16 @@ theorem inv_SmtTerm_UConst {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (Tree.decStr t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtTerm.UConst y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_not {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2839,14 +2461,14 @@ theorem inv_SmtTerm_not {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => some (Smtm.SmtTerm.not y0)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_and {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2855,16 +2477,16 @@ theorem inv_SmtTerm_and {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.and y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_or {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2873,16 +2495,16 @@ theorem inv_SmtTerm_or {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.or y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_imp {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2891,16 +2513,16 @@ theorem inv_SmtTerm_imp {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.imp y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_eq {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2909,16 +2531,16 @@ theorem inv_SmtTerm_eq {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => some (Smtm.SmtTerm.eq y0 y1)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
 
 theorem inv_SmtTerm_ite {x : Smtm.SmtTerm} {ts : List Tree}
@@ -2927,96 +2549,19 @@ theorem inv_SmtTerm_ite {x : Smtm.SmtTerm} {ts : List Tree}
   have hd := dec_enc_SmtTerm x he
   rw [h] at hd
   rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨_, _⟩⟩⟩⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-  · unfold dec_SmtTerm at hd
-    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at hd
+  · change (Option.bind (dec_SmtTerm t0) fun y0 => Option.bind (dec_SmtTerm t1) fun y1 => Option.bind (dec_SmtTerm t2) fun y2 => some (Smtm.SmtTerm.ite y0 y1 y2)) = _ at hd
+    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, x1, -, x2, -, rfl⟩ := hd
     simp only [enc_SmtTerm, Tree.node.injEq, true_and] at h
     exact ⟨_, _, _, rfl, h.symm⟩
-  · unfold dec_SmtTerm at hd
+  · change none = _ at hd
     cases hd
-
-theorem enc_SmtTerm_node {x : Smtm.SmtTerm} {c : schema.Constructor} {ts : List Tree}
-    (h : enc_SmtTerm x = Tree.node c ts) :
-    c.embedding = Result.ok Embedding.Data ∨ c.embedding = Result.ok Embedding.Var := by
-  cases x
-  case «None» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Boolean» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Numeral» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Rational» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «String» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Binary» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Apply» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «Var» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtCons» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtSel» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «DtTester» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «UConst» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «not» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «and» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «or» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «imp» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «eq» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
-  case «ite» =>
-    simp only [enc_SmtTerm, Tree.node.injEq] at h
-    obtain ⟨rfl, -⟩ := h
-    exact Or.inl rfl
 
 instance : Embedded Smtm.SmtTerm := ⟨enc_SmtTerm, dec_SmtTerm, emb_SmtTerm, dec_enc_SmtTerm⟩
 
