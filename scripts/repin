@@ -1,0 +1,1002 @@
+#!/usr/bin/env python3
+"""Re-pins pathos to a logos revision and the Ethos that generates its
+checkers: moves every pin, regenerates both compiled checkers and their
+program proofs, translates them to Lean again, and says what changed.
+
+    scripts/repin [run] [--logos-rev REV] [--ethos-rev REV] [--logos REPO]
+                  [--ethos REPO] [--tools DIR | --no-translate] [--work DIR]
+                  [--force] [--json FILE] [--markdown FILE]
+    scripts/repin plan [--logos-rev REV] [--ethos-rev REV] [...] [--json FILE]
+    scripts/repin report [--before REV] [--json FILE] [--markdown FILE]
+    scripts/repin verdict --report FILE --ci CONCLUSION --proofs CONCLUSION
+                  [--proofs-logs DIR] [--baseline-logs DIR] [--expect SPEC]
+                  [--ci-failed JOBS] [--proofs-failed JOBS] [--markdown FILE]
+    scripts/repin comments [--before REV]
+
+    --logos-rev  the logos revision to pin (default: main of --logos)
+    --ethos-rev  the Ethos commit the checkers are generated with (default:
+                 the one logos pins at that revision, ETHOS_VERSION in its
+                 install/get-eo-compiler.sh; but if scripts/generate-cpc's
+                 is already a descendant of it, that one stays; the summary
+                 says which of the two applied)
+    --logos      the logos repository (default: LOGOS_REPO of difftest.env)
+    --ethos      the Ethos repository (default: https://github.com/cvc5/ethos)
+    --tools      where scripts/aeneas-setup installed Charon and Aeneas: the
+                 checkers whose crate changed are translated again with them
+    --no-translate  do not translate (the stamps then say the translation is
+                 stale, and the result is not complete; for a look only)
+    --work       where to clone and generate (default: target/repin)
+    --force      regenerate and translate even what says it is current
+    --json, --markdown   also write the summary there
+
+The pins it moves (scripts/proofs-build checks that they agree):
+
+    proofs/pins.env            LOGOS_PROOFS_REV
+    proofs/lakefile.toml, proofs-cpc/lakefile.toml        LogosVerification's rev
+    proofs/lake-manifest.json, proofs-cpc/lake-manifest.json   its rev and inputRev
+    scripts/generate-cpc       default_rev, mini_default_rev (Ethos),
+                               mini_logos_rev (logos)
+    generated/cpc-checker/GENERATED.md, generated/cpcmini-checker/GENERATED.md
+                               (written by scripts/generate-cpc and generate-mini)
+
+Never moved (Daniel, 2026-12-05): nothing in difftest.env, which is the
+user's to change (so not its LOGOS_REV either, nor REFERENCE_REV,
+HARNESS_COMMIT or any EOC_* pin: the summary names LOGOS_REV as a pin to
+move by hand), and not Lean, Mathlib or Aeneas (proofs/pins.env but for
+LOGOS_PROOFS_REV, the lean-toolchain files). `run` fails if any of these
+changed. If logos at the new revision builds with another Lean, Mathlib or
+Aeneas (its verification/lean-toolchain and lake-manifest.json), the re-pin
+is not mechanical and this stops, red, with that reason.
+
+The comments beside the pins (which pull requests a revision has) are
+prose, and are not rewritten. `report` (and so `run`) lists, for each pin
+that moved, the comment beside it (the block of comment lines right above
+its line, past the assignments next to it) and every other comment line of
+the files with pins that names an old revision, as file:line and text, for
+a person to fix before merging; `comments` prints only that list.
+
+`run` (the default) then
+
+1. regenerates generated/cpc-checker and generated/cpcmini-checker with the
+   Lean of proofs-cpc/ and proofs/ that comes with them (scripts/generate-cpc,
+   scripts/generate-mini, at the new revisions explicitly), unless their
+   GENERATED.md already names those revisions; the program proofs are
+   scripts/proofgen's, which they run;
+2. translates each crate whose translation stamp no longer matches
+   (scripts/proofs-build [--cpc] --translate TOOLS --write --no-build:
+   scripts/aeneas-translate and aeneas-stitch, then the stamp);
+3. reports (as `report` does) against the commit checked out (HEAD).
+
+Running it again on the result does nothing (it is idempotent); when the
+pins are already the targets and the stamps match, it says so and changes
+nothing. A step that fails stops it with the summary saying which, and the
+step's log in the work directory.
+
+`plan` resolves the revisions and says, as JSON, whether anything would
+move; it changes nothing. `report` compares the tree with --before (default
+HEAD): the pins that moved and the comments beside them, the programs of
+each checker (proofs.tsv) before and after, those added and removed, how
+logos declares each removed program at the new revision, and the programs
+without a generated proof. A removed program counts as removed upstream
+when logos no longer declares it at all, or declares it as a `define`
+(Daniel, 2026-12-05: a program logos turned into a define, as #540 did
+with $poly_mul_mon); the two are listed apart. One logos still declares as
+a program or a rule (or names at all) breaks the rule below.
+`verdict` applies the rule for a re-pin that may be merged without a
+person's work (the dry run of .github/workflows/repin-dry-run.yml):
+
+  - the re-pin itself: done, every program removed is removed upstream (or
+    a define), no program is without a generated proof that had one, or is
+    new without one;
+  - CI and Proofs green;
+  - the axiom audit of both projects (scripts/proofs-axioms, in Proofs'
+    logs): no sorry and no axiom outside proofs/axioms-allowed.txt, and the
+    assumptions the same as main's (from --baseline-logs, the logs of main's
+    last green Proofs run; else --expect, default CpcMini=31,CPC=33).
+
+--proofs-logs and --baseline-logs are the logs of a Proofs run as GitHub
+gives them (`gh api repos/R/actions/runs/ID/logs`, unzipped): one file a
+job, `<n>_<job name>.txt`. CpcMini's audit is in the job "Lean proofs
+(CpcMini)", the full CPC's in "... final" when the run fanned out into
+batches, else in "... base"; the modules that failed are gathered from
+every job (Lake's failures, its "Some required targets logged failures"
+list, and the files of Lean's errors), logos's from the logos-proofs jobs.
+
+It prints the report in Markdown and exits 0 when green, 1 when red.
+
+Exit status of the others: 0 done, 1 done but red (a step failed or the
+rule above is broken; the summary says why), 2 wrong use or setup.
+Needs git and Python 3, and for `run` what scripts/generate-cpc needs (cmake,
+a C++ compiler, GMP) and, to translate, what scripts/aeneas-translate needs.
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ME = "scripts/repin"
+ETHOS_REPO = "https://github.com/cvc5/ethos"
+ETHOS_PIN_FILE = "install/get-eo-compiler.sh"
+GENERATOR_INPUTS = ("install/defs/Cpc.cached.eo", "install/defs/Cpc.eos", "install/defs/smt.eos")
+
+# The two checkers: the crate, its signature, its Lean project and checker.
+CALCULI = {
+    "CPC": {"crate": "generated/cpc-checker", "signature": "Cpc.cached.eo",
+            "project": "proofs-cpc", "checker": "CpcChecker", "cpc": True,
+            "generate": ["scripts/generate-cpc"]},
+    "CpcMini": {"crate": "generated/cpcmini-checker", "signature": "CpcMini.eo",
+                "project": "proofs", "checker": "MiniChecker", "cpc": False,
+                "generate": ["scripts/generate-cpc", "--mini"]},
+}
+
+
+class Failed(Exception):
+    """A step failed: (step, message)."""
+
+
+def fail(msg):
+    print(f"{ME}: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+def run(cmd, cwd=None, check=True):
+    r = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True)
+    if check and r.returncode != 0:
+        raise subprocess.CalledProcessError(r.returncode, cmd, r.stdout, r.stderr)
+    return r.stdout
+
+
+def git(repo, *args, check=True):
+    return run(["git", "-C", str(repo), *args], check=check)
+
+
+def short(c):
+    return (c or "?")[:12]
+
+
+def env_of(text):
+    env = {}
+    for line in text.splitlines():
+        m = re.match(r"^([A-Z_]+)=(\S*)", line)
+        if m:
+            env[m.group(1)] = m.group(2)
+    return env
+
+
+def read_env(path):
+    return env_of(Path(path).read_text())
+
+
+def tree_reader(path):
+    p = ROOT / path
+    return p.read_text() if p.exists() else None
+
+
+def rev_reader(rev):
+    def read(path):
+        r = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:{path}"], text=True, capture_output=True)
+        return r.stdout if r.returncode == 0 else None
+    return read
+
+
+# --- the pins ----------------------------------------------------------------
+
+LAKE_RE = r'(name = "LogosVerification"\ngit = "[^"]+"\nrev = ")([^"]+)(")'
+SCRIPT_VARS = {"default_rev": "ethos", "mini_default_rev": "ethos", "mini_logos_rev": "logos"}
+NOTE_RE = r"^\| {who} \(.*\| `([0-9a-f]{{40}})` \|$"
+
+
+# A pin this script never writes: difftest.env is the user's to change
+# (Daniel, 2026-12-05). The summary names it when it is not the logos pin.
+MANUAL_PINS = {"difftest.env LOGOS_REV": ("difftest.env", "LOGOS_REV", "logos")}
+# Nor these, which a re-pin must not need: Lean, Mathlib, Aeneas, Charon.
+UNTOUCHABLE = ["difftest.env", "proofs/lean-toolchain", "proofs-cpc/lean-toolchain"]
+FIXED_PINS = ("LEAN_VERSION", "MATHLIB_REV", "AENEAS_REPO", "AENEAS_REV", "CHARON_REV", "LOGOS_PROOFS_REPO")
+
+
+def read_pins(read=tree_reader):
+    """Every place this script writes a pin: {place: (kind, value)}, read
+    with `read` (the tree, or a revision: rev_reader)."""
+    pins = {}
+    pins["proofs/pins.env LOGOS_PROOFS_REV"] = ("logos", env_of(read("proofs/pins.env") or "").get("LOGOS_PROOFS_REV"))
+    for proj in ("proofs", "proofs-cpc"):
+        m = re.search(LAKE_RE, read(f"{proj}/lakefile.toml") or "")
+        pins[f"{proj}/lakefile.toml"] = ("logos", m.group(2) if m else None)
+        try:
+            man = json.loads(read(f"{proj}/lake-manifest.json") or "{}")
+        except json.JSONDecodeError:
+            man = {}
+        pkg = next((p for p in man.get("packages", []) if p["name"] == "LogosVerification"), {})
+        pins[f"{proj}/lake-manifest.json rev"] = ("logos", pkg.get("rev"))
+        pins[f"{proj}/lake-manifest.json inputRev"] = ("logos", pkg.get("inputRev"))
+    script = read("scripts/generate-cpc") or ""
+    for var, kind in SCRIPT_VARS.items():
+        m = re.search(rf"^{var}=([0-9a-f]+)$", script, re.M)
+        pins[f"scripts/generate-cpc {var}"] = (kind, m.group(1) if m else None)
+    for calc in CALCULI.values():
+        note = read(f"{calc['crate']}/GENERATED.md") or ""
+        for who, kind in (("Ethos", "ethos"), ("logos", "logos")):
+            m = re.search(NOTE_RE.format(who=who), note, re.M)
+            pins[f"{calc['crate']}/GENERATED.md {who}"] = (kind, m.group(1) if m else None)
+    return pins
+
+
+def read_manual_pins(read=tree_reader):
+    return {place: (kind, env_of(read(f) or "").get(var)) for place, (f, var, kind) in MANUAL_PINS.items()}
+
+
+def untouchable_state(read=tree_reader):
+    """What a re-pin must leave as it is (UNTOUCHABLE, FIXED_PINS)."""
+    state = {f: read(f) for f in UNTOUCHABLE}
+    env = env_of(read("proofs/pins.env") or "")
+    state.update({f"proofs/pins.env {k}": env.get(k) for k in FIXED_PINS})
+    return state
+
+
+# --- the comments beside the pins ---------------------------------------------
+
+# Where each pin's line is: (file, regex of the line). The lake manifests
+# have no comments, and the notes (GENERATED.md) are written by the
+# generators.
+PIN_LINES = {
+    "proofs/pins.env LOGOS_PROOFS_REV": ("proofs/pins.env", r"^LOGOS_PROOFS_REV="),
+    "proofs/lakefile.toml": ("proofs/lakefile.toml", r'^name = "LogosVerification"$'),
+    "proofs-cpc/lakefile.toml": ("proofs-cpc/lakefile.toml", r'^name = "LogosVerification"$'),
+    "scripts/generate-cpc default_rev": ("scripts/generate-cpc", r"^default_rev="),
+    "scripts/generate-cpc mini_default_rev": ("scripts/generate-cpc", r"^mini_default_rev="),
+    "scripts/generate-cpc mini_logos_rev": ("scripts/generate-cpc", r"^mini_logos_rev="),
+    "difftest.env LOGOS_REV": ("difftest.env", r"^LOGOS_REV="),
+}
+COMMENT_FILES = sorted({f for f, _ in PIN_LINES.values()})
+
+
+def comment_block(lines, i):
+    """The comment lines beside line `i` (0-based): a comment at its end,
+    and the block of comment lines right above it, past the assignments and
+    TOML lines (`[[require]]`, `key = ...`) next to it. [(i, text)]."""
+    out = []
+    if "#" in lines[i] and not lines[i].lstrip().startswith("#"):
+        out.append((i, lines[i]))
+    j = i - 1
+    while j >= 0 and re.match(r"^(\w+=\S*|\[\[\w+\]\]|\w+ = .*)$", lines[j]):
+        j -= 1
+    block = []
+    while j >= 0 and lines[j].lstrip().startswith("#"):
+        block.append((j, lines[j]))
+        j -= 1
+    return sorted(block) + out
+
+
+def pin_comments(moved, read=tree_reader):
+    """For the pins that moved ({place: (old, new)}): the comments beside
+    each, and every other comment line of the files with pins that names an
+    old revision (its first 7 hex digits). [{file, line, text, why}]."""
+    found = {}
+    for place in moved:
+        if place not in PIN_LINES:
+            continue
+        f, pat = PIN_LINES[place]
+        text = read(f)
+        if text is None:
+            continue
+        lines = text.splitlines()
+        hit = next((i for i, l in enumerate(lines) if re.match(pat, l)), None)
+        if hit is None:
+            continue
+        for i, l in comment_block(lines, hit):
+            found.setdefault((f, i + 1), {"file": f, "line": i + 1, "text": l.rstrip(), "why": []})["why"].append(
+                f"beside {place}")
+    olds = sorted({old[:7] for old, new in moved.values() if old and old != new})
+    for f in COMMENT_FILES:
+        text = read(f)
+        if text is None:
+            continue
+        for i, l in enumerate(text.splitlines()):
+            if "#" not in l:
+                continue
+            comment = l[l.index("#"):]
+            names = [o for o in olds if re.search(rf"(?<![0-9a-f]){o}", comment)]
+            if names:
+                found.setdefault((f, i + 1), {"file": f, "line": i + 1, "text": l.rstrip(), "why": []})["why"].append(
+                    "names " + ", ".join(names))
+    return [found[k] for k in sorted(found)]
+
+
+def sub_once(path, pattern, repl, flags=0):
+    p = ROOT / path
+    text = p.read_text()
+    new, n = re.subn(pattern, repl, text, flags=flags)
+    if n != 1:
+        raise Failed("pins", f"{path}: expected one match of {pattern!r}, found {n}")
+    if new != text:
+        p.write_text(new)
+
+
+def move_pins(logos, ethos):
+    """Writes every pin but the notes (which the generators write) and the
+    manual ones (MANUAL_PINS)."""
+    sub_once("proofs/pins.env", r"^LOGOS_PROOFS_REV=\S*$", f"LOGOS_PROOFS_REV={logos}", re.M)
+    for proj in ("proofs", "proofs-cpc"):
+        sub_once(f"{proj}/lakefile.toml", LAKE_RE, lambda m: m.group(1) + logos + m.group(3))
+        path = f"{proj}/lake-manifest.json"
+        man = json.loads((ROOT / path).read_text())
+        pkg = next((p for p in man["packages"] if p["name"] == "LogosVerification"), None)
+        if pkg is None:
+            raise Failed("pins", f"{path} has no package LogosVerification")
+        # the text, not a dump of the JSON: Lake's layout stays as it is
+        for key in ("rev", "inputRev"):
+            if pkg.get(key) != logos:
+                sub_once(path, rf'("{key}": ")' + re.escape(pkg[key]) + r'(")',
+                         lambda m: m.group(1) + logos + m.group(2))
+    for var, kind in SCRIPT_VARS.items():
+        sub_once("scripts/generate-cpc", rf"^{var}=[0-9a-f]+$",
+                 f"{var}={logos if kind == 'logos' else ethos}", re.M)
+
+
+# --- the repositories --------------------------------------------------------
+
+def clone(repo, d):
+    """A blobless clone of `repo` in `d`, fetched."""
+    if not (d / ".git").is_dir() and not (d / "HEAD").is_file():
+        run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", repo, str(d)])
+    git(d, "remote", "set-url", "origin", repo)
+    git(d, "fetch", "--quiet", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    return d
+
+
+def resolve(d, rev, what):
+    for cand in (f"origin/{rev}^{{commit}}", f"{rev}^{{commit}}"):
+        r = subprocess.run(["git", "-C", str(d), "rev-parse", "--verify", "--quiet", cand],
+                           text=True, capture_output=True)
+        if r.returncode == 0:
+            return r.stdout.strip()
+    subprocess.run(["git", "-C", str(d), "fetch", "--quiet", "origin", rev], capture_output=True)
+    r = subprocess.run(["git", "-C", str(d), "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}"],
+                       text=True, capture_output=True)
+    if r.returncode != 0:
+        fail(f"no revision {rev} in the {what} repository")
+    return r.stdout.strip()
+
+
+def is_ancestor(d, a, b):
+    return subprocess.run(["git", "-C", str(d), "merge-base", "--is-ancestor", a, b],
+                          capture_output=True).returncode == 0
+
+
+def logos_ethos(logos_clone, rev):
+    try:
+        text = git(logos_clone, "show", f"{rev}:{ETHOS_PIN_FILE}")
+    except subprocess.CalledProcessError:
+        return None
+    m = re.search(r'^ETHOS_VERSION="?([0-9a-f]{40})', text, re.M)
+    return m.group(1) if m else None
+
+
+def lean_pins_problems(logos_clone, rev):
+    """What logos at `rev` builds its verification with that proofs/ does
+    not (Lean, and the packages both manifests name: Mathlib and what it
+    brings, and Aeneas's library should logos take it)."""
+    pins = read_env(ROOT / "proofs/pins.env")
+    problems = []
+    try:
+        tc = git(logos_clone, "show", f"{rev}:verification/lean-toolchain").strip()
+        if tc != f"leanprover/lean4:{pins['LEAN_VERSION']}":
+            problems.append(f"logos's verification/lean-toolchain is {tc}, proofs/ is at Lean {pins['LEAN_VERSION']}")
+        theirs = json.loads(git(logos_clone, "show", f"{rev}:verification/lake-manifest.json"))
+    except (subprocess.CalledProcessError, json.JSONDecodeError) as e:
+        return [f"cannot read logos's verification/lean-toolchain or lake-manifest.json: {e}"]
+    ours = {p["name"]: p for p in json.loads((ROOT / "proofs/lake-manifest.json").read_text())["packages"]}
+    for p in theirs.get("packages", []):
+        o = ours.get(p["name"])
+        if o and p.get("rev") and o.get("rev") and p["rev"] != o["rev"]:
+            problems.append(f"logos's verification takes {p['name']} at {short(p['rev'])}, proofs/ at {short(o['rev'])}")
+        if p["name"].lower() == "aeneas" and p.get("rev") and p["rev"] != pins.get("AENEAS_REV"):
+            problems.append(f"logos's verification takes Aeneas at {short(p['rev'])}, "
+                            f"proofs/pins.env at {short(pins.get('AENEAS_REV'))}")
+    # Lean, Mathlib and Aeneas first: what a re-pin does not move
+    rank = lambda x: next((i for i, k in enumerate(("lean-toolchain", " mathlib ", "Aeneas")) if k in x), 3)
+    return sorted(dict.fromkeys(problems), key=rank)
+
+
+def plan(a):
+    """The revisions: {logos: {old,new}, ethos: {old,new,...}, up_to_date}."""
+    env = read_env(ROOT / "difftest.env")
+    logos_repo = a.logos or env["LOGOS_REPO"]
+    ethos_repo = a.ethos or ETHOS_REPO
+    work = Path(a.work).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    lc = clone(logos_repo, work / "logos.git")
+    ec = clone(ethos_repo, work / "ethos.git")
+    logos_new = resolve(lc, a.logos_rev, "logos")
+    pins = read_pins()
+    ethos_old = pins["scripts/generate-cpc default_rev"][1]
+    pinned_by_logos = logos_ethos(lc, logos_new)
+    # Which Ethos generates the checkers (Daniel, 2026-12-05): the one
+    # logos pins, but the current one if it descends from that.
+    if a.ethos_rev:
+        ethos_new = resolve(ec, a.ethos_rev, "Ethos")
+        applied = "given"
+        note = f"given (--ethos-rev {a.ethos_rev}); logos pins {short(pinned_by_logos)}"
+    elif not pinned_by_logos:
+        fail(f"logos {short(logos_new)} names no ETHOS_VERSION in {ETHOS_PIN_FILE}: give --ethos-rev")
+    else:
+        pinned_by_logos = resolve(ec, pinned_by_logos, "Ethos")
+        if ethos_old and ethos_old != pinned_by_logos and is_ancestor(ec, pinned_by_logos, ethos_old):
+            ethos_new = ethos_old
+            applied = "kept"
+            note = (f"the current pin {short(ethos_old)} kept: it descends from {short(pinned_by_logos)}, "
+                    "which logos pins")
+        else:
+            ethos_new = pinned_by_logos
+            applied = "logos"
+            if ethos_old == pinned_by_logos:
+                note = f"the one logos pins, {short(pinned_by_logos)}, as before"
+            elif ethos_old and is_ancestor(ec, ethos_old, pinned_by_logos):
+                note = (f"the one logos pins, {short(pinned_by_logos)}, which descends from the "
+                        f"current pin {short(ethos_old)}")
+            else:
+                note = (f"the one logos pins, {short(pinned_by_logos)}; the current pin "
+                        f"{short(ethos_old)} is not a descendant of it")
+    want = {"logos": logos_new, "ethos": ethos_new}
+    stale = sorted(place for place, (kind, v) in pins.items() if v != want[kind])
+    manual = sorted(place for place, (kind, v) in read_manual_pins().items() if v != want[kind])
+    return {
+        "logos": {"repo": logos_repo, "old": pins["proofs/pins.env LOGOS_PROOFS_REV"][1], "new": logos_new,
+                  "ref": a.logos_rev},
+        "ethos": {"repo": ethos_repo, "old": ethos_old, "new": ethos_new,
+                  "logos_pins": pinned_by_logos, "applied": applied, "why": note},
+        "lean_problems": lean_pins_problems(lc, logos_new),
+        "stale_pins": stale,
+        # pins this script does not write that are not at the target
+        # (difftest.env's LOGOS_REV): for a person to move
+        "manual_pins_stale": manual,
+        "up_to_date": not stale,
+        "logos_clone": str(lc),
+    }
+
+
+# --- the report --------------------------------------------------------------
+
+def proofs_table(text):
+    rows = {}
+    lines = text.splitlines()
+    if not lines:
+        return rows
+    head = lines[0].split("\t")
+    for line in lines[1:]:
+        if line:
+            row = dict(zip(head, line.split("\t")))
+            rows[row["source"]] = row
+    return rows
+
+
+def still_declared(text, name):
+    """How a signature still declares the program `name` (as
+    scripts/logos-drift decides whether it does): the rule of
+    `$eo_prog_<rule>`, a program, a define, or else the name anywhere in
+    it. None if it does not."""
+    if name.startswith("$eo_prog_"):
+        rule = re.search(r"\(declare-rule\s+" + re.escape(name[len("$eo_prog_"):]) + r"\s", text)
+        return "rule" if rule else None
+    for kind in ("program", "define"):
+        if re.search(r"\(" + kind + r"\s+" + re.escape(name) + r"\s", text):
+            return kind
+    return "named" if re.search(re.escape(name) + r"(?![\w.-])", text) else None
+
+
+# How logos declares a program the checker no longer has: as removed
+# (Daniel, 2026-12-05) when not at all or as a define; else still declared.
+REMOVED_KINDS = (None, "define")
+
+
+def stamp_ok(calc):
+    r = subprocess.run([str(ROOT / "scripts/proofs-build"), *(["--cpc"] if calc["cpc"] else []), "--no-build"],
+                       text=True, capture_output=True)
+    return r.returncode == 0, (r.stdout + r.stderr).strip()
+
+
+def moved_pins(before):
+    """The pins that differ between revision `before` and the tree, and the
+    manual ones that are not at the tree's logos pin: {place: (old, new)}."""
+    old, new = read_pins(rev_reader(before)), read_pins()
+    moved = {place: (old[place][1], new[place][1]) for place in new if old.get(place, (0, None))[1] != new[place][1]}
+    want = {"logos": new["proofs/pins.env LOGOS_PROOFS_REV"][1],
+            "ethos": new["scripts/generate-cpc default_rev"][1]}
+    for place, (kind, v) in read_manual_pins().items():
+        if v != want[kind]:
+            moved[place] = (v, want[kind])
+    return moved
+
+
+def report(before, logos_clone=None):
+    """The checkers of the tree against those of git revision `before`."""
+    pins = read_pins()
+    logos_new = pins["generated/cpc-checker/GENERATED.md logos"][1]
+    upstream = None
+    if logos_clone:
+        try:
+            upstream = "\n".join(git(logos_clone, "show", f"{logos_new}:{f}") for f in GENERATOR_INPUTS)
+        except subprocess.CalledProcessError:
+            upstream = None
+    out = {"before": git(ROOT, "rev-parse", before).strip(), "calculi": {}, "problems": []}
+    for name, calc in CALCULI.items():
+        tsv = f"{calc['crate']}/proofs.tsv"
+        old = proofs_table(git(ROOT, "show", f"{before}:{tsv}", check=False))
+        new = proofs_table((ROOT / tsv).read_text()) if (ROOT / tsv).exists() else {}
+        sig_path = ROOT / calc["crate"] / calc["signature"]
+        sig = sig_path.read_text() if sig_path.exists() else ""
+        # the semantics' programs are in logos's files, not in the crate's copy
+        text = sig + "\n" + (upstream or "")
+        removed = sorted(set(old) - set(new))
+        how = {p: still_declared(text, p) for p in removed}
+        kept = [p for p in removed if how[p] not in REMOVED_KINDS]
+        unproved = {p: r.get("why", "") for p, r in new.items() if r.get("proof") != "generated"}
+        was_unproved = {p for p, r in old.items() if r.get("proof") != "generated"}
+        lost = sorted(p for p in unproved if p in old and p not in was_unproved)
+        new_unproved = sorted(p for p in unproved if p not in old)
+        ok, msg = stamp_ok(calc)
+        c = {
+            "crate": calc["crate"],
+            "programs_before": len(old), "programs_after": len(new),
+            "proved_before": len(old) - len(was_unproved), "proved_after": len(new) - len(unproved),
+            "added": sorted(set(new) - set(old)), "removed": removed,
+            # gone from logos altogether / turned into a define: both removed
+            "removed_upstream": [p for p in removed if how[p] is None],
+            "removed_as_define": [p for p in removed if how[p] == "define"],
+            "removed_still_declared": kept,
+            "without_proof": [{"program": p, "why": unproved[p],
+                               "since": "lost" if p in lost else "new" if p in new_unproved else "before"}
+                              for p in sorted(unproved)],
+            "translation_current": ok,
+        }
+        if not ok:
+            c["translation_problem"] = msg.splitlines()[-1] if msg else ""
+        out["calculi"][name] = c
+        if kept:
+            out["problems"].append(f"{name}: {len(kept)} program(s) gone from the checker that logos still declares: "
+                                   + ", ".join(f"{p} (as a {how[p]})" if how[p] != "named" else f"{p} (named)"
+                                               for p in kept))
+        if lost:
+            out["problems"].append(f"{name}: {len(lost)} program(s) lost their generated proof: " + ", ".join(lost))
+        if new_unproved:
+            out["problems"].append(f"{name}: {len(new_unproved)} new program(s) without a generated proof: "
+                                   + ", ".join(new_unproved))
+        if not ok:
+            out["problems"].append(f"{name}: {calc['project']}/{calc['checker']} is not translated from "
+                                   f"{calc['crate']} as it is")
+        if upstream is None and removed:
+            out["problems"].append(f"{name}: could not read logos {short(logos_new)} to check the removed programs")
+    moved = moved_pins(before)
+    manual = {p: v for p, v in moved.items() if p in MANUAL_PINS}
+    out["pins_moved"] = {p: {"old": o, "new": n} for p, (o, n) in moved.items() if p not in MANUAL_PINS}
+    out["manual_pins"] = {p: {"now": o, "want": n} for p, (o, n) in manual.items()}
+    out["pin_comments"] = pin_comments(moved)
+    # what differs from `before`, committed or not
+    changed = git(ROOT, "diff", "--name-only", before, "--", ".").splitlines()
+    changed += git(ROOT, "ls-files", "--others", "--exclude-standard").splitlines()
+    out["files_changed"] = sorted(set(changed))
+    return out
+
+
+def names(xs, n=25):
+    xs = list(xs)
+    s = ", ".join(f"`{x}`" for x in xs[:n])
+    return s + (f", ... ({len(xs) - n} more)" if len(xs) > n else "")
+
+
+def markdown(summary):
+    o = []
+    p = summary.get("plan", {})
+    if p:
+        lg, et = p["logos"], p["ethos"]
+        o.append(f"| | before | after |")
+        o.append("| --- | --- | --- |")
+        o.append(f"| logos | `{short(lg['old'])}` | `{short(lg['new'])}` ({lg['ref']}) |")
+        o.append(f"| Ethos (the generator) | `{short(et['old'])}` | `{short(et['new'])}` |")
+        o.append("")
+        o.append(f"The generator's Ethos: {et['why']}"
+                 + {"logos": " (rule: the Ethos logos pins).",
+                    "kept": " (rule: the current pin stays when it descends from the one logos pins).",
+                    "given": "."}.get(et.get("applied"), "."))
+        o.append("")
+    st = summary.get("status")
+    if st == "up-to-date":
+        o.append("**Nothing to do**: every pin is already at these revisions and the translations are current.")
+        return "\n".join(o) + "\n"
+    if st == "failed":
+        o.append(f"**The re-pin failed at `{summary['failed_step']}`**: {summary['error']}")
+        o.append("")
+        if summary.get("log_tail"):
+            o.append("```\n" + summary["log_tail"] + "\n```\n")
+    r = summary.get("report")
+    if r:
+        o.append("| Checker | programs | with a generated proof | added | removed (gone / a define / still declared) | translation |")
+        o.append("| --- | --- | --- | --- | --- | --- |")
+        for name, c in r["calculi"].items():
+            o.append(f"| {name} | {c['programs_before']} → {c['programs_after']} "
+                     f"| {c['proved_before']} → {c['proved_after']} of {c['programs_after']} "
+                     f"| {len(c['added'])} | {len(c['removed'])} ({len(c['removed_upstream'])} / "
+                     f"{len(c.get('removed_as_define', []))} / "
+                     f"{len(c['removed_still_declared'])}) | {'current' if c['translation_current'] else '**stale**'} |")
+        o.append("")
+        for name, c in r["calculi"].items():
+            if c["added"]:
+                o.append(f"- {name}, added: {names(c['added'])}")
+            if c["removed_upstream"]:
+                o.append(f"- {name}, removed upstream (gone from logos): {names(c['removed_upstream'])}")
+            if c.get("removed_as_define"):
+                o.append(f"- {name}, removed upstream (logos made them a `define`): "
+                         f"{names(c['removed_as_define'])}")
+            if c["removed_still_declared"]:
+                o.append(f"- {name}, **removed but still declared by logos**: {names(c['removed_still_declared'])}")
+            bad = [w for w in c["without_proof"] if w["since"] != "before"]
+            if bad:
+                o.append(f"- {name}, **without a generated proof**: "
+                         + "; ".join(f"`{w['program']}` ({w['since']}: {w['why']})" for w in bad[:25]))
+            old_unproved = [w["program"] for w in c["without_proof"] if w["since"] == "before"]
+            if old_unproved:
+                o.append(f"- {name}, without a generated proof as before: {names(old_unproved, 10)}")
+        o.append("")
+        if r["problems"]:
+            o.append("**Problems:**")
+            o.extend(f"- {x}" for x in r["problems"])
+            o.append("")
+        o.extend(before_merging(r))
+        groups = {}
+        for f in r["files_changed"]:
+            parts = f.split("/")
+            key = "/".join(parts[:2]) if len(parts) > 2 else f
+            groups[key] = groups.get(key, 0) + 1
+        o.append(f"{len(r['files_changed'])} files changed: "
+                 + ", ".join(f"`{k}`" + (f" ({v})" if v > 1 else "") for k, v in sorted(groups.items())))
+        o.append("")
+    if p.get("lean_problems"):
+        o.append("**logos builds with another Lean, Mathlib or Aeneas** (pathos does not move them): "
+                 + "; ".join(p["lean_problems"]))
+    return "\n".join(o) + "\n"
+
+
+def before_merging(r):
+    """What a person must do before merging: the manual pins, and the
+    comments beside the pins that moved (Daniel, 2026-12-05)."""
+    o = []
+    manual, comments = r.get("manual_pins") or {}, r.get("pin_comments") or []
+    if not manual and not comments:
+        return o
+    o.append("**Before merging**, by hand (the dry run does not write these):")
+    o.append("")
+    for place, v in sorted(manual.items()):
+        f, var, _ = MANUAL_PINS[place]
+        o.append(f"- [ ] `{f}`: `{var}={v['want']}` (now `{short(v['now'])}`; difftest.env is not written by "
+                 "scripts/repin)")
+    if comments:
+        o.append(f"- [ ] the comments beside the pins that moved ({len(comments)} lines; they still describe "
+                 "the old revisions where they name them):")
+        o.append("")
+        o.append("```")
+        width = max(len(f"{c['file']}:{c['line']}") for c in comments)
+        last = None
+        for c in comments:
+            if last and (c["file"] != last["file"] or c["line"] != last["line"] + 1):
+                o.append("")
+            o.append(f"{c['file'] + ':' + str(c['line']):<{width}}  {c['text']}")
+            last = c
+        o.append("```")
+    o.append("")
+    return o
+
+
+def emit(summary, a):
+    text = json.dumps(summary, indent=1)
+    md = markdown(summary)
+    if getattr(a, "json", None):
+        Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.json).write_text(text + "\n")
+    if getattr(a, "markdown", None):
+        Path(a.markdown).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.markdown).write_text(md)
+    print(md)
+    print(f"{ME}: SUMMARY " + json.dumps({k: v for k, v in summary.items() if k != "report"}
+                                        | {"problems": (summary.get("report") or {}).get("problems", [])}))
+
+
+# --- run ---------------------------------------------------------------------
+
+def step(work, name, cmd):
+    log = work / f"{name}.log"
+    t0 = time.time()
+    print(f"{ME}: {name}: {' '.join(cmd)}", flush=True)
+    with open(log, "w") as f:
+        r = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, text=True)
+    print(f"{ME}: {name}: {'done' if r.returncode == 0 else 'FAILED'} in {time.time() - t0:.0f} s ({log})",
+          flush=True)
+    if r.returncode != 0:
+        tail = "\n".join(log.read_text().splitlines()[-25:])
+        raise Failed(name, f"exit {r.returncode}; see {log}", tail)
+
+
+def do_run(a):
+    if not a.no_translate and not a.tools:
+        fail("give --tools DIR (Charon and Aeneas, scripts/aeneas-setup) or --no-translate")
+    work = Path(a.work).resolve()
+    t0 = time.time()
+    p = plan(a)
+    summary = {"plan": {k: v for k, v in p.items() if k != "logos_clone"},
+               "base": git(ROOT, "rev-parse", "HEAD").strip()}
+    logos, ethos = p["logos"]["new"], p["ethos"]["new"]
+    fixed = untouchable_state()
+    try:
+        if p["lean_problems"]:
+            raise Failed("lean-pins", "logos at the new revision builds its proofs with another Lean, Mathlib "
+                         "or Aeneas than proofs/pins.env, which a re-pin does not move: "
+                         + "; ".join(p["lean_problems"]))
+        stamps = {n: stamp_ok(c)[0] for n, c in CALCULI.items()}
+        if p["up_to_date"] and all(stamps.values()) and not a.force:
+            summary["status"] = "up-to-date"
+            emit(summary, a)
+            return 0
+        move_pins(logos, ethos)
+        for name, calc in CALCULI.items():
+            pins = read_pins()
+            notes = [v for place, (_, v) in pins.items() if place.startswith(calc["crate"] + "/")]
+            if a.force or notes != [ethos, logos]:
+                step(work, f"generate-{name}",
+                     [str(ROOT / calc["generate"][0]), *calc["generate"][1:],
+                      "--ethos", p["ethos"]["repo"], "--rev", ethos,
+                      "--logos", p["logos"]["repo"], "--logos-rev", logos,
+                      "--work", str(work / f"generate-{name}")])
+        for name, calc in CALCULI.items():
+            if a.no_translate:
+                continue
+            if a.force or not stamp_ok(calc)[0]:
+                step(work, f"translate-{name}",
+                     [str(ROOT / "scripts/proofs-build"), *(["--cpc"] if calc["cpc"] else []),
+                      "--translate", str(Path(a.tools).resolve()), "--write", "--no-build"])
+        touched = sorted(k for k, v in untouchable_state().items() if v != fixed[k])
+        if touched:
+            raise Failed("untouchable", "a re-pin must not change these, but they changed: " + ", ".join(touched))
+        summary["status"] = "repinned"
+    except Failed as e:
+        summary["status"] = "failed"
+        summary["failed_step"] = e.args[0]
+        summary["error"] = e.args[1]
+        if len(e.args) > 2:
+            summary["log_tail"] = e.args[2]
+    summary["report"] = report("HEAD", p["logos_clone"])
+    summary["seconds"] = round(time.time() - t0)
+    emit(summary, a)
+    return 0 if summary["status"] == "repinned" and not summary["report"]["problems"] else 1
+
+
+# --- verdict -----------------------------------------------------------------
+
+AUDIT_RE = re.compile(r"^proofs-axioms: (\d+) theorems of PathosProofs; they rest on (\d+) assumptions")
+CLEAN = "proofs-axioms: no sorry, and no axiom outside proofs/axioms-allowed.txt"
+FAILED_MODULE_RES = (re.compile(r"^✖ \[\d+/\d+\] (?:Building|Running|Compiling) (\S+)"),
+                     re.compile(r"^error: (?:\.{1,2}/)*([\w/.-]+?\.lean):\d+"))
+LEAN_ERROR_RE = re.compile(r"^error: (?:\.{1,2}/)*([\w/.-]+?\.lean:\d+:\d+: .*)")
+STAMP_RE = re.compile(r"^\d{4}-\d\d-\d\dT[\d:.]+Z ?")
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+# The jobs of proofs.yml, by name (the files of a run's logs are
+# `<n>_<job name>.txt`).
+JOB_MINI = "Lean proofs (CpcMini)"
+JOB_CPC_ENDS = ("Lean proofs (the full CPC; final)", "Lean proofs (the full CPC; base)")
+
+
+def log_lines(path):
+    """A job's log as it ran: without GitHub's timestamps and colours, and
+    without the echo of the steps' scripts."""
+    for raw in path.read_text(errors="replace").splitlines():
+        if "\x1b[36;1m" in raw:
+            continue
+        yield ANSI_RE.sub("", STAMP_RE.sub("", raw, count=1))
+
+
+def read_audit(paths):
+    """From the logs of the jobs `paths`: the last audit, and the modules
+    that failed or were not built, and Lean's errors."""
+    a = {"theorems": None, "assumptions": None, "names": None, "clean": False, "failed": [], "errors": []}
+    for path in paths:
+        in_list = False
+        for line in log_lines(path):
+            m = AUDIT_RE.match(line)
+            if m:
+                a["theorems"], a["assumptions"] = int(m.group(1)), int(m.group(2))
+                a["clean"] = False
+            if line.startswith(CLEAN):
+                a["clean"] = True
+            if line.startswith("  assumptions: "):
+                a["names"] = sorted(x.strip() for x in line[len("  assumptions: "):].split(","))
+            mods = []
+            if line.startswith("Some required targets logged failures:"):
+                in_list = True
+                continue
+            if in_list:
+                if line.startswith("- "):
+                    mods.append(line[2:].strip())
+                else:
+                    in_list = False
+            for r in FAILED_MODULE_RES:
+                m = r.match(line)
+                if m:
+                    mods.append(re.sub(r"\.lean$", "", m.group(1)).replace("/", "."))
+            for mod in mods:
+                if mod not in a["failed"]:
+                    a["failed"].append(mod)
+            m = LEAN_ERROR_RE.match(line)
+            if m and len(a["errors"]) < 10:
+                a["errors"].append(m.group(1)[:200])
+            if line.startswith("proofs-axioms: ") and not line.startswith(CLEAN) and not AUDIT_RE.match(line):
+                a.setdefault("audit_errors", []).append(line)
+    return a
+
+
+def run_logs(d):
+    """The logs of a Proofs run (a directory, as `gh api .../logs` unzips):
+    {project: [job log files]} for CpcMini, CPC and logos. CPC's audit is
+    in the last of its files (final, else base)."""
+    if not d or not Path(d).is_dir():
+        return None
+    jobs = {}
+    for f in Path(d).glob("*.txt"):
+        m = re.match(r"^\d+_(.*)\.txt$", f.name)
+        if m:
+            jobs[m.group(1)] = f
+    out = {"CpcMini": [], "CPC": [], "logos": []}
+    for name, f in jobs.items():
+        if name == JOB_MINI:
+            out["CpcMini"].append(f)
+        elif name.startswith("Lean proofs (the full CPC; batch"):
+            out["CPC"].append(f)
+        elif name.startswith("logos-proofs-"):
+            out["logos"].append(f)
+    out["CPC"].sort()
+    # base first, final last: the audit is the last one read
+    out["CPC"] = ([jobs[JOB_CPC_ENDS[1]]] if JOB_CPC_ENDS[1] in jobs else []) + out["CPC"] + \
+        ([jobs[JOB_CPC_ENDS[0]]] if JOB_CPC_ENDS[0] in jobs else [])
+    return out
+
+
+def do_verdict(a):
+    rep = json.loads(Path(a.report).read_text())
+    r = rep.get("report", rep)
+    expect = dict(kv.split("=") for kv in a.expect.split(",")) if a.expect else {}
+    red, o = [], []
+    if rep.get("status") == "failed":
+        red.append(f"the re-pin failed at {rep.get('failed_step')}")
+    red.extend(r.get("problems", []))
+    o.append("| Check | Result |")
+    o.append("| --- | --- |")
+    o.append(f"| CI | {a.ci}" + (f" (failed: {a.ci_failed})" if a.ci_failed else "") + " |")
+    o.append(f"| Proofs | {a.proofs}" + (f" (failed: {a.proofs_failed})" if a.proofs_failed else "") + " |")
+    if a.ci != "success":
+        red.append(f"CI: {a.ci}" + (f" ({a.ci_failed})" if a.ci_failed else ""))
+    if a.proofs != "success":
+        red.append(f"Proofs: {a.proofs}" + (f" ({a.proofs_failed})" if a.proofs_failed else ""))
+    for name, c in r.get("calculi", {}).items():
+        o.append(f"| {name}: programs with a generated proof | {c['proved_after']} of {c['programs_after']}"
+                 f" (before: {c['proved_before']} of {c['programs_before']}) |")
+        if c["removed"]:
+            o.append(f"| {name}: programs removed | {len(c['removed'])}: gone from logos "
+                     f"{len(c['removed_upstream'])}, made a define {len(c.get('removed_as_define', []))}, "
+                     f"still declared {len(c['removed_still_declared'])} |")
+    logs, base_logs = run_logs(a.proofs_logs), run_logs(a.baseline_logs)
+    if logs and logs["logos"]:
+        la = read_audit(sorted(logs["logos"]))
+        if la["failed"]:
+            red.append("logos's proofs: modules that failed: " + ", ".join(la["failed"][:40]))
+            o.append(f"| logos's proofs: modules that failed | {len(la['failed'])}: "
+                     + ", ".join(f"`{m}`" for m in la["failed"][:40]) + " |")
+    for name in ("CpcMini", "CPC"):
+        audit = read_audit(logs[name]) if logs and logs[name] else None
+        base = read_audit(base_logs[name]) if base_logs and base_logs[name] else None
+        if base and base["assumptions"] is None:
+            base = None
+        want = base["assumptions"] if base else (int(expect[name]) if name in expect else None)
+        source = "main's last Proofs" if base else "expected"
+        if audit is None:
+            o.append(f"| {name}: axiom audit | no log |")
+            red.append(f"{name}: no log of the proofs' build (the job did not run: an earlier one failed?)")
+            continue
+        if audit["failed"]:
+            red.append(f"{name}: modules that failed or were not built: " + ", ".join(audit["failed"][:40]))
+            o.append(f"| {name}: modules that failed or were not built | {len(audit['failed'])}: "
+                     + ", ".join(f"`{m}`" for m in audit["failed"][:40]) + " |")
+        if audit["errors"]:
+            o.append(f"| {name}: Lean's first errors | " + "<br>".join(f"`{e}`" for e in audit["errors"]) + " |")
+        if audit["assumptions"] is None:
+            o.append(f"| {name}: axiom audit | did not run |")
+            red.append(f"{name}: the axiom audit did not run")
+            continue
+        o.append(f"| {name}: axiom audit | {audit['theorems']} theorems, {audit['assumptions']} assumptions"
+                 f" ({source}: {want}); " + ("no sorry, no axiom outside the list" if audit["clean"]
+                                             else "**not clean**") + " |")
+        if not audit["clean"]:
+            red.append(f"{name}: sorry or an axiom outside proofs/axioms-allowed.txt: "
+                       + "; ".join(audit.get("audit_errors", [])[:5]))
+        if want is not None and audit["assumptions"] != want:
+            red.append(f"{name}: {audit['assumptions']} assumptions, not {want} ({source})")
+        if base and base["names"] and audit["names"] and base["names"] != audit["names"]:
+            red.append(f"{name}: the assumptions differ from main's: new "
+                       + (", ".join(sorted(set(audit["names"]) - set(base["names"]))) or "none")
+                       + "; gone " + (", ".join(sorted(set(base["names"]) - set(audit["names"]))) or "none"))
+    o.append("")
+    if red:
+        o.insert(0, "**Red: this re-pin needs a person.**\n")
+        o.append("Why:")
+        o.extend(f"- {x}" for x in red)
+    else:
+        o.insert(0, "**Green: CI and Proofs pass, the trust base is unchanged and every program that"
+                    " should have a generated proof has one.**\n")
+    text = "\n".join(o) + "\n"
+    if a.markdown:
+        Path(a.markdown).write_text(text)
+    print(text)
+    return 1 if red else 0
+
+
+def main():
+    argv = sys.argv[1:]
+    cmd = argv.pop(0) if argv and argv[0] in ("run", "plan", "report", "verdict", "comments") else "run"
+    ap = argparse.ArgumentParser(prog=f"{ME} {cmd}")
+    if cmd in ("run", "plan"):
+        ap.add_argument("--logos-rev", default="main")
+        ap.add_argument("--ethos-rev", default=None)
+        ap.add_argument("--logos", default=None)
+        ap.add_argument("--ethos", default=None)
+        ap.add_argument("--work", default=str(ROOT / "target/repin"))
+    if cmd == "run":
+        ap.add_argument("--tools", default=None)
+        ap.add_argument("--no-translate", action="store_true")
+        ap.add_argument("--force", action="store_true")
+    if cmd in ("report", "comments"):
+        ap.add_argument("--before", default="HEAD")
+    if cmd == "report":
+        ap.add_argument("--logos", default=None)
+        ap.add_argument("--work", default=str(ROOT / "target/repin"))
+    if cmd == "verdict":
+        ap.add_argument("--report", required=True)
+        ap.add_argument("--ci", required=True)
+        ap.add_argument("--proofs", required=True)
+        ap.add_argument("--ci-failed", default="")
+        ap.add_argument("--proofs-failed", default="")
+        ap.add_argument("--proofs-logs", default=None)
+        ap.add_argument("--baseline-logs", default=None)
+        ap.add_argument("--expect", default="CpcMini=31,CPC=33")
+    else:
+        ap.add_argument("--json", default=None)
+    ap.add_argument("--markdown", default=None)
+    a = ap.parse_args(argv)
+    if cmd == "run":
+        return do_run(a)
+    if cmd == "plan":
+        p = plan(a)
+        p.pop("logos_clone")
+        text = json.dumps(p, indent=1)
+        if a.json:
+            Path(a.json).write_text(text + "\n")
+        print(text)
+        return 0
+    if cmd == "comments":
+        for c in pin_comments(moved_pins(a.before)):
+            print(f"{c['file']}:{c['line']}: {c['text']}    [{'; '.join(c['why'])}]")
+        return 0
+    if cmd == "report":
+        work = Path(a.work).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        logos_repo = a.logos or read_env(ROOT / "difftest.env")["LOGOS_REPO"]
+        lc = clone(logos_repo, work / "logos.git")
+        summary = {"status": "report", "report": report(a.before, lc)}
+        emit(summary, a)
+        return 1 if summary["report"]["problems"] else 0
+    return do_verdict(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
