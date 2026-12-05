@@ -551,6 +551,12 @@ jobs:
           (cd proofs && lake env true)
           scripts/proofs-instance
           [ -L proofs-cpc/.lake/packages ] || ln -s ../../proofs/.lake/packages proofs-cpc/.lake/packages
+          # Aeneas's libraries come from the lean-packages cache, which only
+          # main saves: on a branch whose manifest changed (a re-pin) there is
+          # none, and the base and the batches built Aeneas themselves, which
+          # this job does not unpack. Build it here (a no-op when restored),
+          # so that the check below is only about pathos's own modules.
+          (cd proofs-cpc && lake build Aeneas AeneasMeta)
           if ! (cd proofs-cpc && lake build --no-build CpcProofs.Head "${parts[@]}") > target/no-build.out 2>&1; then
             sed -n '/^Some required targets logged failures:/,$p' target/no-build.out
             echo "::error::modules are not built after the batches (above): the base and the batches do not agree"
