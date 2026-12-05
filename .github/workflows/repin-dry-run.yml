@@ -52,14 +52,15 @@
 # (Daniel, 2026-12-05; the report lists the two apart). Hand-written proofs
 # that break make Proofs red, and the report names the modules that failed.
 #
-# What it never moves (Daniel, 2026-12-05): nothing in difftest.env (so not
-# REFERENCE_REV, HARNESS_COMMIT, nor LOGOS_REV), and not Lean, Mathlib or
-# Aeneas; logos on another Lean, Mathlib or Aeneas makes the attempt red
-# with that reason. The Ethos that generates the checkers is the one logos
+# What it moves and never moves (Daniel, 2026-12-05): in difftest.env only
+# LOGOS_REV, with the other logos pins (REFERENCE_REV, HARNESS_COMMIT and
+# every other line stay as they are, or the re-pin is red), and never Lean,
+# Mathlib or Aeneas; logos on another Lean, Mathlib or Aeneas makes the
+# attempt red with that reason. The Ethos that generates the checkers is the one logos
 # pins (ETHOS_VERSION), or pathos's current one if that descends from it;
 # the report says which. The pull request lists what a person must still do
-# before merging: LOGOS_REV in difftest.env, and every comment beside a pin
-# that moved (file:line and text), which the dry run does not rewrite.
+# before merging: every comment beside a pin that moved (file:line and
+# text), which the dry run does not rewrite.
 #
 # A new attempt starts when logos main or its Ethos moves; after a red
 # verdict, also when this branch (main) has moved since the attempt, as the
@@ -281,13 +282,11 @@ jobs:
           fi
           echo "action=$action" >> "$GITHUB_OUTPUT"
           echo "dispatch=$dispatch" >> "$GITHUB_OUTPUT"
-          manual="$(jq -r '.manual_pins_stale | join(", ")' target/plan.json)"
           {
             echo "## Re-pin dry run: $action"
             echo
             echo "$why. Mode $mode; logos \`${logos:0:12}\` (pinned: \`${logos_old:0:12}\`), Ethos \`${ethos:0:12}\`: $ethos_why. Pins up to date: $up."
             if [[ -n "$release" ]]; then echo; echo "logos's build of its proofs: $release."; fi
-            if [[ -n "$manual" ]]; then echo; echo "Not at the logos pin, to move by hand: $manual."; fi
             if [[ -n "$attempt" ]]; then
               echo
               echo "Attempt on \`$ATTEMPT_BRANCH\`: \`${attempt:0:12}\` (logos \`${a_logos:0:12}\`, Ethos \`${a_ethos:0:12}\`, on \`${a_base:0:12}\`), status ${state:-none}."
@@ -421,7 +420,7 @@ jobs:
             echo "status $s; $(jq -r '[.report.calculi // {} | to_entries[] | "\(.key) \(.value.programs_before) -> \(.value.programs_after) programs, \(.value.proved_after) with a generated proof"] | join("; ")' target/repin/summary.json)."
             echo "The generator's Ethos: $(jq -r .plan.ethos.why target/repin/summary.json)."
             jq -r '(.report.problems // [])[] | "- " + .' target/repin/summary.json
-            echo "Left for a person before merging: $(jq -r '[(.report.manual_pins // {} | keys[]), "\(.report.pin_comments // [] | length) comment lines beside the pins"] | join("; ")' target/repin/summary.json)."
+            echo "Left for a person before merging: the $(jq -r '.report.pin_comments // [] | length' target/repin/summary.json) comment lines beside the pins that moved."
             echo
             echo "Repin-Logos: $LOGOS"
             echo "Repin-Ethos: $ETHOS"
@@ -639,10 +638,10 @@ jobs:
           {
             cat target/repin/body.md
             echo
-            echo "Opened by .github/workflows/repin-dry-run.yml. It moves nothing in difftest.env"
-            echo "(REFERENCE_REV, HARNESS_COMMIT, LOGOS_REV), nor Lean, Mathlib or Aeneas."
-            echo "\"Before merging\" above lists what a person must still do: LOGOS_REV, and the"
-            echo "comments beside the pins that moved, which still describe the old revisions."
+            echo "Opened by .github/workflows/repin-dry-run.yml. Of difftest.env it moves only"
+            echo "LOGOS_REV (not REFERENCE_REV or HARNESS_COMMIT), and never Lean, Mathlib or Aeneas."
+            echo "\"Before merging\" above lists what a person must still do: the comments beside"
+            echo "the pins that moved, which still describe the old revisions."
           } > target/repin/pr.md
           title="$(git log -1 --format=%s "$ATTEMPT" | sed 's/ (dry run)$//')"
           pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head "$PR_BRANCH" --state open --json number --jq '.[0].number // ""')"
