@@ -289,7 +289,6 @@ logos keeps with their bars (`|x|`) are plain names here.
 | A use of a parametric datatype that logos's parser cannot resolve | The term is stuck: `incorrect` | Read, when the types determine the instance |
 | A symbol the proof declares under the name of a CPC operator | Chosen by type | Chosen by Ethos's overloading |
 | A control character other than whitespace in a quoted symbol, or a byte from 128 up in a symbol that is not quoted | Read | Error, from Ethos's lexer |
-| `(declare-const F (-> Type Type))` applied, `(F U)` | An application of a constant: no SMT-LIB translation, `incomplete` | A sort, as for `(declare-sort F 1)`: the front end does not tell the two apart |
 | A macro whose body binds `x` with a variable list given as a term, `(forall (@list (@var "x" Int)) ...)`, applied to an argument that mentions a bound `x` | Read: the argument is captured (logos binds names only for a sorted variable list) | Refused: the binders of a macro's body are found on its term, whether written with a sorted variable list or a list term; an application whose head has parameters is taken to be a binder of anything |
 
 ## What depends on the stage
