@@ -3,7 +3,7 @@
 # after checking that it is pinned as proofs/pins.env says.
 #
 #   scripts/proofs-build [--cpc] [--translate TOOLS [--write]] [--no-build]
-#                        [--no-audit] [--first MODULE] [TARGET...]
+#                        [--no-audit] [--first MODULE | --parts] [TARGET...]
 #
 #   --cpc              the full CPC's project, proofs-cpc/, instead of
 #                      proofs/ (CpcMini's): its checker CpcChecker is
@@ -37,6 +37,15 @@
 #                      as LEAN_NUM_THREADS, which is also the threads of
 #                      each Lean process; MODULE's runs one at a time as
 #                      long as its modules import one another
+#   --parts            with --cpc and TARGETs that are CpcProofs parts:
+#                      build them by scripts/proofs-plan build, one Lake a
+#                      part, PROOFS_JOBS at a time, the longest chain of
+#                      imports first (as the plan simulates them), rather
+#                      than by one Lake, which starts the parts that are
+#                      ready in the targets' order, forwards or backwards
+#                      (Proofs' batch jobs of 2026-12-05: the batch of
+#                      Part5 .. Part16 built its other parts first, or
+#                      between the group's, and took 6 to 11 minutes more)
 #   TARGET...          what to build (default: the project's default targets)
 #
 # The checks: lean-toolchain, lakefile.toml and lake-manifest.json name the
@@ -72,6 +81,7 @@ audit=true
 targets=()
 cpc=false
 first=""
+by_parts=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --cpc) cpc=true; shift ;;
@@ -80,12 +90,15 @@ while [[ $# -gt 0 ]]; do
     --no-build) build=false; shift ;;
     --no-audit) audit=false; shift ;;
     --first) first="$2"; shift 2 ;;
+    --parts) by_parts=true; shift ;;
     -*) fail "unknown argument: $1 (see the header of this script)" ;;
     *) targets+=("$1"); shift ;;
   esac
 done
 [[ -z "$first" ]] || { $cpc && [[ ${#targets[@]} -gt 0 ]]; } ||
   fail "--first needs --cpc and targets"
+! $by_parts || { $cpc && [[ ${#targets[@]} -gt 0 && -z "$first" ]]; } ||
+  fail "--parts needs --cpc and targets, and not --first"
 
 # The project: CpcMini's, or with --cpc the full CPC's, whose packages are
 # proofs/'s (its lakefile's packagesDir).
@@ -252,6 +265,9 @@ if [[ -n "$first" ]]; then
     if [[ $# -gt 0 ]]; then LEAN_NUM_THREADS=$side lake build "$@" || rc=$?; fi
     wait "$chain" || rc=$?
     exit "$rc"' bash "$side" "$first" "${beside[@]}"
+fi
+if $by_parts; then
+  capped "$root/scripts/proofs-plan" build --jobs "$jobs" "${targets[@]}"
 fi
 capped lake build "${targets[@]}"
 if $audit && [[ -x "$root/scripts/proofs-axioms" ]]; then
