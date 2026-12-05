@@ -81,10 +81,18 @@ estimated from its source's size, 0.65 s a KiB (the from-scratch build of
 is rough part by part (correlation 0.4 with the measured times: the largest
 took 744 s, the median 100 s).
 
-`times` writes that table from the logs of a from-scratch build (each
-batch's, the lines where Lake says `Built CpcProofs.Part<k> (<time>)`), for
-the parts as they are now: run it on a cold run's logs after a change of
-proofgen or a re-pin that changes the parts a lot (docs/maintaining.md).
+`times` writes that table from the logs of from-scratch builds (the lines
+where Lake says `Built CpcProofs.Part<k> (<time>)`), for the parts as they
+are now: each part's average over the runs that timed it. A LOG is a batch
+job's (`gh run view --job ID --log`) or a whole run's (`gh run view RUN
+--log`); give each run once. Each batch runs on a runner of its own, and
+runners differ (the same parts' sum, batch by batch, 0.8 to 1.3 times
+their average over four runs, 2026-12-05), so one run's times bake each
+runner's speed into its batch's parts; the average of several runs, whose
+batches ran on other runners, predicted the batches best (docs/proofs.md,
+"Building it"). Run it after a change of proofgen or a re-pin that changes
+the parts a lot, on the logs of a cold run and of the cold runs of the
+same parts since, as Sunday's (docs/maintaining.md).
 """
 
 import argparse
@@ -356,13 +364,17 @@ def times(args):
     seconds = {}
     for log in args.logs:
         for m in built.finditer(Path(log).read_text(errors="replace")):
-            seconds[m.group(1)] = float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+            seconds.setdefault(m.group(1), []).append(
+                float(m.group(2)) / (1000 if m.group(3) == "ms" else 1))
     names = [m for m in parts() if m in seconds]
     print("# first theorem of a part\tseconds (from scratch, standard runner, two Lean "
-          "processes)\tbytes of its source then; written by scripts/proofs-plan times")
+          "processes; the average of the runs that timed it)\tbytes of its source then; "
+          "written by scripts/proofs-plan times")
     for m in names:
-        print(f"{first_theorem(m)}\t{seconds[m]:.1f}\t{source(m).stat().st_size}")
-    print(f"proofs-plan: {len(names)} of {len(parts())} parts timed", file=sys.stderr)
+        print(f"{first_theorem(m)}\t{sum(seconds[m]) / len(seconds[m]):.1f}\t{source(m).stat().st_size}")
+    runs = sorted({len(seconds[m]) for m in names})
+    print(f"proofs-plan: {len(names)} of {len(parts())} parts timed, each by "
+          f"{' to '.join(map(str, runs[::len(runs) - 1 or 1]))} runs", file=sys.stderr)
 
 
 def main():

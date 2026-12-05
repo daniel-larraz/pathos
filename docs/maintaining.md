@@ -169,9 +169,14 @@ When the job is red, re-pin on a branch of its own:
    such build.
 6. If the generated proofs changed a lot (many parts, or proofgen itself),
    dispatch the Proofs workflow with `fresh` once the branch is green, and
-   write its batches' times into `proofs-cpc/part-seconds.tsv`
-   (`scripts/proofs-plan times` on the batch jobs' logs), which the plan
-   uses to balance the batches ([proofs.md](proofs.md), "Building it").
+   write the parts' times into `proofs-cpc/part-seconds.tsv`, which the
+   plan uses to balance the batches: `scripts/proofs-plan times` on the
+   logs of several from-scratch runs of the same parts, each run's once
+   (`gh run view RUN --log`, or its batch jobs', `--job ID`), e.g. that
+   `fresh` run and the next Sunday's scheduled one. It writes each part's
+   average: one run's times would bake each batch's runner speed into its
+   parts ([proofs.md](proofs.md), "Building it"). Until there is a second
+   run, one run's logs will do, and the table is written again with both.
 
 Until cvc5/logos#544 (2026-12-03) logos's own CI built only a sample of
 its rules' proofs, and twice a logos revision whose proofs did not build

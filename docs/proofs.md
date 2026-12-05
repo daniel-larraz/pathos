@@ -1547,8 +1547,23 @@ cached and built incrementally:
   `Part16` (`$eo_cmd_step_proven`), is about 24 since its case parts
   (`Part5` .. `Part9`) import only `Head` (about 47 when each part imported
   the one before). After a proofgen change or a re-pin that changes the
-  parts a lot, `scripts/proofs-plan times` on a from-scratch run's batch
-  logs rewrites the table.
+  parts a lot, `scripts/proofs-plan times` on the logs of several
+  from-scratch runs of the same parts (the last `fresh` run and Sunday's
+  scheduled one, say) rewrites the table, each part's average over the
+  runs. Each batch runs on a runner of its own, and runners differ: in the
+  13 batch jobs of four from-scratch runs (47468565770, 47496238581,
+  47496240331, 47515699363) a batch's parts took 0.8 to 1.3 times their
+  average over the four, and the plan of 47515699363, about 46 minutes on
+  each of three batches, took 36, 50 and 65. One run's times bake each
+  runner's speed into its batch's parts. Tested on those four runs, each
+  run's batches predicted from the other three (2026-12-05): the
+  predicted two-process build of a batch was off by 14 % on average with
+  the parts' averages, against 18.5 % with one run's times (most of
+  what is left is the next runner's own speed, which no table knows).
+  Fitting each job's runner speed and
+  dividing it out instead did worse (19 %), mostly on the batch of
+  `Part5` .. `Part16`, which ran slower than its parts' times on other
+  runners suggest. The table is the average of those four runs.
   Measured on 2026-12-04 (logos's proofs restored): from scratch, 81
   minutes with four batches, each part importing the one before (run
   47285747865: `base` 33, batches 29 to 40, `final` 4), where the single
