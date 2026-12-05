@@ -6,6 +6,7 @@ run side by side (.github/workflows/proofs.yml).
   scripts/proofs-plan base
   scripts/proofs-plan first MODULE TARGET...
   scripts/proofs-plan stale [--out DIR] [--batches K] [--min-gain MIN] < OUT-OF-DATE
+  scripts/proofs-plan build [--jobs J] PART...
   scripts/proofs-plan times LOG... > proofs-cpc/part-seconds.tsv
 
 The generated proofs, the `CpcProofs.Part*` modules (written by Ethos's
@@ -81,6 +82,24 @@ estimated from its source's size, 0.65 s a KiB (the from-scratch build of
 is rough part by part (correlation 0.4 with the measured times: the largest
 took 744 s, the median 100 s).
 
+`build` builds the parts PART... (with Lake, in proofs-cpc/), for
+scripts/proofs-build --parts: first what they import that is not one of
+them (`CpcProofs.Head` and what it imports, built by the base), then the
+parts, each by a Lake of its own, J (default 2) at a time, in the order
+`stale` simulates: of the parts whose imports are built, the one with the
+longest chain of estimated work after it first. One Lake for all of them
+starts the parts that are ready in the targets' order (Lean's task queue,
+first come first served), forwards in one job and backwards in another,
+whatever the plan: the batch jobs of runs 47468565770, 47496238581 and
+47496240331 built their parts in exactly the reverse of the batch's order
+(their spans within 0.3 minutes of that order's simulation, on the parts'
+own times), so the batch of `Part5` .. `Part16` built its other parts
+first and then the group's 46 minutes alone (59 minutes in all where the
+plan's order makes 48, in 47496238581); in 47515699363 it went forwards,
+and the group's chain (`Part11` .. `Part16`, one at a time) waited behind
+the other parts at each step (63 minutes, against 56). A part that fails
+stops only the parts that import it; it exits 1 if any failed.
+
 `times` writes that table from the logs of from-scratch builds (the lines
 where Lake says `Built CpcProofs.Part<k> (<time>)`), for the parts as they
 are now: each part's average over the runs that timed it. A LOG is a batch
@@ -99,7 +118,9 @@ import argparse
 import heapq
 import json
 import math
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -236,9 +257,10 @@ def first(args):
             print(f"{phase}\t{m}")
 
 
-def simulate(mods, info):
-    """The minutes JOBS Lean processes take to build MODS, a set of parts
-    closed under the imports among them, critical path first."""
+def graph(mods, info):
+    """MODS's imports among themselves, the parts that import each, and a
+    part's priority: its estimated seconds and those of the longest chain
+    of parts in MODS that import it (the critical path first)."""
     deps = {m: [d for d in info[m]["parts"] if d in mods] for m in mods}
     users = {m: [] for m in mods}
     for m, ds in deps.items():
@@ -250,6 +272,14 @@ def simulate(mods, info):
         if m not in tail:
             tail[m] = info[m]["seconds"] + max((t(u) for u in users[m]), default=0)
         return tail[m]
+
+    return deps, users, t
+
+
+def simulate(mods, info):
+    """The minutes JOBS Lean processes take to build MODS, a set of parts
+    closed under the imports among them, critical path first."""
+    deps, users, t = graph(mods, info)
 
     left = {m: len(ds) for m, ds in deps.items()}
     ready = [(-t(m), m) for m in mods if left[m] == 0]
@@ -358,6 +388,51 @@ def stale(args):
             dict(plan, members={b: mods for b, mods in enumerate(batches, 1)}), indent=1) + "\n")
 
 
+def build(args):
+    """Builds the parts ARGS.MODULES, critical path first (see the
+    docstring)."""
+    info = parts()
+    mods = set(args.modules)
+    unknown = sorted(mods - set(info))
+    if unknown:
+        sys.exit(f"scripts/proofs-plan: not parts: {' '.join(unknown)}")
+    deps, users, t = graph(mods, info)
+    lake = lambda *targets: subprocess.Popen(["lake", "build", *targets], cwd=PROJECT)
+    # what the parts import that is not one of them (CpcProofs.Head and what
+    # it imports, built by the base): once, before the parts, so that no two
+    # Lakes build one module
+    below = sorted({"CpcProofs.Head"} | {o for m in mods for o in info[m]["other"]
+                                         if source(o).is_file()}
+                   | {d for m in mods for d in info[m]["parts"] if d not in mods})
+    if lake(*below).wait() != 0:
+        sys.exit(f"scripts/proofs-plan: lake build {' '.join(below)} failed")
+    left = {m: len(ds) for m, ds in deps.items()}
+    ready = [(-t(m), m) for m in mods if left[m] == 0]
+    heapq.heapify(ready)
+    running, failed = {}, []
+    while ready or running:
+        while ready and len(running) < args.jobs:
+            _, m = heapq.heappop(ready)
+            print(f"proofs-plan: building {m} (about {info[m]['seconds'] / 60:.0f} minutes, "
+                  f"{t(m) / 60:.0f} to the end of its chain)", file=sys.stderr, flush=True)
+            proc = lake(m)
+            running[proc.pid] = (proc, m)
+        pid, status = os.wait()
+        if pid not in running:
+            continue
+        proc, m = running.pop(pid)
+        if os.waitstatus_to_exitcode(status) != 0:
+            failed.append(m)
+            continue
+        for u in users[m]:
+            left[u] -= 1
+            if left[u] == 0:
+                heapq.heappush(ready, (-t(u), u))
+    if failed:
+        # (and what imports them is not built)
+        sys.exit(f"scripts/proofs-plan: lake build failed for {' '.join(sorted(failed))}")
+
+
 def times(args):
     """The table of measured times from build logs (see the docstring)."""
     built = re.compile(r"Built (CpcProofs\.Part\d+) \((\d+(?:\.\d+)?)(m?s)\)")
@@ -389,11 +464,14 @@ def main():
     s.add_argument("--out")
     s.add_argument("--batches", type=int, default=6)
     s.add_argument("--min-gain", type=float, default=13)
+    b = sub.add_parser("build")
+    b.add_argument("--jobs", type=int, default=JOBS)
+    b.add_argument("modules", nargs="+")
     t = sub.add_parser("times")
     t.add_argument("logs", nargs="+")
     args = ap.parse_args()
     {"parts": all_parts, "base": base, "first": first, "stale": stale,
-     "times": times}[args.cmd](args)
+     "build": build, "times": times}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -1564,6 +1564,27 @@ cached and built incrementally:
   dividing it out instead did worse (19 %), mostly on the batch of
   `Part5` .. `Part16`, which ran slower than its parts' times on other
   runners suggest. The table is the average of those four runs.
+  That batch was the longest in B/C/D's plan (about 46 minutes) and took
+  59, 48 and 63, for the order Lake built it in, not for its parts' times:
+  one Lake starts the parts that are ready in the order of its targets
+  (first come first served), and that went backwards in A, B and C (each
+  of their ten batch jobs' span within 0.3 minutes of that order's
+  simulation, on the parts' own times) and forwards in D. Backwards, the
+  batch's 16 other parts went first (10 to 13 minutes) and the group's
+  46-odd minutes came after them, the last ones alone; forwards, the
+  group's chain of small parts (`Part11` .. `Part15`, then `Part16`, 12
+  minutes alone) waited behind other parts at each step. In the plan's
+  order (the longest chain first, as `stale` simulates) the same times
+  make 48, 39 and 56 minutes, and the runs' longest batches 45.6, 48.5,
+  66.8 and 56.4 instead of 44.9, 59.4, 71.7 and 62.6. So the batch jobs
+  build their parts in that order, one Lake a part (`scripts/proofs-build
+  --parts`, `scripts/proofs-plan build`; each Lake starts in seconds). One
+  more effect, smaller and less sure: two of the heavy parts side by side
+  are slower than one beside lighter ones (`Part5`, 433 to 478 s mostly
+  beside light parts, 862 s beside `Part6`; `Part10`, 141 to 163 s, 366 s
+  beside `Part9`), and the plan's order puts `Part5` beside `Part6`: with
+  that, the estimate for the batch is 2 to 5 minutes more (51 and 42 in B
+  and C).
   Measured on 2026-12-04 (logos's proofs restored): from scratch, 81
   minutes with four batches, each part importing the one before (run
   47285747865: `base` 33, batches 29 to 40, `final` 4), where the single
