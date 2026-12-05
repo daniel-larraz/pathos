@@ -421,30 +421,37 @@ def plan(a):
     pinned_by_logos = logos_ethos(lc, logos_new)
     # Which Ethos generates the checkers (Daniel, 2026-12-05): the one
     # logos pins, but the current one if it descends from that.
-    if a.ethos_rev:
-        ethos_new = resolve(ec, a.ethos_rev, "Ethos")
-        applied = "given"
-        note = f"given (--ethos-rev {a.ethos_rev}); logos pins {short(pinned_by_logos)}"
-    elif not pinned_by_logos:
-        fail(f"logos {short(logos_new)} names no ETHOS_VERSION in {ETHOS_PIN_FILE}: give --ethos-rev")
-    else:
+    # The workflow's apply step passes the plan's choice back as --ethos-rev:
+    # it is reported as given only when it is not what the rule chooses.
+    rule = None
+    if pinned_by_logos:
         pinned_by_logos = resolve(ec, pinned_by_logos, "Ethos")
         if ethos_old and ethos_old != pinned_by_logos and is_ancestor(ec, pinned_by_logos, ethos_old):
-            ethos_new = ethos_old
-            applied = "kept"
-            note = (f"the current pin {short(ethos_old)} kept: it descends from {short(pinned_by_logos)}, "
+            rule = (ethos_old, "kept",
+                    f"the current pin {short(ethos_old)} kept: it descends from {short(pinned_by_logos)}, "
                     "which logos pins")
+        elif ethos_old == pinned_by_logos:
+            rule = (pinned_by_logos, "logos", f"the one logos pins, {short(pinned_by_logos)}, as before")
+        elif ethos_old and is_ancestor(ec, ethos_old, pinned_by_logos):
+            rule = (pinned_by_logos, "logos",
+                    f"the one logos pins, {short(pinned_by_logos)}, which descends from the "
+                    f"current pin {short(ethos_old)}")
         else:
-            ethos_new = pinned_by_logos
-            applied = "logos"
-            if ethos_old == pinned_by_logos:
-                note = f"the one logos pins, {short(pinned_by_logos)}, as before"
-            elif ethos_old and is_ancestor(ec, ethos_old, pinned_by_logos):
-                note = (f"the one logos pins, {short(pinned_by_logos)}, which descends from the "
-                        f"current pin {short(ethos_old)}")
-            else:
-                note = (f"the one logos pins, {short(pinned_by_logos)}; the current pin "
-                        f"{short(ethos_old)} is not a descendant of it")
+            rule = (pinned_by_logos, "logos",
+                    f"the one logos pins, {short(pinned_by_logos)}; the current pin "
+                    f"{short(ethos_old)} is not a descendant of it")
+    if a.ethos_rev:
+        given = resolve(ec, a.ethos_rev, "Ethos")
+        if rule and rule[0] == given:
+            ethos_new, applied, note = rule
+        else:
+            ethos_new = given
+            applied = "given"
+            note = f"given (--ethos-rev {a.ethos_rev}); logos pins {short(pinned_by_logos) if pinned_by_logos else 'none'}"
+    elif rule is None:
+        fail(f"logos {short(logos_new)} names no ETHOS_VERSION in {ETHOS_PIN_FILE}: give --ethos-rev")
+    else:
+        ethos_new, applied, note = rule
     want = {"logos": logos_new, "ethos": ethos_new}
     stale = sorted(place for place, (kind, v) in pins.items() if v != want[kind])
     return {
