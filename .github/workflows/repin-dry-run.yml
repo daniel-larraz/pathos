@@ -346,9 +346,15 @@ jobs:
             ${{ steps.tools.outputs.dir }}/aeneas/charon/charon/rust-toolchain
           key: ${{ steps.tools.outputs.key }}
 
+      # Charon's Makefile runs `cargo fmt` as it builds, with the nightly
+      # its rust-toolchain file names, which rustup installs on first use
+      # with the profile set: the runner's is minimal, without rustfmt
+      # (run 47548951540). The default profile has it. (A restored build
+      # only runs Charon, which needs no rustfmt: the step after this one.)
       - name: Build Charon and Aeneas
         if: steps.restore-tools.outputs.cache-hit != 'true'
         run: |
+          rustup set profile default
           sudo apt-get install -y opam
           opam init --bare --disable-sandboxing --yes --no-setup
           scripts/aeneas-setup "$TOOLS" --jobs 4
