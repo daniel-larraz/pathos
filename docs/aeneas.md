@@ -155,14 +155,14 @@ exist; none is filed)
   and each pattern, and at about seventeen levels Aeneas's printer breaks a
   pattern over two lines where Lean cannot read it. A generated body is cut
   after 12 statements and goes on in a further function; cases are tried in
-  groups of four.
+  groups of eight (sixteen levels).
 - A loop must not be in a function that is called again from inside the
   loop, if the loop is written with Aeneas's `loop` combinator (its
   default): Lean cannot show the definition monotone. 21 of the 65 programs
   of CPC that are compiled to a loop are like that, so Aeneas is run with
   `-loops-to-rec`, which writes every loop as a recursive function.
 - The three largest groups of functions that call each other (`$eo_typeof`
-  with the list operators, `$run_evaluate`, `$eo_to_smt`: 220 to 270
+  with the list operators, `$run_evaluate`, `$eo_to_smt`: 205 to 231
   definitions in one `mutual` block each) need more of Lean's work than
   Aeneas's default limit allows: `-max-heartbeats 20000000`.
 

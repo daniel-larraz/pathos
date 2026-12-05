@@ -2841,66 +2841,54 @@ theorem cases_0_0_eo__24derivative_spec (n : Nat) (ih : Specs n) (s : Store) (a0
     cases_0_0_eo__24derivative s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok (some t) =>
-        ∃ res, (∀ d, firstSome [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] d = res) ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__derivative.case_0 x_a0 x_a1 = none ∧ EoCases.__derivative.case_1 x_a0 x_a1 = none ∧ EoCases.__derivative.case_2 x_a0 x_a1 = none ∧ EoCases.__derivative.case_3 x_a0 x_a1 = none
+        ∃ res, (∀ d, firstSome [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__derivative.case_0 x_a0 x_a1 = none ∧ EoCases.__derivative.case_1 x_a0 x_a1 = none ∧ EoCases.__derivative.case_2 x_a0 x_a1 = none ∧ EoCases.__derivative.case_3 x_a0 x_a1 = none ∧ EoCases.__derivative.case_4 x_a0 x_a1 = none ∧ EoCases.__derivative.case_5 x_a0 x_a1 = none ∧ EoCases.__derivative.case_6 x_a0 x_a1 = none ∧ EoCases.__derivative.case_7 x_a0 x_a1 = none
       | core.result.Result.Err _ => True ⦄div := by
   unfold cases_0_0_eo__24derivative
   have hG := Store.Grows.refl s
   group_step with case_0_eo__24derivative_spec n ih s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1 hn_a0 hn_a1
     as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] = [] ++ [EoCases.__derivative.case_0 x_a0 x_a1] ++ [EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] from rfl)
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [] ++ [EoCases.__derivative.case_0 x_a0 x_a1] ++ [EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
     otherwise ⟨hl_0⟩ using hn_a0 hn_a1
   group_step with case_1_eo__24derivative_spec n ih s1 a0 a1 x_a0 x_a1 hinv1 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
     as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1] ++ [EoCases.__derivative.case_1 x_a0 x_a1] ++ [EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] from rfl)
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1] ++ [EoCases.__derivative.case_1 x_a0 x_a1] ++ [EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
     otherwise ⟨hl_1⟩ using hn_a0 hn_a1 hl_0
   group_step with case_2_eo__24derivative_spec n ih s2 a0 a1 x_a0 x_a1 hinv2 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
     as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1] ++ [EoCases.__derivative.case_2 x_a0 x_a1] ++ [EoCases.__derivative.case_3 x_a0 x_a1] from rfl)
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1] ++ [EoCases.__derivative.case_2 x_a0 x_a1] ++ [EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
     otherwise ⟨hl_2⟩ using hn_a0 hn_a1 hl_0 hl_1
   group_step with case_3_eo__24derivative_spec n ih s3 a0 a1 x_a0 x_a1 hinv3 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
     as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1] ++ [EoCases.__derivative.case_3 x_a0 x_a1] ++ [] from rfl)
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1] ++ [EoCases.__derivative.case_3 x_a0 x_a1] ++ [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
     otherwise ⟨hl_3⟩ using hn_a0 hn_a1 hl_0 hl_1 hl_2
-  group_none hinv4 hG with ⟨hl_0, hl_1, hl_2, hl_3⟩
+  group_step with case_4_eo__24derivative_spec n ih s4 a0 a1 x_a0 x_a1 hinv4 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] ++ [EoCases.__derivative.case_4 x_a0 x_a1] ++ [EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
+    otherwise ⟨hl_4⟩ using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3
+  group_step with case_5_eo__24derivative_spec n ih s5 a0 a1 x_a0 x_a1 hinv5 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1] ++ [EoCases.__derivative.case_5 x_a0 x_a1] ++ [EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
+    otherwise ⟨hl_5⟩ using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3 hl_4
+  group_step with case_6_eo__24derivative_spec n ih s6 a0 a1 x_a0 x_a1 hinv6 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1] ++ [EoCases.__derivative.case_6 x_a0 x_a1] ++ [EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
+    otherwise ⟨hl_6⟩ using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3 hl_4 hl_5
+  group_step with case_7_eo__24derivative_spec n ih s7 a0 a1 x_a0 x_a1 hinv7 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1] ++ [EoCases.__derivative.case_7 x_a0 x_a1] ++ [] from rfl)
+    otherwise ⟨hl_7⟩ using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3 hl_4 hl_5 hl_6
+  group_none hinv8 hG with ⟨hl_0, hl_1, hl_2, hl_3, hl_4, hl_5, hl_6, hl_7⟩
 
 theorem cases_0_1_eo__24derivative_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _)
     (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (hn_a0 : x_a0 ≠ Eo.Term.Stuck) (hn_a1 : x_a1 ≠ Eo.Term.Stuck) :
     cases_0_1_eo__24derivative s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok (some t) =>
-        ∃ res, (∀ d, firstSome [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] d = res) ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__derivative.case_4 x_a0 x_a1 = none ∧ EoCases.__derivative.case_5 x_a0 x_a1 = none ∧ EoCases.__derivative.case_6 x_a0 x_a1 = none ∧ EoCases.__derivative.case_7 x_a0 x_a1 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold cases_0_1_eo__24derivative
-  have hG := Store.Grows.refl s
-  group_step with case_4_eo__24derivative_spec n ih s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1 hn_a0 hn_a1
-    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [] ++ [EoCases.__derivative.case_4 x_a0 x_a1] ++ [EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
-    otherwise ⟨hl_4⟩ using hn_a0 hn_a1
-  group_step with case_5_eo__24derivative_spec n ih s1 a0 a1 x_a0 x_a1 hinv1 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
-    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_4 x_a0 x_a1] ++ [EoCases.__derivative.case_5 x_a0 x_a1] ++ [EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
-    otherwise ⟨hl_5⟩ using hn_a0 hn_a1 hl_4
-  group_step with case_6_eo__24derivative_spec n ih s2 a0 a1 x_a0 x_a1 hinv2 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
-    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1] ++ [EoCases.__derivative.case_6 x_a0 x_a1] ++ [EoCases.__derivative.case_7 x_a0 x_a1] from rfl)
-    otherwise ⟨hl_6⟩ using hn_a0 hn_a1 hl_4 hl_5
-  group_step with case_7_eo__24derivative_spec n ih s3 a0 a1 x_a0 x_a1 hinv3 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
-    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] = [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1] ++ [EoCases.__derivative.case_7 x_a0 x_a1] ++ [] from rfl)
-    otherwise ⟨hl_7⟩ using hn_a0 hn_a1 hl_4 hl_5 hl_6
-  group_none hinv4 hG with ⟨hl_4, hl_5, hl_6, hl_7⟩
-
-theorem cases_0_2_eo__24derivative_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 : Term) (x_a0 : _) (x_a1 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (hn_a0 : x_a0 ≠ Eo.Term.Stuck) (hn_a1 : x_a1 ≠ Eo.Term.Stuck) :
-    cases_0_2_eo__24derivative s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
         ∃ res, (∀ d, firstSome [EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] d = res) ∧ Represents.rep s' t res
       | core.result.Result.Ok none => EoCases.__derivative.case_8 x_a0 x_a1 = none ∧ EoCases.__derivative.case_9 x_a0 x_a1 = none ∧ EoCases.__derivative.case_10 x_a0 x_a1 = none
       | core.result.Result.Err _ => True ⦄div := by
-  unfold cases_0_2_eo__24derivative
+  unfold cases_0_1_eo__24derivative
   have hG := Store.Grows.refl s
   group_step with case_8_eo__24derivative_spec n ih s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1 hn_a0 hn_a1
     as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1
@@ -2938,17 +2926,13 @@ theorem body_eo__24derivative_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 :
   stuck_check h_a1 : x_a1 as hn_a1 else hinv hG
   body_group_step with cases_0_0_eo__24derivative_spec n ih s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1 hn_a0 hn_a1
     as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1, EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] = [] ++ [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] ++ [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1, EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] from rfl)
-    otherwise ⟨hl_0, hl_1, hl_2, hl_3⟩ using hn_a0 hn_a1
+    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1, EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] = [] ++ [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] ++ [EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] from rfl)
+    otherwise ⟨hl_0, hl_1, hl_2, hl_3, hl_4, hl_5, hl_6, hl_7⟩ using hn_a0 hn_a1
   body_group_step with cases_0_1_eo__24derivative_spec n ih s1 a0 a1 x_a0 x_a1 hinv1 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
     as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1
-    split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1, EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1] ++ [EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] ++ [EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] from rfl)
-    otherwise ⟨hl_4, hl_5, hl_6, hl_7⟩ using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3
-  body_group_step with cases_0_2_eo__24derivative_spec n ih s2 a0 a1 x_a0 x_a1 hinv2 h64 (hG.rem hrem) h_a0 h_a1 hn_a0 hn_a1
-    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1
     split (show [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1, EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] = [EoCases.__derivative.case_0 x_a0 x_a1, EoCases.__derivative.case_1 x_a0 x_a1, EoCases.__derivative.case_2 x_a0 x_a1, EoCases.__derivative.case_3 x_a0 x_a1, EoCases.__derivative.case_4 x_a0 x_a1, EoCases.__derivative.case_5 x_a0 x_a1, EoCases.__derivative.case_6 x_a0 x_a1, EoCases.__derivative.case_7 x_a0 x_a1] ++ [EoCases.__derivative.case_8 x_a0 x_a1, EoCases.__derivative.case_9 x_a0 x_a1, EoCases.__derivative.case_10 x_a0 x_a1] ++ [] from rfl)
     otherwise ⟨hl_8, hl_9, hl_10⟩ using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3 hl_4 hl_5 hl_6 hl_7
-  body_stuck hinv3 hG using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3 hl_4 hl_5 hl_6 hl_7 hl_8 hl_9 hl_10 in EoCases.__derivative.case_0 EoCases.__derivative.case_1 EoCases.__derivative.case_2 EoCases.__derivative.case_3 EoCases.__derivative.case_4 EoCases.__derivative.case_5 EoCases.__derivative.case_6 EoCases.__derivative.case_7 EoCases.__derivative.case_8 EoCases.__derivative.case_9 EoCases.__derivative.case_10
+  body_stuck hinv2 hG using hn_a0 hn_a1 hl_0 hl_1 hl_2 hl_3 hl_4 hl_5 hl_6 hl_7 hl_8 hl_9 hl_10 in EoCases.__derivative.case_0 EoCases.__derivative.case_1 EoCases.__derivative.case_2 EoCases.__derivative.case_3 EoCases.__derivative.case_4 EoCases.__derivative.case_5 EoCases.__derivative.case_6 EoCases.__derivative.case_7 EoCases.__derivative.case_8 EoCases.__derivative.case_9 EoCases.__derivative.case_10
 
 theorem eo__24derivative_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24derivative.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1

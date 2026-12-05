@@ -87,6 +87,7 @@ public import CpcProofs.Part84
 public import CpcProofs.Part85
 public import CpcProofs.Part86
 public import CpcProofs.Part87
+public import CpcProofs.Part88
 public import CpcChecker
 public import Cpc.Logos
 import all Cpc.Logos
