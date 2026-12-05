@@ -43,7 +43,7 @@ of CPC that are compiled to a loop are like that.
 `-max-heartbeats` is the limit on Lean's work for one definition that
 Aeneas writes into the file. With its default of 1,000,000 the three
 largest groups of functions that call each other (`$eo_typeof`,
-`$run_evaluate` and `$eo_to_smt` with what they call back: 220 to 270
+`$run_evaluate` and `$eo_to_smt` with what they call back: 205 to 231
 functions each) do not compile; they do with twenty times that.
 
 Why one part at a time, and why few cores: Aeneas translates the

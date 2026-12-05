@@ -1042,7 +1042,7 @@ elab "logos_eq_large" : tactic =>
 
 /-! ## Groups of cases
 
-A program with more than four cases tries them in groups of four, and the
+A program with more than eight cases tries them in groups of eight, and the
 groups in groups (`cases_<d>_<g>`). A group answers what the first of its
 cases that answers does (`∀ d, firstSome [the cases] d = res`), or none of
 its cases answers. -/
