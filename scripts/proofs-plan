@@ -4,6 +4,7 @@ run side by side (.github/workflows/proofs.yml).
 
   scripts/proofs-plan parts
   scripts/proofs-plan base
+  scripts/proofs-plan first MODULE TARGET...
   scripts/proofs-plan stale [--out DIR] [--batches K] [--min-gain MIN] < OUT-OF-DATE
   scripts/proofs-plan times LOG... > proofs-cpc/part-seconds.tsv
 
@@ -22,6 +23,23 @@ that import each other in one.
 
 `base` prints the targets that build the base: `CpcProofs.Head`, and any
 other module of the project that a part imports (none, 2026-12-03).
+
+`first` splits the build of TARGET... (modules of the project) so that
+MODULE and the modules it imports go first, for scripts/proofs-build
+--first: it prints `before`, `beside` and `chain` lines, each with a module
+(tab-separated). `before`: what MODULE imports that the others need too
+(and the packages' modules that MODULE's own import), built first; then
+`chain`, MODULE, built by a Lake of its own with one Lean process, side by
+side with `beside`, every other module that does not import MODULE, built
+by a Lake of its own with the rest of the processes. The two share no
+module that is not built yet (so that no module is built twice at once).
+The modules that import MODULE come after both. It reads the sources'
+imports, so the library's instance (scripts/proofs-instance) must be
+written. For the base it is `CpcChecker`: Lake starts a module when it is
+ready, first come first served (Lean's task queue), so the translated
+checker's thirteen parts, which import one another and take about 13
+minutes in a row, waited behind modules ready before them, and the base
+ended with the last parts alone (run 47483958381).
 
 `stale` reads the modules that `lake build --no-build` found out of date
 among the parts, once the base is built (Lake names a module out of date,
@@ -169,6 +187,47 @@ def base(_args):
     print("\n".join(sorted(targets)))
 
 
+def closure(module, project):
+    """MODULE's imports, transitively: those of the project (PROJECT) and
+    the packages' modules they import directly."""
+    seen, todo = set(), [module]
+    while todo:
+        for i in imports(todo.pop()):
+            if i not in seen:
+                seen.add(i)
+                if i in project:
+                    todo.append(i)
+    return seen
+
+
+def first(args):
+    def ours(m):
+        return source(m).is_file()
+
+    project, todo = set(), [args.module] + args.targets
+    while todo:
+        m = todo.pop()
+        if m in project or not ours(m):
+            continue
+        project.add(m)
+        todo.extend(imports(m))
+    deps = {m: closure(m, project) for m in project}
+    chain = {d for d in deps[args.module] if d in project}
+    after = {m for m in project if args.module in deps[m]}
+    beside = project - chain - after - {args.module}
+    before = set()
+    for m in beside:
+        before |= deps[m] & chain
+    for m in list(before):
+        before |= {d for d in deps[m] if d in project}
+    # the packages' modules that the chain imports: built first, so that
+    # the two Lakes do not both build one
+    before |= {d for m in chain - before | {args.module} for d in imports(m) if not ours(d)}
+    for phase, mods in (("before", before), ("chain", {args.module}), ("beside", beside)):
+        for m in sorted(mods):
+            print(f"{phase}\t{m}")
+
+
 def simulate(mods, info):
     """The minutes JOBS Lean processes take to build MODS, a set of parts
     closed under the imports among them, critical path first."""
@@ -311,6 +370,9 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("parts")
     sub.add_parser("base")
+    f = sub.add_parser("first")
+    f.add_argument("module")
+    f.add_argument("targets", nargs="+")
     s = sub.add_parser("stale")
     s.add_argument("--out")
     s.add_argument("--batches", type=int, default=6)
@@ -318,7 +380,8 @@ def main():
     t = sub.add_parser("times")
     t.add_argument("logs", nargs="+")
     args = ap.parse_args()
-    {"parts": all_parts, "base": base, "stale": stale, "times": times}[args.cmd](args)
+    {"parts": all_parts, "base": base, "first": first, "stale": stale,
+     "times": times}[args.cmd](args)
 
 
 if __name__ == "__main__":

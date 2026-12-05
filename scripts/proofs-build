@@ -2,7 +2,8 @@
 # Builds proofs/, the Lean project of the proofs about the compiled checker,
 # after checking that it is pinned as proofs/pins.env says.
 #
-#   scripts/proofs-build [--cpc] [--translate TOOLS] [--no-build] [--no-audit] [TARGET...]
+#   scripts/proofs-build [--cpc] [--translate TOOLS] [--no-build] [--no-audit]
+#                        [--first MODULE] [TARGET...]
 #
 #   --cpc              the full CPC's project, proofs-cpc/, instead of
 #                      proofs/ (CpcMini's): its checker CpcChecker is
@@ -19,6 +20,16 @@
 #   --no-build         only the checks
 #   --no-audit         build, but not the axiom audit (which needs every
 #                      module: for CI's jobs that build only some)
+#   --first MODULE     with --cpc and TARGETs: MODULE and what it imports
+#                      first (scripts/proofs-plan first): what the others
+#                      need of it, then MODULE's own modules by a Lake of
+#                      their own, one Lean process, side by side with a Lake
+#                      that builds every module that does not import MODULE
+#                      with PROOFS_JOBS - 1, then the TARGETs. Lake starts
+#                      a module when it is ready, first come first served,
+#                      so a long chain of imports (the translated checker's
+#                      parts) otherwise waits behind the modules ready before
+#                      it
 #   TARGET...          what to build (default: the project's default targets)
 #
 # The checks: lean-toolchain, lakefile.toml and lake-manifest.json name the
@@ -52,16 +63,20 @@ build=true
 audit=true
 targets=()
 cpc=false
+first=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --cpc) cpc=true; shift ;;
     --translate) tools="$2"; shift 2 ;;
     --no-build) build=false; shift ;;
     --no-audit) audit=false; shift ;;
+    --first) first="$2"; shift 2 ;;
     -*) fail "unknown argument: $1 (see the header of this script)" ;;
     *) targets+=("$1"); shift ;;
   esac
 done
+[[ -z "$first" ]] || { $cpc && [[ ${#targets[@]} -gt 0 ]]; } ||
+  fail "--first needs --cpc and targets"
 
 # The project: CpcMini's, or with --cpc the full CPC's, whose packages are
 # proofs/'s (its lakefile's packagesDir).
@@ -204,6 +219,24 @@ cd "$project"
 # Mathlib's compiled files, if they are not there yet (proofs-cpc/ shares
 # proofs/'s packages).
 [[ -d "$proofs/.lake/packages/mathlib/.lake/build/lib" ]] || lake exe cache get
+if [[ -n "$first" ]]; then
+  plan="$("$root/scripts/proofs-plan" first "$first" "${targets[@]}")" ||
+    fail "scripts/proofs-plan first failed"
+  mapfile -t before < <(awk -F '\t' '$1 == "before" {print "+" $2}' <<< "$plan")
+  mapfile -t beside < <(awk -F '\t' '$1 == "beside" {print "+" $2}' <<< "$plan")
+  side=$((jobs > 1 ? jobs - 1 : 1))
+  echo "proofs-build: first ${before[*]}; then $first (one Lean process) beside ${#beside[@]} modules ($side)"
+  [[ ${#before[@]} -eq 0 ]] || capped lake build "${before[@]}"
+  # Both Lakes under the one cap; each waited for, so that what the other
+  # builds is finished (and kept) when one fails.
+  capped bash -c '
+    side=$1 first=$2; shift 2
+    LEAN_NUM_THREADS=$side lake build "+$first" & chain=$!
+    rc=0
+    if [[ $# -gt 0 ]]; then LEAN_NUM_THREADS=$side lake build "$@" || rc=$?; fi
+    wait "$chain" || rc=$?
+    exit "$rc"' bash "$side" "$first" "${beside[@]}"
+fi
 capped lake build "${targets[@]}"
 if $audit && [[ -x "$root/scripts/proofs-axioms" ]]; then
   if $cpc; then capped "$root/scripts/proofs-axioms" --cpc; else capped "$root/scripts/proofs-axioms"; fi
