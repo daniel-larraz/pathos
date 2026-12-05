@@ -179,6 +179,9 @@ current `main` of either has moved in a way pathos does not follow yet:
 `scripts/logos-drift` says whether a move of logos's `main` would need
 more than a bump of the pins (the regenerated checker differs, or a logos
 declaration the theorem is stated with changed). Both block nothing.
+Another nightly workflow, [repin-dry-run.yml](.github/workflows/repin-dry-run.yml),
+tries the re-pin to logos's `main` on a throwaway branch (`scripts/repin`),
+runs CI and Proofs on it, and opens a pull request when all is green.
 [docs/maintaining.md](docs/maintaining.md) says what to do when one is
 red, and how to re-pin.
 
