@@ -8,10 +8,10 @@ of each:
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
   [difftest.env](../difftest.env)). The two may differ: today the checker
-  is generated at `338508e2`, one commit on the reference `97ce8fce`
-  that is not yet on cvc5/ethos's main (rust-meta tries a program's cases
-  in groups of eight rather than four; branch `rust-meta-groups-of-8` of
-  `HARNESS_REPO`, where `scripts/generate-cpc --from-note` finds it), and
+  is generated at `4387d4c6`, cvc5/ethos's main two commits after the
+  reference `97ce8fce` (#313, which changes how the C++ checker reads
+  `let` in reference files and proofs, and #314, with which rust-meta
+  tries a program's cases in groups of eight rather than four), and
   logos pins `604726b5`, three commits before the reference (#307 and
   #309, which change only the C++ checker's front end, and #311, a trace
   line).

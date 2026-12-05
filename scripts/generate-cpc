@@ -103,15 +103,15 @@ source "$root/difftest.env"
 # lean_meta's template of logos's parser writing string literals as code
 # points (#308), which logos pins since cvc5/logos#553; cvc5/ethos's main
 # at 97ce8fce goes on with #307, #309 and #311, which do not change what
-# rust-meta writes; and one commit on it, not yet on cvc5/ethos's main
-# (branch rust-meta-groups-of-8 of HARNESS_REPO, which --from-note looks
-# in): a program's cases are tried in groups of eight rather than four, so
-# that the largest mutual blocks have half the group functions.
-default_rev=338508e27a6dab871e64354678b3f00dbe3c7a09
+# rust-meta writes, then with #313 (reference checking of let; the
+# signature is read the same) and #314 (4387d4c6): a program's cases are
+# tried in groups of eight rather than four, so that the largest mutual
+# blocks have fewer group functions.
+default_rev=4387d4c6a757cb43ca465959bccd4c4b4a04d84a
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=338508e27a6dab871e64354678b3f00dbe3c7a09
+mini_default_rev=4387d4c6a757cb43ca465959bccd4c4b4a04d84a
 mini_logos_rev=0fddfb6b9a5a1deb6fd931b68c32ec10b69e30da
 
 me=generate-cpc
