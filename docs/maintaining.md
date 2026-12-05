@@ -8,12 +8,12 @@ of each:
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
   [difftest.env](../difftest.env)). The two are the same commit today
-  (`6a4c7d13`), but nothing requires it.
+  (`604726b5`), but nothing requires it.
 - **logos.** Its CPC signature is what the checker is compiled from
   (`LOGOS_REV` in `difftest.env`), and its Lean definitions and soundness
   proofs are what the theorem is about and rests on (`LOGOS_PROOFS_REV` in
   [proofs/pins.env](../proofs/pins.env)). The two are the same revision
-  (`184a08ac`), and `scripts/proofs-build` checks that the other places
+  (`0fddfb6b`), and `scripts/proofs-build` checks that the other places
   that name it agree.
 
 A workflow of its own, [drift.yml](../.github/workflows/drift.yml) ("Drift
@@ -129,7 +129,7 @@ Like the Ethos job it blocks nothing.
 Four runs show the outcomes (2026-12-02, pathos `982b2f88`, locally;
 times on a warm work directory, the first run takes about a minute more
 to clone logos and build the generator). The program counts are of that
-time; the checker has 1,130 programs at `184a08ac`.
+time; the checker has 1,134 programs at `0fddfb6b`.
 
 | logos | Result |
 | --- | --- |
