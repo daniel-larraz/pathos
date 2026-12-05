@@ -394,10 +394,10 @@ jobs:
           sort -k2 -n "$RUNNER_TEMP/memory.log" | tail -n 1 | awk '{print "peak memory in use: " $2 " MiB (at " $1 " UTC)"}'
           echo "the Lean processes' resident memory at its most, together (MiB, UTC):"
           awk '{s[$1] += $2; l[$1] = l[$1] " " $3 " " $2} END {for (t in s) print s[t], t, l[t]}' \
-            "$RUNNER_TEMP/memory-lean.log" | sort -rn | head -n 5
+            "$RUNNER_TEMP/memory-lean.log" | sort -rn | awk 'NR <= 5'
           echo "each module's Lean process at its most (MiB):"
           awk '{if ($2 > m[$3]) m[$3] = $2} END {for (f in m) print m[f], f}' \
-            "$RUNNER_TEMP/memory-lean.log" | sort -rn | head -n 30
+            "$RUNNER_TEMP/memory-lean.log" | sort -rn | awk 'NR <= 30'
           df -h /
 
   # The parts out of date, in batches (scripts/proofs-plan: parts that
@@ -514,7 +514,7 @@ jobs:
           sort -k2 -n "$RUNNER_TEMP/memory.log" | tail -n 1 | awk '{print "peak memory in use: " $2 " MiB (at " $1 " UTC)"}'
           echo "the Lean processes' resident memory at its most, together (MiB, UTC):"
           awk '{s[$1] += $2; l[$1] = l[$1] " " $3 " " $2} END {for (t in s) print s[t], t, l[t]}' \
-            "$RUNNER_TEMP/memory-lean.log" | sort -rn | head -n 5
+            "$RUNNER_TEMP/memory-lean.log" | sort -rn | awk 'NR <= 5'
           echo "each part's Lean process at its most (MiB):"
           awk '{if ($2 > m[$3]) m[$3] = $2} END {for (f in m) print m[f], f}' \
             "$RUNNER_TEMP/memory-lean.log" | sort -rn
