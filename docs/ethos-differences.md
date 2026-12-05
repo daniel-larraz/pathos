@@ -11,13 +11,17 @@ first is behaviour of Ethos that looks like a bug and that pathos
 reproduces, so as to stay comparable with the reference. The second is
 where pathos does not behave like Ethos.
 
-The reference is Ethos `604726b5` (cvc5/ethos main, 2026-12-04; its
-`src/` and `tests/` are those of `6a4c7d13`, 2026-12-03). Its
+The reference is Ethos `10a4a049` (cvc5/ethos main, 2026-12-04). Its
 checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
 configurable maximum code point), #292 (`define-fun` in reference files),
 #296 and #297 (`eo::concat` and `eo::extract` past `2^32 - 1` characters or
-bits are errors), #278 (`as` on symbols that are not ambiguous) and #301
-(the datatypes of one `declare-datatypes` must have distinct names). "Probed"
+bits are errors), #278 (`as` on symbols that are not ambiguous), #301
+(the datatypes of one `declare-datatypes` must have distinct names), #307
+(the nil of an overload is computed for the overload being tried) and #309
+(no character of a string literal or a quoted symbol is dropped, and a
+tab, line feed or carriage return in a string literal is an error; a
+reference file has exactly one `check-sat` or `check-sat-assuming`, and
+the commands after it do not change its assertions). "Probed"
 means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 
@@ -44,7 +48,7 @@ pathos follows in a milestone of its own.
 | A failed program application is not tried again in the same evaluation, so `*** Bad number of arguments ...` and `No program defined for ...` appear once per evaluation, not once per occurrence. | `TypeChecker::evaluate` stores the null result in its cache of program applications. | Probed |
 | An `eo::` operator applied to the wrong number of arguments is not evaluated; each attempt warns `Wrong number of arguments when applying literal op <kind>, <n> arguments ([<arguments>])`. A recursive program whose `eo::ite` condition is such an application, e.g. `(eo::is_eq x)`, never stops: it warns on every call. | `TypeChecker::evaluateLiteralOpInternal` returns the null expression, and the application stays as it is. | Probed (stopped after 20 seconds and two million warnings) |
 | The nil terminator of an operator with a parameterized terminator is found through the operator's type even if that type does not have two arguments: for `(-> T L)` the "second argument type" is the first child of `L`. | `TypeChecker::evaluateNil` asserts the shape only in debug builds. | Probed |
-| A character outside printable ASCII in a string literal is dropped: `"a<tab>b"` is `"ab"`, for a raw tab, line feed or carriage return (the lexer refuses the other control characters, and the parser bytes from 128 up). The name of a bound variable is read as a string literal, so `\|a<tab>b\|` and `ab` are one variable, and so are two quoted names that differ only in bytes from 128 up. | `String::addCharToInternal` builds an error message for such a character and then discards it, without adding the character; `State::getBoundVar` names the variable with a string literal of the symbol. | Probed (2026-12-04, Ethos `6a4c7d13` with CPC): `"a<tab>b"` and `"ab"` are equal for `refl`. Only `pathos-eo`: `pathos` keeps every character, as logos does ([pathos-cpc.md](pathos-cpc.md)) |
+| A byte from 128 up in a quoted symbol is a character of its own in the name of a bound variable, which is read as a string literal of the symbol's bytes: `\|é\|` is the variable named `"\u{c3}\u{a9}"`, not `"\u{e9}"`. (Until #309, these bytes, and a raw tab, line feed or carriage return, were dropped, from names and string literals alike, so that `\|a<tab>b\|` and `ab` were one variable; in a string literal the parser refuses them now.) | `String::toInternal` adds each `char` of the text as its value (`addCharToInternal`), and `State::getBoundVar` names the variable with a string literal of the symbol. | Probed (2026-12-04, Ethos `10a4a049`): `(forall ((\|é<newline>\| Int)) ...)` prints its variable as `(eo::var "\u{c3}\u{a9}\u{a}" Int)`. Only `pathos-eo`: `pathos` decodes the name as UTF-8, as logos does ([pathos-cpc.md](pathos-cpc.md)) |
 | Substitution can capture: a bound variable is `(eo::var "x" T)`, one for each name and type, and `let` and a `define` with parameters put the value or argument in place without renaming, so a binder of `x` in the body captures an `x` the value has free. `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` is the term `(forall ((x Int)) (forall ((x Int)) (= x x)))`, and so is `(forall ((x Int)) (f x))` with `(define f ((y Int)) (forall ((x Int)) (= x y)))`. | `State::getBoundVar` makes one variable of a name and type; `ExprParser` binds a `let` symbol to its value, and macro application substitutes with `TypeChecker::evaluate`. | Probed (2026-12-04, Ethos `6a4c7d13` with CPC): both refutations of those equalities are `correct`, a proof of a false statement. Not reported. Only `pathos-eo`: `pathos` refuses such an input with a parse error, as logos does since cvc5/logos#552 ([pathos-cpc.md](pathos-cpc.md), `refuse_capture`) |
 
 ## Where pathos differs

@@ -28,11 +28,13 @@ pub struct Options {
     /// higher-order equality `(= f (lambda (x) t))` instead of
     /// `(forall (x) (= (f x) t))`.
     pub reference_define_fun_ho: bool,
-    /// Keep every character of a string literal and of a bound variable's
-    /// name, as logos does, instead of dropping those outside printable
-    /// ASCII as Ethos does (see [`pathos_term::EoString::parse_keeping_all`]).
-    /// Not an option of Ethos: `pathos` sets it ([`Options::cpc_checker`]),
-    /// `pathos-eo` never does.
+    /// Read string literals and bound variables' names as logos does: as
+    /// UTF-8, a character being a code point, where Ethos takes each byte
+    /// as one; and with every character a string literal holds, where
+    /// Ethos refuses a control character (whitespace other than a space
+    /// included, since cvc5/ethos#309) or a byte from 128 up. Not an option
+    /// of Ethos: `pathos` sets it ([`Options::cpc_checker`]), `pathos-eo`
+    /// never does.
     pub keep_all_chars: bool,
     /// Refuse, with a parse error, a `let` name or a macro argument whose
     /// term mentions a bound variable that a binder between it and its use

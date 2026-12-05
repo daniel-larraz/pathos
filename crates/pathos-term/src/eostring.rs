@@ -58,18 +58,15 @@ fn is_hex_digit(c: char) -> bool {
     c.is_ascii_hexdigit()
 }
 
-/// Adds a character of the text to the string. Unless `keep_all`, one
-/// outside printable ASCII (a raw tab, line feed or carriage return in a
-/// literal, or any byte from 128 up) is dropped, as in Ethos, whose
-/// `addCharToInternal` builds an error message for it and then discards it:
-/// so `pathos-eo` reads `"a<tab>b"` as `"ab"`. With `keep_all`, which
-/// `pathos` uses, every character is kept as its code point, as logos and
-/// SMT-LIB 2.6 do: a raw tab is the code point 9.
-fn add_char(c: char, out: &mut Vec<u32>, keep_all: bool) {
-    let code = u32::from(c);
-    if keep_all || (32..=127).contains(&code) {
-        out.push(code);
-    }
+/// Adds a character of the text to the string: every character is kept as
+/// its code point, whether printable or not, as in Ethos since cvc5/ethos#309
+/// (`addCharToInternal`), and in logos: a raw tab is the code point 9. Ethos
+/// reads bytes, so `pathos-eo`, whose text holds a character per byte, keeps
+/// each byte as a code point; `pathos` decodes UTF-8 first, as logos does.
+/// A character is kept whatever its code point; only an escape sequence is
+/// held to the maximum code point.
+fn add_char(c: char, out: &mut Vec<u32>) {
+    out.push(u32::from(c));
 }
 
 impl EoString {
@@ -78,44 +75,29 @@ impl EoString {
     }
 
     /// Converts text to a string. With `use_escapes`, the SMT-LIB escape
-    /// sequences `폒d1d0` and `\u{d0}` to `\u{d4d3d2d1d0}` denote single
+    /// sequences `\ud3d2d1d0` and `\u{d0}` to `\u{d4d3d2d1d0}` denote single
     /// code points; malformed or out-of-range sequences are kept verbatim.
     pub fn parse(s: &str, use_escapes: bool) -> EoString {
-        EoString::parse_with(s, use_escapes, false)
-    }
-
-    /// As [`EoString::parse`], but every character of `s` is kept, as logos
-    /// keeps it: none is dropped for being outside printable ASCII. `s` is
-    /// text, not bytes: whoever has the bytes decodes them first (logos
-    /// reads its input as UTF-8). A character is kept whatever its code
-    /// point, as in logos; only an escape sequence is held to the maximum
-    /// code point.
-    pub fn parse_keeping_all(s: &str, use_escapes: bool) -> EoString {
-        EoString::parse_with(s, use_escapes, true)
-    }
-
-    fn parse_with(s: &str, use_escapes: bool, keep_all: bool) -> EoString {
-        let add = |c: char, out: &mut Vec<u32>| add_char(c, out, keep_all);
         let chars: Vec<char> = s.chars().collect();
         let mut out = Vec::with_capacity(chars.len());
         let mut i = 0;
         while i < chars.len() {
             let mut si = chars[i];
             if si != '\\' || !use_escapes {
-                add(si, &mut out);
+                add_char(si, &mut out);
                 i += 1;
                 continue;
             }
             // The characters read so far, in case this is not an escape.
             let mut non_esc = Vec::new();
-            add(si, &mut non_esc);
+            add_char(si, &mut non_esc);
             i += 1;
             let mut is_escape = true;
             let mut hex = String::new();
             if i >= chars.len() || chars[i] != 'u' {
                 is_escape = false;
             } else {
-                add(chars[i], &mut non_esc);
+                add_char(chars[i], &mut non_esc);
                 i += 1;
                 let mut is_start = true;
                 let mut is_end = false;
@@ -126,7 +108,7 @@ impl EoString {
                         is_start = false;
                         if si == '{' {
                             has_brace = true;
-                            add(si, &mut non_esc);
+                            add_char(si, &mut non_esc);
                             i += 1;
                             continue;
                         }
@@ -134,7 +116,7 @@ impl EoString {
                         // only ends an escape opened by a brace, with a digit
                         is_escape = has_brace && !hex.is_empty();
                         is_end = true;
-                        add(si, &mut non_esc);
+                        add_char(si, &mut non_esc);
                         i += 1;
                         break;
                     }
@@ -143,7 +125,7 @@ impl EoString {
                         break;
                     }
                     hex.push(si);
-                    add(si, &mut non_esc);
+                    add_char(si, &mut non_esc);
                     i += 1;
                     if !has_brace && hex.len() == 4 {
                         is_end = true;
@@ -258,27 +240,23 @@ mod tests {
     }
 
     #[test]
-    fn unprintable_input_is_dropped() {
-        assert_eq!(EoString::parse("a\tb\nc", true).to_string(), "abc");
-    }
-
-    #[test]
-    fn unprintable_input_is_kept_when_asked() {
-        let s = EoString::parse_keeping_all("a\tb\nc\r\u{e9}", true);
+    fn unprintable_input_is_kept() {
+        let s = EoString::parse("a\tb\nc\r\u{e9}", true);
         assert_eq!(s.code_points(), &[0x61, 9, 0x62, 10, 0x63, 13, 0xe9]);
+        assert_eq!(s.to_string(), "a\\u{9}b\\u{a}c\\u{d}\\u{e9}");
         // escapes are read as before, and a raw character equals its escape
         assert_eq!(
-            EoString::parse_keeping_all("a\\u{9}b", true),
-            EoString::parse_keeping_all("a\tb", true)
+            EoString::parse("a\\u{9}b", true),
+            EoString::parse("a\tb", true)
         );
         // a malformed escape is kept verbatim, its raw characters too
         assert_eq!(
-            EoString::parse_keeping_all("\\u{\t}", true).code_points(),
+            EoString::parse("\\u{\t}", true).code_points(),
             &[0x5c, 0x75, 0x7b, 9, 0x7d]
         );
         // a raw character above the maximum code point is kept, as in logos
         assert_eq!(
-            EoString::parse_keeping_all("\u{10ffff}", false).code_points(),
+            EoString::parse("\u{10ffff}", false).code_points(),
             &[0x10ffff]
         );
     }

@@ -5,10 +5,11 @@
 //! string literals or quoted symbols (`.gitattributes` keeps them so).
 //!
 //! - `str-*`: a string literal keeps every character, as in logos, where
-//!   Ethos drops those outside printable ASCII (and refuses those from 128
-//!   up and the control characters other than whitespace).
+//!   Ethos refuses those outside printable ASCII (until cvc5/ethos#309, it
+//!   dropped a raw tab, line feed or carriage return).
 //! - `var-*`: so does the name of a bound variable: `|a<tab>b|` and `ab`
-//!   are different variables.
+//!   are different variables (in Ethos too since #309; before, they were
+//!   one).
 //! - `s2a`: a sort constructor of arity 2 applied is a sort, as in logos.
 //! - `capture-*`: a `let` value or a macro argument that a binder would
 //!   capture is refused, with a parse error and no verdict, as in logos

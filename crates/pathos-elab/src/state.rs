@@ -43,6 +43,10 @@ pub struct State {
     /// The function that normalizes reference assertions, if given.
     pub(crate) reference_nf: Option<Term>,
     reference_asserts: HashSet<Term>,
+    /// Whether the reference file has had its query, its `check-sat` or
+    /// `check-sat-assuming`: the commands after it do not change the
+    /// reference assertions (cvc5/ethos#309).
+    reference_has_query: bool,
     last_step_proves_false_at_level_zero: bool,
     /// Called with each line Ethos writes to stdout while reading.
     out: Box<dyn FnMut(&str)>,
@@ -77,6 +81,7 @@ impl State {
             skip_includes: false,
             reference_nf: None,
             reference_asserts: HashSet::new(),
+            reference_has_query: false,
             last_step_proves_false_at_level_zero: false,
             out,
             snapshot: None,
@@ -130,7 +135,12 @@ impl State {
     /// far go besides. Otherwise it is in the proof file: the included
     /// files and the reference are forgotten too, since their symbols are
     /// gone, so that both can be given again.
+    /// In a reference file, a reset after the query is ignored: the
+    /// commands after it are not part of it.
     pub fn reset(&mut self, in_reference: bool) {
+        if in_reference && self.reference_has_query {
+            return;
+        }
         self.sym_table = self.builtin_sym_table.clone();
         self.assumptions.clear();
         self.assumptions_size_ctx.clear();
@@ -142,6 +152,7 @@ impl State {
         if !in_reference {
             self.includes.clear();
             self.has_reference = false;
+            self.reference_has_query = false;
             self.reference_nf = None;
         }
         self.with_plugin(|p, st| p.reset(st));
@@ -237,14 +248,35 @@ impl State {
         }
     }
 
-    /// Adds an assertion of the reference file.
+    /// Adds an assertion of the reference file. One after the query is
+    /// ignored, since it is not part of the query.
     pub fn add_reference_assert(&mut self, a: Term) {
+        if self.reference_has_query {
+            return;
+        }
         let aa = self.normalize_reference(a);
         self.reference_asserts.insert(aa);
     }
 
+    /// Forgets the reference assertions, as `reset-assertions` does;
+    /// ignored after the query, which they belong to.
     pub fn clear_reference_asserts(&mut self) {
+        if self.reference_has_query {
+            return;
+        }
         self.reference_asserts.clear();
+    }
+
+    /// Records that the reference file has had its query, after the
+    /// query's assumptions are added. Returns false if it already had one:
+    /// a reference file has exactly one.
+    pub(crate) fn mark_reference_query(&mut self) -> bool {
+        !std::mem::replace(&mut self.reference_has_query, true)
+    }
+
+    /// Whether the reference file has had its query.
+    pub(crate) fn has_reference_query(&self) -> bool {
+        self.reference_has_query
     }
 
     /// Binds a name to a term. A name already bound becomes overloaded: the
@@ -434,6 +466,8 @@ impl State {
         self.assumptions = image.assumptions;
         self.assumptions_size_ctx = image.assumptions_size_ctx;
         self.has_reference = image.has_reference;
+        // a reference is read to its end only once it has had its query
+        self.reference_has_query = image.has_reference;
         self.reference_nf = image.reference_nf;
         self.reference_asserts = image.reference_asserts;
         self.last_step_proves_false_at_level_zero = image.last_step_proves_false_at_level_zero;

@@ -171,11 +171,157 @@ fn reference_files_read_smt_lib() {
         "Error: t.eo:1.20: Could not find symbol Type\n"
     );
     let r = run_as(
-        "(set-logic ALL)\n(declare-fun p () Bool)\n(assert p)\n(get-model)",
+        "(set-logic ALL)\n(declare-fun p () Bool)\n(assert p)\n(check-sat)\n(get-model)",
         false,
         true,
     );
     assert_eq!(r.result, Ok(false));
+}
+
+/// A reference file has exactly one query, `check-sat` or
+/// `check-sat-assuming` (Ethos #309): none is an error at the end of the
+/// file, or at the `exit` that ends it; a second is an error after its
+/// assumptions.
+#[test]
+fn a_reference_file_has_exactly_one_query() {
+    let r = run_as(
+        "(set-logic ALL)\n(declare-fun p () Bool)\n(assert p)\n(get-model)",
+        false,
+        true,
+    );
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:4.11: Expected check-sat or check-sat-assuming in reference file\n"
+    );
+    let r = run_as(
+        "(declare-const a Bool)\n(assert a)\n(exit)\n(check-sat)\n",
+        false,
+        true,
+    );
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:3.6: Expected check-sat or check-sat-assuming in reference file\n"
+    );
+    let r = run_as(
+        "(declare-const a Bool)\n(assert a)\n(check-sat)\n(reset-assertions)\n\
+         (check-sat-assuming (a))\n",
+        false,
+        true,
+    );
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:5.23: Reference files with multiple check-sat or check-sat-assuming \
+         commands are not supported\n"
+    );
+}
+
+/// The commands after the query of a reference file are read, but are not
+/// part of it (Ethos #309): a `reset` after it is ignored, so that the
+/// symbols stay declared, and so are assertions and `reset-assertions`.
+#[test]
+fn a_reference_file_ends_its_assertions_at_the_query() {
+    let r = run_as(
+        "(declare-const a Bool)\n(check-sat)\n(reset)\n(declare-const a Int)\n",
+        false,
+        true,
+    );
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:4.18: Could not find symbol Int\n"
+    );
+    let r = run_as(
+        "(declare-const a Bool)\n(check-sat)\n(reset)\n(declare-const b Bool)\n(assert b)\n\
+         (reset-assertions)\n(get-model)\n(exit)\n",
+        false,
+        true,
+    );
+    assert_eq!(r.result, Ok(false));
+
+    // Ethos's reference-assert-after-check-sat.smt2, without its define-fun
+    let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("reference-after-query");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("r.smt2"),
+        "(declare-const p0 Bool)\n(declare-const p1 Bool)\n(assert p0)\n(check-sat)\n\
+         (assert p1)\n(reset-assertions)\n(reset)\n(get-model)\n(exit)\n",
+    )
+    .unwrap();
+    let proof = |assumes: &str| {
+        let path = dir.join("t.eo");
+        let text = format!(
+            "(declare-const p0 Bool)\n(declare-const p1 Bool)\n(reference \"r.smt2\")\n{assumes}"
+        );
+        std::fs::write(&path, &text).unwrap();
+        let mut st = State::new(Options::default(), Box::new(|_| {}), Box::new(|_| {}));
+        let name = path.to_str().unwrap().to_string();
+        pathos_elab::include_file(&mut st, &name, false, false, None)
+            .map_err(|e| e.to_string().replace(&name, "t.eo"))
+    };
+    assert_eq!(proof("(assume @p0 p0)\n"), Ok(()));
+    assert_eq!(
+        proof("(assume @p0 p0)\n(assume @p1 p1)\n"),
+        Err(
+            "Error: t.eo:5.13: The assumption @p1 was not part of the referenced assertions\n"
+                .to_string()
+        )
+    );
+}
+
+/// A tab, a line feed or a carriage return in a string literal must be
+/// written as an escape (Ethos #309), as in cvc5.
+#[test]
+fn whitespace_other_than_space_is_an_error_in_a_string_literal() {
+    let r = run(
+        "(declare-const String Type)\n(declare-consts <string> String)\n\
+         (define s () \"a\tb\")",
+    );
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:3.14: Illegal string character, whitespace other than space must be \
+         encoded as an escape sequence, e.g. \\u{9} for tab\n"
+    );
+    let r = run(
+        "(declare-const String Type)\n(declare-consts <string> String)\n\
+         (define s () \"a b\\u{9}\")",
+    );
+    assert_eq!(r.result, Ok(false));
+}
+
+/// Every character of a quoted symbol is kept in a bound variable's name,
+/// whitespace and bytes from 128 up included (Ethos #309), so names that
+/// differ in them are distinct (Ethos's string-whitespace-not-dropped.eo).
+#[test]
+fn bound_variable_names_keep_every_character() {
+    let sig = "(declare-const String Type)
+(declare-consts <string> String)
+(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const @List Type)
+(declare-const @list.nil @List)
+(declare-parameterized-const @list ((T Type :implicit)) (-> T @List @List) :right-assoc-nil @list.nil)
+(declare-const forall (-> @List Bool Bool) :binder @list)
+(declare-const P (-> Int Bool))
+(declare-rule check ((b Bool)) :args (b) :requires ((b true)) :conclusion true)
+";
+    let r = run(&format!(
+        "{sig}(define s1 () \"a\\u{{9}}b\")
+(step @p0 true :rule check :args ((eo::not (eo::is_eq s1 \"ab\"))))
+(step @p1 true :rule check :args ((eo::is_eq (eo::len s1) 3)))
+(define F1 () (forall ((|a\tb| Int)) (P |a\tb|)))
+(define F2 () (forall ((|ab| Int)) (P |ab|)))
+(step @p2 true :rule check :args ((eo::not (eo::is_eq F1 F2))))"
+    ));
+    assert_eq!(r.result, Ok(false));
+    // a name's bytes are its characters, as the reference prints them
+    let r = run(&format!(
+        "{sig}(step @p3 true :rule check :args ((forall ((|é\n| Int)) (P |é\n|))))"
+    ));
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:13.4: A step of rule check failed to check.\nEvaluation failed: (eo::define \
+         ((_v0 (eo::var \"\\u{c3}\\u{a9}\\u{a}\" Int))) (eo::requires (_ (_ forall (_ (_ @list \
+         _v0) @list.nil)) (P _v0)) true true))\n\n"
+    );
 }
 
 /// The nil of an overloaded operator whose `:right-assoc-nil` depends on its

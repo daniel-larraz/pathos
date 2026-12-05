@@ -476,25 +476,25 @@ mod tests {
         )
     }
 
-    /// Ethos drops a raw tab in a string literal and in a variable's name;
-    /// `pathos` keeps it, as logos does.
+    /// `pathos` keeps a raw tab in a string literal and in a variable's
+    /// name, as logos does. Ethos keeps it in a name too (since
+    /// cvc5/ethos#309), and refuses it in a string literal.
     #[test]
     fn raw_characters_are_kept_in_strings_and_names() {
-        for (lhs, rhs) in [
-            ("\"a\tb\"", "\"ab\""),
-            (
-                "(forall ((|a\tb| Int)) (= |a\tb| |a\tb|))",
-                "(forall ((ab Int)) (= ab ab))",
-            ),
-        ] {
-            let proof = same_term("", lhs, rhs);
-            assert_eq!(verdict(&proof), Ok(Verdict::Incorrect), "{lhs}");
-            assert_eq!(
-                verdict_with(Options::default(), &proof),
-                Ok(Verdict::Correct),
-                "{lhs}"
-            );
-        }
+        let string = same_term("", "\"a\tb\"", "\"ab\"");
+        assert_eq!(verdict(&string), Ok(Verdict::Incorrect));
+        let e = verdict_with(Options::default(), &string).unwrap_err();
+        assert!(e.contains("Illegal string character"), "{e}");
+        let name = same_term(
+            "",
+            "(forall ((|a\tb| Int)) (= |a\tb| |a\tb|))",
+            "(forall ((ab Int)) (= ab ab))",
+        );
+        assert_eq!(verdict(&name), Ok(Verdict::Incorrect));
+        assert_eq!(
+            verdict_with(Options::default(), &name),
+            Ok(Verdict::Incorrect)
+        );
         // a raw character is its code point, so it equals its escape
         let proof = same_term("", "\"a\tb\u{e9}\"", "\"a\\u{9}b\\u{e9}\"");
         assert_eq!(verdict(&proof), Ok(Verdict::Correct));

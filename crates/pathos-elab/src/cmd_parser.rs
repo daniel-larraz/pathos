@@ -71,6 +71,17 @@ impl Parser<'_> {
         }
     }
 
+    /// Records the query of a reference file; an error if it had one.
+    fn mark_reference_query(&mut self) -> Result<()> {
+        if !self.st.mark_reference_query() {
+            return Err(self.lex.parse_error(
+                "Reference files with multiple check-sat or check-sat-assuming commands are \
+                 not supported",
+            ));
+        }
+        Ok(())
+    }
+
     fn next_command_token(&mut self) -> Result<Token> {
         let tok = self.lex.next_token()?;
         if tok == Token::Symbol
@@ -120,6 +131,13 @@ impl Parser<'_> {
 
     fn run_next_command(&mut self) -> Result<bool> {
         if self.finished || self.lex.eat_token_choice(Token::Eof, Token::Lparen)? {
+            // A reference file has exactly one query, which says what its
+            // assertions are.
+            if self.is_reference && !self.st.has_reference_query() {
+                return Err(self
+                    .lex
+                    .parse_error("Expected check-sat or check-sat-assuming in reference file"));
+            }
             return Ok(false);
         }
         let tok = self.next_command_token()?;
@@ -219,7 +237,7 @@ impl Parser<'_> {
                 let a = self.parse_formula()?;
                 self.st.add_reference_assert(a);
             }
-            Token::CheckSat => {}
+            Token::CheckSat => self.mark_reference_query()?,
             Token::CheckSatAssuming => {
                 // The formulas are part of the query, so a proof may assume
                 // them.
@@ -229,6 +247,7 @@ impl Parser<'_> {
                     self.type_check_expected(a, b)?;
                     self.st.add_reference_assert(a);
                 }
+                self.mark_reference_query()?;
             }
             Token::ResetAssertions => self.st.clear_reference_asserts(),
             Token::Smt2QueryCommand => loop {

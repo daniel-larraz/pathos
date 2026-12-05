@@ -469,8 +469,19 @@ impl Parser<'_> {
                     let Some(s) = latin1::decode_utf8(&s) else {
                         return Err(self.lex.parse_error("Expected a string literal in UTF-8"));
                     };
-                    Some(Lit::String(EoString::parse_keeping_all(&s, true)))
+                    Some(Lit::String(EoString::parse(&s, true)))
                 } else {
+                    // The lexer lets whitespace into a string literal, as
+                    // SMT-LIB does, but Ethos, like cvc5, wants a tab, a
+                    // line feed or a carriage return written as an escape
+                    // (cvc5/ethos#309). logos keeps them, and so does
+                    // `pathos`.
+                    if s.chars().any(|c| u32::from(c) < 32) {
+                        return Err(self.lex.parse_error(
+                            "Illegal string character, whitespace other than space must be \
+                             encoded as an escape sequence, e.g. \\u{9} for tab",
+                        ));
+                    }
                     Some(Lit::String(EoString::parse(&s, true)))
                 }
             }

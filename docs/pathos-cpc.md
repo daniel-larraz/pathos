@@ -142,11 +142,14 @@ options that are not Ethos's and that `pathos-eo` never sets
 ([daniel-larraz/pathos#1](https://github.com/daniel-larraz/pathos/issues/1)).
 
 - **`keep_all_chars`: every character of a string literal, and of a bound
-  variable's name, is kept.** Ethos drops each character outside printable
-  ASCII (`addCharToInternal` builds an error message for it and discards
-  it), so `"a<tab>b"` is `"ab"`, and `|a<tab>b|` and `ab` are one variable;
-  it refuses the other control characters and the bytes from 128 up in a
-  literal. logos reads its input as UTF-8 and keeps every character, as
+  variable's name, is kept, as UTF-8.** Ethos refuses a control character
+  in a string literal, a tab, a line feed or a carriage return included
+  (since cvc5/ethos#309; before, it dropped those three, so that
+  `"a<tab>b"` was `"ab"`), and the bytes from 128 up; it keeps every byte
+  of a quoted symbol in a bound variable's name (since #309; before, it
+  dropped the same characters, so that `|a<tab>b|` and `ab` were one
+  variable), each byte a code point of its own, so that `|é|` is named
+  `"\u{c3}\u{a9}"`. logos reads its input as UTF-8 and keeps every character, as
   SMT-LIB 2.6 does: a raw tab is the code point 9, the same string as
   `"\u{9}"`, and `"é"` is `"\u{e9}"`. So does `pathos`: the lexer lets a
   string literal hold any byte up to its closing quote (a NUL included),
@@ -251,7 +254,7 @@ options that are not Ethos's and that `pathos-eo` never sets
   proof, for Ethos or `pathos`, outside reference files (see below).
 - **Not changed: `declare-fun` is an error in a proof.** `pathos` reads
   proofs with `pathos-eo`'s front end, which follows Ethos, and in Ethos's
-  `src/cmd_parser.cpp` (lines 50-63 at `REFERENCE_REV`, and 101 for `get-`) `declare-fun`,
+  `src/cmd_parser.cpp` (lines 50-63 at `REFERENCE_REV`, and 111 for `get-`) `declare-fun`,
   `assert`, `define-fun`, `define-const`, `define-sort`, `check-sat`,
   `check-sat-assuming`, `reset-assertions`, `set-logic`, `set-info` and the
   `get-` commands are command names only when `d_isReference` is set, that
