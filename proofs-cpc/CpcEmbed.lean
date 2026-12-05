@@ -17815,6 +17815,8 @@ instance : Embedded Smtm.SmtTerm := ⟨enc_SmtTerm, dec_SmtTerm, emb_SmtTerm, de
 @[simp] theorem embedded_enc_SmtTerm (x : Smtm.SmtTerm) : Embedded.enc x = enc_SmtTerm x := rfl
 @[simp] theorem embedded_emb_SmtTerm (x : Smtm.SmtTerm) : Embedded.emb x = emb_SmtTerm x := rfl
 
+attribute [local simp] uop.eq_1 uop1.eq_1 uop2.eq_1 uop3.eq_1 enc_Datatype.eq_1 enc_DatatypeCons.eq_1 enc_DatatypeDecl.eq_1 enc_Term.eq_1 enc_CArgList.eq_1 enc_CIndexList.eq_1 enc_CRule.eq_1 enc_CCmd.eq_1 enc_CCmdList.eq_1 enc_CStateObj.eq_1 enc_CState.eq_1 enc_Proof.eq_1 enc_SmtDatatype.eq_1 enc_SmtDatatypeCons.eq_1 enc_SmtDatatypeDecl.eq_1 enc_SmtType.eq_1 enc_SmtBindings.eq_1 enc_SmtTerm.eq_1
+
 
 end
 

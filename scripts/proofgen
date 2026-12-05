@@ -2848,6 +2848,15 @@ def embedding(table, calc_lean=None):
                      + ") : Embedded.enc x = enc_" + ty + " x := rfl\n"
                      + "@[simp] theorem embedded_emb_" + ty + " (x : " + q
                      + ") : Embedded.emb x = emb_" + ty + " x := rfl\n\n")
+    # The equation lemmas of the encoders and of `uop…`, which the parts of
+    # the constructors' lemmas `simp` with, are made here, once: nothing
+    # above needs them all any more (`dec_enc` reduces by definition), and
+    # each module that imports this one would otherwise make them again
+    # (CRule's, 626 cases, take seconds). Naming one makes them all; the
+    # attribute is local, so nothing else changes.
+    eqns = (["uop" + uop_suffix(k) for k in sorted(user_ops)] if "Term" not in dropped else []) \
+        + ["enc_" + ty for scc in sccs for ty in scc]
+    o.append("attribute [local simp]" + "".join(" " + e + ".eq_1" for e in eqns) + "\n\n")
     cs = []
 
     def field_type(f):

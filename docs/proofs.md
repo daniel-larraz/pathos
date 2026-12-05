@@ -680,7 +680,11 @@ and `dec_SmtTerm`'s 35 s, over half of `CpcEmbed`'s build. The generated
 decoder: on one constructor's tree the decoder reduces by definition, so
 each step is a `show` or `change` to that alternative's `Option.bind`
 chain (or `rfl`, or `cases op <;> rfl` for the user operators), which
-Lean checks by definitional unfolding.
+Lean checks by definitional unfolding. The encoders' equation lemmas
+(and `uop…`'s), which the `CpcCtors` parts `simp` with, are still made
+in `CpcEmbed`, once, by naming them in a local attribute at its end;
+otherwise each part would make them again (`enc_CRule`'s, 626 cases,
+about 8 s locally).
 
 ### Large functions: `logos_eq_large`
 
