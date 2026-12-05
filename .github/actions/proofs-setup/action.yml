@@ -24,15 +24,23 @@ runs:
   steps:
     # The memory in use, every 10 seconds, until the job ends (a job's
     # processes are stopped then): Lean's peak is what PROOFS_MEMORY_MAX
-    # must hold.
+    # must hold. And each Lean process's (its resident memory, and the
+    # module it builds: memory-lean.log), which tells which modules make
+    # the peak.
     - name: Record the memory use
       shell: bash
       run: |
         df -h /
-        nohup bash -c 'while :; do
-            echo "$(date -u +%H:%M:%S) $(awk "/^MemTotal:/ {t = \$2} /^MemAvailable:/ {a = \$2} END {print int((t - a) / 1024)}" /proc/meminfo)"
-            sleep 10
-          done' > "$RUNNER_TEMP/memory.log" 2>&1 &
+        cat > "$RUNNER_TEMP/memory-record" <<'EOF'
+        while :; do
+          t="$(date -u +%H:%M:%S)"
+          echo "$t $(awk '/^MemTotal:/ {t = $2} /^MemAvailable:/ {a = $2} END {print int((t - a) / 1024)}' /proc/meminfo)" >> "$1/memory.log"
+          ps -C lean -o rss=,args= | awk -v t="$t" '{for (i = 2; i <= NF; i++) if ($i ~ /\.lean$/) {print t, int($1 / 1024), $i; break}}' >> "$1/memory-lean.log"
+          sleep 10
+        done
+        EOF
+        touch "$RUNNER_TEMP/memory.log" "$RUNNER_TEMP/memory-lean.log"
+        nohup bash "$RUNNER_TEMP/memory-record" "$RUNNER_TEMP" > /dev/null 2>&1 &
 
     - name: Install elan
       shell: bash
