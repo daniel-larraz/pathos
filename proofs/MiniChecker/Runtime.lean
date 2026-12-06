@@ -12739,7 +12739,7 @@ def multiset (ys : Slice Term) : Result table.TermCounts := do
   multiset_loop ys counts 0#usize
 
 /-- [pathos_compiled_checker::multiset_select]: loop 0:
-    Source: 'src/lib.rs', lines 1346:4-1359:5 -/
+    Source: 'src/lib.rs', lines 1357:4-1370:5 -/
 @[rust_loop]
 def multiset_select_loop
   (xs : Slice Term) (paired : Bool) (counts : table.TermCounts)
@@ -12768,13 +12768,27 @@ def multiset_select_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset_select]:
-    Source: 'src/lib.rs', lines 1342:0-1361:1 -/
+    Source: 'src/lib.rs', lines 1353:0-1372:1 -/
 def multiset_select
   (xs : Slice Term) (ys : Slice Term) (paired : Bool) :
   Result (alloc.vec.Vec Term)
   := do
   let counts ← multiset ys
   multiset_select_loop xs paired counts (alloc.vec.Vec.new Term) 0#usize
+
+/-- [pathos_compiled_checker::take_one]:
+    Source: 'src/lib.rs', lines 1325:0-1334:1 -/
+def take_one
+  (counts : table.TermCounts) (t : Term) :
+  Result (Bool × table.TermCounts)
+  := do
+  let o ← table.TermCounts.entry counts t
+  match o with
+  | none => ok (false, counts)
+  | some place =>
+    let i ← table.TermCounts.count counts place
+    let counts1 ← table.TermCounts.remove_one counts place
+    ok (i > 0#usize, counts1)
 
 /-- [pathos_compiled_checker::table::{pathos_compiled_checker::table::TermCounts}::all_zero]: loop 0:
     Source: 'src/table.rs', lines 137:8-142:9 -/
@@ -12802,7 +12816,7 @@ def table.TermCounts.all_zero (self : table.TermCounts) : Result Bool := do
   table.TermCounts.all_zero_loop self true 0#usize
 
 /-- [pathos_compiled_checker::multiset_inclusion]: loop 0:
-    Source: 'src/lib.rs', lines 1331:4-1337:5 -/
+    Source: 'src/lib.rs', lines 1342:4-1348:5 -/
 @[rust_loop]
 def multiset_inclusion_loop
   (xs : Slice Term) (counts : table.TermCounts) (foreign : Bool)
@@ -12827,7 +12841,7 @@ def multiset_inclusion_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset_inclusion]:
-    Source: 'src/lib.rs', lines 1327:0-1339:1 -/
+    Source: 'src/lib.rs', lines 1338:0-1350:1 -/
 def multiset_inclusion
   (xs : Slice Term) (ys : Slice Term) : Result (Bool × Bool) := do
   let counts ← multiset ys

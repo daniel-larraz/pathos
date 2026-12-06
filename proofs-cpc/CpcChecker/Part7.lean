@@ -31,8 +31,214 @@ noncomputable section
 
 namespace pathos_compiled_checker
 
+/-- [pathos_compiled_checker::generated::part7::case_305_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part7.rs', lines 5:0-31:1 -/
+def generated.part7.case_305_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ←
+    Store.constant s
+      schema.Constructor.eo__24emb_5fr_2ebv_5frotate_5fright_5feliminate_5f2
+  match r with
+  | core.result.Result.Ok v =>
+    let b ←
+      core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1 v
+    if b
+    then ok (core.result.Result.Ok none, s1)
+    else
+      let (r1, s2) ←
+        Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => ok (core.result.Result.Ok none, s2)
+        | some fields =>
+          let v2 ←
+            alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+              fields 0#usize
+          let v3 ←
+            alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+              fields 1#usize
+          let (r2, s3) ←
+            Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+          match r2 with
+          | core.result.Result.Ok v4 =>
+            match v4 with
+            | none => ok (core.result.Result.Ok none, s3)
+            | some fields1 =>
+              let v5 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields1 0#usize
+              let v6 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields1 1#usize
+              let (r3, s4) ←
+                Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+              match r3 with
+              | core.result.Result.Ok v7 =>
+                let b1 ←
+                  core.cmp.PartialEq.ne.trait_default
+                    Term.Insts.CoreCmpPartialEqTerm v6 v7
+                if b1
+                then ok (core.result.Result.Ok none, s4)
+                else
+                  let (r4, s5) ←
+                    Store.destruct s4
+                      schema.Constructor.eo__24emb_5findl_2econs a3
+                  match r4 with
+                  | core.result.Result.Ok v8 =>
+                    match v8 with
+                    | none => ok (core.result.Result.Ok none, s5)
+                    | some fields2 =>
+                      let v9 ←
+                        alloc.vec.Vec.index
+                          (core.slice.index.SliceIndexUsizeSlice Term) fields2
+                          0#usize
+                      let v10 ←
+                        alloc.vec.Vec.index
+                          (core.slice.index.SliceIndexUsizeSlice Term) fields2
+                          1#usize
+                      let (r5, s6) ←
+                        Store.constant s5
+                          schema.Constructor.eo__24emb_5findl_2enil
+                      match r5 with
+                      | core.result.Result.Ok v11 =>
+                        let b2 ←
+                          core.cmp.PartialEq.ne.trait_default
+                            Term.Insts.CoreCmpPartialEqTerm v10 v11
+                        if b2
+                        then ok (core.result.Result.Ok none, s6)
+                        else
+                          let (r6, s7) ←
+                            generated.part1.eo__24eo_5fstate_5fproven_5fnth s6
+                              a0 v9
+                          match r6 with
+                          | core.result.Result.Ok v12 =>
+                            let s8 ←
+                              lift (Array.to_slice
+                                (Array.make 1#usize [ v12 ]))
+                            let (r7, s9) ←
+                              Store.construct s7
+                                schema.Constructor.eo__24eo_5fpf s8
+                            match r7 with
+                            | core.result.Result.Ok v13 =>
+                              let (r8, s10) ←
+                                generated.part6.eo__24eo_5fprog_5fbv_2drotate_2dright_2deliminate_2d2
+                                  s9 v2 v5 v13
+                              match r8 with
+                              | core.result.Result.Ok v14 =>
+                                ok (core.result.Result.Ok (some v14), s10)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s10)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s9)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s7)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s6)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s5)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dnand_2deliminate]:
+    Source: 'src/generated_part7.rs', lines 32:0-39:1 -/
+def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dnand_2deliminate
+  (s : Store) (v10 : Term) (v11 : Term) (v9 : Term) (v7 : Term) (v5 : Term)
+  (v4 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← generated.part0.eo__24eo_5fnil s v10 v11
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.apply s1 v9 v
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v7 v1
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v5 v2
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v4 v3
+          match r4 with
+          | core.result.Result.Ok v6 =>
+            ok (core.result.Result.Ok (some v6), s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dnand_2deliminate]:
+    Source: 'src/generated_part7.rs', lines 40:0-54:1 -/
+def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnand_2deliminate
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_bvnand
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v2 a1
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.constant s5 schema.Constructor.eo_bvnot
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.constant s6 schema.Constructor.eo_bvand
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v6 a0
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  let (r8, s9) ←
+                    Store.constant s8 schema.Constructor.eo_bvand
+                  match r8 with
+                  | core.result.Result.Ok v8 =>
+                    let (r9, s10) ← Store.apply s9 v8 a1
+                    match r9 with
+                    | core.result.Result.Ok v9 =>
+                      let (r10, s11) ←
+                        Store.constant s10 schema.Constructor.eo_bvand
+                      match r10 with
+                      | core.result.Result.Ok v10 =>
+                        let (r11, s12) ←
+                          generated.part0.eo__24eo_5ftypeof s11 a0
+                        match r11 with
+                        | core.result.Result.Ok v11 =>
+                          generated.part7.more_0_eo__24eo_5fprog_5fbv_2dnand_2deliminate
+                            s12 v10 v11 v9 v7 v5 v4
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s12)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s11)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s10)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s9)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dnand_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 5:0-12:1 -/
+    Source: 'src/generated_part7.rs', lines 55:0-62:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dnand_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -52,7 +258,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dnand_2deliminate
              ok (core.result.Result.Ok t, s)
         else
           let (r2, s1) ←
-            generated.part6.case_0_eo__24eo_5fprog_5fbv_2dnand_2deliminate s a0
+            generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnand_2deliminate s a0
               a1
           match r2 with
           | core.result.Result.Ok v2 =>
@@ -65,7 +271,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dnand_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dnand_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 14:0-19:1
+    Source: 'src/generated_part7.rs', lines 64:0-69:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dnand_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -81,7 +287,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dnand_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_306_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 20:0-39:1 -/
+    Source: 'src/generated_part7.rs', lines 70:0-89:1 -/
 def generated.part7.case_306_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -157,7 +363,7 @@ def generated.part7.case_306_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 40:0-47:1 -/
+    Source: 'src/generated_part7.rs', lines 90:0-97:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dnor_2deliminate
   (s : Store) (v10 : Term) (v11 : Term) (v9 : Term) (v7 : Term) (v5 : Term)
   (v4 : Term) :
@@ -186,7 +392,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 48:0-62:1 -/
+    Source: 'src/generated_part7.rs', lines 98:0-112:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnor_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -249,7 +455,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 63:0-70:1 -/
+    Source: 'src/generated_part7.rs', lines 113:0-120:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dnor_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -282,7 +488,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 72:0-77:1
+    Source: 'src/generated_part7.rs', lines 122:0-127:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dnor_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -298,7 +504,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_307_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 78:0-97:1 -/
+    Source: 'src/generated_part7.rs', lines 128:0-147:1 -/
 def generated.part7.case_307_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -374,7 +580,7 @@ def generated.part7.case_307_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dxnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 98:0-105:1 -/
+    Source: 'src/generated_part7.rs', lines 148:0-155:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   (s : Store) (v10 : Term) (v11 : Term) (v9 : Term) (v7 : Term) (v5 : Term)
   (v4 : Term) :
@@ -403,7 +609,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dxnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 106:0-120:1 -/
+    Source: 'src/generated_part7.rs', lines 156:0-170:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -467,7 +673,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dxnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 121:0-128:1 -/
+    Source: 'src/generated_part7.rs', lines 171:0-178:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -500,7 +706,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dxnor_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 130:0-135:1
+    Source: 'src/generated_part7.rs', lines 180:0-185:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -516,7 +722,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dxnor_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_308_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 136:0-155:1 -/
+    Source: 'src/generated_part7.rs', lines 186:0-205:1 -/
 def generated.part7.case_308_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -592,7 +798,7 @@ def generated.part7.case_308_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 156:0-165:1 -/
+    Source: 'src/generated_part7.rs', lines 206:0-215:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (a1 : Term) (v112 : Term) (v101 : Term) (v84 : Term) (v25 : Term)
   :
@@ -629,7 +835,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 166:0-180:1 -/
+    Source: 'src/generated_part7.rs', lines 216:0-230:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (v85 : Term) (v100 : Term) (a2 : Term) (a1 : Term) (v84 : Term)
   (v25 : Term) :
@@ -696,7 +902,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 181:0-195:1 -/
+    Source: 'src/generated_part7.rs', lines 231:0-245:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (v88 : Term) (a0 : Term) (v87 : Term) (v86 : Term) (v85 : Term)
   (a2 : Term) (a1 : Term) (v84 : Term) (v25 : Term) :
@@ -762,7 +968,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 196:0-210:1 -/
+    Source: 'src/generated_part7.rs', lines 246:0-260:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (v67 : Term) (v76 : Term) (a1 : Term) (v66 : Term) (v49 : Term)
   (v48 : Term) (a2 : Term) (a0 : Term) (v25 : Term) :
@@ -830,7 +1036,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 211:0-225:1 -/
+    Source: 'src/generated_part7.rs', lines 261:0-275:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (v64 : Term) (a0 : Term) (v50 : Term) (a2 : Term) (a1 : Term)
   (v49 : Term) (v48 : Term) (v25 : Term) :
@@ -896,7 +1102,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 226:0-240:1 -/
+    Source: 'src/generated_part7.rs', lines 276:0-290:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (a2 : Term) (a0 : Term) (v52 : Term) (v51 : Term) (v50 : Term)
   (a1 : Term) (v49 : Term) (v48 : Term) (v25 : Term) :
@@ -964,7 +1170,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 241:0-255:1 -/
+    Source: 'src/generated_part7.rs', lines 291:0-305:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (v38 : Term) (v40 : Term) (v37 : Term) (v26 : Term) (a2 : Term)
   (a0 : Term) (a1 : Term) (v25 : Term) :
@@ -1033,7 +1239,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 256:0-270:1 -/
+    Source: 'src/generated_part7.rs', lines 306:0-320:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (a2 : Term) (a0 : Term) (v28 : Term) (v27 : Term) (a1 : Term)
   (v26 : Term) (v25 : Term) :
@@ -1104,7 +1310,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 271:0-285:1 -/
+    Source: 'src/generated_part7.rs', lines 321:0-335:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v11 : Term)
   (a1 : Term) (a2 : Term) :
@@ -1175,7 +1381,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 286:0-313:1 -/
+    Source: 'src/generated_part7.rs', lines 336:0-363:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1272,7 +1478,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 314:0-323:1 -/
+    Source: 'src/generated_part7.rs', lines 364:0-373:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -1314,7 +1520,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dsdiv_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 325:0-330:1
+    Source: 'src/generated_part7.rs', lines 375:0-380:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -1331,7 +1537,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dsdiv_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_46_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 331:0-334:1 -/
+    Source: 'src/generated_part7.rs', lines 381:0-384:1 -/
 def generated.part7.more_46_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v2 : Term) (v5 : Term) (v8 : Term) (v16 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1343,7 +1549,7 @@ def generated.part7.more_46_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_309_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 335:0-365:1 -/
+    Source: 'src/generated_part7.rs', lines 385:0-415:1 -/
 def generated.part7.case_309_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1464,7 +1670,7 @@ def generated.part7.case_309_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 366:0-371:1 -/
+    Source: 'src/generated_part7.rs', lines 416:0-421:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   (s : Store) (v10 : Term) (v11 : Term) (v8 : Term) (v3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1483,7 +1689,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 372:0-386:1 -/
+    Source: 'src/generated_part7.rs', lines 422:0-436:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1552,7 +1758,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 387:0-394:1 -/
+    Source: 'src/generated_part7.rs', lines 437:0-444:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -1585,7 +1791,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 396:0-401:1
+    Source: 'src/generated_part7.rs', lines 446:0-451:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -1602,7 +1808,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dzero_2dextend_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_310_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 402:0-421:1 -/
+    Source: 'src/generated_part7.rs', lines 452:0-471:1 -/
 def generated.part7.case_310_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1679,7 +1885,7 @@ def generated.part7.case_310_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 422:0-431:1 -/
+    Source: 'src/generated_part7.rs', lines 472:0-481:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (v18 : Term) (v62 : Term) (v17 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1718,7 +1924,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 432:0-446:1 -/
+    Source: 'src/generated_part7.rs', lines 482:0-496:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (v49 : Term) (v50 : Term) (v47 : Term) (a0 : Term) (v46 : Term)
   (v45 : Term) (v32 : Term) (v19 : Term) (v18 : Term) (v17 : Term) :
@@ -1782,7 +1988,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 447:0-461:1 -/
+    Source: 'src/generated_part7.rs', lines 497:0-511:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (v34 : Term) (v38 : Term) (a1 : Term) (v33 : Term) (a0 : Term)
   (v32 : Term) (v19 : Term) (v18 : Term) (v17 : Term) :
@@ -1853,7 +2059,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 462:0-476:1 -/
+    Source: 'src/generated_part7.rs', lines 512:0-526:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (a0 : Term) (v26 : Term) (v20 : Term) (a1 : Term) (v19 : Term)
   (v18 : Term) (v17 : Term) :
@@ -1922,7 +2128,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 477:0-491:1 -/
+    Source: 'src/generated_part7.rs', lines 527:0-541:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (v14 : Term) (a0 : Term) (a1 : Term) (v13 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -1988,7 +2194,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 492:0-515:1 -/
+    Source: 'src/generated_part7.rs', lines 542:0-565:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -2079,7 +2285,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 516:0-525:1 -/
+    Source: 'src/generated_part7.rs', lines 566:0-575:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -2121,7 +2327,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2duaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 527:0-532:1
+    Source: 'src/generated_part7.rs', lines 577:0-582:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -2138,7 +2344,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2duaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_47_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 533:0-536:1 -/
+    Source: 'src/generated_part7.rs', lines 583:0-586:1 -/
 def generated.part7.more_47_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v2 : Term) (v5 : Term) (v8 : Term) (v16 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -2150,7 +2356,7 @@ def generated.part7.more_47_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_311_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 537:0-567:1 -/
+    Source: 'src/generated_part7.rs', lines 587:0-617:1 -/
 def generated.part7.case_311_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -2271,7 +2477,7 @@ def generated.part7.case_311_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_0_38_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 568:0-578:1 -/
+    Source: 'src/generated_part7.rs', lines 618:0-628:1 -/
 def generated.part7.cases_0_38_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -2283,7 +2489,7 @@ def generated.part7.cases_0_38_eo__24eo_5fcmd_5fstep_5fproven
     match v with
     | none =>
       let (r1, s2) ←
-        generated.part6.case_305_eo__24eo_5fcmd_5fstep_5fproven s1 a0 a1 a2 a3
+        generated.part7.case_305_eo__24eo_5fcmd_5fstep_5fproven s1 a0 a1 a2 a3
       match r1 with
       | core.result.Result.Ok v1 =>
         match v1 with
@@ -2348,7 +2554,7 @@ def generated.part7.cases_0_38_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 579:0-590:1 -/
+    Source: 'src/generated_part7.rs', lines 629:0-640:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (v106 : Term) (v124 : Term) (v105 : Term) (v78 : Term)
   (v77 : Term) (v25 : Term) :
@@ -2394,7 +2600,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 591:0-605:1 -/
+    Source: 'src/generated_part7.rs', lines 641:0-655:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (a0 : Term) (v112 : Term) (v110 : Term) (v108 : Term)
   (v107 : Term) (v106 : Term) (v105 : Term) (v78 : Term) (v77 : Term)
@@ -2460,7 +2666,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 606:0-620:1 -/
+    Source: 'src/generated_part7.rs', lines 656:0-670:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (v91 : Term) (v100 : Term) (v90 : Term) (v79 : Term) (a2 : Term)
   (a0 : Term) (a1 : Term) (v78 : Term) (v77 : Term) (v25 : Term) :
@@ -2527,7 +2733,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 621:0-635:1 -/
+    Source: 'src/generated_part7.rs', lines 671:0-685:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (v84 : Term) (v88 : Term) (v80 : Term) (a2 : Term) (a1 : Term)
   (v79 : Term) (a0 : Term) (v78 : Term) (v77 : Term) (v25 : Term) :
@@ -2594,7 +2800,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 636:0-650:1 -/
+    Source: 'src/generated_part7.rs', lines 686:0-700:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (v26 : Term) (v76 : Term) (a2 : Term) (a0 : Term) (a1 : Term)
   (v25 : Term) :
@@ -2665,7 +2871,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 651:0-665:1 -/
+    Source: 'src/generated_part7.rs', lines 701:0-715:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (v58 : Term) (v64 : Term) (v56 : Term) (v55 : Term) (v54 : Term)
   (v53 : Term) (v26 : Term) (a2 : Term) (a0 : Term) (a1 : Term) (v25 : Term) :
@@ -2731,7 +2937,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 666:0-680:1 -/
+    Source: 'src/generated_part7.rs', lines 716:0-730:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (v27 : Term) (v52 : Term) (a2 : Term) (a0 : Term) (a1 : Term)
   (v26 : Term) (v25 : Term) :
@@ -2796,7 +3002,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 681:0-695:1 -/
+    Source: 'src/generated_part7.rs', lines 731:0-745:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (a2 : Term) (a1 : Term) (v40 : Term) (v39 : Term) (v38 : Term)
   (v27 : Term) (a0 : Term) (v26 : Term) (v25 : Term) :
@@ -2863,7 +3069,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 696:0-710:1 -/
+    Source: 'src/generated_part7.rs', lines 746:0-760:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (a2 : Term) (a0 : Term) (v28 : Term) (a1 : Term) (v27 : Term)
   (v26 : Term) (v25 : Term) :
@@ -2932,7 +3138,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 711:0-725:1 -/
+    Source: 'src/generated_part7.rs', lines 761:0-775:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v11 : Term)
   (a1 : Term) (a2 : Term) :
@@ -3002,7 +3208,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 726:0-753:1 -/
+    Source: 'src/generated_part7.rs', lines 776:0-803:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -3099,7 +3305,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 754:0-763:1 -/
+    Source: 'src/generated_part7.rs', lines 804:0-813:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -3141,7 +3347,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dsaddo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 765:0-770:1
+    Source: 'src/generated_part7.rs', lines 815:0-820:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -3158,7 +3364,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dsaddo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_48_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 771:0-774:1 -/
+    Source: 'src/generated_part7.rs', lines 821:0-824:1 -/
 def generated.part7.more_48_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v2 : Term) (v5 : Term) (v8 : Term) (v16 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -3170,7 +3376,7 @@ def generated.part7.more_48_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_312_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 775:0-805:1 -/
+    Source: 'src/generated_part7.rs', lines 825:0-855:1 -/
 def generated.part7.case_312_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -3291,7 +3497,7 @@ def generated.part7.case_312_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 806:0-812:1 -/
+    Source: 'src/generated_part7.rs', lines 856:0-862:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (v67 : Term) (v57 : Term) (v38 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -3314,7 +3520,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 813:0-827:1 -/
+    Source: 'src/generated_part7.rs', lines 863:0-877:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (v41 : Term) (v55 : Term) (v39 : Term) (a1 : Term) (a2 : Term)
   (v38 : Term) :
@@ -3379,7 +3585,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 828:0-842:1 -/
+    Source: 'src/generated_part7.rs', lines 878:0-892:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (v43 : Term) (v42 : Term) (a3 : Term) (v41 : Term) (v39 : Term)
   (a1 : Term) (a2 : Term) (v38 : Term) :
@@ -3448,7 +3654,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 843:0-857:1 -/
+    Source: 'src/generated_part7.rs', lines 893:0-907:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (v31 : Term) (v33 : Term) (v32 : Term) (a1 : Term) (a0 : Term)
   (a3 : Term) (a2 : Term) :
@@ -3516,7 +3722,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 858:0-881:1 -/
+    Source: 'src/generated_part7.rs', lines 908:0-931:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v11 : Term)
   (a5 : Term) (a2 : Term) (a1 : Term) (a3 : Term) :
@@ -3610,7 +3816,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 882:0-909:1 -/
+    Source: 'src/generated_part7.rs', lines 932:0-959:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -3708,7 +3914,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 910:0-921:1 -/
+    Source: 'src/generated_part7.rs', lines 960:0-971:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -3760,7 +3966,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dsdivo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 923:0-928:1
+    Source: 'src/generated_part7.rs', lines 973:0-978:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -3778,7 +3984,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dsdivo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_49_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 929:0-936:1 -/
+    Source: 'src/generated_part7.rs', lines 979:0-986:1 -/
 def generated.part7.more_49_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (v15 : Term) (v18 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) :
@@ -3812,7 +4018,7 @@ def generated.part7.more_49_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_313_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 937:0-975:1 -/
+    Source: 'src/generated_part7.rs', lines 987:0-1025:1 -/
 def generated.part7.case_313_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -3954,7 +4160,7 @@ def generated.part7.case_313_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_33_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 976:0-987:1 -/
+    Source: 'src/generated_part7.rs', lines 1026:0-1037:1 -/
 def generated.part7.more_33_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v415 : Term) (a1 : Term) (v414 : Term) (v402 : Term)
   (v385 : Term) (v384 : Term) (v281 : Term) (v174 : Term) (v113 : Term)
@@ -4001,7 +4207,7 @@ def generated.part7.more_33_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_32_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 988:0-1002:1 -/
+    Source: 'src/generated_part7.rs', lines 1038:0-1052:1 -/
 def generated.part7.more_32_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a1 : Term) (v403 : Term) (v402 : Term) (v385 : Term)
   (v384 : Term) (v281 : Term) (v174 : Term) (v113 : Term) (v38 : Term) :
@@ -4070,7 +4276,7 @@ def generated.part7.more_32_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_31_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1003:0-1017:1 -/
+    Source: 'src/generated_part7.rs', lines 1053:0-1067:1 -/
 def generated.part7.more_31_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v391 : Term) (v387 : Term) (a0 : Term) (v386 : Term) (a3 : Term)
   (a1 : Term) (v385 : Term) (v384 : Term) (v281 : Term) (v174 : Term)
@@ -4137,7 +4343,7 @@ def generated.part7.more_31_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_30_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1018:0-1032:1 -/
+    Source: 'src/generated_part7.rs', lines 1068:0-1082:1 -/
 def generated.part7.more_30_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v379 : Term) (v346 : Term) (v345 : Term) (v343 : Term)
   (v308 : Term) (a3 : Term) (a0 : Term) (a1 : Term) (v281 : Term) (v174 : Term)
@@ -4203,7 +4409,7 @@ def generated.part7.more_30_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_29_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1033:0-1047:1 -/
+    Source: 'src/generated_part7.rs', lines 1083:0-1097:1 -/
 def generated.part7.more_29_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v365 : Term) (v367 : Term) (v364 : Term) (a1 : Term)
   (v363 : Term) (v346 : Term) (v345 : Term) (v343 : Term) (v308 : Term)
@@ -4273,7 +4479,7 @@ def generated.part7.more_29_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_28_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1048:0-1062:1 -/
+    Source: 'src/generated_part7.rs', lines 1098:0-1112:1 -/
 def generated.part7.more_28_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v354 : Term) (v355 : Term) (v352 : Term) (v348 : Term)
   (a0 : Term) (v347 : Term) (a3 : Term) (a1 : Term) (v346 : Term) (v345 : Term)
@@ -4342,7 +4548,7 @@ def generated.part7.more_28_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_27_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1063:0-1077:1 -/
+    Source: 'src/generated_part7.rs', lines 1113:0-1127:1 -/
 def generated.part7.more_27_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a1 : Term) (a3 : Term) (a0 : Term) (v343 : Term) (v308 : Term)
   (v281 : Term) (v174 : Term) (v113 : Term) (v38 : Term) :
@@ -4415,7 +4621,7 @@ def generated.part7.more_27_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_26_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1078:0-1092:1 -/
+    Source: 'src/generated_part7.rs', lines 1128:0-1142:1 -/
 def generated.part7.more_26_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v331 : Term) (v327 : Term) (a1 : Term) (v326 : Term)
   (v309 : Term) (a3 : Term) (a0 : Term) (v308 : Term) (v281 : Term)
@@ -4481,7 +4687,7 @@ def generated.part7.more_26_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_25_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1093:0-1107:1 -/
+    Source: 'src/generated_part7.rs', lines 1143:0-1157:1 -/
 def generated.part7.more_25_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v315 : Term) (v319 : Term) (v311 : Term) (a0 : Term)
   (v310 : Term) (a3 : Term) (a1 : Term) (v309 : Term) (v308 : Term)
@@ -4547,7 +4753,7 @@ def generated.part7.more_25_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_24_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1108:0-1122:1 -/
+    Source: 'src/generated_part7.rs', lines 1158:0-1172:1 -/
 def generated.part7.more_24_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v282 : Term) (v307 : Term) (a3 : Term) (a0 : Term) (a1 : Term)
   (v281 : Term) (v174 : Term) (v113 : Term) (v38 : Term) :
@@ -4618,7 +4824,7 @@ def generated.part7.more_24_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_23_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1123:0-1137:1 -/
+    Source: 'src/generated_part7.rs', lines 1173:0-1187:1 -/
 def generated.part7.more_23_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a1 : Term) (v295 : Term) (v294 : Term) (v293 : Term)
   (v282 : Term) (a0 : Term) (v281 : Term) (v174 : Term) (v113 : Term)
@@ -4686,7 +4892,7 @@ def generated.part7.more_23_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_22_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1138:0-1152:1 -/
+    Source: 'src/generated_part7.rs', lines 1188:0-1202:1 -/
 def generated.part7.more_22_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a0 : Term) (v283 : Term) (a1 : Term) (v282 : Term)
   (v281 : Term) (v174 : Term) (v113 : Term) (v38 : Term) :
@@ -4756,7 +4962,7 @@ def generated.part7.more_22_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_21_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1153:0-1167:1 -/
+    Source: 'src/generated_part7.rs', lines 1203:0-1217:1 -/
 def generated.part7.more_21_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a1 : Term) (v271 : Term) (v259 : Term) (v242 : Term)
   (v241 : Term) (v240 : Term) (v238 : Term) (v201 : Term) (a3 : Term)
@@ -4821,7 +5027,7 @@ def generated.part7.more_21_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_20_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1168:0-1182:1 -/
+    Source: 'src/generated_part7.rs', lines 1218:0-1232:1 -/
 def generated.part7.more_20_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a1 : Term) (v259 : Term) (v242 : Term) (v241 : Term)
   (v240 : Term) (v238 : Term) (v201 : Term) (a0 : Term) (v174 : Term)
@@ -4891,7 +5097,7 @@ def generated.part7.more_20_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_19_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1183:0-1197:1 -/
+    Source: 'src/generated_part7.rs', lines 1233:0-1247:1 -/
 def generated.part7.more_19_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v245 : Term) (v247 : Term) (v244 : Term) (a0 : Term)
   (v243 : Term) (a3 : Term) (a1 : Term) (v242 : Term) (v241 : Term)
@@ -4961,7 +5167,7 @@ def generated.part7.more_19_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_18_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1198:0-1212:1 -/
+    Source: 'src/generated_part7.rs', lines 1248:0-1262:1 -/
 def generated.part7.more_18_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v220 : Term) (v235 : Term) (v203 : Term) (v202 : Term)
   (a1 : Term) (a3 : Term) (a0 : Term) (v201 : Term) (v174 : Term) (v113 : Term)
@@ -5029,7 +5235,7 @@ def generated.part7.more_18_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_17_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1213:0-1227:1 -/
+    Source: 'src/generated_part7.rs', lines 1263:0-1277:1 -/
 def generated.part7.more_17_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v223 : Term) (a1 : Term) (v222 : Term) (v221 : Term)
   (v220 : Term) (v203 : Term) (v202 : Term) (a3 : Term) (a0 : Term)
@@ -5097,7 +5303,7 @@ def generated.part7.more_17_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_16_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1228:0-1242:1 -/
+    Source: 'src/generated_part7.rs', lines 1278:0-1292:1 -/
 def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v211 : Term) (v209 : Term) (v205 : Term) (a0 : Term)
   (v204 : Term) (a3 : Term) (a1 : Term) (v203 : Term) (v202 : Term)
@@ -5167,7 +5373,7 @@ def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_15_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1243:0-1257:1 -/
+    Source: 'src/generated_part7.rs', lines 1293:0-1307:1 -/
 def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v186 : Term) (v199 : Term) (v175 : Term) (a3 : Term) (a0 : Term)
   (a1 : Term) (v174 : Term) (v113 : Term) (v38 : Term) :
@@ -5237,7 +5443,7 @@ def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_14_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1258:0-1272:1 -/
+    Source: 'src/generated_part7.rs', lines 1308:0-1322:1 -/
 def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a1 : Term) (v187 : Term) (v186 : Term) (v175 : Term)
   (a0 : Term) (v174 : Term) (v113 : Term) (v38 : Term) :
@@ -5306,7 +5512,7 @@ def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_13_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1273:0-1287:1 -/
+    Source: 'src/generated_part7.rs', lines 1323:0-1337:1 -/
 def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a0 : Term) (a1 : Term) (v175 : Term) (v174 : Term)
   (v113 : Term) (v38 : Term) :
@@ -5374,7 +5580,7 @@ def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1288:0-1302:1 -/
+    Source: 'src/generated_part7.rs', lines 1338:0-1352:1 -/
 def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v163 : Term) (v162 : Term) (v158 : Term) (a1 : Term)
   (v157 : Term) (v140 : Term) (a3 : Term) (a0 : Term) (v113 : Term)
@@ -5440,7 +5646,7 @@ def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1303:0-1317:1 -/
+    Source: 'src/generated_part7.rs', lines 1353:0-1367:1 -/
 def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v142 : Term) (v151 : Term) (a0 : Term) (v141 : Term) (a3 : Term)
   (a1 : Term) (v140 : Term) (v113 : Term) (v38 : Term) :
@@ -5508,7 +5714,7 @@ def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1318:0-1332:1 -/
+    Source: 'src/generated_part7.rs', lines 1368:0-1382:1 -/
 def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v114 : Term) (v139 : Term) (a3 : Term) (a0 : Term) (a1 : Term)
   (v113 : Term) (v38 : Term) :
@@ -5575,7 +5781,7 @@ def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1333:0-1347:1 -/
+    Source: 'src/generated_part7.rs', lines 1383:0-1397:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a1 : Term) (v127 : Term) (v126 : Term) (v125 : Term)
   (v114 : Term) (a0 : Term) (v113 : Term) (v38 : Term) :
@@ -5643,7 +5849,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1348:0-1362:1 -/
+    Source: 'src/generated_part7.rs', lines 1398:0-1412:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a0 : Term) (v115 : Term) (a1 : Term) (v114 : Term)
   (v113 : Term) (v38 : Term) :
@@ -5713,7 +5919,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1363:0-1377:1 -/
+    Source: 'src/generated_part7.rs', lines 1413:0-1427:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v103 : Term) (v101 : Term) (v97 : Term) (a1 : Term) (v96 : Term)
   (v79 : Term) (a3 : Term) (a0 : Term) (v38 : Term) :
@@ -5778,7 +5984,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1378:0-1392:1 -/
+    Source: 'src/generated_part7.rs', lines 1428:0-1442:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v91 : Term) (a0 : Term) (v80 : Term) (a3 : Term) (a1 : Term)
   (v79 : Term) (v38 : Term) :
@@ -5848,7 +6054,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1393:0-1407:1 -/
+    Source: 'src/generated_part7.rs', lines 1443:0-1457:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a0 : Term) (a1 : Term) (v79 : Term) (v38 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -5915,7 +6121,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1408:0-1422:1 -/
+    Source: 'src/generated_part7.rs', lines 1458:0-1472:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v58 : Term) (v67 : Term) (a1 : Term) (v57 : Term) (v40 : Term)
   (a2 : Term) (v39 : Term) (a3 : Term) (a0 : Term) (v38 : Term) :
@@ -5980,7 +6186,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1423:0-1437:1 -/
+    Source: 'src/generated_part7.rs', lines 1473:0-1487:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v53 : Term) (v55 : Term) (v41 : Term) (a3 : Term) (a1 : Term)
   (v40 : Term) (a2 : Term) (v39 : Term) (a0 : Term) (v38 : Term) :
@@ -6047,7 +6253,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1438:0-1452:1 -/
+    Source: 'src/generated_part7.rs', lines 1488:0-1502:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a3 : Term) (a0 : Term) (v43 : Term) (v42 : Term) (v41 : Term)
   (a1 : Term) (v40 : Term) (a2 : Term) (v39 : Term) (v38 : Term) :
@@ -6116,7 +6322,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1453:0-1467:1 -/
+    Source: 'src/generated_part7.rs', lines 1503:0-1517:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v24 : Term) (a0 : Term) (a1 : Term) (a3 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -6182,7 +6388,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1468:0-1490:1 -/
+    Source: 'src/generated_part7.rs', lines 1518:0-1540:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (v16 : Term) (a3 : Term) (v17 : Term) (a0 : Term) (a1 : Term)
   (a2 : Term) :
@@ -6271,7 +6477,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1491:0-1519:1 -/
+    Source: 'src/generated_part7.rs', lines 1541:0-1569:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -6374,7 +6580,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1520:0-1531:1 -/
+    Source: 'src/generated_part7.rs', lines 1570:0-1581:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -6426,7 +6632,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dsmod_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1533:0-1538:1
+    Source: 'src/generated_part7.rs', lines 1583:0-1588:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -6444,7 +6650,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dsmod_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_50_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 1539:0-1546:1 -/
+    Source: 'src/generated_part7.rs', lines 1589:0-1596:1 -/
 def generated.part7.more_50_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (v15 : Term) (v18 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) :
@@ -6478,7 +6684,7 @@ def generated.part7.more_50_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_314_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 1547:0-1585:1 -/
+    Source: 'src/generated_part7.rs', lines 1597:0-1635:1 -/
 def generated.part7.case_314_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -6620,7 +6826,7 @@ def generated.part7.case_314_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1586:0-1595:1 -/
+    Source: 'src/generated_part7.rs', lines 1636:0-1645:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (a1 : Term) (v100 : Term) (v89 : Term) (v72 : Term) (v25 : Term)
   :
@@ -6657,7 +6863,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1596:0-1610:1 -/
+    Source: 'src/generated_part7.rs', lines 1646:0-1660:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (v73 : Term) (v88 : Term) (a2 : Term) (a1 : Term) (v72 : Term)
   (v25 : Term) :
@@ -6724,7 +6930,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1611:0-1625:1 -/
+    Source: 'src/generated_part7.rs', lines 1661:0-1675:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (v76 : Term) (a0 : Term) (v75 : Term) (v74 : Term) (v73 : Term)
   (a2 : Term) (a1 : Term) (v72 : Term) (v25 : Term) :
@@ -6790,7 +6996,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1626:0-1640:1 -/
+    Source: 'src/generated_part7.rs', lines 1676:0-1690:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (v55 : Term) (v64 : Term) (a1 : Term) (v54 : Term) (v37 : Term)
   (v36 : Term) (a2 : Term) (a0 : Term) (v25 : Term) :
@@ -6858,7 +7064,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1641:0-1655:1 -/
+    Source: 'src/generated_part7.rs', lines 1691:0-1705:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (v52 : Term) (a0 : Term) (v38 : Term) (a2 : Term) (a1 : Term)
   (v37 : Term) (v36 : Term) (v25 : Term) :
@@ -6924,7 +7130,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1656:0-1670:1 -/
+    Source: 'src/generated_part7.rs', lines 1706:0-1720:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (a2 : Term) (a0 : Term) (v40 : Term) (v39 : Term) (v38 : Term)
   (a1 : Term) (v37 : Term) (v36 : Term) (v25 : Term) :
@@ -6992,7 +7198,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1671:0-1685:1 -/
+    Source: 'src/generated_part7.rs', lines 1721:0-1735:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (v28 : Term) (a0 : Term) (v27 : Term) (v26 : Term) (a2 : Term)
   (a1 : Term) (v25 : Term) :
@@ -7061,7 +7267,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1686:0-1700:1 -/
+    Source: 'src/generated_part7.rs', lines 1736:0-1750:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v11 : Term)
   (a1 : Term) (a2 : Term) :
@@ -7134,7 +7340,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1701:0-1728:1 -/
+    Source: 'src/generated_part7.rs', lines 1751:0-1778:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7231,7 +7437,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1729:0-1738:1 -/
+    Source: 'src/generated_part7.rs', lines 1779:0-1788:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -7273,7 +7479,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dsrem_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1740:0-1745:1
+    Source: 'src/generated_part7.rs', lines 1790:0-1795:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -7290,7 +7496,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dsrem_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_51_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 1746:0-1749:1 -/
+    Source: 'src/generated_part7.rs', lines 1796:0-1799:1 -/
 def generated.part7.more_51_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v2 : Term) (v5 : Term) (v8 : Term) (v16 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7302,7 +7508,7 @@ def generated.part7.more_51_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_315_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 1750:0-1780:1 -/
+    Source: 'src/generated_part7.rs', lines 1800:0-1830:1 -/
 def generated.part7.case_315_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7423,7 +7629,7 @@ def generated.part7.case_315_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dusubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1781:0-1793:1 -/
+    Source: 'src/generated_part7.rs', lines 1831:0-1843:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   (s : Store) (v26 : Term) (a1 : Term) (v24 : Term) (v19 : Term) (v18 : Term)
   (v17 : Term) :
@@ -7477,7 +7683,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dusubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1794:0-1808:1 -/
+    Source: 'src/generated_part7.rs', lines 1844:0-1858:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   (s : Store) (v14 : Term) (a0 : Term) (a1 : Term) (v13 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7547,7 +7753,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dusubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1809:0-1832:1 -/
+    Source: 'src/generated_part7.rs', lines 1859:0-1882:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7638,7 +7844,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dusubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1833:0-1842:1 -/
+    Source: 'src/generated_part7.rs', lines 1883:0-1892:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -7680,7 +7886,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dusubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1844:0-1849:1
+    Source: 'src/generated_part7.rs', lines 1894:0-1899:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -7697,7 +7903,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dusubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_52_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 1850:0-1853:1 -/
+    Source: 'src/generated_part7.rs', lines 1900:0-1903:1 -/
 def generated.part7.more_52_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v2 : Term) (v5 : Term) (v8 : Term) (v16 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7709,7 +7915,7 @@ def generated.part7.more_52_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_316_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 1854:0-1884:1 -/
+    Source: 'src/generated_part7.rs', lines 1904:0-1934:1 -/
 def generated.part7.case_316_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7830,7 +8036,7 @@ def generated.part7.case_316_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1885:0-1896:1 -/
+    Source: 'src/generated_part7.rs', lines 1935:0-1946:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (v100 : Term) (v112 : Term) (v99 : Term) (v72 : Term)
   (v71 : Term) (v25 : Term) :
@@ -7876,7 +8082,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1897:0-1911:1 -/
+    Source: 'src/generated_part7.rs', lines 1947:0-1961:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (a2 : Term) (a0 : Term) (a1 : Term) (v100 : Term) (v99 : Term)
   (v72 : Term) (v71 : Term) (v25 : Term) :
@@ -7942,7 +8148,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1912:0-1926:1 -/
+    Source: 'src/generated_part7.rs', lines 1962:0-1976:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (v86 : Term) (v88 : Term) (v85 : Term) (v84 : Term) (v73 : Term)
   (a2 : Term) (a0 : Term) (a1 : Term) (v72 : Term) (v71 : Term) (v25 : Term) :
@@ -8008,7 +8214,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1927:0-1941:1 -/
+    Source: 'src/generated_part7.rs', lines 1977:0-1991:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (v76 : Term) (a0 : Term) (v75 : Term) (v74 : Term) (a2 : Term)
   (a1 : Term) (v73 : Term) (v72 : Term) (v71 : Term) (v25 : Term) :
@@ -8078,7 +8284,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1942:0-1956:1 -/
+    Source: 'src/generated_part7.rs', lines 1992:0-2006:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (v63 : Term) (v64 : Term) (v61 : Term) (v54 : Term) (v53 : Term)
   (v26 : Term) (a2 : Term) (a0 : Term) (a1 : Term) (v25 : Term) :
@@ -8145,7 +8351,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1957:0-1971:1 -/
+    Source: 'src/generated_part7.rs', lines 2007:0-2021:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (v27 : Term) (v52 : Term) (a2 : Term) (a0 : Term) (a1 : Term)
   (v26 : Term) (v25 : Term) :
@@ -8216,7 +8422,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1972:0-1986:1 -/
+    Source: 'src/generated_part7.rs', lines 2022:0-2036:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (a2 : Term) (a1 : Term) (v40 : Term) (v39 : Term) (v38 : Term)
   (v27 : Term) (a0 : Term) (v26 : Term) (v25 : Term) :
@@ -8284,7 +8490,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 1987:0-2001:1 -/
+    Source: 'src/generated_part7.rs', lines 2037:0-2051:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (a2 : Term) (a0 : Term) (v28 : Term) (a1 : Term) (v27 : Term)
   (v26 : Term) (v25 : Term) :
@@ -8353,7 +8559,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2002:0-2016:1 -/
+    Source: 'src/generated_part7.rs', lines 2052:0-2066:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v11 : Term)
   (a1 : Term) (a2 : Term) :
@@ -8423,7 +8629,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2017:0-2044:1 -/
+    Source: 'src/generated_part7.rs', lines 2067:0-2094:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8520,7 +8726,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2045:0-2054:1 -/
+    Source: 'src/generated_part7.rs', lines 2095:0-2104:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8562,7 +8768,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dssubo_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2056:0-2061:1
+    Source: 'src/generated_part7.rs', lines 2106:0-2111:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -8579,7 +8785,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dssubo_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_53_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2062:0-2065:1 -/
+    Source: 'src/generated_part7.rs', lines 2112:0-2115:1 -/
 def generated.part7.more_53_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v2 : Term) (v5 : Term) (v8 : Term) (v16 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8591,7 +8797,7 @@ def generated.part7.more_53_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_317_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2066:0-2096:1 -/
+    Source: 'src/generated_part7.rs', lines 2116:0-2146:1 -/
 def generated.part7.case_317_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8712,7 +8918,7 @@ def generated.part7.case_317_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dnego_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2097:0-2101:1 -/
+    Source: 'src/generated_part7.rs', lines 2147:0-2151:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   (s : Store) (v26 : Term) (v40 : Term) (v24 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8727,7 +8933,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dnego_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2102:0-2116:1 -/
+    Source: 'src/generated_part7.rs', lines 2152:0-2166:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   (s : Store) (v28 : Term) (v27 : Term) (a1 : Term) (v26 : Term) (v24 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8795,7 +9001,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dnego_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2117:0-2131:1 -/
+    Source: 'src/generated_part7.rs', lines 2167:0-2181:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v11 : Term)
   (a1 : Term) :
@@ -8864,7 +9070,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dnego_2deliminate
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dnego_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2132:0-2159:1 -/
+    Source: 'src/generated_part7.rs', lines 2182:0-2209:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8961,7 +9167,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dnego_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2160:0-2167:1 -/
+    Source: 'src/generated_part7.rs', lines 2210:0-2217:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8994,7 +9200,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dnego_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dnego_2deliminate]:
-    Source: 'src/generated_part7.rs', lines 2169:0-2174:1
+    Source: 'src/generated_part7.rs', lines 2219:0-2224:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dnego_2deliminate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -9010,7 +9216,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dnego_2deliminate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_318_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2175:0-2201:1 -/
+    Source: 'src/generated_part7.rs', lines 2225:0-2251:1 -/
 def generated.part7.case_318_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9122,7 +9328,7 @@ def generated.part7.case_318_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren]:
-    Source: 'src/generated_part7.rs', lines 2202:0-2211:1 -/
+    Source: 'src/generated_part7.rs', lines 2252:0-2261:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9158,7 +9364,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren]:
-    Source: 'src/generated_part7.rs', lines 2212:0-2219:1 -/
+    Source: 'src/generated_part7.rs', lines 2262:0-2269:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9191,7 +9397,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren]:
-    Source: 'src/generated_part7.rs', lines 2221:0-2226:1
+    Source: 'src/generated_part7.rs', lines 2271:0-2276:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -9208,7 +9414,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dchildren
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_319_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2227:0-2246:1 -/
+    Source: 'src/generated_part7.rs', lines 2277:0-2296:1 -/
 def generated.part7.case_319_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9285,7 +9491,7 @@ def generated.part7.case_319_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_0_39_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2247:0-2257:1 -/
+    Source: 'src/generated_part7.rs', lines 2297:0-2307:1 -/
 def generated.part7.cases_0_39_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9362,7 +9568,7 @@ def generated.part7.cases_0_39_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_1_4_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2258:0-2268:1 -/
+    Source: 'src/generated_part7.rs', lines 2308:0-2318:1 -/
 def generated.part7.cases_1_4_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9440,7 +9646,7 @@ def generated.part7.cases_1_4_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1]:
-    Source: 'src/generated_part7.rs', lines 2269:0-2282:1 -/
+    Source: 'src/generated_part7.rs', lines 2319:0-2332:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9498,7 +9704,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1]:
-    Source: 'src/generated_part7.rs', lines 2283:0-2290:1 -/
+    Source: 'src/generated_part7.rs', lines 2333:0-2340:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9531,7 +9737,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1]:
-    Source: 'src/generated_part7.rs', lines 2292:0-2297:1
+    Source: 'src/generated_part7.rs', lines 2342:0-2347:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -9548,7 +9754,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_320_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2298:0-2317:1 -/
+    Source: 'src/generated_part7.rs', lines 2348:0-2367:1 -/
 def generated.part7.case_320_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9625,7 +9831,7 @@ def generated.part7.case_320_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2]:
-    Source: 'src/generated_part7.rs', lines 2318:0-2331:1 -/
+    Source: 'src/generated_part7.rs', lines 2368:0-2381:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9684,7 +9890,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2]:
-    Source: 'src/generated_part7.rs', lines 2332:0-2339:1 -/
+    Source: 'src/generated_part7.rs', lines 2382:0-2389:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9717,7 +9923,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2]:
-    Source: 'src/generated_part7.rs', lines 2341:0-2346:1
+    Source: 'src/generated_part7.rs', lines 2391:0-2396:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -9734,7 +9940,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dcond_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_321_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2347:0-2366:1 -/
+    Source: 'src/generated_part7.rs', lines 2397:0-2416:1 -/
 def generated.part7.case_321_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9811,7 +10017,7 @@ def generated.part7.case_321_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1]:
-    Source: 'src/generated_part7.rs', lines 2367:0-2374:1 -/
+    Source: 'src/generated_part7.rs', lines 2417:0-2424:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   (s : Store) (v7 : Term) (v11 : Term) (v0 : Term) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9839,7 +10045,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1]:
-    Source: 'src/generated_part7.rs', lines 2375:0-2389:1 -/
+    Source: 'src/generated_part7.rs', lines 2425:0-2439:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9908,7 +10114,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1]:
-    Source: 'src/generated_part7.rs', lines 2390:0-2395:1 -/
+    Source: 'src/generated_part7.rs', lines 2440:0-2445:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9933,7 +10139,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1]:
-    Source: 'src/generated_part7.rs', lines 2397:0-2402:1
+    Source: 'src/generated_part7.rs', lines 2447:0-2452:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   (s : Store) (a0 : Term) :
@@ -9950,7 +10156,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_322_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2403:0-2417:1 -/
+    Source: 'src/generated_part7.rs', lines 2453:0-2467:1 -/
 def generated.part7.case_322_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10012,7 +10218,7 @@ def generated.part7.case_322_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2]:
-    Source: 'src/generated_part7.rs', lines 2418:0-2423:1 -/
+    Source: 'src/generated_part7.rs', lines 2468:0-2473:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   (s : Store) (v7 : Term) (v11 : Term) (v0 : Term) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10031,7 +10237,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2]:
-    Source: 'src/generated_part7.rs', lines 2424:0-2438:1 -/
+    Source: 'src/generated_part7.rs', lines 2474:0-2488:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10101,7 +10307,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2]:
-    Source: 'src/generated_part7.rs', lines 2439:0-2444:1 -/
+    Source: 'src/generated_part7.rs', lines 2489:0-2494:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -10126,7 +10332,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2]:
-    Source: 'src/generated_part7.rs', lines 2446:0-2451:1
+    Source: 'src/generated_part7.rs', lines 2496:0-2501:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   (s : Store) (a0 : Term) :
@@ -10143,7 +10349,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dconst_2dchildren_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_323_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2452:0-2466:1 -/
+    Source: 'src/generated_part7.rs', lines 2502:0-2516:1 -/
 def generated.part7.case_323_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10205,7 +10411,7 @@ def generated.part7.case_323_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1]:
-    Source: 'src/generated_part7.rs', lines 2467:0-2472:1 -/
+    Source: 'src/generated_part7.rs', lines 2517:0-2522:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   (s : Store) (v11 : Term) (a1 : Term) (a3 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10224,7 +10430,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1]:
-    Source: 'src/generated_part7.rs', lines 2473:0-2487:1 -/
+    Source: 'src/generated_part7.rs', lines 2523:0-2537:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10286,7 +10492,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1]:
-    Source: 'src/generated_part7.rs', lines 2488:0-2499:1 -/
+    Source: 'src/generated_part7.rs', lines 2538:0-2549:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -10337,7 +10543,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1]:
-    Source: 'src/generated_part7.rs', lines 2501:0-2506:1
+    Source: 'src/generated_part7.rs', lines 2551:0-2556:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -10354,7 +10560,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_324_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2507:0-2536:1 -/
+    Source: 'src/generated_part7.rs', lines 2557:0-2586:1 -/
 def generated.part7.case_324_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10466,7 +10672,7 @@ def generated.part7.case_324_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2]:
-    Source: 'src/generated_part7.rs', lines 2537:0-2542:1 -/
+    Source: 'src/generated_part7.rs', lines 2587:0-2592:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   (s : Store) (v11 : Term) (a1 : Term) (a3 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10485,7 +10691,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2]:
-    Source: 'src/generated_part7.rs', lines 2543:0-2557:1 -/
+    Source: 'src/generated_part7.rs', lines 2593:0-2607:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10547,7 +10753,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2]:
-    Source: 'src/generated_part7.rs', lines 2558:0-2569:1 -/
+    Source: 'src/generated_part7.rs', lines 2608:0-2619:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -10598,7 +10804,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2]:
-    Source: 'src/generated_part7.rs', lines 2571:0-2576:1
+    Source: 'src/generated_part7.rs', lines 2621:0-2626:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -10615,7 +10821,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_325_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2577:0-2606:1 -/
+    Source: 'src/generated_part7.rs', lines 2627:0-2656:1 -/
 def generated.part7.case_325_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10727,7 +10933,7 @@ def generated.part7.case_325_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3]:
-    Source: 'src/generated_part7.rs', lines 2607:0-2616:1 -/
+    Source: 'src/generated_part7.rs', lines 2657:0-2666:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   (s : Store) (v7 : Term) (v11 : Term) (v0 : Term) (a0 : Term) (a1 : Term)
   (a4 : Term) :
@@ -10764,7 +10970,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3]:
-    Source: 'src/generated_part7.rs', lines 2617:0-2631:1 -/
+    Source: 'src/generated_part7.rs', lines 2667:0-2681:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10826,7 +11032,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3]:
-    Source: 'src/generated_part7.rs', lines 2632:0-2645:1 -/
+    Source: 'src/generated_part7.rs', lines 2682:0-2695:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -10887,7 +11093,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3]:
-    Source: 'src/generated_part7.rs', lines 2647:0-2652:1
+    Source: 'src/generated_part7.rs', lines 2697:0-2702:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -10904,7 +11110,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dequal_2dcond_2d3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_326_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2653:0-2687:1 -/
+    Source: 'src/generated_part7.rs', lines 2703:0-2737:1 -/
 def generated.part7.case_326_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11034,7 +11240,7 @@ def generated.part7.case_326_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif]:
-    Source: 'src/generated_part7.rs', lines 2688:0-2702:1 -/
+    Source: 'src/generated_part7.rs', lines 2738:0-2752:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   (s : Store) (v11 : Term) (a0 : Term) (a1 : Term) (v10 : Term) (a3 : Term)
   (a2 : Term) (v9 : Term) :
@@ -11097,7 +11303,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif]:
-    Source: 'src/generated_part7.rs', lines 2703:0-2717:1 -/
+    Source: 'src/generated_part7.rs', lines 2753:0-2767:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11160,7 +11366,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif]:
-    Source: 'src/generated_part7.rs', lines 2718:0-2729:1 -/
+    Source: 'src/generated_part7.rs', lines 2768:0-2779:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -11211,7 +11417,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif]:
-    Source: 'src/generated_part7.rs', lines 2731:0-2736:1
+    Source: 'src/generated_part7.rs', lines 2781:0-2786:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -11228,7 +11434,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_327_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2737:0-2766:1 -/
+    Source: 'src/generated_part7.rs', lines 2787:0-2816:1 -/
 def generated.part7.case_327_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11340,7 +11546,7 @@ def generated.part7.case_327_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_0_40_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2767:0-2777:1 -/
+    Source: 'src/generated_part7.rs', lines 2817:0-2827:1 -/
 def generated.part7.cases_0_40_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11417,7 +11623,7 @@ def generated.part7.cases_0_40_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif]:
-    Source: 'src/generated_part7.rs', lines 2778:0-2790:1 -/
+    Source: 'src/generated_part7.rs', lines 2828:0-2840:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   (s : Store) (v11 : Term) (a0 : Term) (a1 : Term) (v10 : Term) (a2 : Term)
   (a3 : Term) (v9 : Term) :
@@ -11470,7 +11676,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif]:
-    Source: 'src/generated_part7.rs', lines 2791:0-2805:1 -/
+    Source: 'src/generated_part7.rs', lines 2841:0-2855:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11533,7 +11739,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif]:
-    Source: 'src/generated_part7.rs', lines 2806:0-2817:1 -/
+    Source: 'src/generated_part7.rs', lines 2856:0-2867:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -11584,7 +11790,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif]:
-    Source: 'src/generated_part7.rs', lines 2819:0-2824:1
+    Source: 'src/generated_part7.rs', lines 2869:0-2874:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -11601,7 +11807,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2dif
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_328_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2825:0-2854:1 -/
+    Source: 'src/generated_part7.rs', lines 2875:0-2904:1 -/
 def generated.part7.case_328_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11713,7 +11919,7 @@ def generated.part7.case_328_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse]:
-    Source: 'src/generated_part7.rs', lines 2855:0-2859:1 -/
+    Source: 'src/generated_part7.rs', lines 2905:0-2909:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   (s : Store) (v23 : Term) (a2 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11728,7 +11934,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse]:
-    Source: 'src/generated_part7.rs', lines 2860:0-2874:1 -/
+    Source: 'src/generated_part7.rs', lines 2910:0-2924:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   (s : Store) (a0 : Term) (v11 : Term) (a1 : Term) (v10 : Term) (a3 : Term)
   (a2 : Term) (v9 : Term) :
@@ -11792,7 +11998,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse]:
-    Source: 'src/generated_part7.rs', lines 2875:0-2889:1 -/
+    Source: 'src/generated_part7.rs', lines 2925:0-2939:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11855,7 +12061,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse]:
-    Source: 'src/generated_part7.rs', lines 2890:0-2901:1 -/
+    Source: 'src/generated_part7.rs', lines 2940:0-2951:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -11906,7 +12112,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse]:
-    Source: 'src/generated_part7.rs', lines 2903:0-2908:1
+    Source: 'src/generated_part7.rs', lines 2953:0-2958:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -11923,7 +12129,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2dthen_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_329_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2909:0-2938:1 -/
+    Source: 'src/generated_part7.rs', lines 2959:0-2988:1 -/
 def generated.part7.case_329_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12035,7 +12241,7 @@ def generated.part7.case_329_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse]:
-    Source: 'src/generated_part7.rs', lines 2939:0-2953:1 -/
+    Source: 'src/generated_part7.rs', lines 2989:0-3003:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   (s : Store) (a0 : Term) (v11 : Term) (a1 : Term) (v10 : Term) (a2 : Term)
   (a3 : Term) (v9 : Term) :
@@ -12098,7 +12304,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse]:
-    Source: 'src/generated_part7.rs', lines 2954:0-2968:1 -/
+    Source: 'src/generated_part7.rs', lines 3004:0-3018:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12161,7 +12367,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse]:
-    Source: 'src/generated_part7.rs', lines 2969:0-2980:1 -/
+    Source: 'src/generated_part7.rs', lines 3019:0-3030:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -12212,7 +12418,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse]:
-    Source: 'src/generated_part7.rs', lines 2982:0-2987:1
+    Source: 'src/generated_part7.rs', lines 3032:0-3037:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -12229,7 +12435,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dite_2dmerge_2delse_2delse
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_330_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 2988:0-3017:1 -/
+    Source: 'src/generated_part7.rs', lines 3038:0-3067:1 -/
 def generated.part7.case_330_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12341,7 +12547,7 @@ def generated.part7.case_330_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3018:0-3029:1 -/
+    Source: 'src/generated_part7.rs', lines 3068:0-3079:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12389,7 +12595,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3030:0-3037:1 -/
+    Source: 'src/generated_part7.rs', lines 3080:0-3087:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -12422,7 +12628,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3039:0-3044:1
+    Source: 'src/generated_part7.rs', lines 3089:0-3094:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -12438,7 +12644,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_331_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3045:0-3064:1 -/
+    Source: 'src/generated_part7.rs', lines 3095:0-3114:1 -/
 def generated.part7.case_331_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12515,7 +12721,7 @@ def generated.part7.case_331_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3065:0-3071:1 -/
+    Source: 'src/generated_part7.rs', lines 3115:0-3121:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (v73 : Term) (v68 : Term) (v63 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12540,7 +12746,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3072:0-3086:1 -/
+    Source: 'src/generated_part7.rs', lines 3122:0-3136:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (v59 : Term) (v61 : Term) (v57 : Term) (a3 : Term) (a0 : Term)
   (a1 : Term) :
@@ -12606,7 +12812,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3087:0-3105:1 -/
+    Source: 'src/generated_part7.rs', lines 3137:0-3155:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (v43 : Term) (a1 : Term) (a0 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12689,7 +12895,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3106:0-3126:1 -/
+    Source: 'src/generated_part7.rs', lines 3156:0-3176:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (v34 : Term) (v35 : Term) (a0 : Term) (v32 : Term) (a1 : Term)
   (a2 : Term) (a3 : Term) :
@@ -12775,7 +12981,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3127:0-3152:1 -/
+    Source: 'src/generated_part7.rs', lines 3177:0-3202:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v4 : Term)
   (a5 : Term) (a3 : Term) (a1 : Term) (a2 : Term) :
@@ -12870,7 +13076,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3153:0-3180:1 -/
+    Source: 'src/generated_part7.rs', lines 3203:0-3230:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -12968,7 +13174,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3181:0-3192:1 -/
+    Source: 'src/generated_part7.rs', lines 3231:0-3242:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -13020,7 +13226,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3194:0-3199:1
+    Source: 'src/generated_part7.rs', lines 3244:0-3249:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -13038,7 +13244,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_54_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3200:0-3207:1 -/
+    Source: 'src/generated_part7.rs', lines 3250:0-3257:1 -/
 def generated.part7.more_54_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (v15 : Term) (v18 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) :
@@ -13072,7 +13278,7 @@ def generated.part7.more_54_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_332_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3208:0-3246:1 -/
+    Source: 'src/generated_part7.rs', lines 3258:0-3296:1 -/
 def generated.part7.case_332_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13215,7 +13421,7 @@ def generated.part7.case_332_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3247:0-3257:1 -/
+    Source: 'src/generated_part7.rs', lines 3297:0-3307:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   (s : Store) (a2 : Term) (a1 : Term) (v61 : Term) (v59 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13260,7 +13466,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3258:0-3278:1 -/
+    Source: 'src/generated_part7.rs', lines 3308:0-3328:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   (s : Store) (v47 : Term) (a3 : Term) (a0 : Term) (a2 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13344,7 +13550,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3279:0-3300:1 -/
+    Source: 'src/generated_part7.rs', lines 3329:0-3350:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   (s : Store) (v34 : Term) (v36 : Term) (v35 : Term) (a1 : Term) (v32 : Term)
   (a0 : Term) (v25 : Term) (a6 : Term) (a3 : Term) (a2 : Term) :
@@ -13435,7 +13641,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3301:0-3326:1 -/
+    Source: 'src/generated_part7.rs', lines 3351:0-3376:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v4 : Term)
   (a5 : Term) (a1 : Term) (a6 : Term) (a3 : Term) (a2 : Term) :
@@ -13530,7 +13736,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3327:0-3354:1 -/
+    Source: 'src/generated_part7.rs', lines 3377:0-3404:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) :
@@ -13628,7 +13834,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3355:0-3366:1 -/
+    Source: 'src/generated_part7.rs', lines 3405:0-3416:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) :
@@ -13680,7 +13886,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3368:0-3373:1
+    Source: 'src/generated_part7.rs', lines 3418:0-3423:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -13698,7 +13904,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dshl_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_55_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3374:0-3384:1 -/
+    Source: 'src/generated_part7.rs', lines 3424:0-3434:1 -/
 def generated.part7.more_55_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v22 : Term) (v23 : Term) (a0 : Term) (v15 : Term) (v18 : Term)
   (v21 : Term) (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) :
@@ -13750,7 +13956,7 @@ def generated.part7.more_55_eo__24eo_5fcmd_5fstep_5fproven
     | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_333_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3385:0-3427:1 -/
+    Source: 'src/generated_part7.rs', lines 3435:0-3477:1 -/
 def generated.part7.case_333_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13908,7 +14114,7 @@ def generated.part7.case_333_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3428:0-3439:1 -/
+    Source: 'src/generated_part7.rs', lines 3478:0-3489:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13956,7 +14162,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3440:0-3447:1 -/
+    Source: 'src/generated_part7.rs', lines 3490:0-3497:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -13989,7 +14195,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3449:0-3454:1
+    Source: 'src/generated_part7.rs', lines 3499:0-3504:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -14006,7 +14212,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_334_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3455:0-3474:1 -/
+    Source: 'src/generated_part7.rs', lines 3505:0-3524:1 -/
 def generated.part7.case_334_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14083,7 +14289,7 @@ def generated.part7.case_334_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3475:0-3481:1 -/
+    Source: 'src/generated_part7.rs', lines 3525:0-3531:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   (s : Store) (v57 : Term) (v53 : Term) (v48 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14108,7 +14314,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3482:0-3496:1 -/
+    Source: 'src/generated_part7.rs', lines 3532:0-3546:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   (s : Store) (v45 : Term) (a1 : Term) (v44 : Term) (v42 : Term) (a3 : Term)
   (a0 : Term) :
@@ -14177,7 +14383,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3497:0-3513:1 -/
+    Source: 'src/generated_part7.rs', lines 3547:0-3563:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   (s : Store) (v34 : Term) (v35 : Term) (a0 : Term) (v32 : Term) (a2 : Term)
   (a1 : Term) (a3 : Term) :
@@ -14257,7 +14463,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3514:0-3539:1 -/
+    Source: 'src/generated_part7.rs', lines 3564:0-3589:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v4 : Term)
   (a5 : Term) (a3 : Term) (a2 : Term) (a1 : Term) :
@@ -14352,7 +14558,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3540:0-3567:1 -/
+    Source: 'src/generated_part7.rs', lines 3590:0-3617:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -14450,7 +14656,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3568:0-3579:1 -/
+    Source: 'src/generated_part7.rs', lines 3618:0-3629:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -14502,7 +14708,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3581:0-3586:1
+    Source: 'src/generated_part7.rs', lines 3631:0-3636:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -14520,7 +14726,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_56_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3587:0-3594:1 -/
+    Source: 'src/generated_part7.rs', lines 3637:0-3644:1 -/
 def generated.part7.more_56_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (v15 : Term) (v18 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) :
@@ -14554,7 +14760,7 @@ def generated.part7.more_56_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_335_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3595:0-3633:1 -/
+    Source: 'src/generated_part7.rs', lines 3645:0-3683:1 -/
 def generated.part7.case_335_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14697,7 +14903,7 @@ def generated.part7.case_335_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_0_41_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3634:0-3644:1 -/
+    Source: 'src/generated_part7.rs', lines 3684:0-3694:1 -/
 def generated.part7.cases_0_41_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14774,7 +14980,7 @@ def generated.part7.cases_0_41_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3645:0-3657:1 -/
+    Source: 'src/generated_part7.rs', lines 3695:0-3707:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a2 : Term) (a1 : Term) (v46 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14830,7 +15036,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3658:0-3676:1 -/
+    Source: 'src/generated_part7.rs', lines 3708:0-3726:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   (s : Store) (v34 : Term) (v36 : Term) (v35 : Term) (a1 : Term) (v32 : Term)
   (a0 : Term) (v25 : Term) (a2 : Term) :
@@ -14913,7 +15119,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3677:0-3702:1 -/
+    Source: 'src/generated_part7.rs', lines 3727:0-3752:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v4 : Term)
   (a4 : Term) (a1 : Term) (a2 : Term) :
@@ -15008,7 +15214,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3703:0-3730:1 -/
+    Source: 'src/generated_part7.rs', lines 3753:0-3780:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15105,7 +15311,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3731:0-3740:1 -/
+    Source: 'src/generated_part7.rs', lines 3781:0-3790:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15147,7 +15353,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3742:0-3747:1
+    Source: 'src/generated_part7.rs', lines 3792:0-3797:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -15164,7 +15370,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dlshr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_57_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3748:0-3754:1 -/
+    Source: 'src/generated_part7.rs', lines 3798:0-3804:1 -/
 def generated.part7.more_57_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v18 : Term) (a0 : Term) (v15 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) :
@@ -15192,7 +15398,7 @@ def generated.part7.more_57_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::case_336_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3755:0-3789:1 -/
+    Source: 'src/generated_part7.rs', lines 3805:0-3839:1 -/
 def generated.part7.case_336_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15322,7 +15528,7 @@ def generated.part7.case_336_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3790:0-3801:1 -/
+    Source: 'src/generated_part7.rs', lines 3840:0-3851:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15370,7 +15576,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3802:0-3809:1 -/
+    Source: 'src/generated_part7.rs', lines 3852:0-3859:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15403,7 +15609,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0]:
-    Source: 'src/generated_part7.rs', lines 3811:0-3816:1
+    Source: 'src/generated_part7.rs', lines 3861:0-3866:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -15420,7 +15626,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d0
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_337_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3817:0-3836:1 -/
+    Source: 'src/generated_part7.rs', lines 3867:0-3886:1 -/
 def generated.part7.case_337_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15497,7 +15703,7 @@ def generated.part7.case_337_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3837:0-3844:1 -/
+    Source: 'src/generated_part7.rs', lines 3887:0-3894:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   (s : Store) (v55 : Term) (v57 : Term) (v54 : Term) (v48 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15527,7 +15733,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3845:0-3859:1 -/
+    Source: 'src/generated_part7.rs', lines 3895:0-3909:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   (s : Store) (v45 : Term) (a1 : Term) (v44 : Term) (v42 : Term) (a3 : Term)
   (a0 : Term) :
@@ -15597,7 +15803,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3860:0-3876:1 -/
+    Source: 'src/generated_part7.rs', lines 3910:0-3926:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   (s : Store) (v34 : Term) (v35 : Term) (a0 : Term) (v32 : Term) (a2 : Term)
   (a1 : Term) (a3 : Term) :
@@ -15677,7 +15883,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3877:0-3902:1 -/
+    Source: 'src/generated_part7.rs', lines 3927:0-3952:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v4 : Term)
   (a5 : Term) (a3 : Term) (a2 : Term) (a1 : Term) :
@@ -15772,7 +15978,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3903:0-3930:1 -/
+    Source: 'src/generated_part7.rs', lines 3953:0-3980:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -15870,7 +16076,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3931:0-3942:1 -/
+    Source: 'src/generated_part7.rs', lines 3981:0-3992:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) :
@@ -15922,7 +16128,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1]:
-    Source: 'src/generated_part7.rs', lines 3944:0-3949:1
+    Source: 'src/generated_part7.rs', lines 3994:0-3999:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -15940,7 +16146,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_58_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3950:0-3957:1 -/
+    Source: 'src/generated_part7.rs', lines 4000:0-4007:1 -/
 def generated.part7.more_58_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (v15 : Term) (v18 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) :
@@ -15974,7 +16180,7 @@ def generated.part7.more_58_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_338_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 3958:0-3996:1 -/
+    Source: 'src/generated_part7.rs', lines 4008:0-4046:1 -/
 def generated.part7.case_338_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -16117,7 +16323,7 @@ def generated.part7.case_338_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 3997:0-4000:1 -/
+    Source: 'src/generated_part7.rs', lines 4047:0-4050:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (v86 : Term) (v90 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -16128,7 +16334,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4001:0-4015:1 -/
+    Source: 'src/generated_part7.rs', lines 4051:0-4065:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (v78 : Term) (a0 : Term) (a2 : Term) (a1 : Term) (a4 : Term)
   (a3 : Term) :
@@ -16198,7 +16404,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
     | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4016:0-4039:1 -/
+    Source: 'src/generated_part7.rs', lines 4066:0-4089:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (v64 : Term) (a0 : Term) (v57 : Term) (a8 : Term) (a4 : Term)
   (a2 : Term) (a1 : Term) (a3 : Term) :
@@ -16290,7 +16496,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
     | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4040:0-4064:1 -/
+    Source: 'src/generated_part7.rs', lines 4090:0-4114:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (v47 : Term) (a3 : Term) (a0 : Term) (a8 : Term) (a4 : Term)
   (a2 : Term) (a1 : Term) :
@@ -16383,7 +16589,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4065:0-4086:1 -/
+    Source: 'src/generated_part7.rs', lines 4115:0-4136:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (v34 : Term) (v36 : Term) (v35 : Term) (a1 : Term) (v32 : Term)
   (a0 : Term) (v25 : Term) (a7 : Term) (a3 : Term) (a8 : Term) (a4 : Term)
@@ -16475,7 +16681,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4087:0-4112:1 -/
+    Source: 'src/generated_part7.rs', lines 4137:0-4162:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a0 : Term) (v4 : Term)
   (a6 : Term) (a1 : Term) (a7 : Term) (a3 : Term) (a8 : Term) (a4 : Term)
@@ -16572,7 +16778,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4113:0-4140:1 -/
+    Source: 'src/generated_part7.rs', lines 4163:0-4190:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) :
@@ -16671,7 +16877,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4141:0-4154:1 -/
+    Source: 'src/generated_part7.rs', lines 4191:0-4204:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) :
@@ -16733,7 +16939,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2]:
-    Source: 'src/generated_part7.rs', lines 4156:0-4161:1
+    Source: 'src/generated_part7.rs', lines 4206:0-4211:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -16751,7 +16957,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dashr_2dby_2dconst_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_59_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 4162:0-4180:1 -/
+    Source: 'src/generated_part7.rs', lines 4212:0-4230:1 -/
 def generated.part7.more_59_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v25 : Term) (a0 : Term) (v18 : Term) (v21 : Term) (v24 : Term)
   (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) (v14 : Term) :
@@ -16844,7 +17050,7 @@ def generated.part7.more_59_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_339_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 4181:0-4227:1 -/
+    Source: 'src/generated_part7.rs', lines 4231:0-4277:1 -/
 def generated.part7.case_339_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -17014,7 +17220,7 @@ def generated.part7.case_339_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4228:0-4238:1 -/
+    Source: 'src/generated_part7.rs', lines 4278:0-4288:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v128 : Term) (v136 : Term) (v127 : Term) (v125 : Term)
   (v116 : Term) (v115 : Term) (v84 : Term) :
@@ -17057,7 +17263,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4239:0-4253:1 -/
+    Source: 'src/generated_part7.rs', lines 4289:0-4303:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v117 : Term) (v124 : Term) (a2 : Term) (a7 : Term) (a0 : Term)
   (a1 : Term) (v116 : Term) (v115 : Term) (v84 : Term) :
@@ -17131,7 +17337,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4254:0-4268:1 -/
+    Source: 'src/generated_part7.rs', lines 4304:0-4318:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v103 : Term) (v112 : Term) (v93 : Term) (v85 : Term) (a7 : Term)
   (a0 : Term) (a1 : Term) (a2 : Term) (v84 : Term) :
@@ -17205,7 +17411,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4269:0-4283:1 -/
+    Source: 'src/generated_part7.rs', lines 4319:0-4333:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v96 : Term) (a4 : Term) (v100 : Term) (v95 : Term) (v94 : Term)
   (a5 : Term) (a6 : Term) (a0 : Term) (a1 : Term) (v93 : Term) (v85 : Term)
@@ -17284,7 +17490,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4284:0-4298:1 -/
+    Source: 'src/generated_part7.rs', lines 4334:0-4348:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (v88 : Term) (v87 : Term) (v86 : Term)
   (a3 : Term) (a4 : Term) (a5 : Term) (a6 : Term) (v85 : Term) (a7 : Term)
@@ -17356,7 +17562,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4299:0-4313:1 -/
+    Source: 'src/generated_part7.rs', lines 4349:0-4363:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v76 : Term) (v74 : Term) (v72 : Term) (a4 : Term) (v71 : Term)
   (a1 : Term) (v70 : Term) (a0 : Term) (v69 : Term) (a5 : Term) (a6 : Term)
@@ -17433,7 +17639,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4314:0-4328:1 -/
+    Source: 'src/generated_part7.rs', lines 4364:0-4378:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v65 : Term) (v67 : Term) (v66 : Term) (a2 : Term) (v59 : Term)
   (a3 : Term) (a4 : Term) (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term)
@@ -17504,7 +17710,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4329:0-4356:1 -/
+    Source: 'src/generated_part7.rs', lines 4379:0-4406:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (a10 : Term) (a7 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term) :
@@ -17603,7 +17809,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4357:0-4377:1 -/
+    Source: 'src/generated_part7.rs', lines 4407:0-4427:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v34 : Term) (a3 : Term) (v35 : Term) (a2 : Term) (a4 : Term)
   (v24 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -17692,7 +17898,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4378:0-4402:1 -/
+    Source: 'src/generated_part7.rs', lines 4428:0-4452:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (v16 : Term) (a5 : Term) (v17 : Term) (a3 : Term) (a2 : Term)
   (a4 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a6 : Term) :
@@ -17785,7 +17991,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4403:0-4431:1 -/
+    Source: 'src/generated_part7.rs', lines 4453:0-4481:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -17888,7 +18094,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4432:0-4451:1 -/
+    Source: 'src/generated_part7.rs', lines 4482:0-4501:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -17981,7 +18187,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4453:0-4458:1
+    Source: 'src/generated_part7.rs', lines 4503:0-4508:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -17999,7 +18205,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_60_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 4459:0-4485:1 -/
+    Source: 'src/generated_part7.rs', lines 4509:0-4535:1 -/
 def generated.part7.more_60_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term) (v8 : Term)
   (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term) :
@@ -18115,7 +18321,7 @@ def generated.part7.more_60_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_340_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 4486:0-4532:1 -/
+    Source: 'src/generated_part7.rs', lines 4536:0-4582:1 -/
 def generated.part7.case_340_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -18285,7 +18491,7 @@ def generated.part7.case_340_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4533:0-4543:1 -/
+    Source: 'src/generated_part7.rs', lines 4583:0-4593:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v128 : Term) (v136 : Term) (v127 : Term) (v125 : Term)
   (v116 : Term) (v115 : Term) (v84 : Term) :
@@ -18328,7 +18534,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4544:0-4558:1 -/
+    Source: 'src/generated_part7.rs', lines 4594:0-4608:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v117 : Term) (v124 : Term) (a2 : Term) (a7 : Term) (a0 : Term)
   (a1 : Term) (v116 : Term) (v115 : Term) (v84 : Term) :
@@ -18402,7 +18608,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4559:0-4573:1 -/
+    Source: 'src/generated_part7.rs', lines 4609:0-4623:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v103 : Term) (v112 : Term) (v93 : Term) (v85 : Term) (a7 : Term)
   (a0 : Term) (a1 : Term) (a2 : Term) (v84 : Term) :
@@ -18476,7 +18682,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4574:0-4588:1 -/
+    Source: 'src/generated_part7.rs', lines 4624:0-4638:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v96 : Term) (a4 : Term) (v100 : Term) (v95 : Term) (v94 : Term)
   (a5 : Term) (a6 : Term) (a0 : Term) (a1 : Term) (v93 : Term) (v85 : Term)
@@ -18555,7 +18761,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4589:0-4603:1 -/
+    Source: 'src/generated_part7.rs', lines 4639:0-4653:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (v88 : Term) (v87 : Term) (v86 : Term)
   (a3 : Term) (a4 : Term) (a5 : Term) (a6 : Term) (v85 : Term) (a7 : Term)
@@ -18627,7 +18833,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4604:0-4618:1 -/
+    Source: 'src/generated_part7.rs', lines 4654:0-4668:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v76 : Term) (v74 : Term) (v72 : Term) (a4 : Term) (v71 : Term)
   (a1 : Term) (v70 : Term) (a0 : Term) (v69 : Term) (a5 : Term) (a6 : Term)
@@ -18704,7 +18910,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4619:0-4633:1 -/
+    Source: 'src/generated_part7.rs', lines 4669:0-4683:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v65 : Term) (v67 : Term) (v66 : Term) (a2 : Term) (v59 : Term)
   (a3 : Term) (a4 : Term) (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term)
@@ -18775,7 +18981,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4634:0-4661:1 -/
+    Source: 'src/generated_part7.rs', lines 4684:0-4711:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (a10 : Term) (a7 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term) :
@@ -18874,7 +19080,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4662:0-4682:1 -/
+    Source: 'src/generated_part7.rs', lines 4712:0-4732:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v34 : Term) (a3 : Term) (v35 : Term) (a2 : Term) (a4 : Term)
   (v24 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -18963,7 +19169,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4683:0-4707:1 -/
+    Source: 'src/generated_part7.rs', lines 4733:0-4757:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (v16 : Term) (a5 : Term) (v17 : Term) (a3 : Term) (a2 : Term)
   (a4 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a6 : Term) :
@@ -19056,7 +19262,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4708:0-4736:1 -/
+    Source: 'src/generated_part7.rs', lines 4758:0-4786:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -19159,7 +19365,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4737:0-4756:1 -/
+    Source: 'src/generated_part7.rs', lines 4787:0-4806:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -19252,7 +19458,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4758:0-4763:1
+    Source: 'src/generated_part7.rs', lines 4808:0-4813:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -19270,7 +19476,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_61_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 4764:0-4790:1 -/
+    Source: 'src/generated_part7.rs', lines 4814:0-4840:1 -/
 def generated.part7.more_61_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term) (v8 : Term)
   (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term) :
@@ -19386,7 +19592,7 @@ def generated.part7.more_61_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_341_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 4791:0-4837:1 -/
+    Source: 'src/generated_part7.rs', lines 4841:0-4887:1 -/
 def generated.part7.case_341_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -19556,7 +19762,7 @@ def generated.part7.case_341_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4838:0-4848:1 -/
+    Source: 'src/generated_part7.rs', lines 4888:0-4898:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v128 : Term) (v136 : Term) (v127 : Term) (v125 : Term)
   (v116 : Term) (v115 : Term) (v84 : Term) :
@@ -19599,7 +19805,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4849:0-4863:1 -/
+    Source: 'src/generated_part7.rs', lines 4899:0-4913:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v117 : Term) (v124 : Term) (a2 : Term) (a7 : Term) (a0 : Term)
   (a1 : Term) (v116 : Term) (v115 : Term) (v84 : Term) :
@@ -19673,7 +19879,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4864:0-4878:1 -/
+    Source: 'src/generated_part7.rs', lines 4914:0-4928:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v103 : Term) (v112 : Term) (v93 : Term) (v85 : Term) (a7 : Term)
   (a0 : Term) (a1 : Term) (a2 : Term) (v84 : Term) :
@@ -19747,7 +19953,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4879:0-4893:1 -/
+    Source: 'src/generated_part7.rs', lines 4929:0-4943:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v96 : Term) (a4 : Term) (v100 : Term) (v95 : Term) (v94 : Term)
   (a5 : Term) (a6 : Term) (a0 : Term) (a1 : Term) (v93 : Term) (v85 : Term)
@@ -19826,7 +20032,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4894:0-4908:1 -/
+    Source: 'src/generated_part7.rs', lines 4944:0-4958:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (v88 : Term) (v87 : Term) (v86 : Term)
   (a3 : Term) (a4 : Term) (a5 : Term) (a6 : Term) (v85 : Term) (a7 : Term)
@@ -19898,7 +20104,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4909:0-4923:1 -/
+    Source: 'src/generated_part7.rs', lines 4959:0-4973:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v76 : Term) (v74 : Term) (v72 : Term) (a4 : Term) (v71 : Term)
   (a1 : Term) (v70 : Term) (a0 : Term) (v69 : Term) (a5 : Term) (a6 : Term)
@@ -19975,7 +20181,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4924:0-4938:1 -/
+    Source: 'src/generated_part7.rs', lines 4974:0-4988:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v65 : Term) (v67 : Term) (v66 : Term) (a2 : Term) (v59 : Term)
   (a3 : Term) (a4 : Term) (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term)
@@ -20046,7 +20252,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4939:0-4966:1 -/
+    Source: 'src/generated_part7.rs', lines 4989:0-5016:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (a10 : Term) (a7 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term) :
@@ -20145,7 +20351,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4967:0-4987:1 -/
+    Source: 'src/generated_part7.rs', lines 5017:0-5037:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v34 : Term) (a3 : Term) (v35 : Term) (a2 : Term) (a4 : Term)
   (v24 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -20234,7 +20440,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 4988:0-5012:1 -/
+    Source: 'src/generated_part7.rs', lines 5038:0-5062:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (v16 : Term) (a5 : Term) (v17 : Term) (a3 : Term) (a2 : Term)
   (a4 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a6 : Term) :
@@ -20327,7 +20533,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 5013:0-5041:1 -/
+    Source: 'src/generated_part7.rs', lines 5063:0-5091:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -20430,7 +20636,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 5042:0-5061:1 -/
+    Source: 'src/generated_part7.rs', lines 5092:0-5111:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -20523,7 +20729,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup]:
-    Source: 'src/generated_part7.rs', lines 5063:0-5068:1
+    Source: 'src/generated_part7.rs', lines 5113:0-5118:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -20541,7 +20747,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_62_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 5069:0-5095:1 -/
+    Source: 'src/generated_part7.rs', lines 5119:0-5145:1 -/
 def generated.part7.more_62_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term) (v8 : Term)
   (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term) :
@@ -20657,7 +20863,7 @@ def generated.part7.more_62_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_342_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 5096:0-5142:1 -/
+    Source: 'src/generated_part7.rs', lines 5146:0-5192:1 -/
 def generated.part7.case_342_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -20827,7 +21033,7 @@ def generated.part7.case_342_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5143:0-5147:1 -/
+    Source: 'src/generated_part7.rs', lines 5193:0-5197:1 -/
 def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v154 : Term) (v186 : Term) (v131 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -20842,7 +21048,7 @@ def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5148:0-5162:1 -/
+    Source: 'src/generated_part7.rs', lines 5198:0-5212:1 -/
 def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (v174 : Term) (v172 : Term) (v171 : Term)
   (v164 : Term) (v155 : Term) (v154 : Term) (v131 : Term) :
@@ -20912,7 +21118,7 @@ def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5163:0-5177:1 -/
+    Source: 'src/generated_part7.rs', lines 5213:0-5227:1 -/
 def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v158 : Term) (v162 : Term) (v156 : Term) (a2 : Term) (a4 : Term)
   (a7 : Term) (a0 : Term) (a1 : Term) (v155 : Term) (v154 : Term) (v131 : Term)
@@ -20985,7 +21191,7 @@ def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5178:0-5192:1 -/
+    Source: 'src/generated_part7.rs', lines 5228:0-5242:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v143 : Term) (v150 : Term) (v142 : Term) (v140 : Term)
   (v132 : Term) (a7 : Term) (a0 : Term) (a1 : Term) (a2 : Term) (a4 : Term)
@@ -21064,7 +21270,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5193:0-5207:1 -/
+    Source: 'src/generated_part7.rs', lines 5243:0-5257:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v134 : Term) (v138 : Term) (v133 : Term) (a3 : Term) (a5 : Term)
   (a6 : Term) (a0 : Term) (a1 : Term) (v132 : Term) (a7 : Term) (a2 : Term)
@@ -21138,7 +21344,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5208:0-5222:1 -/
+    Source: 'src/generated_part7.rs', lines 5258:0-5272:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v123 : Term) (v126 : Term) (v121 : Term) (a1 : Term)
   (v120 : Term) (a0 : Term) (v119 : Term) (a5 : Term) (a6 : Term) (a3 : Term)
@@ -21219,7 +21425,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5223:0-5237:1 -/
+    Source: 'src/generated_part7.rs', lines 5273:0-5287:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v115 : Term) (v117 : Term) (v116 : Term) (a3 : Term)
   (v84 : Term) (a2 : Term) (a4 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -21290,7 +21496,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5238:0-5260:1 -/
+    Source: 'src/generated_part7.rs', lines 5288:0-5310:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v101 : Term) (a3 : Term) (v102 : Term) (a2 : Term) (a4 : Term)
   (v91 : Term) (v84 : Term) (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term)
@@ -21381,7 +21587,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5261:0-5287:1 -/
+    Source: 'src/generated_part7.rs', lines 5311:0-5337:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v77 : Term) (a3 : Term) (a2 : Term) (a4 : Term) (a1 : Term)
   (a0 : Term) (a5 : Term) (a6 : Term) (a7 : Term) :
@@ -21479,7 +21685,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5288:0-5309:1 -/
+    Source: 'src/generated_part7.rs', lines 5338:0-5359:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v69 : Term) (v70 : Term) (a2 : Term) (v67 : Term) (a4 : Term)
   (v49 : Term) (a10 : Term) (a7 : Term) (a3 : Term) (a1 : Term) (a0 : Term)
@@ -21569,7 +21775,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5310:0-5334:1 -/
+    Source: 'src/generated_part7.rs', lines 5360:0-5384:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v51 : Term) (v52 : Term) (a3 : Term) (a2 : Term) (a4 : Term)
   (v49 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -21661,7 +21867,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5335:0-5362:1 -/
+    Source: 'src/generated_part7.rs', lines 5385:0-5412:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v11 : Term) (a3 : Term) (a9 : Term) (a5 : Term) (a2 : Term)
   (a4 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a6 : Term) :
@@ -21761,7 +21967,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5363:0-5385:1 -/
+    Source: 'src/generated_part7.rs', lines 5413:0-5435:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a3 : Term) (a2 : Term)
   (a4 : Term) (v11 : Term) (a9 : Term) (a5 : Term) (a10 : Term) (a7 : Term)
@@ -21851,7 +22057,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5386:0-5413:1 -/
+    Source: 'src/generated_part7.rs', lines 5436:0-5463:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -21950,7 +22156,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5414:0-5433:1 -/
+    Source: 'src/generated_part7.rs', lines 5464:0-5483:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -22043,7 +22249,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5435:0-5440:1
+    Source: 'src/generated_part7.rs', lines 5485:0-5490:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -22061,7 +22267,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_63_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 5441:0-5467:1 -/
+    Source: 'src/generated_part7.rs', lines 5491:0-5517:1 -/
 def generated.part7.more_63_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term) (v8 : Term)
   (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term) :
@@ -22177,7 +22383,7 @@ def generated.part7.more_63_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_343_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 5468:0-5514:1 -/
+    Source: 'src/generated_part7.rs', lines 5518:0-5564:1 -/
 def generated.part7.case_343_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22347,7 +22553,7 @@ def generated.part7.case_343_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_0_42_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 5515:0-5525:1 -/
+    Source: 'src/generated_part7.rs', lines 5565:0-5575:1 -/
 def generated.part7.cases_0_42_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22424,7 +22630,7 @@ def generated.part7.cases_0_42_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5526:0-5530:1 -/
+    Source: 'src/generated_part7.rs', lines 5576:0-5580:1 -/
 def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v154 : Term) (v186 : Term) (v131 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22439,7 +22645,7 @@ def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5531:0-5545:1 -/
+    Source: 'src/generated_part7.rs', lines 5581:0-5595:1 -/
 def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (v174 : Term) (v172 : Term) (v171 : Term)
   (v164 : Term) (v155 : Term) (v154 : Term) (v131 : Term) :
@@ -22509,7 +22715,7 @@ def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5546:0-5560:1 -/
+    Source: 'src/generated_part7.rs', lines 5596:0-5610:1 -/
 def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v158 : Term) (v162 : Term) (v156 : Term) (a2 : Term) (a4 : Term)
   (a7 : Term) (a0 : Term) (a1 : Term) (v155 : Term) (v154 : Term) (v131 : Term)
@@ -22582,7 +22788,7 @@ def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5561:0-5575:1 -/
+    Source: 'src/generated_part7.rs', lines 5611:0-5625:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v143 : Term) (v150 : Term) (v142 : Term) (v140 : Term)
   (v132 : Term) (a7 : Term) (a0 : Term) (a1 : Term) (a2 : Term) (a4 : Term)
@@ -22661,7 +22867,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5576:0-5590:1 -/
+    Source: 'src/generated_part7.rs', lines 5626:0-5640:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v134 : Term) (v138 : Term) (v133 : Term) (a3 : Term) (a5 : Term)
   (a6 : Term) (a0 : Term) (a1 : Term) (v132 : Term) (a7 : Term) (a2 : Term)
@@ -22735,7 +22941,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5591:0-5605:1 -/
+    Source: 'src/generated_part7.rs', lines 5641:0-5655:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v123 : Term) (v126 : Term) (v121 : Term) (a1 : Term)
   (v120 : Term) (a0 : Term) (v119 : Term) (a5 : Term) (a6 : Term) (a3 : Term)
@@ -22816,7 +23022,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5606:0-5620:1 -/
+    Source: 'src/generated_part7.rs', lines 5656:0-5670:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v115 : Term) (v117 : Term) (v116 : Term) (a3 : Term)
   (v84 : Term) (a2 : Term) (a4 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -22887,7 +23093,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5621:0-5643:1 -/
+    Source: 'src/generated_part7.rs', lines 5671:0-5693:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v101 : Term) (a3 : Term) (v102 : Term) (a2 : Term) (a4 : Term)
   (v91 : Term) (v84 : Term) (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term)
@@ -22978,7 +23184,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5644:0-5670:1 -/
+    Source: 'src/generated_part7.rs', lines 5694:0-5720:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v77 : Term) (a3 : Term) (a2 : Term) (a4 : Term) (a1 : Term)
   (a0 : Term) (a5 : Term) (a6 : Term) (a7 : Term) :
@@ -23076,7 +23282,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5671:0-5692:1 -/
+    Source: 'src/generated_part7.rs', lines 5721:0-5742:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v69 : Term) (v70 : Term) (a2 : Term) (v67 : Term) (a4 : Term)
   (v49 : Term) (a10 : Term) (a7 : Term) (a3 : Term) (a1 : Term) (a0 : Term)
@@ -23166,7 +23372,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5693:0-5717:1 -/
+    Source: 'src/generated_part7.rs', lines 5743:0-5767:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v51 : Term) (v52 : Term) (a3 : Term) (a2 : Term) (a4 : Term)
   (v49 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -23258,7 +23464,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5718:0-5745:1 -/
+    Source: 'src/generated_part7.rs', lines 5768:0-5795:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v11 : Term) (a3 : Term) (a9 : Term) (a5 : Term) (a2 : Term)
   (a4 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a6 : Term) :
@@ -23358,7 +23564,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5746:0-5768:1 -/
+    Source: 'src/generated_part7.rs', lines 5796:0-5818:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a3 : Term) (a2 : Term)
   (a4 : Term) (v11 : Term) (a9 : Term) (a5 : Term) (a10 : Term) (a7 : Term)
@@ -23448,7 +23654,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5769:0-5796:1 -/
+    Source: 'src/generated_part7.rs', lines 5819:0-5846:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -23547,7 +23753,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5797:0-5816:1 -/
+    Source: 'src/generated_part7.rs', lines 5847:0-5866:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -23640,7 +23846,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5818:0-5823:1
+    Source: 'src/generated_part7.rs', lines 5868:0-5873:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -23658,7 +23864,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_64_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 5824:0-5850:1 -/
+    Source: 'src/generated_part7.rs', lines 5874:0-5900:1 -/
 def generated.part7.more_64_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term) (v8 : Term)
   (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term) :
@@ -23774,7 +23980,7 @@ def generated.part7.more_64_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_344_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 5851:0-5897:1 -/
+    Source: 'src/generated_part7.rs', lines 5901:0-5947:1 -/
 def generated.part7.case_344_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23944,7 +24150,7 @@ def generated.part7.case_344_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5898:0-5902:1 -/
+    Source: 'src/generated_part7.rs', lines 5948:0-5952:1 -/
 def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v154 : Term) (v186 : Term) (v131 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23959,7 +24165,7 @@ def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5903:0-5917:1 -/
+    Source: 'src/generated_part7.rs', lines 5953:0-5967:1 -/
 def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (v174 : Term) (v172 : Term) (v171 : Term)
   (v164 : Term) (v155 : Term) (v154 : Term) (v131 : Term) :
@@ -24029,7 +24235,7 @@ def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5918:0-5932:1 -/
+    Source: 'src/generated_part7.rs', lines 5968:0-5982:1 -/
 def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v158 : Term) (v162 : Term) (v156 : Term) (a2 : Term) (a4 : Term)
   (a7 : Term) (a0 : Term) (a1 : Term) (v155 : Term) (v154 : Term) (v131 : Term)
@@ -24102,7 +24308,7 @@ def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5933:0-5947:1 -/
+    Source: 'src/generated_part7.rs', lines 5983:0-5997:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v143 : Term) (v150 : Term) (v142 : Term) (v140 : Term)
   (v132 : Term) (a7 : Term) (a0 : Term) (a1 : Term) (a2 : Term) (a4 : Term)
@@ -24181,7 +24387,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5948:0-5962:1 -/
+    Source: 'src/generated_part7.rs', lines 5998:0-6012:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v134 : Term) (v138 : Term) (v133 : Term) (a3 : Term) (a5 : Term)
   (a6 : Term) (a0 : Term) (a1 : Term) (v132 : Term) (a7 : Term) (a2 : Term)
@@ -24255,7 +24461,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5963:0-5977:1 -/
+    Source: 'src/generated_part7.rs', lines 6013:0-6027:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v123 : Term) (v126 : Term) (v121 : Term) (a1 : Term)
   (v120 : Term) (a0 : Term) (v119 : Term) (a5 : Term) (a6 : Term) (a3 : Term)
@@ -24336,7 +24542,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5978:0-5992:1 -/
+    Source: 'src/generated_part7.rs', lines 6028:0-6042:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v115 : Term) (v117 : Term) (v116 : Term) (a3 : Term)
   (v84 : Term) (a2 : Term) (a4 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -24407,7 +24613,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 5993:0-6015:1 -/
+    Source: 'src/generated_part7.rs', lines 6043:0-6065:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v101 : Term) (a3 : Term) (v102 : Term) (a2 : Term) (a4 : Term)
   (v91 : Term) (v84 : Term) (a1 : Term) (a0 : Term) (a5 : Term) (a6 : Term)
@@ -24498,7 +24704,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6016:0-6042:1 -/
+    Source: 'src/generated_part7.rs', lines 6066:0-6092:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v77 : Term) (a3 : Term) (a2 : Term) (a4 : Term) (a1 : Term)
   (a0 : Term) (a5 : Term) (a6 : Term) (a7 : Term) :
@@ -24596,7 +24802,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6043:0-6064:1 -/
+    Source: 'src/generated_part7.rs', lines 6093:0-6114:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v69 : Term) (v70 : Term) (a2 : Term) (v67 : Term) (a4 : Term)
   (v49 : Term) (a10 : Term) (a7 : Term) (a3 : Term) (a1 : Term) (a0 : Term)
@@ -24686,7 +24892,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6065:0-6089:1 -/
+    Source: 'src/generated_part7.rs', lines 6115:0-6139:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v51 : Term) (v52 : Term) (a3 : Term) (a2 : Term) (a4 : Term)
   (v49 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a5 : Term)
@@ -24778,7 +24984,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6090:0-6117:1 -/
+    Source: 'src/generated_part7.rs', lines 6140:0-6167:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v11 : Term) (a3 : Term) (a9 : Term) (a5 : Term) (a2 : Term)
   (a4 : Term) (a10 : Term) (a7 : Term) (a1 : Term) (a0 : Term) (a6 : Term) :
@@ -24878,7 +25084,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6118:0-6140:1 -/
+    Source: 'src/generated_part7.rs', lines 6168:0-6190:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a3 : Term) (a2 : Term)
   (a4 : Term) (v11 : Term) (a9 : Term) (a5 : Term) (a10 : Term) (a7 : Term)
@@ -24968,7 +25174,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6141:0-6168:1 -/
+    Source: 'src/generated_part7.rs', lines 6191:0-6218:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -25067,7 +25273,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6169:0-6188:1 -/
+    Source: 'src/generated_part7.rs', lines 6219:0-6238:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term) :
@@ -25160,7 +25366,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2]:
-    Source: 'src/generated_part7.rs', lines 6190:0-6195:1
+    Source: 'src/generated_part7.rs', lines 6240:0-6245:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -25178,7 +25384,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_65_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 6196:0-6222:1 -/
+    Source: 'src/generated_part7.rs', lines 6246:0-6272:1 -/
 def generated.part7.more_65_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term) (v8 : Term)
   (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term) :
@@ -25294,7 +25500,7 @@ def generated.part7.more_65_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_345_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 6223:0-6269:1 -/
+    Source: 'src/generated_part7.rs', lines 6273:0-6319:1 -/
 def generated.part7.case_345_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25464,7 +25670,7 @@ def generated.part7.case_345_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_16_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6270:0-6279:1 -/
+    Source: 'src/generated_part7.rs', lines 6320:0-6329:1 -/
 def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v229 : Term) (v242 : Term) (v220 : Term) (v219 : Term)
   (v196 : Term) (v173 : Term) :
@@ -25503,7 +25709,7 @@ def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_15_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6280:0-6294:1 -/
+    Source: 'src/generated_part7.rs', lines 6330:0-6344:1 -/
 def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v230 : Term) (a4 : Term) (a9 : Term) (a0 : Term) (a1 : Term)
   (v229 : Term) (v220 : Term) (v219 : Term) (v196 : Term) (v173 : Term) :
@@ -25576,7 +25782,7 @@ def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_14_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6295:0-6309:1 -/
+    Source: 'src/generated_part7.rs', lines 6345:0-6359:1 -/
 def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v197 : Term) (v218 : Term) (a9 : Term) (a0 : Term) (a1 : Term)
   (a4 : Term) (v196 : Term) (v173 : Term) :
@@ -25650,7 +25856,7 @@ def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_13_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6310:0-6324:1 -/
+    Source: 'src/generated_part7.rs', lines 6360:0-6374:1 -/
 def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v206 : Term) (a2 : Term) (a7 : Term) (a8 : Term) (a0 : Term)
   (a1 : Term) (v205 : Term) (v197 : Term) (a9 : Term) (a4 : Term) (v196 : Term)
@@ -25721,7 +25927,7 @@ def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6325:0-6339:1 -/
+    Source: 'src/generated_part7.rs', lines 6375:0-6389:1 -/
 def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v182 : Term) (v194 : Term) (v174 : Term) (a7 : Term) (a8 : Term)
   (a0 : Term) (a1 : Term) (a2 : Term) (a9 : Term) (a4 : Term) (v173 : Term) :
@@ -25794,7 +26000,7 @@ def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6340:0-6354:1 -/
+    Source: 'src/generated_part7.rs', lines 6390:0-6404:1 -/
 def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (a3 : Term) (a5 : Term) (a6 : Term) (a0 : Term) (a1 : Term)
   (v182 : Term) (v174 : Term) (a7 : Term) (a8 : Term) (a2 : Term) (a9 : Term)
@@ -25867,7 +26073,7 @@ def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6355:0-6369:1 -/
+    Source: 'src/generated_part7.rs', lines 6405:0-6419:1 -/
 def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v170 : Term) (a1 : Term) (v158 : Term) (a0 : Term) (v157 : Term)
   (a5 : Term) (a6 : Term) (a3 : Term) (a7 : Term) (a8 : Term) (a2 : Term)
@@ -25943,7 +26149,7 @@ def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6370:0-6384:1 -/
+    Source: 'src/generated_part7.rs', lines 6420:0-6434:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (a3 : Term) (a2 : Term) (a4 : Term) (a1 : Term) (v158 : Term)
   (a0 : Term) (v157 : Term) (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term)
@@ -26008,7 +26214,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6385:0-6405:1 -/
+    Source: 'src/generated_part7.rs', lines 6435:0-6455:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v140 : Term) (a4 : Term) (a3 : Term) (a2 : Term) (a1 : Term)
   (a0 : Term) (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) :
@@ -26095,7 +26301,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6406:0-6429:1 -/
+    Source: 'src/generated_part7.rs', lines 6456:0-6479:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v129 : Term) (v131 : Term) (v130 : Term) (a8 : Term)
   (v127 : Term) (a4 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a2 : Term)
@@ -26190,7 +26396,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6430:0-6453:1 -/
+    Source: 'src/generated_part7.rs', lines 6480:0-6503:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v115 : Term) (a4 : Term) (v112 : Term) (v94 : Term) (a13 : Term)
   (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a2 : Term) (a1 : Term)
@@ -26285,7 +26491,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6454:0-6478:1 -/
+    Source: 'src/generated_part7.rs', lines 6504:0-6528:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v97 : Term) (a2 : Term) (a4 : Term) (v94 : Term) (a13 : Term)
   (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a1 : Term) (a0 : Term)
@@ -26379,7 +26585,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6479:0-6504:1 -/
+    Source: 'src/generated_part7.rs', lines 6529:0-6554:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v73 : Term) (a12 : Term) (a7 : Term) (a2 : Term) (a4 : Term)
   (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a1 : Term)
@@ -26474,7 +26680,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6505:0-6527:1 -/
+    Source: 'src/generated_part7.rs', lines 6555:0-6577:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v65 : Term) (a2 : Term) (v62 : Term) (a4 : Term) (a12 : Term)
   (a7 : Term) (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term)
@@ -26565,7 +26771,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6528:0-6553:1 -/
+    Source: 'src/generated_part7.rs', lines 6578:0-6603:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v11 : Term) (a11 : Term) (a6 : Term) (a2 : Term) (a4 : Term)
   (a12 : Term) (a7 : Term) (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term)
@@ -26660,7 +26866,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6554:0-6574:1 -/
+    Source: 'src/generated_part7.rs', lines 6604:0-6624:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v35 : Term) (v37 : Term) (v36 : Term) (a2 : Term) (v29 : Term)
   (a3 : Term) (v11 : Term) (a11 : Term) (a6 : Term) (a4 : Term) (a12 : Term)
@@ -26751,7 +26957,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6575:0-6597:1 -/
+    Source: 'src/generated_part7.rs', lines 6625:0-6647:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (v20 : Term) (v21 : Term) (a4 : Term) (v18 : Term) (a2 : Term)
   (a3 : Term) (v11 : Term) (a11 : Term) (a6 : Term) (a12 : Term) (a7 : Term)
@@ -26842,7 +27048,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6598:0-6627:1 -/
+    Source: 'src/generated_part7.rs', lines 6648:0-6677:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term)
@@ -26945,7 +27151,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6628:0-6651:1 -/
+    Source: 'src/generated_part7.rs', lines 6678:0-6701:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term)
@@ -27061,7 +27267,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6653:0-6658:1
+    Source: 'src/generated_part7.rs', lines 6703:0-6708:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -27080,7 +27286,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_67_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 6659:0-6669:1 -/
+    Source: 'src/generated_part7.rs', lines 6709:0-6719:1 -/
 def generated.part7.more_67_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v50 : Term) (a0 : Term) (v39 : Term) (v42 : Term) (v45 : Term)
   (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term)
@@ -27133,7 +27339,7 @@ def generated.part7.more_67_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_66_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 6670:0-6704:1 -/
+    Source: 'src/generated_part7.rs', lines 6720:0-6754:1 -/
 def generated.part7.more_66_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v30 : Term) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term)
@@ -27270,7 +27476,7 @@ def generated.part7.more_66_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_346_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 6705:0-6759:1 -/
+    Source: 'src/generated_part7.rs', lines 6755:0-6809:1 -/
 def generated.part7.case_346_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27466,7 +27672,7 @@ def generated.part7.case_346_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_16_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6760:0-6769:1 -/
+    Source: 'src/generated_part7.rs', lines 6810:0-6819:1 -/
 def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v229 : Term) (v242 : Term) (v220 : Term) (v219 : Term)
   (v196 : Term) (v173 : Term) :
@@ -27505,7 +27711,7 @@ def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_15_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6770:0-6784:1 -/
+    Source: 'src/generated_part7.rs', lines 6820:0-6834:1 -/
 def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v230 : Term) (a4 : Term) (a9 : Term) (a0 : Term) (a1 : Term)
   (v229 : Term) (v220 : Term) (v219 : Term) (v196 : Term) (v173 : Term) :
@@ -27578,7 +27784,7 @@ def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_14_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6785:0-6799:1 -/
+    Source: 'src/generated_part7.rs', lines 6835:0-6849:1 -/
 def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v197 : Term) (v218 : Term) (a9 : Term) (a0 : Term) (a1 : Term)
   (a4 : Term) (v196 : Term) (v173 : Term) :
@@ -27652,7 +27858,7 @@ def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_13_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6800:0-6814:1 -/
+    Source: 'src/generated_part7.rs', lines 6850:0-6864:1 -/
 def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v206 : Term) (a2 : Term) (a7 : Term) (a8 : Term) (a0 : Term)
   (a1 : Term) (v205 : Term) (v197 : Term) (a9 : Term) (a4 : Term) (v196 : Term)
@@ -27723,7 +27929,7 @@ def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6815:0-6829:1 -/
+    Source: 'src/generated_part7.rs', lines 6865:0-6879:1 -/
 def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v182 : Term) (v194 : Term) (v174 : Term) (a7 : Term) (a8 : Term)
   (a0 : Term) (a1 : Term) (a2 : Term) (a9 : Term) (a4 : Term) (v173 : Term) :
@@ -27796,7 +28002,7 @@ def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6830:0-6844:1 -/
+    Source: 'src/generated_part7.rs', lines 6880:0-6894:1 -/
 def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (a3 : Term) (a5 : Term) (a6 : Term) (a0 : Term) (a1 : Term)
   (v182 : Term) (v174 : Term) (a7 : Term) (a8 : Term) (a2 : Term) (a9 : Term)
@@ -27869,7 +28075,7 @@ def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6845:0-6859:1 -/
+    Source: 'src/generated_part7.rs', lines 6895:0-6909:1 -/
 def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v170 : Term) (a1 : Term) (v158 : Term) (a0 : Term) (v157 : Term)
   (a5 : Term) (a6 : Term) (a3 : Term) (a7 : Term) (a8 : Term) (a2 : Term)
@@ -27945,7 +28151,7 @@ def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6860:0-6874:1 -/
+    Source: 'src/generated_part7.rs', lines 6910:0-6924:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (a3 : Term) (a2 : Term) (a4 : Term) (a1 : Term) (v158 : Term)
   (a0 : Term) (v157 : Term) (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term)
@@ -28010,7 +28216,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6875:0-6895:1 -/
+    Source: 'src/generated_part7.rs', lines 6925:0-6945:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v140 : Term) (a4 : Term) (a3 : Term) (a2 : Term) (a1 : Term)
   (a0 : Term) (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) :
@@ -28097,7 +28303,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6896:0-6919:1 -/
+    Source: 'src/generated_part7.rs', lines 6946:0-6969:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v129 : Term) (v131 : Term) (v130 : Term) (a8 : Term)
   (v127 : Term) (a4 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a2 : Term)
@@ -28192,7 +28398,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6920:0-6943:1 -/
+    Source: 'src/generated_part7.rs', lines 6970:0-6993:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v115 : Term) (a4 : Term) (v112 : Term) (v94 : Term) (a13 : Term)
   (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a2 : Term) (a1 : Term)
@@ -28287,7 +28493,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6944:0-6968:1 -/
+    Source: 'src/generated_part7.rs', lines 6994:0-7018:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v97 : Term) (a2 : Term) (a4 : Term) (v94 : Term) (a13 : Term)
   (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a1 : Term) (a0 : Term)
@@ -28381,7 +28587,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6969:0-6994:1 -/
+    Source: 'src/generated_part7.rs', lines 7019:0-7044:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v73 : Term) (a12 : Term) (a7 : Term) (a2 : Term) (a4 : Term)
   (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a1 : Term)
@@ -28476,7 +28682,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 6995:0-7017:1 -/
+    Source: 'src/generated_part7.rs', lines 7045:0-7067:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v65 : Term) (a2 : Term) (v62 : Term) (a4 : Term) (a12 : Term)
   (a7 : Term) (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term)
@@ -28567,7 +28773,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7018:0-7043:1 -/
+    Source: 'src/generated_part7.rs', lines 7068:0-7093:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v11 : Term) (a11 : Term) (a6 : Term) (a2 : Term) (a4 : Term)
   (a12 : Term) (a7 : Term) (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term)
@@ -28662,7 +28868,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7044:0-7064:1 -/
+    Source: 'src/generated_part7.rs', lines 7094:0-7114:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v35 : Term) (v37 : Term) (v36 : Term) (a2 : Term) (v29 : Term)
   (a3 : Term) (v11 : Term) (a11 : Term) (a6 : Term) (a4 : Term) (a12 : Term)
@@ -28753,7 +28959,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7065:0-7087:1 -/
+    Source: 'src/generated_part7.rs', lines 7115:0-7137:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (v20 : Term) (v21 : Term) (a4 : Term) (v18 : Term) (a2 : Term)
   (a3 : Term) (v11 : Term) (a11 : Term) (a6 : Term) (a12 : Term) (a7 : Term)
@@ -28844,7 +29050,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7088:0-7117:1 -/
+    Source: 'src/generated_part7.rs', lines 7138:0-7167:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term)
@@ -28947,7 +29153,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7118:0-7141:1 -/
+    Source: 'src/generated_part7.rs', lines 7168:0-7191:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term)
@@ -29063,7 +29269,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7143:0-7148:1
+    Source: 'src/generated_part7.rs', lines 7193:0-7198:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -29082,7 +29288,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_69_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7149:0-7159:1 -/
+    Source: 'src/generated_part7.rs', lines 7199:0-7209:1 -/
 def generated.part7.more_69_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v50 : Term) (a0 : Term) (v39 : Term) (v42 : Term) (v45 : Term)
   (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term)
@@ -29135,7 +29341,7 @@ def generated.part7.more_69_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_68_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7160:0-7194:1 -/
+    Source: 'src/generated_part7.rs', lines 7210:0-7244:1 -/
 def generated.part7.more_68_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v30 : Term) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term)
@@ -29272,7 +29478,7 @@ def generated.part7.more_68_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_347_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7195:0-7249:1 -/
+    Source: 'src/generated_part7.rs', lines 7245:0-7299:1 -/
 def generated.part7.case_347_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29468,7 +29674,7 @@ def generated.part7.case_347_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_16_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7250:0-7259:1 -/
+    Source: 'src/generated_part7.rs', lines 7300:0-7309:1 -/
 def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v229 : Term) (v242 : Term) (v220 : Term) (v219 : Term)
   (v196 : Term) (v173 : Term) :
@@ -29507,7 +29713,7 @@ def generated.part7.more_16_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_15_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7260:0-7274:1 -/
+    Source: 'src/generated_part7.rs', lines 7310:0-7324:1 -/
 def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v230 : Term) (a4 : Term) (a9 : Term) (a0 : Term) (a1 : Term)
   (v229 : Term) (v220 : Term) (v219 : Term) (v196 : Term) (v173 : Term) :
@@ -29580,7 +29786,7 @@ def generated.part7.more_15_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_14_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7275:0-7289:1 -/
+    Source: 'src/generated_part7.rs', lines 7325:0-7339:1 -/
 def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v197 : Term) (v218 : Term) (a9 : Term) (a0 : Term) (a1 : Term)
   (a4 : Term) (v196 : Term) (v173 : Term) :
@@ -29654,7 +29860,7 @@ def generated.part7.more_14_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_13_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7290:0-7304:1 -/
+    Source: 'src/generated_part7.rs', lines 7340:0-7354:1 -/
 def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v206 : Term) (a2 : Term) (a7 : Term) (a8 : Term) (a0 : Term)
   (a1 : Term) (v205 : Term) (v197 : Term) (a9 : Term) (a4 : Term) (v196 : Term)
@@ -29725,7 +29931,7 @@ def generated.part7.more_13_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7305:0-7319:1 -/
+    Source: 'src/generated_part7.rs', lines 7355:0-7369:1 -/
 def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v182 : Term) (v194 : Term) (v174 : Term) (a7 : Term) (a8 : Term)
   (a0 : Term) (a1 : Term) (a2 : Term) (a9 : Term) (a4 : Term) (v173 : Term) :
@@ -29798,7 +30004,7 @@ def generated.part7.more_12_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7320:0-7334:1 -/
+    Source: 'src/generated_part7.rs', lines 7370:0-7384:1 -/
 def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (a3 : Term) (a5 : Term) (a6 : Term) (a0 : Term) (a1 : Term)
   (v182 : Term) (v174 : Term) (a7 : Term) (a8 : Term) (a2 : Term) (a9 : Term)
@@ -29871,7 +30077,7 @@ def generated.part7.more_11_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7335:0-7349:1 -/
+    Source: 'src/generated_part7.rs', lines 7385:0-7399:1 -/
 def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v170 : Term) (a1 : Term) (v158 : Term) (a0 : Term) (v157 : Term)
   (a5 : Term) (a6 : Term) (a3 : Term) (a7 : Term) (a8 : Term) (a2 : Term)
@@ -29947,7 +30153,7 @@ def generated.part7.more_10_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7350:0-7364:1 -/
+    Source: 'src/generated_part7.rs', lines 7400:0-7414:1 -/
 def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (a3 : Term) (a2 : Term) (a4 : Term) (a1 : Term) (v158 : Term)
   (a0 : Term) (v157 : Term) (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term)
@@ -30012,7 +30218,7 @@ def generated.part7.more_9_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7365:0-7385:1 -/
+    Source: 'src/generated_part7.rs', lines 7415:0-7435:1 -/
 def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v140 : Term) (a4 : Term) (a3 : Term) (a2 : Term) (a1 : Term)
   (a0 : Term) (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) :
@@ -30099,7 +30305,7 @@ def generated.part7.more_8_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7386:0-7409:1 -/
+    Source: 'src/generated_part7.rs', lines 7436:0-7459:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v129 : Term) (v131 : Term) (v130 : Term) (a8 : Term)
   (v127 : Term) (a4 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a2 : Term)
@@ -30194,7 +30400,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7410:0-7433:1 -/
+    Source: 'src/generated_part7.rs', lines 7460:0-7483:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v115 : Term) (a4 : Term) (v112 : Term) (v94 : Term) (a13 : Term)
   (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a2 : Term) (a1 : Term)
@@ -30289,7 +30495,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7434:0-7458:1 -/
+    Source: 'src/generated_part7.rs', lines 7484:0-7508:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v97 : Term) (a2 : Term) (a4 : Term) (v94 : Term) (a13 : Term)
   (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a1 : Term) (a0 : Term)
@@ -30383,7 +30589,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7459:0-7484:1 -/
+    Source: 'src/generated_part7.rs', lines 7509:0-7534:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v73 : Term) (a12 : Term) (a7 : Term) (a2 : Term) (a4 : Term)
   (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term) (a1 : Term)
@@ -30478,7 +30684,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7485:0-7507:1 -/
+    Source: 'src/generated_part7.rs', lines 7535:0-7557:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v65 : Term) (a2 : Term) (v62 : Term) (a4 : Term) (a12 : Term)
   (a7 : Term) (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term) (a3 : Term)
@@ -30569,7 +30775,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7508:0-7533:1 -/
+    Source: 'src/generated_part7.rs', lines 7558:0-7583:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v11 : Term) (a11 : Term) (a6 : Term) (a2 : Term) (a4 : Term)
   (a12 : Term) (a7 : Term) (a13 : Term) (a8 : Term) (a14 : Term) (a9 : Term)
@@ -30664,7 +30870,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7534:0-7554:1 -/
+    Source: 'src/generated_part7.rs', lines 7584:0-7604:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v35 : Term) (v37 : Term) (v36 : Term) (a2 : Term) (v29 : Term)
   (a3 : Term) (v11 : Term) (a11 : Term) (a6 : Term) (a4 : Term) (a12 : Term)
@@ -30755,7 +30961,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7555:0-7577:1 -/
+    Source: 'src/generated_part7.rs', lines 7605:0-7627:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (v20 : Term) (v21 : Term) (a4 : Term) (v18 : Term) (a2 : Term)
   (a3 : Term) (v11 : Term) (a11 : Term) (a6 : Term) (a12 : Term) (a7 : Term)
@@ -30846,7 +31052,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7578:0-7607:1 -/
+    Source: 'src/generated_part7.rs', lines 7628:0-7657:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term)
@@ -30949,7 +31155,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7608:0-7631:1 -/
+    Source: 'src/generated_part7.rs', lines 7658:0-7681:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term)
@@ -31065,7 +31271,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3]:
-    Source: 'src/generated_part7.rs', lines 7633:0-7638:1
+    Source: 'src/generated_part7.rs', lines 7683:0-7688:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -31084,7 +31290,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dconcat_2dpullup3
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_71_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7639:0-7649:1 -/
+    Source: 'src/generated_part7.rs', lines 7689:0-7699:1 -/
 def generated.part7.more_71_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v50 : Term) (a0 : Term) (v39 : Term) (v42 : Term) (v45 : Term)
   (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term)
@@ -31137,7 +31343,7 @@ def generated.part7.more_71_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::more_70_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7650:0-7684:1 -/
+    Source: 'src/generated_part7.rs', lines 7700:0-7734:1 -/
 def generated.part7.more_70_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v30 : Term) (a3 : Term) (a0 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) (v23 : Term)
@@ -31274,7 +31480,7 @@ def generated.part7.more_70_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_348_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7685:0-7739:1 -/
+    Source: 'src/generated_part7.rs', lines 7735:0-7789:1 -/
 def generated.part7.case_348_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31470,7 +31676,7 @@ def generated.part7.case_348_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dxor_2dduplicate]:
-    Source: 'src/generated_part7.rs', lines 7740:0-7743:1 -/
+    Source: 'src/generated_part7.rs', lines 7790:0-7793:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   (s : Store) (v23 : Term) (v26 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31481,7 +31687,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dxor_2dduplicate]:
-    Source: 'src/generated_part7.rs', lines 7744:0-7758:1 -/
+    Source: 'src/generated_part7.rs', lines 7794:0-7808:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   (s : Store) (v14 : Term) (a0 : Term) (v13 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31547,7 +31753,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dxor_2dduplicate]:
-    Source: 'src/generated_part7.rs', lines 7759:0-7782:1 -/
+    Source: 'src/generated_part7.rs', lines 7809:0-7832:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31637,7 +31843,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dxor_2dduplicate]:
-    Source: 'src/generated_part7.rs', lines 7783:0-7790:1 -/
+    Source: 'src/generated_part7.rs', lines 7833:0-7840:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -31670,7 +31876,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dxor_2dduplicate]:
-    Source: 'src/generated_part7.rs', lines 7792:0-7797:1
+    Source: 'src/generated_part7.rs', lines 7842:0-7847:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -31686,7 +31892,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dduplicate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_349_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7798:0-7824:1 -/
+    Source: 'src/generated_part7.rs', lines 7848:0-7874:1 -/
 def generated.part7.case_349_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31798,7 +32004,7 @@ def generated.part7.case_349_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dxor_2dones]:
-    Source: 'src/generated_part7.rs', lines 7825:0-7835:1 -/
+    Source: 'src/generated_part7.rs', lines 7875:0-7885:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dones
   (s : Store) (v21 : Term) (v28 : Term) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31844,7 +32050,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dones
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dxor_2dones]:
-    Source: 'src/generated_part7.rs', lines 7836:0-7850:1 -/
+    Source: 'src/generated_part7.rs', lines 7886:0-7900:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dones
   (s : Store) (v17 : Term) (v19 : Term) (v18 : Term) (a3 : Term) (v11 : Term)
   (a2 : Term) (a1 : Term) (a0 : Term) :
@@ -31919,7 +32125,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dones
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dxor_2dones]:
-    Source: 'src/generated_part7.rs', lines 7851:0-7878:1 -/
+    Source: 'src/generated_part7.rs', lines 7901:0-7928:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dones
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32016,7 +32222,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dones
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dxor_2dones]:
-    Source: 'src/generated_part7.rs', lines 7879:0-7890:1 -/
+    Source: 'src/generated_part7.rs', lines 7929:0-7940:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dones
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -32067,7 +32273,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dones
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dxor_2dones]:
-    Source: 'src/generated_part7.rs', lines 7892:0-7897:1
+    Source: 'src/generated_part7.rs', lines 7942:0-7947:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dones
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -32083,7 +32289,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dones
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_72_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7898:0-7902:1 -/
+    Source: 'src/generated_part7.rs', lines 7948:0-7952:1 -/
 def generated.part7.more_72_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v18 : Term) (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32100,7 +32306,7 @@ def generated.part7.more_72_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::case_350_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7903:0-7937:1 -/
+    Source: 'src/generated_part7.rs', lines 7953:0-7987:1 -/
 def generated.part7.case_350_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32230,7 +32436,7 @@ def generated.part7.case_350_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dxor_2dnot]:
-    Source: 'src/generated_part7.rs', lines 7938:0-7943:1 -/
+    Source: 'src/generated_part7.rs', lines 7988:0-7993:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dnot
   (s : Store) (v20 : Term) (v23 : Term) (v18 : Term) (v16 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32249,7 +32455,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dxor_2dnot
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dxor_2dnot]:
-    Source: 'src/generated_part7.rs', lines 7944:0-7958:1 -/
+    Source: 'src/generated_part7.rs', lines 7994:0-8008:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dnot
   (s : Store) (v11 : Term) (v9 : Term) (v8 : Term) (v4 : Term) (v0 : Term)
   (a0 : Term) (a1 : Term) :
@@ -32314,7 +32520,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dxor_2dnot
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dxor_2dnot]:
-    Source: 'src/generated_part7.rs', lines 7959:0-7973:1 -/
+    Source: 'src/generated_part7.rs', lines 8009:0-8023:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dnot
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32377,7 +32583,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dxor_2dnot
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dxor_2dnot]:
-    Source: 'src/generated_part7.rs', lines 7974:0-7981:1 -/
+    Source: 'src/generated_part7.rs', lines 8024:0-8031:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dnot
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -32409,7 +32615,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dxor_2dnot
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dxor_2dnot]:
-    Source: 'src/generated_part7.rs', lines 7983:0-7988:1
+    Source: 'src/generated_part7.rs', lines 8033:0-8038:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dnot
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -32425,7 +32631,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dxor_2dnot
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_351_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 7989:0-8008:1 -/
+    Source: 'src/generated_part7.rs', lines 8039:0-8058:1 -/
 def generated.part7.case_351_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32501,7 +32707,7 @@ def generated.part7.case_351_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_0_43_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8009:0-8019:1 -/
+    Source: 'src/generated_part7.rs', lines 8059:0-8069:1 -/
 def generated.part7.cases_0_43_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32578,7 +32784,7 @@ def generated.part7.cases_0_43_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dnot_2didemp]:
-    Source: 'src/generated_part7.rs', lines 8020:0-8029:1 -/
+    Source: 'src/generated_part7.rs', lines 8070:0-8079:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnot_2didemp
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32614,7 +32820,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnot_2didemp
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dnot_2didemp]:
-    Source: 'src/generated_part7.rs', lines 8030:0-8035:1 -/
+    Source: 'src/generated_part7.rs', lines 8080:0-8085:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dnot_2didemp
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -32638,7 +32844,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dnot_2didemp
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dnot_2didemp]:
-    Source: 'src/generated_part7.rs', lines 8037:0-8042:1
+    Source: 'src/generated_part7.rs', lines 8087:0-8092:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dnot_2didemp
   (s : Store) (a0 : Term) :
@@ -32654,7 +32860,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dnot_2didemp
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_352_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8043:0-8057:1 -/
+    Source: 'src/generated_part7.rs', lines 8093:0-8107:1 -/
 def generated.part7.case_352_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32714,7 +32920,7 @@ def generated.part7.case_352_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1]:
-    Source: 'src/generated_part7.rs', lines 8058:0-8065:1 -/
+    Source: 'src/generated_part7.rs', lines 8108:0-8115:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   (s : Store) (v11 : Term) (v10 : Term) (v8 : Term) (v7 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32743,7 +32949,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1]:
-    Source: 'src/generated_part7.rs', lines 8066:0-8080:1 -/
+    Source: 'src/generated_part7.rs', lines 8116:0-8130:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32812,7 +33018,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1]:
-    Source: 'src/generated_part7.rs', lines 8081:0-8088:1 -/
+    Source: 'src/generated_part7.rs', lines 8131:0-8138:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -32845,7 +33051,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dult_2dzero_2d1]:
-    Source: 'src/generated_part7.rs', lines 8090:0-8095:1
+    Source: 'src/generated_part7.rs', lines 8140:0-8145:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -32861,7 +33067,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dult_2dzero_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_353_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8096:0-8115:1 -/
+    Source: 'src/generated_part7.rs', lines 8146:0-8165:1 -/
 def generated.part7.case_353_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32937,7 +33143,7 @@ def generated.part7.case_353_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d2]:
-    Source: 'src/generated_part7.rs', lines 8116:0-8128:1 -/
+    Source: 'src/generated_part7.rs', lines 8166:0-8178:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d2
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32990,7 +33196,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dult_2dzero_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dult_2dzero_2d2]:
-    Source: 'src/generated_part7.rs', lines 8129:0-8136:1 -/
+    Source: 'src/generated_part7.rs', lines 8179:0-8186:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dult_2dzero_2d2
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33023,7 +33229,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dult_2dzero_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dult_2dzero_2d2]:
-    Source: 'src/generated_part7.rs', lines 8138:0-8143:1
+    Source: 'src/generated_part7.rs', lines 8188:0-8193:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dult_2dzero_2d2
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -33039,7 +33245,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dult_2dzero_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_354_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8144:0-8163:1 -/
+    Source: 'src/generated_part7.rs', lines 8194:0-8213:1 -/
 def generated.part7.case_354_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33115,7 +33321,7 @@ def generated.part7.case_354_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dult_2dself]:
-    Source: 'src/generated_part7.rs', lines 8164:0-8173:1 -/
+    Source: 'src/generated_part7.rs', lines 8214:0-8223:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dult_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33151,7 +33357,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dult_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dult_2dself]:
-    Source: 'src/generated_part7.rs', lines 8174:0-8179:1 -/
+    Source: 'src/generated_part7.rs', lines 8224:0-8229:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dult_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33175,7 +33381,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dult_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dult_2dself]:
-    Source: 'src/generated_part7.rs', lines 8181:0-8186:1
+    Source: 'src/generated_part7.rs', lines 8231:0-8236:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dult_2dself
   (s : Store) (a0 : Term) :
@@ -33191,7 +33397,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dult_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_355_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8187:0-8201:1 -/
+    Source: 'src/generated_part7.rs', lines 8237:0-8251:1 -/
 def generated.part7.case_355_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33251,7 +33457,7 @@ def generated.part7.case_355_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dlt_2dself]:
-    Source: 'src/generated_part7.rs', lines 8202:0-8211:1 -/
+    Source: 'src/generated_part7.rs', lines 8252:0-8261:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlt_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33287,7 +33493,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dlt_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dlt_2dself]:
-    Source: 'src/generated_part7.rs', lines 8212:0-8217:1 -/
+    Source: 'src/generated_part7.rs', lines 8262:0-8267:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dlt_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33311,7 +33517,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dlt_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dlt_2dself]:
-    Source: 'src/generated_part7.rs', lines 8219:0-8224:1
+    Source: 'src/generated_part7.rs', lines 8269:0-8274:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dlt_2dself
   (s : Store) (a0 : Term) :
@@ -33327,7 +33533,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dlt_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_356_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8225:0-8239:1 -/
+    Source: 'src/generated_part7.rs', lines 8275:0-8289:1 -/
 def generated.part7.case_356_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33387,7 +33593,7 @@ def generated.part7.case_356_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dule_2dself]:
-    Source: 'src/generated_part7.rs', lines 8240:0-8249:1 -/
+    Source: 'src/generated_part7.rs', lines 8290:0-8299:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dule_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33423,7 +33629,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dule_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dule_2dself]:
-    Source: 'src/generated_part7.rs', lines 8250:0-8255:1 -/
+    Source: 'src/generated_part7.rs', lines 8300:0-8305:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dule_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33447,7 +33653,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dule_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dule_2dself]:
-    Source: 'src/generated_part7.rs', lines 8257:0-8262:1
+    Source: 'src/generated_part7.rs', lines 8307:0-8312:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dule_2dself
   (s : Store) (a0 : Term) :
@@ -33463,7 +33669,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dule_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_357_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8263:0-8277:1 -/
+    Source: 'src/generated_part7.rs', lines 8313:0-8327:1 -/
 def generated.part7.case_357_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33523,7 +33729,7 @@ def generated.part7.case_357_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dule_2dzero]:
-    Source: 'src/generated_part7.rs', lines 8278:0-8283:1 -/
+    Source: 'src/generated_part7.rs', lines 8328:0-8333:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dule_2dzero
   (s : Store) (v10 : Term) (v11 : Term) (v9 : Term) (v7 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33542,7 +33748,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dule_2dzero
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dule_2dzero]:
-    Source: 'src/generated_part7.rs', lines 8284:0-8298:1 -/
+    Source: 'src/generated_part7.rs', lines 8334:0-8348:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dule_2dzero
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33611,7 +33817,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dule_2dzero
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dule_2dzero]:
-    Source: 'src/generated_part7.rs', lines 8299:0-8306:1 -/
+    Source: 'src/generated_part7.rs', lines 8349:0-8356:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dule_2dzero
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33643,7 +33849,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dule_2dzero
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dule_2dzero]:
-    Source: 'src/generated_part7.rs', lines 8308:0-8313:1
+    Source: 'src/generated_part7.rs', lines 8358:0-8363:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dule_2dzero
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -33659,7 +33865,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dule_2dzero
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_358_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8314:0-8333:1 -/
+    Source: 'src/generated_part7.rs', lines 8364:0-8383:1 -/
 def generated.part7.case_358_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33735,7 +33941,7 @@ def generated.part7.case_358_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dzero_2dule]:
-    Source: 'src/generated_part7.rs', lines 8334:0-8346:1 -/
+    Source: 'src/generated_part7.rs', lines 8384:0-8396:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dzero_2dule
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33788,7 +33994,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dzero_2dule
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dzero_2dule]:
-    Source: 'src/generated_part7.rs', lines 8347:0-8354:1 -/
+    Source: 'src/generated_part7.rs', lines 8397:0-8404:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dzero_2dule
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33820,7 +34026,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dzero_2dule
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dzero_2dule]:
-    Source: 'src/generated_part7.rs', lines 8356:0-8361:1
+    Source: 'src/generated_part7.rs', lines 8406:0-8411:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dzero_2dule
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -33836,7 +34042,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dzero_2dule
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_359_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8362:0-8381:1 -/
+    Source: 'src/generated_part7.rs', lines 8412:0-8431:1 -/
 def generated.part7.case_359_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33912,7 +34118,7 @@ def generated.part7.case_359_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::cases_0_44_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8382:0-8392:1 -/
+    Source: 'src/generated_part7.rs', lines 8432:0-8442:1 -/
 def generated.part7.cases_0_44_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33989,7 +34195,7 @@ def generated.part7.cases_0_44_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dsle_2dself]:
-    Source: 'src/generated_part7.rs', lines 8393:0-8402:1 -/
+    Source: 'src/generated_part7.rs', lines 8443:0-8452:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsle_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34025,7 +34231,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dsle_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dsle_2dself]:
-    Source: 'src/generated_part7.rs', lines 8403:0-8408:1 -/
+    Source: 'src/generated_part7.rs', lines 8453:0-8458:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dsle_2dself
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34049,7 +34255,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dsle_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dsle_2dself]:
-    Source: 'src/generated_part7.rs', lines 8410:0-8415:1
+    Source: 'src/generated_part7.rs', lines 8460:0-8465:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dsle_2dself
   (s : Store) (a0 : Term) :
@@ -34065,7 +34271,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dsle_2dself
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_360_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8416:0-8430:1 -/
+    Source: 'src/generated_part7.rs', lines 8466:0-8480:1 -/
 def generated.part7.case_360_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34125,7 +34331,7 @@ def generated.part7.case_360_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dule_2dmax]:
-    Source: 'src/generated_part7.rs', lines 8431:0-8435:1 -/
+    Source: 'src/generated_part7.rs', lines 8481:0-8485:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dule_2dmax
   (s : Store) (v44 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34140,7 +34346,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dule_2dmax
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dule_2dmax]:
-    Source: 'src/generated_part7.rs', lines 8436:0-8450:1 -/
+    Source: 'src/generated_part7.rs', lines 8486:0-8500:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dule_2dmax
   (s : Store) (v34 : Term) (v35 : Term) (a0 : Term) (v24 : Term) (a2 : Term)
   (a1 : Term) :
@@ -34210,7 +34416,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dule_2dmax
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dule_2dmax]:
-    Source: 'src/generated_part7.rs', lines 8451:0-8475:1 -/
+    Source: 'src/generated_part7.rs', lines 8501:0-8525:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dule_2dmax
   (s : Store) (v16 : Term) (a1 : Term) (v17 : Term) (a0 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34302,7 +34508,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dule_2dmax
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dule_2dmax]:
-    Source: 'src/generated_part7.rs', lines 8476:0-8504:1 -/
+    Source: 'src/generated_part7.rs', lines 8526:0-8554:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dule_2dmax
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34404,7 +34610,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dule_2dmax
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dule_2dmax]:
-    Source: 'src/generated_part7.rs', lines 8505:0-8514:1 -/
+    Source: 'src/generated_part7.rs', lines 8555:0-8564:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dule_2dmax
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34446,7 +34652,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dule_2dmax
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dule_2dmax]:
-    Source: 'src/generated_part7.rs', lines 8516:0-8521:1
+    Source: 'src/generated_part7.rs', lines 8566:0-8571:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dule_2dmax
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -34462,7 +34668,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dule_2dmax
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_73_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8522:0-8528:1 -/
+    Source: 'src/generated_part7.rs', lines 8572:0-8578:1 -/
 def generated.part7.more_73_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v18 : Term) (a0 : Term) (v15 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) :
@@ -34489,7 +34695,7 @@ def generated.part7.more_73_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part7::case_361_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8529:0-8563:1 -/
+    Source: 'src/generated_part7.rs', lines 8579:0-8613:1 -/
 def generated.part7.case_361_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34618,7 +34824,7 @@ def generated.part7.case_361_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dnot_2dult]:
-    Source: 'src/generated_part7.rs', lines 8564:0-8577:1 -/
+    Source: 'src/generated_part7.rs', lines 8614:0-8627:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnot_2dult
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34673,7 +34879,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dnot_2dult
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dnot_2dult]:
-    Source: 'src/generated_part7.rs', lines 8578:0-8585:1 -/
+    Source: 'src/generated_part7.rs', lines 8628:0-8635:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dnot_2dult
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34705,7 +34911,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dnot_2dult
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dnot_2dult]:
-    Source: 'src/generated_part7.rs', lines 8587:0-8592:1
+    Source: 'src/generated_part7.rs', lines 8637:0-8642:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dnot_2dult
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -34721,7 +34927,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dnot_2dult
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_362_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8593:0-8612:1 -/
+    Source: 'src/generated_part7.rs', lines 8643:0-8662:1 -/
 def generated.part7.case_362_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34797,7 +35003,7 @@ def generated.part7.case_362_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8613:0-8618:1 -/
+    Source: 'src/generated_part7.rs', lines 8663:0-8668:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (v83 : Term) (v84 : Term) (v78 : Term) (v66 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34816,7 +35022,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8619:0-8633:1 -/
+    Source: 'src/generated_part7.rs', lines 8669:0-8683:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (v72 : Term) (a2 : Term) (a1 : Term) (v71 : Term) (a0 : Term)
   (v70 : Term) (v69 : Term) (v67 : Term) (a5 : Term) (v66 : Term) :
@@ -34889,7 +35095,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8634:0-8648:1 -/
+    Source: 'src/generated_part7.rs', lines 8684:0-8698:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (v60 : Term) (a4 : Term) (v59 : Term) (a1 : Term) (v58 : Term)
   (v56 : Term) (a0 : Term) (v55 : Term) (a6 : Term) (a2 : Term) (a5 : Term) :
@@ -34960,7 +35166,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8649:0-8665:1 -/
+    Source: 'src/generated_part7.rs', lines 8699:0-8715:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (v45 : Term) (a4 : Term) (v38 : Term) (a2 : Term) (a3 : Term)
   (a1 : Term) (a0 : Term) (a6 : Term) (a5 : Term) :
@@ -35041,7 +35247,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8666:0-8688:1 -/
+    Source: 'src/generated_part7.rs', lines 8716:0-8738:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (v33 : Term) (v34 : Term) (a6 : Term) (v31 : Term) (a3 : Term)
   (a4 : Term) (a2 : Term) (a1 : Term) (a0 : Term) (a5 : Term) :
@@ -35128,7 +35334,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8689:0-8716:1 -/
+    Source: 'src/generated_part7.rs', lines 8739:0-8766:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (v15 : Term) (a5 : Term) (a4 : Term) (a9 : Term) (a6 : Term)
   (a3 : Term) (a2 : Term) (a1 : Term) (a0 : Term) :
@@ -35229,7 +35435,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8717:0-8743:1 -/
+    Source: 'src/generated_part7.rs', lines 8767:0-8793:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) :
@@ -35328,7 +35534,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8744:0-8761:1 -/
+    Source: 'src/generated_part7.rs', lines 8794:0-8811:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) :
@@ -35411,7 +35617,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1]:
-    Source: 'src/generated_part7.rs', lines 8763:0-8768:1
+    Source: 'src/generated_part7.rs', lines 8813:0-8818:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -35429,7 +35635,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d1
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_74_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8769:0-8790:1 -/
+    Source: 'src/generated_part7.rs', lines 8819:0-8840:1 -/
 def generated.part7.more_74_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v25 : Term) (a0 : Term) (v24 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) :
@@ -35525,7 +35731,7 @@ def generated.part7.more_74_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_363_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 8791:0-8837:1 -/
+    Source: 'src/generated_part7.rs', lines 8841:0-8887:1 -/
 def generated.part7.case_363_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35692,7 +35898,7 @@ def generated.part7.case_363_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8838:0-8845:1 -/
+    Source: 'src/generated_part7.rs', lines 8888:0-8895:1 -/
 def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (v114 : Term) (v117 : Term) (v113 : Term) (v99 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35722,7 +35928,7 @@ def generated.part7.more_7_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8846:0-8860:1 -/
+    Source: 'src/generated_part7.rs', lines 8896:0-8910:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (a2 : Term) (a1 : Term) (v105 : Term) (a0 : Term) (v104 : Term)
   (v103 : Term) (v102 : Term) (v100 : Term) (a5 : Term) (v99 : Term) :
@@ -35796,7 +36002,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8861:0-8875:1 -/
+    Source: 'src/generated_part7.rs', lines 8911:0-8925:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (v93 : Term) (a4 : Term) (v92 : Term) (a1 : Term) (v91 : Term)
   (v89 : Term) (a0 : Term) (v88 : Term) (a6 : Term) (a2 : Term) (a5 : Term) :
@@ -35867,7 +36073,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8876:0-8890:1 -/
+    Source: 'src/generated_part7.rs', lines 8926:0-8940:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (v84 : Term) (v85 : Term) (a3 : Term) (v78 : Term) (a4 : Term)
   (v60 : Term) (a2 : Term) (a1 : Term) (a0 : Term) (a6 : Term) (a5 : Term) :
@@ -35943,7 +36149,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8891:0-8915:1 -/
+    Source: 'src/generated_part7.rs', lines 8941:0-8965:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (v66 : Term) (a3 : Term) (v67 : Term) (a4 : Term) (v60 : Term)
   (a2 : Term) (a1 : Term) (a0 : Term) (a6 : Term) (a5 : Term) :
@@ -36035,7 +36241,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8916:0-8943:1 -/
+    Source: 'src/generated_part7.rs', lines 8966:0-8993:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (v40 : Term) (a4 : Term) (a9 : Term) (a6 : Term) (a3 : Term)
   (a2 : Term) (a1 : Term) (a0 : Term) (a5 : Term) :
@@ -36132,7 +36338,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
     | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8944:0-8966:1 -/
+    Source: 'src/generated_part7.rs', lines 8994:0-9016:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (v32 : Term) (a5 : Term) (v29 : Term) (a3 : Term) (a4 : Term)
   (a9 : Term) (a6 : Term) (a2 : Term) (a1 : Term) (a0 : Term) :
@@ -36221,7 +36427,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8967:0-8990:1 -/
+    Source: 'src/generated_part7.rs', lines 9017:0-9040:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (v18 : Term) (a3 : Term) (v15 : Term) (a4 : Term) (v4 : Term)
   (a8 : Term) (a5 : Term) (a9 : Term) (a6 : Term) (a2 : Term) (a1 : Term)
@@ -36315,7 +36521,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 8991:0-9018:1 -/
+    Source: 'src/generated_part7.rs', lines 9041:0-9068:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) :
@@ -36413,7 +36619,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 9019:0-9036:1 -/
+    Source: 'src/generated_part7.rs', lines 9069:0-9086:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) :
@@ -36496,7 +36702,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2]:
-    Source: 'src/generated_part7.rs', lines 9038:0-9043:1
+    Source: 'src/generated_part7.rs', lines 9088:0-9093:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -36514,7 +36720,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_75_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 9044:0-9065:1 -/
+    Source: 'src/generated_part7.rs', lines 9094:0-9115:1 -/
 def generated.part7.more_75_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v25 : Term) (a0 : Term) (v24 : Term) (v2 : Term) (v5 : Term)
   (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term) :
@@ -36610,7 +36816,7 @@ def generated.part7.more_75_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_364_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 9066:0-9112:1 -/
+    Source: 'src/generated_part7.rs', lines 9116:0-9162:1 -/
 def generated.part7.case_364_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -36777,7 +36983,7 @@ def generated.part7.case_364_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9113:0-9126:1 -/
+    Source: 'src/generated_part7.rs', lines 9163:0-9176:1 -/
 def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (v103 : Term) (v105 : Term) (v101 : Term) (a3 : Term)
   (v100 : Term) :
@@ -36837,7 +37043,7 @@ def generated.part7.more_6_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9127:0-9141:1 -/
+    Source: 'src/generated_part7.rs', lines 9177:0-9191:1 -/
 def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (v91 : Term) (v93 : Term) (a0 : Term) (v90 : Term) (v88 : Term)
   (a4 : Term) (a3 : Term) :
@@ -36904,7 +37110,7 @@ def generated.part7.more_5_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9142:0-9156:1 -/
+    Source: 'src/generated_part7.rs', lines 9192:0-9206:1 -/
 def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (v84 : Term) (v85 : Term) (a1 : Term) (v78 : Term) (a2 : Term)
   (v60 : Term) (a0 : Term) (a4 : Term) (a3 : Term) :
@@ -36979,7 +37185,7 @@ def generated.part7.more_4_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9157:0-9181:1 -/
+    Source: 'src/generated_part7.rs', lines 9207:0-9231:1 -/
 def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (v66 : Term) (a1 : Term) (v67 : Term) (a2 : Term) (v60 : Term)
   (a0 : Term) (a4 : Term) (a3 : Term) :
@@ -37071,7 +37277,7 @@ def generated.part7.more_3_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9182:0-9209:1 -/
+    Source: 'src/generated_part7.rs', lines 9232:0-9259:1 -/
 def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (v40 : Term) (a2 : Term) (a7 : Term) (a4 : Term) (a1 : Term)
   (a0 : Term) (a3 : Term) :
@@ -37168,7 +37374,7 @@ def generated.part7.more_2_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
     | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9210:0-9232:1 -/
+    Source: 'src/generated_part7.rs', lines 9260:0-9282:1 -/
 def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (v32 : Term) (a3 : Term) (v29 : Term) (a1 : Term) (a2 : Term)
   (a7 : Term) (a4 : Term) (a0 : Term) :
@@ -37257,7 +37463,7 @@ def generated.part7.more_1_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9233:0-9256:1 -/
+    Source: 'src/generated_part7.rs', lines 9283:0-9306:1 -/
 def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (v18 : Term) (a1 : Term) (v15 : Term) (a2 : Term) (v4 : Term)
   (a6 : Term) (a3 : Term) (a7 : Term) (a4 : Term) (a0 : Term) :
@@ -37350,7 +37556,7 @@ def generated.part7.more_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9257:0-9284:1 -/
+    Source: 'src/generated_part7.rs', lines 9307:0-9334:1 -/
 def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) :
@@ -37447,7 +37653,7 @@ def generated.part7.case_0_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9285:0-9298:1 -/
+    Source: 'src/generated_part7.rs', lines 9335:0-9348:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) :
@@ -37509,7 +37715,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b]:
-    Source: 'src/generated_part7.rs', lines 9300:0-9305:1
+    Source: 'src/generated_part7.rs', lines 9350:0-9355:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -37527,7 +37733,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dmult_2dpow2_2d2b
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_76_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 9306:0-9317:1 -/
+    Source: 'src/generated_part7.rs', lines 9356:0-9367:1 -/
 def generated.part7.more_76_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v25 : Term) (a0 : Term) (v18 : Term) (v21 : Term) (v24 : Term)
   (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) (v14 : Term) :
@@ -37585,7 +37791,7 @@ def generated.part7.more_76_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::case_365_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 9318:0-9364:1 -/
+    Source: 'src/generated_part7.rs', lines 9368:0-9414:1 -/
 def generated.part7.case_365_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -37754,7 +37960,7 @@ def generated.part7.case_365_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_22_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9365:0-9368:1 -/
+    Source: 'src/generated_part7.rs', lines 9415:0-9418:1 -/
 def
   generated.part7.more_22_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v350 : Term) (v353 : Term) :
@@ -37766,7 +37972,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_21_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9369:0-9383:1 -/
+    Source: 'src/generated_part7.rs', lines 9419:0-9433:1 -/
 def
   generated.part7.more_21_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v341 : Term) (v339 : Term) (v335 : Term) (v334 : Term)
@@ -37835,7 +38041,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_20_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9384:0-9398:1 -/
+    Source: 'src/generated_part7.rs', lines 9434:0-9448:1 -/
 def
   generated.part7.more_20_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v329 : Term) (a7 : Term) (v328 : Term) (v324 : Term) (a3 : Term)
@@ -37904,7 +38110,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_19_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9399:0-9413:1 -/
+    Source: 'src/generated_part7.rs', lines 9449:0-9463:1 -/
 def
   generated.part7.more_19_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (a4 : Term) (v317 : Term) (v313 : Term) (a6 : Term) (a5 : Term)
@@ -37972,7 +38178,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_18_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9414:0-9428:1 -/
+    Source: 'src/generated_part7.rs', lines 9464:0-9478:1 -/
 def
   generated.part7.more_18_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v307 : Term) (v309 : Term) (v308 : Term) (a0 : Term)
@@ -38051,7 +38257,7 @@ def
         | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_17_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9429:0-9453:1 -/
+    Source: 'src/generated_part7.rs', lines 9479:0-9503:1 -/
 def
   generated.part7.more_17_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v289 : Term) (v290 : Term) (a0 : Term) (a1 : Term) (a3 : Term)
@@ -38145,7 +38351,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_16_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9454:0-9477:1 -/
+    Source: 'src/generated_part7.rs', lines 9504:0-9527:1 -/
 def
   generated.part7.more_16_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v227 : Term) (v126 : Term) (a1 : Term) (v119 : Term)
@@ -38239,7 +38445,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_15_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9478:0-9498:1 -/
+    Source: 'src/generated_part7.rs', lines 9528:0-9548:1 -/
 def
   generated.part7.more_15_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v262 : Term) (v259 : Term) (a5 : Term) (v227 : Term)
@@ -38330,7 +38536,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_14_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9499:0-9521:1 -/
+    Source: 'src/generated_part7.rs', lines 9549:0-9571:1 -/
 def
   generated.part7.more_14_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v244 : Term) (v237 : Term) (a6 : Term) (v234 : Term) (a5 : Term)
@@ -38422,7 +38628,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_13_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9522:0-9546:1 -/
+    Source: 'src/generated_part7.rs', lines 9572:0-9596:1 -/
 def
   generated.part7.more_13_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v229 : Term) (v230 : Term) (a5 : Term) (a6 : Term) (v227 : Term)
@@ -38516,7 +38722,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_12_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9547:0-9571:1 -/
+    Source: 'src/generated_part7.rs', lines 9597:0-9621:1 -/
 def
   generated.part7.more_12_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v207 : Term) (a2 : Term) (v175 : Term) (a5 : Term) (a6 : Term)
@@ -38612,7 +38818,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_11_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9572:0-9594:1 -/
+    Source: 'src/generated_part7.rs', lines 9622:0-9644:1 -/
 def
   generated.part7.more_11_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v185 : Term) (a3 : Term) (v182 : Term) (a2 : Term) (v175 : Term)
@@ -38706,7 +38912,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_10_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9595:0-9619:1 -/
+    Source: 'src/generated_part7.rs', lines 9645:0-9669:1 -/
 def
   generated.part7.more_10_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v178 : Term) (a2 : Term) (a3 : Term) (v175 : Term) (a5 : Term)
@@ -38804,7 +39010,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_9_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9620:0-9640:1 -/
+    Source: 'src/generated_part7.rs', lines 9670:0-9690:1 -/
 def
   generated.part7.more_9_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v165 : Term) (a4 : Term) (v162 : Term) (v148 : Term)
@@ -38893,7 +39099,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_8_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9641:0-9665:1 -/
+    Source: 'src/generated_part7.rs', lines 9691:0-9715:1 -/
 def
   generated.part7.more_8_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v147 : Term) (a3 : Term) (a4 : Term) (v148 : Term) (v133 : Term)
@@ -38987,7 +39193,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_7_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9666:0-9690:1 -/
+    Source: 'src/generated_part7.rs', lines 9716:0-9740:1 -/
 def
   generated.part7.more_7_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v128 : Term) (v130 : Term) (v129 : Term) (a3 : Term) (a4 : Term)
@@ -39084,7 +39290,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_6_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9691:0-9716:1 -/
+    Source: 'src/generated_part7.rs', lines 9741:0-9766:1 -/
 def
   generated.part7.more_6_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v111 : Term) (v113 : Term) (v112 : Term) (a6 : Term)
@@ -39184,7 +39390,7 @@ def
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_5_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9717:0-9744:1 -/
+    Source: 'src/generated_part7.rs', lines 9767:0-9794:1 -/
 def
   generated.part7.more_5_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (a13 : Term) (a5 : Term) (a6 : Term) (a14 : Term) (a3 : Term)
@@ -39285,7 +39491,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_4_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9745:0-9765:1 -/
+    Source: 'src/generated_part7.rs', lines 9795:0-9815:1 -/
 def
   generated.part7.more_4_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v79 : Term) (a5 : Term) (v80 : Term) (a13 : Term) (a6 : Term)
@@ -39374,7 +39580,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_3_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9766:0-9789:1 -/
+    Source: 'src/generated_part7.rs', lines 9816:0-9839:1 -/
 def
   generated.part7.more_3_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v65 : Term) (a2 : Term) (v66 : Term) (a3 : Term) (v59 : Term)
@@ -39470,7 +39676,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::more_2_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9790:0-9813:1 -/
+    Source: 'src/generated_part7.rs', lines 9840:0-9863:1 -/
 def
   generated.part7.more_2_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v50 : Term) (v52 : Term) (v51 : Term) (a2 : Term) (v48 : Term)
@@ -39566,7 +39772,7 @@ def
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_1_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9814:0-9839:1 -/
+    Source: 'src/generated_part7.rs', lines 9864:0-9889:1 -/
 def
   generated.part7.more_1_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v11 : Term) (v4 : Term) (a10 : Term) (a2 : Term) (a11 : Term)
@@ -39664,7 +39870,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_0_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9840:0-9860:1 -/
+    Source: 'src/generated_part7.rs', lines 9890:0-9910:1 -/
 def
   generated.part7.more_0_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (v20 : Term) (v22 : Term) (v21 : Term) (a3 : Term) (v18 : Term)
@@ -39756,7 +39962,7 @@ def
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::case_0_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9861:0-9890:1 -/
+    Source: 'src/generated_part7.rs', lines 9911:0-9940:1 -/
 def
   generated.part7.case_0_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -39862,7 +40068,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::body_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9891:0-9912:1 -/
+    Source: 'src/generated_part7.rs', lines 9941:0-9962:1 -/
 def generated.part7.body_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
   (a5 : Term) (a6 : Term) (a7 : Term) (a8 : Term) (a9 : Term) (a10 : Term)
@@ -39967,7 +40173,7 @@ def generated.part7.body_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part7::eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit]:
-    Source: 'src/generated_part7.rs', lines 9914:0-9919:1
+    Source: 'src/generated_part7.rs', lines 9964:0-9969:1
     Visibility: public -/
 def generated.part7.eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term)
@@ -39986,7 +40192,7 @@ def generated.part7.eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_79_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 9920:0-9923:1 -/
+    Source: 'src/generated_part7.rs', lines 9970:0-9973:1 -/
 def generated.part7.more_79_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term) (v14 : Term)
   (v17 : Term) (v20 : Term) (v23 : Term) (v26 : Term) (v52 : Term) (v54 : Term)
@@ -40001,7 +40207,7 @@ def generated.part7.more_79_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part7::more_78_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 9924:0-9938:1 -/
+    Source: 'src/generated_part7.rs', lines 9974:0-9988:1 -/
 def generated.part7.more_78_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (v33 : Term) (v36 : Term) (v39 : Term) (v42 : Term)
   (v45 : Term) (v48 : Term) (v2 : Term) (v5 : Term) (v8 : Term) (v11 : Term)
@@ -40084,165 +40290,5 @@ def generated.part7.more_78_eo__24eo_5fcmd_5fstep_5fproven
       | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
     | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part7::more_77_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part7.rs', lines 9939:0-9981:1 -/
-def generated.part7.more_77_eo__24eo_5fcmd_5fstep_5fproven
-  (s : Store) (v27 : Term) (v28 : Term) (a3 : Term) (a0 : Term) (v2 : Term)
-  (v5 : Term) (v8 : Term) (v11 : Term) (v14 : Term) (v17 : Term) (v20 : Term)
-  (v23 : Term) (v26 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v27 v28
-  if b
-  then ok (core.result.Result.Ok none, s)
-  else
-    let (r, s1) ←
-      Store.destruct s schema.Constructor.eo__24emb_5findl_2econs a3
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s1)
-      | some fields =>
-        let v30 ←
-          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-            fields 0#usize
-        let v31 ←
-          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-            fields 1#usize
-        let (r1, s2) ←
-          Store.destruct s1 schema.Constructor.eo__24emb_5findl_2econs v31
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          match v1 with
-          | none => ok (core.result.Result.Ok none, s2)
-          | some fields1 =>
-            let v33 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields1 0#usize
-            let v34 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields1 1#usize
-            let (r2, s3) ←
-              Store.destruct s2 schema.Constructor.eo__24emb_5findl_2econs v34
-            match r2 with
-            | core.result.Result.Ok v3 =>
-              match v3 with
-              | none => ok (core.result.Result.Ok none, s3)
-              | some fields2 =>
-                let v36 ←
-                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
-                    Term) fields2 0#usize
-                let v37 ←
-                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
-                    Term) fields2 1#usize
-                let (r3, s4) ←
-                  Store.destruct s3 schema.Constructor.eo__24emb_5findl_2econs
-                    v37
-                match r3 with
-                | core.result.Result.Ok v4 =>
-                  match v4 with
-                  | none => ok (core.result.Result.Ok none, s4)
-                  | some fields3 =>
-                    let v39 ←
-                      alloc.vec.Vec.index
-                        (core.slice.index.SliceIndexUsizeSlice Term) fields3
-                        0#usize
-                    let v40 ←
-                      alloc.vec.Vec.index
-                        (core.slice.index.SliceIndexUsizeSlice Term) fields3
-                        1#usize
-                    let (r4, s5) ←
-                      Store.destruct s4
-                        schema.Constructor.eo__24emb_5findl_2econs v40
-                    match r4 with
-                    | core.result.Result.Ok v6 =>
-                      match v6 with
-                      | none => ok (core.result.Result.Ok none, s5)
-                      | some fields4 =>
-                        let v42 ←
-                          alloc.vec.Vec.index
-                            (core.slice.index.SliceIndexUsizeSlice Term)
-                            fields4 0#usize
-                        let v43 ←
-                          alloc.vec.Vec.index
-                            (core.slice.index.SliceIndexUsizeSlice Term)
-                            fields4 1#usize
-                        let (r5, s6) ←
-                          Store.destruct s5
-                            schema.Constructor.eo__24emb_5findl_2econs v43
-                        match r5 with
-                        | core.result.Result.Ok v7 =>
-                          match v7 with
-                          | none => ok (core.result.Result.Ok none, s6)
-                          | some fields5 =>
-                            let v45 ←
-                              alloc.vec.Vec.index
-                                (core.slice.index.SliceIndexUsizeSlice Term)
-                                fields5 0#usize
-                            let v46 ←
-                              alloc.vec.Vec.index
-                                (core.slice.index.SliceIndexUsizeSlice Term)
-                                fields5 1#usize
-                            let (r6, s7) ←
-                              Store.destruct s6
-                                schema.Constructor.eo__24emb_5findl_2econs v46
-                            match r6 with
-                            | core.result.Result.Ok v9 =>
-                              match v9 with
-                              | none => ok (core.result.Result.Ok none, s7)
-                              | some fields6 =>
-                                let v48 ←
-                                  alloc.vec.Vec.index
-                                    (core.slice.index.SliceIndexUsizeSlice
-                                    Term) fields6 0#usize
-                                let v49 ←
-                                  alloc.vec.Vec.index
-                                    (core.slice.index.SliceIndexUsizeSlice
-                                    Term) fields6 1#usize
-                                let (r7, s8) ←
-                                  Store.constant s7
-                                    schema.Constructor.eo__24emb_5findl_2enil
-                                match r7 with
-                                | core.result.Result.Ok v10 =>
-                                  let b1 ←
-                                    core.cmp.PartialEq.ne.trait_default
-                                      Term.Insts.CoreCmpPartialEqTerm v49 v10
-                                  if b1
-                                  then ok (core.result.Result.Ok none, s8)
-                                  else
-                                    let (r8, s9) ←
-                                      generated.part1.eo__24eo_5fstate_5fproven_5fnth
-                                        s8 a0 v30
-                                    match r8 with
-                                    | core.result.Result.Ok v12 =>
-                                      let s10 ←
-                                        lift (Array.to_slice
-                                          (Array.make 1#usize [ v12 ]))
-                                      let (r9, s11) ←
-                                        Store.construct s9
-                                          schema.Constructor.eo__24eo_5fpf s10
-                                      match r9 with
-                                      | core.result.Result.Ok v13 =>
-                                        generated.part7.more_78_eo__24eo_5fcmd_5fstep_5fproven
-                                          s11 a0 v33 v36 v39 v42 v45 v48 v2 v5
-                                          v8 v11 v14 v17 v20 v23 v26 v13
-                                      | core.result.Result.Err e =>
-                                        ok (core.result.Result.Err e, s11)
-                                    | core.result.Result.Err e =>
-                                      ok (core.result.Result.Err e, s9)
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s8)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s7)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s6)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s5)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 end pathos_compiled_checker
