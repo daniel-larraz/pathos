@@ -2,6 +2,97 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn body_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term, a4: Term, a5: Term, a6: Term, a7: Term, a8: Term, a9: Term, a10: Term, a11: Term, a12: Term, a13: Term, a14: Term, a15: Term) -> CheckResult<Term> {
+let stuck0 = match s.is_stuck(a0) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck0 { return Ok(s.stuck()); }
+let stuck1 = match s.is_stuck(a1) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck1 { return Ok(s.stuck()); }
+let stuck2 = match s.is_stuck(a2) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck2 { return Ok(s.stuck()); }
+let stuck3 = match s.is_stuck(a3) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck3 { return Ok(s.stuck()); }
+let stuck4 = match s.is_stuck(a4) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck4 { return Ok(s.stuck()); }
+let stuck5 = match s.is_stuck(a5) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck5 { return Ok(s.stuck()); }
+let stuck6 = match s.is_stuck(a6) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck6 { return Ok(s.stuck()); }
+let stuck7 = match s.is_stuck(a7) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck7 { return Ok(s.stuck()); }
+let stuck8 = match s.is_stuck(a8) { Ok(v) => v, Err(e) => return Err(e) };
+if stuck8 { return Ok(s.stuck()); }
+if let Some(found) = match case_0_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
+Ok(s.stuck())
+}
+// EO program "$eo_prog_bv-extract-mult-leading-bit"
+pub fn eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term, a4: Term, a5: Term, a6: Term, a7: Term, a8: Term, a9: Term, a10: Term, a11: Term, a12: Term, a13: Term, a14: Term, a15: Term) -> CheckResult<Term> {
+match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
+let result = body_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15);
+s.leave();
+result
+}
+pub(super) fn more_79_eo__24eo_5fcmd_5fstep_5fproven(s: &mut Store, v2: Term, v5: Term, v8: Term, v11: Term, v14: Term, v17: Term, v20: Term, v23: Term, v26: Term, v52: Term, v54: Term, v56: Term, v58: Term, v60: Term, v62: Term, v64: Term) -> CheckResult<Option<Term>> {
+let v65 = match eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit(s, v2, v5, v8, v11, v14, v17, v20, v23, v26, v52, v54, v56, v58, v60, v62, v64) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v65))
+}
+pub(super) fn more_78_eo__24eo_5fcmd_5fstep_5fproven(s: &mut Store, a0: Term, v33: Term, v36: Term, v39: Term, v42: Term, v45: Term, v48: Term, v2: Term, v5: Term, v8: Term, v11: Term, v14: Term, v17: Term, v20: Term, v23: Term, v26: Term, v52: Term) -> CheckResult<Option<Term>> {
+let v53 = match eo__24eo_5fstate_5fproven_5fnth(s, a0, v33) { Ok(v) => v, Err(e) => return Err(e) };
+let v54 = match s.construct(Constructor::eo__24eo_5fpf, &[v53]) { Ok(v) => v, Err(e) => return Err(e) };
+let v55 = match eo__24eo_5fstate_5fproven_5fnth(s, a0, v36) { Ok(v) => v, Err(e) => return Err(e) };
+let v56 = match s.construct(Constructor::eo__24eo_5fpf, &[v55]) { Ok(v) => v, Err(e) => return Err(e) };
+let v57 = match eo__24eo_5fstate_5fproven_5fnth(s, a0, v39) { Ok(v) => v, Err(e) => return Err(e) };
+let v58 = match s.construct(Constructor::eo__24eo_5fpf, &[v57]) { Ok(v) => v, Err(e) => return Err(e) };
+let v59 = match eo__24eo_5fstate_5fproven_5fnth(s, a0, v42) { Ok(v) => v, Err(e) => return Err(e) };
+let v60 = match s.construct(Constructor::eo__24eo_5fpf, &[v59]) { Ok(v) => v, Err(e) => return Err(e) };
+let v61 = match eo__24eo_5fstate_5fproven_5fnth(s, a0, v45) { Ok(v) => v, Err(e) => return Err(e) };
+let v62 = match s.construct(Constructor::eo__24eo_5fpf, &[v61]) { Ok(v) => v, Err(e) => return Err(e) };
+let v63 = match eo__24eo_5fstate_5fproven_5fnth(s, a0, v48) { Ok(v) => v, Err(e) => return Err(e) };
+let v64 = match s.construct(Constructor::eo__24eo_5fpf, &[v63]) { Ok(v) => v, Err(e) => return Err(e) };
+more_79_eo__24eo_5fcmd_5fstep_5fproven(s, v2, v5, v8, v11, v14, v17, v20, v23, v26, v52, v54, v56, v58, v60, v62, v64)
+}
+pub(super) fn more_77_eo__24eo_5fcmd_5fstep_5fproven(s: &mut Store, v27: Term, v28: Term, a3: Term, a0: Term, v2: Term, v5: Term, v8: Term, v11: Term, v14: Term, v17: Term, v20: Term, v23: Term, v26: Term) -> CheckResult<Option<Term>> {
+if v27 != v28 { return Ok(None); }
+let v29 = match s.destruct(Constructor::eo__24emb_5findl_2econs, a3) { Ok(v) => v, Err(e) => return Err(e) };
+let Some(fields) = v29 else { return Ok(None); }
+;
+let v30 = fields[0];
+let v31 = fields[1];
+let v32 = match s.destruct(Constructor::eo__24emb_5findl_2econs, v31) { Ok(v) => v, Err(e) => return Err(e) };
+let Some(fields) = v32 else { return Ok(None); }
+;
+let v33 = fields[0];
+let v34 = fields[1];
+let v35 = match s.destruct(Constructor::eo__24emb_5findl_2econs, v34) { Ok(v) => v, Err(e) => return Err(e) };
+let Some(fields) = v35 else { return Ok(None); }
+;
+let v36 = fields[0];
+let v37 = fields[1];
+let v38 = match s.destruct(Constructor::eo__24emb_5findl_2econs, v37) { Ok(v) => v, Err(e) => return Err(e) };
+let Some(fields) = v38 else { return Ok(None); }
+;
+let v39 = fields[0];
+let v40 = fields[1];
+let v41 = match s.destruct(Constructor::eo__24emb_5findl_2econs, v40) { Ok(v) => v, Err(e) => return Err(e) };
+let Some(fields) = v41 else { return Ok(None); }
+;
+let v42 = fields[0];
+let v43 = fields[1];
+let v44 = match s.destruct(Constructor::eo__24emb_5findl_2econs, v43) { Ok(v) => v, Err(e) => return Err(e) };
+let Some(fields) = v44 else { return Ok(None); }
+;
+let v45 = fields[0];
+let v46 = fields[1];
+let v47 = match s.destruct(Constructor::eo__24emb_5findl_2econs, v46) { Ok(v) => v, Err(e) => return Err(e) };
+let Some(fields) = v47 else { return Ok(None); }
+;
+let v48 = fields[0];
+let v49 = fields[1];
+let v50 = match s.constant(Constructor::eo__24emb_5findl_2enil) { Ok(v) => v, Err(e) => return Err(e) };
+if v49 != v50 { return Ok(None); }
+let v51 = match eo__24eo_5fstate_5fproven_5fnth(s, a0, v30) { Ok(v) => v, Err(e) => return Err(e) };
+let v52 = match s.construct(Constructor::eo__24eo_5fpf, &[v51]) { Ok(v) => v, Err(e) => return Err(e) };
+more_78_eo__24eo_5fcmd_5fstep_5fproven(s, a0, v33, v36, v39, v42, v45, v48, v2, v5, v8, v11, v14, v17, v20, v23, v26, v52)
+}
 pub(super) fn case_366_eo__24eo_5fcmd_5fstep_5fproven(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
 let v0 = match s.constant(Constructor::eo__24emb_5fr_2ebv_5fextract_5fmult_5fleading_5fbit) { Ok(v) => v, Err(e) => return Err(e) };
 if a1 != v0 { return Ok(None); }
@@ -9909,80 +10000,4 @@ let v104 = match s.apply(v103, a3) { Ok(v) => v, Err(e) => return Err(e) };
 let v105 = match s.apply(v101, v104) { Ok(v) => v, Err(e) => return Err(e) };
 let v106 = match s.apply(v91, v105) { Ok(v) => v, Err(e) => return Err(e) };
 Ok(Some(v106))
-}
-pub(super) fn more_5_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s: &mut Store, a0: Term, a1: Term, a3: Term, a2: Term, v91: Term) -> CheckResult<Option<Term>> {
-let v92 = match s.constant(Constructor::eo_str_2esubstr) { Ok(v) => v, Err(e) => return Err(e) };
-let v93 = match s.apply(v92, a0) { Ok(v) => v, Err(e) => return Err(e) };
-let v94 = match s.constant(Constructor::eo__2b) { Ok(v) => v, Err(e) => return Err(e) };
-let v95 = match s.apply(v94, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v96 = match s.constant(Constructor::eo__2b) { Ok(v) => v, Err(e) => return Err(e) };
-let v97 = match s.apply(v96, a3) { Ok(v) => v, Err(e) => return Err(e) };
-let v98 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v99 = match s.apply(v97, v98) { Ok(v) => v, Err(e) => return Err(e) };
-let v100 = match s.apply(v95, v99) { Ok(v) => v, Err(e) => return Err(e) };
-let v101 = match s.apply(v93, v100) { Ok(v) => v, Err(e) => return Err(e) };
-let v102 = match s.constant(Constructor::eo__2d) { Ok(v) => v, Err(e) => return Err(e) };
-let v103 = match s.apply(v102, a2) { Ok(v) => v, Err(e) => return Err(e) };
-more_6_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s, v103, a3, v101, v91)
-}
-pub(super) fn more_4_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s: &mut Store, v40: Term, a0: Term, a1: Term, a2: Term, a3: Term, a4: Term) -> CheckResult<Option<Term>> {
-let v81 = match s.literal(Lit::Boolean(true)) { Ok(v) => v, Err(e) => return Err(e) };
-if v40 != v81 { return Ok(None); }
-let v82 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v83 = match s.constant(Constructor::eo_str_2esubstr) { Ok(v) => v, Err(e) => return Err(e) };
-let v84 = match s.constant(Constructor::eo_str_2esubstr) { Ok(v) => v, Err(e) => return Err(e) };
-let v85 = match s.apply(v84, a0) { Ok(v) => v, Err(e) => return Err(e) };
-let v86 = match s.apply(v85, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v87 = match s.apply(v86, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v88 = match s.apply(v83, v87) { Ok(v) => v, Err(e) => return Err(e) };
-let v89 = match s.apply(v88, a3) { Ok(v) => v, Err(e) => return Err(e) };
-let v90 = match s.apply(v89, a4) { Ok(v) => v, Err(e) => return Err(e) };
-let v91 = match s.apply(v82, v90) { Ok(v) => v, Err(e) => return Err(e) };
-more_5_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s, a0, a1, a3, a2, v91)
-}
-pub(super) fn more_3_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s: &mut Store, v61: Term, v66: Term, v47: Term, a0: Term, a1: Term, a2: Term, v40: Term, a3: Term, a4: Term) -> CheckResult<Option<Term>> {
-if v61 != v66 { return Ok(None); }
-let v67 = match s.unapply(v47) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v68, v69)) = v67 else { return Ok(None); }
-;
-let v70 = match s.constant(Constructor::eo_str_2elen) { Ok(v) => v, Err(e) => return Err(e) };
-if v68 != v70 { return Ok(None); }
-let v71 = match s.unapply(v69) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v72, v73)) = v71 else { return Ok(None); }
-;
-let v74 = match s.unapply(v72) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v75, v76)) = v74 else { return Ok(None); }
-;
-let v77 = match s.unapply(v75) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v78, v79)) = v77 else { return Ok(None); }
-;
-let v80 = match s.constant(Constructor::eo_str_2esubstr) { Ok(v) => v, Err(e) => return Err(e) };
-if v78 != v80 { return Ok(None); }
-if v79 != a0 { return Ok(None); }
-if v76 != a1 { return Ok(None); }
-if v73 != a2 { return Ok(None); }
-more_4_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s, v40, a0, a1, a2, a3, a4)
-}
-pub(super) fn more_2_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s: &mut Store, v49: Term, v51: Term, v50: Term, a3: Term, a4: Term, v47: Term, a0: Term, a1: Term, a2: Term, v40: Term) -> CheckResult<Option<Term>> {
-if v49 != v51 { return Ok(None); }
-let v52 = match s.unapply(v50) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v53, v54)) = v52 else { return Ok(None); }
-;
-let v55 = match s.unapply(v53) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v56, v57)) = v55 else { return Ok(None); }
-;
-let v58 = match s.constant(Constructor::eo__2b) { Ok(v) => v, Err(e) => return Err(e) };
-if v56 != v58 { return Ok(None); }
-if v57 != a3 { return Ok(None); }
-let v59 = match s.unapply(v54) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v60, v61)) = v59 else { return Ok(None); }
-;
-let v62 = match s.unapply(v60) { Ok(v) => v, Err(e) => return Err(e) };
-let Some((v63, v64)) = v62 else { return Ok(None); }
-;
-let v65 = match s.constant(Constructor::eo__2b) { Ok(v) => v, Err(e) => return Err(e) };
-if v63 != v65 { return Ok(None); }
-if v64 != a4 { return Ok(None); }
-let v66 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-more_3_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s, v61, v66, v47, a0, a1, a2, v40, a3, a4)
 }

@@ -252,7 +252,7 @@ theorem Store.constant_holds (s : Store) (c : schema.Constructor) (hinv : s.Inv)
       ⟨⟨⟨hi.table.hslots, hi.table.hbound, hi.table.hlen, hi.table.hmax, hi.table.hcache,
           hi.table.placed, hi.table.hhash, hi.table.nodup⟩,
         ⟨hi.terms.nonempty, hi.terms.stuck0, hi.terms.wf⟩,
-        ⟨hi.cache.wf, hi.cache.entries, hi.cache.types, hi.cache.count⟩, hi.jumps⟩,
+        ⟨hi.cache.wf, hi.cache.entries, hi.cache.types, hi.cache.count⟩, hi.jumps, hi.ends⟩,
        ⟨hg.nodes, hg.limits, hg.depth, hg.budget⟩⟩
   unfold Store.constant
   obtain ⟨n, hn, _⟩ := schema.Constructor.code_spec c

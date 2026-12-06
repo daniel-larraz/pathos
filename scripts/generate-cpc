@@ -106,12 +106,18 @@ source "$root/difftest.env"
 # rust-meta writes, then with #313 (reference checking of let; the
 # signature is read the same) and #314 (4387d4c6): a program's cases are
 # tried in groups of eight rather than four, so that the largest mutual
-# blocks have fewer group functions.
-default_rev=4387d4c6a757cb43ca465959bccd4c4b4a04d84a
+# blocks have fewer group functions; then #316 (d45c397a): the runtime's
+# eo::list_diff and eo::list_inter keep of the second list only the
+# elements that pair off with one of the first, instead of copying and
+# counting all of it, and the runtime keeps, for each list it has walked to
+# its nil, where it ends, so that eo::cons and eo::list_concat on a list
+# built onto an earlier one do not walk the earlier one again (the runtime
+# only, so the Lean is still logos's).
+default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=4387d4c6a757cb43ca465959bccd4c4b4a04d84a
+mini_default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
 mini_logos_rev=c88e4c2d16e9e5da9c5a234552a259092a669219
 
 me=generate-cpc

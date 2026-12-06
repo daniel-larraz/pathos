@@ -7393,21 +7393,64 @@ impl Store {
         self.list_build(f, &elems, nil)
     }
     /// Where the applications of `f` in a list of `f` end: the walk of
-    /// `list_elements` without keeping the elements.
-    fn list_end(&self, f: Term, left: bool, list: Term) -> CheckResult<Term> {
+    /// `list_elements` without keeping the elements. A list of an operator
+    /// that nests to the right is walked only as far as a handle whose end
+    /// an earlier walk kept (`list_ends`): there its end and the number of
+    /// elements from it to the end are known, and they are what the walk
+    /// would find. That count is added up as the walk would, so the walk
+    /// fails on the limit exactly when the full walk would. The end of the
+    /// list from `list` is kept in turn, so a list built onto one walked
+    /// before (by `eo::cons` or `eo::list_concat`) is walked only as far as
+    /// the part that is new.
+    fn list_end(&mut self, f: Term, left: bool, list: Term) -> CheckResult<Term> {
+        let start = list;
         let mut list = list;
         let mut count: usize = 0;
         let mut more = true;
         while more {
             match self.list_step(f, left, list, count)? {
-                Some((_, rest)) => {
-                    list = rest;
-                    count += 1;
-                }
+                Some((_, rest)) => match self.list_end_entry(left, list) {
+                    Some((d, end)) => {
+                        // `list` is an application of `f` (the step above),
+                        // so its entry is about the list of `f` from it:
+                        // `d` elements, of which the step took the first.
+                        let total = count as u64 + u64::from(d);
+                        if total > self.limits.calls {
+                            return Err(CheckError::Limit);
+                        }
+                        list = end;
+                        count = total as usize;
+                        more = false;
+                    }
+                    None => {
+                        list = rest;
+                        count += 1;
+                    }
+                },
                 None => more = false,
             }
         }
+        if !left && count > 0 && count <= u32::MAX as usize {
+            self.set_list_end(start, (count as u32, list));
+        }
         Ok(list)
+    }
+    /// The entry of `t` in `list_ends`, if computed and `left` is false.
+    fn list_end_entry(&self, left: bool, t: Term) -> Option<(u32, Term)> {
+        let i = t.0 as usize;
+        if !left && i < self.list_ends.len() {
+            let entry = self.list_ends[i];
+            if entry.0 > 0 { Some(entry) } else { None }
+        } else {
+            None
+        }
+    }
+    fn set_list_end(&mut self, t: Term, entry: (u32, Term)) {
+        let i = t.0 as usize;
+        if self.list_ends.len() <= i {
+            self.list_ends.resize(i + 1, (0, Term(0)));
+        }
+        self.list_ends[i] = entry;
     }
     /// The nil that `list` ends in, if it is a list of `f`: where its
     /// applications of `f` end, if that is a nil of `f`.
@@ -7498,9 +7541,84 @@ impl Store {
         };
         self.boolean(xs.len() == ys.len())
     }
-    /// `list_inter` and `list_diff`.
+    /// The elements of a list of `f` that pair off with a term of the
+    /// multiset `counts`, each of its terms pairing once, in the order of
+    /// the list, and where its applications of `f` end: the walk of
+    /// `list_elements`, keeping only those elements.
+    fn list_matches(
+        &self,
+        f: Term,
+        left: bool,
+        list: Term,
+        counts: TermCounts,
+    ) -> CheckResult<(Vec<Term>, Term)> {
+        let mut counts = counts;
+        let mut out = Vec::new();
+        let mut list = list;
+        let mut count: usize = 0;
+        let mut more = true;
+        while more {
+            match self.list_step(f, left, list, count)? {
+                Some((element, rest)) => {
+                    if take_one(&mut counts, element) {
+                        out.push(element);
+                    }
+                    list = rest;
+                    count += 1;
+                }
+                None => more = false,
+            }
+        }
+        Ok((out, list))
+    }
+    /// `list_parts` of `list` for the elements that pair off with one of
+    /// `xs` (`list_matches`): the elements that `multiset_select` with
+    /// `xs` would find, in the same order, and the nil, where the list
+    /// ends in a nil of `f`.
+    fn list_parts_matching(
+        &mut self,
+        f: Term,
+        list: Term,
+        xs: &[Term],
+    ) -> CheckResult<Option<(Vec<Term>, Term)>> {
+        let left = self.is_left_assoc(f)?;
+        let (out, list) = self.list_matches(f, left, list, multiset(xs))?;
+        let is_nil = generated::eo__24eo_5fis_5flist_5fnil(self, f, list)?;
+        match self.boolean_value(is_nil, false)? {
+            Some(true) => {}
+            _ => return Ok(None),
+        }
+        Ok(Some((out, list)))
+    }
+    /// `list_pair` for `list_diff` and `list_inter`: the elements of `x`,
+    /// and of those of `y` only the ones that pair off with an element of
+    /// `x`, which are all that the selection looks at. `y` is usually the
+    /// longer list (the clause built up so far, in
+    /// `$chain_m_resolve_rec_step`), so it is walked, its elements looked
+    /// up among those of `x`, and neither kept nor counted.
+    #[allow(clippy::type_complexity)]
+    fn list_pair_matching(
+        &mut self,
+        f: Term,
+        x: Term,
+        y: Term,
+    ) -> CheckResult<Option<(Vec<Term>, Vec<Term>, Term)>> {
+        let Some((xs, nil)) = self.list_parts(f, x)? else {
+            return Ok(None);
+        };
+        let Some((ys, other_nil)) = self.list_parts_matching(f, y, &xs)? else {
+            return Ok(None);
+        };
+        if other_nil != nil {
+            return Ok(None);
+        }
+        Ok(Some((xs, ys, nil)))
+    }
+    /// `list_inter` and `list_diff`. Which elements of `x` pair off with
+    /// one of `y` depends only on the elements of `y` that pair off with
+    /// one of `x`, so those are all that `list_pair_matching` keeps of `y`.
     fn list_selection(&mut self, op: EvalOp, f: Term, x: Term, y: Term) -> CheckResult<Term> {
-        let Some((xs, ys, nil)) = self.list_pair(f, x, y)? else {
+        let Some((xs, ys, nil)) = self.list_pair_matching(f, x, y)? else {
             return Ok(self.stuck());
         };
         let paired = match op {
@@ -9879,119 +9997,4 @@ let v1 = match s.constant(Constructor::eo__3e) { Ok(v) => v, Err(e) => return Er
 let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
 let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
 Ok(Some(v3))
-}
-pub(super) fn case_2_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3e_3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v3))
-}
-pub(super) fn case_3_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3e) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v3))
-}
-pub(super) fn case_4_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3e_3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v3))
-}
-pub(super) fn body_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
-let stuck0 = match s.is_stuck(a0) { Ok(v) => v, Err(e) => return Err(e) };
-if stuck0 { return Ok(s.stuck()); }
-let stuck1 = match s.is_stuck(a1) { Ok(v) => v, Err(e) => return Err(e) };
-if stuck1 { return Ok(s.stuck()); }
-let stuck2 = match s.is_stuck(a2) { Ok(v) => v, Err(e) => return Err(e) };
-if stuck2 { return Ok(s.stuck()); }
-if let Some(found) = match case_0_eo__24arith_5frel_5finv(s, a0, a1, a2) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
-if let Some(found) = match case_1_eo__24arith_5frel_5finv(s, a0, a1, a2) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
-if let Some(found) = match case_2_eo__24arith_5frel_5finv(s, a0, a1, a2) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
-if let Some(found) = match case_3_eo__24arith_5frel_5finv(s, a0, a1, a2) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
-if let Some(found) = match case_4_eo__24arith_5frel_5finv(s, a0, a1, a2) { Ok(v) => v, Err(e) => return Err(e) } { return Ok(found); }
-Ok(s.stuck())
-}
-// EO program "$arith_rel_inv"
-pub fn eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Term> {
-match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
-let result = body_eo__24arith_5frel_5finv(s, a0, a1, a2);
-s.leave();
-result
-}
-pub(super) fn case_0_eo__24arith_5frel_5fsum(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-if a1 != v1 { return Ok(None); }
-let v2 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v4 = match s.apply(v3, a3) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v4))
-}
-pub(super) fn case_1_eo__24arith_5frel_5fsum(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a1 != v1 { return Ok(None); }
-let v2 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v4 = match s.apply(v3, a3) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v4))
-}
-pub(super) fn case_2_eo__24arith_5frel_5fsum(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a1 != v1 { return Ok(None); }
-let v2 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v4 = match s.apply(v3, a3) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v4))
-}
-pub(super) fn case_3_eo__24arith_5frel_5fsum(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-if a1 != v1 { return Ok(None); }
-let v2 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v4 = match s.apply(v3, a3) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v4))
-}
-pub(super) fn case_4_eo__24arith_5frel_5fsum(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a1 != v1 { return Ok(None); }
-let v2 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v4 = match s.apply(v3, a3) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v4))
-}
-pub(super) fn case_5_eo__24arith_5frel_5fsum(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a1 != v1 { return Ok(None); }
-let v2 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v4 = match s.apply(v3, a3) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v4))
-}
-pub(super) fn case_6_eo__24arith_5frel_5fsum(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-if a1 != v1 { return Ok(None); }
-let v2 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v4 = match s.apply(v3, a3) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v4))
 }

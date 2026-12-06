@@ -820,13 +820,13 @@ theorem Store.charge_spec (s : Store) (count : Std.U64) :
 
 theorem Store.Inv.with_jumps {s : Store} (h : s.Inv) (v : alloc.vec.Vec (Std.U32 × Term))
     (hv : JumpsOK s.nodes.val v.val) : ({ s with state_jumps := v } : Store).Inv := by
-  obtain ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, _⟩ := h
-  exact ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, hv⟩
+  obtain ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, _, e⟩ := h
+  exact ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, hv, e⟩
 
 theorem Store.Inv.with_calls {s : Store} (h : s.Inv) (c : Std.U64) :
     ({ s with calls := c } : Store).Inv := by
-  obtain ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, d⟩ := h
-  exact ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, d⟩
+  obtain ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, d, e⟩ := h
+  exact ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3, c4⟩, d, e⟩
 
 theorem Store.state_depth_spec (s : Store) (hinv : s.Inv) (h64 : Platform64) (t : Term) :
     Store.state_depth s stateCons t ⦃ r s' =>
@@ -1095,8 +1095,8 @@ theorem state_proven_nth_spec (n : Nat) (hp : ∀ m < n, StateObjProvenSpec m) :
         | core.result.Result.Err _ => True ⦄div := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1 _
   unfold generated.part0.eo__24eo_5fstate_5fproven_5fnth
-  step with Store.enter_spec as ⟨r, s1, hn, hh, hs, hc, hj, hl, hb, hd⟩
-  have hinv1 : s1.Inv := hinv.congr hn hh hs hc hj
+  step with Store.enter_spec as ⟨r, s1, hn, hh, hs, hc, hj, he, hl, hb, hd⟩
+  have hinv1 : s1.Inv := hinv.congr hn hh hs hc hj he
   cases r with
   | Err e =>
     simp only [WP.dspec_ok, WP.uncurry'_pair] at hd ⊢
@@ -1121,9 +1121,9 @@ theorem state_proven_nth_spec (n : Nat) (hp : ∀ m < n, StateObjProvenSpec m) :
           | core.result.Result.Err _ => True ⦄div := by
       intro s3 res hinv3 hg3 hres
       have hdepth : 0 < s3.depth.val := by rw [hg3.depth, hd]; omega
-      step with Store.leave_spec as ⟨s4, hn4, hh4, hs4, hc4, hj4, hl4, hd4, hk4⟩
+      step with Store.leave_spec as ⟨s4, hn4, hh4, hs4, hc4, hj4, he4, hl4, hd4, hk4⟩
       simp only [WP.dspec_ok, WP.uncurry'_pair]
-      refine ⟨hinv3.congr hn4 hh4 hs4 hc4 hj4, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
+      refine ⟨hinv3.congr hn4 hh4 hs4 hc4 hj4 he4, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
       · rw [hn4, ← hn]; exact hg3.nodes
       · rw [hl4, hg3.limits, hl]
       · have : s4.depth.val = s.depth.val := by rw [hd4, hg3.depth, hd]; omega

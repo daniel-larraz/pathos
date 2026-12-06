@@ -54,7 +54,7 @@ theorem TypesExtend.refl (a : cache.Caches) : TypesExtend a a :=
 /-- The store `s'` has the terms of `s` under the same handles. -/
 def Store.Extends (s s' : Store) : Prop :=
   s.nodes.val <+: s'.nodes.val ∧ s'.limits = s.limits ∧ s'.calls = s.calls ∧
-  s'.depth = s.depth ∧ s'.state_jumps = s.state_jumps ∧
+  s'.depth = s.depth ∧ s'.state_jumps = s.state_jumps ∧ s'.list_ends = s.list_ends ∧
   s'.caches.programs = s.caches.programs ∧ TypesExtend s.caches s'.caches
 
 theorem Placed.append {hashes slots : List Std.U32} {n : Nat} (h : Std.U32)
@@ -80,7 +80,7 @@ theorem cache.Caches.push_term_spec (c : cache.Caches) (h : c.types.length < Usi
   simp [alloc.vec.Vec.length, v_post]
 
 theorem Store.Extends.refl (s : Store) : s.Extends s :=
-  ⟨List.prefix_refl _, rfl, rfl, rfl, rfl, rfl, TypesExtend.refl _⟩
+  ⟨List.prefix_refl _, rfl, rfl, rfl, rfl, rfl, rfl, TypesExtend.refl _⟩
 
 /-- `intern` keeps the invariant, keeps every term under its handle, and
 answers a handle whose data is the data it was given; the store is as it
@@ -131,23 +131,23 @@ theorem Store.intern_spec (s : Store) (data : TermData) (hinv : StoreInv s)
         have hself : (if i4 < v.len then
               ({ nodes := v, hashes := v1, slots := s.slots, caches := s.caches, limits := s.limits,
                  calls := s.calls, depth := s.depth, state_jumps := s.state_jumps,
-                 constants := s.constants } : Store).grow
+                 list_ends := s.list_ends, constants := s.constants } : Store).grow
             else
               ({ nodes := v, hashes := v1, slots := s.slots, caches := s.caches, limits := s.limits,
                  calls := s.calls, depth := s.depth, state_jumps := s.state_jumps,
-                 constants := s.constants } : Store).place
+                 list_ends := s.list_ends, constants := s.constants } : Store).place
                 n hash) ⦃ self1 =>
               Placed self1.hashes.val self1.slots.val (s.nodes.length + 1) ∧
               0 < self1.slots.length ∧ self1.slots.length ≤ 4 * (s.nodes.length + 1) + 16 ∧
               self1.nodes = v ∧ self1.hashes = v1 ∧ self1.caches = s.caches ∧
               self1.limits = s.limits ∧ self1.calls = s.calls ∧ self1.depth = s.depth ∧
-              self1.state_jumps = s.state_jumps ⦄div := by
+              self1.state_jumps = s.state_jumps ∧ self1.list_ends = s.list_ends ⦄div := by
           split
           · rename_i hgrow
             have hb := hinv.hbound
             have hs := hinv.hslots
-            step with Store.grow_spec as ⟨s1, hp, hl, h1, h2, h3, h4, h5, h6, h7⟩
-            refine ⟨?_, ?_, ?_, h1, h2, h3, h4, h5, h6, h7⟩
+            step with Store.grow_spec as ⟨s1, hp, hl, h1, h2, h3, h4, h5, h6, h7, h8⟩
+            refine ⟨?_, ?_, ?_, h1, h2, h3, h4, h5, h6, h7, h8⟩
             · rw [h2] at hp ⊢; rw [← hv1len]; exact hp
             · rw [hl]; omega
             · rw [hl]
@@ -156,8 +156,8 @@ theorem Store.intern_spec (s : Store) (data : TermData) (hinv : StoreInv s)
           · rename_i hnogrow
             have hb := hinv.hbound
             have hs := hinv.hslots
-            step with Store.place_spec as ⟨s1, z, x, hx, hz, hfree, hpath, hslots, h1, h2, h3, h4, h5, h6, h7, h8⟩
-            refine ⟨?_, ?_, ?_, h1, h2, h3, h4, h5, h6, h7⟩
+            step with Store.place_spec as ⟨s1, z, x, hx, hz, hfree, hpath, hslots, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+            refine ⟨?_, ?_, ?_, h1, h2, h3, h4, h5, h6, h7, h8⟩
             · rw [h2, hslots]
               refine hplaced.set (by rw [hx, hnv]) hz hfree ?_
               have : (v1.val[s.nodes.length]! : Std.U32) = hash := by
@@ -165,7 +165,7 @@ theorem Store.intern_spec (s : Store) (data : TermData) (hinv : StoreInv s)
               rw [this]; exact hpath
             · simp [alloc.vec.Vec.length, hslots]; exact hs
             · simp [alloc.vec.Vec.length, hslots]; simp [alloc.vec.Vec.length] at hb; omega
-        step with hself as ⟨self1, hp, hpos, hbnd, e1, e2, e3, e4, e5, e6, e7⟩
+        step with hself as ⟨self1, hp, hpos, hbnd, e1, e2, e3, e4, e5, e6, e7, e8⟩
         have hc := hinv.hcache
         step as ⟨c, hc', hcv, hcp, hcs⟩
         simp only [WP.dspec_ok, WP.uncurry'_pair]
@@ -213,7 +213,7 @@ theorem Store.intern_spec (s : Store) (data : TermData) (hinv : StoreInv s)
               have hj' : j < s.nodes.length := by omega
               rw [hnodes i hi', hnodes j hj'] at hij
               exact hinv.nodup i j hi' hj' hij
-        · refine ⟨?_, e4, e5, e6, e7, by rw [hcp, e3], ⟨⟨1, by rw [hcv, e3]; rfl⟩, by rw [hcs, e3]⟩⟩
+        · refine ⟨?_, e4, e5, e6, e7, e8, by rw [hcp, e3], ⟨⟨1, by rw [hcv, e3]; rfl⟩, by rw [hcs, e3]⟩⟩
           simp only [e1]; rw [hv]; exact List.prefix_append _ _
         · simp only [e1]; rw [hvlen, hnv]; omega
         · simp only [e1]; rw [hnv]; exact hlast
