@@ -41,6 +41,17 @@
 # (scripts/proofs-plan, from the measured times in proofs-cpc/
 # part-seconds.tsv), against 2 h 42 min in one job (run 47253696474).
 #
+# Every job that builds pathos's proofs then checks how many heartbeats
+# their Lean commands used (scripts/proofs-heartbeats): the lakefiles turn
+# Lean's profiler on for pathos's own modules, so Lake's output has a line
+# for each command of 10^9 heartbeats or more, built or replayed, and a
+# command over 2*10^9 fails the check unless proofs/heartbeats-allowed.txt
+# allows it. Heartbeats count allocations, so they do not depend on the
+# runner's speed. The jobs that end a build (`mini`, `base` without
+# batches, `final`, whose build replays every module of the base and the
+# batches) enforce it; `base` with batches and the batches report only.
+# Each writes the heaviest commands to its summary.
+#
 # pathos's own built proofs (proofs/ and proofs-cpc/'s build directories)
 # are cached too, by main's runs: a run restores the most recent and Lake
 # rebuilds only the modules whose sources, or what they import, changed (its
@@ -179,12 +190,19 @@ jobs:
         timeout-minutes: 90
         run: mkdir -p target && scripts/proofs-build 2>&1 | tee target/proofs-build-mini.log
 
+      # The commands over 2*10^9 heartbeats (above, and scripts/proofs-heartbeats).
+      - name: Heartbeats
+        id: heartbeats
+        if: always() && steps.mini.outcome != 'skipped'
+        run: scripts/proofs-heartbeats --summary "$GITHUB_STEP_SUMMARY" --title "CpcMini" target/proofs-build-mini.log
+
       # By the rules of the full CPC's entry (`base`, below).
       - name: Was anything built?
         id: built
         if: >-
           always() && steps.mini.outcome != 'skipped'
-          && (github.ref == 'refs/heads/main' || steps.mini.outcome != 'success')
+          && (github.ref == 'refs/heads/main' || steps.mini.outcome != 'success'
+              || steps.heartbeats.outcome == 'failure')
         run: |
           if grep -qs ' Built ' target/proofs-build-mini.log; then
             echo "built=true" >> "$GITHUB_OUTPUT"
@@ -319,6 +337,24 @@ jobs:
         timeout-minutes: 180
         run: scripts/proofs-build --cpc 2>&1 | tee target/proofs-build-cpc.log
 
+      # The commands over 2*10^9 heartbeats (scripts/proofs-heartbeats), of
+      # the base and, without batches, of the rest. With batches, reported
+      # only: `final` checks the whole, as its build replays every module.
+      - name: Heartbeats
+        id: heartbeats
+        if: always() && steps.base.outcome != 'skipped'
+        env:
+          FAN_OUT: ${{ steps.left.outputs.fan_out }}
+        run: |
+          logs=()
+          for f in target/proofs-build-base.log target/proofs-build-cpc.log; do
+            if [ -f "$f" ]; then logs+=("$f"); fi
+          done
+          only=()
+          if [ "$FAN_OUT" = true ]; then only=(--report-only); fi
+          scripts/proofs-heartbeats --cpc "${only[@]}" --summary "$GITHUB_STEP_SUMMARY" \
+            --title "the full CPC (base)" "${logs[@]}"
+
       # Many: its build, without the files of the parts out of date (a
       # warm run's restored build has the parts that are not), for the
       # batches and `final`.
@@ -352,9 +388,10 @@ jobs:
       # run was cancelled or stopped: the next run resumes from it; unless
       # the batches carry on from it (`final` saves then). By main's runs
       # always (others restore main's); by a branch's only when its build
-      # did not finish, so that a rerun of a build longer than a job
-      # resumes instead of starting again (a finished one would only take
-      # the cache's room). The previous entry of the ref is removed first,
+      # did not finish, or failed the heartbeats' check, so that a rerun of
+      # a build longer than a job (or the rerun once the commands are
+      # cheaper, or allowed) resumes instead of starting again (a finished
+      # one would only take the cache's room). The previous entry of the ref is removed first,
       # so that the cache never holds both (should the save fail, the next
       # run builds from scratch, as before this cache).
       - name: Was anything built?
@@ -364,7 +401,7 @@ jobs:
           && (steps.left.outputs.fan_out != 'true' || steps.upload.outcome != 'success'
               || steps.upload-plan.outcome != 'success')
           && (github.ref == 'refs/heads/main' || steps.base.outcome != 'success'
-              || steps.rest.outcome != 'success')
+              || steps.rest.outcome != 'success' || steps.heartbeats.outcome == 'failure')
         run: |
           if grep -qs ' Built ' target/proofs-build-base.log target/proofs-build-cpc.log; then
             echo "built=true" >> "$GITHUB_OUTPUT"
@@ -477,6 +514,14 @@ jobs:
           mapfile -t parts < target/batch.txt
           echo "${#parts[@]} parts: ${parts[*]}"
           scripts/proofs-build --cpc --no-audit --parts "${parts[@]}" 2>&1 | tee target/proofs-build-batch.log
+
+      # Reported only: `final` checks the whole (scripts/proofs-heartbeats).
+      - name: Heartbeats
+        if: always()
+        run: |
+          [ -f target/proofs-build-batch.log ] || exit 0
+          scripts/proofs-heartbeats --cpc --report-only --summary "$GITHUB_STEP_SUMMARY" \
+            --title "the full CPC (batch ${{ matrix.batch }})" target/proofs-build-batch.log
 
       # Every job writes the CPC instance of the library itself
       # (scripts/proofs-instance), and Lake takes the base's build as its
@@ -594,13 +639,21 @@ jobs:
         timeout-minutes: 60
         run: scripts/proofs-build --cpc 2>&1 | tee target/proofs-build-cpc.log
 
+      # The commands over 2*10^9 heartbeats (scripts/proofs-heartbeats), of
+      # every module: the build above replays the base's and the batches'.
+      - name: Heartbeats
+        id: heartbeats
+        if: always() && steps.cpc.outcome != 'skipped'
+        run: scripts/proofs-heartbeats --cpc --summary "$GITHUB_STEP_SUMMARY" --title "the full CPC" target/proofs-build-cpc.log
+
       # Not when the builds could not be gathered: an empty build would
       # supersede the ref's last one. Otherwise by the rules of `base`.
       - name: Save?
         id: built
         if: >-
           always() && steps.unpack.outcome == 'success'
-          && (github.ref == 'refs/heads/main' || steps.cpc.outcome != 'success')
+          && (github.ref == 'refs/heads/main' || steps.cpc.outcome != 'success'
+              || steps.heartbeats.outcome == 'failure')
         run: echo "built=true" >> "$GITHUB_OUTPUT"
 
       - name: Remove the previous build of pathos's proofs

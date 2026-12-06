@@ -87,13 +87,15 @@ jobs:
       # each translation (MiniChecker, CpcChecker) was made from its crate
       # as it is (the stamp --translate writes). And the plan of the
       # Proofs workflow's parallel build, from scratch (scripts/proofs-plan:
-      # the generated proofs' imports). No Lean is needed.
+      # the generated proofs' imports), and that the heartbeats' allowlist
+      # reads (scripts/proofs-heartbeats). No Lean is needed.
       - name: The proofs' pins, the overflow checks and the translations
         run: |
           scripts/proofs-build --no-build
           scripts/proofs-build --cpc --no-build
           scripts/proofs-plan base
           scripts/proofs-plan parts | scripts/proofs-plan stale --out target/proofs-plan
+          scripts/proofs-heartbeats
 
       - name: Clippy
         run: cargo clippy --locked --all-targets -- -D warnings

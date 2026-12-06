@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Checks how many heartbeats the Lean commands of a build of the proofs used.
+
+  scripts/proofs-heartbeats [--cpc] [--report-only] [--limit N] [--top N]
+                            [--summary FILE] [--title TEXT] LOG...
+
+LOG is the output of a build of proofs/ (or with --cpc, proofs-cpc/): of
+scripts/proofs-build, say `scripts/proofs-build 2>&1 | tee build.log`, or a
+Proofs job's log as `gh run view --log` prints it. Both lakefiles turn Lean's
+profiler on, in heartbeats, for the project's own modules
+(`trace.profiler`, `trace.profiler.useHeartbeats`,
+`trace.profiler.threshold` in the package's `moreLeanArgs`; not for Mathlib,
+Aeneas or logos), so a build prints a line for each command (a theorem, a
+definition, an attribute, ...) that used 10^9 heartbeats or more:
+
+  info: CpcProofs/Part5.lean:120:0: [Elab.command] [1300000000.000000] ✅️ theorem foo ...
+
+A heartbeat is a small memory allocation, the count `maxHeartbeats` limits
+(in thousands there: `-DmaxHeartbeats=2000000` is 2*10^9). Unlike time, it
+is the same on a fast runner or a slow one, however busy. A proof elaborated
+in parallel with the rest of its file is reported apart from its command
+(`[Elab.async] ... elaborating proof of foo`, at the command's position); a
+lemma made on demand, such as an equation lemma for `unfold` or a match
+splitter, apart too, at the place that needed it, often a tactic inside a
+proof. Lake prints a module's lines again when it replays the module (one
+built earlier, restored from the cache or unpacked from another job), so a
+build checks every module it covers, not only those it built; and as the
+arguments are `moreLeanArgs`, which Lake records in each module's trace, a
+module built without them (or with another threshold) is built again.
+
+Each position is counted once, at the largest count reported there. A
+command over the limit (default 2*10^9, twice the profiler's threshold: one
+between the two is in the report, getting close, without failing) fails the
+check unless proofs/heartbeats-allowed.txt allows it: each entry there is
+
+  PATH DECLARATION HEARTBEATS REASON...
+
+PATH a glob of the source file, from the repository's root
+(`proofs-cpc/CpcProofs/Part*.lean`); DECLARATION a glob of the name of the
+declaration the position is in (read from the source: the one that starts
+there, after any `set_option ... in` and attributes, or else the nearest
+above); HEARTBEATS the most it may use (`4e9`). The first entry that
+matches the path and the declaration decides: under its HEARTBEATS the
+command passes, over them it fails. So a generated module can have an
+allowance by its path alone (`*`), which survives the renaming and
+renumbering of what is generated, and still fails when it grows past it.
+
+Prints the commands over the limit (allowed or not); with --summary, writes
+the --top heaviest commands of the logs (default 20), as a Markdown table,
+to FILE (CI passes $GITHUB_STEP_SUMMARY). In GitHub Actions each failing
+command is also an annotation. With no LOG it only reads the allowlist.
+
+Exit status: 0; 1 if a command used more than the limit and is not allowed
+(with --report-only, 0 all the same: for CI's jobs that build only part of
+the proofs, whose last job checks the whole); 2 for a usage error or an
+allowlist it cannot read. Needs Python 3.11.
+"""
+
+import argparse
+import fnmatch
+import os
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ALLOWED = ROOT / "proofs" / "heartbeats-allowed.txt"
+
+# A top-level profiler line, as Lake prints it (after the job, step and time
+# that `gh run view --log` puts before each line, if any). The lines indented
+# under it are part of its count.
+PROFILE = re.compile(r"(?:^|\dZ )(?:info|warning|error): (\S+?\.lean):(\d+):(\d+): "
+                     r"\[([\w.]+)\] \[([0-9.]+)\] (.*)$")
+
+# The start of a declaration, after its modifiers.
+DECL = re.compile(r"(?:@\[.*?\]\s*)?(?:(?:private|protected|public|noncomputable|partial|"
+                  r"unsafe|nonrec|meta)\s+)*(theorem|lemma|def|abbrev|instance|structure|"
+                  r"inductive|class|opaque|axiom|example)\b\s*([^\s:({\[]*)")
+
+
+def fail(msg):
+    print(f"scripts/proofs-heartbeats: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+def read_allowed():
+    """The entries of the allowlist: (path glob, declaration glob, heartbeats,
+    reason, line number)."""
+    entries = []
+    try:
+        text = ALLOWED.read_text()
+    except OSError as e:
+        fail(f"cannot read {ALLOWED.relative_to(ROOT)}: {e}")
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        fields = line.split(None, 3)
+        try:
+            limit = float(fields[2].replace(",", "").replace("_", ""))
+        except (IndexError, ValueError):
+            limit = None
+        if len(fields) < 4 or limit is None:
+            fail(f"{ALLOWED.relative_to(ROOT)}:{n}: not PATH DECLARATION HEARTBEATS REASON: {line}")
+        entries.append((fields[0], fields[1], limit, fields[3].strip(), n))
+    return entries
+
+
+def libraries(project):
+    """The project's own libraries (their root module names), from its lakefile."""
+    with open(project / "lakefile.toml", "rb") as f:
+        return {lib["name"] for lib in tomllib.load(f).get("lean_lib", [])}
+
+
+class Sources:
+    """The project's sources, read once each, to name the declaration at a
+    position."""
+
+    def __init__(self, project):
+        self.project = project
+        self.files = {}
+
+    def lines(self, path):
+        if path not in self.files:
+            try:
+                self.files[path] = (self.project / path).read_text(errors="replace").splitlines()
+            except OSError:
+                self.files[path] = None
+        return self.files[path]
+
+    def declaration(self, path, line, column, what):
+        """The name of the declaration at LINE (1-based) and COLUMN of PATH:
+        the one that starts there (after `set_option ... in`, attributes and
+        a doc comment), or else the nearest one above that starts a line.
+        From the profiler's text if the source cannot be read."""
+        lines = self.lines(path)
+        if lines and 0 < line <= len(lines):
+            if column == 0:
+                in_doc = False
+                for s in lines[line - 1:line + 40]:
+                    m = None if in_doc else DECL.match(s)
+                    if m:
+                        return m.group(2) or m.group(1)
+                    s = s.strip()
+                    if in_doc or s.startswith("/-"):
+                        in_doc = "-/" not in s[2:] if not in_doc else "-/" not in s
+                    elif s and not s.startswith(("--", "set_option ", "@[")):
+                        break
+            for i in range(line - 1, -1, -1):
+                m = DECL.match(lines[i])
+                if m:
+                    return m.group(2) or m.group(1)
+        m = re.search(r"elaborating proof of (\S+)", what) or DECL.match(what)
+        if m:
+            return m.group(m.lastindex) or m.group(1)
+        return what.split()[0] if what.split() else "?"
+
+
+def parse(logs, project, prefix, libs):
+    """The commands the logs report in the project's own modules: {(path from
+    the repository, line, column): (heartbeats, kind, text)}, and how many
+    lines were of other packages."""
+    found, others = {}, 0
+    for log in logs:
+        with open(log, errors="replace") as f:
+            for raw in f:
+                m = PROFILE.search(raw.rstrip("\n"))
+                if not m:
+                    continue
+                path = m.group(1)
+                while path.startswith("./"):
+                    path = path[2:]
+                first = path.split("/", 1)[0].removesuffix(".lean")
+                if path.startswith("../") or first not in libs:
+                    others += 1
+                    continue
+                where = (f"{prefix}/{path}", int(m.group(2)), int(m.group(3)))
+                heartbeats = float(m.group(5))
+                # Lean starts the text with a status mark (✅️ or ❌️).
+                what = re.sub(r"^[^\x21-\x7e]+", "", m.group(6)).strip()
+                if where not in found or heartbeats > found[where][0]:
+                    found[where] = (heartbeats, m.group(4), what)
+    return found, others
+
+
+def markdown(text):
+    return text.replace("|", "\\|").replace("`", "'")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--cpc", action="store_true", help="the logs are of proofs-cpc/")
+    ap.add_argument("--report-only", action="store_true",
+                    help="report, but exit 0 whatever was found")
+    ap.add_argument("--limit", type=float, default=2e9,
+                    help="heartbeats (default 2,000,000,000)")
+    ap.add_argument("--top", type=int, default=20, help="rows of the summary (default 20)")
+    ap.add_argument("--summary", type=Path, help="append the Markdown report to this file")
+    ap.add_argument("--title", help="the summary's heading")
+    ap.add_argument("logs", nargs="*", type=Path)
+    a = ap.parse_args()
+
+    entries = read_allowed()
+    if not a.logs:
+        print(f"proofs-heartbeats: {len(entries)} entries in {ALLOWED.relative_to(ROOT)}")
+        return 0
+    for log in a.logs:
+        if not log.is_file():
+            fail(f"no such log: {log}")
+
+    prefix = "proofs-cpc" if a.cpc else "proofs"
+    project = ROOT / prefix
+    sources = Sources(project)
+    found, others = parse(a.logs, project, prefix, libraries(project))
+    limit = f"{a.limit:,.0f}"
+
+    rows = []
+    for (path, line, column), (heartbeats, kind, what) in found.items():
+        name = sources.declaration(path.split("/", 1)[1], line, column, what)
+        entry = next((e for e in entries if fnmatch.fnmatchcase(path, e[0])
+                      and fnmatch.fnmatchcase(name, e[1])), None)
+        if heartbeats <= a.limit:
+            verdict = "under the limit"
+        elif entry and heartbeats <= entry[2]:
+            verdict = f"allowed ({entry[3]})"
+        elif entry:
+            verdict = f"over its allowance of {entry[2]:,.0f}"
+        else:
+            verdict = "over the limit"
+        rows.append((heartbeats, path, line, kind, name, verdict, entry))
+    rows.sort(key=lambda r: (-r[0], r[1], r[2]))
+    over = [r for r in rows if r[0] > a.limit]
+    failed = [r for r in over if not r[5].startswith("allowed")]
+
+    print(f"proofs-heartbeats: {len(rows)} commands of the project of 10^9 heartbeats or more "
+          f"in {len(a.logs)} log(s) ({others} lines of other packages ignored); "
+          f"{len(over)} over {limit}, {len(failed)} of them not allowed")
+    for heartbeats, path, line, kind, name, verdict, _ in over:
+        print(f"  {heartbeats:>16,.0f}  {path}:{line}  [{kind}] {name}: {verdict}")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        level = "warning" if a.report_only else "error"
+        for heartbeats, path, line, kind, name, verdict, _ in failed:
+            print(f"::{level} file={path},line={line}::{name} ([{kind}]) used "
+                  f"{heartbeats:,.0f} heartbeats, {verdict} of {limit} "
+                  "(scripts/proofs-heartbeats, proofs/heartbeats-allowed.txt)")
+
+    if a.summary:
+        title = a.title or prefix
+        out = [f"### Lean commands by heartbeats: {title}", "",
+               f"{len(rows)} commands of 10^9 heartbeats or more (Lean's profiler); "
+               f"{len(over)} over the limit of {limit}, {len(failed)} of them not allowed "
+               "(`scripts/proofs-heartbeats`, `proofs/heartbeats-allowed.txt`).", ""]
+        if rows:
+            out += ["| heartbeats | where | kind | declaration | |", "|--:|---|---|---|---|"]
+            for heartbeats, path, line, kind, name, verdict, entry in rows[:a.top]:
+                note = verdict if not entry or not verdict.startswith("allowed") \
+                    else f"allowed (entry at line {entry[4]})"
+                out.append(f"| {heartbeats:,.0f} | `{path}:{line}` | {kind} | "
+                           f"`{markdown(name)}` | {markdown(note)} |")
+            if len(rows) > a.top:
+                out.append(f"\n({len(rows) - a.top} more in the job's log.)")
+        with open(a.summary, "a") as f:
+            f.write("\n".join(out) + "\n\n")
+
+    if failed and not a.report_only:
+        sys.stdout.flush()
+        print(f"proofs-heartbeats: {len(failed)} command(s) used more than {limit} heartbeats "
+              "and are not allowed (above). Make them cheaper, or, if that cannot be done "
+              "yet, add an entry with the reason to proofs/heartbeats-allowed.txt.",
+              file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

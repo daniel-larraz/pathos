@@ -5,6 +5,18 @@ defaultTargets = ["MiniChecker", "MiniCmdTranslation", "MiniCases", "MiniEmbed",
 # it Lean needs more than 8 GiB for CPC's largest group of functions that
 # call each other, and under 4 GiB without.)
 weakLeanArgs = ["-Dweak.linter.style.nameCheck=false"]
+# Lean's profiler, in heartbeats, for this package's own modules (not the
+# dependencies': package arguments are not theirs): each command of 10^9
+# heartbeats or more is a line of the build's output, which
+# scripts/proofs-heartbeats checks against proofs/heartbeats-allowed.txt.
+# moreLeanArgs, not weakLeanArgs: Lake records them in each module's trace, so
+# a module built without them, or with another threshold, is built again, and
+# a module replayed from the cache prints its lines too.
+moreLeanArgs = [
+  "-Dtrace.profiler=true",
+  "-Dtrace.profiler.useHeartbeats=true",
+  "-Dtrace.profiler.threshold=1000000000",
+]
 
 # The revisions are those of pins.env; scripts/proofs-build checks that.
 [[require]]

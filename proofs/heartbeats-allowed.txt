@@ -1,0 +1,12 @@
+# The Lean commands of pathos's proofs that may use more than 2*10^9
+# heartbeats (scripts/proofs-heartbeats, which CI's Proofs workflow runs on
+# every build of proofs/ and proofs-cpc/). One entry a line:
+#
+#   PATH DECLARATION HEARTBEATS REASON...
+#
+# PATH a glob of the source file from the repository's root, DECLARATION a
+# glob of the declaration's name, HEARTBEATS the most it may use. The first
+# entry that matches decides. For generated code an entry by path alone
+# (DECLARATION `*`) is an allowance for the module, which survives what is
+# generated being renamed or renumbered; for hand-written proofs, name the
+# declaration. Give the reason, and what would make it cheaper.

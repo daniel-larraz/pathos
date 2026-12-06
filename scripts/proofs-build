@@ -58,6 +58,14 @@
 # or an axiom beyond Lean's own and those of the trusted file
 # (scripts/proofs-axioms, when the project has theorems to check).
 #
+# The lakefiles turn Lean's profiler on for the project's own modules, so
+# the build's output has a line for each command of 10^9 heartbeats or more
+# (built or replayed); to check them as CI does, keep the output and run
+# scripts/proofs-heartbeats on it:
+#
+#   scripts/proofs-build --cpc 2>&1 | tee build.log
+#   scripts/proofs-heartbeats --cpc build.log
+#
 # The build runs under a memory cap (PROOFS_MEMORY_MAX, default 8G) where
 # systemd-run is available, with PROOFS_JOBS Lean processes at a time
 # (default 2). The first build fetches Mathlib's cache (`lake exe cache get`) and
