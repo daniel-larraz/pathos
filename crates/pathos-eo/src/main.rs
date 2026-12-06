@@ -15,7 +15,7 @@ const HELP: &str = "        --include=X: includes the file specified by X.
     --normalize-num: treat numeral literals as syntax sugar for rational literals.
  --no-normalize-dec: do not treat decimal literals as syntax sugar for rational literals.
  --no-normalize-hex: do not treat hexadecimal literals as syntax sugar for binary literals.
-     --no-parse-let: do not treat let as a builtin symbol for specifying terms having shared subterms.
+     --no-parse-let: do not treat let in reference files as a builtin symbol for specifying terms having shared subterms.
      --no-print-dag: do not dagify the output of terms in error messages and trace messages.
 --no-rule-sym-table: do not use a separate symbol table for proof rules and declared terms.
       --reference=X: includes the file specified by X as a reference file.

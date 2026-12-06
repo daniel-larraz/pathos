@@ -11,18 +11,22 @@ first is behaviour of Ethos that looks like a bug and that pathos
 reproduces, so as to stay comparable with the reference. The second is
 where pathos does not behave like Ethos.
 
-The reference is Ethos `97ce8fce` (cvc5/ethos main, 2026-12-04; #311, a
+The reference is Ethos `4387d4c6` (cvc5/ethos main, 2026-12-06; #313,
+reference checking of `let`, and #314, rust-meta, after `97ce8fce`, #311, a
 trace line, after `10a4a049`). Its
 checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
 configurable maximum code point), #292 (`define-fun` in reference files),
 #296 and #297 (`eo::concat` and `eo::extract` past `2^32 - 1` characters or
 bits are errors), #278 (`as` on symbols that are not ambiguous), #301
 (the datatypes of one `declare-datatypes` must have distinct names), #307
-(the nil of an overload is computed for the overload being tried) and #309
+(the nil of an overload is computed for the overload being tried), #309
 (no character of a string literal or a quoted symbol is dropped, and a
 tab, line feed or carriage return in a string literal is an error; a
 reference file has exactly one `check-sat` or `check-sat-assuming`, and
-the commands after it do not change its assertions). "Probed"
+the commands after it do not change its assertions) and #313 (`let` is
+read only in reference files, so in a proof it is an unknown symbol, and
+`--no-parse-let` is about reference files only; in a reference file, a
+binder inside a `let` whose term has the bound variable free is an error). "Probed"
 means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 
@@ -50,7 +54,7 @@ pathos follows in a milestone of its own.
 | An `eo::` operator applied to the wrong number of arguments is not evaluated; each attempt warns `Wrong number of arguments when applying literal op <kind>, <n> arguments ([<arguments>])`. A recursive program whose `eo::ite` condition is such an application, e.g. `(eo::is_eq x)`, never stops: it warns on every call. | `TypeChecker::evaluateLiteralOpInternal` returns the null expression, and the application stays as it is. | Probed (stopped after 20 seconds and two million warnings) |
 | The nil terminator of an operator with a parameterized terminator is found through the operator's type even if that type does not have two arguments: for `(-> T L)` the "second argument type" is the first child of `L`. | `TypeChecker::evaluateNil` asserts the shape only in debug builds. | Probed |
 | A byte from 128 up in a quoted symbol is a character of its own in the name of a bound variable, which is read as a string literal of the symbol's bytes: `\|é\|` is the variable named `"\u{c3}\u{a9}"`, not `"\u{e9}"`. (Until #309, these bytes, and a raw tab, line feed or carriage return, were dropped, from names and string literals alike, so that `\|a<tab>b\|` and `ab` were one variable; in a string literal the parser refuses them now.) | `String::toInternal` adds each `char` of the text as its value (`addCharToInternal`), and `State::getBoundVar` names the variable with a string literal of the symbol. | Probed (2026-12-04, Ethos `10a4a049`): `(forall ((\|é<newline>\| Int)) ...)` prints its variable as `(eo::var "\u{c3}\u{a9}\u{a}" Int)`. Only `pathos-eo`: `pathos` decodes the name as UTF-8, as logos does ([pathos-cpc.md](pathos-cpc.md)) |
-| Substitution can capture: a bound variable is `(eo::var "x" T)`, one for each name and type, and `let` and a `define` with parameters put the value or argument in place without renaming, so a binder of `x` in the body captures an `x` the value has free. `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` is the term `(forall ((x Int)) (forall ((x Int)) (= x x)))`, and so is `(forall ((x Int)) (f x))` with `(define f ((y Int)) (forall ((x Int)) (= x y)))`. | `State::getBoundVar` makes one variable of a name and type; `ExprParser` binds a `let` symbol to its value, and macro application substitutes with `TypeChecker::evaluate`. | Probed (2026-12-04, Ethos `6a4c7d13` with CPC): both refutations of those equalities are `correct`, a proof of a false statement. Not reported. Only `pathos-eo`: `pathos` refuses such an input with a parse error, as logos does since cvc5/logos#552 ([pathos-cpc.md](pathos-cpc.md), `refuse_capture`) |
+| Substitution can capture: a bound variable is `(eo::var "x" T)`, one for each name and type, and `eo::define` and a `define` with parameters put the value or argument in place without renaming, so a binder of `x` in the body captures an `x` the value has free: `(forall ((x Int)) (f x))` with `(define f ((y Int)) (forall ((x Int)) (= x y)))` is the term `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Since #313 this is intended (the user manual says so), and `let`, which is now read in reference files only, refuses a binder of a variable free in the term of an enclosing `let`; before, `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` captured too, in proofs as well. | `State::getBoundVar` makes one variable of a name and type; macro application substitutes with `TypeChecker::evaluate`; `ExprParser::ensureNoLetCapture` checks `let`. | Probed (2026-12-04, Ethos `6a4c7d13` with CPC): both refutations of those equalities were `correct`, a proof of a false statement; at `4387d4c6`, the regression `tests/define-capture.eo` checks that `define` and `eo::define` still capture. Not reported. Only `pathos-eo`: `pathos` refuses such an input with a parse error, as logos does since cvc5/logos#552 ([pathos-cpc.md](pathos-cpc.md), `refuse_capture`) |
 
 ## Where pathos differs
 
@@ -279,6 +283,18 @@ builds them.
 - `--show-config` prints pathos's own name and version.
 - `-t` and `-v` fail with `tracing not enabled in this build`, as a release
   build of Ethos does.
+- `Options::cpc_checker()`, the options `pathos` reads with and
+  `pathos-eo` never sets, read some inputs as logos does rather than as
+  Ethos ([pathos-cpc.md](pathos-cpc.md), "Where the front end of `pathos`
+  differs from `pathos-eo`'s"). One is capture by `let` in a reference
+  file: with them, `refuse_capture` refuses only a `let` used under a
+  binder that rebinds one of its variables, as logos does, not every
+  binder inside a `let` of a variable free in its term, as Ethos does
+  since #313 (`ExprParser::ensureNoLetCapture`). So `(assert (forall ((x
+  Int)) (let ((y (P x))) (Q y (forall ((x Int)) (P x))))))` is refused by
+  Ethos and `pathos-eo` and read with those options. `pathos` itself
+  reads no reference file. Probed (2026-12-06, Ethos `4387d4c6`); a case
+  of `crates/pathos-elab/tests/capture.rs`.
 
 ### The compiled CPC checker (`pathos`)
 

@@ -258,6 +258,14 @@ impl State {
         self.reference_asserts.insert(aa);
     }
 
+    /// The assertions of the reference file, normalized, in the order of
+    /// their terms.
+    pub fn reference_assertions(&self) -> Vec<Term> {
+        let mut asserts: Vec<Term> = self.reference_asserts.iter().copied().collect();
+        asserts.sort();
+        asserts
+    }
+
     /// Forgets the reference assertions, as `reset-assertions` does;
     /// ignored after the query, which they belong to.
     pub fn clear_reference_asserts(&mut self) {

@@ -1,5 +1,8 @@
 //! The parser of one input, and reading files.
 
+use std::collections::HashMap;
+use std::rc::Rc;
+
 use pathos_syntax::{Error, Lexer, Result, latin1, textmode};
 use pathos_term::Term;
 
@@ -11,13 +14,25 @@ use crate::state::State;
 pub struct Parser<'a> {
     pub(crate) lex: Lexer,
     pub(crate) st: &'a mut State,
-    /// Reading a signature (`.eo`): `Type` is a token, `let` is not, and
-    /// literals are not normalized.
+    /// Reading a signature (`.eo`): `Type` is a token and literals are not
+    /// normalized.
     pub(crate) is_signature: bool,
-    /// Reading an SMT-LIB reference file.
+    /// Reading an SMT-LIB reference file: `let` is a token, unless
+    /// `--no-parse-let`.
     pub(crate) is_reference: bool,
     /// An `exit` command was read.
     pub(crate) finished: bool,
+    /// The number of terms bound by the `let`s whose body is being read
+    /// (`d_letTerms` in Ethos): only in reference files, the only inputs
+    /// in which `let` is lexed.
+    pub(crate) let_terms: usize,
+    /// For each variable, the number of those terms it is free in. A
+    /// binder of one of these variables is an error
+    /// (`Parser::ensure_no_let_capture`).
+    pub(crate) let_free_var_count: HashMap<Term, usize>,
+    /// The free variables of terms, computed while a `let` is in scope
+    /// (`Parser::free_vars`).
+    pub(crate) free_var_cache: HashMap<Term, Rc<[Term]>>,
 }
 
 impl<'a> Parser<'a> {
@@ -28,8 +43,9 @@ impl<'a> Parser<'a> {
         is_signature: bool,
         is_reference: bool,
     ) -> Parser<'a> {
-        // `let` is only lexed outside signatures, `Type` only inside
-        let lex_let = !is_signature && st.ck.opts.parse_let;
+        // `let` is only lexed in reference files (never in proofs or
+        // signatures), `Type` only in signatures
+        let lex_let = is_reference && st.ck.opts.parse_let;
         let mut lex = Lexer::new(input, input_name, lex_let, is_signature);
         if st.ck.opts.keep_all_chars {
             lex.set_keep_all_chars();
@@ -40,6 +56,9 @@ impl<'a> Parser<'a> {
             is_signature,
             is_reference,
             finished: false,
+            let_terms: 0,
+            let_free_var_count: HashMap::new(),
+            free_var_cache: HashMap::new(),
         }
     }
 

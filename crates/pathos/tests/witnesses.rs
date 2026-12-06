@@ -11,11 +11,17 @@
 //!   are different variables (in Ethos too since #309; before, they were
 //!   one).
 //! - `s2a`: a sort constructor of arity 2 applied is a sort, as in logos.
-//! - `capture-*`: a `let` value or a macro argument that a binder would
-//!   capture is refused, with a parse error and no verdict, as in logos
-//!   (cvc5/logos#552); Ethos, and `pathos` before, captured it and found
-//!   the refutations of these satisfiable assumptions `correct`. Those
-//!   that do not capture are read as before.
+//! - `capture-*`: a macro argument that a binder would capture is refused,
+//!   with a parse error and no verdict, as in logos (cvc5/logos#552);
+//!   Ethos, and `pathos` before, captured it and found the refutations of
+//!   these satisfiable assumptions `correct`. Those that do not capture
+//!   are read as before.
+//! - `let-proof`: since cvc5/ethos#313, `let` is not read in a proof, by
+//!   Ethos or `pathos`: it is an unknown symbol, with Ethos's note. This
+//!   is the proof that the witness `capture-let` was, whose `let` captured.
+//!   `let` is read only in reference files, which `pathos` does not read;
+//!   the witnesses of `let` and capture that were here are cases of
+//!   `crates/pathos-elab/tests/capture.rs`, read as reference files.
 //! - `command-*`: a command logos does not read in a proof (`program`,
 //!   `declare-rule`), or a declaration with attributes (a binder the proof
 //!   declares), is refused, as in logos; a program captures as `define`
@@ -36,19 +42,10 @@ const WITNESSES: &[(&str, &str)] = &[
     ("var-tab.cpc", "incorrect"),
     ("var-utf8.cpc", "incorrect"),
     ("s2a.cpc", "correct"),
-    ("capture-let.cpc", REFUSED),
-    ("capture-exists.cpc", REFUSED),
-    ("capture-nested-let.cpc", REFUSED),
+    ("let-proof.cpc", LET),
     ("capture-def.cpc", REFUSED),
-    ("capture-def-under-let.cpc", REFUSED),
     ("capture-def-bv.cpc", REFUSED),
     ("capture-def-as.cpc", REFUSED),
-    ("capture-let-unused.cpc", "correct"),
-    ("capture-dead-let.cpc", "correct"),
-    ("capture-let-outside.cpc", "correct"),
-    ("capture-let-closed.cpc", "correct"),
-    ("capture-list-binder.cpc", "correct"),
-    ("capture-list-binder-let.cpc", "correct"),
     ("capture-def-closed.cpc", "correct"),
     ("capture-def-param-binder.cpc", REFUSED),
     ("capture-def-param-binder-indexed.cpc", REFUSED),
@@ -70,6 +67,9 @@ const REFUSED: &str = "refused";
 /// not read (`logos_commands`).
 const COMMAND: &str = "command";
 
+/// No verdict: the proof uses `let`, which is not read in proofs.
+const LET: &str = "let";
+
 #[test]
 fn the_witnesses_get_their_verdicts() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/witnesses");
@@ -80,11 +80,13 @@ fn the_witnesses_get_their_verdicts() {
             .unwrap();
         let stdout = String::from_utf8_lossy(&out.stdout);
         let stderr = String::from_utf8_lossy(&out.stderr);
-        if expected == REFUSED || expected == COMMAND {
-            let why = if expected == REFUSED {
-                "would be captured"
-            } else {
-                "logos"
+        if expected == REFUSED || expected == COMMAND || expected == LET {
+            let why = match expected {
+                REFUSED => "would be captured",
+                COMMAND => "logos",
+                _ => {
+                    ":1.39: Could not find symbol let. Note that let is not supported in proofs.\n"
+                }
             };
             assert_eq!(stdout, "", "{file}");
             assert!(stderr.contains(why), "{file}: {stderr}");

@@ -1,3 +1,0 @@
-(assume @a (not (= (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x (@var "x" Int))))) (forall ((x Int)) (forall ((x Int)) (= x x))))))
-(step @p1 (= (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x (@var "x" Int))))) (forall ((x Int)) (forall ((x Int)) (= x x)))) :rule refl :args ((forall ((x Int)) (forall ((x Int)) (= x x)))))
-(step @p2 false :rule contra :premises (@p1 @a))

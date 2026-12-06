@@ -72,7 +72,8 @@ three `malachite` crates at the versions pathos pins.
    state in about 3 ms. The proof's own `include` and `reference` commands
    are read and ignored, as in logos.
 2. **The front end reads the proof** against that signature as `pathos-eo`
-   would: it resolves names and overloads, expands `define` and `let`,
+   would: it resolves names and overloads, expands `define` and
+   `eo::define` (`let` is not read in proofs, since cvc5/ethos#313),
    desugars applications by the operators' attributes, computes nil
    terminators, and types every term. An ill-typed or malformed proof is an
    error here, with Ethos's message. Where Ethos's reading of a literal or
@@ -161,22 +162,41 @@ options that are not Ethos's and that `pathos-eo` never sets
 - **`refuse_capture`: a `let` value or a macro argument that a binder
   would capture is refused**, with a parse error, as logos does since
   [cvc5/logos#552](https://github.com/cvc5/logos/pull/552). Bound
-  variables are `(eo::var "x" T)`, one for each name and type, and `let`
-  and a `define` with parameters substitute without renaming, so in
-  `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` the inner
-  binder would capture the outer `x` that `y` stands for, and the term
-  would be `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Ethos reads it
-  so, and so did `pathos` and logos before: they accepted a refutation of
-  the two being equal, a proof of a false statement. SMT-LIB renames the
-  inner variable; a checker cannot, since a step's conclusion has to match
-  the assumptions as written, so `pathos` refuses the input instead:
+  variables are `(eo::var "x" T)`, one for each name and type, and `let`,
+  `eo::define` and a `define` with parameters substitute without renaming,
+  so in `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` the
+  inner binder would capture the outer `x` that `y` stands for, and the
+  term would be `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Ethos
+  read it so until cvc5/ethos#313, and so did `pathos` and logos: they
+  accepted a refutation of the two being equal, a proof of a false
+  statement. SMT-LIB renames the inner variable; a checker cannot, since a
+  step's conclusion has to match the assumptions as written, so `pathos`
+  refuses the input instead.
+
+  Since #313, `let` is read only in reference files, by Ethos and by both
+  pathos binaries, and in a proof it is an unknown symbol (`Could not find
+  symbol let. Note that let is not supported in proofs.`); cvc5 no longer
+  writes it in CPC proofs (cvc5/cvc5#13278). `pathos` reads no reference
+  file, so in what it reads the rule applies to `define` and
+  `eo::define`. In a reference file read with these options (by the front
+  end as a library, e.g. `crates/pathos-elab/tests/capture.rs`), `let`
+  follows logos's rule below, which refuses only a `let` used under a
+  binder that rebinds one of its variables, and not #313's stricter one,
+  which `pathos-eo` follows: Ethos refuses a binder, inside a `let`, of
+  any variable free in the `let`'s term, whether or not the `let` is
+  used under it. So `(assert (forall ((x Int)) (let ((y (P x))) (Q y
+  (forall ((x Int)) (P x))))))` is refused by Ethos and `pathos-eo` and
+  read by the front end with `refuse_capture`
+  ([ethos-differences.md](ethos-differences.md), "Options"). The `let`
+  above, asserted in a reference file `t.smt2`, is refused so:
 
   ```
-  Error: t.cpc:1.74: Cannot substitute y here: it stands for a term mentioning the bound variable x, which a binder between its definition and this use rebinds, so x would be captured
+  Error: t.smt2:1.63: Cannot substitute y here: it stands for a term mentioning the bound variable x, which a binder between its definition and this use rebinds, so x would be captured
   ```
 
-  on standard error, with exit status 1 and no verdict, as for any other
-  proof the front end cannot read. The tracking is lexical, as logos's
+  and `pathos` prints such an error (for a macro, `Cannot apply f here:
+  ...`, below) on standard error, with exit status 1 and no verdict, as
+  for any other proof the front end cannot read. The tracking is lexical, as logos's
   (`crates/pathos-elab/src/capture.rs`). Each name a binder binds carries
   its variable, and each `let` name the bound variables its value mentions
   (those bound inside the value do not count), with the number of binders
@@ -227,8 +247,10 @@ options that are not Ethos's and that `pathos-eo` never sets
   (which, by default, renames a binder whose variable occurs in an
   enclosing `let` value, whether or not the `let` name is used beneath it,
   and warns) is as in logos's `docs/smt-lib-conformance.md`. The witnesses
-  are in `crates/pathos/tests/witnesses` (`capture-*`), and the cases in
-  `crates/pathos-elab/tests/capture.rs`.
+  are in `crates/pathos/tests/witnesses` (`capture-*`, and `let-proof`
+  for `let` in a proof), and the cases in
+  `crates/pathos-elab/tests/capture.rs` (those of `let` read from a
+  reference file).
 - **`logos_commands`: a proof uses only the commands logos reads.** logos's
   parser reads `declare-const`, `declare-fun`, `declare-sort`,
   `declare-datatype`, `declare-datatypes`, `define`, `include`,

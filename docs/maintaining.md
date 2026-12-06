@@ -7,14 +7,11 @@ of each:
   (`scripts/generate-cpc`, at the Ethos commit that
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
-  [difftest.env](../difftest.env)). The two may differ: today the checker
-  is generated at `4387d4c6`, cvc5/ethos's main two commits after the
-  reference `97ce8fce` (#313, which changes how the C++ checker reads
-  `let` in reference files and proofs, and #314, with which rust-meta
-  tries a program's cases in groups of eight rather than four), and
-  logos pins `604726b5`, three commits before the reference (#307 and
-  #309, which change only the C++ checker's front end, and #311, a trace
-  line).
+  [difftest.env](../difftest.env)). The two may differ: today both are
+  `4387d4c6`, cvc5/ethos's main, and logos pins `604726b5`, five commits
+  before it (#307, #309 and #313, which change only the C++ checker's
+  front end, #311, a trace line, and #314, with which rust-meta tries a
+  program's cases in groups of eight rather than four).
 - **logos.** Its CPC signature is what the checker is compiled from
   (`LOGOS_REV` in `difftest.env`), and its Lean definitions and soundness
   proofs are what the theorem is about and rests on (`LOGOS_PROOFS_REV` in

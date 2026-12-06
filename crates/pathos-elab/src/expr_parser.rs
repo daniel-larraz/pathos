@@ -1,6 +1,6 @@
 //! Parsing terms (`expr_parser.cpp` in Ethos).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
 use pathos_check::Attr;
@@ -69,6 +69,28 @@ struct StackFrame {
     /// was applied by, and the bound variables each argument read so far
     /// mentions.
     macro_args: Option<(String, Vec<Rc<[Term]>>)>,
+    /// A `let`, as opposed to an `eo::define`: its terms are checked for
+    /// capture (`ensure_no_let_capture`).
+    is_let: bool,
+    /// The number of terms of the parser's `let_terms` this frame bound.
+    nlet_terms: usize,
+    /// The free variables of those terms, one entry per term they are free
+    /// in.
+    let_free_vars: Vec<Term>,
+}
+
+impl StackFrame {
+    fn new(ctx: ParseCtx) -> StackFrame {
+        StackFrame {
+            ctx,
+            nscopes: 0,
+            args: Vec::new(),
+            macro_args: None,
+            is_let: false,
+            nlet_terms: 0,
+            let_free_vars: Vec::new(),
+        }
+    }
 }
 
 fn attr_of_keyword(key: &str) -> Option<Attr> {
@@ -124,30 +146,26 @@ impl Parser<'_> {
                     tok = self.lex.next_token()?;
                     match tok {
                         Token::Let | Token::EvalDefine => {
-                            pstack.push(StackFrame {
-                                ctx: ParseCtx::LetNextBind,
-                                nscopes: 0,
-                                args: Vec::new(),
-                                macro_args: None,
-                            });
+                            let mut sf = StackFrame::new(ParseCtx::LetNextBind);
+                            // Only let, which is only lexed in reference
+                            // files, is checked for capture. eo::define is a
+                            // macro, for which capture is intended. With
+                            // refuse_capture (`pathos`), logos's rule is
+                            // checked instead (crate::capture), which
+                            // refuses only a let used under a binder that
+                            // rebinds one of its variables.
+                            sf.is_let = tok == Token::Let && !self.st.ck.opts.refuse_capture;
+                            pstack.push(sf);
                             needs_update_ctx = true;
                             let_binders.push(Vec::new());
                         }
-                        Token::Attribute => pstack.push(StackFrame {
-                            ctx: ParseCtx::TermAnnotateBody,
-                            nscopes: 0,
-                            args: Vec::new(),
-                            macro_args: None,
-                        }),
+                        Token::Attribute => {
+                            pstack.push(StackFrame::new(ParseCtx::TermAnnotateBody))
+                        }
                         Token::Lparen | Token::Symbol | Token::QuotedSymbol => {
                             if tok == Token::Lparen {
                                 // ((_ ... and ((as ... may begin a term
-                                pstack.push(StackFrame {
-                                    ctx: ParseCtx::NextArg,
-                                    nscopes: 0,
-                                    args: Vec::new(),
-                                    macro_args: None,
-                                });
+                                pstack.push(StackFrame::new(ParseCtx::NextArg));
                                 tok = self.lex.next_token()?;
                                 let head = self.token_str_to_symbol(tok)?;
                                 if head != "_" && head != "as" {
@@ -285,6 +303,13 @@ impl Parser<'_> {
                             for (name, value, vars) in let_binders.pop().unwrap_or_default() {
                                 if let Some(value) = value {
                                     self.bind(&name, value)?;
+                                    if pstack[top].is_let {
+                                        self.push_let_free_vars(
+                                            value,
+                                            &mut pstack[top].let_free_vars,
+                                        );
+                                        pstack[top].nlet_terms += 1;
+                                    }
                                     if self.st.ck.opts.refuse_capture {
                                         self.st.capture.bind_let(&name, vars);
                                     }
@@ -299,6 +324,7 @@ impl Parser<'_> {
                         for _ in 0..sf.nscopes {
                             self.st.pop_scope()?;
                         }
+                        self.pop_let_terms(&sf);
                     }
                     ParseCtx::TermAnnotateBody => {
                         let mut attrs = AttrMap::new();
@@ -357,12 +383,7 @@ impl Parser<'_> {
                     return Ok(Some(self.st.ck.store.mk_lit(Lit::Binary(bv))));
                 }
             }
-            pstack.push(StackFrame {
-                ctx: ParseCtx::NextArg,
-                nscopes: 0,
-                args: Vec::new(),
-                macro_args: None,
-            });
+            pstack.push(StackFrame::new(ParseCtx::NextArg));
             return Ok(None);
         }
         let v = self.get_var(&name)?;
@@ -388,12 +409,15 @@ impl Parser<'_> {
                                 .lex
                                 .parse_error("Expected non-empty sorted variable list"));
                         }
+                        self.ensure_no_let_capture(&vs)?;
                         self.st.ck.mk_binder_list(v, &vs)
                     } else {
                         let lls = self.parse_and_bind_let_list()?;
                         if lls.is_empty() {
                             return Err(self.lex.parse_error("Expected non-empty let list"));
                         }
+                        let lvs: Vec<Term> = lls.iter().map(|&(v, _)| v).collect();
+                        self.ensure_no_let_capture(&lvs)?;
                         self.st.ck.mk_let_binder_list(v, &lls)
                     };
                     if let Some(vl) = vl {
@@ -415,10 +439,10 @@ impl Parser<'_> {
                 None
             };
         pstack.push(StackFrame {
-            ctx: ParseCtx::NextArg,
             nscopes,
             args,
             macro_args,
+            ..StackFrame::new(ParseCtx::NextArg)
         });
         Ok(None)
     }
@@ -1042,10 +1066,129 @@ impl Parser<'_> {
     pub(crate) fn get_var(&mut self, name: &str) -> Result<Term> {
         match self.st.get_var(name) {
             Some(t) => Ok(t),
-            None => Err(self
-                .lex
-                .parse_error(format!("Could not find symbol {name}"))),
+            None => {
+                let mut msg = format!("Could not find symbol {name}");
+                if name == "let" && !self.is_signature {
+                    msg.push_str(if self.is_reference {
+                        ". Note that let is not supported in reference files when the option \
+                         --no-parse-let is set."
+                    } else {
+                        ". Note that let is not supported in proofs."
+                    });
+                }
+                Err(self.lex.parse_error(msg))
+            }
         }
+    }
+
+    /// The free variables of `t` (`getFreeVars` in Ethos), where the
+    /// variables of a binder (a function marked `:binder`) are bound in its
+    /// body: an application `((f vl) body)`. Applications of a
+    /// `:let-binder` are taken, conservatively, to bind nothing. Cached in
+    /// `free_var_cache` while a `let` is in scope.
+    fn free_vars(&mut self, t: Term) -> Rc<[Term]> {
+        let mut visit = vec![t];
+        while let Some(&cur) = visit.last() {
+            if self.free_var_cache.contains_key(&cur) {
+                visit.pop();
+                continue;
+            }
+            let store = &self.st.ck.store;
+            if store.kind(cur) == Kind::VARIABLE {
+                self.free_var_cache.insert(cur, Rc::from([cur]));
+                visit.pop();
+                continue;
+            }
+            // the free variables of the children first
+            let pending: Vec<Term> = store
+                .children(cur)
+                .iter()
+                .copied()
+                .filter(|c| !self.free_var_cache.contains_key(c))
+                .collect();
+            if !pending.is_empty() {
+                visit.extend(pending);
+                continue;
+            }
+            visit.pop();
+            let children = store.children(cur);
+            let cached = |c: &Term| self.free_var_cache.get(c).map_or(&[][..], |fv| &fv[..]);
+            let mut fvs = BTreeSet::new();
+            // a binder application ((f vl) body), the variables of vl bound
+            // in body
+            let binder = match *children {
+                [op, body] if store.kind(cur) == Kind::APPLY && store.kind(op) == Kind::APPLY => {
+                    match *store.children(op) {
+                        [f, vl] if self.st.ck.attribute_kind(f) == Attr::Binder => Some((vl, body)),
+                        _ => None,
+                    }
+                }
+                _ => None,
+            };
+            if let Some((vl, body)) = binder {
+                let bvs = cached(&vl);
+                fvs.extend(cached(&body).iter().filter(|v| !bvs.contains(v)));
+            } else {
+                for c in children {
+                    fvs.extend(cached(c).iter().copied());
+                }
+            }
+            let fvs: Rc<[Term]> = fvs.into_iter().collect();
+            self.free_var_cache.insert(cur, fvs);
+        }
+        self.free_var_cache
+            .get(&t)
+            .map_or_else(|| Rc::from([]), Rc::clone)
+    }
+
+    /// `t` is bound by a `let` in a reference file: adds its free variables
+    /// to `let_free_var_count` and to `fvs` (`pushLetFreeVars`).
+    fn push_let_free_vars(&mut self, t: Term, fvs: &mut Vec<Term>) {
+        self.let_terms += 1;
+        for &v in self.free_vars(t).iter() {
+            *self.let_free_var_count.entry(v).or_insert(0) += 1;
+            fvs.push(v);
+        }
+    }
+
+    /// Undoes the `let` terms the frame `sf` bound, which is being popped
+    /// (`popFrame`).
+    fn pop_let_terms(&mut self, sf: &StackFrame) {
+        for v in &sf.let_free_vars {
+            if let Some(n) = self.let_free_var_count.get_mut(v) {
+                *n -= 1;
+                if *n == 0 {
+                    self.let_free_var_count.remove(v);
+                }
+            }
+        }
+        self.let_terms = self.let_terms.saturating_sub(sf.nlet_terms);
+        // the cache is only used while a let is in scope
+        if self.let_terms == 0 {
+            self.free_var_cache.clear();
+        }
+    }
+
+    /// None of the variables `vs`, which a binder is binding, may be free
+    /// in the terms of the `let`s whose body is being read: a use of the
+    /// `let` in the scope of the binder would capture it
+    /// (`ensureNoLetCapture`). This is conservative: it does not check
+    /// whether the `let` is used there.
+    fn ensure_no_let_capture(&mut self, vs: &[Term]) -> Result<()> {
+        if self.let_free_var_count.is_empty() {
+            return Ok(());
+        }
+        for &v in vs {
+            if self.let_free_var_count.contains_key(&v) {
+                return Err(self.lex.parse_error(format!(
+                    "The variable {} is bound in the scope of a let whose term has it as a \
+                     free variable. Since let does not rename bound variables, this may \
+                     capture the variable. Rename the bound variable.",
+                    self.st.ck.show(v)
+                )));
+            }
+        }
+        Ok(())
     }
 
     pub(crate) fn get_proof_rule(&mut self, name: &str) -> Result<Term> {
