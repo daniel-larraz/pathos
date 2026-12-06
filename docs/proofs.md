@@ -1482,10 +1482,12 @@ takes, directly.
 
 **It is unconditional**, for CpcMini (since 2026-11-21) and for the full
 CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
-`c88e4c2d` and the checkers from Ethos `4387d4c6`, the Proofs workflow
-built and audited both on 2026-12-06 (run 47657388879, on `62db7ed`, the
-re-pin; logos's proofs were a build of `0fddfb6b`'s, which Lake took as
-built for `c88e4c2d`, as its hashes of the sources say they are).
+`c88e4c2d` and the checkers from Ethos `d45c397a`, the Proofs workflow
+built and audited both on 2026-12-06 (run 47695833224, on `8416836`, the
+move to cvc5/ethos#316). Since the re-pin to `c88e4c2d` (run 47657388879,
+on `62db7ed`), logos's proofs have been a build of `0fddfb6b`'s, which
+Lake took as built for `c88e4c2d`, as its hashes of the sources say they
+are.
 - `check_proof_correct_of_spec` is the same theorem from any proofs of
   the specs of `$eo_checker_is_refutation` (`CheckerIsRefutationSpec`) and,
   since the re-pin to logos `0302791e` and Ethos `ece35e51` (2026-12-02),
@@ -1503,8 +1505,8 @@ built for `c88e4c2d`, as its hashes of the sources say they are).
 **Its trust base.**
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
-  of the library uses: in the run above, 9,369 theorems of CpcMini's
-  library on 31 assumptions and 33 declarations, and 83,691 of the CPC's
+  of the library uses: in the run above, 9,423 theorems of CpcMini's
+  library on 31 assumptions and 33 declarations, and 83,826 of the CPC's
   on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
   `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
   assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
