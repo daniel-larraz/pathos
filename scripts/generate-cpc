@@ -120,6 +120,18 @@ default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
 mini_default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
 mini_logos_rev=c88e4c2d16e9e5da9c5a234552a259092a669219
 
+# The programs whose results the CPC checker does not cache although
+# rust-meta would (its list walks with one recursive call, whose arguments
+# seldom repeat, so that a lookup and an insertion at each element cost more
+# than the hits save), and the one it caches although rust-meta would not
+# ($eo_is_list_nil, called tens of millions of times on a few hundred
+# distinct arguments). Chosen by wall-clock time on the difftest corpora;
+# see docs/pathos-cpc.md. They are given to `driver.py rust` as --no-cache
+# and --cache, and the CpcMini checker keeps rust-meta's own selection.
+cpc_no_cache=('$poly_add' '$poly_merge_pairs' '$get_arith_poly_norm_summands'
+  '$mk_nary_cong_rhs' '$mk_trans' '$extract_antec_rec' '$lower_not_and')
+cpc_cache=('$eo_is_list_nil')
+
 me=generate-cpc
 fail() { echo "scripts/$me: $*" >&2; exit 2; }
 
@@ -182,7 +194,9 @@ fi
 
 capped() {
   if command -v systemd-run >/dev/null 2>&1 && systemd-run --user --scope -q true 2>/dev/null; then
-    systemd-run --user --scope -q -p "MemoryMax=${CPC_MEMORY_MAX:-8G}" -p MemorySwapMax=0 "$@"
+    # systemd-run expands $NAME in the command it runs, and $$ is a $: the
+    # names of programs given to the driver begin with one.
+    systemd-run --user --scope -q -p "MemoryMax=${CPC_MEMORY_MAX:-8G}" -p MemorySwapMax=0 "${@//\$/\$\$}"
   else
     "$@"
   fi
@@ -366,10 +380,15 @@ fi
 grep -q '^import all \$EO_CALC\$\.SmtModel$' "$work/case_defs.lean" ||
   fail "the cases ($work/case_defs.lean) do not import \$EO_CALC\$.SmtModel, after which the checks are imported"
 sed -i 's/^import all \$EO_CALC\$\.SmtModel$/&\npublic import $CMD_TRANSLATION$\nimport all $CMD_TRANSLATION$/' "$work/case_defs.lean"
+cache_options=()
+if ! $mini; then
+  for p in "${cpc_no_cache[@]}"; do cache_options+=(--no-cache "$p"); done
+  for p in "${cpc_cache[@]}"; do cache_options+=(--cache "$p"); done
+fi
 (cd "$work/ethos" && capped python3 tools/eoc/driver.py rust \
   --build-dir "$work/build-eoc" --final-out-dir "$out" \
   --semantics "$defs/Cpc.eos" --smt-semantics "$defs/smt.eos" \
-  "$signature") >> "$work/driver.log" 2>&1 ||
+  "${cache_options[@]}" "$signature") >> "$work/driver.log" 2>&1 ||
   { tail -n 30 "$work/driver.log" >&2; fail "the driver failed; see $work/driver.log"; }
 [[ -f "$out/rust/Cargo.toml" && -f "$out/rust/src/generated.rs" ]] ||
   fail "the driver wrote no crate in $out/rust; see $work/driver.log"

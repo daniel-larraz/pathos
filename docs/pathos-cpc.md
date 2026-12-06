@@ -498,3 +498,24 @@ Without its caches of types and of program results `pathos` runs out of
 and out of 300 s on six of the large proofs; on the proofs every checker
 decides it takes twelve times as long on the 400 and seventeen times on
 the large ones.
+
+Not every program cache pays for itself, though. rust-meta caches each
+program in a recursive cycle; `scripts/generate-cpc` tells it not to cache
+seven of them (`cpc_no_cache` there): `$poly_add`, `$poly_merge_pairs`,
+`$get_arith_poly_norm_summands`, `$mk_nary_cong_rhs`, `$mk_trans`,
+`$extract_antec_rec` and `$lower_not_and`. Each is a list walk with one
+recursive call on every path, whose arguments seldom repeat (2 to 13% of
+their 14 million lookups on the corpora hit), so a lookup and an insertion
+at every element cost more than the hits save. It also caches one program
+that is in no cycle (`cpc_cache`), `$eo_is_list_nil`: 40 million calls on
+1,160 distinct arguments. Measured on 2026-12-06 (release builds on one
+core, five rounds alternating with the build before), the large proofs
+(hole10 aside) take 3.4% less time (bug143 19% less), the MBO proofs 7.3%
+less and the 400 0.8% less, and the large proofs' peak memory adds up to
+3% less, the MBO proofs' 6% less; every output is the same. Dropping a
+cache that saves more than it costs shows too: without one for
+`$chain_m_resolve_rec` (10% of its lookups hit, but a hit saves the rest
+of a resolution chain) the large proofs take 13% longer. A program that
+recurses more than once on the same term (`$eo_to_smt`,
+`$get_arith_poly_norm`, `$eo_is_closed_rec`) must keep its cache: on
+shared subterms it would take exponential time without one.
