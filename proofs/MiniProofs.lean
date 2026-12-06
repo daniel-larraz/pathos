@@ -5624,9 +5624,7 @@ then the first case that answers. -/
 theorem eo__24eo_5ftypeof.rust_eq (x_a0 : _) (hw_a0 : Valid.valid x_a0) :
     __eo_typeof x_a0 =
       (if x_a0 = Eo.Term.Stuck then HasStuck.stuck else firstSome [EoCases.__eo_typeof.case_0 x_a0, EoCases.__eo_typeof.case_1 x_a0, EoCases.__eo_typeof.case_2 x_a0, EoCases.__eo_typeof.case_3 x_a0, EoCases.__eo_typeof.case_4 x_a0, EoCases.__eo_typeof.case_5 x_a0, EoCases.__eo_typeof.case_6 x_a0, EoCases.__eo_typeof.case_7 x_a0, EoCases.__eo_typeof.case_8 x_a0, EoCases.__eo_typeof.case_9 x_a0, EoCases.__eo_typeof.case_10 x_a0, EoCases.__eo_typeof.case_11 x_a0, EoCases.__eo_typeof.case_12 x_a0, EoCases.__eo_typeof.case_13 x_a0, EoCases.__eo_typeof.case_14 x_a0, EoCases.__eo_typeof.case_15 x_a0, EoCases.__eo_typeof.case_16 x_a0, EoCases.__eo_typeof.case_17 x_a0, EoCases.__eo_typeof.case_18 x_a0, EoCases.__eo_typeof.case_19 x_a0, EoCases.__eo_typeof.case_20 x_a0, EoCases.__eo_typeof.case_21 x_a0, EoCases.__eo_typeof.case_22 x_a0, EoCases.__eo_typeof.case_23 x_a0, EoCases.__eo_typeof.case_24 x_a0, EoCases.__eo_typeof.case_25 x_a0, EoCases.__eo_typeof.case_26 x_a0] HasStuck.stuck) := by
-  conv => lhs; unfold __eo_typeof
-  unfold EoCases.__eo_typeof.case_0 EoCases.__eo_typeof.case_1 EoCases.__eo_typeof.case_2 EoCases.__eo_typeof.case_3 EoCases.__eo_typeof.case_4 EoCases.__eo_typeof.case_5 EoCases.__eo_typeof.case_6 EoCases.__eo_typeof.case_7 EoCases.__eo_typeof.case_8 EoCases.__eo_typeof.case_9 EoCases.__eo_typeof.case_10 EoCases.__eo_typeof.case_11 EoCases.__eo_typeof.case_12 EoCases.__eo_typeof.case_13 EoCases.__eo_typeof.case_14 EoCases.__eo_typeof.case_15 EoCases.__eo_typeof.case_16 EoCases.__eo_typeof.case_17 EoCases.__eo_typeof.case_18 EoCases.__eo_typeof.case_19 EoCases.__eo_typeof.case_20 EoCases.__eo_typeof.case_21 EoCases.__eo_typeof.case_22 EoCases.__eo_typeof.case_23 EoCases.__eo_typeof.case_24 EoCases.__eo_typeof.case_25 EoCases.__eo_typeof.case_26
-  logos_eq
+  logos_eq_large
 
 theorem body_eo__24eo_5ftypeof_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Term) (x_a0 : _)
     (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) :

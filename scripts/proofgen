@@ -40,9 +40,13 @@ TRACE_VERSION = 1
 # A program of at least this many cases has its `rust_eq` proved by
 # `logos_eq_large` (proofs/PathosProofs/Tactic.lean), by evaluation, where
 # `logos_eq`'s simplification is quadratic in the cases (docs/proofs.md,
-# "Large functions"). CPC's largest below it has 79 cases (`$run_evaluate`),
-# its smallest above it 209 (`$eo_typeof`).
-LARGE_CASES = 100
+# "Large functions"), from a few dozen cases on: `$run_evaluate`'s (79
+# cases) took 303 s by `logos_eq` and 4 s by `logos_eq_large` (2026-12-05).
+# Below it `logos_eq` is as fast or faster, and `logos_eq_large` cannot do
+# every function (`$eo_is_list_nil` matches on an integer). CPC's largest
+# below it has 21 cases (`$eo_is_list_nil`), its smallest above it 27
+# (`$bv_mk_bitblast_step`).
+LARGE_CASES = 25
 
 
 def split_top(s):

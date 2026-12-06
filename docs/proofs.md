@@ -694,9 +694,25 @@ function's match and, in every branch, simplifies the whole list that
 `firstSome` tries: quadratic, past `simp`'s `maxSteps` (100,000), and with
 2,000,000 steps past the 2,000,000 heartbeats (it does not finish in 50
 minutes without limits). `scripts/proofgen` now proves the `rust_eq` of a
-program of 100 cases or more (`LARGE_CASES`; in CPC `$eo_typeof`, and
-`$eo_cmd_step_proven` when what it calls is proved) with `logos_eq_large`
-(`Tactic.lean`), and nothing unfolded first. The others keep `logos_eq`.
+program of 25 cases or more (`LARGE_CASES`; in CPC `$eo_typeof`,
+`$eo_cmd_step_proven`, `$eo_to_smt`, `$smtx_typeof`, `$run_evaluate`,
+`$eo_translatable_rule_args` and `$bv_mk_bitblast_step`) with
+`logos_eq_large` (`Tactic.lean`), and nothing unfolded first. The others
+keep `logos_eq`.
+
+The threshold was 100 until 2026-12-05, when a profile of the part with
+`$run_evaluate` (79 cases; the longest part off the chain of
+`$eo_cmd_step_proven`, about 800 s in CI) showed its `rust_eq` taking 303 s
+of the part's 332 s here: `logos_eq` unfolded and split the function in
+about 8 s, then simplified the list of cases in each of the branches, 4 to
+7 s each (73 of them over 1 s). By `logos_eq_large` the theorem takes 4 s.
+Measured on each `rust_eq` alone, with `logos_eq` then `logos_eq_large`
+(the module's wall time, about 1.5 s of it the imports):
+`$eo_translatable_rule_args` (65 cases) 68 s and 22 s,
+`$bv_mk_bitblast_step` (27) 10 s and 4 s, `$str_reduction_pred` (16) 4.3 s
+and 2.7 s, `$eo_to_smt_type` (17) 2.7 s and 2.2 s, but `$eo_nil` (20) 3 s
+and 19 s, and `$eo_is_list_nil` (21) does not evaluate (a case matches on
+an integer). Below 25 cases `logos_eq` stays.
 
 `logos_eq_large` is a proof by evaluation, with no `simp`, no `split` and
 no equation lemma:
