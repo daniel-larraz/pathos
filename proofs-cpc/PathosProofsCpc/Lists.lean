@@ -465,12 +465,6 @@ theorem eoList_ne_stuck {xf e : Eo.Term} (he : e ≠ Eo.Term.Stuck) :
   | [] => he
   | _ :: _ => by simp [eoList]
 
-theorem eoList_append (xf e : Eo.Term) (xs ys : List Eo.Term) :
-    eoList xf e (xs ++ ys) = eoList xf (eoList xf e ys) xs := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih => simp [eoList, ih]
-
 /-- logos's `list_concat_rec` puts the elements of the first list before
 the second, whole. -/
 theorem concat_rec_eoList {xf xr b : Eo.Term}

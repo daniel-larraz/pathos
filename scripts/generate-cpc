@@ -110,13 +110,16 @@ source "$root/difftest.env"
 # cvc5/ethos's main (branch rust-meta-list-diff of HARNESS_REPO, which
 # --from-note looks in): the runtime's eo::list_diff and eo::list_inter
 # keep of the second list only the elements that pair off with one of the
-# first, instead of copying and counting all of it (the runtime only, so
-# the Lean is still logos's).
-default_rev=8e9363f4873b3d49e4b630935032983c17e7ce47
+# first, instead of copying and counting all of it; and on that, one more
+# commit (branch rust-meta-list-ends of HARNESS_REPO): the runtime keeps,
+# for each list it has walked to its nil, where it ends, so that eo::cons
+# and eo::list_concat on a list built onto an earlier one do not walk the
+# earlier one again (the runtime only, so the Lean is still logos's).
+default_rev=9ee03e22193d65afdbde069c430f5161a65f78b5
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=8e9363f4873b3d49e4b630935032983c17e7ce47
+mini_default_rev=9ee03e22193d65afdbde069c430f5161a65f78b5
 mini_logos_rev=c88e4c2d16e9e5da9c5a234552a259092a669219
 
 me=generate-cpc

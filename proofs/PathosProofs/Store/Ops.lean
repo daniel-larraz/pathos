@@ -7,6 +7,7 @@ public import PathosProofs.Store.Rep
 public import MiniCacheSem
 public import PathosProofs.Store.Cache
 public import PathosProofs.Store.Jumps
+public import PathosProofs.Store.Ends
 
 /-!
 # The store's operations on terms
@@ -195,6 +196,9 @@ structure Store.Inv (s : Store) : Prop where
   /-- The jump pointers of `state_nth` lead where the walk down a state
   list would (Store/Jumps.lean). -/
   jumps : JumpsOK s.nodes.val s.state_jumps.val
+  /-- The entries of `list_end`'s table say where lists end
+  (Store/Ends.lean). -/
+  ends : EndsOK s.nodes.val s.list_ends.val
 
 theorem Store.Wf.data {s : Store} (h : s.Wf) (t : Nat) (ht : t < s.nodes.length) :
     (s.nodes.val[t]!).Wf s.nodes.val :=
@@ -217,18 +221,20 @@ theorem Store.intern_inv (s : Store) (data : TermData) (hinv : s.Inv)
     simp only at hr ⊢
     obtain ⟨hlt, hdata, hshape⟩ := hr
     have hcache : CacheInv s' := by
-      have hp := hext.2.2.2.2.2.1
+      have hp := hext.2.2.2.2.2.2.1
       constructor
       · rw [hp]; exact hinv.cache.wf
       · intro e he
         rw [hp] at he
         exact (hinv.cache.entries e he).mono hext.1
-      · exact (hinv.cache.types.mono hext.1).extend hext.2.2.2.2.2.2
-      · obtain ⟨⟨k, hk⟩, hst⟩ := hext.2.2.2.2.2.2
+      · exact (hinv.cache.types.mono hext.1).extend hext.2.2.2.2.2.2.2
+      · obtain ⟨⟨k, hk⟩, hst⟩ := hext.2.2.2.2.2.2.2
         rw [hst, hk, typesFilled_extend]; exact hinv.cache.count
     have hjumps : JumpsOK s'.nodes.val s'.state_jumps.val := by
       rw [hext.2.2.2.2.1]; exact hinv.jumps.mono hext.1
-    refine ⟨⟨htable, ?_, hcache, hjumps⟩, hext, hlt, hdata⟩
+    have hends : EndsOK s'.nodes.val s'.list_ends.val := by
+      rw [hext.2.2.2.2.2.1]; exact hinv.ends.mono hext.1
+    refine ⟨⟨htable, ?_, hcache, hjumps, hends⟩, hext, hlt, hdata⟩
     rcases hshape with hsame | happ
     · constructor
       · simp only [alloc.vec.Vec.length, hsame]; exact hinv.terms.nonempty
