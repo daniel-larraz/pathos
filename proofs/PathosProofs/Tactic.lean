@@ -1047,6 +1047,28 @@ groups in groups (`cases_<d>_<g>`). A group answers what the first of its
 cases that answers does (`∀ d, firstSome [the cases] d = res`), or none of
 its cases answers. -/
 
+namespace GroupFacts
+
+/-- The tactic that names the facts of `hc`, `f₁ = none ∧ … ∧ fₙ = none`
+(a group's members gave `none`), `n₁` … `nₙ`: one conjunct at a time,
+`obtain ⟨n₁, hc⟩ := hc` and so on. Not `obtain ⟨n₁, …, nₙ⟩ := hc`, which
+takes time that grows as about the fourth power of n (Lean 4.36's `rcases`
+on a flat pattern: 1.4 s for 128 facts, 22 s for 256, alone; in
+`$eo_cmd_step_proven`'s body, a group of 256 took 215 s and one of 512,
+with groups of eight, most of an hour). One at a time, 512 take half a
+second alone. -/
+meta def nameFacts (hc : Lean.Ident) (ns : Array Lean.Ident) :
+    Lean.MacroM (Lean.TSyntax `tactic) := do
+  if ns.size == 1 then return ← `(tactic| have $(ns[0]!):ident := $hc)
+  let mut ts : Array (Lean.TSyntax `tactic) := #[]
+  for i in [0:ns.size - 2] do
+    ts := ts.push (← `(tactic| obtain ⟨$(ns[i]!):ident, $hc:ident⟩ := $hc:ident))
+  ts := ts.push (← `(tactic|
+    obtain ⟨$(ns[ns.size - 2]!):ident, $(ns[ns.size - 1]!):ident⟩ := $hc:ident))
+  `(tactic| ($[$ts];*))
+
+end GroupFacts
+
 /-- `group_step with spec as ⟨s', hinv, hc⟩ growing hG carrying … split heq
 none pat using …`: a group or a body tries a member (a case or a group)
 whose specification is `spec`. If the member answers, so does the whole,
@@ -1066,8 +1088,7 @@ macro_rules
     let o := Lean.mkIdent `o
     let hg := Lean.mkIdent `hg
     let ns' := ns.getElems
-    let bind ← if ns'.size == 1 then `(tactic| have $(ns'[0]!):ident := $hc)
-      else `(tactic| obtain ⟨$ns,*⟩ := $hc)
+    let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
       step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
       transport $hg at $hs*
@@ -1100,8 +1121,7 @@ macro_rules
     let o := Lean.mkIdent `o
     let hg := Lean.mkIdent `hg
     let ns' := ns.getElems
-    let bind ← if ns'.size == 1 then `(tactic| have $(ns'[0]!):ident := $hc)
-      else `(tactic| obtain ⟨$ns,*⟩ := $hc)
+    let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
       step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
       transport $hg at $hs*
@@ -1305,8 +1325,7 @@ macro_rules
     let hlast := Lean.mkIdent `hlast
     let hg := Lean.mkIdent `hg
     let ns' := ns.getElems
-    let bind ← if ns'.size == 1 then `(tactic| have $(ns'[0]!):ident := $hc)
-      else `(tactic| obtain ⟨$ns,*⟩ := $hc)
+    let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
       step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
       transport $hg at $hs*
@@ -1352,8 +1371,7 @@ macro_rules
     let hlast := Lean.mkIdent `hlast
     let hg := Lean.mkIdent `hg
     let ns' := ns.getElems
-    let bind ← if ns'.size == 1 then `(tactic| have $(ns'[0]!):ident := $hc)
-      else `(tactic| obtain ⟨$ns,*⟩ := $hc)
+    let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
       step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
       transport $hg at $hs*
