@@ -113,10 +113,22 @@ fn prepare_with(opts: Options, caching: bool) -> Result<(State, Rc<RefCell<adapt
 
 fn run(inv: &Invocation) -> Result<Verdict> {
     let (mut st, built) = prepare(!inv.no_cache)?;
+    let verdict = run_with(inv, &mut st, &built);
+    // The process ends once the verdict is written, and the operating
+    // system takes its memory back at once: freeing the stores and tables
+    // of the front end and of the checker piece by piece before that would
+    // only take time (a few percent of a large proof's). Nothing in them
+    // is still to be written.
+    std::mem::forget(st);
+    std::mem::forget(built);
+    verdict
+}
+
+fn run_with(inv: &Invocation, st: &mut State, built: &RefCell<adapter::Built>) -> Result<Verdict> {
     if let Some(depth) = inv.depth {
         built.borrow_mut().set_depth(depth);
     }
-    include_file(&mut st, &inv.file, false, false, None)?;
+    include_file(st, &inv.file, false, false, None)?;
     if inv.profile {
         // a run of its own, before the one that gives the verdict
         let report = built.borrow_mut().profile()?;
