@@ -35,8 +35,10 @@ building on it. Restructure when the code calls for it.
   --stats-option-sets`, on Linux and on each of the six platforms.
   Keep it green: format with `cargo fmt`, and treat Clippy warnings as errors.
 - The Proofs workflow (`.github/workflows/proofs.yml`, nightly and on
-  demand) builds the Lean proofs, CpcMini's and the full CPC's, and audits
-  their axioms. It can take hours when much has to be built; a change to
+  demand) builds the Lean proofs, CpcMini's and the full CPC's, audits
+  their axioms, and fails on a Lean command of more than 2*10^9 heartbeats
+  that `proofs/heartbeats-allowed.txt` does not allow
+  (`scripts/proofs-heartbeats`). It can take hours when much has to be built; a change to
   the checkers, the proofs or their pins needs a green run.
 - `scripts/proofs-build [--cpc]` builds the proofs locally under a memory
   cap and runs `scripts/proofs-axioms`; `--no-build` runs only the checks.

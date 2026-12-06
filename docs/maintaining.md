@@ -165,8 +165,10 @@ steps 1 to 4 but for `REFERENCE_REV` and the hand-written proofs; the re-pin dry
    there is"), and update the hand-written proofs that a changed
    declaration touches.
 5. Run the Proofs workflow (`proofs.yml`) on the branch: the theorem, the
-   proofs of all programs and the axiom audit must pass at the new pins
-   before the branch lands. logos's CI publishes the build of its proofs
+   proofs of all programs, the axiom audit and the heartbeats' check
+   (`scripts/proofs-heartbeats`; a new logos or Aeneas can make commands
+   heavier, and an entry of `proofs/heartbeats-allowed.txt` needs a reason)
+   must pass at the new pins before the branch lands. logos's CI publishes the build of its proofs
    for each commit of its `main` (the pre-release `build-<commit>` of
    cvc5/logos), which the workflow downloads (`scripts/logos-proofs-fetch`)
    instead of building them for hours; [proofs.md](proofs.md), "Building

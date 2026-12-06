@@ -144,7 +144,7 @@ class Sources:
                     s = s.strip()
                     if in_doc or s.startswith("/-"):
                         in_doc = "-/" not in s[2:] if not in_doc else "-/" not in s
-                    elif s and not s.startswith(("--", "set_option ", "@[")):
+                    elif s and s != "mutual" and not s.startswith(("--", "set_option ", "@[")):
                         break
             for i in range(line - 1, -1, -1):
                 m = DECL.match(lines[i])

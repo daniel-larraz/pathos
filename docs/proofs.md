@@ -1681,6 +1681,50 @@ cached and built incrementally:
   took longer (`Part0` 190 s against 141, `Part2` and `Part3` twice as
   long), while two CpcCtors parts side by side made a peak of 12.5 GB
   under the 14 GB cap (their peaks, 7.8 and 7.4 GB, did not coincide).
+- **Heartbeats of each command.** Both lakefiles pass Lean's profiler,
+  in heartbeats, to the package's own modules (`moreLeanArgs`:
+  `trace.profiler`, `trace.profiler.useHeartbeats`,
+  `trace.profiler.threshold=1000000000`), so Lake's output has a line for
+  each command (a theorem, its proof elaborated apart, `[Elab.async]`, an
+  equation lemma or a match splitter made on demand) of 10^9 heartbeats or
+  more, also for a module it replays. Heartbeats count allocations, the
+  unit of `maxHeartbeats` (in thousands there), and do not depend on the
+  runner's speed. `scripts/proofs-heartbeats` reads that output: a command
+  over 2*10^9 (CpcProofs's `-DmaxHeartbeats=2000000`, which local
+  `set_option maxHeartbeats` raise in about 370 places) fails unless
+  `proofs/heartbeats-allowed.txt` allows it, and each job writes the 20
+  heaviest commands to its summary. An entry is a path glob, a declaration
+  glob, a ceiling and a reason; the first that matches decides, and a
+  command over its ceiling fails too. A generated proof is allowed by a
+  glob of the parts (`proofs-cpc/CpcProofs/Part*.lean`: proofgen
+  renumbers them) and its theorem's name, which comes from the program and
+  the case and stays, with a ceiling about a quarter above what it used;
+  an entry by path alone would let every theorem of the parts grow to its
+  ceiling unseen. Hand-written proofs name their declarations too. `moreLeanArgs`, unlike the
+  `weakLeanArgs` cvc5/logos#557 uses, are in each module's trace: a module
+  built without the profiler (main's cache before this) is built again,
+  once, rather than replayed silently, and the arguments of the
+  dependencies are their own packages' (Lake: a library's arguments are its
+  package's), so logos's, Aeneas's and Mathlib's traces do not change. In
+  the workflow the jobs that end a build (`mini`, `base` without batches,
+  `final`, whose build replays every module) enforce it; `base` with
+  batches and the batches only report. A job that fails it saves its build
+  like an unfinished one, so the rerun after a fix resumes. From scratch
+  (run 47695962715, 2026-12-06, logos `c88e4c2d`): no command of `proofs/`
+  reached 10^9; of `proofs-cpc/`, 29 did, the heaviest the translated
+  checker's three largest `mutual` blocks (1.08 to 1.25*10^9) and the
+  generated specs and `rust_eq`s, and four went over 2*10^9, each the spec
+  of case 0 of a program that proofgen gives a limit of its own (three
+  long cases, 659 to 1,618 store steps, and the 16 arguments of
+  `$eo_prog_bv-extract-mult-leading-bit`): `$eo_prog_concat_cprop`'s at
+  8.5*10^9, the other three at 2.4 to 4.6*10^9. They are the allowlist's
+  four entries. The profiler cost no time that the runners' differences
+  do not hide: the 89 parts took 223.6 minutes of Lean against 225.0 in
+  `part-seconds.tsv` and 259.2 in main's from-scratch run of the same
+  morning (47657879015), the base's own modules 33.0 against 30.0; the peaks of
+  memory of the base and the batches were within 650 MiB of that run's
+  (8.6 against 9.1 GB in the base, 10.6 against 10.4 in the largest
+  batch), CpcMini's 4.6 against 3.4 GB.
 - **logos's proofs** are built by up to three jobs in a row (each
   `scripts/logos-proofs-build --budget 150`: stopped after 150 minutes, it
   saves what Lake finished and the next job continues; an interrupted

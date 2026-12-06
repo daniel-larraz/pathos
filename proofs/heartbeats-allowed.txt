@@ -5,8 +5,38 @@
 #   PATH DECLARATION HEARTBEATS REASON...
 #
 # PATH a glob of the source file from the repository's root, DECLARATION a
-# glob of the declaration's name, HEARTBEATS the most it may use. The first
-# entry that matches decides. For generated code an entry by path alone
-# (DECLARATION `*`) is an allowance for the module, which survives what is
-# generated being renamed or renumbered; for hand-written proofs, name the
-# declaration. Give the reason, and what would make it cheaper.
+# glob of the declaration's name, HEARTBEATS the most it may use (a command
+# over it fails too). The first entry that matches decides. Give the
+# reason, and what would make it cheaper.
+#
+# For generated proofs, PATH is a glob of the parts (proofgen renumbers
+# them when the programs change) and DECLARATION the theorem, whose name
+# comes from the program and the case and so stays; a ceiling about a
+# quarter above what it used. An entry by path alone (DECLARATION `*`)
+# would let any theorem of the parts grow to it unseen. For hand-written
+# proofs, name the declaration too.
+#
+# Seeded from Proofs run 47695962715 (2026-12-06, from scratch, logos
+# c88e4c2d): of 29 commands of the proofs of 10^9 heartbeats or more, these
+# four used more than 2*10^9; none of proofs/ (CpcMini) reached 10^9. All
+# four are the spec of case 0 of a program whose proofs run under a limit
+# of their own (`set_option maxHeartbeats ... in`, which scripts/proofgen
+# writes), well within it: the generated proofs' cost per step of a case
+# (docs/proofs.md, "Long cases: what a step costs").
+
+# A long case: 1,618 store steps, so proofgen's limit of 30,000 (thousand)
+# heartbeats a step (HEARTBEATS_PER_STEP), 48,540,000. 8,507,241,669 in
+# that run. Cheaper with a cheaper step, or the case split in two.
+proofs-cpc/CpcProofs/Part*.lean  case_0_eo__24eo_5fprog_5fconcat_5fcprop_spec  1.05e10  generated: long case of $eo_prog_concat_cprop (1,618 steps)
+
+# proofgen.toml's [heartbeats] entry, 25,000,000 (its case 0 has 16
+# arguments: docs/proofs.md, "Generated proofs"). 4,603,979,866 in that run.
+proofs-cpc/CpcProofs/Part*.lean  case_0_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit_spec  6e9  generated: $eo_prog_bv-extract-mult-leading-bit, case 0 of 16 arguments ([heartbeats] in proofgen.toml)
+
+# A long case: 1,558 store steps (limit 46,740,000). 4,579,742,737 in
+# that run.
+proofs-cpc/CpcProofs/Part*.lean  case_0_eo__24str_5fre_5fconsume_spec  6e9  generated: long case of $str_re_consume (1,558 steps)
+
+# A long case: 659 store steps (limit 19,770,000). 2,441,176,421 in that
+# run.
+proofs-cpc/CpcProofs/Part*.lean  case_0_eo__24eo_5fprog_5fbv_2dsmulo_2delim_spec  3.2e9  generated: long case of $eo_prog_bv-smulo-elim (659 steps)
