@@ -354,7 +354,7 @@ snapshot, and Ethos. Every run is under a memory cap and a time limit.
 These figures are dated: they were measured once, on 2026-11-18, before
 the proofs, and not since. Among what has changed: the checker's stack
 and default depth (16,384 then, 262,144 now, since Ethos `60e3e86c`),
-the CPC it is compiled from (logos `a3232131` then, `0fddfb6b` now, which
+the CPC it is compiled from (logos `a3232131` then, `c88e4c2d` now, which
 translates `lambda`), and the generator and runtime (for example how lists
 are built, cvc5/ethos#303 and #304). `scripts/compare-logos` measures them
 again.

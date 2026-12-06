@@ -19,7 +19,7 @@ of each:
   (`LOGOS_REV` in `difftest.env`), and its Lean definitions and soundness
   proofs are what the theorem is about and rests on (`LOGOS_PROOFS_REV` in
   [proofs/pins.env](../proofs/pins.env)). The two are the same revision
-  (`0fddfb6b`), and `scripts/proofs-build` checks that the other places
+  (`c88e4c2d`), and `scripts/proofs-build` checks that the other places
   that name it agree.
 
 A workflow of its own, [drift.yml](../.github/workflows/drift.yml) ("Drift
@@ -135,7 +135,7 @@ Like the Ethos job it blocks nothing.
 Four runs show the outcomes (2026-12-02, pathos `982b2f88`, locally;
 times on a warm work directory, the first run takes about a minute more
 to clone logos and build the generator). The program counts are of that
-time; the checker has 1,134 programs at `0fddfb6b`.
+time; the checker has 1,134 programs at `c88e4c2d`.
 
 | logos | Result |
 | --- | --- |
