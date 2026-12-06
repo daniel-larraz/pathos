@@ -1310,6 +1310,18 @@ program has the same result (`∀ d, firstSome [its cases] d = f ys`); its
 members are tried with `group_round_step` and, in the round,
 `body_group_round_step`.
 
+Where no member answers, the facts that its cases gave `none` are named
+one at a time (`obtain ⟨hl_i, hc⟩ := hc`, `GroupFacts.nameFacts` in
+`Tactic.lean`). One `obtain ⟨hl_0, …, hl_n⟩ := hc` for them all takes
+time that grows as about n⁴ (Lean 4.36's `rcases` on a flat pattern):
+alone, 1.4 s for 128 facts and 22 s for 256. With groups of eight,
+`$eo_cmd_step_proven`'s body tries a group of 512 cases, and that one
+`obtain` took 3,380 s of the body's proof (locally,
+2026-12-05; its part took 3,415 to 4,296 s in CI, against 866 to 899 s
+with groups of four, where two groups of 256 took 210 and 220 s). One at
+a time, a module of the body's proof alone builds in 41 s (3,424 s
+before), and the whole part in 301 s locally.
+
 **Conditionals** (step 4). `eo::ite c a b` and the native `ite` are
 functions of their own in the Rust (`if_k`), and the proof of each is a
 statement proved in place, as a requirement's is: the function gives a
