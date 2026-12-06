@@ -148,6 +148,7 @@ jobs:
       # proofs: for these pins, complete or not (an earlier job of this run,
       # or a run that stopped), or else for other pins.
       - name: Restore logos's proofs
+        id: restore
         uses: actions/cache/restore@v6
         with:
           path: |
@@ -221,10 +222,13 @@ jobs:
 
       # Saved whenever they were (re)built, even after a failure or a
       # cancellation, so that the next job or run resumes, or fetched (the
-      # proofs job restores them from here); not when they were already.
+      # proofs job restores them from here), or found complete in an entry
+      # for other pins (a new logos revision whose proofs Lake finds up to
+      # date: the proofs jobs restore by these pins only); not when an entry
+      # for these pins had them already.
       - name: Save logos's proofs
         id: save
-        if: always() && (steps.warm.outputs.built == 'false' || steps.fetch.outputs.fetched == 'true')
+        if: always() && (steps.warm.outputs.built == 'false' || steps.fetch.outputs.fetched == 'true' || !startsWith(steps.restore.outputs.cache-matched-key, steps.key.outputs.prefix))
         uses: actions/cache/save@v6
         with:
           path: |
