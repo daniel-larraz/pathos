@@ -350,6 +350,49 @@ macro_rules
         | rfl
         | (exfalso; apply $h; first | rfl | assumption)))
 
+open Lean Meta Elab Tactic in
+/-- `case_context`: clears what a goal about a case's function does not need,
+the goal being that the function answers `none` on some terms: keeps those
+terms (what the goal names, and what their types name) and the propositions
+about nothing else, and clears the rest (the handles, the stores, their
+invariants and the facts about them) as far as it can. The case is then
+closed in a context of a few hypotheses rather than the whole proof's:
+`subst_vars` and `simp_all` go over every hypothesis, and in a long case
+(`$eo_prog_bv-extract-mult-leading-bit`, 107 operations on the store)
+`no_match_ne`'s 118 `subst_vars` took 144 s of its part's 402 s; with
+this the part takes 174 s, against 426 s side by side (2026-12-05). -/
+elab "case_context" : tactic => do
+  let g ← getMainGoal
+  let g ← g.withContext do
+    let lctx ← getLCtx
+    -- what the goal names, and what the types of those name
+    let mut keep : FVarIdSet := (collectFVars {} (← instantiateMVars (← g.getType))).fvarSet
+    let mut changed := true
+    while changed do
+      changed := false
+      for d in lctx do
+        if d.isImplementationDetail || !keep.contains d.fvarId then continue
+        for x in (collectFVars {} (← instantiateMVars d.type)).fvarSet do
+          unless keep.contains x do
+            keep := keep.insert x
+            changed := true
+    -- the propositions about those only
+    let mut props : Array FVarId := #[]
+    for d in lctx do
+      if d.isImplementationDetail || keep.contains d.fvarId then continue
+      if ← isProp d.type then
+        let xs := (collectFVars {} (← instantiateMVars d.type)).fvarSet
+        if xs.toList.all keep.contains then props := props.push d.fvarId
+    keep := props.foldl (·.insert ·) keep
+    -- the rest cleared, the last first
+    let mut g := g
+    for d in lctx.decls.toArray.reverse do
+      let some d := d | continue
+      if d.isImplementationDetail || keep.contains d.fvarId then continue
+      g ← g.tryClear d.fvarId
+    return g
+  replaceMainGoal [g]
+
 /-- Ends a case at a place where its pattern does not match: the store has
 the invariant `hinv` and has grown as `hG` says, and the case's function
 `cd` (of the generated case file) answers `none`. The last is found by
@@ -362,6 +405,7 @@ macro_rules
     `(tactic| (
       simp only [Std.bind_ok, uncurry_apply_pair, ite_true, WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨$hinv, $hG, ?_⟩
+      case_context
       unfold $cd
       first
         | (split <;> nm_close)
@@ -381,6 +425,7 @@ macro_rules
       have hne := $hne
       simp only [Std.bind_ok, uncurry_apply_pair, ite_true, WP.dspec_ok, WP.uncurry'_pair]
       refine ⟨$hinv, $hG, ?_⟩
+      case_context
       unfold $cd
       first
         | (split <;> first

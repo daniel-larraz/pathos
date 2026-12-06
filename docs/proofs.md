@@ -818,6 +818,20 @@ quadratic or worse in the length of its case, each with its own fix
   (`open_more`), and nothing but the function at hand is unfolded.
   `bv-smulo-elim`'s case takes 76 s and 3.8 GB with this, and had not
   finished after 13 minutes with the first two fixes only.
+- **A pattern that failed, closed in the whole context.** Where a pattern
+  does not match, `no_match` and `no_match_ne` prove that the case's
+  function answers `none` by splitting its match and closing each branch
+  with `subst_vars`, `simp_all` and the like, which go over every
+  hypothesis: the handles, stores, invariants and facts of the steps so
+  far, none of which the goal (a statement about the case's function on a
+  few terms) needs. In `bv-extract-mult-leading-bit`'s case (16 arguments,
+  107 operations, 118 `pat_same`s), `no_match_ne`'s `subst_vars` took 144
+  s of its part's 402 s (2026-12-05, with the profiler). Both now clear
+  first what the goal does not name (`case_context`, `Tactic.lean`): its
+  part went from 426 s to 174 s, side by side on the same machine, and the
+  other parts of long cases (the bit-vector pull-ups, `Part77` to `Part85`)
+  by about half. A part of many short cases (`Part5`, `Part25`) takes the
+  same time as before.
 
 Two things follow from a step costing the same wherever it is:
 
