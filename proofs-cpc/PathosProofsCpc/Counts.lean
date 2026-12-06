@@ -659,7 +659,7 @@ def selectL (paired : Bool) : List Term → List Term → List Term
 
 /-- Looking `t` up and using one: whether `R` has `t`, and the table of
 `R.erase t`. -/
-theorem take_one {tc : table.TermCounts} {R keys : List Term} {counts : List Nat}
+theorem take_one_found {tc : table.TermCounts} {R keys : List Term} {counts : List Nat}
     (hTC : TC tc keys counts) (hcnt : ∀ k, k < keys.length → counts[k]! = R.count keys[k]!)
     (hsub : ∀ t ∈ R, t ∈ keys) (t : Term) (o : Option Std.Usize)
     (ho : match o with
@@ -728,7 +728,7 @@ theorem multiset_select_loop_spec (xs : Slice Term) (paired : Bool) (R0 : List T
       step as ⟨t, ht⟩
       obtain ⟨keys, cnts, hTC, hcnt, hsub⟩ := hTL
       step with entry_spec counts hTC t as ⟨o, ho⟩
-      step with take_one hTC hcnt hsub t o ho as ⟨c1, found, hr1, hr2⟩
+      step with take_one_found hTC hcnt hsub t o ho as ⟨c1, found, hr1, hr2⟩
       subst hr2
       have hcap : out.val.length < Usize.max := by scalar_tac
       split
@@ -762,6 +762,137 @@ theorem multiset_select_spec (xs ys : Slice Term) (paired : Bool) (hys : ys.leng
   step with multiset_spec ys hys h64 as ⟨tc, htc⟩
   exact multiset_select_loop_spec xs paired ys.val h64 tc (alloc.vec.Vec.new Term) 0#usize
     ys.val (by simp) (by simp) htc.tclist (by simp)
+
+/-! ## The elements of a second list that pair off with a first
+
+`eo::list_diff` and `eo::list_inter` keep of their second list only the
+elements that pair off with one of the first (`list_matches`): the first
+list's elements are counted, and each element of the second list is looked
+up and takes one of its term's count, if one is left. What the selection
+gives is the same: which elements of `xs` pair off depends only on how many
+of each of their terms the other list has, up to the number in `xs`. -/
+
+/-- `take_one`: whether `R` has `t`, and the table of `R.erase t`. -/
+theorem take_one_spec (tc : table.TermCounts) {R : List Term} (h : TCList tc R) (t : Term) :
+    take_one tc t ⦃ r => r.1 = decide (t ∈ R) ∧ TCList r.2 (R.erase t) ⦄div := by
+  obtain ⟨keys, counts, hTC, hcnt, hsub⟩ := h
+  unfold take_one
+  step with entry_spec tc hTC t as ⟨o, ho⟩
+  cases o with
+  | none =>
+    simp only [WP.dspec_ok]
+    have htR : t ∉ R := fun e => ho (hsub t e)
+    rw [List.erase_of_not_mem htR]
+    exact ⟨by simp [htR], ⟨keys, counts, hTC, hcnt, hsub⟩⟩
+  | some p =>
+    obtain ⟨hp, hpt⟩ := ho
+    step with count_spec tc hTC p hp as ⟨c, hc⟩
+    step with remove_one_spec tc hTC p hp as ⟨tc2, _, hTC2⟩
+    simp only [WP.dspec_ok]
+    have hct : counts[p.val]! = R.count t := by rw [hcnt p.val hp, hpt]
+    refine ⟨?_, ⟨keys, _, hTC2, ?_, ?_⟩⟩
+    · have : (c.val > 0) ↔ t ∈ R := by
+        rw [hc, hct, gt_iff_lt, List.count_pos_iff]
+      simp only [decide_eq_decide]
+      constructor
+      · intro h; exact this.mp (by scalar_tac)
+      · intro h; have := this.mpr h; scalar_tac
+    · intro k hk
+      have hkc : k < counts.length := by rw [hTC.counts_len]; exact hk
+      by_cases hkp : k = p.val
+      · subst hkp
+        rw [getElem!_eq _ _ (by simp; omega), List.getElem_set_self, hct, hpt,
+          List.count_erase_self]
+      · have hne : keys[k]! ≠ t := by
+          intro e; apply hkp
+          apply (hTC.nodup.getElem_inj_iff (hi := hk) (hj := hp)).mp
+          rw [← getElem!_eq _ _ hk, ← getElem!_eq _ _ hp, e, hpt]
+        rw [getElem!_eq _ _ (by simp; omega), List.getElem_set_ne (Ne.symm hkp),
+          ← getElem!_eq _ _ hkc, hcnt k hk, List.count_erase_of_ne hne]
+    · intro x hx; exact hsub x (List.mem_of_mem_erase hx)
+
+/-- What `list_matches` keeps of `ys` against the multiset `R`: each term
+found in what is left of `R`, each find using one. -/
+def matchL : List Term → List Term → List Term
+  | _, [] => []
+  | R, y :: ys => if y ∈ R then y :: matchL (R.erase y) ys else matchL R ys
+
+theorem matchL_length_le : ∀ (R ys : List Term), (matchL R ys).length ≤ ys.length
+  | _, [] => by simp [matchL]
+  | R, y :: ys => by
+    unfold matchL
+    split
+    · have := matchL_length_le (R.erase y) ys; simp; omega
+    · have := matchL_length_le R ys; simp; omega
+
+/-- How many times `matchL` keeps a term: as many as both lists have. -/
+theorem count_matchL : ∀ (R ys : List Term) (t : Term),
+    (matchL R ys).count t = min (R.count t) (ys.count t)
+  | R, [], t => by simp [matchL]
+  | R, y :: ys, t => by
+    unfold matchL
+    by_cases hy : y ∈ R
+    · simp only [hy, ↓reduceIte, List.count_cons]
+      rw [count_matchL (R.erase y) ys t]
+      by_cases hty : y = t
+      · subst hty
+        have : 0 < R.count y := List.count_pos_iff.mpr hy
+        rw [List.count_erase_self]
+        simp only [beq_self_eq_true, ite_true]
+        omega
+      · rw [List.count_erase_of_ne (Ne.symm hty)]
+        simp [hty]
+    · simp only [hy, ↓reduceIte, List.count_cons]
+      rw [count_matchL R ys t]
+      by_cases hty : y = t
+      · subst hty
+        rw [List.count_eq_zero_of_not_mem hy]
+        simp
+      · simp [hty]
+
+/-- `selectL` against `R` depends on `R` only through how many times it has
+each term, up to the number in `xs`. -/
+theorem selectL_congr (paired : Bool) : ∀ (xs R R' : List Term),
+    (∀ t, min (R.count t) (xs.count t) = min (R'.count t) (xs.count t)) →
+    selectL paired xs R = selectL paired xs R'
+  | [], _, _, _ => by simp [selectL]
+  | x :: xs, R, R', h => by
+    simp only [selectL]
+    have hx := h x
+    have hpos : 0 < (x :: xs).count x := List.count_pos_iff.mpr (List.mem_cons_self ..)
+    have hmem : (x ∈ R) ↔ (x ∈ R') := by
+      rw [← List.count_pos_iff, ← List.count_pos_iff]
+      omega
+    have hdec : decide (x ∈ R) = decide (x ∈ R') := by simp [hmem]
+    rw [hdec]
+    congr 1
+    apply selectL_congr paired xs (R.erase x) (R'.erase x)
+    intro t
+    have ht := h t
+    by_cases htx : t = x
+    · subst htx
+      rw [List.count_cons_self] at ht
+      by_cases hr : t ∈ R
+      · have hr' : t ∈ R' := hmem.mp hr
+        have h1 : 0 < R.count t := List.count_pos_iff.mpr hr
+        have h2 : 0 < R'.count t := List.count_pos_iff.mpr hr'
+        rw [List.count_erase_self, List.count_erase_self]
+        omega
+      · have hr' : t ∉ R' := fun e => hr (hmem.mpr e)
+        rw [List.erase_of_not_mem hr, List.erase_of_not_mem hr',
+          List.count_eq_zero_of_not_mem hr, List.count_eq_zero_of_not_mem hr']
+    · rw [List.count_erase_of_ne htx, List.count_erase_of_ne htx]
+      rw [List.count_cons_of_ne (Ne.symm htx)] at ht
+      exact ht
+
+/-- Selecting against what `matchL` keeps of `ys` is selecting against
+`ys`. -/
+theorem selectL_matchL (paired : Bool) (xs ys : List Term) :
+    selectL paired xs (matchL xs ys) = selectL paired xs ys := by
+  apply selectL_congr
+  intro t
+  rw [count_matchL]
+  omega
 
 /-! ## Multiset inclusion -/
 
