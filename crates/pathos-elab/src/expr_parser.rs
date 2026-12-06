@@ -149,12 +149,8 @@ impl Parser<'_> {
                             let mut sf = StackFrame::new(ParseCtx::LetNextBind);
                             // Only let, which is only lexed in reference
                             // files, is checked for capture. eo::define is a
-                            // macro, for which capture is intended. With
-                            // refuse_capture (`pathos`), logos's rule is
-                            // checked instead (crate::capture), which
-                            // refuses only a let used under a binder that
-                            // rebinds one of its variables.
-                            sf.is_let = tok == Token::Let && !self.st.ck.opts.refuse_capture;
+                            // macro, for which capture is intended.
+                            sf.is_let = tok == Token::Let;
                             pstack.push(sf);
                             needs_update_ctx = true;
                             let_binders.push(Vec::new());

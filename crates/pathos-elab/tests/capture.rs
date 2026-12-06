@@ -3,11 +3,12 @@
 //! (cvc5/logos#552); anything else is read as Ethos reads it. Without the
 //! option, as in `pathos-eo`, every input here is read as Ethos reads it.
 //!
-//! Since cvc5/ethos#313, `let` is read only in reference files, by both:
-//! the tests of `let` assert their term in one. There Ethos refuses, more
-//! strictly, any binder inside a `let` of a variable free in the `let`'s
-//! term, used under the binder or not; `pathos-eo` does too, while
-//! `pathos` keeps logos's rule.
+//! Since cvc5/ethos#313, `let` is read only in reference files, under
+//! both option sets: the tests of `let` assert their term in one. There
+//! Ethos refuses any binder inside a `let` of a variable free in the
+//! `let`'s term, used under the binder or not, and so does the front end
+//! under both option sets, before `refuse_capture` would see a use. (The
+//! `pathos` binary reads no reference file, as logos does not.)
 
 use pathos_check::Options;
 use pathos_elab::{Parser, State};
@@ -113,19 +114,23 @@ fn ethos_ref(input: &str) -> Result<String, String> {
 }
 
 /// Ethos's error for a binder, inside a `let`, of a variable free in the
-/// `let`'s term (cvc5/ethos#313), which `pathos` does not give: it refuses
-/// only a `let` used under such a binder, as logos does.
+/// `let`'s term (cvc5/ethos#313), whether or not the `let` is used under
+/// it. `pathos` gives it too.
 const ETHOS_LET_CAPTURE: &str = "is bound in the scope of a let whose term has it as a free \
                                  variable";
 
-/// In a reference file, `pathos` refuses the input, with the message of a
-/// capture, while Ethos reads it or refuses it by its own rule.
+/// In a reference file, `pathos` refuses the input: by Ethos's rule for
+/// `let`, which Ethos gives too, or else with the message of a capture
+/// (a macro's), where Ethos reads it.
 #[track_caller]
 fn refused_ref(input: &str) {
     let e = cpc_ref(input).unwrap_err();
-    assert!(e.contains("would be captured"), "{e}");
-    if let Err(e) = ethos_ref(input) {
-        assert!(e.contains(ETHOS_LET_CAPTURE), "{e}");
+    match ethos_ref(input) {
+        Err(ee) => {
+            assert!(ee.contains(ETHOS_LET_CAPTURE), "{ee}");
+            assert_eq!(e, ee, "{input}");
+        }
+        Ok(_) => assert!(e.contains("would be captured"), "{e}"),
     }
 }
 
@@ -137,15 +142,14 @@ fn accepted_ref(input: &str) {
     assert_eq!(t, ethos_ref(input), "{input}");
 }
 
-/// In a reference file, `pathos` reads the input, while Ethos refuses it by
-/// its stricter rule: a binder inside a `let` of a variable free in the
-/// `let`'s term, used under the binder or not.
+/// In a reference file, `pathos` and Ethos refuse the input with Ethos's
+/// rule, though the `let` is not used under the binder: a binder inside a
+/// `let` of a variable free in the `let`'s term.
 #[track_caller]
-fn accepted_ref_where_ethos_refuses(input: &str) {
-    let t = cpc_ref(input);
-    assert!(t.is_ok(), "{input}: {t:?}");
-    let e = ethos_ref(input).unwrap_err();
+fn refused_ref_unused(input: &str) {
+    let e = cpc_ref(input).unwrap_err();
     assert!(e.contains(ETHOS_LET_CAPTURE), "{e}");
+    assert_eq!(Err(e), ethos_ref(input), "{input}");
 }
 
 #[test]
@@ -158,11 +162,12 @@ fn a_let_value_used_under_a_binder_of_its_variable_is_refused() {
     );
     let e = cpc_ref("(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y)))))")
         .unwrap_err();
+    // Ethos's rule refuses the inner binder, before the use of y
     assert_eq!(
         e,
-        "Error: t.smt2:3.63: Cannot substitute y here: it stands for a term mentioning the \
-         bound variable x, which a binder between its definition and this use rebinds, so x \
-         would be captured\n"
+        "Error: t.smt2:3.56: The variable (eo::var \"x\" Int) is bound in the scope of a let \
+         whose term has it as a free variable. Since let does not rename bound variables, this \
+         may capture the variable. Rename the bound variable.\n"
     );
 }
 
@@ -195,18 +200,13 @@ fn a_binder_of_the_same_name_and_another_type_is_refused_too() {
 
 #[test]
 fn a_let_without_capture_is_read_as_ethos_reads_it() {
-    // y is never used under the inner binder (a dead let)
-    accepted_ref_where_ethos_refuses(
+    // y is never used under the inner binder (a dead let): refused all the
+    // same, by Ethos's rule
+    refused_ref_unused(
         "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x (@var \"x\" Int))))))",
     );
-    assert_eq!(
-        cpc_ref(
-            "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x (@var \"x\" Int))))))"
-        ),
-        cpc_ref("(define t () (forall ((x Int)) (forall ((x Int)) (= x x))))"),
-    );
     // used only outside the inner binder
-    accepted_ref_where_ethos_refuses(
+    refused_ref_unused(
         "(define t () (forall ((x Int)) (let ((y x)) (and (P y) (forall ((x Int)) (P x))))))",
     );
     // the inner binder binds another name
@@ -234,7 +234,7 @@ fn a_let_without_capture_is_read_as_ethos_reads_it() {
 #[test]
 fn a_shadowed_let_name_counts_where_overloading_may_choose_it() {
     // the inner y is the one meant: no overloading
-    accepted_ref_where_ethos_refuses(
+    refused_ref_unused(
         "(define t () (forall ((x Int)) (let ((y x)) (forall ((x Int)) (let ((y 1)) (P y))))))",
     );
     // (as y Int) may choose either y
@@ -576,11 +576,10 @@ fn a_let_in_a_proof_is_an_unknown_symbol() {
 }
 
 /// In a reference file, a binder inside a `let` of a variable free in the
-/// `let`'s term is refused by Ethos (and `pathos-eo`) even where the `let`
-/// is not used under it; `pathos` reads it, as logos does
-/// (docs/ethos-differences.md).
+/// `let`'s term is refused, by Ethos and both pathos binaries' options,
+/// even where the `let` is not used under it.
 #[test]
-fn a_let_not_used_under_the_binder_is_read_by_pathos_and_refused_by_ethos() {
+fn a_let_not_used_under_the_binder_is_refused() {
     let read = |opts| -> Result<Vec<Term>, String> {
         let mut st = State::new(opts, Box::new(|_| {}), Box::new(|_| {}));
         for (text, name, is_signature, is_reference) in [
@@ -605,14 +604,15 @@ fn a_let_not_used_under_the_binder_is_read_by_pathos_and_refused_by_ethos() {
         }
         Ok(st.reference_assertions())
     };
-    assert_eq!(read(Options::cpc_checker()).map(|a| a.len()), Ok(1));
-    assert_eq!(
-        read(Options::default()),
-        Err(
-            "Error: t.smt2:1.65: The variable (eo::var \"x\" Int) is bound in the scope of a let \
-             whose term has it as a free variable. Since let does not rename bound variables, \
-             this may capture the variable. Rename the bound variable.\n"
-                .to_string()
-        )
-    );
+    for opts in [Options::cpc_checker(), Options::default()] {
+        assert_eq!(
+            read(opts),
+            Err(
+                "Error: t.smt2:1.65: The variable (eo::var \"x\" Int) is bound in the scope of a \
+                 let whose term has it as a free variable. Since let does not rename bound \
+                 variables, this may capture the variable. Rename the bound variable.\n"
+                    .to_string()
+            )
+        );
+    }
 }

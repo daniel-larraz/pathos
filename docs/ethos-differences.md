@@ -283,18 +283,6 @@ builds them.
 - `--show-config` prints pathos's own name and version.
 - `-t` and `-v` fail with `tracing not enabled in this build`, as a release
   build of Ethos does.
-- `Options::cpc_checker()`, the options `pathos` reads with and
-  `pathos-eo` never sets, read some inputs as logos does rather than as
-  Ethos ([pathos-cpc.md](pathos-cpc.md), "Where the front end of `pathos`
-  differs from `pathos-eo`'s"). One is capture by `let` in a reference
-  file: with them, `refuse_capture` refuses only a `let` used under a
-  binder that rebinds one of its variables, as logos does, not every
-  binder inside a `let` of a variable free in its term, as Ethos does
-  since #313 (`ExprParser::ensureNoLetCapture`). So `(assert (forall ((x
-  Int)) (let ((y (P x))) (Q y (forall ((x Int)) (P x))))))` is refused by
-  Ethos and `pathos-eo` and read with those options. `pathos` itself
-  reads no reference file. Probed (2026-12-06, Ethos `4387d4c6`); a case
-  of `crates/pathos-elab/tests/capture.rs`.
 
 ### The compiled CPC checker (`pathos`)
 

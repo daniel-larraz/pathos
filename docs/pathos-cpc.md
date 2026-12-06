@@ -175,28 +175,24 @@ options that are not Ethos's and that `pathos-eo` never sets
 
   Since #313, `let` is read only in reference files, by Ethos and by both
   pathos binaries, and in a proof it is an unknown symbol (`Could not find
-  symbol let. Note that let is not supported in proofs.`); cvc5 no longer
-  writes it in CPC proofs (cvc5/cvc5#13278). `pathos` reads no reference
-  file, so in what it reads the rule applies to `define` and
-  `eo::define`. In a reference file read with these options (by the front
-  end as a library, e.g. `crates/pathos-elab/tests/capture.rs`), `let`
-  follows logos's rule below, which refuses only a `let` used under a
-  binder that rebinds one of its variables, and not #313's stricter one,
-  which `pathos-eo` follows: Ethos refuses a binder, inside a `let`, of
-  any variable free in the `let`'s term, whether or not the `let` is
-  used under it. So `(assert (forall ((x Int)) (let ((y (P x))) (Q y
-  (forall ((x Int)) (P x))))))` is refused by Ethos and `pathos-eo` and
-  read by the front end with `refuse_capture`
-  ([ethos-differences.md](ethos-differences.md), "Options"). The `let`
-  above, asserted in a reference file `t.smt2`, is refused so:
+  symbol let. Note that let is not supported in proofs.`), as it is for
+  logos since cvc5/logos#555 (`c88e4c2d`); cvc5 no longer writes it in
+  CPC proofs (cvc5/cvc5#13278). The `pathos` binary ignores reference
+  files, as logos does, so in what it reads the rule applies to `define`
+  and `eo::define`. In a reference file the front end follows Ethos
+  `4387d4c6` under both option sets: a binder, inside a `let`, of a
+  variable free in the `let`'s term is an error whether or not the `let`
+  is used under it, so `(assert (forall ((x Int)) (let ((y (P x))) (Q y
+  (forall ((x Int)) (P x))))))` is refused, and that check comes before
+  the one below would see a use. An application of a macro that a binder
+  would capture is refused so:
 
   ```
-  Error: t.smt2:1.63: Cannot substitute y here: it stands for a term mentioning the bound variable x, which a binder between its definition and this use rebinds, so x would be captured
+  Error: t.cpc:2.42: Cannot apply f here: its argument 1 mentions the bound variable x, which a binder in the body of f rebinds, so x would be captured
   ```
 
-  and `pathos` prints such an error (for a macro, `Cannot apply f here:
-  ...`, below) on standard error, with exit status 1 and no verdict, as
-  for any other proof the front end cannot read. The tracking is lexical, as logos's
+  on standard error, with exit status 1 and no verdict, as for any other
+  proof the front end cannot read. The tracking is lexical, as logos's
   (`crates/pathos-elab/src/capture.rs`). Each name a binder binds carries
   its variable, and each `let` name the bound variables its value mentions
   (those bound inside the value do not count), with the number of binders
