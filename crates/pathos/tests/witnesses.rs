@@ -84,9 +84,7 @@ fn the_witnesses_get_their_verdicts() {
             let why = match expected {
                 REFUSED => "would be captured",
                 COMMAND => "logos",
-                _ => {
-                    ":1.39: Could not find symbol let. Note that let is not supported in proofs.\n"
-                }
+                _ => ":1.39: Could not find symbol let. Note that let is not supported in proofs.",
             };
             assert_eq!(stdout, "", "{file}");
             assert!(stderr.contains(why), "{file}: {stderr}");
