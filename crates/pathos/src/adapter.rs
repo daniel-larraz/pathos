@@ -66,6 +66,56 @@ enum Shape {
     IndexedDone(Constructor, CTerm, Vec<Term>),
 }
 
+/// The store's terms for the front-end terms converted so far.
+trait Memo {
+    fn get(&self, t: Term) -> Option<CTerm>;
+    fn insert(&mut self, t: Term, c: CTerm);
+    fn contains(&self, t: Term) -> bool {
+        self.get(t).is_some()
+    }
+}
+
+impl Memo for HashMap<Term, CTerm> {
+    fn get(&self, t: Term) -> Option<CTerm> {
+        HashMap::get(self, &t).copied()
+    }
+    fn insert(&mut self, t: Term, c: CTerm) {
+        HashMap::insert(self, t, c);
+    }
+}
+
+/// A table by handle. The conversion of a proof meets most of the proof's
+/// terms, and the front end's handles are its creation indices, so a vector
+/// that holds an entry for each takes no more room than a hash map of the
+/// same entries, and is looked up without hashing and with the terms of
+/// one command close together.
+struct ByHandle<T>(Vec<Option<T>>);
+
+impl<T: Copy> ByHandle<T> {
+    fn new() -> Self {
+        ByHandle(Vec::new())
+    }
+    fn get(&self, t: Term) -> Option<T> {
+        self.0.get(t.id() as usize).copied().flatten()
+    }
+    fn insert(&mut self, t: Term, v: T) {
+        let i = t.id() as usize;
+        if i >= self.0.len() {
+            self.0.resize(i + 1, None);
+        }
+        self.0[i] = Some(v);
+    }
+}
+
+impl Memo for ByHandle<CTerm> {
+    fn get(&self, t: Term) -> Option<CTerm> {
+        ByHandle::get(self, t)
+    }
+    fn insert(&mut self, t: Term, c: CTerm) {
+        ByHandle::insert(self, t, c);
+    }
+}
+
 /// A datatype of a parametric block, as declared.
 struct Template {
     /// The block it was declared in, by number.
@@ -104,7 +154,7 @@ pub struct Built {
     /// Symbols of the signature have identifiers below this.
     boundary: u32,
     /// The store's term for each front-end term converted so far.
-    memo: HashMap<Term, CTerm>,
+    memo: ByHandle<CTerm>,
     /// The sorts, constructors and selectors of the proof's datatypes.
     datatypes: HashMap<Term, CTerm>,
     /// The parametric datatypes, by their symbols, and what their
@@ -113,7 +163,13 @@ pub struct Built {
     roles: HashMap<Term, Role>,
     /// The head and the first argument of the applications asked about
     /// (see `head`).
-    heads: HashMap<Term, (Term, Option<Term>)>,
+    heads: ByHandle<(Term, Option<Term>)>,
+    /// The generated constructors of the signature's symbols met so far.
+    constructors: ByHandle<Constructor>,
+    /// The constants of the proof rules met so far, by rule.
+    rules: HashMap<Term, CTerm>,
+    /// The native numerals made so far, by value.
+    nats: Vec<Option<CTerm>>,
     next_block: usize,
     /// The instances built so far, numbered as logos numbers them.
     instances: HashMap<InstanceKey, Instance>,
@@ -160,7 +216,7 @@ impl Built {
             caching,
             depth: limits.depth,
             boundary,
-            memo: HashMap::default(),
+            memo: ByHandle::new(),
             datatypes: HashMap::default(),
             declared: HashMap::default(),
             templates: HashMap::default(),
@@ -170,7 +226,10 @@ impl Built {
             next_instance: 0,
             building: HashMap::default(),
             refused_symbols: HashMap::default(),
-            heads: HashMap::default(),
+            heads: ByHandle::new(),
+            constructors: ByHandle::new(),
+            rules: HashMap::default(),
+            nats: Vec::new(),
             next_const: 0,
             next_sort: 0,
             assumptions: Vec::new(),
@@ -188,9 +247,23 @@ impl Built {
     }
 
     fn raw_nat(&mut self, n: usize) -> Result<CTerm> {
-        self.store
+        // Premise indices repeat from step to step: the store's term for
+        // each is kept (the store would find it again, after building the
+        // number and hashing it).
+        if let Some(&Some(c)) = self.nats.get(n) {
+            return Ok(c);
+        }
+        let c = self
+            .store
             .raw(cc::Lit::Numeral(cc::Integer::from(n)))
-            .map_err(refused)
+            .map_err(refused)?;
+        if n < 1 << 20 {
+            if n >= self.nats.len() {
+                self.nats.resize(n + 1, None);
+            }
+            self.nats[n] = Some(c);
+        }
+        Ok(c)
     }
 
     /// A datatype's name as logos keeps it: a leading dot is doubled, so
@@ -223,8 +296,19 @@ impl Built {
         Ok(s)
     }
 
-    /// The generated constructor of a symbol of the signature.
-    fn constructor(st: &State, sym: Term) -> Result<Constructor> {
+    /// The generated constructor of a symbol of the signature, looked up
+    /// by name once per symbol.
+    fn constructor(&mut self, st: &State, sym: Term) -> Result<Constructor> {
+        if let Some(c) = self.constructors.get(sym) {
+            return Ok(c);
+        }
+        let c = Self::constructor_by_name(st, sym)?;
+        self.constructors.insert(sym, c);
+        Ok(c)
+    }
+
+    /// [`Built::constructor`], by the symbol's name.
+    fn constructor_by_name(st: &State, sym: Term) -> Result<Constructor> {
         let name = st.ck.store.symbol_name(sym).unwrap_or_default();
         let cname = match name {
             "eo::List" => "$eo_List".to_string(),
@@ -248,22 +332,23 @@ impl Built {
     /// down, so that the n questions take n steps together, not n squared.
     fn head(&mut self, st: &State, t: Term) -> (Term, Option<Term>) {
         let store = &st.ck.store;
-        let mut passed = Vec::new();
         let mut x = t;
         let mut first = None;
         let found = loop {
-            if let Some(&known) = self.heads.get(&x) {
+            if let Some(known) = self.heads.get(x) {
                 break known;
             }
             if store.kind(x) != Kind::APPLY {
                 break (x, first);
             }
-            passed.push(x);
             first = store.children(x).get(1).copied();
             x = store.child(x, 0);
         };
-        for x in passed {
-            self.heads.insert(x, found);
+        // the applications passed on the way down to `x`
+        let mut y = t;
+        while y != x {
+            self.heads.insert(y, found);
+            y = store.child(y, 0);
         }
         found
     }
@@ -338,7 +423,7 @@ impl Built {
                     return Ok(Shape::Leaf);
                 }
                 if self.is_signature_symbol(st, f) {
-                    let c = Self::constructor(st, f)?;
+                    let c = self.constructor(st, f)?;
                     let n = c.arity();
                     if n > 0 {
                         if children.len() - 1 < n {
@@ -370,7 +455,7 @@ impl Built {
                 if let &[f, ty] = children
                     && self.is_signature_symbol(st, f)
                 {
-                    let c = Self::constructor(st, f)?;
+                    let c = self.constructor(st, f)?;
                     if c.arity() == 1 {
                         return Ok(Shape::Indexed(c, vec![ty], Vec::new()));
                     }
@@ -441,7 +526,7 @@ impl Built {
                 self.store.literal(lit).map_err(refused)
             }
             Kind::Symbol(SymbolKind::Const) if t.id() < self.boundary => {
-                let c = Self::constructor(st, t)?;
+                let c = self.constructor(st, t)?;
                 if c.arity() != 0 {
                     return Err(unsupported(format!(
                         "{} without its indices",
@@ -467,17 +552,12 @@ impl Built {
 
     /// The store's term for `root`. `memo` holds the terms converted
     /// before, and takes the new ones.
-    fn convert_with(
-        &mut self,
-        st: &mut State,
-        root: Term,
-        memo: &mut HashMap<Term, CTerm>,
-    ) -> Result<CTerm> {
+    fn convert_with(&mut self, st: &mut State, root: Term, memo: &mut impl Memo) -> Result<CTerm> {
         // Terms can be deep, so no recursion: each term is visited once to
         // ask for its parts and once more to be built from them.
         let mut todo = vec![(root, false)];
         while let Some((t, parts_done)) = todo.pop() {
-            if memo.contains_key(&t) {
+            if memo.contains(t) {
                 continue;
             }
             let shape = match self.parametric(st, t)? {
@@ -497,16 +577,12 @@ impl Built {
                 todo.extend(
                     parts
                         .iter()
-                        .filter(|p| !memo.contains_key(p))
+                        .filter(|&&p| !memo.contains(p))
                         .map(|&p| (p, false)),
                 );
                 continue;
             }
-            let get = |p: &Term| {
-                memo.get(p)
-                    .copied()
-                    .ok_or_else(|| unsupported("a cyclic term"))
-            };
+            let get = |p: &Term| memo.get(*p).ok_or_else(|| unsupported("a cyclic term"));
             let built = match shape {
                 Shape::Leaf => self.leaf(st, t)?,
                 Shape::Done(c) => c,
@@ -567,13 +643,11 @@ impl Built {
             };
             memo.insert(t, built);
         }
-        memo.get(&root)
-            .copied()
-            .ok_or_else(|| unsupported("a cyclic term"))
+        memo.get(root).ok_or_else(|| unsupported("a cyclic term"))
     }
 
     fn convert(&mut self, st: &mut State, t: Term) -> Result<CTerm> {
-        let mut memo = std::mem::take(&mut self.memo);
+        let mut memo = std::mem::replace(&mut self.memo, ByHandle::new());
         let r = self.convert_with(st, t, &mut memo);
         self.memo = memo;
         r
@@ -655,10 +729,20 @@ impl Built {
             .symbol_name(rule)
             .unwrap_or_default()
             .to_string();
-        // the compiler writes the hyphens of a rule's name as underscores
-        let rule = Constructor::from_name(&format!("$emb_r.{}", rule_name.replace('-', "_")))
-            .ok_or_else(|| unsupported(format!("the checker for CPC has no rule {rule_name}")))?;
-        let rule = self.store.construct(rule, &[]).map_err(refused)?;
+        let rule = match self.rules.get(&rule) {
+            Some(&c) => c,
+            None => {
+                // the compiler writes the hyphens of a rule's name as
+                // underscores
+                let c = Constructor::from_name(&format!("$emb_r.{}", rule_name.replace('-', "_")))
+                    .ok_or_else(|| {
+                        unsupported(format!("the checker for CPC has no rule {rule_name}"))
+                    })?;
+                let c = self.store.construct(c, &[]).map_err(refused)?;
+                self.rules.insert(rule, c);
+                c
+            }
+        };
         let mut cargs = Vec::with_capacity(args.len());
         for &a in args {
             cargs.push(self.convert(st, a)?);
@@ -1201,7 +1285,7 @@ impl Built {
         if !self.is_signature_symbol(st, op) {
             return Ok(None);
         }
-        let c = Self::constructor(st, op)?;
+        let c = self.constructor(st, op)?;
         let Some(&operand) = rest.first() else {
             return Err(unsupported(format!(
                 "{} without the term it is applied to",
