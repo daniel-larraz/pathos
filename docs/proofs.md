@@ -892,7 +892,17 @@ on the same machine: `Part40` 142 s to 120 s, `Part10` (cases of
 long cases) 44 s to 24 s and 48 s to 25 s; a part whose time is one
 proof that does not step on the store (`Part74`, `Part76`) as before.
 `step as` without a specification (a vector's index, an array literal)
-still uses `step`.
+still uses `step`. In two Proofs runs from scratch (47793567927 and
+47808351910, on `cc7c85d`) the parts took 216.3 minutes of Lean against
+246.6, the longest batch (`$eo_cmd_step_proven`'s parts, which bound the
+run) 35.5 and 33.4 minutes against 38.4, and the run 69.5 and 60.2
+minutes against 66: the runners' differences hide most of the gain, as
+the parts that bound the run gain least. The library has fewer theorems
+(67,737 against 83,533; CpcMini's 8,228 against 9,421), none of them
+written by proofgen: `step`'s simp of a specification's post made the
+equations of the post's `match` (`<spec>.match_1.eq_1`, `eq_2`) in every
+module that stepped with it, a private copy each, and `step_core` does not
+simplify the post.
 
 Two things follow from a step costing the same wherever it is:
 
@@ -1611,8 +1621,9 @@ takes, directly.
 **It is unconditional**, for CpcMini (since 2026-11-21) and for the full
 CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
 `c88e4c2d` and the checkers from Ethos `d45c397a`, the Proofs workflow
-built and audited both on 2026-12-07 (run 47762544820, on `d97d044`, the
-long cases' rests as lemmas; before it run 47751318009, on `83a58a8`, the
+built and audited both on 2026-12-07 (run 47808351910, on `cc7c85d`, a
+store step without Aeneas's `step`; before it run 47762544820, on
+`d97d044`, the long cases' rests as lemmas; before it run 47751318009, on `83a58a8`, the
 cheaper tactics of `9e99469` with the workflow's faster plan, run 47739955660, the cheaper tactics alone, and 47726244704, on
 `f1d6b82`, the long cases' conditionals as lemmas). Since the re-pin to `c88e4c2d` (run 47657388879,
 on `62db7ed`), logos's proofs have been a build of `0fddfb6b`'s, which
@@ -1635,8 +1646,8 @@ are.
 **Its trust base.**
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
-  of the library uses: in the run above, 9,421 theorems of CpcMini's
-  library on 31 assumptions and 33 declarations, and 83,533 of the CPC's
+  of the library uses: in the run above, 8,228 theorems of CpcMini's
+  library on 31 assumptions and 33 declarations, and 67,737 of the CPC's
   on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
   `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
   assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
