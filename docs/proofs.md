@@ -1620,9 +1620,11 @@ takes, directly.
 
 **It is unconditional**, for CpcMini (since 2026-11-21) and for the full
 CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
-`c88e4c2d` and the checkers from Ethos `d45c397a`, the Proofs workflow
-built and audited both on 2026-12-07 (run 47808351910, on `cc7c85d`, a
-store step without Aeneas's `step`; before it run 47762544820, on
+`c88e4c2d` and the checkers from Ethos `e7a95531`, the Proofs workflow
+built and audited both on 2026-12-07 (run 47836784878, on `3cdb3af`, the
+checker with seven list walks uncached and `$eo_is_list_nil` cached;
+before it run 47808351910, on `cc7c85d`, a store step without Aeneas's
+`step`; before it run 47762544820, on
 `d97d044`, the long cases' rests as lemmas; before it run 47751318009, on `83a58a8`, the
 cheaper tactics of `9e99469` with the workflow's faster plan, run 47739955660, the cheaper tactics alone, and 47726244704, on
 `f1d6b82`, the long cases' conditionals as lemmas). Since the re-pin to `c88e4c2d` (run 47657388879,
@@ -1647,7 +1649,7 @@ are.
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
   of the library uses: in the run above, 8,228 theorems of CpcMini's
-  library on 31 assumptions and 33 declarations, and 67,737 of the CPC's
+  library on 31 assumptions and 33 declarations, and 67,725 of the CPC's
   on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
   `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
   assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
