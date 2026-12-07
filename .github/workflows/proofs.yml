@@ -40,9 +40,9 @@
 #
 # From scratch the plan makes 5 batches (scripts/proofs-plan, from the
 # measured times in proofs-cpc/part-seconds.tsv): the longest group of parts
-# that import each other (Part5 .. Part17, `$eo_cmd_step_proven`, about 39
+# that import each other (Part5 .. Part17, `$eo_cmd_step_proven`, about 33
 # minutes on two Lean processes, which no plan shortens) and four of about
-# 24 minutes, shorter so that a slow runner (up to 1.45 times the measured
+# 18 minutes, shorter so that a slow runner (up to 1.45 times the measured
 # times) does not make one of them the last; and a sixth job, the first's
 # twin, for the first's own runner (`batch`, below); against 2 h 42 min in
 # one job (run 47253696474).
@@ -449,7 +449,7 @@ jobs:
   # The parts out of date, in batches (scripts/proofs-plan: parts that
   # import each other in one batch, balanced by their measured times and
   # runners' differing speeds; 5 from scratch, the longest group's of about
-  # 39 minutes on two Lean processes and four of about 24). Each unpacks
+  # 33 minutes on two Lean processes and four of about 18). Each unpacks
   # the base's build, builds its parts, and passes on the files it added.
   # No two batches build the same module, but for a twin: the plan may give
   # the longest batch a second job (from scratch, batch 6 builds batch 1's

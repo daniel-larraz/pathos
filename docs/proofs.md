@@ -1683,13 +1683,14 @@ cached and built incrementally:
   fails if any part is not built (rather than build it there, for hours),
   builds the root and the `Top` modules, runs the audit and saves.
   Otherwise `base` does all of that itself: a run with nothing to build is
-  two jobs of minutes. From scratch (Ethos `d45c397a`, 2026-12-06) the
-  plan makes 5 batches: the longest group, `Part5` .. `Part17`
-  (`$eo_cmd_step_proven`, 67 minutes of Lean), about 39 minutes on two
-  processes, and four of about 24. That group bounds the batches: its five
-  case parts (`Part5` .. `Part9`, 8 to 12 minutes each) import only
+  two jobs of minutes. From scratch (the cheaper tactics, run
+  47739955660, 2026-12-07) the plan makes 5 batches and a twin (below):
+  the longest group, `Part5` .. `Part17` (`$eo_cmd_step_proven`, 55
+  minutes of Lean), about 33 minutes on two processes, and four of about
+  18. That group bounds the batches: its five
+  case parts (`Part5` .. `Part9`) import only
   `Head`, but the parts that combine them end in a chain (`Part12`,
-  `Part14`, `Part16`, then `Part17`, 8 minutes alone), and a third Lean
+  `Part14`, `Part16`, then `Part17` alone), and a third Lean
   process would not fit in the runner's 16 GB (4.3 to 4.6 GB each, beside
   the rest). The others are kept well below it for the runners' speeds:
   the plan takes the K whose **expected** longest batch is shortest, each
@@ -1699,14 +1700,20 @@ cached and built incrementally:
   4 (39, 31, 31, 31: the same longest), and in run 47711185119 (2026-12-06)
   those took 38, 50, 32 and 52 minutes: the parts of the second and fourth
   ran at 1.41 and 1.44 times their measured times, those of the first and
-  third at 0.86 and 0.88. With five, a 24-minute batch at 1.45 times is
-  35 minutes; expected, the longest batch is 44.3 minutes against 46.0
-  with four. What is left is the runner of the longest batch itself, so
+  third at 0.86 and 0.88 (at those part times, five batches made the
+  expected longest batch 44.3 minutes against 46.0 with four). What is left is the runner of the longest batch itself, so
   the plan may also give that batch a **twin**, a sixth job that builds
   the same parts: the first of the two to finish is the batch's, and the
   other one, which asks every 30 seconds whether its twin's job ended
   green, stops its build and passes nothing on (`final` takes the first's
-  build should both pass theirs on); expected, 40.1 minutes. After a proofgen change or a re-pin that changes the
+  build should both pass theirs on). At the part times of run
+  47739955660 the old rule makes 3 batches, expected 42.9 minutes; 4
+  batches 37.7; 5 and a twin 33.4. Measured on the parts before the
+  cheaper tactics: 93 minutes from scratch with the old rule (run
+  47711185119, its packages' cache missing), 71 with 5 batches and
+  Aeneas's library passed on (47723926679), 67 with the twin too
+  (47724962330, where batch 1's runner was 1.25 times slow and had 7 of
+  its 13 parts built when its twin, at 0.88, finished). After a proofgen change or a re-pin that changes the
   parts a lot, `scripts/proofs-plan times` on the logs of several
   from-scratch runs of the same parts (the last `fresh` run and Sunday's
   scheduled one, say) rewrites the table, each part's average over the

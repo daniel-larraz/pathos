@@ -67,7 +67,7 @@ of date too), estimates their work, and prints a JSON object:
   alone the plan cannot shorten; a twin (unless --no-twin), the same parts
   again in batch K + 1, ends when the faster of two runners does, which
   takes the slow runners out of that batch (from scratch: 5 batches and a
-  twin of the first, expected 40 minutes against 44 without, 46 with the
+  twin of the first, expected 33.4 minutes against 37.7 without, 42.9 with the
   4 batches of the plan before);
 - `twins`: the pairs of batch jobs that build the same parts;
 - `gain`: the minutes that K batches would save, by the estimate: the parts
