@@ -8,10 +8,12 @@ of each:
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
   [difftest.env](../difftest.env)). The two may differ: today the
-  generator is `d45c397a`, cvc5/ethos's main, and the reference
-  `4387d4c6`, the commit before it (#316, which changes only rust-meta's
+  generator is `e7a95531`, cvc5/ethos's main, and the reference
+  `4387d4c6`, two commits before it (#316, which changes only rust-meta's
   runtime: `eo::list_diff` and `eo::list_inter` keep only what pairs off,
-  and the runtime remembers where lists end). logos pins `604726b5`, five
+  and the runtime remembers where lists end; #317, which adds rust-meta's
+  `--no-cache` and `--cache`, with which `scripts/generate-cpc` chooses
+  some of the CPC checker's caches). logos pins `604726b5`, five
   commits before `4387d4c6` (#307, #309 and #313, which change only the
   C++ checker's front end, #311, a trace line, and #314, with which
   rust-meta tries a program's cases in groups of eight rather than four).
