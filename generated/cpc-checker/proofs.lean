@@ -88,6 +88,8 @@ public import $PROOFS$.Part85
 public import $PROOFS$.Part86
 public import $PROOFS$.Part87
 public import $PROOFS$.Part88
+public import $PROOFS$.Part89
+public import $PROOFS$.Part90
 public import $CHECKER$
 public import $CALC$.Logos
 import all $CALC$.Logos
