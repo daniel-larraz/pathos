@@ -1701,7 +1701,12 @@ cached and built incrementally:
   ran at 1.41 and 1.44 times their measured times, those of the first and
   third at 0.86 and 0.88. With five, a 24-minute batch at 1.45 times is
   35 minutes; expected, the longest batch is 44.3 minutes against 46.0
-  with four. After a proofgen change or a re-pin that changes the
+  with four. What is left is the runner of the longest batch itself, so
+  the plan may also give that batch a **twin**, a sixth job that builds
+  the same parts: the first of the two to finish is the batch's, and the
+  other one, which asks every 30 seconds whether its twin's job ended
+  green, stops its build and passes nothing on (`final` takes the first's
+  build should both pass theirs on); expected, 40.1 minutes. After a proofgen change or a re-pin that changes the
   parts a lot, `scripts/proofs-plan times` on the logs of several
   from-scratch runs of the same parts (the last `fresh` run and Sunday's
   scheduled one, say) rewrites the table, each part's average over the

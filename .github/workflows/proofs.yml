@@ -33,7 +33,8 @@
 #    Many (from scratch, a re-pin, a changed library lemma): it passes its
 #    build on, as an artifact of the run (scripts/proofs-archive), to
 # 2. `batch`, up to 6 jobs (the input `batches`), each building a share of
-#    the parts out of date (parts that import each other in one job); then
+#    the parts out of date (parts that import each other in one job; a
+#    twin, the longest share again); then
 # 3. `final` merges the base's and the batches' builds, checks that every
 #    part is built, builds the rest (seconds), runs the audit and saves.
 #
@@ -42,8 +43,9 @@
 # that import each other (Part5 .. Part17, `$eo_cmd_step_proven`, about 39
 # minutes on two Lean processes, which no plan shortens) and four of about
 # 24 minutes, shorter so that a slow runner (up to 1.45 times the measured
-# times) does not make one of them the last; against 2 h 42 min in one job
-# (run 47253696474).
+# times) does not make one of them the last; and a sixth job, the first's
+# twin, for the first's own runner (`batch`, below); against 2 h 42 min in
+# one job (run 47253696474).
 #
 # Every job that builds pathos's proofs then checks how many heartbeats
 # their Lean commands used (scripts/proofs-heartbeats): the lakefiles turn
@@ -449,7 +451,12 @@ jobs:
   # runners' differing speeds; 5 from scratch, the longest group's of about
   # 39 minutes on two Lean processes and four of about 24). Each unpacks
   # the base's build, builds its parts, and passes on the files it added.
-  # No two batches build the same module.
+  # No two batches build the same module, but for a twin: the plan may give
+  # the longest batch a second job (from scratch, batch 6 builds batch 1's
+  # parts), as runners differ by up to half (0.8 to 1.45 times the measured
+  # times) and that batch decides when `final` starts; the first of the two
+  # to finish is the batch's, and the other stops when it sees that, passes
+  # nothing on and ends green.
   batch:
     name: Lean proofs (the full CPC; batch ${{ matrix.batch }})
     needs: base
@@ -464,6 +471,8 @@ jobs:
     timeout-minutes: 330
     permissions:
       contents: read
+      # to see whether its twin finished (above)
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -508,6 +517,9 @@ jobs:
             scripts/proofs-archive extract "$RUNNER_TEMP/earlier/proofs-batch.tar.zst"
           fi
           cp "$RUNNER_TEMP/plan/batch-${{ matrix.batch }}.txt" target/batch.txt
+          if [ -f "$RUNNER_TEMP/plan/twin-${{ matrix.batch }}.txt" ]; then
+            cp "$RUNNER_TEMP/plan/twin-${{ matrix.batch }}.txt" target/twin.txt
+          fi
           rm -rf "$RUNNER_TEMP/base" "$RUNNER_TEMP/plan" "$RUNNER_TEMP/earlier"
 
       # Stopped at 270 minutes, within the job's 330, so that what it built
@@ -515,13 +527,45 @@ jobs:
       # in the plan's order, the longest chain of imports first, one Lake a
       # part (one Lake started them in the targets' order, forwards or
       # backwards, and the batch of Part5 .. Part16 took 6 to 11 minutes
-      # more than the plan's order on the same parts' times).
+      # more than the plan's order on the same parts' times). With a twin,
+      # every 30 seconds it asks whether the twin's job ended green; then it
+      # stops the build and ends green itself, its build not passed on
+      # (target/superseded).
       - name: Batch ${{ matrix.batch }}
         timeout-minutes: 270
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mapfile -t parts < target/batch.txt
           echo "${#parts[@]} parts: ${parts[*]}"
-          scripts/proofs-build --cpc --no-audit --parts "${parts[@]}" 2>&1 | tee target/proofs-build-batch.log
+          twin="$(cat target/twin.txt 2>/dev/null || true)"
+          if [ -n "$twin" ]; then
+            echo "batch $twin builds the same parts: the first of the two to finish is the batch's"
+            (
+              name="Lean proofs (the full CPC; batch $twin)"
+              while sleep 30; do
+                c="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+                  --jq ".jobs[] | select(.name == \"$name\") | .conclusion" 2>/dev/null || true)"
+                if [ "$c" = success ]; then
+                  touch target/superseded
+                  echo "batch $twin finished first: stopping this one"
+                  pkill -f 'scripts/proofs-plan build' || true
+                  pkill -x lake || true
+                  pkill -x lean || true
+                  break
+                fi
+              done
+            ) &
+            watcher=$!
+          fi
+          rc=0
+          scripts/proofs-build --cpc --no-audit --parts "${parts[@]}" 2>&1 | tee target/proofs-build-batch.log || rc=$?
+          if [ -n "$twin" ]; then kill "$watcher" 2>/dev/null || true; fi
+          if [ -f target/superseded ]; then
+            echo "::notice::batch $twin, which builds the same parts, finished first: it passes them on"
+            exit 0
+          fi
+          exit "$rc"
 
       # Reported only: `final` checks the whole (scripts/proofs-heartbeats).
       - name: Heartbeats
@@ -548,7 +592,7 @@ jobs:
       # gathers it, and a rerun resumes from it.
       - name: Pack what this batch built
         id: pack
-        if: always() && steps.unpack.outcome == 'success'
+        if: always() && steps.unpack.outcome == 'success' && hashFiles('target/superseded') == ''
         run: scripts/proofs-archive create "$RUNNER_TEMP/proofs-batch.tar.zst" --since target/base.list
 
       - name: Upload it
@@ -605,14 +649,26 @@ jobs:
           path: ${{ runner.temp }}/builds
 
       # The base first. The batches built disjoint sets of modules; the
-      # script warns of a file in two of them.
+      # script warns of a file in two of them. Of twins that both passed
+      # their builds on (they finished together), the first's.
       - name: Unpack them
         id: unpack
         run: |
           shopt -s nullglob
           mkdir -p target
-          scripts/proofs-archive extract "$RUNNER_TEMP/builds/proofs-base/proofs-base.tar.zst" \
-            "$RUNNER_TEMP"/builds/proofs-batch-*/proofs-batch.tar.zst
+          builds="$RUNNER_TEMP/builds"
+          archives=()
+          for a in "$builds"/proofs-batch-*/proofs-batch.tar.zst; do
+            b="$(basename "$(dirname "$a")")"
+            b="${b#proofs-batch-}"
+            t="$(cat "$builds/proofs-plan/twin-$b.txt" 2>/dev/null || true)"
+            if [ -n "$t" ] && [ "$t" -lt "$b" ] && [ -f "$builds/proofs-batch-$t/proofs-batch.tar.zst" ]; then
+              echo "batch $b: its twin, batch $t, built the same parts: batch $t's are taken"
+              continue
+            fi
+            archives+=("$a")
+          done
+          scripts/proofs-archive extract "$builds/proofs-base/proofs-base.tar.zst" "${archives[@]}"
           rm -rf "$RUNNER_TEMP/builds"
 
       # Every part built: otherwise the build below would build the missing
