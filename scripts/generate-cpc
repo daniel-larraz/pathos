@@ -125,7 +125,7 @@ default_rev=60552d6dec1abf30ae764fd08c25bd6d2e28cefb
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
 mini_default_rev=60552d6dec1abf30ae764fd08c25bd6d2e28cefb
-mini_logos_rev=c88e4c2d16e9e5da9c5a234552a259092a669219
+mini_logos_rev=dd15961aa978b4705204fe34777a46b484d4d12f
 
 # The programs whose results the CPC checker does not cache although
 # rust-meta would (its list walks with one recursive call, whose arguments
