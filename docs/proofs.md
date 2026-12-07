@@ -885,6 +885,55 @@ arguments and in its `rust_eq`: not for its length (107 operations).
 (13.3 MB before, without them; `$str_reduction_pred`'s alone were 4.5 MB
 and are 1.2 MB).
 
+**A long case's conditionals as lemmas (2026-12-06).** A step still cost
+about 5,000,000 heartbeats, so a case of more than about 400 crossed the
+2*10^9 that a Lean command may take (`proofs/heartbeats-allowed.txt`):
+`$eo_prog_concat_cprop`'s case 0 (1,618 steps) took 8.5*10^9 and its
+part 742 s on average, the slowest of the 89; `$str_re_consume`'s (1,558)
+4.6*10^9. Such a case is mostly conditionals: rust-meta compiles each
+`eo::ite` (and `eo::requires`) as a function of its own, `if_k`, whose
+arguments are the variables its branches use, and the proof states what
+it gives in place (`have h_ite_v… := (show if_k … from by …)`). In a case
+of more than `LEMMA_STEPS` (150) steps, `scripts/proofgen` now makes such
+a statement a theorem of its own (`lift_pass`): its hypotheses are the
+store, its invariant, the facts about its arguments, logos's terms of
+which are variables, and that those are not stuck; its conclusion is the
+term the specs give its result, which proofgen writes from the trace
+(`Emitter.eo_term`), with the `_` of the statement in place written out.
+The case's proof calls it where the statement was. Bottom up, a theorem
+with more than 150 steps of its own has its largest statement lifted,
+until it has 150 or fewer or none is left that can be. A statement stays
+in place where proofgen cannot write its term (an operation `eo_term`
+does not know), where its lines name something besides its arguments, in
+a requirement split by `pin_cases`, and in a case whose lemmas would need
+`good_tac`; a pinned program is not cut. The case's theorem keeps its
+statement.
+
+It is not that the theorems are elaborated side by side: a step costs
+less with a context of the arguments only (about 2,900,000 heartbeats in
+`$eo_prog_concat_cprop`'s lemmas), and the times are the same with one
+Lean thread as with two. `$eo_prog_concat_cprop`'s case is 31 lemmas
+(the largest, a conditional of 198 steps of its own, 5.7*10^8 heartbeats;
+ten of 106 steps, 3.1*10^8 each) and a theorem of 20 steps, over two
+parts. Measured locally (one Lean process, eight cores, two threads):
+
+| | before | after |
+| --- | --- | --- |
+| `$eo_prog_concat_cprop`'s parts | 257 s, 6.4 GB | 42 s, 2.8 GB |
+| `$str_re_consume`'s parts | 216 s, 5.0 GB | 51 s, 3.0 GB |
+
+In the Proofs run from scratch (47726244704, against 47711185119 the same
+day) the two programs' parts took 164 s against 1,191 and 200 s against
+514, and the 89 parts 257.6 minutes of Lean against 290.9; neither case
+has a command of 10^9 heartbeats or more now, and their entries in the
+allowlist are gone. `$eo_prog_bv-smulo-elim`'s case (659 steps) has three
+conditionals: lifted, its theorem has 623 steps and took 2.02*10^9, still
+over the limit and still allowed; the rest is a straight line, which
+would need a cut along it (a lemma from a point of the case to its end).
+The others now cut: `$str_reduction_pred` case 7, `$arith_reduction_pred`
+cases 6 and 7, `$bv_mk_bitwise_slicing`, `$eo_prog_concat_split` and
+`$eo_prog_concat_lprop`. The library has 84,592 theorems (83,826 before).
+
 ### The heartbeat entries measured again
 
 The 38 programs of `[heartbeats]` had their limits (most 20,000,000)
@@ -1483,8 +1532,9 @@ takes, directly.
 **It is unconditional**, for CpcMini (since 2026-11-21) and for the full
 CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
 `c88e4c2d` and the checkers from Ethos `d45c397a`, the Proofs workflow
-built and audited both on 2026-12-06 (run 47695833224, on `8416836`, the
-move to cvc5/ethos#316). Since the re-pin to `c88e4c2d` (run 47657388879,
+built and audited both on 2026-12-06 (run 47726244704, on `f1d6b82`, the
+long cases' conditionals as lemmas; before it run 47695833224, on
+`8416836`, the move to cvc5/ethos#316). Since the re-pin to `c88e4c2d` (run 47657388879,
 on `62db7ed`), logos's proofs have been a build of `0fddfb6b`'s, which
 Lake took as built for `c88e4c2d`, as its hashes of the sources say they
 are.
@@ -1506,7 +1556,7 @@ are.
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
   of the library uses: in the run above, 9,423 theorems of CpcMini's
-  library on 31 assumptions and 33 declarations, and 83,826 of the CPC's
+  library on 31 assumptions and 33 declarations, and 84,592 of the CPC's
   on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
   `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
   assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
@@ -1718,7 +1768,11 @@ cached and built incrementally:
   long cases, 659 to 1,618 store steps, and the 16 arguments of
   `$eo_prog_bv-extract-mult-leading-bit`): `$eo_prog_concat_cprop`'s at
   8.5*10^9, the other three at 2.4 to 4.6*10^9. They are the allowlist's
-  four entries. The profiler cost no time that the runners' differences
+  four entries. Since proofgen makes a long case's conditionals lemmas
+  of their own (run 47726244704, 2026-12-06: 25 commands of 10^9 or more,
+  two over 2*10^9), `$eo_prog_concat_cprop`'s and `$str_re_consume`'s are
+  under 10^9 and their entries gone; `$eo_prog_bv-smulo-elim`'s, at
+  2.02*10^9, and `$eo_prog_bv-extract-mult-leading-bit`'s stay. The profiler cost no time that the runners' differences
   do not hide: the 89 parts took 223.6 minutes of Lean against 225.0 in
   `part-seconds.tsv` and 259.2 in main's from-scratch run of the same
   morning (47657879015), the base's own modules 33.0 against 30.0; the peaks of
