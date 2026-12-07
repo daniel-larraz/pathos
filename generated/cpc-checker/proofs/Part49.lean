@@ -897,7 +897,7 @@ theorem case_0_eo__24eo_5ftypeof_5f_40from_5fbools_spec (n : Nat) (ih : Specs n)
   pat_same v2 v4 with h_v2 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_typeof__at_from_bools.case_0
   store_step with CtorSpec.eo_BitVec.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v3 dropping h_v2 h_v4 hinv2 s2 v2 v4
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s3 1#u32 (1) (by scalar_tac) hinv3 h64 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying h_v3 h_v5 dropping hinv3 s3
+  store_step with Store.literal_int_u32_spec s3 1#u32 (1) (by rfl) hinv3 h64 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying h_v3 h_v5 dropping hinv3 s3
   step as ⟨e_v7, he_v7⟩
   store_step with Store.builtin_spec_add s4 e_v7 (by rw [he_v7]; rfl) h_v6 h_v3 hinv4 h64 as ⟨v7, s5, hinv5, h_v7⟩ growing hG carrying h_v5 dropping h_v3 h_v6 he_v7 hinv4 e_v7 s4 v3 v6
   store_step with Store.apply_mk_rep s5 v5 v7 _ _ hinv5 h64 h_v5 h_v7 as ⟨v8, s6, hinv6, h_v8⟩ growing hG carrying dropping h_v5 h_v7 hinv5 s5 v5 v7
@@ -1823,7 +1823,7 @@ theorem case_0_eo__24eo_5ftypeof_5fbvcomp_spec (n : Nat) (ih : Specs n) (s : Sto
   pat_same v6 v2 with h_v6 h_v2 using hinv2 else hinv2 hG in EoCases.__eo_typeof_bvcomp.case_0
   store_step with CtorSpec.eo_BitVec.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying dropping h_v2 h_v5 h_v6 h_v7 hinv2 s2 v2 v5 v6 v7
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s3 1#u32 (1) (by scalar_tac) hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v8 dropping hinv3 s3
+  store_step with Store.literal_int_u32_spec s3 1#u32 (1) (by rfl) hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v8 dropping hinv3 s3
   store_step with Store.apply_rep s4 v8 v9 _ _ hinv4 h64 h_v8 h_v9 (by ns_tac) (by ns_tac) as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying dropping h_v8 h_v9 hinv4 s4 v8 v9
   case_done hinv5 hG with h_v10 in EoCases.__eo_typeof_bvcomp.case_0 using hn_a0 hn_a1 hn_v1 hn_v2 hn_v5 hn_v6
 
@@ -1876,7 +1876,7 @@ theorem case_0_eo__24eo_5ftypeof_5fbvite_spec (n : Nat) (ih : Specs n) (s : Stor
   store_step with CtorSpec.eo_BitVec.constant s hinv h64 as ⟨v3, s1, hinv1, h_v3⟩ growing hG carrying h_a1 h_a2 h_v1 h_v2 dropping h_a0
   pat_same v1 v3 with h_v1 h_v3 using hinv1 else hinv1 hG in EoCases.__eo_typeof_bvite.case_0
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s1 1#u32 (1) (by scalar_tac) hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a1 h_a2 h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
+  store_step with Store.literal_int_u32_spec s1 1#u32 (1) (by rfl) hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a1 h_a2 h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   pat_same v2 v4 with h_v2 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_typeof_bvite.case_0
   pat_same a2 a1 with h_a2 h_a1 using hinv2 else hinv2 hG in EoCases.__eo_typeof_bvite.case_0
   case_done hinv2 hG with h_a1 in EoCases.__eo_typeof_bvite.case_0 using hn_a0 hn_a1 hn_a2 hn_v1 hn_v2
@@ -2033,7 +2033,7 @@ theorem case_0_eo__24eo_5ftypeof_5fbvredand_spec (n : Nat) (ih : Specs n) (s : S
   pat_same v1 v3 with h_v1 h_v3 using hinv1 else hinv1 hG in EoCases.__eo_typeof_bvredand.case_0
   store_step with CtorSpec.eo_BitVec.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying dropping h_v1 h_v3 hinv1 s1 v1 v3
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s2 1#u32 (1) (by scalar_tac) hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v4 dropping hinv2 s2
+  store_step with Store.literal_int_u32_spec s2 1#u32 (1) (by rfl) hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v4 dropping hinv2 s2
   store_step with Store.apply_rep s3 v4 v5 _ _ hinv3 h64 h_v4 h_v5 (by ns_tac) (by ns_tac) as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_v4 h_v5 hinv3 s3 v4 v5
   case_done hinv4 hG with h_v6 in EoCases.__eo_typeof_bvredand.case_0 using hn_a0 hn_v1 hn_v2
 

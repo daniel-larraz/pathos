@@ -1074,7 +1074,7 @@ theorem case_0_eo__24smtx_5ftypeof_5fextract_spec (n : Nat) (ih : Specs n) (s : 
   pat_destruct CtorSpec.eo__24emb_5fsm_2eNumeral.destruct h_a1 as ⟨v3, x_v3, h_v3⟩ else hinv hG in EoCases.__smtx_typeof_extract.case_0
   pat_destruct CtorSpec.eo__24emb_5ftsm_2eBitVec.destruct h_a2 as ⟨v5, x_v5, h_v5⟩ else hinv hG in EoCases.__smtx_typeof_extract.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by scalar_tac) hinv h64 as ⟨v6, s1, hinv1, h_v6⟩ growing hG carrying h_v1 h_v3 h_v5 dropping h_a0 h_a1 h_a2
+  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by rfl) hinv h64 as ⟨v6, s1, hinv1, h_v6⟩ growing hG carrying h_v1 h_v3 h_v5 dropping h_a0 h_a1 h_a2
   step as ⟨e_v7, he_v7⟩
   store_step with Store.native_spec_zleq s1 e_v7 (by rw [he_v7]; rfl) h_v6 h_v3 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_v1 h_v3 h_v5 dropping h_v6 he_v7 hinv1 e_v7 s1 v6
   rw [← Bridge.native_zleq] at h_v7
@@ -1097,9 +1097,9 @@ theorem case_0_eo__24smtx_5ftypeof_5fextract_spec (n : Nat) (ih : Specs n) (s : 
         rcases Store.boolean_value_native h_v9 with ⟨hx_10, hbv_10⟩ | ⟨hx_10, hbv_10⟩
         · ite_branch hbv_10
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.raw_int_u32_spec s4 0#u32 (0) (by scalar_tac) hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v1 h_v3 dropping h_v9 v9
+          store_step with Store.raw_int_u32_spec s4 0#u32 (0) (by rfl) hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v1 h_v3 dropping h_v9 v9
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.raw_int_u32_spec s5 1#u32 (1) (by scalar_tac) hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_v1 h_v3 h_v10 dropping
+          store_step with Store.raw_int_u32_spec s5 1#u32 (1) (by rfl) hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_v1 h_v3 h_v10 dropping
           step as ⟨e_v12, he_v12⟩
           store_step with Store.native_spec_zplus s6 e_v12 (by rw [he_v12]; rfl) h_v1 h_v11 hinv6 h64 as ⟨v12, s7, hinv7, h_v12⟩ growing hG carrying h_v1 h_v3 h_v10 dropping h_v11 he_v12 hinv6 e_v12 s6 v11
           rw [← Bridge.native_zplus] at h_v12
@@ -1119,7 +1119,7 @@ theorem case_0_eo__24smtx_5ftypeof_5fextract_spec (n : Nat) (ih : Specs n) (s : 
             rcases Store.boolean_value_native h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
             · ite_branch hbv_16
               try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-              store_step with Store.raw_int_u32_spec s10 1#u32 (1) (by scalar_tac) hinv10 h64 as ⟨v16, s11, hinv11, h_v16⟩ growing hG carrying h_v1 h_v3 dropping h_v15 v15
+              store_step with Store.raw_int_u32_spec s10 1#u32 (1) (by rfl) hinv10 h64 as ⟨v16, s11, hinv11, h_v16⟩ growing hG carrying h_v1 h_v3 dropping h_v15 v15
               step as ⟨e_v17, he_v17⟩
               store_step with Store.native_spec_zplus s11 e_v17 (by rw [he_v17]; rfl) h_v1 h_v16 hinv11 h64 as ⟨v17, s12, hinv12, h_v17⟩ growing hG carrying h_v3 dropping h_v1 h_v16 he_v17 e_v17 v1 v16
               rw [← Bridge.native_zplus] at h_v17
@@ -1329,7 +1329,7 @@ theorem case_0_eo__24smtx_5ftypeof_5fint_5fto_5fbv_spec (n : Nat) (ih : Specs n)
   store_step with CtorSpec.eo__24emb_5ftsm_2eInt.constant s hinv h64 as ⟨v2, s1, hinv1, h_v2⟩ growing hG carrying h_a1 h_v1 dropping h_a0
   pat_same a1 v2 with h_a1 h_v2 using hinv1 else hinv1 hG in EoCases.__smtx_typeof_int_to_bv.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s1 0#u32 (0) (by scalar_tac) hinv1 h64 as ⟨v3, s2, hinv2, h_v3⟩ growing hG carrying h_v1 dropping h_a1 h_v2 hinv1 s1 v2
+  store_step with Store.raw_int_u32_spec s1 0#u32 (0) (by rfl) hinv1 h64 as ⟨v3, s2, hinv2, h_v3⟩ growing hG carrying h_v1 dropping h_a1 h_v2 hinv1 s1 v2
   step as ⟨e_v4, he_v4⟩
   store_step with Store.native_spec_zleq s2 e_v4 (by rw [he_v4]; rfl) h_v3 h_v1 hinv2 h64 as ⟨v4, s3, hinv3, h_v4⟩ growing hG carrying h_v1 dropping h_v3 he_v4 hinv2 e_v4 s2 v3
   rw [← Bridge.native_zleq] at h_v4
@@ -1597,7 +1597,7 @@ theorem case_0_eo__24smtx_5ftypeof_5fre_2e_5e_spec (n : Nat) (ih : Specs n) (s :
   store_step with CtorSpec.eo__24emb_5ftsm_2eRegLan.constant s hinv h64 as ⟨v2, s1, hinv1, h_v2⟩ growing hG carrying h_a1 h_v1 dropping h_a0
   pat_same a1 v2 with h_a1 h_v2 using hinv1 else hinv1 hG in EoCases.__smtx_typeof_re_exp.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s1 0#u32 (0) (by scalar_tac) hinv1 h64 as ⟨v3, s2, hinv2, h_v3⟩ growing hG carrying h_v1 dropping h_a1 h_v2 hinv1 s1 v2
+  store_step with Store.raw_int_u32_spec s1 0#u32 (0) (by rfl) hinv1 h64 as ⟨v3, s2, hinv2, h_v3⟩ growing hG carrying h_v1 dropping h_a1 h_v2 hinv1 s1 v2
   step as ⟨e_v4, he_v4⟩
   store_step with Store.native_spec_zleq s2 e_v4 (by rw [he_v4]; rfl) h_v3 h_v1 hinv2 h64 as ⟨v4, s3, hinv3, h_v4⟩ growing hG carrying dropping h_v1 h_v3 he_v4 hinv2 e_v4 s2 v1 v3
   rw [← Bridge.native_zleq] at h_v4
@@ -1678,7 +1678,7 @@ theorem case_0_eo__24smtx_5ftypeof_5fre_2eloop_spec (n : Nat) (ih : Specs n) (s 
   store_step with CtorSpec.eo__24emb_5ftsm_2eRegLan.constant s hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_a2 h_v1 h_v3 dropping h_a0 h_a1
   pat_same a2 v4 with h_a2 h_v4 using hinv1 else hinv1 hG in EoCases.__smtx_typeof_re_loop.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s1 0#u32 (0) (by scalar_tac) hinv1 h64 as ⟨v5, s2, hinv2, h_v5⟩ growing hG carrying h_v1 h_v3 dropping h_a2 h_v4 hinv1 s1 v4
+  store_step with Store.raw_int_u32_spec s1 0#u32 (0) (by rfl) hinv1 h64 as ⟨v5, s2, hinv2, h_v5⟩ growing hG carrying h_v1 h_v3 dropping h_a2 h_v4 hinv1 s1 v4
   step as ⟨e_v6, he_v6⟩
   store_step with Store.native_spec_zleq s2 e_v6 (by rw [he_v6]; rfl) h_v5 h_v1 hinv2 h64 as ⟨v6, s3, hinv3, h_v6⟩ growing hG carrying h_v3 dropping h_v1 h_v5 he_v6 hinv2 e_v6 s2 v1 v5
   rw [← Bridge.native_zleq] at h_v6
@@ -1689,7 +1689,7 @@ theorem case_0_eo__24smtx_5ftypeof_5fre_2eloop_spec (n : Nat) (ih : Specs n) (s 
     rcases Store.boolean_value_native h_v6 with ⟨hx_7, hbv_7⟩ | ⟨hx_7, hbv_7⟩
     · ite_branch hbv_7
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.raw_int_u32_spec s3 0#u32 (0) (by scalar_tac) hinv3 h64 as ⟨v7, s4, hinv4, h_v7⟩ growing hG carrying h_v3 dropping h_v6 v6
+      store_step with Store.raw_int_u32_spec s3 0#u32 (0) (by rfl) hinv3 h64 as ⟨v7, s4, hinv4, h_v7⟩ growing hG carrying h_v3 dropping h_v6 v6
       step as ⟨e_v8, he_v8⟩
       store_step with Store.native_spec_zleq s4 e_v8 (by rw [he_v8]; rfl) h_v7 h_v3 hinv4 h64 as ⟨v8, s5, hinv5, h_v8⟩ growing hG carrying dropping h_v3 h_v7 he_v8 e_v8 v3 v7
       rw [← Bridge.native_zleq] at h_v8
@@ -1773,7 +1773,7 @@ theorem case_0_eo__24smtx_5ftypeof_5frepeat_spec (n : Nat) (ih : Specs n) (s : S
   pat_destruct CtorSpec.eo__24emb_5fsm_2eNumeral.destruct h_a0 as ⟨v1, x_v1, h_v1⟩ else hinv hG in EoCases.__smtx_typeof_repeat.case_0
   pat_destruct CtorSpec.eo__24emb_5ftsm_2eBitVec.destruct h_a1 as ⟨v3, x_v3, h_v3⟩ else hinv hG in EoCases.__smtx_typeof_repeat.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s 1#u32 (1) (by scalar_tac) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
+  store_step with Store.raw_int_u32_spec s 1#u32 (1) (by rfl) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
   step as ⟨e_v5, he_v5⟩
   store_step with Store.native_spec_zleq s1 e_v5 (by rw [he_v5]; rfl) h_v4 h_v1 hinv1 h64 as ⟨v5, s2, hinv2, h_v5⟩ growing hG carrying h_v1 h_v3 dropping h_v4 he_v5 hinv1 e_v5 s1 v4
   rw [← Bridge.native_zleq] at h_v5
@@ -1862,7 +1862,7 @@ theorem case_0_eo__24smtx_5ftypeof_5frotate_5fleft_spec (n : Nat) (ih : Specs n)
   pat_destruct CtorSpec.eo__24emb_5fsm_2eNumeral.destruct h_a0 as ⟨v1, x_v1, h_v1⟩ else hinv hG in EoCases.__smtx_typeof_rotate_left.case_0
   pat_destruct CtorSpec.eo__24emb_5ftsm_2eBitVec.destruct h_a1 as ⟨v3, x_v3, h_v3⟩ else hinv hG in EoCases.__smtx_typeof_rotate_left.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by scalar_tac) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
+  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by rfl) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
   step as ⟨e_v5, he_v5⟩
   store_step with Store.native_spec_zleq s1 e_v5 (by rw [he_v5]; rfl) h_v4 h_v1 hinv1 h64 as ⟨v5, s2, hinv2, h_v5⟩ growing hG carrying h_v3 dropping h_v1 h_v4 he_v5 hinv1 e_v5 s1 v1 v4
   rw [← Bridge.native_zleq] at h_v5
@@ -1942,7 +1942,7 @@ theorem case_0_eo__24smtx_5ftypeof_5frotate_5fright_spec (n : Nat) (ih : Specs n
   pat_destruct CtorSpec.eo__24emb_5fsm_2eNumeral.destruct h_a0 as ⟨v1, x_v1, h_v1⟩ else hinv hG in EoCases.__smtx_typeof_rotate_right.case_0
   pat_destruct CtorSpec.eo__24emb_5ftsm_2eBitVec.destruct h_a1 as ⟨v3, x_v3, h_v3⟩ else hinv hG in EoCases.__smtx_typeof_rotate_right.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by scalar_tac) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
+  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by rfl) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
   step as ⟨e_v5, he_v5⟩
   store_step with Store.native_spec_zleq s1 e_v5 (by rw [he_v5]; rfl) h_v4 h_v1 hinv1 h64 as ⟨v5, s2, hinv2, h_v5⟩ growing hG carrying h_v3 dropping h_v1 h_v4 he_v5 hinv1 e_v5 s1 v1 v4
   rw [← Bridge.native_zleq] at h_v5
@@ -2830,7 +2830,7 @@ theorem case_0_eo__24smtx_5ftypeof_5fsign_5fextend_spec (n : Nat) (ih : Specs n)
   pat_destruct CtorSpec.eo__24emb_5fsm_2eNumeral.destruct h_a0 as ⟨v1, x_v1, h_v1⟩ else hinv hG in EoCases.__smtx_typeof_sign_extend.case_0
   pat_destruct CtorSpec.eo__24emb_5ftsm_2eBitVec.destruct h_a1 as ⟨v3, x_v3, h_v3⟩ else hinv hG in EoCases.__smtx_typeof_sign_extend.case_0
   simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by scalar_tac) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
+  store_step with Store.raw_int_u32_spec s 0#u32 (0) (by rfl) hinv h64 as ⟨v4, s1, hinv1, h_v4⟩ growing hG carrying h_v1 h_v3 dropping h_a0 h_a1
   step as ⟨e_v5, he_v5⟩
   store_step with Store.native_spec_zleq s1 e_v5 (by rw [he_v5]; rfl) h_v4 h_v1 hinv1 h64 as ⟨v5, s2, hinv2, h_v5⟩ growing hG carrying h_v1 h_v3 dropping h_v4 he_v5 hinv1 e_v5 s1 v4
   rw [← Bridge.native_zleq] at h_v5

@@ -110,7 +110,7 @@ theorem case_0_eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d2_spec (n : Nat) (ih : 
   pat_same v79 v81 with h_v79 h_v81 using hinv14 else hinv14 hG in EoCases.__eo_prog_bv_extract_concat_2.case_0
   pat_same v80 a0 with h_v80 h_a0 using hinv14 else hinv14 hG in EoCases.__eo_prog_bv_extract_concat_2.case_0
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s14 1#u32 (1) (by scalar_tac) hinv14 h64 as ⟨v82, s15, hinv15, h_v82⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a4 h_a5 h_a6 h_v73 dropping h_v79 h_v80 h_v81 hinv14 s14 v79 v80 v81
+  store_step with Store.literal_int_u32_spec s14 1#u32 (1) (by rfl) hinv14 h64 as ⟨v82, s15, hinv15, h_v82⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a4 h_a5 h_a6 h_v73 dropping h_v79 h_v80 h_v81 hinv14 s14 v79 v80 v81
   pat_same v73 v82 with h_v73 h_v82 using hinv15 else hinv15 hG in EoCases.__eo_prog_bv_extract_concat_2.case_0
   store_step with CtorSpec.eo__3d.constant s15 hinv15 h64 as ⟨v83, s16, hinv16, h_v83⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a4 h_a5 h_a6 dropping h_v73 h_v82 hinv15 s15 v73 v82
   step as ⟨e_v84, he_v84⟩
@@ -130,7 +130,7 @@ theorem case_0_eo__24eo_5fprog_5fbv_2dextract_2dconcat_2d2_spec (n : Nat) (ih : 
   store_step with Store.apply_mk_rep s27 v83 v94 _ _ hinv27 h64 h_v83 h_v94 as ⟨v95, s28, hinv28, h_v95⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a5 h_a6 dropping h_v83 h_v94 hinv27 s27 v83 v94
   store_step with CtorSpec.eo_concat.constant s28 hinv28 h64 as ⟨v96, s29, hinv29, h_v96⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a5 h_a6 h_v95 dropping hinv28 s28
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s29 0#u32 (0) (by scalar_tac) hinv29 h64 as ⟨v97, s30, hinv30, h_v97⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a5 h_a6 h_v95 h_v96 dropping hinv29 s29
+  store_step with Store.literal_int_u32_spec s29 0#u32 (0) (by rfl) hinv29 h64 as ⟨v97, s30, hinv30, h_v97⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a5 h_a6 h_v95 h_v96 dropping hinv29 s29
   step as ⟨e_v98, he_v98⟩
   store_step with CtorSpec.eo_extract.construct s30 e_v98 (by rw [he_v98]; rfl) h_a5 h_v97 hinv30 h64 as ⟨v98, s31, hinv31, h_v98⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a6 h_v95 h_v96 dropping h_a5 h_v97 he_v98 hinv30 e_v98 s30 v97
   store_step with CtorSpec.eo_concat.constant s31 hinv31 h64 as ⟨v99, s32, hinv32, h_v99⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 h_a6 h_v95 h_v96 h_v98 dropping hinv31 s31

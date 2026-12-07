@@ -310,11 +310,11 @@ theorem case_5_eo__24get_5fzero_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : 
         rcases Store.boolean_value_term h_v14 with ⟨hx_15, hbv_15⟩ | ⟨hx_15, hbv_15⟩ | ⟨hx_15, hbv_15⟩
         · ite_branch hbv_15
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s9 0#u32 (0) (by scalar_tac) hinv9 h64 as ⟨v15, s10, hinv10, h_v15⟩ growing hG carrying h_v5 h_v8 dropping h_v14 v14
+          store_step with Store.literal_int_u32_spec s9 0#u32 (0) (by rfl) hinv9 h64 as ⟨v15, s10, hinv10, h_v15⟩ growing hG carrying h_v5 h_v8 dropping h_v14 v14
           ite_done hinv10 hG with (eo_ite_true_rep _ hx_15 h_v15)
         · ite_branch hbv_15
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s9 2#u32 (2) (by scalar_tac) hinv9 h64 as ⟨v16, s10, hinv10, h_v16⟩ growing hG carrying h_v5 h_v8 dropping h_v14 v14
+          store_step with Store.literal_int_u32_spec s9 2#u32 (2) (by rfl) hinv9 h64 as ⟨v16, s10, hinv10, h_v16⟩ growing hG carrying h_v5 h_v8 dropping h_v14 v14
           store_step with ih.eo__24eo_5ftypeof s10 v5 _ hinv10 h64 (hG.rem hrem) h_v5 as ⟨v17, s11, hinv11, h_v17⟩ growing hG carrying h_v5 h_v8 h_v16 dropping
           store_step with ih.eo__24bv_5fbitwidth s11 v17 _ hinv11 h64 (hG.rem hrem) h_v17 as ⟨v18, s12, hinv12, h_v18⟩ growing hG carrying h_v5 h_v8 h_v16 dropping h_v17 hinv11 s11 v17
           step as ⟨e_v19, he_v19⟩
@@ -334,7 +334,7 @@ theorem case_5_eo__24get_5fzero_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : 
       ite_stuck hinv6 hG with hx_12)
   store_step with h_ite_v25 as ⟨v25, s7, hinv7, h_v25⟩ growing hG carrying h_v8 dropping h_ite_v25 h_v11 h_v5 hinv6 s6 v11 v5
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_neg_u32_spec s7 1#u32 (-1) (by scalar_tac) hinv7 h64 as ⟨v26, s8, hinv8, h_v26⟩ growing hG carrying h_v8 h_v25 dropping hinv7 s7
+  store_step with Store.literal_int_neg_u32_spec s7 1#u32 (-1) (by rfl) hinv7 h64 as ⟨v26, s8, hinv8, h_v26⟩ growing hG carrying h_v8 h_v25 dropping hinv7 s7
   step as ⟨e_v27, he_v27⟩
   store_step with Store.builtin_spec_add s8 e_v27 (by rw [he_v27]; rfl) h_v25 h_v26 hinv8 h64 as ⟨v27, s9, hinv9, h_v27⟩ growing hG carrying h_v8 dropping h_v25 h_v26 he_v27 hinv8 e_v27 s8 v25 v26
   step as ⟨e_v28, he_v28⟩
@@ -358,7 +358,7 @@ theorem case_6_eo__24get_5fzero_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : 
   store_step with ih.eo__24eo_5ftypeof s1 v5 _ hinv1 h64 (hG.rem hrem) h_v5 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying dropping h_v4 h_v5 h_v6 hinv1 s1 v4 v5 v6
   store_step with ih.eo__24bv_5fbitwidth s2 v7 _ hinv2 h64 (hG.rem hrem) h_v7 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying dropping h_v7 hinv2 s2 v7
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s3 0#u32 (0) (by scalar_tac) hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v8 dropping hinv3 s3
+  store_step with Store.literal_int_u32_spec s3 0#u32 (0) (by rfl) hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v8 dropping hinv3 s3
   step as ⟨e_v10, he_v10⟩
   store_step with Store.builtin_spec_to_bin s4 e_v10 (by rw [he_v10]; rfl) h_v8 h_v9 hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying dropping h_v8 h_v9 he_v10 hinv4 e_v10 s4 v8 v9
   case_done hinv5 hG with h_v10 in EoCases.__get_zero.case_6 using hn_a0 hn_v1 hn_v2 hn_v4 hn_v5
@@ -434,7 +434,7 @@ theorem case_0_eo__24greatest_5fint_5flt_spec (n : Nat) (ih : Specs n) (s : Stor
     rcases Store.boolean_value_term h_v3 with ⟨hx_4, hbv_4⟩ | ⟨hx_4, hbv_4⟩ | ⟨hx_4, hbv_4⟩
     · ite_branch hbv_4
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by scalar_tac) hinv4 h64 as ⟨v4, s5, hinv5, h_v4⟩ growing hG carrying h_a0 dropping h_v3 v3
+      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by rfl) hinv4 h64 as ⟨v4, s5, hinv5, h_v4⟩ growing hG carrying h_a0 dropping h_v3 v3
       step as ⟨e_v5, he_v5⟩
       store_step with Store.builtin_spec_to_z s5 e_v5 (by rw [he_v5]; rfl) h_a0 hinv5 h64 as ⟨v5, s6, hinv6, h_v5⟩ growing hG carrying h_a0 h_v4 dropping he_v5 e_v5
       step as ⟨e_v6, he_v6⟩
@@ -518,12 +518,12 @@ theorem case_1_eo__24iota_5frec_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1
   store_step with CtorSpec.eo__40_40TypedList_2econs.constant s hinv h64 as ⟨v6, s1, hinv1, h_v6⟩ growing hG carrying h_a1 h_v2 h_v4 h_v5 dropping h_a0 h_v1 v1
   pat_same v4 v6 with h_v4 h_v6 using hinv1 else hinv1 hG in EoCases.__iota_rec.case_1
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s1 0#u32 (0) (by scalar_tac) hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a1 h_v2 h_v5 dropping h_v4 h_v6 hinv1 s1 v4 v6
+  store_step with Store.literal_int_u32_spec s1 0#u32 (0) (by rfl) hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a1 h_v2 h_v5 dropping h_v4 h_v6 hinv1 s1 v4 v6
   pat_same v5 v7 with h_v5 h_v7 using hinv2 else hinv2 hG in EoCases.__iota_rec.case_1
   store_step with CtorSpec.eo__40_40TypedList_2econs.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a1 h_v2 dropping h_v5 h_v7 hinv2 s2 v5 v7
   store_step with Store.apply_rep s3 v8 a1 _ _ hinv3 h64 h_v8 h_a1 (by ns_tac) (by ns_tac) as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_a1 h_v2 dropping h_v8 hinv3 s3 v8
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by scalar_tac) hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_a1 h_v2 h_v9 dropping hinv4 s4
+  store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by rfl) hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_a1 h_v2 h_v9 dropping hinv4 s4
   step as ⟨e_v11, he_v11⟩
   store_step with Store.builtin_spec_add s5 e_v11 (by rw [he_v11]; rfl) h_a1 h_v10 hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_v2 h_v9 dropping h_a1 h_v10 he_v11 hinv5 e_v11 s5 v10
   store_step with ih.eo__24iota_5frec s6 v2 v11 _ _ hinv6 h64 (hG.rem hrem) h_v2 h_v11 as ⟨v12, s7, hinv7, h_v12⟩ growing hG carrying h_v9 dropping h_v11 h_v2 hinv6 s6 v11 v2
@@ -1471,7 +1471,7 @@ theorem case_0_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v7 with ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩
     · ite_branch hbv_8
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by scalar_tac) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
+      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by rfl) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
       ite_done hinv3 hG with (eo_ite_true_rep _ hx_8 h_v8)
     · ite_branch hbv_8
       step as ⟨e_v9, he_v9⟩
@@ -1485,11 +1485,11 @@ theorem case_0_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by scalar_tac) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by rfl) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_true_rep _ hx_11 h_v11)
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by scalar_tac) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by rfl) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_false_rep _ hx_11 h_v12)
         · ite_branch hbv_11
           ite_stuck hinv4 hG with hx_11)
@@ -1507,7 +1507,7 @@ theorem case_0_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
     · ite_branch hbv_16
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by scalar_tac) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
+      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by rfl) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
       ite_done hinv5 hG with (eo_ite_true_rep _ hx_16 h_v16)
     · ite_branch hbv_16
       step as ⟨e_v17, he_v17⟩
@@ -1521,11 +1521,11 @@ theorem case_0_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v18 with ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by scalar_tac) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by rfl) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_true_rep _ hx_19 h_v19)
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by scalar_tac) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by rfl) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_false_rep _ hx_19 h_v20)
         · ite_branch hbv_19
           ite_stuck hinv6 hG with hx_19)
@@ -1561,7 +1561,7 @@ theorem case_1_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v7 with ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩
     · ite_branch hbv_8
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by scalar_tac) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
+      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by rfl) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
       ite_done hinv3 hG with (eo_ite_true_rep _ hx_8 h_v8)
     · ite_branch hbv_8
       step as ⟨e_v9, he_v9⟩
@@ -1575,11 +1575,11 @@ theorem case_1_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by scalar_tac) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by rfl) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_true_rep _ hx_11 h_v11)
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by scalar_tac) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by rfl) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_false_rep _ hx_11 h_v12)
         · ite_branch hbv_11
           ite_stuck hinv4 hG with hx_11)
@@ -1597,7 +1597,7 @@ theorem case_1_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
     · ite_branch hbv_16
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by scalar_tac) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
+      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by rfl) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
       ite_done hinv5 hG with (eo_ite_true_rep _ hx_16 h_v16)
     · ite_branch hbv_16
       step as ⟨e_v17, he_v17⟩
@@ -1611,11 +1611,11 @@ theorem case_1_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v18 with ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by scalar_tac) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by rfl) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_true_rep _ hx_19 h_v19)
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by scalar_tac) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by rfl) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_false_rep _ hx_19 h_v20)
         · ite_branch hbv_19
           ite_stuck hinv6 hG with hx_19)
@@ -1668,7 +1668,7 @@ theorem case_3_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v7 with ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩
     · ite_branch hbv_8
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by scalar_tac) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
+      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by rfl) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
       ite_done hinv3 hG with (eo_ite_true_rep _ hx_8 h_v8)
     · ite_branch hbv_8
       step as ⟨e_v9, he_v9⟩
@@ -1682,11 +1682,11 @@ theorem case_3_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by scalar_tac) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by rfl) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_true_rep _ hx_11 h_v11)
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by scalar_tac) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by rfl) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_false_rep _ hx_11 h_v12)
         · ite_branch hbv_11
           ite_stuck hinv4 hG with hx_11)
@@ -1704,7 +1704,7 @@ theorem case_3_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
     · ite_branch hbv_16
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by scalar_tac) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
+      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by rfl) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
       ite_done hinv5 hG with (eo_ite_true_rep _ hx_16 h_v16)
     · ite_branch hbv_16
       step as ⟨e_v17, he_v17⟩
@@ -1718,11 +1718,11 @@ theorem case_3_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v18 with ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by scalar_tac) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by rfl) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_true_rep _ hx_19 h_v19)
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by scalar_tac) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by rfl) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_false_rep _ hx_19 h_v20)
         · ite_branch hbv_19
           ite_stuck hinv6 hG with hx_19)
@@ -1758,7 +1758,7 @@ theorem case_4_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v7 with ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩
     · ite_branch hbv_8
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by scalar_tac) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
+      store_step with Store.literal_int_neg_u32_spec s2 1#u32 (-1) (by rfl) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_v2 h_v5 dropping h_v7 v7
       ite_done hinv3 hG with (eo_ite_true_rep _ hx_8 h_v8)
     · ite_branch hbv_8
       step as ⟨e_v9, he_v9⟩
@@ -1772,11 +1772,11 @@ theorem case_4_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by scalar_tac) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by rfl) hinv4 h64 as ⟨v11, s5, hinv5, h_v11⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_true_rep _ hx_11 h_v11)
         · ite_branch hbv_11
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by scalar_tac) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
+          store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by rfl) hinv4 h64 as ⟨v12, s5, hinv5, h_v12⟩ growing hG carrying h_v2 dropping h_v10 v10
           ite_done hinv5 hG with (eo_ite_false_rep _ hx_11 h_v12)
         · ite_branch hbv_11
           ite_stuck hinv4 hG with hx_11)
@@ -1794,7 +1794,7 @@ theorem case_4_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
     rcases Store.boolean_value_term h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
     · ite_branch hbv_16
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by scalar_tac) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
+      store_step with Store.literal_int_neg_u32_spec s4 1#u32 (-1) (by rfl) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v14 dropping h_v15 v15
       ite_done hinv5 hG with (eo_ite_true_rep _ hx_16 h_v16)
     · ite_branch hbv_16
       step as ⟨e_v17, he_v17⟩
@@ -1808,11 +1808,11 @@ theorem case_4_eo__24is_5fpoly_5fnorm_5frel_5fconsts_5frel_spec (n : Nat) (ih : 
         rcases Store.boolean_value_term h_v18 with ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by scalar_tac) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 1#u32 (1) (by rfl) hinv6 h64 as ⟨v19, s7, hinv7, h_v19⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_true_rep _ hx_19 h_v19)
         · ite_branch hbv_19
           try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by scalar_tac) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
+          store_step with Store.literal_int_u32_spec s6 0#u32 (0) (by rfl) hinv6 h64 as ⟨v20, s7, hinv7, h_v20⟩ growing hG carrying h_v14 dropping h_v18 v18
           ite_done hinv7 hG with (eo_ite_false_rep _ hx_19 h_v20)
         · ite_branch hbv_19
           ite_stuck hinv6 hG with hx_19)
@@ -2039,7 +2039,7 @@ theorem case_0_eo__24is_5fquant_5fdt_5fsplit_5fconj_spec (n : Nat) (ih : Specs n
   step as ⟨e_v22, he_v22⟩
   store_step with Store.builtin_spec_list_find n ih.eo__24eo_5fis_5flist_5fnil s4 e_v22 (by rw [he_v22]; rfl) h_v21 h_v16 h_v5 hinv4 h64 (hG.rem hrem) (by not_left_tac) as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a0 h_a1 h_a3 h_v2 h_v9 h_v16 dropping h_v21 h_v5 he_v22 hinv4 e_v22 s4 v21 v5
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_neg_u32_spec s5 1#u32 (-1) (by scalar_tac) hinv5 h64 as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_a0 h_a1 h_a3 h_v2 h_v9 h_v16 h_v22 dropping hinv5 s5
+  store_step with Store.literal_int_neg_u32_spec s5 1#u32 (-1) (by rfl) hinv5 h64 as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_a0 h_a1 h_a3 h_v2 h_v9 h_v16 h_v22 dropping hinv5 s5
   have h_req_v28 := (show requires_0_eo__24is_5fquant_5fdt_5fsplit_5fconj s6 v22 v23 v16 v9 a0 a1 v2 a3 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
     unfold requires_0_eo__24is_5fquant_5fdt_5fsplit_5fconj
     have hrem := (hG.rem hrem)
@@ -2078,7 +2078,7 @@ theorem case_1_eo__24is_5fquant_5fdt_5fsplit_5fconj_spec (n : Nat) (ih : Specs n
   step as ⟨e_v16, he_v16⟩
   store_step with Store.builtin_spec_list_find n ih.eo__24eo_5fis_5flist_5fnil s4 e_v16 (by rw [he_v16]; rfl) h_v15 h_v10 h_v13 hinv4 h64 (hG.rem hrem) (by not_left_tac) as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_a0 h_a1 h_a3 h_v3 h_v10 h_v13 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_neg_u32_spec s5 1#u32 (-1) (by scalar_tac) hinv5 h64 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying h_a0 h_a1 h_a3 h_v3 h_v10 h_v13 h_v16 dropping hinv5 s5
+  store_step with Store.literal_int_neg_u32_spec s5 1#u32 (-1) (by rfl) hinv5 h64 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying h_a0 h_a1 h_a3 h_v3 h_v10 h_v13 h_v16 dropping hinv5 s5
   have h_req_v32 := (show requires_3_eo__24is_5fquant_5fdt_5fsplit_5fconj s6 v16 v17 v13 a3 a1 v10 v3 a0 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
     unfold requires_3_eo__24is_5fquant_5fdt_5fsplit_5fconj
     have hrem := (hG.rem hrem)
@@ -2953,7 +2953,7 @@ theorem case_0_eo__24least_5fint_5fgt_spec (n : Nat) (ih : Specs n) (s : Store) 
   unfold case_0_eo__24least_5fint_5fgt
   have hG := Store.Grows.refl s
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s 1#u32 (1) (by scalar_tac) hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 dropping
+  store_step with Store.literal_int_u32_spec s 1#u32 (1) (by rfl) hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 dropping
   step as ⟨e_v1, he_v1⟩
   store_step with Store.builtin_spec_to_z s1 e_v1 (by rw [he_v1]; rfl) h_a0 hinv1 h64 as ⟨v1, s2, hinv2, h_v1⟩ growing hG carrying h_v0 dropping h_a0 he_v1 hinv1 e_v1 s1
   step as ⟨e_v2, he_v2⟩

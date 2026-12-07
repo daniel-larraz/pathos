@@ -292,13 +292,13 @@ theorem case_1_eo__24str_5fre_5fconsume_5frec_spec (n : Nat) (ih : Specs n) (s :
       step as ⟨e_v20, he_v20⟩
       store_step with Store.builtin_spec_len s4 e_v20 (by rw [he_v20]; rfl) h_v5 hinv4 h64 as ⟨v20, s5, hinv5, h_v20⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 dropping h_v18 he_v20 e_v20 v18
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_u32_spec s5 1#u32 (1) (by scalar_tac) hinv5 h64 as ⟨v21, s6, hinv6, h_v21⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 h_v20 dropping
+      store_step with Store.literal_int_u32_spec s5 1#u32 (1) (by rfl) hinv5 h64 as ⟨v21, s6, hinv6, h_v21⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 h_v20 dropping
       step as ⟨e_v22, he_v22⟩
       store_step with Store.builtin_spec_is_eq s6 e_v22 (by rw [he_v22]; rfl) h_v20 h_v21 hinv6 h64 as ⟨v22, s7, hinv7, h_v22⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 dropping h_v20 h_v21 he_v22 hinv6 e_v22 s6 v20 v21
       step as ⟨e_v23, he_v23⟩
       store_step with Store.builtin_spec_len s7 e_v23 (by rw [he_v23]; rfl) h_v16 hinv7 h64 as ⟨v23, s8, hinv8, h_v23⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 h_v22 dropping he_v23 hinv7 e_v23 s7
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_u32_spec s8 1#u32 (1) (by scalar_tac) hinv8 h64 as ⟨v24, s9, hinv9, h_v24⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 h_v22 h_v23 dropping hinv8 s8
+      store_step with Store.literal_int_u32_spec s8 1#u32 (1) (by rfl) hinv8 h64 as ⟨v24, s9, hinv9, h_v24⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 h_v22 h_v23 dropping hinv8 s8
       step as ⟨e_v25, he_v25⟩
       store_step with Store.builtin_spec_is_eq s9 e_v25 (by rw [he_v25]; rfl) h_v23 h_v24 hinv9 h64 as ⟨v25, s10, hinv10, h_v25⟩ growing hG carrying h_v2 h_v5 h_v9 h_v16 h_v22 dropping h_v23 h_v24 he_v25 hinv9 e_v25 s9 v23 v24
       step as ⟨e_v26, he_v26⟩
@@ -361,19 +361,19 @@ theorem case_2_eo__24str_5fre_5fconsume_5frec_spec (n : Nat) (ih : Specs n) (s :
   step as ⟨e_v21, he_v21⟩
   store_step with Store.builtin_spec_len s3 e_v21 (by rw [he_v21]; rfl) h_v5 hinv3 h64 as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 dropping h_v18 h_v20 he_v21 hinv3 e_v21 s3 v18 v20
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by scalar_tac) hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v21 dropping hinv4 s4
+  store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by rfl) hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v21 dropping hinv4 s4
   step as ⟨e_v23, he_v23⟩
   store_step with Store.builtin_spec_is_eq s5 e_v23 (by rw [he_v23]; rfl) h_v21 h_v22 hinv5 h64 as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 dropping h_v21 h_v22 he_v23 hinv5 e_v23 s5 v21 v22
   step as ⟨e_v24, he_v24⟩
   store_step with Store.builtin_spec_len s6 e_v24 (by rw [he_v24]; rfl) h_v19 hinv6 h64 as ⟨v24, s7, hinv7, h_v24⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 dropping he_v24 hinv6 e_v24 s6
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s7 1#u32 (1) (by scalar_tac) hinv7 h64 as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 h_v24 dropping hinv7 s7
+  store_step with Store.literal_int_u32_spec s7 1#u32 (1) (by rfl) hinv7 h64 as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 h_v24 dropping hinv7 s7
   step as ⟨e_v26, he_v26⟩
   store_step with Store.builtin_spec_is_eq s8 e_v26 (by rw [he_v26]; rfl) h_v24 h_v25 hinv8 h64 as ⟨v26, s9, hinv9, h_v26⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 dropping h_v24 h_v25 he_v26 hinv8 e_v26 s8 v24 v25
   step as ⟨e_v27, he_v27⟩
   store_step with Store.builtin_spec_len s9 e_v27 (by rw [he_v27]; rfl) h_v16 hinv9 h64 as ⟨v27, s10, hinv10, h_v27⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 h_v26 dropping he_v27 hinv9 e_v27 s9
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s10 1#u32 (1) (by scalar_tac) hinv10 h64 as ⟨v28, s11, hinv11, h_v28⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 h_v26 h_v27 dropping hinv10 s10
+  store_step with Store.literal_int_u32_spec s10 1#u32 (1) (by rfl) hinv10 h64 as ⟨v28, s11, hinv11, h_v28⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 h_v26 h_v27 dropping hinv10 s10
   step as ⟨e_v29, he_v29⟩
   store_step with Store.builtin_spec_is_eq s11 e_v29 (by rw [he_v29]; rfl) h_v27 h_v28 hinv11 h64 as ⟨v29, s12, hinv12, h_v29⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v16 h_v19 h_v23 h_v26 dropping h_v27 h_v28 he_v29 hinv11 e_v29 s11 v27 v28
   step as ⟨e_v30, he_v30⟩
@@ -465,7 +465,7 @@ theorem case_3_eo__24str_5fre_5fconsume_5frec_spec (n : Nat) (ih : Specs n) (s :
   step as ⟨e_v15, he_v15⟩
   store_step with Store.builtin_spec_len s3 e_v15 (by rw [he_v15]; rfl) h_v5 hinv3 h64 as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 dropping h_v12 h_v14 he_v15 hinv3 e_v15 s3 v12 v14
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by scalar_tac) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v15 dropping hinv4 s4
+  store_step with Store.literal_int_u32_spec s4 1#u32 (1) (by rfl) hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 h_v15 dropping hinv4 s4
   step as ⟨e_v17, he_v17⟩
   store_step with Store.builtin_spec_is_eq s5 e_v17 (by rw [he_v17]; rfl) h_v15 h_v16 hinv5 h64 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying h_a2 h_v2 h_v5 h_v9 dropping h_v15 h_v16 he_v17 hinv5 e_v17 s5 v15 v16
   have h_ite_v29 := (show if_8_eo__24str_5fre_5fconsume_5frec s6 v17 v2 v9 a2 v5 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by

@@ -463,14 +463,14 @@ theorem case_0_eo__24str_5fmk_5fext_5fdeq_spec (n : Nat) (ih : Specs n) (s : Sto
   store_step with Store.apply_rep s5 v7 a0 _ _ hinv5 h64 h_v7 h_a0 (by ns_tac) (by ns_tac) as ⟨v8, s6, hinv6, h_v8⟩ growing hG carrying h_a1 h_a2 h_v5 h_v6 dropping h_a0 h_v7 hinv5 s5 v7
   store_step with Store.apply_rep s6 v8 a2 _ _ hinv6 h64 h_v8 h_a2 (by ns_tac) (by ns_tac) as ⟨v9, s7, hinv7, h_v9⟩ growing hG carrying h_a1 h_a2 h_v5 h_v6 dropping h_v8 hinv6 s6 v8
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s7 1#u32 (1) (by scalar_tac) hinv7 h64 as ⟨v10, s8, hinv8, h_v10⟩ growing hG carrying h_a1 h_a2 h_v5 h_v6 h_v9 dropping hinv7 s7
+  store_step with Store.literal_int_u32_spec s7 1#u32 (1) (by rfl) hinv7 h64 as ⟨v10, s8, hinv8, h_v10⟩ growing hG carrying h_a1 h_a2 h_v5 h_v6 h_v9 dropping hinv7 s7
   store_step with Store.apply_rep s8 v9 v10 _ _ hinv8 h64 h_v9 h_v10 (by ns_tac) (by ns_tac) as ⟨v11, s9, hinv9, h_v11⟩ growing hG carrying h_a1 h_a2 h_v5 h_v6 dropping h_v10 h_v9 hinv8 s8 v10 v9
   store_step with Store.apply_rep s9 v6 v11 _ _ hinv9 h64 h_v6 h_v11 (by ns_tac) (by ns_tac) as ⟨v12, s10, hinv10, h_v12⟩ growing hG carrying h_a1 h_a2 h_v5 dropping h_v11 h_v6 hinv9 s9 v11 v6
   store_step with CtorSpec.eo_str_2esubstr.constant s10 hinv10 h64 as ⟨v13, s11, hinv11, h_v13⟩ growing hG carrying h_a1 h_a2 h_v5 h_v12 dropping hinv10 s10
   store_step with Store.apply_rep s11 v13 a1 _ _ hinv11 h64 h_v13 h_a1 (by ns_tac) (by ns_tac) as ⟨v14, s12, hinv12, h_v14⟩ growing hG carrying h_a2 h_v5 h_v12 dropping h_a1 h_v13 hinv11 s11 v13
   store_step with Store.apply_rep s12 v14 a2 _ _ hinv12 h64 h_v14 h_a2 (by ns_tac) (by ns_tac) as ⟨v15, s13, hinv13, h_v15⟩ growing hG carrying h_v5 h_v12 dropping h_a2 h_v14 hinv12 s12 v14
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s13 1#u32 (1) (by scalar_tac) hinv13 h64 as ⟨v16, s14, hinv14, h_v16⟩ growing hG carrying h_v5 h_v12 h_v15 dropping hinv13 s13
+  store_step with Store.literal_int_u32_spec s13 1#u32 (1) (by rfl) hinv13 h64 as ⟨v16, s14, hinv14, h_v16⟩ growing hG carrying h_v5 h_v12 h_v15 dropping hinv13 s13
   store_step with Store.apply_rep s14 v15 v16 _ _ hinv14 h64 h_v15 h_v16 (by ns_tac) (by ns_tac) as ⟨v17, s15, hinv15, h_v17⟩ growing hG carrying h_v5 h_v12 dropping h_v15 h_v16 hinv14 s14 v15 v16
   store_step with Store.apply_rep s15 v12 v17 _ _ hinv15 h64 h_v12 h_v17 (by ns_tac) (by ns_tac) as ⟨v18, s16, hinv16, h_v18⟩ growing hG carrying h_v5 dropping h_v12 h_v17 hinv15 s15 v12 v17
   store_step with Store.apply_rep s16 v5 v18 _ _ hinv16 h64 h_v5 h_v18 (by ns_tac) (by ns_tac) as ⟨v19, s17, hinv17, h_v19⟩ growing hG carrying dropping h_v18 h_v5 hinv16 s16 v18 v5
@@ -580,7 +580,7 @@ theorem case_1_eo__24str_5fmk_5fre_5floop_5felim_5frec_spec (n : Nat) (ih : Spec
   store_step with CtorSpec.eo__40_40TypedList_2econs.constant s hinv h64 as ⟨v6, s1, hinv1, h_v6⟩ growing hG carrying h_a1 h_a2 h_v2 h_v4 h_v5 dropping h_a0 h_v1 v1
   pat_same v4 v6 with h_v4 h_v6 using hinv1 else hinv1 hG in EoCases.__str_mk_re_loop_elim_rec.case_1
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s1 0#u32 (0) (by scalar_tac) hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a1 h_a2 h_v2 h_v5 dropping h_v4 h_v6 hinv1 s1 v4 v6
+  store_step with Store.literal_int_u32_spec s1 0#u32 (0) (by rfl) hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a1 h_a2 h_v2 h_v5 dropping h_v4 h_v6 hinv1 s1 v4 v6
   pat_same v5 v7 with h_v5 h_v7 using hinv2 else hinv2 hG in EoCases.__str_mk_re_loop_elim_rec.case_1
   store_step with CtorSpec.eo_re_2eunion.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a1 h_a2 h_v2 dropping h_v5 h_v7 hinv2 s2 v5 v7
   store_step with CtorSpec.eo_re_2e_2b_2b.constant s3 hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_a1 h_a2 h_v2 h_v8 dropping hinv3 s3
@@ -794,7 +794,7 @@ theorem case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec_spec (n : Nat) (ih :
   store_step with CtorSpec.eo_re_2eallchar.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a0 h_a2 h_a3 h_v2 h_v5 dropping h_v4 h_v6 hinv1 s1 v4 v6
   pat_same v5 v7 with h_v5 h_v7 using hinv2 else hinv2 hG in EoCases.__str_mk_str_in_re_sigma_rec.case_1
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s2 1#u32 (1) (by scalar_tac) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a0 h_a2 h_a3 h_v2 dropping h_v5 h_v7 hinv2 s2 v5 v7
+  store_step with Store.literal_int_u32_spec s2 1#u32 (1) (by rfl) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a0 h_a2 h_a3 h_v2 dropping h_v5 h_v7 hinv2 s2 v5 v7
   step as ⟨e_v9, he_v9⟩
   store_step with Store.builtin_spec_add s3 e_v9 (by rw [he_v9]; rfl) h_a2 h_v8 hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_a0 h_a3 h_v2 dropping h_a2 h_v8 he_v9 hinv3 e_v9 s3 v8
   case_again hinv4 hG with h_a0 h_v2 h_v9 h_a3 in EoCases.__str_mk_str_in_re_sigma_rec.case_1 using hn_a0 hn_a1 hn_a2 hn_a3 hn_v1 hn_v2 hn_v4 hn_v5
@@ -943,7 +943,7 @@ theorem case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_spec (n : Nat
   store_step with Store.literal_str_vec_spec s1 _ _ rfl hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a0 h_a2 h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   pat_same v2 v4 with h_v2 h_v4 using hinv2 else hinv2 hG in EoCases.__str_mk_str_in_re_sigma_star_rec.case_0
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s2 0#u32 (0) (by scalar_tac) hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a0 h_a2 dropping h_v2 h_v4 hinv2 s2 v2 v4
+  store_step with Store.literal_int_u32_spec s2 0#u32 (0) (by rfl) hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a0 h_a2 dropping h_v2 h_v4 hinv2 s2 v2 v4
   step as ⟨e_v6, he_v6⟩
   store_step with Store.builtin_spec_eq s3 e_v6 (by rw [he_v6]; rfl) h_a2 h_v5 hinv3 h64 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying h_a0 h_a2 dropping h_v5 he_v6 hinv3 e_v6 s3 v5
   store_step with Store.literal_boolean_spec s4 false hinv4 h64 as ⟨v7, s5, hinv5, h_v7⟩ growing hG carrying h_a0 h_a2 h_v6 dropping hinv4 s4
@@ -961,7 +961,7 @@ theorem case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_spec (n : Nat
     store_step with Store.apply_rep s10 v12 a2 _ _ hinv10 h64 h_v12 h_a2 (by ns_tac) (by ns_tac) as ⟨v13, s11, hinv11, h_v13⟩ growing hG carrying h_v8 dropping h_a2 h_v12 hinv10 s10 v12
     store_step with Store.apply_rep s11 v8 v13 _ _ hinv11 h64 h_v8 h_v13 (by ns_tac) (by ns_tac) as ⟨v14, s12, hinv12, h_v14⟩ growing hG carrying dropping h_v13 h_v8 hinv11 s11 v13 v8
     try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-    store_step with Store.literal_int_u32_spec s12 0#u32 (0) (by scalar_tac) hinv12 h64 as ⟨v15, s13, hinv13, h_v15⟩ growing hG carrying h_v14 dropping hinv12 s12
+    store_step with Store.literal_int_u32_spec s12 0#u32 (0) (by rfl) hinv12 h64 as ⟨v15, s13, hinv13, h_v15⟩ growing hG carrying h_v14 dropping hinv12 s12
     store_step with Store.apply_rep s13 v14 v15 _ _ hinv13 h64 h_v14 h_v15 (by ns_tac) (by ns_tac) as ⟨v16, s14, hinv14, h_v16⟩ growing hG carrying dropping h_v14 h_v15 hinv13 s13 v14 v15
     req_done hinv14 hG with h_v16 using hq_v6)
   store_step with h_req_v17 as ⟨v17, s15, hinv15, h_v17⟩ growing hG carrying dropping h_a2 h_req_v17 h_v6 h_v7 hinv5 s5 v6 v7
@@ -987,7 +987,7 @@ theorem case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_spec (n : Nat
   store_step with CtorSpec.eo_re_2eallchar.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a0 h_a2 h_v2 h_v5 dropping h_v4 h_v6 hinv1 s1 v4 v6
   pat_same v5 v7 with h_v5 h_v7 using hinv2 else hinv2 hG in EoCases.__str_mk_str_in_re_sigma_star_rec.case_1
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s2 1#u32 (1) (by scalar_tac) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a0 h_a2 h_v2 dropping h_v5 h_v7 hinv2 s2 v5 v7
+  store_step with Store.literal_int_u32_spec s2 1#u32 (1) (by rfl) hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a0 h_a2 h_v2 dropping h_v5 h_v7 hinv2 s2 v5 v7
   step as ⟨e_v9, he_v9⟩
   store_step with Store.builtin_spec_add s3 e_v9 (by rw [he_v9]; rfl) h_a2 h_v8 hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_a0 h_v2 dropping h_a2 h_v8 he_v9 hinv3 e_v9 s3 v8
   case_again hinv4 hG with h_a0 h_v2 h_v9 in EoCases.__str_mk_str_in_re_sigma_star_rec.case_1 using hn_a0 hn_a1 hn_a2 hn_v1 hn_v2 hn_v4 hn_v5
@@ -1424,11 +1424,11 @@ theorem case_0_eo__24str_5foverlap_5frec_spec (n : Nat) (ih : Specs n) (s : Stor
     rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
     · ite_branch hbv_11
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_u32_spec s5 0#u32 (0) (by scalar_tac) hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_a1 h_v2 dropping h_v10 v10
+      store_step with Store.literal_int_u32_spec s5 0#u32 (0) (by rfl) hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_a1 h_v2 dropping h_v10 v10
       ite_done hinv6 hG with (eo_ite_true_rep _ hx_11 h_v11)
     · ite_branch hbv_11
       try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-      store_step with Store.literal_int_u32_spec s5 1#u32 (1) (by scalar_tac) hinv5 h64 as ⟨v12, s6, hinv6, h_v12⟩ growing hG carrying h_a1 h_v2 dropping h_v10 v10
+      store_step with Store.literal_int_u32_spec s5 1#u32 (1) (by rfl) hinv5 h64 as ⟨v12, s6, hinv6, h_v12⟩ growing hG carrying h_a1 h_v2 dropping h_v10 v10
       store_step with ih.eo__24str_5foverlap_5frec s6 v2 a1 _ _ hinv6 h64 (hG.rem hrem) h_v2 h_a1 as ⟨v13, s7, hinv7, h_v13⟩ growing hG carrying h_v12 dropping h_a1 h_v2 v2
       step as ⟨e_v14, he_v14⟩
       store_step with Store.builtin_spec_add s7 e_v14 (by rw [he_v14]; rfl) h_v12 h_v13 hinv7 h64 as ⟨v14, s8, hinv8, h_v14⟩ growing hG carrying dropping h_v12 h_v13 he_v14 hinv7 e_v14 s7 v12 v13
@@ -1449,7 +1449,7 @@ theorem case_1_eo__24str_5foverlap_5frec_spec (n : Nat) (ih : Specs n) (s : Stor
   unfold case_1_eo__24str_5foverlap_5frec
   have hG := Store.Grows.refl s
   try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-  store_step with Store.literal_int_u32_spec s 0#u32 (0) (by scalar_tac) hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying dropping
+  store_step with Store.literal_int_u32_spec s 0#u32 (0) (by rfl) hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying dropping
   case_done hinv1 hG with h_v0 in EoCases.__str_overlap_rec.case_1 using hn_a0 hn_a1
 
 /-- logos's `__str_overlap_rec` is what the generated body does: the tests for the stuck term,
