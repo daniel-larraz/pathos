@@ -959,7 +959,9 @@ over the limit and still allowed; the rest is a straight line, which
 would need a cut along it (a lemma from a point of the case to its end).
 The others now cut: `$str_reduction_pred` case 7, `$arith_reduction_pred`
 cases 6 and 7, `$bv_mk_bitwise_slicing`, `$eo_prog_concat_split` and
-`$eo_prog_concat_lprop`. The library has 84,592 theorems (83,826 before).
+`$eo_prog_concat_lprop`. The library has 84,592 theorems (83,826 before);
+83,639 after the cheaper tactics (runs 47739955660 and 47751318009),
+which made fewer of them.
 
 ### The heartbeat entries measured again
 
@@ -1561,9 +1563,10 @@ takes, directly.
 **It is unconditional**, for CpcMini (since 2026-11-21) and for the full
 CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
 `c88e4c2d` and the checkers from Ethos `d45c397a`, the Proofs workflow
-built and audited both on 2026-12-06 (run 47726244704, on `f1d6b82`, the
-long cases' conditionals as lemmas; before it run 47695833224, on
-`8416836`, the move to cvc5/ethos#316). Since the re-pin to `c88e4c2d` (run 47657388879,
+built and audited both on 2026-12-07 (run 47751318009, on `83a58a8`, the
+cheaper tactics of `9e99469` with the workflow's faster plan; before it
+run 47739955660, the cheaper tactics alone, and 47726244704, on
+`f1d6b82`, the long cases' conditionals as lemmas). Since the re-pin to `c88e4c2d` (run 47657388879,
 on `62db7ed`), logos's proofs have been a build of `0fddfb6b`'s, which
 Lake took as built for `c88e4c2d`, as its hashes of the sources say they
 are.
@@ -1584,8 +1587,8 @@ are.
 **Its trust base.**
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
-  of the library uses: in the run above, 9,423 theorems of CpcMini's
-  library on 31 assumptions and 33 declarations, and 84,592 of the CPC's
+  of the library uses: in the run above, 9,421 theorems of CpcMini's
+  library on 31 assumptions and 33 declarations, and 83,639 of the CPC's
   on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
   `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
   assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
@@ -1708,7 +1711,14 @@ cached and built incrementally:
   green, stops its build and passes nothing on (`final` takes the first's
   build should both pass theirs on). At the part times of run
   47739955660 the old rule makes 3 batches, expected 42.9 minutes; 4
-  batches 37.7; 5 and a twin 33.4. Measured on the parts before the
+  batches 37.7; 5 and a twin 33.4 (with the table averaged over that run
+  and 47751318009, whose runners were slower, 47.1, 39.2 and 33.9).
+  Measured from scratch, 47751318009 took 72.5 minutes against
+  47739955660's 77.7 (logos job 6.5 against 6.8, `base` 25.1 against 21.3
+  on a runner 1.59 times as slow on the base's modules, the batches 37.2
+  against 42.4 with one runner at 1.75 times, `final` 3.4 against 6.9:
+  its packages' cache missed in both, and Aeneas's library was built once
+  instead of in every job). Measured on the parts before the
   cheaper tactics: 93 minutes from scratch with the old rule (run
   47711185119, its packages' cache missing), 71 with 5 batches and
   Aeneas's library passed on (47723926679), 67 with the twin too
