@@ -5,7 +5,7 @@ run side by side (.github/workflows/proofs.yml).
   scripts/proofs-plan parts
   scripts/proofs-plan base
   scripts/proofs-plan first MODULE TARGET...
-  scripts/proofs-plan stale [--out DIR] [--batches K] [--min-gain MIN] < OUT-OF-DATE
+  scripts/proofs-plan stale [--out DIR] [--batches K] [--min-gain MIN] [--no-twin] < OUT-OF-DATE
   scripts/proofs-plan build [--jobs J] PART...
   scripts/proofs-plan times LOG... > proofs-cpc/part-seconds.tsv
 
@@ -52,10 +52,11 @@ of date too), estimates their work, and prints a JSON object:
 - `work`: their estimated minutes of Lean, and `longest`, the longest
   group's, as two Lean processes would build it;
 - `unknown`: modules out of date that are not parts (the base is not built);
-- `batches`: the batches' numbers, for a job matrix: K, the fewest batches
-  (at least 2, at most --batches, default 6, and the groups) whose expected
-  longest batch, on runners of differing speeds, is within a minute of the
-  shortest that any such K gives. Each batch runs on a runner of its own,
+- `batches`: the batch jobs' numbers, for a job matrix: K batches (at
+  least 2, at most the groups), and perhaps a twin of the longest batch,
+  the fewest jobs (at most --batches, default 6) whose expected longest
+  batch, on runners of differing speeds, is within a minute of the
+  shortest that any of them gives. Each batch runs on a runner of its own,
   and runners differ: the parts of a batch took 0.8 to 1.45 times their
   measured times (2026-12-05, 2026-12-06), so the expectation takes each
   batch's simulated build times a speed drawn uniformly from that range,
@@ -63,7 +64,12 @@ of date too), estimates their work, and prints a JSON object:
   and a shorter one on a slow runner can end last (run 47711185119: four
   batches of 39, 31, 31 and 31 simulated minutes took 38, 50, 32 and 52).
   More batches make the others shorter than the longest group's, which
-  alone the plan cannot shorten;
+  alone the plan cannot shorten; a twin (unless --no-twin), the same parts
+  again in batch K + 1, ends when the faster of two runners does, which
+  takes the slow runners out of that batch (from scratch: 5 batches and a
+  twin of the first, expected 40 minutes against 44 without, 46 with the
+  4 batches of the plan before);
+- `twins`: the pairs of batch jobs that build the same parts;
 - `gain`: the minutes that K batches would save, by the estimate: the parts
   take about max(work / 2, longest) in one job with two Lean processes, and
   the simulated longest batch in K;
@@ -75,7 +81,8 @@ of date too), estimates their work, and prints a JSON object:
   empty).
 
 and writes, with --out, DIR/batch-<k>.txt (the parts of batch k, one a line),
-DIR/stale.txt (every part out of date) and DIR/plan.json. The groups are computed from the imports every run, as
+DIR/twin-<k>.txt (the number of batch k's twin, if any), DIR/stale.txt
+(every part out of date) and DIR/plan.json. The groups are computed from the imports every run, as
 proofgen's part numbers change from one generation to the next. They are
 placed longest first, each in the batch whose simulated build (two Lean
 processes, as PROOFS_JOBS) ends earliest with it.
@@ -309,10 +316,12 @@ def simulate(mods, info):
     return now / 60
 
 
-def expected_longest(minutes, steps=2000):
+def expected_longest(minutes, copies=None, steps=2000):
     """The expected longest of batches of these simulated MINUTES, each on
     a runner whose speed factor is uniform in [FASTEST, SLOWEST],
-    independently: the integral of P(longest > x)."""
+    independently: the integral of P(longest > x). A batch with 2 COPIES
+    (a twin) ends when the faster of its two runners does."""
+    copies = copies or [1] * len(minutes)
     top = max(minutes, default=0.0) * SLOWEST
     if top <= 0:
         return 0.0
@@ -320,8 +329,9 @@ def expected_longest(minutes, steps=2000):
     for i in range(steps):
         x = top * (i + 0.5) / steps
         below = 1.0
-        for m in minutes:
-            below *= min(1.0, max(0.0, (x / m - FASTEST) / (SLOWEST - FASTEST))) if m > 0 else 1.0
+        for m, c in zip(minutes, copies):
+            f = min(1.0, max(0.0, (x / m - FASTEST) / (SLOWEST - FASTEST))) if m > 0 else 1.0
+            below *= 1.0 - (1.0 - f) ** c
         total += 1.0 - below
     return total * top / steps
 
@@ -372,24 +382,40 @@ def stale(args):
         for g in groups:
             best = min(range(k), key=lambda b: (simulate(set(batches[b] + g), info), len(batches[b])))
             batches[best] += g
-        times = [simulate(set(b), info) for b in batches]
-        return batches, max(times), expected_longest(times)
+        return batches, [simulate(set(b), info) for b in batches]
 
-    tried = {k: assign(k) for k in range(2, max(2, min(args.batches, len(groups))) + 1)} if groups else {}
+    # (K, twin): K batches, and with a twin, one job more for the longest
+    # of them (its parts again, on a runner of its own: the first of the
+    # two to finish is the batch's, and the other stops)
+    tried = {}
+    for k in range(2, max(2, min(args.batches, len(groups))) + 1) if groups else ():
+        batches, times = assign(k)
+        tried[k, False] = (batches, max(times), expected_longest(times))
+        if args.twin and k + 1 <= args.batches:
+            first = max(range(k), key=lambda b: times[b])
+            # the longest first, so that its twin is batch k + 1
+            batches = [batches[first]] + batches[:first] + batches[first + 1:]
+            times = [times[first]] + times[:first] + times[first + 1:]
+            tried[k, True] = (batches, max(times), expected_longest(times, [2] + [1] * (k - 1)))
     shortest = min((e for _, _, e in tried.values()), default=0.0)
-    k = min((k for k, (_, _, e) in tried.items() if e <= shortest + 1), default=2)
-    gain = max(work / JOBS, longest) - (tried[k][1] if tried else 0.0)
+    k, twin = min((kt for kt, (_, _, e) in tried.items() if e <= shortest + 1),
+                  key=lambda kt: (kt[0] + kt[1], kt), default=(2, False))
+    gain = max(work / JOBS, longest) - (tried[k, twin][1] if tried else 0.0)
     fan_out = gain > args.min_gain and len(groups) > 1 and not unknown
-    batches = tried[k][0] if fan_out else []
-    k = k if fan_out else 0
+    batches = tried[k, twin][0] if fan_out else []
+    twin = twin and fan_out
+    if twin:
+        batches = batches + [batches[0]]
+    jobs = len(batches)
     plan = {
         "fan_out": fan_out,
-        "batches": list(range(1, k + 1)),
+        "batches": list(range(1, jobs + 1)),
+        "twins": [[1, jobs]] if twin else [],
         "parts": len(out_of_date),
         "groups": len(groups),
         "work": round(work, 1),
         "longest": round(longest, 1),
-        "expected": round(tried[k][2], 1) if fan_out else None,
+        "expected": round(tried[k, twin][2], 1) if fan_out else None,
         "gain": round(gain, 1),
         "unknown": unknown,
     }
@@ -404,15 +430,19 @@ def stale(args):
     if args.out:
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
-        for old in out.glob("batch-*.txt"):
+        for old in [*out.glob("batch-*.txt"), *out.glob("twin-*.txt")]:
             old.unlink()
         (out / "stale.txt").write_text("".join(m + "\n" for m in sorted(out_of_date)))
         for b, mods in enumerate(batches, 1):
             (out / f"batch-{b}.txt").write_text("".join(m + "\n" for m in mods))
             print(f"proofs-plan: batch {b}: {len(mods)} parts, about "
                   f"{sum(info[m]['seconds'] for m in mods) / 60:.0f} minutes of Lean, "
-                  f"{simulate(set(mods), info):.0f} on {JOBS} processes: "
-                  f"{' '.join(short(m) for m in mods)}", file=sys.stderr)
+                  f"{simulate(set(mods), info):.0f} on {JOBS} processes"
+                  + (f": the twin of batch 1" if twin and b == jobs else
+                     f": {' '.join(short(m) for m in mods)}"), file=sys.stderr)
+        for a, b in plan["twins"]:
+            (out / f"twin-{a}.txt").write_text(f"{b}\n")
+            (out / f"twin-{b}.txt").write_text(f"{a}\n")
         (out / "plan.json").write_text(json.dumps(
             dict(plan, members={b: mods for b, mods in enumerate(batches, 1)}), indent=1) + "\n")
 
@@ -493,6 +523,7 @@ def main():
     s.add_argument("--out")
     s.add_argument("--batches", type=int, default=6)
     s.add_argument("--min-gain", type=float, default=13)
+    s.add_argument("--no-twin", dest="twin", action="store_false")
     b = sub.add_parser("build")
     b.add_argument("--jobs", type=int, default=JOBS)
     b.add_argument("modules", nargs="+")
