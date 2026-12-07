@@ -261,6 +261,172 @@ def live_pass(lines):
     return out
 
 
+# The store steps that a theorem of a case's proof is to have at most, if
+# the case can be cut so (`lift_pass`): a step costs about the same
+# wherever it is (about 5,000,000 heartbeats in the long cases), and a
+# Lean command may take at most 2*10^9 (proofs/heartbeats-allowed.txt).
+LEMMA_STEPS = 150
+# A name of a case's proof that a line may speak of (`lift_pass`): a fact,
+# a store, a handle, the arguments of an operation, a term of logos's.
+LOCAL_NAME = re.compile(r"(?<![\w.'])(h[A-Za-z0-9_']*|s\d+|v\d+|a\d+|e_v\d+|x_\w+)(?![\w'])")
+
+
+def lift_pass(lines, blocks, prefix, budget=LEMMA_STEPS):
+    """A long case's proof cut into lemmas: the lines of the case's theorem
+    and the lemmas, each `(name, statement, lines)`, innermost first; None
+    where the case has at most `budget` steps, or cannot be cut.
+
+    A statement proved in place (`have h_ite_v… := (show if_k … from by`,
+    a conditional or a requirement, `blocks`) is a function of its own in
+    the Rust: what it proves is about its arguments only. As a lemma, its
+    hypotheses are the store, its invariant, the facts about its
+    arguments (with logos's terms as variables) and what says those are
+    not stuck, and its conclusion is the term the specs give its result,
+    written by `Emitter.eo_term`. Bottom up, a theorem with more than
+    `budget` steps of its own has its largest statement proved in place
+    made a lemma, until it has at most `budget` or none is left that can
+    be: each lemma is a command of its own, under its own heartbeats, and
+    with a context of its arguments only."""
+    steps = [1 if "store_step with " in l else 0 for l in lines]
+    if sum(steps) <= budget:
+        return None
+    bs = sorted(blocks, key=lambda b: (b["start"], -b["end"]))
+    top = dict(name=None, start=-1, end=len(lines) - 1)
+    for b in bs:
+        b["kids"] = []
+        b["lifted"] = False
+    top["kids"] = []
+    stack = [top]
+    for b in bs:
+        while stack[-1] is not top and stack[-1]["end"] < b["start"]:
+            stack.pop()
+        stack[-1]["kids"].append(b)
+        stack.append(b)
+
+    def render(b):
+        """The lines of `b`, with its lifted statements as their call."""
+        out, i = [], b["start"] if b is not top else 0
+        for k in b["kids"]:
+            out += lines[i:k["start"]]
+            out += [k["call"]] if k["lifted"] else render(k)
+            i = k["end"] + 1
+        return out + lines[i:b["end"] + 1]
+
+    def own(b):
+        """The steps of `b`, not counting its lifted statements."""
+        return sum(1 for l in render(b) if "store_step with " in l)
+
+    def lemma(b):
+        """`b` as a lemma: its name, statement and lines, or None."""
+        if b["term"] is None:
+            return None
+        args = list(dict.fromkeys(b["args"]))
+        st, inv, ind = b["store"], b["inv"], b["indent"]
+        hn, hn_call = "", ""
+        for a in args:
+            if "hn_" + a in b["pure"]:
+                hn_call += " hn_" + a
+            elif a in b["built"]:
+                hn_call += " (by ns_tac)"
+            else:
+                continue
+            hn += " (hn_" + a + " : x_" + a + " ≠ Eo.Term.Stuck)"
+        name = prefix + "_" + b["name"][2:]
+        # (a statement in a requirement split by `pin_cases` is written
+        # once for each constant, with the same handles)
+        k = 1
+        while name + ("" if k == 1 else "_%d" % k) in names:
+            k += 1
+        name += "" if k == 1 else "_%d" % k
+        stmt = (" (n : Nat) (ih : Specs n) (" + st + " : Store) (" + " ".join(args)
+                + " : Term) {" + " ".join("x_" + a for a in args) + " : Eo.Term}\n    ("
+                + inv + " : " + st + ".Inv) (h64 : Platform64) (hrem : " + st
+                + ".remaining ≤ n)"
+                + "".join(" (h_" + a + " : Represents.rep " + st + " " + a + " x_" + a + ")"
+                          for a in args) + hn + " :\n    " + b["fn"] + " " + st
+                + words(b["args"]) + " ⦃ r s' => s'.Inv ∧ " + st
+                + ".Grows s' ∧\n      match r with\n      | core.result.Result.Ok t => "
+                  "Represents.rep s' t " + b["term"] + "\n      | core.result.Result.Err _ "
+                  "=> True ⦄div")
+        body = render(b)[1:]
+        cut = len(ind) + 2
+        body = [l[cut:] for l in body if not l.startswith(ind + "  have hrem := ")]
+        assert body[-1].endswith(")")
+        body[-1] = body[-1][:-1]
+        # every name the lines speak of is the lemma's or theirs
+        bound = {"hG", "h64", "hrem", "have", st, inv} | set(args)
+        bound |= {"h_" + a for a in args} | {"x_" + a for a in args}
+        bound |= {"hn_" + a for a in args}
+        for l in body:
+            for m in re.findall(r"⟨([^⟩]*)⟩", l):
+                bound |= {x.strip() for x in m.split(",")}
+            for m in re.findall(r"\b(?:have|replace) (\S+) :=|\bas (\w+)", l):
+                bound |= {x for x in m if x}
+            m = re.search(r"\brename_i (.*)", l)
+            if m:
+                bound |= set(m.group(1).split())
+        for l in body:
+            # (what a step carries is the facts that a later line names:
+            # `live_pass` keeps of them only the lemma's)
+            m = CARRYING.match(l)
+            if set(LOCAL_NAME.findall(m.group(1) + m.group(3) if m else l)) - bound:
+                return None
+        call = (ind + "have " + b["name"] + " := " + name + " n ih " + st + words(args) + " "
+                + inv + " h64 " + b["rem"] + words("h_" + a for a in args) + hn_call)
+        return name, stmt, body, call
+
+    lemmas = []
+    names = set()
+
+    def visit(b):
+        for k in b["kids"]:
+            visit(k)
+        while own(b) > budget:
+            best = None
+            for k in b["kids"]:
+                if k["lifted"] or k.get("fixed"):
+                    continue
+                n = own(k)
+                if best is None or n > best[0]:
+                    best = (n, k)
+            if best is None:
+                break
+            k = best[1]
+            made = lemma(k)
+            if made is None:
+                k["fixed"] = True
+                continue
+            k["lifted"] = True
+            names.add(made[0])
+            k["call"] = made[3]
+            k["lemma"] = made[:3]
+
+    visit(top)
+
+    def collect(b):
+        for k in b["kids"]:
+            collect(k)
+            if k["lifted"]:
+                lemmas.append(k["lemma"])
+
+    collect(top)
+    if not lemmas:
+        return None
+    # (a lemma's lines are those of `b` when it was lifted: its own lifted
+    # statements were decided before it, bottom up)
+    return render(top), lemmas
+
+
+def string_lean(cps):
+    """logos's Lean of a string literal of the code points `cps`."""
+    text = "".join(chr(c) for c in cps)
+    if not cps:
+        return "[]"
+    if all(32 <= c <= 126 for c in cps) and not any(c in text for c in '\\"'):
+        return '(SmtEval.native_string_lit "' + text + '")'
+    return "[" + ", ".join(str(c) for c in cps) + "]"
+
+
 class Lean:
     """What the proof of a case has so far (rust-meta #288's `Lean`)."""
 
@@ -290,6 +456,9 @@ class Lean:
         self.ok_proof = set()
         self.pf_of = {}
         self.proof_ok = set()
+        # the statements proved in place (conditionals, requirements), in
+        # the order they end: what `lift_pass` may make lemmas of
+        self.blocks = []
 
 
 class Case:
@@ -299,6 +468,9 @@ class Case:
         self.unfolds = unfolds
         self.lines = lines
         self.why = why
+        # the case cut into lemmas (`lift_pass`): the theorem's lines and
+        # the lemmas, or None
+        self.cut = None
 
 
 class Proof:
@@ -530,13 +702,7 @@ class Emitter:
                 # a vector of code points, given to the store as logos's
                 # string literal
                 cps = self.l.lits[v][1]
-                text = "".join(chr(c) for c in cps)
-                if not cps:
-                    lean = "[]"
-                elif all(32 <= c <= 126 for c in cps) and not any(c in text for c in '\\"'):
-                    lean = '(SmtEval.native_string_lit "' + text + '")'
-                else:
-                    lean = "[" + ", ".join(str(c) for c in cps) + "]"
+                lean = string_lean(cps)
                 if cps:
                     self.line("step as ⟨e_" + v + ", he_" + v + "⟩")
                 # (an empty `vec![]` allocates nothing: no step, and the
@@ -946,8 +1112,77 @@ class Emitter:
         # (its `more_<k>` helpers are opened where the proof reaches them:
         # `open_more`, Tactic.lean)
         l.lines[o["open"] + 1] = o["indent"] + "  unfold " + n["fn"]
+        self.record_block(n, o, "h_ite_" + v, None if native else self.eo_term(n, n["args"]))
         self.store_step("h_ite_" + v, v)
         return v
+
+    def record_block(self, n, o, name, term):
+        """A statement proved in place, for `lift_pass`: where its lines are,
+        what it is proved from, and the term its result stands for, over
+        its arguments (None where `eo_term` cannot write it)."""
+        self.l.blocks.append(dict(name=name, fn=n["fn"], args=list(n["args"]),
+                                  start=o["open"], end=len(self.l.lines) - 1,
+                                  store=o["store"], inv=o["inv"], rem=o["rem"],
+                                  indent=o["indent"], pure=list(o["pure"]),
+                                  built=set(o["built"]), term=term))
+
+    def eo_term(self, n, args):
+        """The Lean term of logos's that the node `n` stands for, as the
+        specs of its operations state it, with the variables `args` as
+        `x_<v>`: what a lemma about a statement proved in place states of
+        its result (`lift_pass`). None for a node it does not know."""
+        atoms = set(args)
+
+        def go(n):
+            v = n.get("v")
+            if v in atoms:
+                return "x_" + v
+            op = n.get("op")
+            sub = n.get("sub", [])
+            if op == "constant":
+                lean = self.g.uop_lean.get(n["ctor"])
+                return None if lean is None else "(" + lean + ")"
+            if op == "literal":
+                lit = self.l.lits.get(v, ("",))
+                if n["kind"] == "NUMERAL" and lit[0] == "NUMERAL" and abs(lit[1]) < 2 ** 32:
+                    return "(Eo.Term.Numeral (%d))" % lit[1]
+                if n["kind"] == "BOOLEAN":
+                    return "(Eo.Term.Boolean %s)" % ("true" if n["bool"] else "false")
+                if n["kind"] == "STRING" and lit[0] == "STRING":
+                    return "(Eo.Term.String " + string_lean(lit[1]) + ")"
+                return None
+            if op == "apply":
+                head = "Eo.__eo_mk_apply" if n["guarded"] else "Eo.Term.Apply"
+            elif op == "call":
+                head = self.g.program_lean.get(n["program"])
+            elif op == "builtin" and "program" not in n:
+                head = {"IfThenElse": "Eo.__eo_ite", "Requires": "Eo.__eo_requires",
+                        "ListNth": "Eo.__eo_list_nth", "ListRev": "Eo.__eo_list_rev",
+                        "ListSingletonIntro": "Eo.__eo_list_singleton_intro",
+                        "Length": "Eo.__eo_len", "Add": "Eo.__eo_add",
+                        "Extract": "Eo.__eo_extract", "Eq": "Eo.__eo_eq",
+                        "And": "Eo.__eo_and", "Or": "Eo.__eo_or", "Not": "Eo.__eo_not",
+                        "IsNeg": "Eo.__eo_is_neg",
+                        "ListSingletonElim": "Eo.__eo_list_singleton_elim",
+                        "ListRepeat": "Eo.__eo_list_repeat"}.get(n["eval"])
+                if n["eval"] == "IfThenElse" and n.get("ite") != "eo":
+                    head = None
+                # (a builtin that rust-meta compiles as a call of a program:
+                # that program's spec)
+                if n["eval"] == "Nil":
+                    head = self.g.program_lean.get(self.g.cfg["lists"]["nil"])
+                elif n["eval"] in BUILTIN_PROGRAMS:
+                    head = self.g.program_lean.get(BUILTIN_PROGRAMS[n["eval"]])
+            else:
+                head = None
+            if head is None:
+                return None
+            parts = [go(s) for s in sub]
+            if any(x is None for x in parts):
+                return None
+            return "(" + head + words(parts) + ")"
+
+        return go(n)
 
     def requires(self, n, sub, v):
         a = self.expr(sub[0])
@@ -1015,6 +1250,9 @@ class Emitter:
         # (its `more_<k>` helpers are opened where the proof reaches them:
         # `open_more`, Tactic.lean)
         l.lines[o["open"] + 1] = o["indent"] + "  unfold " + n["fn"]
+        # (a requirement split by `pin_cases` stays in place)
+        self.record_block(n, o, "h_req_" + v,
+                          self.eo_term(n, n["args"]) if pin is None else None)
         self.store_step("h_req_" + v, v)
         return v
 
@@ -1295,7 +1533,16 @@ class Generator:
                 proof.good[j] = "ProofOK"
                 if proof.loop and not l.why:
                     e.unsupported("a loop whose proof argument is assumed OK")
-            proof.cases.append(Case(words(l.unfolds), live_pass(lines), l.why))
+            case_ = Case(words(l.unfolds), live_pass(lines), l.why)
+            # a long case cut into lemmas (`lift_pass`); not one whose lines
+            # are those of several pinned constants
+            cut = None if pin is not None else lift_pass(
+                lines, l.blocks, "case_%d_%s" % (c, proof.id))
+            if cut is not None:
+                main, lemmas = cut
+                case_.cut = (live_pass(main),
+                             [(nm, st, live_pass(ls)) for nm, st, ls in lemmas])
+            proof.cases.append(case_)
             proof.calls |= l.calls
             if not proof.why and l.why:
                 proof.why = "case %d has %s" % (c, l.why)
@@ -1750,7 +1997,28 @@ class Generator:
             o.append("      | " + ok + " none => " + cd + n.xs + " = none\n      | " + err
                      + " _ => True ⦄div := by\n  unfold " + fn + case.unfolds
                      + "\n  have hG := Store.Grows.refl s\n")
-            for l in case.lines:
+            body = case.lines
+            if case.cut is not None:
+                main, lemmas = case.cut
+                text = []
+                for name, stmt, ls in lemmas:
+                    # (a constructor that logos names with an underscore
+                    # first is internal to Mathlib's linter)
+                    internal = re.search(r"\.UserOp\._", stmt)
+                    text.append(("set_option linter.internalConstructors false in\n"
+                                 if internal else "")
+                                + "/-- A statement of case %d of `%s`, proved on its own"
+                                " (`lift_pass`). -/\ntheorem %s%s := by\n"
+                                % (c, p.name, name, stmt)
+                                + "".join("  " + resolve(x, None) + "\n" for x in ls) + "\n")
+                # (what a call's arguments are assumed to be is proved from
+                # the case's context, which a lemma does not have)
+                if not re.search(r"good_tac|Pinned|rfl, by simp", "".join(text)):
+                    # before the theorem: its statement, then the two lines
+                    # of its conclusion's matches
+                    o.insert(len(o) - 3, "".join(text))
+                    body = main
+            for l in body:
                 o.append("  " + resolve(l, None) + "\n")
             o.append("\n")
 
@@ -2178,7 +2446,7 @@ HEARTBEATS_PER_STEP = 30000
 def theorem_units(text):
     """The theorems of a program's proofs, each with its docstring and what
     follows it up to the next."""
-    return re.split(r"(?<=\n\n)(?=(?:set_option [^\n]* in\n)?(?:/--|theorem ))", text)
+    return re.split(r"(?<=\n\n)(?=(?:set_option [^\n]* in\n)*(?:/--|theorem ))", text)
 
 
 
@@ -3147,6 +3415,8 @@ def main():
                 if d["user_op"] and d["type"] == "UserOp" and not d["fields"]:
                     gen.uop_lean[d["eo"]] = "Eo.Term.UOp Eo.UserOp." + d["lean"]
     gen.op_facts = {}
+    # the Lean function of each program, which its spec states the result of
+    gen.program_lean = {p["name"]: p["lean"] for p in trace["programs"] if p.get("lean")}
     gen.unproved = {}
     if args.unproved:
         with open(args.unproved, "rb") as f:
