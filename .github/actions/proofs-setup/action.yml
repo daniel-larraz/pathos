@@ -51,6 +51,7 @@ runs:
 
     # The packages the first logos job saved (restored only).
     - name: Restore the Lean packages
+      id: packages
       uses: actions/cache/restore@v6
       with:
         path: |
@@ -67,6 +68,22 @@ runs:
         echo "prefix=logos-proofs-$LOGOS_PROOFS_REV-$LEAN_VERSION-${{ hashFiles('proofs/lake-manifest.json', 'proofs/lean-toolchain') }}-" >> "$GITHUB_OUTPUT"
         echo "pathos=pathos-proofs-$LEAN_VERSION-" >> "$GITHUB_OUTPUT"
         echo "mini=pathos-proofs-mini-$LEAN_VERSION-" >> "$GITHUB_OUTPUT"
+
+    # On a miss (only main saves the packages: a branch whose manifest
+    # changed, as a re-pin's, or main's entry evicted), the build of
+    # Aeneas's library the first logos job made, an artifact of this run
+    # (logos-proofs.yml), unpacked below once Lake has checked the packages
+    # out: Lake takes it as built (its decision is by hashes), where each
+    # job built it again, about 4 minutes. Should it be missing, Lake
+    # builds it, as before.
+    - name: Download Aeneas's library
+      id: aeneas
+      if: steps.packages.outputs.cache-hit != 'true'
+      continue-on-error: true
+      uses: actions/download-artifact@v8
+      with:
+        name: lean-aeneas-build
+        path: ${{ runner.temp }}/aeneas
 
     # What the logos jobs built or found, for these pins exactly. A miss
     # fails here: these jobs do not build logos's proofs.
@@ -86,6 +103,12 @@ runs:
         # the packages, and Mathlib's built modules if the packages' cache missed
         (cd proofs && lake env true &&
           { [ -d .lake/packages/mathlib/.lake/build/lib ] || lake exe cache get; })
+        aeneas="$RUNNER_TEMP/aeneas/aeneas-build.tar.zst"
+        if [ -f "$aeneas" ] && [ ! -d proofs/.lake/packages/aeneas/backends/lean/.lake/build ]; then
+          tar -C proofs/.lake/packages/aeneas/backends/lean -I unzstd -xf "$aeneas"
+          echo "Aeneas's library: the first logos job's build, unpacked"
+        fi
+        rm -rf "$RUNNER_TEMP/aeneas"
         scripts/logos-proofs-build --check || {
           echo "::error::logos's proofs are not complete in the cache: see the logos-proofs job"
           exit 1

@@ -37,9 +37,13 @@
 # 3. `final` merges the base's and the batches' builds, checks that every
 #    part is built, builds the rest (seconds), runs the audit and saves.
 #
-# From scratch the plan makes 5 batches of about 24 minutes of Lean each
-# (scripts/proofs-plan, from the measured times in proofs-cpc/
-# part-seconds.tsv), against 2 h 42 min in one job (run 47253696474).
+# From scratch the plan makes 5 batches (scripts/proofs-plan, from the
+# measured times in proofs-cpc/part-seconds.tsv): the longest group of parts
+# that import each other (Part5 .. Part17, `$eo_cmd_step_proven`, about 39
+# minutes on two Lean processes, which no plan shortens) and four of about
+# 24 minutes, shorter so that a slow runner (up to 1.45 times the measured
+# times) does not make one of them the last; against 2 h 42 min in one job
+# (run 47253696474).
 #
 # Every job that builds pathos's proofs then checks how many heartbeats
 # their Lean commands used (scripts/proofs-heartbeats): the lakefiles turn
@@ -65,7 +69,10 @@
 # proofs 2.0 GiB, pathos's 1.7 GiB (CpcMini's 50 MB, an entry of its own):
 # with the other workflows' caches (about 2.4 GB), about 8.7 GB. Each is
 # kept once, by main: a save removes the ref's superseded entries
-# (scripts/ci-cache-prune), only main saves the packages; pathos's proofs
+# (scripts/ci-cache-prune), only main saves the packages (when they miss, as
+# in a re-pin's run, the first logos job passes its build of Aeneas's
+# library to the run's other jobs as an artifact, not in the cache: each
+# job built it again, 4 minutes); pathos's proofs
 # are saved by main, and by a branch only when its build did not finish, so
 # that a rerun resumes (by the job that ends the build: `base`, or `final`
 # when there were batches; `mini` for CpcMini's); a branch keeps its build
@@ -438,8 +445,9 @@ jobs:
           df -h /
 
   # The parts out of date, in batches (scripts/proofs-plan: parts that
-  # import each other in one batch, balanced by their measured times; 5 from
-  # scratch, of about 24 minutes of Lean each). Each unpacks
+  # import each other in one batch, balanced by their measured times and
+  # runners' differing speeds; 5 from scratch, the longest group's of about
+  # 39 minutes on two Lean processes and four of about 24). Each unpacks
   # the base's build, builds its parts, and passes on the files it added.
   # No two batches build the same module.
   batch:
