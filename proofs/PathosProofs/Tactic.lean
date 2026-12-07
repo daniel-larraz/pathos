@@ -894,6 +894,68 @@ macro_rules
       simp only [WP.dspec_ok, WP.uncurry'_pair]
       exact ⟨$hinv, $hG, $h⟩))
 
+/-! ## The rest of a function as a lemma
+
+Where a branch of a conditional, or the result of a requirement, is long,
+the generator proves the rest of it from one of its `more_<k>` functions
+on as a lemma of its own (`lift_pass`, scripts/proofgen): what `more_<k>`
+gives from handles of the terms its parameters stand for, with its
+result's term over those. -/
+
+/-- `tail_step with e unfolding f as ⟨v, s', hinv, h⟩ growing hG`: the
+goal's program is the function `f` (a `more_<k>`), unfolded, at its end,
+and `e` says what `f` gives. Leaves the `Ok` case with the result `v`, the
+store `s'`, its invariant `hinv` and the fact `h` about `v`, for the line
+that ends the function; `hG` is extended. -/
+syntax "tail_step " "with " term " unfolding " ident " as " "⟨" ident ", " ident ", " ident ", "
+  ident "⟩" " growing " ident : tactic
+macro_rules
+  | `(tactic| tail_step with $e unfolding $f as ⟨$v, $s', $hinv, $h⟩ growing $hG) => do
+    let r := Lean.mkIdent `r
+    let hg := Lean.mkIdent `hg
+    let ht := Lean.mkIdent `h_tail
+    `(tactic| (
+      have $ht:ident := $e
+      unfold $f:ident at $ht:ident
+      refine WP.dspec_mono $ht ?_
+      clear $ht
+      rintro ⟨$r, $s'⟩ ⟨$hinv, $hg, $h⟩
+      replace $hG:ident := Store.Grows.trans $hG $hg
+      clear $hg
+      cases $r:ident
+      case Err => (simp only [WP.uncurry'_pair]; exact ⟨$hinv, $hG, trivial⟩)
+      rename_i $v:ident
+      try simp only at $h:ident))
+
+/-- `tail_step_some …`: `tail_step` where the function is the rest of a
+case's (its patterns done), which answers `some` of its result. -/
+syntax "tail_step_some " "with " term " unfolding " ident " as " "⟨" ident ", " ident ", " ident
+  ", " ident "⟩" " growing " ident : tactic
+macro_rules
+  | `(tactic| tail_step_some with $e unfolding $f as ⟨$v, $s', $hinv, $h⟩ growing $hG) => do
+    let r := Lean.mkIdent `r
+    let hg := Lean.mkIdent `hg
+    let ht := Lean.mkIdent `h_tail
+    `(tactic| (
+      have $ht:ident := $e
+      unfold $f:ident at $ht:ident
+      refine WP.dspec_mono $ht ?_
+      clear $ht
+      rintro ⟨$r, $s'⟩ ⟨$hinv, $hg, $h⟩
+      replace $hG:ident := Store.Grows.trans $hG $hg
+      clear $hg
+      cases $r:ident
+      case Err => (simp only [WP.uncurry'_pair]; exact ⟨$hinv, $hG, trivial⟩)
+      rename_i $r:ident
+      cases $r:ident
+      case none => (simp only at $h:ident)
+      rename_i $v:ident
+      try simp only at $h:ident))
+
+/-- Ends the rest of a function proved as a lemma: its result, by `h`. -/
+macro "tail_done " hinv:ident ppSpace hG:ident " with " h:term : tactic =>
+  `(tactic| ite_done $hinv $hG with $h)
+
 /-- Ends a conditional whose condition is no Boolean: the stuck term. -/
 syntax "ite_stuck " ident ppSpace ident " with " term : tactic
 macro_rules
