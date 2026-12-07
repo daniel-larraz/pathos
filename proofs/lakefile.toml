@@ -28,7 +28,7 @@ subDir = "backends/lean"
 [[require]]
 name = "LogosVerification"
 git = "https://github.com/cvc5/logos"
-rev = "c88e4c2d16e9e5da9c5a234552a259092a669219"
+rev = "c2db72a1eec360eda693124edb611589329a8512"
 subDir = "verification"
 
 # Mathlib comes last, as Lake asks: logos and Aeneas's library each name a
