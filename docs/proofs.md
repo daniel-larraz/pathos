@@ -865,6 +865,18 @@ the profiler, on that part at 174 s):
   cost rose along a case (from 2.5M to 79M heartbeats in that one). It is
   `rfl` now (`scripts/proofgen`): the part took 157 s with this alone.
 
+Both, in a from-scratch run (47739955660, 2026-12-06): the 89 parts took
+199.1 minutes of Lean, against 235.4 in `part-seconds.tsv` before it, and
+the run 1 h 18 min against the 1 h 35 min of the run before (47726244704,
+whose first batch had a slower runner). Measured against parts that ran on
+runners of the same speed in both, a part takes 0.83 to 0.93 of its time;
+`Part74`, the long case above, 372 s against 579 s, and the parts of many
+short cases (`Part5` to `Part10`) gain most, as every case ends in
+`no_match_ne`. The commands of 10^9 heartbeats or more went from 25 to 22:
+`bv-extract-mult-leading-bit`'s case 0 from 4.60 to 2.83*10^9,
+`bv-smulo-elim`'s from 2.02 to 1.77*10^9, and the cases 0 of the
+bit-vector pull-ups (1.42*10^9 each) under 10^9.
+
 Two things follow from a step costing the same wherever it is:
 
 - **A case's limit grows with its length.** A case's theorem of more than
@@ -1391,7 +1403,9 @@ the conjunction's `simp` has 1,000,000 steps (4ce77a8). `no_match_ne`
 (the end of a case at a `pat_same` whose handles differ) took the
 pattern's equations apart with `injections`, which stops at an equation
 it cannot take apart (`0 = 0` of a literal) and can leave an
-application's equation whole. `nm_close`'s `simp_all` then timed out
+application's equation whole (it then ran `injections` forty times; since
+2026-12-06 one `injections_all` goes to any depth, as told in "Long cases:
+what a step costs" above). `nm_close`'s `simp_all` then timed out
 ordering the context (`acLt`). A route before `nm_close` takes such
 equations apart with `Apply.injEq`, splits the conjunctions and
 substitutes. Together they prove `$eo_prog_bv-extract-mult-leading-bit`
