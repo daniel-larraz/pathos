@@ -35,6 +35,12 @@ noncomputable section
 
 namespace EoCases
 
+/-
+A case of a program over the rules tests the rule first, for equality
+(see printRuleCaseDef in lean_meta_reduce.h).
+-/
+deriving instance DecidableEq for CRule
+
 def __eo_mk_apply.case_0 : Term -> Term -> Option (Term)
   | x1, x2 => some ((Term.Apply x1 x2))
 
@@ -1357,28 +1363,38 @@ def __eo_invoke_cmd_check_proven.case_0 : CState -> Term -> Option (CState)
 def __eo_invoke_cmd_check_proven.case_1 : CState -> Term -> Option (CState)
   | S, proven => some (CState.Stuck)
 
-def __eo_cmd_step_proven.case_0 : CState -> CRule -> CArgList -> CIndexList -> Option (Term)
-  | S, CRule.contra, CArgList.nil, (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_contra (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
-  | _, _, _, _ => none
+def __eo_cmd_step_proven.case_0 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.contra then
+    (match __eo_a3, __eo_a4 with
+    | CArgList.nil, (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_contra (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
+    | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_1 : CState -> CRule -> CArgList -> CIndexList -> Option (Term)
-  | S, CRule.refl, (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_refl a1))
-  | _, _, _, _ => none
+def __eo_cmd_step_proven.case_1 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.refl then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_refl a1))
+    | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_2 : CState -> CRule -> CArgList -> CIndexList -> Option (Term)
-  | S, CRule.symm, CArgList.nil, (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_symm (Proof.pf (__eo_state_proven_nth S n1))))
-  | _, _, _, _ => none
+def __eo_cmd_step_proven.case_2 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.symm then
+    (match __eo_a3, __eo_a4 with
+    | CArgList.nil, (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_symm (Proof.pf (__eo_state_proven_nth S n1))))
+    | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_3 : CState -> CRule -> CArgList -> CIndexList -> Option (Term)
-  | S, CRule.trans, CArgList.nil, premises => some ((__eo_prog_trans (Proof.pf (__eo_mk_premise_list (Term.UOp UserOp.and) premises S))))
-  | _, _, _, _ => none
+def __eo_cmd_step_proven.case_3 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 premises => if __eo_r2 = CRule.trans then
+    (match __eo_a3 with
+    | CArgList.nil => some ((__eo_prog_trans (Proof.pf (__eo_mk_premise_list (Term.UOp UserOp.and) premises S))))
+    | _ => none) else none
 
 def __eo_cmd_step_proven.case_4 : CState -> CRule -> CArgList -> CIndexList -> Option (Term)
   | S, r, args, premises => some (Term.Stuck)
 
-def __eo_cmd_step_pop_proven.case_0 : CState -> CRule -> CArgList -> Term -> CIndexList -> Option (Term)
-  | S, CRule.scope, CArgList.nil, A, (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_scope A (Proof.pf (__eo_state_proven_nth S n1))))
-  | _, _, _, _, _ => none
+def __eo_cmd_step_pop_proven.case_0 : CState -> CRule -> CArgList -> Term -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 A __eo_a5 => if __eo_r2 = CRule.scope then
+    (match __eo_a3, __eo_a5 with
+    | CArgList.nil, (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_scope A (Proof.pf (__eo_state_proven_nth S n1))))
+    | _, _ => none) else none
 
 def __eo_cmd_step_pop_proven.case_1 : CState -> CRule -> CArgList -> Term -> CIndexList -> Option (Term)
   | S, r, args, A, premises => some (Term.Stuck)

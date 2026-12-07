@@ -115,12 +115,16 @@ source "$root/difftest.env"
 # only, so the Lean is still logos's); then #317 (e7a95531): `driver.py
 # rust` takes --no-cache and --cache, which choose which programs are
 # cached (without them it writes the same as before; the CPC checker uses
-# them, below).
-default_rev=e7a95531b465e2827198d266c97bc3d6093244ef
+# them, below); then #315 (a tighter parser; the signature is read the
+# same) and #318 (60552d6d): lean-meta's cases of a program over the rules
+# test the rule first, then match the other arguments, so that no case's
+# match takes cases over CRule (CpcCases only: the crate and logos's Lean
+# are the same).
+default_rev=60552d6dec1abf30ae764fd08c25bd6d2e28cefb
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=e7a95531b465e2827198d266c97bc3d6093244ef
+mini_default_rev=60552d6dec1abf30ae764fd08c25bd6d2e28cefb
 mini_logos_rev=c88e4c2d16e9e5da9c5a234552a259092a669219
 
 # The programs whose results the CPC checker does not cache although
