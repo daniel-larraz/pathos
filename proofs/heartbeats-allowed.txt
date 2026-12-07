@@ -25,15 +25,10 @@
 # (docs/proofs.md, "Long cases: what a step costs"). Two of the three long
 # cases, $eo_prog_concat_cprop's and $str_re_consume's, went under 10^9
 # when proofgen made their conditionals lemmas of their own (run
-# 47726244704, 2026-12-06), and their entries with it.
+# 47726244704, 2026-12-06), and their entries with it; the third,
+# $eo_prog_bv-smulo-elim's, when the rests of long cases became lemmas too
+# (run 47762544820, 2026-12-07: its largest command under 10^9).
 
 # proofgen.toml's [heartbeats] entry, 25,000,000 (its case 0 has 16
 # arguments: docs/proofs.md, "Generated proofs"). 4,603,979,866 in that run.
 proofs-cpc/CpcProofs/Part*.lean  case_0_eo__24eo_5fprog_5fbv_2dextract_2dmult_2dleading_2dbit_spec  6e9  generated: $eo_prog_bv-extract-mult-leading-bit, case 0 of 16 arguments ([heartbeats] in proofgen.toml)
-
-# A long case: 659 store steps (limit 19,770,000). 2,441,176,421 in that
-# run; 2,020,758,138 in run 47726244704 (2026-12-06), where three of its
-# conditionals are lemmas of their own (scripts/proofgen, `lift_pass`): the
-# rest is a straight line with none to lift. Cheaper with the case cut
-# along it.
-proofs-cpc/CpcProofs/Part*.lean  case_0_eo__24eo_5fprog_5fbv_2dsmulo_2delim_spec  3.2e9  generated: long case of $eo_prog_bv-smulo-elim (659 steps)

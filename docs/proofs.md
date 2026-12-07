@@ -963,6 +963,37 @@ cases 6 and 7, `$bv_mk_bitwise_slicing`, `$eo_prog_concat_split` and
 83,639 after the cheaper tactics (runs 47739955660 and 47751318009),
 which made fewer of them.
 
+**The rest of a function as a lemma** (2026-12-07). A case still over
+`LEMMA_STEPS` after its conditionals are lifted is a straight line, and
+rust-meta has already cut it: after twelve fallible calls a function ends
+with a call of the next, `more_<k>`, whose parameters are the handles
+still live. proofgen reads each `more_<k>` from the generated Rust
+(`rust_mores`: its parameters, and whether it returns an `Option`) and
+states it as a lemma: from the store at its start, it builds the term of
+its function's result (`eo_term`, with its parameters as atoms), or, for
+a case, `some` of it. The caller takes the rest of its function in one
+line (`tail_step` or `tail_step_some`, `Tactic.lean`, with `tail_done` at
+the lemma's end), and `lift_pass` cuts again while a piece has more than
+150 steps; tails nest along the chain. A tail stays in place where a
+conditional's lemma would: in a requirement split by `pin_cases`, where
+its lines name what the lemma does not bind, or where `eo_term` cannot
+write its term. 49 tails are lemmas: `$eo_prog_bv-smulo-elim`'s case
+(4), `$eo_prog_bv-smod-eliminate`'s (2), `$bv_div_mod_impl` case 2,
+`$str_reduction_pred` cases 1 to 5 and 7 to 11, `$run_evaluate` cases 64
+and 66, `$arith_reduction_pred` cases 6 and 7, and some of
+`$eo_prog_concat_cprop`'s and `$str_re_consume`'s, in place of
+conditionals' lemmas there. Measured locally, each case alone in a
+module, two rounds: the 20 cases took 321 s against 556;
+`$eo_prog_bv-smulo-elim`'s 23 s against 63, its largest command
+5.7*10^8 heartbeats against 1.69*10^9 (2.8 GB of memory against 3.4);
+`$eo_prog_concat_cprop`'s and `$str_re_consume`'s the same time, about
+0.3 GB more memory. Only `$bv_mk_bitwise_slicing` case 0 keeps more than
+150 steps (174, inside a requirement split by `pin_cases`), well under
+10^9. In the Proofs run from scratch (47762544820, against 47751318009)
+the run took 66 minutes against 72.5, no command of a long case reached
+10^9 heartbeats, and `$eo_prog_bv-smulo-elim`'s entry in the allowlist is
+gone; the library has 83,533 theorems.
+
 ### The heartbeat entries measured again
 
 The 38 programs of `[heartbeats]` had their limits (most 20,000,000)
@@ -1563,9 +1594,9 @@ takes, directly.
 **It is unconditional**, for CpcMini (since 2026-11-21) and for the full
 CPC (since 2026-12-02, at logos `f27ef6c1`). At the current pins, logos
 `c88e4c2d` and the checkers from Ethos `d45c397a`, the Proofs workflow
-built and audited both on 2026-12-07 (run 47751318009, on `83a58a8`, the
-cheaper tactics of `9e99469` with the workflow's faster plan; before it
-run 47739955660, the cheaper tactics alone, and 47726244704, on
+built and audited both on 2026-12-07 (run 47762544820, on `d97d044`, the
+long cases' rests as lemmas; before it run 47751318009, on `83a58a8`, the
+cheaper tactics of `9e99469` with the workflow's faster plan, run 47739955660, the cheaper tactics alone, and 47726244704, on
 `f1d6b82`, the long cases' conditionals as lemmas). Since the re-pin to `c88e4c2d` (run 47657388879,
 on `62db7ed`), logos's proofs have been a build of `0fddfb6b`'s, which
 Lake took as built for `c88e4c2d`, as its hashes of the sources say they
@@ -1588,7 +1619,7 @@ are.
 - **The assumptions of "What is trusted"**, and only those: for CpcMini
   31, for CPC 33 (`scripts/proofs-axioms`, which counts what every theorem
   of the library uses: in the run above, 9,421 theorems of CpcMini's
-  library on 31 assumptions and 33 declarations, and 83,639 of the CPC's
+  library on 31 assumptions and 33 declarations, and 83,533 of the CPC's
   on 33 and 33). `#print axioms` of the CPC `check_proof_correct`, and of
   `check_proof_correct_64`, gave (at `f27ef6c1`) the same 66: the 33
   assumptions (Lean's three and 30 of `Trusted.lean`, the specs of
@@ -1837,7 +1868,11 @@ cached and built incrementally:
   of their own (run 47726244704, 2026-12-06: 25 commands of 10^9 or more,
   two over 2*10^9), `$eo_prog_concat_cprop`'s and `$str_re_consume`'s are
   under 10^9 and their entries gone; `$eo_prog_bv-smulo-elim`'s, at
-  2.02*10^9, and `$eo_prog_bv-extract-mult-leading-bit`'s stay. The profiler cost no time that the runners' differences
+  2.02*10^9, and `$eo_prog_bv-extract-mult-leading-bit`'s stayed. Since
+  the long cases' rests are lemmas too (run 47762544820, 2026-12-07: 18
+  commands of 10^9 or more, one over 2*10^9), `$eo_prog_bv-smulo-elim`'s
+  is under 10^9 and its entry gone; the one left is
+  `$eo_prog_bv-extract-mult-leading-bit`'s, at 2.83*10^9. The profiler cost no time that the runners' differences
   do not hide: the 89 parts took 223.6 minutes of Lean against 225.0 in
   `part-seconds.tsv` and 259.2 in main's from-scratch run of the same
   morning (47657879015), the base's own modules 33.0 against 30.0; the peaks of
