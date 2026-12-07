@@ -195,11 +195,21 @@ fi
 [[ -d "$ethos_repo" ]] && ethos_repo="$(cd "$ethos_repo" && pwd)"
 [[ -d "$logos_repo" ]] && logos_repo="$(cd "$logos_repo" && pwd)"
 
+# Some versions of systemd-run (259) read $$ in the command they run as a $,
+# others (255) leave it: the names of programs given to the driver begin
+# with a $, so they are escaped only for a systemd-run that unescapes them.
+capped_escape=false
+if command -v systemd-run >/dev/null 2>&1 && systemd-run --user --scope -q true 2>/dev/null; then
+  capped_scope=true
+  [[ "$(systemd-run --user --scope -q printf %s '$$' 2>/dev/null)" == '$' ]] && capped_escape=true
+else
+  capped_scope=false
+fi
 capped() {
-  if command -v systemd-run >/dev/null 2>&1 && systemd-run --user --scope -q true 2>/dev/null; then
-    # systemd-run expands $NAME in the command it runs, and $$ is a $: the
-    # names of programs given to the driver begin with one.
+  if $capped_scope && $capped_escape; then
     systemd-run --user --scope -q -p "MemoryMax=${CPC_MEMORY_MAX:-8G}" -p MemorySwapMax=0 "${@//\$/\$\$}"
+  elif $capped_scope; then
+    systemd-run --user --scope -q -p "MemoryMax=${CPC_MEMORY_MAX:-8G}" -p MemorySwapMax=0 "$@"
   else
     "$@"
   fi
