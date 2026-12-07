@@ -92,7 +92,7 @@ $eo_invoke_cmd_step_pop	none
 $eo_is_bool_type	none	
 $eo_is_closed	none	
 $eo_is_closed_rec	program	92
-$eo_is_list_nil	none	
+$eo_is_list_nil	program	93
 $eo_is_list_nil_*	none	
 $eo_is_list_nil_+	none	
 $eo_is_list_nil_@@TypedList.cons	none	
@@ -906,7 +906,7 @@ $eval_sets_inter	program	903
 $eval_sets_minus	program	904
 $eval_sets_op	none	
 $extract_antec	none	
-$extract_antec_rec	program	907
+$extract_antec_rec	none	
 $from_clause	none	
 $get_a_norm	none	
 $get_a_norm_rec	program	910
@@ -915,7 +915,7 @@ $get_ai_norm	none
 $get_ai_norm_rec	program	913
 $get_arg_list_rec	program	914
 $get_arith_poly_norm	program	915
-$get_arith_poly_norm_summands	program	916
+$get_arith_poly_norm_summands	none	
 $get_bv_poly_norm_rec	program	917
 $get_bv_poly_norm_summands	program	918
 $get_lambda_type	program	919
@@ -942,7 +942,7 @@ $is_seq_const	none
 $is_seq_const_rec	program	940
 $is_var_list	program	941
 $least_int_gt	none	
-$lower_not_and	program	943
+$lower_not_and	none	
 $mk_arith_mult_abs_comparison	none	
 $mk_arith_mult_abs_comparison_rec	program	945
 $mk_arith_mult_neg	none	
@@ -965,7 +965,7 @@ $mk_dt_split	program	962
 $mk_dt_updater_elim_conc	none	
 $mk_dt_updater_elim_rhs	none	
 $mk_ho_cong	program	965
-$mk_nary_cong_rhs	program	966
+$mk_nary_cong_rhs	none	
 $mk_quant_merge_prenex	program	967
 $mk_quant_miniscope_and	program	968
 $mk_quant_var_elim_eq	none	
@@ -977,13 +977,13 @@ $mk_re_unfold_pos_star	none
 $mk_skolems	program	975
 $mk_str_eager_reduction	none	
 $mk_symm	none	
-$mk_trans	program	978
+$mk_trans	none	
 $mon_mul_mon	none	
 $mvar_mul_mvar	program	980
 $pair_first	none	
 $pair_second	none	
-$poly_add	program	983
-$poly_merge_pairs	program	984
+$poly_add	none	
+$poly_merge_pairs	none	
 $poly_mod_coeffs	program	985
 $poly_mul	none	
 $poly_mul_list	program	987

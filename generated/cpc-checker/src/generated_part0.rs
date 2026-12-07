@@ -553,8 +553,15 @@ Ok(s.stuck())
 // EO program "$eo_is_list_nil"
 pub fn eo__24eo_5fis_5flist_5fnil(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
+let cache_args = [a0, a1];
+match s.cached_program(ProgramId(93), &cache_args) {
+Ok(Some(value)) => { s.leave(); return Ok(value); },
+Ok(None) => {},
+Err(error) => { s.leave(); return Err(error); },
+}
 let result = body_eo__24eo_5fis_5flist_5fnil(s, a0, a1);
 s.leave();
+if let Ok(value) = result { match s.cache_program(ProgramId(93), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn case_0_eo__24eo_5fnil_5f_40_40TypedList_2econs(s: &mut Store, a0: Term) -> CheckResult<Option<Term>> {
@@ -9986,14 +9993,6 @@ pub(super) fn case_0_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, 
 let v0 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
 if a0 != v0 { return Ok(None); }
 let v1 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v3))
-}
-pub(super) fn case_1_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3e) { Ok(v) => v, Err(e) => return Err(e) };
 let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
 let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
 Ok(Some(v3))

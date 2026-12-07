@@ -2,6 +2,14 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn case_1_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
+let v0 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
+if a0 != v0 { return Ok(None); }
+let v1 = match s.constant(Constructor::eo__3e) { Ok(v) => v, Err(e) => return Err(e) };
+let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
+let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v3))
+}
 pub(super) fn case_2_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
 let v0 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
 if a0 != v0 { return Ok(None); }
@@ -7413,15 +7421,8 @@ Ok(Some(v0))
 // EO program "$extract_antec_rec"
 pub fn eo__24extract_5fantec_5frec(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
-let cache_args = [a0, a1];
-match s.cached_program(ProgramId(907), &cache_args) {
-Ok(Some(value)) => { s.leave(); return Ok(value); },
-Ok(None) => {},
-Err(error) => { s.leave(); return Err(error); },
-}
 let result = body_eo__24extract_5fantec_5frec(s, a0, a1);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(907), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24extract_5fantec_5frec(s: &mut Store, a0: Term, a1: Term) -> CheckResult<Term> {
@@ -9394,15 +9395,8 @@ Ok(Some(v1))
 // EO program "$lower_not_and"
 pub fn eo__24lower_5fnot_5fand(s: &mut Store, a0: Term) -> CheckResult<Term> {
 match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
-let cache_args = [a0];
-match s.cached_program(ProgramId(943), &cache_args) {
-Ok(Some(value)) => { s.leave(); return Ok(value); },
-Ok(None) => {},
-Err(error) => { s.leave(); return Err(error); },
-}
 let result = body_eo__24lower_5fnot_5fand(s, a0);
 s.leave();
-if let Ok(value) = result { match s.cache_program(ProgramId(943), &cache_args, value) { Ok(v) => v, Err(e) => return Err(e) }; }
 result
 }
 pub(super) fn body_eo__24lower_5fnot_5fand(s: &mut Store, a0: Term) -> CheckResult<Term> {

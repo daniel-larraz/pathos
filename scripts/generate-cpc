@@ -112,12 +112,15 @@ source "$root/difftest.env"
 # counting all of it, and the runtime keeps, for each list it has walked to
 # its nil, where it ends, so that eo::cons and eo::list_concat on a list
 # built onto an earlier one do not walk the earlier one again (the runtime
-# only, so the Lean is still logos's).
-default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
+# only, so the Lean is still logos's); then #317 (e7a95531): `driver.py
+# rust` takes --no-cache and --cache, which choose which programs are
+# cached (without them it writes the same as before; the CPC checker uses
+# them, below).
+default_rev=e7a95531b465e2827198d266c97bc3d6093244ef
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
+mini_default_rev=e7a95531b465e2827198d266c97bc3d6093244ef
 mini_logos_rev=c88e4c2d16e9e5da9c5a234552a259092a669219
 
 # The programs whose results the CPC checker does not cache although

@@ -1714,20 +1714,9 @@ theorem body_eo__24extract_5fantec_5frec_spec (n : Nat) (ih : Specs n) (s : Stor
 theorem eo__24extract_5fantec_5frec_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24extract_5fantec_5frec.Spec n := by
   intro s a0 a1 x_a0 x_a1 hinv h64 hrem h_a0 h_a1
   unfold eo__24extract_5fantec_5frec
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 907#u32 _ [a0, a1] rfl
+  apply WP.dspec_mono (Store.framed s hinv hrem
     (fun s1 => body_eo__24extract_5fantec_5frec s1 a0 a1) (fun s' t => Represents.rep s' t (__extract_antec_rec x_a0 x_a1))
     (by intro _ _ _ hn h; congr_one h hn)
-    (by
-      intro s1 res hn hsem
-      obtain ⟨b0, b1, y0, y1, hargs, hb0, hb1, hr⟩ := ProgramSem.of_907 hsem
-      simp only [List.cons.injEq, and_true] at hargs
-      obtain ⟨rfl, rfl⟩ := hargs
-      obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
-      obtain rfl := Rep.functional hb1 (Represents.congr h_a1 hn)
-      exact hr)
-    (by
-      intro s1 res hpre h
-      exact ProgramSem.to_907 ⟨a0, a1, x_a0, x_a1, rfl, Rep.mono hpre h_a0, Rep.mono hpre h_a1, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24extract_5fantec_5frec_spec m (ih m hm) s1 a0 a1 x_a0 x_a1 hinv1 h64 hrem1 (by congr_one h_a0 hn) (by congr_one h_a1 hn)))
   rintro ⟨r, s'⟩ h
@@ -3450,19 +3439,9 @@ theorem body_eo__24get_5farith_5fpoly_5fnorm_5fsummands_spec (n : Nat) (ih : Spe
 theorem eo__24get_5farith_5fpoly_5fnorm_5fsummands_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24get_5farith_5fpoly_5fnorm_5fsummands.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24get_5farith_5fpoly_5fnorm_5fsummands
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 916#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed s hinv hrem
     (fun s1 => body_eo__24get_5farith_5fpoly_5fnorm_5fsummands s1 a0) (fun s' t => Represents.rep s' t (__get_arith_poly_norm_summands x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
-    (by
-      intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_916 hsem
-      simp only [List.cons.injEq, and_true] at hargs
-      obtain ⟨rfl⟩ := hargs
-      obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
-      exact hr)
-    (by
-      intro s1 res hpre h
-      exact ProgramSem.to_916 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24get_5farith_5fpoly_5fnorm_5fsummands_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h

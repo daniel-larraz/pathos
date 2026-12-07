@@ -2,36 +2,6 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
-pub(super) fn more_5_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s: &mut Store, a0: Term, a1: Term, a3: Term, a2: Term, v91: Term) -> CheckResult<Option<Term>> {
-let v92 = match s.constant(Constructor::eo_str_2esubstr) { Ok(v) => v, Err(e) => return Err(e) };
-let v93 = match s.apply(v92, a0) { Ok(v) => v, Err(e) => return Err(e) };
-let v94 = match s.constant(Constructor::eo__2b) { Ok(v) => v, Err(e) => return Err(e) };
-let v95 = match s.apply(v94, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v96 = match s.constant(Constructor::eo__2b) { Ok(v) => v, Err(e) => return Err(e) };
-let v97 = match s.apply(v96, a3) { Ok(v) => v, Err(e) => return Err(e) };
-let v98 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v99 = match s.apply(v97, v98) { Ok(v) => v, Err(e) => return Err(e) };
-let v100 = match s.apply(v95, v99) { Ok(v) => v, Err(e) => return Err(e) };
-let v101 = match s.apply(v93, v100) { Ok(v) => v, Err(e) => return Err(e) };
-let v102 = match s.constant(Constructor::eo__2d) { Ok(v) => v, Err(e) => return Err(e) };
-let v103 = match s.apply(v102, a2) { Ok(v) => v, Err(e) => return Err(e) };
-more_6_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s, v103, a3, v101, v91)
-}
-pub(super) fn more_4_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s: &mut Store, v40: Term, a0: Term, a1: Term, a2: Term, a3: Term, a4: Term) -> CheckResult<Option<Term>> {
-let v81 = match s.literal(Lit::Boolean(true)) { Ok(v) => v, Err(e) => return Err(e) };
-if v40 != v81 { return Ok(None); }
-let v82 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v83 = match s.constant(Constructor::eo_str_2esubstr) { Ok(v) => v, Err(e) => return Err(e) };
-let v84 = match s.constant(Constructor::eo_str_2esubstr) { Ok(v) => v, Err(e) => return Err(e) };
-let v85 = match s.apply(v84, a0) { Ok(v) => v, Err(e) => return Err(e) };
-let v86 = match s.apply(v85, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v87 = match s.apply(v86, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v88 = match s.apply(v83, v87) { Ok(v) => v, Err(e) => return Err(e) };
-let v89 = match s.apply(v88, a3) { Ok(v) => v, Err(e) => return Err(e) };
-let v90 = match s.apply(v89, a4) { Ok(v) => v, Err(e) => return Err(e) };
-let v91 = match s.apply(v82, v90) { Ok(v) => v, Err(e) => return Err(e) };
-more_5_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s, a0, a1, a3, a2, v91)
-}
 pub(super) fn more_3_eo__24eo_5fprog_5fstr_2dsubstr_2dcombine4(s: &mut Store, v61: Term, v66: Term, v47: Term, a0: Term, a1: Term, a2: Term, v40: Term, a3: Term, a4: Term) -> CheckResult<Option<Term>> {
 if v61 != v66 { return Ok(None); }
 let v67 = match s.unapply(v47) { Ok(v) => v, Err(e) => return Err(e) };
@@ -10000,4 +9970,19 @@ let v32 = match s.apply(v31, a0) { Ok(v) => v, Err(e) => return Err(e) };
 let v33 = match s.apply(v32, a2) { Ok(v) => v, Err(e) => return Err(e) };
 let v34 = match s.apply(v30, v33) { Ok(v) => v, Err(e) => return Err(e) };
 Ok(Some(v34))
+}
+pub(super) fn more_0_eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dself_2dtgt_2dleq_2done(s: &mut Store, v18: Term, a2: Term, v11: Term, v4: Term, a0: Term, a1: Term) -> CheckResult<Option<Term>> {
+if v18 != a2 { return Ok(None); }
+let v20 = match s.literal(Lit::Numeral(Integer::from(1u32))) { Ok(v) => v, Err(e) => return Err(e) };
+if v11 != v20 { return Ok(None); }
+let v21 = match s.literal(Lit::Boolean(true)) { Ok(v) => v, Err(e) => return Err(e) };
+if v4 != v21 { return Ok(None); }
+let v22 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
+let v23 = match s.constant(Constructor::eo_str_2econtains) { Ok(v) => v, Err(e) => return Err(e) };
+let v24 = match s.constant(Constructor::eo_str_2ereplace) { Ok(v) => v, Err(e) => return Err(e) };
+let v25 = match s.apply(v24, a0) { Ok(v) => v, Err(e) => return Err(e) };
+let v26 = match s.apply(v25, a1) { Ok(v) => v, Err(e) => return Err(e) };
+let v27 = match s.apply(v26, a0) { Ok(v) => v, Err(e) => return Err(e) };
+let v28 = match s.apply(v23, v27) { Ok(v) => v, Err(e) => return Err(e) };
+more_1_eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dself_2dtgt_2dleq_2done(s, v28, a2, v22, a0)
 }
