@@ -112,12 +112,16 @@ source "$root/difftest.env"
 # counting all of it, and the runtime keeps, for each list it has walked to
 # its nil, where it ends, so that eo::cons and eo::list_concat on a list
 # built onto an earlier one do not walk the earlier one again (the runtime
-# only, so the Lean is still logos's).
-default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
+# only, so the Lean is still logos's); then, on the branch
+# rust-meta-rule-test (not yet in cvc5/ethos), lean-meta's cases of a
+# program over the rules test the rule first, then match the other
+# arguments, so that no case's match takes cases over CRule (CpcCases
+# only: the crate and logos's Lean are the same).
+default_rev=d84b4296aab490fd913f8b3680794eafd2ac6b04
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=d45c397a3115fb75aaffa78d846d8052c9d1633b
+mini_default_rev=d84b4296aab490fd913f8b3680794eafd2ac6b04
 mini_logos_rev=c88e4c2d16e9e5da9c5a234552a259092a669219
 
 me=generate-cpc

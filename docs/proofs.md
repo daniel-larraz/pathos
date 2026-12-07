@@ -703,6 +703,22 @@ in `CpcEmbed`, once, by naming them in a local attribute at its end;
 otherwise each part would make them again (`enc_CRule`'s, 626 cases,
 about 8 s locally).
 
+The cases of a program over the rules (`$eo_cmd_step_proven`'s 629,
+`$eo_translatable_rule_args`'s 64, one of `$eo_cmd_step_pop_proven`'s)
+were the same case too: each was a match with the rule in its pattern,
+a sparse `casesOn` over `CRule`'s 626 constructors, and the first
+`unfold` and `split` of each in a proof made its equation lemma, its
+match's splitter and the `casesOn`'s `else_eq`, about 1.4 s a case, half
+of the time of the 13 parts of `$eo_cmd_step_proven`. Ethos's lean-meta
+now writes such a case as a test of the rule (`if r = CRule.k then`,
+with `DecidableEq CRule` derived in `CpcCases`) around a match on the
+other arguments only, and the same proofs build without a change.
+Locally (8 cores, 2026-12-07, two rounds each) the 13 parts went from
+1,354 s to 445 s (`Part5` 186 s to 32 s, the part with `rust_eq`, by
+`logos_eq_large`, 373 s to 137 s, but its peak memory from 4.5 to 6.7
+GiB), `$eo_translatable_rule_args`'s part from 74 s to 17 s and
+`CpcCases` itself from 97 s to 22 s.
+
 ### Large functions: `logos_eq_large`
 
 `$eo_typeof`'s `rust_eq` (logos's function is the first of 208 cases that
