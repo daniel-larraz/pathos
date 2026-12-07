@@ -877,6 +877,23 @@ short cases (`Part5` to `Part10`) gain most, as every case ends in
 `bv-smulo-elim`'s from 2.02 to 1.77*10^9, and the cases 0 of the
 bit-vector pull-ups (1.42*10^9 each) under 10^9.
 
+A step on the store did not need Aeneas's `step` either (2026-12-07). Its
+specification is given (`store_step with spec …`), and says of the
+operation's result and store a conjunction, but `step` looked a rule up,
+ran as interpreted code (Aeneas's tactics are in a library that is not
+precompiled on CI), elaborated its configuration and simplified the facts
+and the goal: 16% of `Part40`'s time was the interpreter. `step_core`
+(`Tactic.lean`) applies the bind rule to the specification itself and
+takes the pair apart by reducing the continuation's `uncurry`; `fast_step`
+uses `step` where the goal or the specification has another shape, which
+none of the eight parts tried has. On two cores (a runner's share), side by side
+on the same machine: `Part40` 142 s to 120 s, `Part10` (cases of
+`$eo_cmd_step_proven`) 140 s to 126 s, `Part28` and `Part64` (rests of
+long cases) 44 s to 24 s and 48 s to 25 s; a part whose time is one
+proof that does not step on the store (`Part74`, `Part76`) as before.
+`step as` without a specification (a vector's index, an array literal)
+still uses `step`.
+
 Two things follow from a step costing the same wherever it is:
 
 - **A case's limit grows with its length.** A case's theorem of more than
