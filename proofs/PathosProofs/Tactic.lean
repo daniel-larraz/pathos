@@ -289,6 +289,137 @@ elab "open_more" : tactic => do
     evalTactic (← `(tactic| unfold $(mkCIdent n):ident))
     return
 
+/-- The bind rule of a step that gives a result and a store: what `step_core`
+builds its proof with. -/
+theorem dspec_bind_uncurry'.{u, v, w} {α : Type u} {β : Type v} {γ : Type w}
+    {m : Result (α × β)} {k : α × β → Result γ} {f : α → β → Prop} {P : WP.Post γ}
+    (hm : WP.dspec m (WP.uncurry' f)) (hk : ∀ a b, f a b → WP.dspec (k (a, b)) P) :
+    WP.dspec (Std.bind m k) P :=
+  WP.dspec_bind hm (fun ⟨a, b⟩ h => hk a b h)
+
+/-- `dspec_bind_uncurry'` for the continuation of a translated `let (r, s') ← m`,
+which is `uncurry` of a function of the two. -/
+theorem dspec_bind_uncurry_uncurry'.{u, v, w} {α : Type u} {β : Type v} {γ : Type w}
+    {m : Result (α × β)} {g : α → β → Result γ} {f : α → β → Prop} {P : WP.Post γ}
+    (hm : WP.dspec m (WP.uncurry' f)) (hk : ∀ a b, f a b → WP.dspec (g a b) P) :
+    WP.dspec (Std.bind m (Std.uncurry g)) P :=
+  WP.dspec_bind hm (fun ⟨a, b⟩ h => (Std.uncurry_apply_pair g a b) ▸ hk a b h)
+
+open Lean Meta Elab Tactic in
+/-- `step_core with spec as ⟨r, s', h1, …, hn⟩`: Aeneas's `step with spec as
+⟨r, s', h1, …, hn⟩` on a goal `(do let (r, s') ← m; k) ⦃ … ⦄div` whose `spec`
+is about `m` and says `⦃ r s' => A1 ∧ … ∧ An ⦄` (or more conjuncts, the last
+name taking the rest): it leaves `k` with `r`, `s'` and `hi : Ai`. It applies
+the bind rule (`dspec_bind_uncurry'`) to `spec` itself and takes the pair
+apart by reducing `k`'s match, where `step` runs Aeneas's tactic (interpreted,
+in a library that is not precompiled), elaborates its configuration and
+simplifies the facts and the goal. Fails on any other shape: `fast_step`
+then uses `step`. -/
+elab "step_core " "with " e:term " as " "⟨" ids:ident,* "⟩" : tactic => do
+  let ids := ids.getElems.map (·.getId)
+  unless ids.size ≥ 3 do throwError "step_core: too few names"
+  let g ← getMainGoal
+  g.withContext do
+  let tgt := (← instantiateMVars (← g.getType)).consumeMData
+  unless tgt.isAppOfArity ``Aeneas.Std.WP.dspec 3 do throwError "step_core: not a dspec goal"
+  let γ := tgt.getArg! 0
+  let P := tgt.getArg! 2
+  let prog := (tgt.getArg! 1).consumeMData
+  unless prog.isAppOfArity ``Aeneas.Std.bind 4 do throwError "step_core: not a bind"
+  let ab := (prog.getArg! 0).consumeMData
+  let m := prog.getArg! 2
+  let k := prog.getArg! 3
+  unless ab.isAppOfArity ``Prod 2 do throwError "step_core: not a pair"
+  let [lu, lv] := ab.getAppFn.constLevels! | throwError "step_core: levels"
+  let [lw] := tgt.getAppFn.constLevels! | throwError "step_core: levels"
+  let α := ab.getArg! 0
+  let β := ab.getArg! 1
+  -- the specification, as `dspec m' (uncurry' f)`
+  let h ← withoutRecover <| Tactic.elabTerm e none (mayPostpone := false)
+  let h ← instantiateMVars h
+  if h.hasExprMVar then throwError "step_core: the specification has holes"
+  -- a specification still quantified (`Store.tick_spec`) is instantiated by the program
+  let (xs, _, hty) ← forallMetaTelescope (← instantiateMVars (← inferType h))
+  let h := mkAppN h xs
+  let hty := hty.consumeMData
+  let (h, hty) ←
+    if hty.isAppOfArity ``Aeneas.Std.WP.dspec 3 then pure (h, hty)
+    else if hty.isAppOfArity ``Aeneas.Std.WP.spec 3 then
+      let ls := hty.getAppFn.constLevels!
+      pure (mkApp4 (mkConst ``Aeneas.Std.WP.spec_dspec ls) (hty.getArg! 0) (hty.getArg! 1)
+          (hty.getArg! 2) h,
+        mkApp3 (mkConst ``Aeneas.Std.WP.dspec ls) (hty.getArg! 0) (hty.getArg! 1) (hty.getArg! 2))
+    else throwError "step_core: not a specification"
+  let m' := hty.getArg! 1
+  unless m == m' do
+    unless ← withTransparency .instances <| isDefEq m m' do
+      throwError "step_core: the specification is about another program"
+  let (h, hty) ← if xs.isEmpty then pure (h, hty) else do
+    for x in xs do
+      unless ← x.mvarId!.isAssigned do throwError "step_core: an argument is not determined"
+    pure (← instantiateMVars h, ← instantiateMVars hty)
+  let Pm := (hty.getArg! 2).consumeMData
+  unless Pm.isAppOfArity ``Aeneas.Std.WP.uncurry' 4 do throwError "step_core: not a pair's post"
+  let f := Pm.getArg! 3
+  let nh := ids.size - 2
+  -- the types of `r` and `s'` as the specification writes them, as `step` has them
+  let (tr, ts) := match f.consumeMData with
+    | .lam _ t (.lam _ t' _ _) _ => (t, t')
+    | _ => (α, β)
+  withLocalDeclD ids[0]! tr fun a => withLocalDeclD ids[1]! ts fun b => do
+    let post := (mkApp2 f a b).headBeta
+    -- the conjuncts, the last name taking the rest
+    let mut types : Array Expr := #[]
+    let mut cur := post
+    for _ in [0:nh - 1] do
+      let c := cur.consumeMData
+      unless c.isAppOfArity ``And 2 do throwError "step_core: fewer conjuncts than names"
+      types := types.push (c.getArg! 0)
+      cur := c.getArg! 1
+    types := types.push cur
+    -- the rest of the program, with the pair taken apart
+    let kc := k.consumeMData
+    let (thm, karg, body) ← if kc.isAppOfArity ``Aeneas.Std.uncurry 4 then
+        let g := kc.getArg! 3
+        pure (``dspec_bind_uncurry_uncurry', g, (mkApp2 g.consumeMData a b).headBeta)
+      else
+        let body0 := (mkApp kc (mkApp4 (mkConst ``Prod.mk [lu, lv]) α β a b)).headBeta.consumeMData
+        match ← reduceMatcher? body0 with
+        | ReduceMatcherResult.reduced e => pure (``dspec_bind_uncurry', k, e.headBeta)
+        | _ => throwError "step_core: the continuation does not take the pair apart"
+    let newTy := mkApp3 tgt.getAppFn γ body P
+    let decls := (ids.extract 2 ids.size).zip types |>.map fun (n, t) =>
+      (n, BinderInfo.default, fun (_ : Array Expr) => pure t)
+    withLocalDecls decls fun hs => do
+      let ng ← mkFreshExprSyntheticOpaqueMVar newTy (← g.getTag)
+      let inner ← mkLambdaFVars hs ng
+      withLocalDeclD `hab post fun hab => do
+        let mut args : Array Expr := #[]
+        let mut pf := hab
+        let mut rest := post
+        for i in [0:nh - 1] do
+          let c := rest.consumeMData
+          let A := types[i]!
+          let B := c.getArg! 1
+          args := args.push (mkApp3 (mkConst ``And.left) A B pf)
+          pf := mkApp3 (mkConst ``And.right) A B pf
+          rest := B
+        args := args.push pf
+        let hk ← mkLambdaFVars #[a, b, hab] (mkAppN inner args)
+        g.assign (mkAppN (mkConst thm [lu, lv, lw]) #[α, β, γ, m, karg, f, P, h, hk])
+        replaceMainGoal [ng.mvarId!]
+
+/-- `fast_step with spec as ⟨…⟩`: `step_core`, or Aeneas's `step` where the
+goal or the specification has another shape. -/
+syntax "fast_step " "with " term " as " "⟨" ident,* "⟩" : tactic
+macro_rules
+  | `(tactic| fast_step with $e as ⟨$ids,*⟩) => do
+    let bs : Array (Lean.TSyntax ``Lean.binderIdent) :=
+      ids.getElems.map fun i => ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
+    `(tactic| first
+      | step_core with $e as ⟨$ids,*⟩
+      | step with $e as ⟨$bs,*⟩)
+
 /-- `store_step with spec as ⟨v, s', hinv, h⟩ growing hG carrying h1 h2 …
 dropping n1 n2 …`: one operation on the store whose specification `spec`
 says that the new store has the invariant, has grown, and what the result
@@ -303,8 +434,6 @@ syntax "store_step " "with " term " as " "⟨" ident ", " ident ", " ident ", " 
 macro_rules
   | `(tactic| store_step with $e as ⟨$v, $s', $hinv, $h⟩ growing $hG carrying $hs*
       dropping $ds*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let hg := Lean.mkIdent `hg
     -- what the specification names is cleared after the step, the rest before
@@ -314,7 +443,7 @@ macro_rules
     let pre := ds.filter fun d => !used.contains d.getId
     `(tactic| (
       drop_names $pre*
-      step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b h)⟩
+      fast_step with $e as ⟨$r, $s', $hinv, $hg, $h⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       cases $r:ident
@@ -573,7 +702,7 @@ macro_rules
     let heq := Lean.mkIdent `hfldeq
     let hvi := Lean.mkIdent `hfld
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv'), $(b hg), $(b hres)⟩
+      fast_step with $e as ⟨$r, $s', $hinv', $hg, $hres⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -615,7 +744,7 @@ macro_rules
     let heq := Lean.mkIdent `hfldeq
     let hvi := Lean.mkIdent `hfld
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv'), $(b hg), $(b hres)⟩
+      fast_step with $e as ⟨$r, $s', $hinv', $hg, $hres⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -674,7 +803,7 @@ macro_rules
         subst hfldv
         clear $hvi))
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv'), $(b hg), $(b hres)⟩
+      fast_step with $e as ⟨$r, $s', $hinv', $hg, $hres⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -705,8 +834,6 @@ syntax "pat_native_zero " term " storing " "⟨" ident ", " ident "⟩" " growin
   " carrying" (ppSpace colGt ident)* " in " ident : tactic
 macro_rules
   | `(tactic| pat_native_zero $e storing ⟨$s', $hinv'⟩ growing $hG carrying $hs* in $cd) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let hg := Lean.mkIdent `hg
     let hres := Lean.mkIdent `hres
@@ -714,7 +841,7 @@ macro_rules
     let heq := Lean.mkIdent `hfldeq
     let hvec := Lean.mkIdent `hfldvec
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv'), $(b hg), $(b hres)⟩
+      fast_step with $e as ⟨$r, $s', $hinv', $hg, $hres⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -1203,15 +1330,13 @@ syntax "group_step " "with " term " as " "⟨" ident ", " ident ", " ident "⟩"
 macro_rules
   | `(tactic| group_step with $e as ⟨$s', $hinv, $hc⟩ growing $hG carrying $hs* split $heq
       otherwise ⟨$ns,*⟩ using $facts*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let o := Lean.mkIdent `o
     let hg := Lean.mkIdent `hg
     let ns' := ns.getElems
     let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
+      fast_step with $e as ⟨$r, $s', $hinv, $hg, $hc⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -1236,15 +1361,13 @@ syntax "body_group_step " "with " term " as " "⟨" ident ", " ident ", " ident 
 macro_rules
   | `(tactic| body_group_step with $e as ⟨$s', $hinv, $hc⟩ growing $hG carrying $hs* split $heq
       otherwise ⟨$ns,*⟩ using $facts*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let o := Lean.mkIdent `o
     let hg := Lean.mkIdent `hg
     let ns' := ns.getElems
     let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
+      fast_step with $e as ⟨$r, $s', $hinv, $hg, $hc⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -1297,13 +1420,11 @@ syntax "case_step " "with " term " as " "⟨" ident ", " ident ", " ident "⟩"
 macro_rules
   | `(tactic| case_step with $e as ⟨$s', $hinv, $hc⟩ growing $hG carrying $hs*
       using $facts*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let o := Lean.mkIdent `o
     let hg := Lean.mkIdent `hg
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
+      fast_step with $e as ⟨$r, $s', $hinv, $hg, $hc⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -1375,13 +1496,11 @@ syntax "tick_step " "as " "⟨" ident ", " ident "⟩" " growing " ident " carry
   (ppSpace colGt ident)* : tactic
 macro_rules
   | `(tactic| tick_step as ⟨$s', $hinv⟩ growing $hG carrying $hs*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let hg := Lean.mkIdent `hg
     let hbud := Lean.mkIdent `hbud
     `(tactic| (
-      step with Store.tick_spec as ⟨$(b r), $(b s'), hn, hh, hs, hc, hj, he, hl, hd, hb, $(b hbud)⟩
+      fast_step with Store.tick_spec as ⟨$r, $s', hn, hh, hs, hc, hj, he, hl, hd, hb, $hbud⟩
       have $hinv : Store.Inv $s' := Store.Inv.congr (by assumption) hn hh hs hc hj he
       have $hg : Store.Grows _ $s' := ⟨by rw [hn], hl, hd, hb⟩
       transport $hg at $hs*
@@ -1399,15 +1518,13 @@ syntax "round_step " "with " term " as " "⟨" ident ", " ident ", " ident "⟩"
 macro_rules
   | `(tactic| round_step with $e as ⟨$s', $hinv, $hc⟩ growing $hG carrying $hs*
       using $facts*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let o := Lean.mkIdent `o
     let nx := Lean.mkIdent `nx
     let hlast := Lean.mkIdent `hlast
     let hg := Lean.mkIdent `hg
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
+      fast_step with $e as ⟨$r, $s', $hinv, $hg, $hc⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -1438,8 +1555,6 @@ syntax "group_round_step " "with " term " as " "⟨" ident ", " ident ", " ident
 macro_rules
   | `(tactic| group_round_step with $e as ⟨$s', $hinv, $hc⟩ growing $hG carrying $hs* split $heq
       otherwise ⟨$ns,*⟩ using $facts*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let o := Lean.mkIdent `o
     let nx := Lean.mkIdent `nx
@@ -1448,7 +1563,7 @@ macro_rules
     let ns' := ns.getElems
     let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
+      fast_step with $e as ⟨$r, $s', $hinv, $hg, $hc⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
@@ -1484,8 +1599,6 @@ syntax "body_group_round_step " "with " term " as " "⟨" ident ", " ident ", " 
 macro_rules
   | `(tactic| body_group_round_step with $e as ⟨$s', $hinv, $hc⟩ growing $hG carrying $hs*
       split $heq otherwise ⟨$ns,*⟩ using $facts*) => do
-    let b (i : Lean.Ident) : Lean.TSyntax ``Lean.binderIdent :=
-      ⟨Lean.mkNode ``Lean.binderIdent #[i]⟩
     let r := Lean.mkIdent `r
     let o := Lean.mkIdent `o
     let nx := Lean.mkIdent `nx
@@ -1494,7 +1607,7 @@ macro_rules
     let ns' := ns.getElems
     let bind ← GroupFacts.nameFacts hc ns'
     `(tactic| (
-      step with $e as ⟨$(b r), $(b s'), $(b hinv), $(b hg), $(b hc)⟩
+      fast_step with $e as ⟨$r, $s', $hinv, $hg, $hc⟩
       transport $hg at $hs*
       replace $hG:ident := Store.Grows.trans $hG $hg
       clear $hg
