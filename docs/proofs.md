@@ -1676,18 +1676,32 @@ cached and built incrementally:
   each part's first theorem, scaled by its size; 0.65 s a KiB for a part it
   does not know). When that saves more than 13 minutes, what passing the
   builds between jobs costs, they are split into up to 6 batches (as few as
-  come within 2 minutes of the best; parts that import each other in one,
+  come within a minute of the best expected longest batch, below; parts that import each other in one,
   the longest groups first, each where the batch's simulated build ends
   earliest), each built by a job from the base's build
   (`scripts/proofs-archive`, artifacts of the run); `final` merges them,
   fails if any part is not built (rather than build it there, for hours),
   builds the root and the `Top` modules, runs the audit and saves.
   Otherwise `base` does all of that itself: a run with nothing to build is
-  two jobs of minutes. From scratch the plan makes 5 batches of about 24
-  minutes of Lean each on two processes; the longest group, `Part5` ..
-  `Part16` (`$eo_cmd_step_proven`), is about 24 since its case parts
-  (`Part5` .. `Part9`) import only `Head` (about 47 when each part imported
-  the one before). After a proofgen change or a re-pin that changes the
+  two jobs of minutes. From scratch (Ethos `d45c397a`, 2026-12-06) the
+  plan makes 5 batches: the longest group, `Part5` .. `Part17`
+  (`$eo_cmd_step_proven`, 67 minutes of Lean), about 39 minutes on two
+  processes, and four of about 24. That group bounds the batches: its five
+  case parts (`Part5` .. `Part9`, 8 to 12 minutes each) import only
+  `Head`, but the parts that combine them end in a chain (`Part12`,
+  `Part14`, `Part16`, then `Part17`, 8 minutes alone), and a third Lean
+  process would not fit in the runner's 16 GB (4.3 to 4.6 GB each, beside
+  the rest). The others are kept well below it for the runners' speeds:
+  the plan takes the K whose **expected** longest batch is shortest, each
+  batch's simulated minutes times a runner speed drawn uniformly from 0.8
+  to 1.45 (`scripts/proofs-plan`, `batches`). The plan before, the fewest
+  K whose simulated longest batch came within 2 minutes of the best, made
+  4 (39, 31, 31, 31: the same longest), and in run 47711185119 (2026-12-06)
+  those took 38, 50, 32 and 52 minutes: the parts of the second and fourth
+  ran at 1.41 and 1.44 times their measured times, those of the first and
+  third at 0.86 and 0.88. With five, a 24-minute batch at 1.45 times is
+  35 minutes; expected, the longest batch is 44.3 minutes against 46.0
+  with four. After a proofgen change or a re-pin that changes the
   parts a lot, `scripts/proofs-plan times` on the logs of several
   from-scratch runs of the same parts (the last `fresh` run and Sunday's
   scheduled one, say) rewrites the table, each part's average over the
@@ -1842,7 +1856,17 @@ cached and built incrementally:
   about 8.7 GB if each is kept once. `scripts/ci-cache-prune` removes a
   ref's superseded entries when a job saves (pathos's before the save, so
   that the two never coexist; logos's after it, as losing it costs hours),
-  and only main saves the packages. pathos's proofs are saved by main, and
+  and only main saves the packages. When the packages miss (a branch whose
+  manifest changed, as a re-pin's, or main's entry evicted: run
+  47711185119 found none), the first logos job fetches them and builds
+  Aeneas's library (4 minutes), and passes that build (about 400 MB, an
+  artifact of the run, `lean-aeneas-build`, kept a day) to the run's other
+  jobs, which unpack it once Lake has checked the packages out
+  (`.github/actions/proofs-setup`): before, each of them built it again, 3
+  to 5 minutes in `base`, in every batch and in `final`, one after
+  another. The first logos job frees disk space (2 minutes) only when it
+  builds logos's proofs: a job that finds them built needs a few GB of the
+  runner's 88 free. pathos's proofs are saved by main, and
   by a branch only when its build did not finish (failed, cancelled, or
   stopped at a step's limit: the base's build step stops at 180 minutes,
   a batch's at 270 within its job's 330), so that a rerun resumes: on

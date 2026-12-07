@@ -271,8 +271,11 @@ Proofs.
 An attempt costs about an hour of the re-pin job (most of it Aeneas on the
 CPC crate) and, with logos's build fetched, a Proofs run of 10 to 70
 minutes after the logos job (more when the re-pin changed many generated
-parts); with logos's proofs built instead, up to about 7 hours more. The
-workflow's header comment has the details.
+parts); with logos's proofs built instead, up to about 7 hours more. Its
+manifest is new, so the Lean packages' cache, which only main saves,
+misses: the first logos job builds Aeneas's library and passes it to the
+run's other jobs as an artifact ([proofs.md](proofs.md), "Building it").
+The workflow's header comment has the details.
 
 ## Job conditions in the Proofs workflow
 
