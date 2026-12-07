@@ -850,6 +850,21 @@ quadratic or worse in the length of its case, each with its own fix
   by about half. A part of many short cases (`Part5`, `Part25`) takes the
   same time as before.
 
+Two more things a step did that grew with its context (2026-12-06, with
+the profiler, on that part at 174 s):
+
+- **`injections` forty times.** `no_match_ne` took a pattern's equations
+  apart with `iterate 40 (try injections)`, as Lean's `injections` stops
+  five constructors deep; but `try` never fails, so every branch ran all
+  forty rounds, each going over the context and trying `assumption` (15%
+  of the part's heartbeats, 8% of `Part40`'s time). `injections_all`
+  (`Tactic.lean`) is one `injections` to any depth: the part took 130 s.
+- **`scalar_tac` for a numeral.** A literal integer's step takes
+  `(n.val : Int) = i` of two numerals, which the generator proved by
+  `scalar_tac`; that saturates and simplifies the whole context, so its
+  cost rose along a case (from 2.5M to 79M heartbeats in that one). It is
+  `rfl` now (`scripts/proofgen`): the part took 157 s with this alone.
+
 Two things follow from a step costing the same wherever it is:
 
 - **A case's limit grows with its length.** A case's theorem of more than

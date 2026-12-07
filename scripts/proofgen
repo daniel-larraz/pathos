@@ -670,12 +670,16 @@ class Emitter:
                     and abs(self.l.lits[v][1]) < 2 ** 32:
                 # `Integer::from(<n>u32)`, negated for a negative one: from
                 # the specs of `from` and `neg`
+                # (`(n.val : Int) = i` of two numerals by `rfl`: `scalar_tac`
+                # went over the whole context for it, more at each step of a
+                # long case, 9% of `$eo_prog_bv-extract-mult-leading-bit`'s
+                # part, 2026-12-06)
                 i = self.l.lits[v][1]
                 self.line("try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, "
                           "num.Integer.toInt_ofInt, Std.bind_ok]")
                 self.store_step(("Store.literal_int_neg_u32_spec " if i < 0
                                  else "Store.literal_int_u32_spec ") + st + " "
-                                + str(abs(i)) + "#u32 (" + str(i) + ") (by scalar_tac) "
+                                + str(abs(i)) + "#u32 (" + str(i) + ") (by rfl) "
                                 + inv + " h64", v)
             elif (n["kind"] == "RATIONAL" and self.l.lits.get(v, ("",))[0] == "RATIONAL"
                     and self.l.lits[v][1][1] != 0):
@@ -808,7 +812,7 @@ class Emitter:
             self.store_step(("Store.raw_int_neg_u32_spec " if neg
                              else "Store.raw_int_u32_spec ") + st + " "
                             + (name[1:] if neg else name) + "#u32 (" + name
-                            + ") (by scalar_tac) " + inv + " h64", v)
+                            + ") (by rfl) " + inv + " h64", v)
             return v
         if (nullary and len(name) >= 2 and name[0] == '"' and name[-1] == '"'
                 and not any(c in '\\"' for c in name[1:-1])

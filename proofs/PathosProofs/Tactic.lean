@@ -325,6 +325,20 @@ macro_rules
       drop_names $ds*
       open_more))
 
+open Lean Meta Elab Tactic in
+/-- `injections_all`: `injections` to any depth, in one pass. Lean's
+`injections` takes equations of constructor applications apart five
+constructors deep; a pattern's equation can be deeper. Repeating it
+(`iterate 40 (try injections)`) ran all 40 rounds whatever was left, each
+going over the context and trying `assumption`: 15% of the part of
+`$eo_prog_bv-extract-mult-leading-bit` (2026-12-06, with the profiler),
+whose part took 174 s with it and 130 s with this. As `injections`, closes
+the goal by `assumption` if it can. -/
+elab "injections_all" : tactic => liftMetaTactic fun g => do
+  match ← Meta.injections g (maxDepth := 200) with
+  | .solved => return []
+  | .subgoal g' _ _ => if ← g'.assumptionCore then return [] else return [g']
+
 /-- Closes what is left where a pattern does not match. -/
 macro "nm_close" : tactic =>
   `(tactic| first
@@ -430,16 +444,16 @@ macro_rules
       first
         | (split <;> first
             | rfl
-            -- `injections` stops a few constructors deep: a pattern's
-            -- equation can be deeper
-            | (iterate 40 (try injections)
+            -- to any depth (`injections_all`): a pattern's equation can be
+            -- deeper than `injections` goes
+            | (injections_all
                subst_vars
                simp only [hne, Ne.symm hne, ite_false, ite_true, ite_self]; done)
-            -- the same where `injections` stopped at an equation it cannot
+            -- the same where `injections_all` stopped at an equation it cannot
             -- take apart (`0 = 0` of a literal) and left one of two
             -- applications whole: by `Apply.injEq`, a conjunction, split;
             -- the nest's conditions made the same then by `eq_self_iff_true`
-            | (iterate 40 (try injections)
+            | (injections_all
                (try simp only [Eo.Term.Apply.injEq] at *)
                (try casesm* _ ∧ _)
                subst_vars
