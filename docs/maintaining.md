@@ -8,12 +8,15 @@ of each:
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
   [difftest.env](../difftest.env)). The two may differ: today the
-  generator is `e7a95531`, cvc5/ethos's main, and the reference
-  `4387d4c6`, two commits before it (#316, which changes only rust-meta's
+  generator is `60552d6d`, cvc5/ethos's main, and the reference
+  `4387d4c6`, four commits before it (#316, which changes only rust-meta's
   runtime: `eo::list_diff` and `eo::list_inter` keep only what pairs off,
   and the runtime remembers where lists end; #317, which adds rust-meta's
   `--no-cache` and `--cache`, with which `scripts/generate-cpc` chooses
-  some of the CPC checker's caches). logos pins `604726b5`, five
+  some of the CPC checker's caches; #315, a tighter parser, which reads
+  the signature the same; #318, with which lean-meta's case of a program
+  over the rules tests the rule first, which changes only `CpcCases`).
+  logos pins `604726b5`, five
   commits before `4387d4c6` (#307, #309 and #313, which change only the
   C++ checker's front end, #311, a trace line, and #314, with which
   rust-meta tries a program's cases in groups of eight rather than four).
@@ -21,7 +24,7 @@ of each:
   (`LOGOS_REV` in `difftest.env`), and its Lean definitions and soundness
   proofs are what the theorem is about and rests on (`LOGOS_PROOFS_REV` in
   [proofs/pins.env](../proofs/pins.env)). The two are the same revision
-  (`c88e4c2d`), and `scripts/proofs-build` checks that the other places
+  (`dd15961a`), and `scripts/proofs-build` checks that the other places
   that name it agree.
 
 A workflow of its own, [drift.yml](../.github/workflows/drift.yml) ("Drift
@@ -137,7 +140,7 @@ Like the Ethos job it blocks nothing.
 Four runs show the outcomes (2026-12-02, pathos `982b2f88`, locally;
 times on a warm work directory, the first run takes about a minute more
 to clone logos and build the generator). The program counts are of that
-time; the checker has 1,134 programs at `c88e4c2d`.
+time; the checker has 1,134 programs at `dd15961a`.
 
 | logos | Result |
 | --- | --- |
