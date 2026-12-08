@@ -33,11 +33,50 @@ impl EvFrame {
     }
 }
 
+/// The most subterms that are not ground, counted as often as they occur,
+/// in a term that [`Checker::evaluate`] substitutes into without its
+/// general loop.
+const SMALL_SUBST: usize = 32;
+
+/// The values of the subterms done so far in
+/// [`Checker::substitute_small`]: at most one for each subterm counted.
+struct SmallMemo {
+    entries: [(Term, Term); SMALL_SUBST],
+    len: usize,
+}
+
+impl SmallMemo {
+    fn get(&self, t: Term) -> Option<Term> {
+        self.entries[..self.len]
+            .iter()
+            .find(|&&(k, _)| k == t)
+            .map(|&(_, v)| v)
+    }
+    fn insert(&mut self, t: Term, v: Term) {
+        self.entries[self.len] = (t, v);
+        self.len += 1;
+    }
+}
+
 impl Checker {
     /// Evaluates `e` with the parameters in `ctx` replaced: applies programs
     /// and `eo::` operators until none applies. Stuck applications stay in
     /// the result.
     pub fn evaluate(&mut self, e: Term, ctx: &Ctx) -> Term {
+        // Most calls come from typing, for the return type of an applied
+        // function: a term with nothing to evaluate, and at most a few
+        // parameters to replace. These are answered without the general
+        // machinery below, with the same result.
+        if !self.store.is_evaluatable(e) {
+            if self.store.is_ground(e) || ctx.is_empty() {
+                return e;
+            }
+            if self.eval_plugin.is_none()
+                && let Some(r) = self.substitute_small(e, ctx)
+            {
+                return r;
+            }
+        }
         // Results of program applications in this call, so that programs
         // recursing over a term visit shared subterms once. `None` is an
         // application that failed: it is not tried again, as in Ethos, so
@@ -231,6 +270,83 @@ impl Checker {
             }
         }
         evaluated.unwrap_or(e)
+    }
+
+    /// [`Checker::evaluate`] of `e`, which has nothing to evaluate and is
+    /// not ground, in the non-empty context `ctx`: `e` with the parameters
+    /// that `ctx` binds replaced. `None`, before any term is made, if `e`
+    /// has more than [`SMALL_SUBST`] subterms that are not ground, counted
+    /// as often as they occur; the general loop then does it.
+    ///
+    /// It makes the terms that loop makes, in the same order: each
+    /// distinct subterm that changes once, its children from the last to
+    /// the first before it.
+    fn substitute_small(&mut self, e: Term, ctx: &Ctx) -> Option<Term> {
+        let mut stack = [e; SMALL_SUBST];
+        let mut len = 1;
+        let mut count = 0;
+        while len > 0 {
+            len -= 1;
+            let t = stack[len];
+            count += 1;
+            if count > SMALL_SUBST {
+                return None;
+            }
+            for &c in self.store.children(t) {
+                if !self.store.is_ground(c) {
+                    if len == SMALL_SUBST {
+                        return None;
+                    }
+                    stack[len] = c;
+                    len += 1;
+                }
+            }
+        }
+        let mut done = SmallMemo {
+            entries: [(e, e); SMALL_SUBST],
+            len: 0,
+        };
+        let mut args = Vec::new();
+        Some(self.substitute_small_rec(e, ctx, &mut done, &mut args))
+    }
+
+    fn substitute_small_rec(
+        &mut self,
+        t: Term,
+        ctx: &Ctx,
+        done: &mut SmallMemo,
+        args: &mut Vec<Term>,
+    ) -> Term {
+        if self.store.is_ground(t) {
+            return t;
+        }
+        let k = self.store.kind(t);
+        if k == Kind::PARAM {
+            return ctx.get(&t).copied().unwrap_or(t);
+        }
+        if let Some(v) = done.get(t) {
+            return v;
+        }
+        // the children's values go on `args`, from the last child to the
+        // first
+        let n = self.store.num_children(t);
+        let base = args.len();
+        let mut changed = false;
+        for i in (0..n).rev() {
+            let c = self.store.child(t, i);
+            let v = self.substitute_small_rec(c, ctx, done, args);
+            changed = changed || v != c;
+            args.push(v);
+        }
+        let v = if changed {
+            args[base..].reverse();
+            self.store.mk(k, &args[base..])
+        } else {
+            t
+        };
+        args.truncate(base);
+        done.insert(t, v);
+        v
     }
 
     /// The plugin's value of `e`, if a plugin evaluates it.
