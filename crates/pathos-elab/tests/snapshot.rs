@@ -29,6 +29,7 @@ fn setup(test: &str) -> PathBuf {
 (declare-const three Int)
 (define tw () (eo::add 1 1))
 (define h () (eo::hash three))
+(define hash ((x Int)) (eo::hash x))
 (declare-const and (-> Bool Bool Bool) :right-assoc-nil true)
 (declare-const and (-> Int Int Int))
 ",
@@ -51,7 +52,7 @@ fn setup(test: &str) -> PathBuf {
 (step q (= b a) :rule symm :premises (p))
 (step r (= a b) :rule symm :premises (q))
 (echo \"checked\")
-(define k () (eo::hash b))
+(define k () (hash b))
 (step s (= k 2) :rule trust :args ((= k 2)))
 (step t (= k 3) :rule symm :premises (s))
 ",

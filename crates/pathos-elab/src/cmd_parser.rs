@@ -58,11 +58,15 @@ impl Parser<'_> {
                 "assume" => Some(Token::Assume),
                 "assume-push" => Some(Token::AssumePush),
                 "declare-consts" => Some(Token::DeclareConsts),
-                "declare-parameterized-const" => Some(Token::DeclareParameterizedConst),
-                "declare-rule" => Some(Token::DeclareRule),
+                // Only in signatures, since their definitions typically
+                // need the eo:: symbols, which are only lexed there.
+                "declare-parameterized-const" if self.is_signature => {
+                    Some(Token::DeclareParameterizedConst)
+                }
+                "declare-rule" if self.is_signature => Some(Token::DeclareRule),
+                "program" if self.is_signature => Some(Token::Program),
                 "define" => Some(Token::Define),
                 "include" => Some(Token::Include),
-                "program" => Some(Token::Program),
                 "reference" => Some(Token::Reference),
                 "step" => Some(Token::Step),
                 "step-pop" => Some(Token::StepPop),
@@ -84,10 +88,23 @@ impl Parser<'_> {
 
     fn next_command_token(&mut self) -> Result<Token> {
         let tok = self.lex.next_token()?;
-        if tok == Token::Symbol
-            && let Some(cmd) = self.command_token(self.lex.token_str())
-        {
-            return Ok(cmd);
+        if tok == Token::Symbol {
+            let name = self.lex.token_str();
+            if let Some(cmd) = self.command_token(name) {
+                return Ok(cmd);
+            }
+            if !self.is_signature
+                && !self.is_reference
+                && matches!(
+                    name,
+                    "program" | "declare-rule" | "declare-parameterized-const"
+                )
+            {
+                return Err(self.lex.parse_error(format!(
+                    "The command {name} is only supported in signatures, which can be included \
+                     in proofs via include"
+                )));
+            }
         }
         Ok(tok)
     }
@@ -144,14 +161,7 @@ impl Parser<'_> {
         if self.reads_as_logos()
             && matches!(
                 tok,
-                Token::DeclareConsts
-                    | Token::DeclareParameterizedConst
-                    | Token::DeclareRule
-                    | Token::Program
-                    | Token::Echo
-                    | Token::Exit
-                    | Token::Reset
-                    | Token::SetOption
+                Token::DeclareConsts | Token::Echo | Token::Exit | Token::Reset | Token::SetOption
             )
         {
             let name = self.lex.token_str().to_string();

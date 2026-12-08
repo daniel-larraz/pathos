@@ -22,7 +22,10 @@ const PRINTABLE: u8 = 1 << 6;
 /// The non-alphanumeric characters that may occur in symbols.
 const EXTRA_SYMBOL_CHARS: &[u8] = b"+-/*=%?!.$_~&^<>@";
 
-const fn char_classes() -> [u8; 256] {
+/// The character classes. With `lex_eo`, `:` is a symbol character (but
+/// not one that starts a symbol), as the Eunoia builtin symbols (`eo::add`)
+/// need; following SMT-LIB, it is not one otherwise.
+const fn char_classes(lex_eo: bool) -> [u8; 256] {
     let mut t = [0u8; 256];
     let mut ch = b'a';
     while ch <= b'z' {
@@ -52,8 +55,10 @@ const fn char_classes() -> [u8; 256] {
         t[EXTRA_SYMBOL_CHARS[i] as usize] |= SYMBOL_START | SYMBOL;
         i += 1;
     }
-    // allowed inside symbols, for eo::
-    t[b':' as usize] |= SYMBOL;
+    // allowed inside symbols, for eo::, if enabled
+    if lex_eo {
+        t[b':' as usize] |= SYMBOL;
+    }
     t[b' ' as usize] |= WHITESPACE;
     t[b'\t' as usize] |= WHITESPACE;
     t[b'\r' as usize] |= WHITESPACE;
@@ -71,14 +76,10 @@ const fn char_classes() -> [u8; 256] {
     t
 }
 
-static CHAR_CLASS: [u8; 256] = char_classes();
-
-#[inline]
-fn is_class(ch: i32, class: u8) -> bool {
-    // End of input (-1) indexes entry 255 in Ethos, which is printable and
-    // of no other class; callers test for the end of input first.
-    CHAR_CLASS[(ch & 0xff) as usize] & class != 0
-}
+/// The classes in signatures, where `:` is a symbol character.
+static CHAR_CLASS_EO: [u8; 256] = char_classes(true);
+/// The classes in proofs and reference files.
+static CHAR_CLASS: [u8; 256] = char_classes(false);
 
 /// A lexer over one input.
 pub struct Lexer {
@@ -99,6 +100,9 @@ pub struct Lexer {
     peeked_char: Option<i32>,
     lex_let: bool,
     lex_type: bool,
+    /// The character classes: `CHAR_CLASS_EO` when `:` is a symbol
+    /// character (`lex_eo`), `CHAR_CLASS` otherwise.
+    char_class: &'static [u8; 256],
     /// The input is standard input, which Ethos reads one character at a
     /// time with `std::istream::get`. See `read_next_char`.
     is_stream: bool,
@@ -110,8 +114,17 @@ pub struct Lexer {
 
 impl Lexer {
     /// `lex_let`: whether `let` is a token of its own. `lex_type`: whether
-    /// `Type` is.
-    pub fn new(input: Vec<u8>, input_name: &str, lex_let: bool, lex_type: bool) -> Lexer {
+    /// `Type` is. `lex_eo`: whether `:` is a symbol character, which the
+    /// Eunoia builtin symbols (`eo::add`, `eo::define`) need; following
+    /// SMT-LIB, it is not one otherwise, and `eo::add` is the symbol `eo`
+    /// followed by `::add`, an error.
+    pub fn new(
+        input: Vec<u8>,
+        input_name: &str,
+        lex_let: bool,
+        lex_type: bool,
+        lex_eo: bool,
+    ) -> Lexer {
         Lexer {
             input,
             pos: 0,
@@ -125,9 +138,18 @@ impl Lexer {
             peeked_char: None,
             lex_let,
             lex_type,
+            char_class: if lex_eo { &CHAR_CLASS_EO } else { &CHAR_CLASS },
             is_stream: false,
             keep_all_chars: false,
         }
+    }
+
+    /// Whether `ch` is of the class.
+    #[inline]
+    fn is_class(&self, ch: i32, class: u8) -> bool {
+        // End of input (-1) indexes entry 255 in Ethos, which is printable
+        // and of no other class; callers test for the end of input first.
+        self.char_class[(ch & 0xff) as usize] & class != 0
     }
 
     /// Says that the input is standard input and not a file. The byte 0xFF
@@ -274,7 +296,7 @@ impl Lexer {
                 if ch == EOF {
                     return Ok(Token::Eof);
                 }
-                if !is_class(ch, WHITESPACE) {
+                if !self.is_class(ch, WHITESPACE) {
                     break;
                 }
             }
@@ -300,7 +322,7 @@ impl Lexer {
                 ch = self.next_char();
                 if ch == EOF {
                     return Ok(Token::UnterminatedQuotedSymbol);
-                } else if ch == i32::from(b'\\') || !is_class(ch, PRINTABLE) {
+                } else if ch == i32::from(b'\\') || !self.is_class(ch, PRINTABLE) {
                     // SMT-LIB allows whitespace and printable characters
                     // other than backslash and | in a quoted symbol
                     return Err(self.parse_error("Illegal character in quoted symbol"));
@@ -331,7 +353,7 @@ impl Lexer {
                 ch = self.next_char();
                 if ch == EOF {
                     return Ok(Token::UnterminatedStringLiteral);
-                } else if !self.keep_all_chars && !is_class(ch, PRINTABLE) {
+                } else if !self.keep_all_chars && !self.is_class(ch, PRINTABLE) {
                     return Err(self.parse_error(
                         "Control characters other than whitespace are not permitted in string \
                          literals, they must be encoded as escape sequences",
@@ -348,15 +370,26 @@ impl Lexer {
                 self.push_to_token(ch);
             },
             b':' => {
-                if !self.parse_char(SYMBOL_START) {
+                ch = self.next_char();
+                if !self.is_class(ch, SYMBOL_START) {
+                    if ch == i32::from(b':') && !self.is_class(ch, SYMBOL) {
+                        // `:` is not a symbol character here: eo::add is the
+                        // symbol eo followed by ::add, which fails here
+                        return Err(self.parse_error(
+                            "Error expected symbol following :. Note that : is not a symbol \
+                             character outside of signatures, and thus Eunoia builtin symbols \
+                             (eo::) are only supported in signatures.",
+                        ));
+                    }
                     return Err(self.parse_error("Error expected symbol following :"));
                 }
+                self.push_to_token(ch);
                 // the rest of the keyword may be empty, as in `:a`
                 self.parse_char_list(SYMBOL);
                 return Ok(Token::Keyword);
             }
             _ => {
-                if is_class(ch, DECIMAL_DIGIT) {
+                if self.is_class(ch, DECIMAL_DIGIT) {
                     let mut res = Token::IntegerLiteral;
                     self.parse_char_list(DECIMAL_DIGIT);
                     // maybe .[0-9]+ or /[0-9]+
@@ -377,7 +410,7 @@ impl Lexer {
                         self.save_char(ch);
                     }
                     return Ok(res);
-                } else if is_class(ch, SYMBOL_START) {
+                } else if self.is_class(ch, SYMBOL_START) {
                     self.parse_char_list(SYMBOL);
                     return Ok(self.tokenize_current_symbol());
                 }
@@ -386,24 +419,13 @@ impl Lexer {
         Err(self.parse_error("Error finding token"))
     }
 
-    /// Reads one character, which must be of the class. A character of
-    /// another class is consumed and lost; the caller reports an error.
-    fn parse_char(&mut self, class: u8) -> bool {
-        let ch = self.next_char();
-        if !is_class(ch, class) {
-            return false;
-        }
-        self.push_to_token(ch);
-        true
-    }
-
     /// Reads one or more characters of the class.
     ///
     /// When the first character is of another class it is consumed and lost,
     /// as in Ethos. Callers report an error then.
     fn parse_non_empty_char_list(&mut self, class: u8) -> bool {
         let ch = self.next_char();
-        if !is_class(ch, class) {
+        if !self.is_class(ch, class) {
             return false;
         }
         self.push_to_token(ch);
@@ -415,7 +437,7 @@ impl Lexer {
     fn parse_char_list(&mut self, class: u8) {
         loop {
             let ch = self.next_char();
-            if !is_class(ch, class) {
+            if !self.is_class(ch, class) {
                 self.save_char(ch);
                 return;
             }
@@ -432,7 +454,7 @@ impl Lexer {
                 // maybe a negative numeral, rational or decimal
                 let mut ret = Token::IntegerLiteral;
                 for i in 1..t.len() {
-                    if is_class(i32::from(t[i]), DECIMAL_DIGIT) {
+                    if self.is_class(i32::from(t[i]), DECIMAL_DIGIT) {
                         continue;
                     // a decimal point or a slash follows a digit and has one
                     // after it: -/5 is a symbol
@@ -471,8 +493,19 @@ mod tests {
     use super::*;
 
     /// Reads all the tokens of `text`; for tests.
-    fn tokens_of(text: &str, lex_let: bool, lex_type: bool) -> Result<Vec<(Token, String)>> {
-        let mut lexer = Lexer::new(crate::latin1::encode(text), "test", lex_let, lex_type);
+    fn tokens_of(
+        text: &str,
+        lex_let: bool,
+        lex_type: bool,
+        lex_eo: bool,
+    ) -> Result<Vec<(Token, String)>> {
+        let mut lexer = Lexer::new(
+            crate::latin1::encode(text),
+            "test",
+            lex_let,
+            lex_type,
+            lex_eo,
+        );
         let mut out = Vec::new();
         loop {
             let t = lexer.next_token()?;
@@ -484,7 +517,7 @@ mod tests {
     }
 
     fn toks(text: &str) -> Vec<(Token, String)> {
-        tokens_of(text, true, true).unwrap()
+        tokens_of(text, true, true, true).unwrap()
     }
 
     fn kinds(text: &str) -> Vec<Token> {
@@ -530,7 +563,7 @@ mod tests {
                 Symbol, Symbol, Symbol, Symbol, Attribute, EvalDefine, Par, Let, BoolType, Type,
             ]
         });
-        assert_eq!(tokens_of("let Type", false, false).unwrap(), {
+        assert_eq!(tokens_of("let Type", false, false, true).unwrap(), {
             vec![(Symbol, "let".into()), (Symbol, "Type".into())]
         });
         assert_eq!(kinds("\"abc"), vec![UnterminatedStringLiteral]);
@@ -544,8 +577,46 @@ mod tests {
     }
 
     #[test]
+    fn colon_is_a_symbol_character_only_with_lex_eo() {
+        use Token::*;
+        assert_eq!(
+            tokens_of("eo::add a:b :k:l", false, false, true).unwrap(),
+            vec![
+                (Symbol, "eo::add".into()),
+                (Symbol, "a:b".into()),
+                (Keyword, ":k:l".into())
+            ]
+        );
+        assert_eq!(
+            tokens_of("a:b :k:l", false, false, false).unwrap(),
+            vec![
+                (Symbol, "a".into()),
+                (Keyword, ":b".into()),
+                (Keyword, ":k".into()),
+                (Keyword, ":l".into())
+            ]
+        );
+        // eo::add is the symbol eo, then ::add, which is an error
+        let mut lexer = Lexer::new(b"(eo::add".to_vec(), "f.cpc", false, false, false);
+        assert_eq!(lexer.next_token(), Ok(Lparen));
+        assert_eq!(lexer.next_token(), Ok(Symbol));
+        assert_eq!(lexer.token_str(), "eo");
+        assert_eq!(
+            lexer.next_token().unwrap_err().to_string(),
+            "Error: f.cpc:1.4: Error expected symbol following :. Note that : is not a symbol \
+             character outside of signatures, and thus Eunoia builtin symbols (eo::) are only \
+             supported in signatures.\n"
+        );
+        let mut lexer = Lexer::new(b": x".to_vec(), "f.cpc", false, false, false);
+        assert_eq!(
+            lexer.next_token().unwrap_err().to_string(),
+            "Error: f.cpc:1.1: Error expected symbol following :\n"
+        );
+    }
+
+    #[test]
     fn byte_ff_is_a_character_in_a_file() {
-        let mut lexer = Lexer::new(b"(a |x\xffy| b)".to_vec(), "f.eo", true, true);
+        let mut lexer = Lexer::new(b"(a |x\xffy| b)".to_vec(), "f.eo", true, true, true);
         let mut seen = Vec::new();
         for _ in 0..6 {
             seen.push(lexer.next_token().unwrap());
@@ -559,7 +630,7 @@ mod tests {
 
     #[test]
     fn byte_ff_is_a_character_on_standard_input() {
-        let mut lexer = Lexer::new(b"(a |x\xffy| b)".to_vec(), "stream", true, true);
+        let mut lexer = Lexer::new(b"(a |x\xffy| b)".to_vec(), "stream", true, true, true);
         lexer.set_stream();
         let mut seen = Vec::new();
         for _ in 0..6 {
@@ -574,7 +645,7 @@ mod tests {
 
     #[test]
     fn error_positions() {
-        let mut lexer = Lexer::new(b"(a\n  #z".to_vec(), "f.eo", true, true);
+        let mut lexer = Lexer::new(b"(a\n  #z".to_vec(), "f.eo", true, true, true);
         assert_eq!(lexer.next_token(), Ok(Token::Lparen));
         assert_eq!(lexer.next_token(), Ok(Token::Symbol));
         let err = lexer.next_token().unwrap_err();
@@ -587,7 +658,7 @@ mod tests {
     #[test]
     fn position_at_end_of_input() {
         // The position stays at the last token when the end is reached.
-        let mut lexer = Lexer::new(b"(a b)\n".to_vec(), "f.eo", true, true);
+        let mut lexer = Lexer::new(b"(a b)\n".to_vec(), "f.eo", true, true, true);
         while lexer.next_token().unwrap() != Token::Eof {}
         assert_eq!(lexer.parse_error("x").to_string(), "Error: f.eo:1.5: x\n");
     }

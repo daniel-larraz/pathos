@@ -15,17 +15,26 @@
 //!   with a parse error and no verdict, as in logos (cvc5/logos#552);
 //!   Ethos, and `pathos` before, captured it and found the refutations of
 //!   these satisfiable assumptions `correct`. Those that do not capture
-//!   are read as before.
+//!   are read as before. Since cvc5/ethos#315 a proof has no `eo::`
+//!   symbols, so they write `(@var "x" Int)`, CPC's macro, for what was
+//!   `(eo::var "x" Int)`.
 //! - `let-proof`: since cvc5/ethos#313, `let` is not read in a proof, by
 //!   Ethos or `pathos`: it is an unknown symbol, with Ethos's note. This
 //!   is the proof that the witness `capture-let` was, whose `let` captured.
 //!   `let` is read only in reference files, which `pathos` does not read;
 //!   the witnesses of `let` and capture that were here are cases of
 //!   `crates/pathos-elab/tests/capture.rs`, read as reference files.
-//! - `command-*`: a command logos does not read in a proof (`program`,
-//!   `declare-rule`), or a declaration with attributes (a binder the proof
-//!   declares), is refused, as in logos; a program captures as `define`
-//!   did, and logos's parser does not read these.
+//! - `eo-proof`: since cvc5/ethos#315, the `eo::` symbols are not read in
+//!   a proof, by Ethos or `pathos`: `eo::ite` is the unknown symbol `eo`,
+//!   with Ethos's note. This is the proof that the witness
+//!   `capture-def-ite-binder` was, whose macro captured through an
+//!   `eo::ite` choosing a binder; that case is in
+//!   `crates/pathos-elab/tests/capture.rs`, with the macro in a signature.
+//! - `command-*`: a declaration with attributes (a binder the proof
+//!   declares) is refused, as in logos, which does not read these. A
+//!   program, or a proof rule, which captures as `define` did, is refused
+//!   with Ethos's message since cvc5/ethos#315: `program` and
+//!   `declare-rule` are commands only in signatures.
 
 use std::path::Path;
 use std::process::Command;
@@ -43,6 +52,7 @@ const WITNESSES: &[(&str, &str)] = &[
     ("var-utf8.cpc", "incorrect"),
     ("s2a.cpc", "correct"),
     ("let-proof.cpc", LET),
+    ("eo-proof.cpc", EO),
     ("capture-def.cpc", REFUSED),
     ("capture-def-bv.cpc", REFUSED),
     ("capture-def-as.cpc", REFUSED),
@@ -50,12 +60,11 @@ const WITNESSES: &[(&str, &str)] = &[
     ("capture-def-param-binder.cpc", REFUSED),
     ("capture-def-param-binder-indexed.cpc", REFUSED),
     ("capture-def-param-binder-applied.cpc", REFUSED),
-    ("capture-def-ite-binder.cpc", REFUSED),
     ("capture-def-param-binder-macro.cpc", REFUSED),
     ("capture-def-param-nonbinder.cpc", "correct"),
     ("capture-def-param-nonbinder-closed.cpc", "correct"),
-    ("command-program.cpc", COMMAND),
-    ("command-declare-rule.cpc", COMMAND),
+    ("command-program.cpc", SIGNATURE),
+    ("command-declare-rule.cpc", SIGNATURE),
     ("command-binder-declared.cpc", COMMAND),
 ];
 
@@ -70,6 +79,13 @@ const COMMAND: &str = "command";
 /// No verdict: the proof uses `let`, which is not read in proofs.
 const LET: &str = "let";
 
+/// No verdict: the proof uses an `eo::` symbol, which is not read in
+/// proofs.
+const EO: &str = "eo";
+
+/// No verdict: the proof uses a command that is read only in signatures.
+const SIGNATURE: &str = "signature";
+
 #[test]
 fn the_witnesses_get_their_verdicts() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/witnesses");
@@ -80,11 +96,18 @@ fn the_witnesses_get_their_verdicts() {
             .unwrap();
         let stdout = String::from_utf8_lossy(&out.stdout);
         let stderr = String::from_utf8_lossy(&out.stderr);
-        if expected == REFUSED || expected == COMMAND || expected == LET {
+        if [REFUSED, COMMAND, LET, EO, SIGNATURE].contains(&expected) {
             let why = match expected {
                 REFUSED => "would be captured",
                 COMMAND => "logos",
-                _ => ":1.39: Could not find symbol let. Note that let is not supported in proofs.",
+                LET => {
+                    ":1.39: Could not find symbol let. Note that let is not supported in proofs."
+                }
+                EO => {
+                    ":1.34: Could not find symbol eo. Note that Eunoia builtin symbols (eo::) are \
+                     not supported in proofs."
+                }
+                _ => "is only supported in signatures, which can be included in proofs via include",
             };
             assert_eq!(stdout, "", "{file}");
             assert!(stderr.contains(why), "{file}: {stderr}");

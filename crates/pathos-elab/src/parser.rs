@@ -14,7 +14,8 @@ use crate::state::State;
 pub struct Parser<'a> {
     pub(crate) lex: Lexer,
     pub(crate) st: &'a mut State,
-    /// Reading a signature (`.eo`): `Type` is a token and literals are not
+    /// Reading a signature (`.eo`): `Type` is a token, `:` is a symbol
+    /// character (for `eo::add` and the like), and literals are not
     /// normalized.
     pub(crate) is_signature: bool,
     /// Reading an SMT-LIB reference file: `let` is a token, unless
@@ -44,9 +45,9 @@ impl<'a> Parser<'a> {
         is_reference: bool,
     ) -> Parser<'a> {
         // `let` is only lexed in reference files (never in proofs or
-        // signatures), `Type` only in signatures
+        // signatures), `Type` and the `eo::` symbols only in signatures
         let lex_let = is_reference && st.ck.opts.parse_let;
-        let mut lex = Lexer::new(input, input_name, lex_let, is_signature);
+        let mut lex = Lexer::new(input, input_name, lex_let, is_signature, is_signature);
         if st.ck.opts.keep_all_chars {
             lex.set_keep_all_chars();
         }

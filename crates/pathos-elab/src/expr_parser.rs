@@ -1071,6 +1071,17 @@ impl Parser<'_> {
                     } else {
                         ". Note that let is not supported in proofs."
                     });
+                } else if name == "eo" && !self.is_signature {
+                    // `:` is not a symbol character outside of signatures,
+                    // so for eo::add the lexer gives the symbol eo, looked
+                    // up here before the lexer reaches ::add (which it
+                    // refuses, with a note of its own)
+                    msg.push_str(if self.is_reference {
+                        ". Note that Eunoia builtin symbols (eo::) are not supported in reference \
+                         files."
+                    } else {
+                        ". Note that Eunoia builtin symbols (eo::) are not supported in proofs."
+                    });
                 }
                 Err(self.lex.parse_error(msg))
             }

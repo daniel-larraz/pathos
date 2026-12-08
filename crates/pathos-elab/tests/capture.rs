@@ -95,6 +95,18 @@ fn refused(input: &str) {
     ethos(input);
 }
 
+/// [`refused`], with `sig` read as a signature before the input: for
+/// macros that need the `eo::` symbols, which a proof cannot have
+/// (cvc5/ethos#315).
+#[track_caller]
+fn refused_after(sig: &str, input: &str) {
+    let e = read_after(Options::cpc_checker(), sig, input)
+        .map(|_| ())
+        .unwrap_err();
+    assert!(e.contains("would be captured"), "{e}");
+    read_after(Options::default(), sig, input).unwrap();
+}
+
 /// `pathos` reads the input as Ethos does.
 #[track_caller]
 fn accepted(input: &str) {
@@ -283,11 +295,12 @@ fn a_macro_argument_a_binder_of_its_body_captures_is_refused() {
     refused_ref(&format!(
         "{f}(define t () (forall ((x Int)) (let ((h f)) (h x))))"
     ));
-    // through an eo::define in the body of the macro (no signature, proof
-    // or reference file can have a let there)
-    refused(
-        "(define f ((y Int)) (eo::define ((z y)) (forall ((x Int)) (= x z))))
-(define t () (forall ((x Int)) (f x)))",
+    // through an eo::define in the body of the macro, in a signature (no
+    // signature can have a let there, and no proof or reference file an
+    // eo::define, cvc5/ethos#315)
+    refused_after(
+        "(define f ((y Int)) (eo::define ((z y)) (forall ((x Int)) (= x z))))",
+        "(define t () (forall ((x Int)) (f x)))",
     );
     let e = cpc(&format!("{f}(define t () (forall ((x Int)) (f x)))")).unwrap_err();
     assert_eq!(
@@ -386,36 +399,36 @@ fn a_binder_whose_head_is_a_parameter_may_capture_anything() {
     // the binder is the argument Q
     refused(
         "(define g ((Q (-> @List Bool Bool)) (a Int)) \
-         (Q (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))
+         (Q (@list (@var \"x\" Int)) (= (@var \"x\" Int) a)))
 (define t () (forall ((x Int)) (g forall x)))",
     );
     refused(
-        "(define g ((Q (-> @List Bool Bool)) (b Bool)) (Q (@list (eo::var \"x\" Int)) b))
+        "(define g ((Q (-> @List Bool Bool)) (b Bool)) (Q (@list (@var \"x\" Int)) b))
 (define t () (forall ((x Int)) (g forall (= x 0))))",
     );
     // the binder with its variable list is the argument Q
-    let g = "(define g ((Q (-> Bool Bool)) (a Int)) (Q (= (eo::var \"x\" Int) a)))\n";
+    let g = "(define g ((Q (-> Bool Bool)) (a Int)) (Q (= (@var \"x\" Int) a)))\n";
     refused(&format!(
-        "{g}(define t () (forall ((x Int)) (g (_ forall (@list (eo::var \"x\" Int))) x)))"
+        "{g}(define t () (forall ((x Int)) (g (_ forall (@list (@var \"x\" Int))) x)))"
     ));
     refused(&format!(
-        "{g}(define t () (forall ((x Int)) (g (forall (@list (eo::var \"x\" Int))) x)))"
+        "{g}(define t () (forall ((x Int)) (g (forall (@list (@var \"x\" Int))) x)))"
     ));
-    // the binder is chosen by a parameter
-    refused(
+    // the binder is chosen by a parameter (with eo::ite, in a signature)
+    refused_after(
         "(define g ((c Bool) (a Int)) \
-         (_ (eo::ite c forall exists) (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))
-(define t () (forall ((x Int)) (g true x)))",
+         (_ (eo::ite c forall exists) (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))",
+        "(define t () (forall ((x Int)) (g true x)))",
     );
     // a function parameter applied to a binder's term
     refused(
-        "(define g ((h (-> Bool Bool)) (a Int)) (h (= (eo::var \"x\" Int) a)))
-(define t () (forall ((x Int)) (g (forall (@list (eo::var \"x\" Int))) x)))",
+        "(define g ((h (-> Bool Bool)) (a Int)) (h (= (@var \"x\" Int) a)))
+(define t () (forall ((x Int)) (g (forall (@list (@var \"x\" Int))) x)))",
     );
     // arguments that mention no bound variable are still accepted
     accepted(
         "(define g ((Q (-> @List Bool Bool)) (a Int)) \
-         (Q (@list (eo::var \"x\" Int)) (= (eo::var \"x\" Int) a)))
+         (Q (@list (@var \"x\" Int)) (= (@var \"x\" Int) a)))
 (define t () (forall ((x Int)) (g forall 1)))",
     );
 }
@@ -452,23 +465,14 @@ fn refused_command(input: &str) -> String {
 /// attributes on `declare-const` or `define`.
 #[test]
 fn a_proof_uses_only_the_commands_logos_reads() {
-    let e = refused_command(
-        "(program $p ((a Int)) :signature (Int) Bool ((($p a) (forall ((x Int)) (= x a)))))
-(define t () (forall ((x Int)) ($p x)))",
-    );
+    let e = refused_command("(declare-consts <numeral> Int)\n(define t () true)");
     assert_eq!(
         e,
-        "Error: t.cpc:3.2: Cannot use program in a proof: pathos reads only the commands logos \
-         reads (declare-const, declare-sort, declare-datatype, declare-datatypes, define, \
+        "Error: t.cpc:3.2: Cannot use declare-consts in a proof: pathos reads only the commands \
+         logos reads (declare-const, declare-sort, declare-datatype, declare-datatypes, define, \
          include, reference, assume, assume-push, step and step-pop)\n"
     );
-    for cmd in [
-        "(declare-rule myr ((a Int)) :args (a) :conclusion (forall ((x Int)) (= x a)))",
-        "(declare-parameterized-const c ((n Int)) Int)",
-        "(declare-consts <numeral> Int)",
-        "(echo \"a\")",
-        "(set-option :print-dag false)",
-    ] {
+    for cmd in ["(echo \"a\")", "(set-option :print-dag false)"] {
         let e = refused_command(&format!("{cmd}\n(define t () true)"));
         assert!(
             e.contains("pathos reads only the commands logos reads"),
@@ -499,6 +503,67 @@ fn a_proof_uses_only_the_commands_logos_reads() {
     accepted("(declare-const c Int)\n(define d () (+ c 1))\n(define t () (= d 2))");
 }
 
+/// `program`, `declare-rule` and `declare-parameterized-const` are commands
+/// only in signatures, since cvc5/ethos#315: in a proof they are an error,
+/// Ethos's, under both option sets.
+#[test]
+fn a_proof_has_no_signature_only_commands() {
+    for (cmd, name) in [
+        (
+            "(program $p ((a Int)) :signature (Int) Bool ((($p a) (forall ((x Int)) (= x a)))))",
+            "program",
+        ),
+        (
+            "(declare-rule myr ((a Int)) :args (a) :conclusion (forall ((x Int)) (= x a)))",
+            "declare-rule",
+        ),
+        (
+            "(declare-parameterized-const c ((n Int)) Int)",
+            "declare-parameterized-const",
+        ),
+    ] {
+        for opts in [Options::cpc_checker(), Options::default()] {
+            let e = read(opts, &format!("{cmd}\n(define t () true)"))
+                .map(|_| ())
+                .unwrap_err();
+            assert_eq!(
+                e,
+                format!(
+                    "Error: t.cpc:3.2: The command {name} is only supported in signatures, which \
+                     can be included in proofs via include\n"
+                )
+            );
+        }
+    }
+}
+
+/// The `eo::` symbols are not read in a proof (cvc5/ethos#315): `:` is
+/// not a symbol character there, so `eo::not` is the symbol `eo`, unknown,
+/// and then `::not`, which the lexer refuses; both with Ethos's notes,
+/// under both option sets.
+#[test]
+fn a_proof_has_no_eo_symbols() {
+    for opts in [Options::cpc_checker(), Options::default()] {
+        let e = read(opts.clone(), "(define t () (eo::not true))")
+            .map(|_| ())
+            .unwrap_err();
+        assert_eq!(
+            e,
+            "Error: t.cpc:3.15: Could not find symbol eo. Note that Eunoia builtin symbols \
+             (eo::) are not supported in proofs.\n"
+        );
+        let e = read(opts, "(declare-const eo Bool)\n(define t () (eo::not eo))")
+            .map(|_| ())
+            .unwrap_err();
+        assert_eq!(
+            e,
+            "Error: t.cpc:4.17: Error expected symbol following :. Note that : is not a symbol \
+             character outside of signatures, and thus Eunoia builtin symbols (eo::) are only \
+             supported in signatures.\n"
+        );
+    }
+}
+
 /// An application in a macro's body whose head is a parameter is a binder
 /// only if the term given for that parameter is one, or may become one.
 #[test]
@@ -514,11 +579,11 @@ fn a_parameter_at_the_head_binds_only_what_it_is_given() {
     ));
     // a binder whose list does not have x
     accepted(&format!(
-        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (eo::var \"z\" Int))) (P x))))"
+        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (@var \"z\" Int))) (P x))))"
     ));
     // a binder whose list has x
     let e = cpc(&format!(
-        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (eo::var \"x\" Int))) (P x))))"
+        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (@var \"x\" Int))) (P x))))"
     ))
     .unwrap_err();
     assert!(
@@ -526,7 +591,7 @@ fn a_parameter_at_the_head_binds_only_what_it_is_given() {
         "{e}"
     );
     refused(&format!(
-        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (eo::var \"x\" Int))) (P x))))"
+        "{mb}(define t () (forall ((x Int)) (mb (forall (@list (@var \"x\" Int))) (P x))))"
     ));
     // a macro given for the parameter: a binder where its body is one
     let nb = "(define nb ((c Int)) (P c))\n";
@@ -556,7 +621,7 @@ fn a_parameter_given_on_as_a_head_is_followed() {
         "{m3}(define t () (forall ((x Int)) (m3 not (P x))))"
     ));
     refused(&format!(
-        "{m3}(define t () (forall ((x Int)) (m3 (exists (@list (eo::var \"x\" Int))) (P x))))"
+        "{m3}(define t () (forall ((x Int)) (m3 (exists (@list (@var \"x\" Int))) (P x))))"
     ));
 }
 
