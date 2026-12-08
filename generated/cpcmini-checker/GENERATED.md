@@ -12,7 +12,7 @@ that Charon and Aeneas write for it.
 | Generated from | |
 | --- | --- |
 | Ethos (`ethos-eoc`, `tools/eoc/driver.py`, the runtime in `plugins/rust_meta/runtime`) | `8df3dbe010c72cf060d1b408c1411ef85fb79f57` |
-| logos (`install/defs/Cpc.cached.eo`, with `Cpc.eos` as `--semantics` and `smt.eos` as `--smt-semantics`) | `dd15961aa978b4705204fe34777a46b484d4d12f` |
+| logos (`install/defs/Cpc.cached.eo`, with `Cpc.eos` as `--semantics` and `smt.eos` as `--smt-semantics`) | `7059277d8c70c73d17c835c39574834d587ae569` |
 | Rules (those of logos's `install/install-sig.sh --mini`) | `symm contra refl scope trans` |
 
 `CpcMini.eo` is the signature reduced to those rules, as the first stage
