@@ -30,6 +30,32 @@ binder inside a `let` whose term has the bound variable free is an error). "Prob
 means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 
+## Ethos main since the reference
+
+Ethos main is `60552d6d` (2026-12-07), four commits past the reference.
+Three change only the generators, not the checker pathos compares with:
+#316 and #317 (rust-meta's runtime and `--no-cache` / `--cache`) and #318
+(lean-meta). The fourth, #315 ("Another tightening of parser"), changes the
+front end, and pathos does not follow it yet:
+
+- in proofs and reference files, `:` is not a symbol character, so `eo::`
+  symbols are not lexed there (`eo::add` is the symbol `eo` and then an
+  error at `::`, with a note that Eunoia builtins are supported only in
+  signatures); and
+- in proofs, `program`, `declare-rule` and `declare-parameterized-const` are
+  an error (`The command <name> is only supported in signatures, which can
+  be included in proofs via include`).
+
+`scripts/drift` against `60552d6d` (2026-12-07) finds just #315's eight new
+regressions differing (`eo-proof-fail.cpc`, `eo-declare-proof-fail.cpc`,
+`eo-declared-proof-fail.cpc`, `eo-define-proof-fail.cpc`,
+`program-proof-fail.cpc`, `declare-rule-proof-fail.cpc`,
+`eo-reference-fail.eo` and `eo-declare-reference-fail.eo`): pathos accepts
+seven of them and fails `declare-rule-proof-fail.cpc` later, at the rule's
+body. Those eight under the `--stats` options are the 40 differences of the
+`cli` comparison; `bignum` and the fuzzing findings agree. No cvc5 proof of
+the corpora uses `eo::` or those commands.
+
 ## Reported to Ethos
 
 What looked like a bug in Ethos `9217112f` was reported upstream on
@@ -288,22 +314,24 @@ builds them.
 
 The generated CPC checker follows the CPC signature's desugared semantics
 (`plugins/desugar/eo_desugar_native.eo`), as logos's Lean does, and not
-Ethos's native checker. They differ where the desugared programs differ from
-the native checker:
+Ethos's native checker. They could differ where the desugared programs differ
+from the native checker; no input is known on which they do.
 
-| Input | Ethos | `pathos` |
-| --- | --- | --- |
-| A `declare-datatypes` block that declares two datatypes of the same name, and a proof that uses a selector of the second: `(declare-datatypes ((D 0) (D 0)) (((a (s1 Bool))) ((b (s2 Bool) (s3 Bool)))))`, `(assume @p1 (s3 x))`, `(assume @p2 (not (s3 x)))`, `contra` | `correct`: each datatype is its own symbol | `incorrect`: `$eo_dd_lookup` finds a datatype in its block by name, so `s3` resolves against the first `D`, its return type is stuck, and the assumption is not of type `Bool`. logos gives the same. The same two `D`s in separate `declare-datatypes`, or distinct names, are accepted by both |
-
-Probed with the reference (2026-11-20). `pathos-eo` agrees with Ethos. It is
-a difference between Ethos's two semantics rather than a pathos bug,
+The one that was known, a `declare-datatypes` block that declares two
+datatypes of the same name, `(declare-datatypes ((D 0) (D 0)) (((a (s1
+Bool))) ((b (s2 Bool) (s3 Bool)))))`, with a proof that uses `s3`, was
+`correct` for Ethos (each datatype its own symbol) and `incorrect` for
+`pathos` and logos (`$eo_dd_lookup` finds the first `D` by name). It was
 reported to Ethos as [#285](https://github.com/cvc5/ethos/issues/285)
-(2026-11-20; suggested fix: reject a block that repeats a name).
-The compiled checker rejects; it accepts nothing that Ethos rejects.
+(2026-11-20), and since #301 (closed 2026-12-01) Ethos refuses the block:
+`Datatype D is declared more than once in the same declare-datatypes`.
+`pathos` and `pathos-eo` give the same error (probed 2026-12-07, Ethos
+`4387d4c6`, pathos `c9f578f`).
 
 `eo::dt_constructors` and `eo::dt_selectors` are a case of the same split:
 Ethos evaluates them natively, from its own record of the datatype, while
 the compiled checker (and logos) calls the desugared programs
 `$eo_dt_constructors` and `$eo_dt_selectors`, which look the datatype up in
-its block with `$eo_dd_lookup` / `$eo_dd_resolve`. They can differ where
-that lookup does (as in the row above); no other difference is known.
+its block with `$eo_dd_lookup` / `$eo_dd_resolve`. They could differ where
+that lookup finds another datatype than Ethos's record, which a block with
+distinct names rules out; no difference is known.
