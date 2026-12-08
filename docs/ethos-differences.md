@@ -38,8 +38,9 @@ input; the others follow from reading the C++.
 
 ## Ethos main since the reference
 
-Nothing is outstanding: the reference is Ethos main, `60552d6d`
-(2026-12-07). The last change pathos had to follow was #315 (above),
+Nothing is outstanding: the reference is `60552d6d` (2026-12-07), the
+parent of Ethos main `8df3dbe0` (#320), which changes only rust-meta's
+runtime (the generator of the checker, which is at `8df3dbe0`). The last change pathos had to follow was #315 (above),
 the only one of the four commits past `4387d4c6` that changes the checker;
 `scripts/drift` against `60552d6d` agrees everywhere. No cvc5 proof of the
 corpora uses `eo::` symbols or those commands.
