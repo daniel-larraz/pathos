@@ -95,17 +95,23 @@ impl Checker {
         if let Some(t) = self.store.ty(e) {
             return Some(t);
         }
-        let mut visited: HashSet<Term> = HashSet::default();
-        let mut to_visit = vec![e];
+        // Each term is visited once to ask for its children's types, and
+        // once more, after them, to be typed. A term can be on the stack
+        // twice, under two parents, and is then typed by the first visit
+        // that gets back to it; the other finds its type.
+        let mut to_visit = vec![(e, false)];
         let mut ret = None;
-        while let Some(&cur) = to_visit.last() {
+        while let Some(&(cur, children_done)) = to_visit.last() {
             if let Some(t) = self.store.ty(cur) {
                 ret = Some(t);
                 to_visit.pop();
                 continue;
             }
-            if visited.insert(cur) {
-                to_visit.extend_from_slice(self.store.children(cur));
+            if !children_done {
+                if let Some(top) = to_visit.last_mut() {
+                    top.1 = true;
+                }
+                to_visit.extend(self.store.children(cur).iter().map(|&c| (c, false)));
             } else {
                 let t = self.get_type_internal(cur, out.as_deref_mut())?;
                 if self.store.is_ground(t) && self.store.is_evaluatable(t) {
@@ -389,6 +395,9 @@ impl Checker {
         ctx: &mut Ctx,
         visited: &mut HashSet<(Term, Term)>,
     ) -> bool {
+        if let Some(r) = self.match_flat(a, b, ctx) {
+            return r;
+        }
         let s = &self.store;
         let mut stack = vec![(a, b)];
         while let Some((x, y)) = stack.pop() {
@@ -428,6 +437,51 @@ impl Checker {
             }
         }
         true
+    }
+
+    /// [`Checker::match_terms`] for a pattern `a` that is ground, a
+    /// parameter, or an application whose arguments are each ground or a
+    /// parameter, as most types are: the same answer, and `ctx` left the
+    /// same, without the general loop. `None` for another pattern.
+    ///
+    /// The general loop also records the pairs it matched in `visited`, to
+    /// match a shared pair once; that is only a saving, since matching a
+    /// pair again after it matched changes nothing, and a pair matched
+    /// here costs no more than looking it up.
+    fn match_flat(&self, a: Term, b: Term, ctx: &mut Ctx) -> Option<bool> {
+        let s = &self.store;
+        if s.is_ground(a) {
+            return Some(a == b);
+        }
+        let bind = |ctx: &mut Ctx, x: Term, y: Term| match ctx.get(&x) {
+            None => {
+                ctx.insert(x, y);
+                true
+            }
+            Some(&prev) => prev == y,
+        };
+        let ca = s.children(a);
+        if ca.is_empty() {
+            return Some(s.kind(a) == Kind::PARAM && bind(ctx, a, b));
+        }
+        if ca.iter().any(|&c| !s.is_ground(c) && s.num_children(c) > 0) {
+            return None;
+        }
+        if ca.len() != s.num_children(b) || s.kind(a) != s.kind(b) {
+            return Some(false);
+        }
+        // the arguments from the last to the first, as the loop takes them
+        for (&x, &y) in ca.iter().zip(s.children(b)).rev() {
+            let ok = if s.is_ground(x) {
+                x == y
+            } else {
+                s.kind(x) == Kind::PARAM && bind(ctx, x, y)
+            };
+            if !ok {
+                return Some(false);
+            }
+        }
+        Some(true)
     }
 
     /// The type of an `eo::` operator application.
