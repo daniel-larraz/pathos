@@ -8,11 +8,12 @@
 #
 #   1. start (the nightly schedule, or on demand): `plan` resolves logos
 #      main and its Ethos (scripts/repin plan). If they are the pins, or
-#      the attempt for them is in flight or judged, nothing happens. If
-#      logos moved and its CI has not published the build of its proofs
-#      for the new revision yet (the pre-release build-<rev> of cvc5/logos,
-#      which Proofs fetches: scripts/logos-proofs-fetch), it waits: nothing
-#      happens, and the next night tries again (on demand, input
+#      the attempt for them is in flight or judged (and not superseded:
+#      below), nothing happens. If logos moved and its CI has not
+#      published the build of its proofs for the new revision yet (the
+#      pre-release build-<rev> of cvc5/logos, which Proofs fetches:
+#      scripts/logos-proofs-fetch), it waits: nothing happens, and the
+#      next night tries again (on demand, input
 #      without_release: build starts all the same, and Proofs builds
 #      logos's proofs itself). Otherwise `repin` runs scripts/repin (the
 #      pins, both checkers and their program proofs regenerated, translated
@@ -42,6 +43,18 @@
 #      the pull request from it, or updates the open one. Red or green, it
 #      then removes repin/dry-run's cache entries.
 #
+# Superseded (Daniel, 2026-12-08, after daniel-larraz/pathos#3): an attempt
+# whose base has other pins than this commit (main re-pinned by hand since:
+# scripts/repin superseded compares every pin the re-pin moves, at the two
+# commits) would move them back. Its verdict opens or updates no pull
+# request: the status is `error` ("superseded: main re-pinned") and the
+# summary says which pin moved from what to what; the caches go as usual.
+# It blocks nothing: a run that may start an attempt starts one from main
+# (replacing a superseded one in flight) unless main's pins are already
+# the targets. An open pull request whose attempt is superseded is closed
+# with a comment saying why (job close-pr, on the default branch). Other
+# commits on main since the base do not supersede an attempt.
+#
 # The rule for green (Daniel, 2026-12-01): CI green; Proofs green; the axiom
 # audit of both projects says no sorry and no axiom outside
 # proofs/axioms-allowed.txt, with the assumptions of main's last green
@@ -64,7 +77,8 @@
 #
 # A new attempt starts when logos main or its Ethos moves; after a red
 # verdict, also when this branch (main) has moved since the attempt, as the
-# fix may be on main. An attempt in flight is never replaced unless forced.
+# fix may be on main; and when the attempt is superseded. An attempt in
+# flight is never replaced unless forced or superseded.
 # The attempt's commit carries trailers (Repin-Logos, Repin-Ethos,
 # Repin-Base) that the next runs read; the branch holds only the latest.
 #
@@ -174,6 +188,7 @@ jobs:
       contents: read
       actions: read
       statuses: read
+      pull-requests: read
     outputs:
       action: ${{ steps.decide.outputs.action }}
       logos: ${{ steps.decide.outputs.logos }}
@@ -182,6 +197,10 @@ jobs:
       ci_run: ${{ steps.decide.outputs.ci_run }}
       proofs_run: ${{ steps.decide.outputs.proofs_run }}
       dispatch: ${{ steps.decide.outputs.dispatch }}
+      superseded: ${{ steps.decide.outputs.superseded }}
+      superseded_why: ${{ steps.decide.outputs.superseded_why }}
+      close_pr: ${{ steps.decide.outputs.close_pr }}
+      close_pr_why: ${{ steps.decide.outputs.close_pr_why }}
     steps:
       - uses: actions/checkout@v7
 
@@ -233,6 +252,39 @@ jobs:
           echo "ci_run=${ci%% *}" >> "$GITHUB_OUTPUT"
           echo "proofs_run=${proofs%% *}" >> "$GITHUB_OUTPUT"
 
+          # Superseded: a pin differs between the base of an attempt and
+          # this commit (main re-pinned by hand since), so that its re-pin
+          # would move pins backwards (scripts/repin superseded). Other
+          # commits on main do not supersede it.
+          superseded_of() {  # base, file: "true why" or "false why"
+            if [[ -n "$1" ]] && git fetch --quiet --depth=1 origin "$1" 2>/dev/null &&
+              scripts/repin superseded --base "$1" --main HEAD --json "$2" > /dev/null; then
+              jq -r '"\(.superseded) \(.why)"' "$2"
+            else
+              echo "false (no base, or base ${1:0:12} not found: not judged superseded)"
+            fi
+          }
+          s="$(superseded_of "$a_base" target/superseded.json)"
+          superseded="${s%% *}" superseded_why="${s#* }"
+          [[ -n "$attempt" ]] || superseded=false superseded_why=""
+          echo "superseded=$superseded" >> "$GITHUB_OUTPUT"
+          echo "superseded_why=$superseded_why" >> "$GITHUB_OUTPUT"
+          # The open pull request, from an earlier attempt perhaps: closed if
+          # superseded (only on the default branch, which it is to).
+          close_pr="" close_pr_why=""
+          if [[ "$GITHUB_REF_NAME" == "$(gh api "repos/$R" --jq .default_branch)" ]]; then
+            pr="$(gh pr list -R "$R" --head "$PR_BRANCH" --state open --json number,headRefOid \
+              --jq '.[0] // empty | "\(.number) \(.headRefOid)"')"
+            if [[ -n "$pr" ]]; then
+              pr_base="$(gh api "repos/$R/commits/${pr#* }" --jq .commit.message |
+                sed -n 's/^Repin-Base: *\([0-9a-f]\{40\}\)$/\1/p' | tail -n 1)"
+              s="$(superseded_of "$pr_base" target/pr-superseded.json)"
+              if [[ "${s%% *}" == true ]]; then close_pr="${pr%% *}" close_pr_why="${s#* }"; fi
+            fi
+          fi
+          echo "close_pr=$close_pr" >> "$GITHUB_OUTPUT"
+          echo "close_pr_why=$close_pr_why" >> "$GITHUB_OUTPUT"
+
           # (CI and Proofs: none, running or done)
           phase() { [[ -z "$1" ]] && echo none || { [[ "$(cut -d' ' -f2 <<< "$1")" == completed ]] && echo done || echo running; }; }
           ci_p="$(phase "$ci")"; proofs_p="$(phase "$proofs")"
@@ -248,7 +300,13 @@ jobs:
               action=wait why="CI ($ci_p) and Proofs ($proofs_p) of the attempt are not done"
             fi
           fi
-          if [[ "$action" == none || ("$FORCE" == true && "$mode" == auto) ]]; then
+          # A superseded attempt in flight is not waited for by a run that
+          # may start one (its verdict could not be green)
+          prev_action="$action" prev_why="$why" replace=false
+          if [[ "$superseded" == true && "$mode" == auto && ("$action" == wait || "$action" == dispatch) ]]; then
+            replace=true
+          fi
+          if [[ "$action" == none || ("$FORCE" == true && "$mode" == auto) || $replace == true ]]; then
             same=false
             [[ "$a_logos" == "$logos" && "$a_ethos" == "$ethos" ]] && same=true
             if [[ "$mode" == resume ]]; then
@@ -257,6 +315,8 @@ jobs:
               action=start why="forced"
             elif [[ "$up" == true ]]; then
               action=none why="logos ${logos:0:12} and Ethos ${ethos:0:12} are the pins"
+            elif [[ "$superseded" == true ]]; then
+              action=start why="the attempt ${attempt:0:12} is superseded ($superseded_why): logos ${logos:0:12} / Ethos ${ethos:0:12} not tried on ${GITHUB_SHA:0:12}"
             elif $same && [[ "$state" == success ]]; then
               action=none why="the attempt for these revisions is green (on ${a_base:0:12})"
             elif $same && [[ "$state" == failure && "$a_base" == "$GITHUB_SHA" ]]; then
@@ -279,6 +339,10 @@ jobs:
                 why="logos ${logos:0:12} has no published build of its proofs yet (release $tag of $LOGOS_RELEASE_REPO, which logos's CI publishes for each commit of its main whose proofs it built): waiting; the next nightly run tries again (or dispatch with without_release: build)"
               fi
             fi
+            # (no new attempt after all: the one in flight goes on)
+            if [[ $replace == true && "$action" == none ]]; then
+              action="$prev_action" why="$prev_why; it is superseded, but no new attempt starts: $why"
+            fi
           fi
           echo "action=$action" >> "$GITHUB_OUTPUT"
           echo "dispatch=$dispatch" >> "$GITHUB_OUTPUT"
@@ -290,9 +354,11 @@ jobs:
             if [[ -n "$attempt" ]]; then
               echo
               echo "Attempt on \`$ATTEMPT_BRANCH\`: \`${attempt:0:12}\` (logos \`${a_logos:0:12}\`, Ethos \`${a_ethos:0:12}\`, on \`${a_base:0:12}\`), status ${state:-none}."
+              if [[ "$superseded" == true ]]; then echo "- **Superseded**: $superseded_why."; fi
               if [[ -n "$ci" ]]; then echo "- CI: $GITHUB_SERVER_URL/$R/actions/runs/${ci%% *} ($ci_p ${ci##* })"; fi
               if [[ -n "$proofs" ]]; then echo "- Proofs: $GITHUB_SERVER_URL/$R/actions/runs/${proofs%% *} ($proofs_p ${proofs##* })"; fi
             fi
+            if [[ -n "$close_pr" ]]; then echo; echo "Pull request #$close_pr is superseded ($close_pr_why): it is closed."; fi
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
   # A new attempt.
@@ -402,9 +468,21 @@ jobs:
           # is red)
           echo "done=$([[ "$(jq -r .status target/repin/summary.json)" == repinned ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
-      # (only when forced: otherwise no attempt is replaced in flight)
+      # (only when forced or superseded: otherwise no attempt is replaced in
+      # flight; one superseded still pending gets its status here, as it
+      # will have no verdict)
       - name: Cancel the previous attempt's runs
+        env:
+          OLD: ${{ needs.plan.outputs.attempt }}
+          SUPERSEDED: ${{ needs.plan.outputs.superseded }}
         run: |
+          if [[ -n "$OLD" && "$SUPERSEDED" == true ]] &&
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$OLD/status" \
+              --jq "[.statuses[] | select(.context == \"$STATUS_CONTEXT\")][0].state // \"\"")" == pending ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$OLD" -f state=error -f context="$STATUS_CONTEXT" \
+              -f description="superseded: main re-pinned" \
+              -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
+          fi
           for w in ci.yml proofs.yml; do
             gh run list -w "$w" -b "$ATTEMPT_BRANCH" -e workflow_dispatch -L 20 --json databaseId,status \
               --jq '.[] | select(.status != "completed") | .databaseId' |
@@ -530,10 +608,30 @@ jobs:
             gh workflow run "$w" -R "$GITHUB_REPOSITORY" --ref "$ATTEMPT_BRANCH" "${extra[@]}"
           done
 
+  # The open pull request, if its attempt is superseded (main re-pinned by
+  # hand since its base): closed, before a verdict may open another.
+  close-pr:
+    name: Close the superseded pull request
+    needs: plan
+    if: needs.plan.outputs.close_pr != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ needs.plan.outputs.close_pr }}
+      WHY: ${{ needs.plan.outputs.close_pr_why }}
+    steps:
+      - run: |
+          gh pr close "$PR" -R "$GITHUB_REPOSITORY" --comment "Superseded: $WHY. This re-pin would move those pins back. Closed by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID; the next nightly run of the dry run tries again from main if logos main is still ahead of its pins."
+          echo "Closed pull request #$PR: superseded ($WHY)." >> "$GITHUB_STEP_SUMMARY"
+
   verdict:
     name: Verdict
-    needs: plan
-    if: needs.plan.outputs.action == 'verdict'
+    needs: [plan, close-pr]
+    # (close-pr is mostly skipped: hence !cancelled(), docs/maintaining.md)
+    if: >-
+      !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.action == 'verdict'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -547,6 +645,8 @@ jobs:
       CI_RUN: ${{ needs.plan.outputs.ci_run }}
       PROOFS_RUN: ${{ needs.plan.outputs.proofs_run }}
       PULL_REQUEST: ${{ inputs.pull_request || 'default' }}
+      SUPERSEDED: ${{ needs.plan.outputs.superseded }}
+      SUPERSEDED_WHY: ${{ needs.plan.outputs.superseded_why }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -600,9 +700,16 @@ jobs:
             --proofs "$PROOFS" --proofs-failed "$PROOFS_FAILED" --proofs-logs target/proofs-logs \
             "${baseline[@]}" --expect "$EXPECT_ASSUMPTIONS" --markdown target/repin/verdict.md || rc=$?
           [[ $rc -le 1 ]] || exit "$rc"
-          echo "green=$([[ $rc == 0 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          # (superseded: never green, whatever the rule says)
+          if [[ "$SUPERSEDED" == true ]]; then
+            echo "green=false" >> "$GITHUB_OUTPUT"
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "green=$([[ $rc == 0 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          fi
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if [[ $rc == 0 ]]; then state=success desc="green: CI, Proofs, trust base, proofs of the programs"
+          if [[ "$SUPERSEDED" == true ]]; then state=error desc="superseded: main re-pinned"
+          elif [[ $rc == 0 ]]; then state=success desc="green: CI, Proofs, trust base, proofs of the programs"
           else state=failure desc="red: see the verdict"; fi
           gh api "repos/$GITHUB_REPOSITORY/statuses/$ATTEMPT" -f state="$state" -f context="$STATUS_CONTEXT" \
             -f description="$desc" -f target_url="$url" > /dev/null
@@ -612,6 +719,12 @@ jobs:
           {
             echo "## Re-pin dry run: verdict on ${ATTEMPT:0:12}"
             echo
+            if [[ "$SUPERSEDED" == true ]]; then
+              echo "**Superseded: no pull request.** $SUPERSEDED_WHY. This re-pin would move those pins back;"
+              echo "the next nightly run tries again from main if logos main is still ahead of its pins."
+              echo "The rule's verdict below is for the record only."
+              echo
+            fi
             # (the commit's message: the programs, which Ethos generates and why)
             git log -1 --format=%B HEAD | sed '/^Repin-[A-Za-z]*: /d'
             cat target/repin/verdict.md
@@ -682,7 +795,11 @@ jobs:
           if [[ -n "$left" ]]; then echo "::warning::cache entries of $ref left: $left"; fi
 
       - name: Red?
-        if: steps.verdict.outputs.green == 'false'
+        if: steps.verdict.outputs.green == 'false' && steps.verdict.outputs.superseded != 'true'
         run: |
           echo "::error title=re-pin dry run::the re-pin ${ATTEMPT:0:12} is red; see the summary"
           exit 1
+
+      - name: Superseded
+        if: steps.verdict.outputs.superseded == 'true'
+        run: echo "::warning title=re-pin dry run::the re-pin ${ATTEMPT:0:12} is superseded, no pull request; $SUPERSEDED_WHY"

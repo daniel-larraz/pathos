@@ -12,6 +12,7 @@ program proofs, translates them to Lean again, and says what changed.
                   [--proofs-logs DIR] [--baseline-logs DIR] [--expect SPEC]
                   [--ci-failed JOBS] [--proofs-failed JOBS] [--markdown FILE]
     scripts/repin comments [--before REV]
+    scripts/repin superseded --base REV [--main REV] [--json FILE]
 
     --logos-rev  the logos revision to pin (default: main of --logos)
     --ethos-rev  the Ethos commit the checkers are generated with (default:
@@ -103,6 +104,16 @@ every job (Lake's failures, its "Some required targets logged failures"
 list, and the files of Lean's errors), logos's from the logos-proofs jobs.
 
 It prints the report in Markdown and exits 0 when green, 1 when red.
+
+`superseded` says, as JSON, whether an attempt made on top of --base is
+superseded on --main (default HEAD): whether any pin differs between the
+two commits (those `run` moves, as read_pins reads them: difftest.env's
+LOGOS_REV, LOGOS_PROOFS_REV, the lakefiles and manifests, the generator's
+Ethos and CpcMini's logos in scripts/generate-cpc, the GENERATED.md notes),
+because a person re-pinned main by hand since. Its re-pin would then move
+them backwards, or conflict: the dry run opens no pull request from it, and
+starts a new attempt from main instead. Other commits on main since --base
+do not supersede it. It changes nothing, and exits 0 either way.
 
 Exit status of the others: 0 done, 1 done but red (a step failed or the
 rule above is broken; the summary says why), 2 wrong use or setup.
@@ -506,10 +517,10 @@ def stamp_ok(calc):
     return r.returncode == 0, (r.stdout + r.stderr).strip()
 
 
-def moved_pins(before):
-    """The pins that differ between revision `before` and the tree:
-    {place: (old, new)}."""
-    old, new = read_pins(rev_reader(before)), read_pins()
+def moved_pins(before, after=None):
+    """The pins that differ between revision `before` and the tree (or
+    revision `after`): {place: (old, new)}."""
+    old, new = read_pins(rev_reader(before)), read_pins(rev_reader(after) if after else tree_reader)
     return {place: (old[place][1], new[place][1]) for place in new if old.get(place, (0, None))[1] != new[place][1]}
 
 
@@ -767,6 +778,36 @@ def do_run(a):
     return 0 if summary["status"] == "repinned" and not summary["report"]["problems"] else 1
 
 
+# --- superseded --------------------------------------------------------------
+
+PIN_KINDS = {"logos": "logos", "ethos": "the generator's Ethos"}
+
+
+def superseded(base, main):
+    """Whether an attempt made on top of `base` is superseded on `main`:
+    the pins that differ between them, grouped by what moved from what to
+    what. {superseded, base, main, moved: [{kind, old, new, places}], why}."""
+    revs = {}
+    for what, rev in (("base", base), ("main", main)):
+        r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}"],
+                           text=True, capture_output=True)
+        if r.returncode != 0:
+            fail(f"no commit {rev} (--{what}) here: fetch it first")
+        revs[what] = r.stdout.strip()
+    kinds = read_pins(rev_reader(revs["main"]))
+    groups = {}
+    for place, (old, new) in moved_pins(revs["base"], revs["main"]).items():
+        groups.setdefault((kinds[place][0], old, new), []).append(place)
+    moved = [{"kind": k, "old": o, "new": n, "places": sorted(ps)}
+             for (k, o, n), ps in sorted(groups.items(), key=lambda g: (g[0][0] != "logos", g[0][0], -len(g[1])))]
+    where = lambda ps: ", ".join(ps) if len(ps) <= 2 else f"{len(ps)} pins"
+    why = "; ".join(f"{PIN_KINDS[m['kind']]} {short(m['old'])} -> {short(m['new'])} ({where(m['places'])})"
+                    for m in moved)
+    return {"superseded": bool(moved), "base": revs["base"], "main": revs["main"], "moved": moved,
+            "why": f"main {short(revs['main'])} re-pinned since {short(revs['base'])}: {why}" if moved
+            else f"the pins of main {short(revs['main'])} are those of {short(revs['base'])}"}
+
+
 # --- verdict -----------------------------------------------------------------
 
 AUDIT_RE = re.compile(r"^proofs-axioms: (\d+) theorems of PathosProofs; they rest on (\d+) assumptions")
@@ -936,7 +977,8 @@ def do_verdict(a):
 
 def main():
     argv = sys.argv[1:]
-    cmd = argv.pop(0) if argv and argv[0] in ("run", "plan", "report", "verdict", "comments") else "run"
+    cmd = argv.pop(0) if argv and argv[0] in ("run", "plan", "report", "verdict", "comments", "superseded") \
+        else "run"
     ap = argparse.ArgumentParser(prog=f"{ME} {cmd}")
     if cmd in ("run", "plan"):
         ap.add_argument("--logos-rev", default="main")
@@ -953,6 +995,9 @@ def main():
     if cmd == "report":
         ap.add_argument("--logos", default=None)
         ap.add_argument("--work", default=str(ROOT / "target/repin"))
+    if cmd == "superseded":
+        ap.add_argument("--base", required=True)
+        ap.add_argument("--main", default="HEAD")
     if cmd == "verdict":
         ap.add_argument("--report", required=True)
         ap.add_argument("--ci", required=True)
@@ -973,6 +1018,13 @@ def main():
         p.pop("logos_clone")
         text = json.dumps(p, indent=1)
         if a.json:
+            Path(a.json).write_text(text + "\n")
+        print(text)
+        return 0
+    if cmd == "superseded":
+        text = json.dumps(superseded(a.base, a.main), indent=1)
+        if a.json:
+            Path(a.json).parent.mkdir(parents=True, exist_ok=True)
             Path(a.json).write_text(text + "\n")
         print(text)
         return 0

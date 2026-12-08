@@ -207,6 +207,7 @@ scripts/repin --tools DIR                  # to logos main and the Ethos it pins
 scripts/repin --logos-rev R --ethos-rev E --tools DIR
 scripts/repin plan                         # what would move; changes nothing
 scripts/repin comments --before main       # the comments beside the pins that moved
+scripts/repin superseded --base B          # whether main re-pinned since commit B
 ```
 
 It moves `LOGOS_REV`, the pins that `scripts/proofs-build` checks
@@ -265,7 +266,15 @@ Proofs, as they are the commit's. Anything else is **red**: the run's
 summary says what (the modules whose proofs failed, the programs, the
 audit), the commit stays on `repin/dry-run` for a look, and no pull request
 is opened. A red re-pin is tried again when logos, its Ethos or `main`
-moves. Red or green, the verdict removes `repin/dry-run`'s cache entries
+moves. An attempt is **superseded** when `main` was re-pinned by hand
+since its base (`scripts/repin superseded --base B --main M` compares
+every pin the re-pin moves at the two commits; other commits on `main` do
+not count): its re-pin would move those pins back, so it opens or updates
+no pull request (the status says `error`, "superseded: main re-pinned",
+and the summary which pin moved from what to what), an open pull request
+from such an attempt is closed with a comment saying why, and the next
+nightly run starts a new attempt from `main` if logos `main` is still
+ahead of its pins. Red or green, the verdict removes `repin/dry-run`'s cache entries
 (logos's proofs for the new revision, about 2 GB, and pathos's unfinished
 build), which main cannot use; so does a re-pin that is red before CI and
 Proofs.
