@@ -2367,6 +2367,18 @@ theorem setofL_mem {α : Type} [DecidableEq α] {y : α} :
     · simp [h]
     · exact List.mem_cons_of_mem _ (setofL_mem h)
 
+theorem setofL_sublist {α : Type} [DecidableEq α] : ∀ (l : List α), (setofL l).Sublist l
+  | [] => by simp [setofL]
+  | x :: l => by
+    simp only [setofL]
+    exact ((List.filter_sublist).trans (setofL_sublist l)).cons_cons x
+
+/-- A list whose set is as long as it has no element twice: its set is
+itself (the runtime's `eo::list_setof` then returns its argument). -/
+theorem setofL_eq_of_length {α : Type} [DecidableEq α] {l : List α}
+    (h : (setofL l).length = l.length) : setofL l = l :=
+  (setofL_sublist l).eq_of_length h
+
 /-- logos's `list_erase_all_rec`: the list without `z`, ending in the same
 nil. -/
 theorem erase_all_rec_eoList {xf xr z : Eo.Term} (hxf : xf ≠ Eo.Term.Stuck)
@@ -2523,6 +2535,24 @@ theorem Store.builtin_spec_list_setof (n : Nat) (hnil : IsListNilSpec n) (s : St
           exact firstOcc_rep hinv1 (by simpa [alloc.vec.Vec.deref] using hys)
         have hny' : ∀ y ∈ setofL ys, y ≠ Eo.Term.Stuck :=
           fun y hy => hny y (setofL_mem hy)
+        by_cases hkeep : alloc.vec.Vec.len rv = alloc.vec.Vec.len tail
+        · -- Nothing repeats: the argument itself, which already stands for
+          -- the list of `ys`, its own set.
+          simp only [hkeep, ite_true, WP.dspec_ok, WP.uncurry'_pair]
+          refine ⟨hinv1, hg1, ?_⟩
+          have hl : (setofL ys).length = ys.length := by
+            have h1 : rv.val.length = (setofL ys).length := by
+              have e : (alloc.vec.Vec.deref rv).val = rv.val := by simp [alloc.vec.Vec.deref]
+              rw [← e]; exact hall.length_eq
+            have h2 := (show List.Forall₂ s1.Rep tail.val ys by
+              simpa [alloc.vec.Vec.deref] using hys).length_eq
+            have h3 : rv.val.length = tail.val.length := by
+              have := congrArg UScalar.val hkeep
+              simpa [alloc.vec.Vec.len] using this
+            omega
+          rw [hval, setofL_eq_of_length hl, ← hxl]
+          exact Store.Rep.grows hb hg1
+        simp only [hkeep, ite_false]
         unfold generated.part0.Store.list_build
         rw [is_left_assoc_false s1 (Represents.grows ha hg1) hleft]
         simp only [Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch]
