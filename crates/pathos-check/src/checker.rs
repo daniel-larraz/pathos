@@ -138,6 +138,10 @@ impl Options {
 /// when a context is printed in an error message.
 pub type Ctx = BTreeMap<Term, Term>;
 
+/// The arguments of `evaluate_nil` its result depends on: the operator, its
+/// nil, whether it is left associative, the type and how it is read.
+pub(crate) type NilKey = (Term, Term, bool, Term, bool);
+
 /// A plugin hook raised inside the checker, kept for whoever drives the
 /// checker to deliver (see `pathos_elab::Plugin`).
 #[derive(Copy, Clone, Debug)]
@@ -207,6 +211,12 @@ pub struct Checker {
     /// it records the error here and leaves the term unevaluated; the
     /// parser reports it after the command ([`Checker::take_fatal`]).
     pub(crate) fatal: Option<String>,
+    /// How many warnings, fatal errors and counted program applications
+    /// there have been: what an evaluation does besides making terms.
+    pub(crate) effects: u64,
+    /// The nil terminators computed by `evaluate_nil` whose computation
+    /// had no effect besides making terms, by its arguments.
+    pub(crate) nil_cache: FxHashMap<NilKey, Option<Term>>,
 }
 
 impl Checker {
@@ -247,6 +257,8 @@ impl Checker {
             proof_type,
             neg_one: None,
             fatal: None,
+            effects: 0,
+            nil_cache: FxHashMap::default(),
         };
         ck.mark_constructor_kind(list_cons, Attr::RightAssocNil, Some(list_nil));
         ck
@@ -256,6 +268,7 @@ impl Checker {
     /// None once an evaluation has hit a fatal error, after which Ethos
     /// writes nothing more.
     pub fn warn(&mut self, msg: &str) {
+        self.effects += 1;
         if self.fatal.is_none() {
             (self.warnings)(msg);
         }
@@ -263,6 +276,7 @@ impl Checker {
 
     /// Records the first fatal error of an evaluation.
     pub(crate) fn set_fatal(&mut self, message: String) {
+        self.effects += 1;
         self.fatal.get_or_insert(message);
     }
 

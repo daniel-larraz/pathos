@@ -115,6 +115,7 @@ impl Checker {
     #[inline]
     pub(crate) fn count_program(&mut self, hd: Term) {
         if self.stats.count_programs {
+            self.effects += 1;
             let count: &mut u64 = self.stats.programs.entry(hd).or_default();
             *count = count.wrapping_add(1);
         }

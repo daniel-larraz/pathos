@@ -459,6 +459,34 @@ impl Checker {
             return Some(nil);
         }
         let tinst = tinst.filter(|&t| self.store.is_ground(t))?;
+        // An operator's nil at a type is asked for again and again (once
+        // for each application of a bit-vector operator, say), and it is
+        // the same each time: what is remembered is a computation that
+        // warned of nothing, hit no fatal error and counted no program, so
+        // that answering from memory leaves out nothing but the making of
+        // terms already made.
+        let key = (op, nil, is_left, tinst, tinst_list_arg);
+        if let Some(&r) = self.nil_cache.get(&key) {
+            return r;
+        }
+        let effects = self.effects;
+        let r = self.evaluate_nil_internal(op, nil, is_left, tinst, tinst_list_arg);
+        if self.effects == effects {
+            self.nil_cache.insert(key, r);
+        }
+        r
+    }
+
+    /// [`Checker::evaluate_nil`], for a parameterized nil and a ground
+    /// type.
+    fn evaluate_nil_internal(
+        &mut self,
+        op: Term,
+        nil: Term,
+        is_left: bool,
+        tinst: Term,
+        tinst_list_arg: bool,
+    ) -> Option<Term> {
         let top = self.get_type(op, None)?;
         // For a right associative operator of type (-> T L L), the element
         // type is the first argument type and the list type the second; for
