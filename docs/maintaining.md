@@ -7,19 +7,16 @@ of each:
   (`scripts/generate-cpc`, at the Ethos commit that
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
-  [difftest.env](../difftest.env)). The two may differ: today the
-  generator is `60552d6d`, cvc5/ethos's main, and the reference
-  `4387d4c6`, four commits before it (#316, which changes only rust-meta's
-  runtime: `eo::list_diff` and `eo::list_inter` keep only what pairs off,
-  and the runtime remembers where lists end; #317, which adds rust-meta's
-  `--no-cache` and `--cache`, with which `scripts/generate-cpc` chooses
-  some of the CPC checker's caches; #315, a tighter parser, which reads
-  the signature the same; #318, with which lean-meta's case of a program
-  over the rules tests the rule first, which changes only `CpcCases`).
-  logos pins `604726b5`, five
-  commits before `4387d4c6` (#307, #309 and #313, which change only the
-  C++ checker's front end, #311, a trace line, and #314, with which
-  rust-meta tries a program's cases in groups of eight rather than four).
+  [difftest.env](../difftest.env)). The two may differ: today both are
+  `60552d6d`, cvc5/ethos's main (the reference moved there from
+  `4387d4c6` once pathos followed #315, a tighter parser: no `eo::`
+  symbols, `program`, `declare-rule` or `declare-parameterized-const` in
+  proofs; the other three commits since, #316 and #317, rust-meta's
+  runtime and caches, and #318, lean-meta, change only the generators).
+  logos pins `604726b5`, nine commits before it (#307, #309, #313 and
+  #315, which change only the C++ checker's front end, #311, a trace
+  line, and #314, #316, #317 and #318, which change only the
+  generators).
 - **logos.** Its CPC signature is what the checker is compiled from
   (`LOGOS_REV` in `difftest.env`), and its Lean definitions and soundness
   proofs are what the theorem is about and rests on (`LOGOS_PROOFS_REV` in

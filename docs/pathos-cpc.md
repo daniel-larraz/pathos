@@ -72,8 +72,9 @@ three `malachite` crates at the versions pathos pins.
    state in about 3 ms. The proof's own `include` and `reference` commands
    are read and ignored, as in logos.
 2. **The front end reads the proof** against that signature as `pathos-eo`
-   would: it resolves names and overloads, expands `define` and
-   `eo::define` (`let` is not read in proofs, since cvc5/ethos#313),
+   would: it resolves names and overloads, expands `define` (and the
+   `eo::define` of the signature's macros: a proof has no `let`, since
+   cvc5/ethos#313, and no `eo::` symbol, since cvc5/ethos#315),
    desugars applications by the operators' attributes, computes nil
    terminators, and types every term. An ill-typed or malformed proof is an
    error here, with Ethos's message. Where Ethos's reading of a literal or
@@ -178,9 +179,11 @@ options that are not Ethos's and that `pathos-eo` never sets
   symbol let. Note that let is not supported in proofs.`), as it is for
   logos since cvc5/logos#555 (`c88e4c2d`); cvc5 no longer writes it in
   CPC proofs (cvc5/cvc5#13278). The `pathos` binary ignores reference
-  files, as logos does, so in what it reads the rule applies to `define`
-  and `eo::define`. In a reference file the front end follows Ethos
-  `4387d4c6` under both option sets: a binder, inside a `let`, of a
+  files, as logos does, so in what it reads the rule applies to `define`,
+  and to `eo::define` in the signature's macros (since cvc5/ethos#315 a
+  proof has no `eo::` symbols, for Ethos and both pathos binaries). In a
+  reference file the front end follows Ethos (since `4387d4c6`) under both
+  option sets: a binder, inside a `let`, of a
   variable free in the `let`'s term is an error whether or not the `let`
   is used under it, so `(assert (forall ((x Int)) (let ((y (P x))) (Q y
   (forall ((x Int)) (P x))))))` is refused, and that check comes before
@@ -243,8 +246,8 @@ options that are not Ethos's and that `pathos-eo` never sets
   (which, by default, renames a binder whose variable occurs in an
   enclosing `let` value, whether or not the `let` name is used beneath it,
   and warns) is as in logos's `docs/smt-lib-conformance.md`. The witnesses
-  are in `crates/pathos/tests/witnesses` (`capture-*`, and `let-proof`
-  for `let` in a proof), and the cases in
+  are in `crates/pathos/tests/witnesses` (`capture-*`, `let-proof` for
+  `let` in a proof, and `eo-proof` for an `eo::` symbol in one), and the cases in
   `crates/pathos-elab/tests/capture.rs` (those of `let` read from a
   reference file).
 - **`logos_commands`: a proof uses only the commands logos reads.** logos's
@@ -255,12 +258,20 @@ options that are not Ethos's and that `pathos-eo` never sets
   `Logos/Parser/Core.lean`); its `declare-const` and `define` take no
   attributes, since they match the exact shapes `(declare-const n T)` and
   `(define n (params) body)`. `pathos` refuses the same in a proof (not in
-  the signature, which is read without this): `program`, `declare-rule`,
-  `declare-parameterized-const`, `declare-consts`, `echo`, `exit`, `reset`
-  and `set-option`, with
+  the signature, which is read without this). `program`, `declare-rule`
+  and `declare-parameterized-const` are commands only in signatures since
+  cvc5/ethos#315, so in a proof the front end refuses them under both
+  option sets, with Ethos's message:
 
   ```
-  Error: t.cpc:1.2: Cannot use program in a proof: pathos reads only the commands logos reads (declare-const, declare-sort, declare-datatype, declare-datatypes, define, include, reference, assume, assume-push, step and step-pop)
+  Error: t.cpc:1.2: The command program is only supported in signatures, which can be included in proofs via include
+  ```
+
+  `logos_commands` refuses the rest, `declare-consts`, `echo`, `exit`,
+  `reset` and `set-option`, with
+
+  ```
+  Error: t.cpc:1.2: Cannot use declare-consts in a proof: pathos reads only the commands logos reads (declare-const, declare-sort, declare-datatype, declare-datatypes, define, include, reference, assume, assume-push, step and step-pop)
   ```
 
   and attributes on `declare-const` or `define` (`:binder`, `:type`, ...)
@@ -305,7 +316,9 @@ logos keeps with their bars (`|x|`) are plain names here.
 | An `assume` after the first step | Parse error | Error, for the same reason: the checker takes the assumptions first |
 | `set-info` | Parse error | Error: not a command of a Eunoia proof (`Expected Eunoia command`) |
 | `declare-fun` | Read, as a symbol of type `(-> args… ty)` | Error, as for `set-info`: in Ethos's front end it is a command of reference files only. Completeness only; `(declare-const n (-> args… ty))` is read by both. See above |
-| `set-option`, `declare-parameterized-const`, `program`, `declare-rule`, `declare-consts`, `echo`, `exit`, `reset`; `declare-const` or `define` with attributes | Parse error | Error, for the same reason (`logos_commands`) |
+| `declare-parameterized-const`, `program`, `declare-rule` | Parse error | Error, as in Ethos since cvc5/ethos#315: commands only of signatures |
+| An `eo::` symbol | Parse error (cvc5/logos#556) | Error, as in Ethos since cvc5/ethos#315: `:` is a symbol character only in signatures |
+| `set-option`, `declare-consts`, `echo`, `exit`, `reset`; `declare-const` or `define` with attributes | Parse error | Error, for the same reason (`logos_commands`) |
 | An ill-typed term | Read; the checker rejects the step (`incorrect`) | Error from the front end, with Ethos's message |
 | A use of a parametric datatype that logos's parser cannot resolve | The term is stuck: `incorrect` | Read, when the types determine the instance |
 | A symbol the proof declares under the name of a CPC operator | Chosen by type | Chosen by Ethos's overloading |
