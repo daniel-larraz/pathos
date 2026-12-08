@@ -43,18 +43,22 @@ fn refused(e: cc::CheckError) -> Error {
     Error::plain(format!("the compiled checker refused its input: {e}"))
 }
 
-/// What a term is made of, for the conversion.
+/// What a term is made of, for the conversion. The shapes without terms
+/// of their own are made of the term's children, read from the front end's
+/// store when they are needed, so that most terms are converted without
+/// copying their children.
 enum Shape {
     /// Built from the term alone.
     Leaf,
-    /// A curried application of the first term to the others.
-    Apply(Vec<Term>),
-    /// A function type: arguments, then the result.
-    Fun(Vec<Term>),
-    /// An indexed operator with its indices, applied to the rest.
-    Indexed(Constructor, Vec<Term>, Vec<Term>),
-    /// `(eo::var name type)`.
-    Var(Term, Term),
+    /// A curried application of the first child to the others.
+    Apply,
+    /// A function type: the children are the arguments, then the result.
+    Fun,
+    /// An indexed operator applied to the children after the first: the
+    /// first `n` of them are its indices, and it is applied to the rest.
+    Indexed(Constructor, usize),
+    /// `(eo::var name type)`, whose children are the name and the type.
+    Var,
     /// A constant the proof declares, with its type.
     UConst(Term),
     /// Already a term of the store.
@@ -412,15 +416,18 @@ impl Built {
     }
 
     fn shape(&mut self, st: &State, t: Term) -> Result<Shape> {
-        let head = self.head(st, t).0;
         let store = &st.ck.store;
         let children = store.children(t);
         Ok(match store.kind(t) {
             Kind::Node(NodeKind::Apply | NodeKind::ApplyOpaque) => {
                 let f = children[0];
-                if store.kind(t) == Kind::APPLY && self.is_sort(st, t, head) {
-                    // an application of a sort constructor is a sort of its own
-                    return Ok(Shape::Leaf);
+                if store.kind(t) == Kind::APPLY {
+                    let head = self.head(st, t).0;
+                    if self.is_sort(st, t, head) {
+                        // an application of a sort constructor is a sort of
+                        // its own
+                        return Ok(Shape::Leaf);
+                    }
                 }
                 if self.is_signature_symbol(st, f) {
                     let c = self.constructor(st, f)?;
@@ -433,11 +440,7 @@ impl Built {
                                 st.ck.show(t)
                             )));
                         }
-                        return Ok(Shape::Indexed(
-                            c,
-                            children[1..=n].to_vec(),
-                            children[n + 1..].to_vec(),
-                        ));
+                        return Ok(Shape::Indexed(c, n));
                     }
                 }
                 if store.kind(t) != Kind::APPLY {
@@ -447,17 +450,17 @@ impl Built {
                         st.ck.show(t)
                     )));
                 }
-                Shape::Apply(children.to_vec())
+                Shape::Apply
             }
             Kind::Node(NodeKind::AsReturn) => {
                 // (as f T); a step's arguments are not typed, so (as) and
                 // (as f) get here too
-                if let &[f, ty] = children
+                if let &[f, _ty] = children
                     && self.is_signature_symbol(st, f)
                 {
                     let c = self.constructor(st, f)?;
                     if c.arity() == 1 {
-                        return Ok(Shape::Indexed(c, vec![ty], Vec::new()));
+                        return Ok(Shape::Indexed(c, 1));
                     }
                 }
                 return Err(unsupported(format!(
@@ -465,10 +468,8 @@ impl Built {
                     st.ck.show(t)
                 )));
             }
-            Kind::Node(NodeKind::FunctionType) => Shape::Fun(children.to_vec()),
-            Kind::Node(NodeKind::Variable) if children.len() == 2 => {
-                Shape::Var(children[0], children[1])
-            }
+            Kind::Node(NodeKind::FunctionType) => Shape::Fun,
+            Kind::Node(NodeKind::Variable) if children.len() == 2 => Shape::Var,
             Kind::Symbol(SymbolKind::Const)
                 if t.id() >= self.boundary
                     && !self.datatypes.contains_key(&t)
@@ -554,35 +555,39 @@ impl Built {
     /// before, and takes the new ones.
     fn convert_with(&mut self, st: &mut State, root: Term, memo: &mut impl Memo) -> Result<CTerm> {
         // Terms can be deep, so no recursion: each term is visited once to
-        // ask for its parts and once more to be built from them.
-        let mut todo = vec![(root, false)];
-        while let Some((t, parts_done)) = todo.pop() {
+        // find its shape and ask for its parts, and once more, with the
+        // shape found, to be built from them.
+        let mut todo: Vec<(Term, Option<Shape>)> = vec![(root, None)];
+        while let Some((t, found)) = todo.pop() {
             if memo.contains(t) {
                 continue;
             }
-            let shape = match self.parametric(st, t)? {
+            let shape = match found {
                 Some(shape) => shape,
-                None => self.shape(st, t)?,
+                None => {
+                    let shape = match self.parametric(st, t)? {
+                        Some(shape) => shape,
+                        None => self.shape(st, t)?,
+                    };
+                    let parts = Self::parts(st, t, &shape);
+                    if !parts.is_empty() {
+                        let at = todo.len();
+                        todo.extend(
+                            parts
+                                .iter()
+                                .filter(|&&p| !memo.contains(p))
+                                .map(|&p| (p, None)),
+                        );
+                        if todo.len() > at {
+                            todo.insert(at, (t, Some(shape)));
+                            continue;
+                        }
+                    }
+                    shape
+                }
             };
-            let parts: Vec<Term> = match &shape {
-                Shape::Leaf | Shape::Done(_) => Vec::new(),
-                Shape::Headed(_, ts) | Shape::IndexedDone(_, _, ts) => ts.clone(),
-                Shape::Apply(ts) | Shape::Fun(ts) => ts.clone(),
-                Shape::Indexed(_, indices, rest) => indices.iter().chain(rest).copied().collect(),
-                Shape::Var(name, ty) => vec![*name, *ty],
-                Shape::UConst(ty) => vec![*ty],
-            };
-            if !parts_done && !parts.is_empty() {
-                todo.push((t, true));
-                todo.extend(
-                    parts
-                        .iter()
-                        .filter(|&&p| !memo.contains(p))
-                        .map(|&p| (p, false)),
-                );
-                continue;
-            }
             let get = |p: &Term| memo.get(*p).ok_or_else(|| unsupported("a cyclic term"));
+            let children = st.ck.store.children(t);
             let built = match shape {
                 Shape::Leaf => self.leaf(st, t)?,
                 Shape::Done(c) => c,
@@ -600,16 +605,16 @@ impl Built {
                     }
                     acc
                 }
-                Shape::Apply(ts) => {
-                    let mut acc = get(&ts[0])?;
-                    for a in &ts[1..] {
+                Shape::Apply => {
+                    let mut acc = get(&children[0])?;
+                    for a in &children[1..] {
                         acc = self.store.apply(acc, get(a)?).map_err(refused)?;
                     }
                     acc
                 }
-                Shape::Fun(ts) => {
+                Shape::Fun => {
                     let fun = self.named("$emb_FunType", &[])?;
-                    let (ret, args) = ts.split_last().ok_or_else(|| unsupported("a type"))?;
+                    let (ret, args) = children.split_last().ok_or_else(|| unsupported("a type"))?;
                     let mut acc = get(ret)?;
                     for a in args.iter().rev() {
                         let partial = self.store.apply(fun, get(a)?).map_err(refused)?;
@@ -617,16 +622,16 @@ impl Built {
                     }
                     acc
                 }
-                Shape::Indexed(c, indices, rest) => {
-                    let fields = indices.iter().map(get).collect::<Result<Vec<_>>>()?;
+                Shape::Indexed(c, n) => {
+                    let fields = children[1..=n].iter().map(get).collect::<Result<Vec<_>>>()?;
                     let mut acc = self.store.construct(c, &fields).map_err(refused)?;
-                    for a in &rest {
+                    for a in &children[n + 1..] {
                         acc = self.store.apply(acc, get(a)?).map_err(refused)?;
                     }
                     acc
                 }
-                Shape::Var(name, ty) => {
-                    let fields = [get(&name)?, get(&ty)?];
+                Shape::Var => {
+                    let fields = [get(&children[0])?, get(&children[1])?];
                     self.named("$emb_Var", &fields)?
                 }
                 Shape::UConst(ty) => match self.declared.get(&t) {
@@ -644,6 +649,19 @@ impl Built {
             memo.insert(t, built);
         }
         memo.get(root).ok_or_else(|| unsupported("a cyclic term"))
+    }
+
+    /// The terms a term of the shape `shape` is built from, in the order
+    /// they are converted in.
+    fn parts<'a>(st: &'a State, t: Term, shape: &'a Shape) -> &'a [Term] {
+        match shape {
+            Shape::Leaf | Shape::Done(_) => &[],
+            Shape::Headed(_, ts) | Shape::IndexedDone(_, _, ts) => ts,
+            Shape::Apply | Shape::Fun | Shape::Var => st.ck.store.children(t),
+            // the indices, then the rest
+            Shape::Indexed(..) => &st.ck.store.children(t)[1..],
+            Shape::UConst(ty) => std::slice::from_ref(ty),
+        }
     }
 
     fn convert(&mut self, st: &mut State, t: Term) -> Result<CTerm> {
