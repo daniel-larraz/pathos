@@ -1,7 +1,7 @@
 //! Evaluation (`TypeChecker::evaluate` and the program and `eo::` operator
 //! evaluators in Ethos's `type_checker.cpp`).
 
-use std::collections::{HashMap, HashSet};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 use pathos_term::{EvalOp, Integer, Kind, Lit, NodeKind, Term};
 
@@ -26,7 +26,7 @@ impl EvFrame {
         EvFrame {
             init,
             ctx,
-            visited: HashMap::new(),
+            visited: HashMap::default(),
             visit: vec![init],
             result_key,
         }
@@ -42,7 +42,7 @@ impl Checker {
         // recursing over a term visit shared subterms once. `None` is an
         // application that failed: it is not tried again, as in Ethos, so
         // its warnings appear once.
-        let mut eval_cache: HashMap<Vec<Term>, Option<Term>> = HashMap::new();
+        let mut eval_cache: HashMap<Vec<Term>, Option<Term>> = HashMap::default();
         let mut estack = vec![EvFrame::new(e, ctx.clone(), None)];
         let mut evaluated: Option<Term> = None;
         let mut new_context = false;
@@ -305,7 +305,7 @@ impl Checker {
             let mut matched = true;
             for (j, &arg) in children.iter().enumerate().skip(1) {
                 // each argument is matched with its own set of visited pairs
-                let mut visited = HashSet::new();
+                let mut visited = HashSet::default();
                 let pj = self.store.child(pat, j);
                 if !self.match_terms(pj, arg, new_ctx, &mut visited) {
                     matched = false;
@@ -358,7 +358,7 @@ impl Checker {
             *self.store.children(rest).first()?
         };
         let mut ctx = Ctx::new();
-        let mut visited = HashSet::new();
+        let mut visited = HashSet::default();
         if !self.match_terms(src, tinst, &mut ctx, &mut visited) {
             return None;
         }
@@ -786,7 +786,7 @@ impl Checker {
             }
             EvalOp::ListSetof => {
                 self.get_nary_children(arg!(1), op, Some(nil), &mut hargs, is_left)?;
-                let mut seen = HashSet::new();
+                let mut seen = HashSet::default();
                 let mut result = Vec::new();
                 let mut change_index = 0;
                 let mut change_size = 0;
@@ -812,8 +812,8 @@ impl Checker {
                 if arg!(1) == arg!(2) {
                     return Some(self.mk_true());
                 }
-                let mut count1: HashMap<Term, u32> = HashMap::new();
-                let mut count2: HashMap<Term, u32> = HashMap::new();
+                let mut count1: HashMap<Term, u32> = HashMap::default();
+                let mut count2: HashMap<Term, u32> = HashMap::default();
                 for &elem in &hargs {
                     *count1.entry(elem).or_default() += 1;
                 }
@@ -842,7 +842,7 @@ impl Checker {
                 if arg!(1) == arg!(2) {
                     return Some(if is_diff { nil } else { arg!(1) });
                 }
-                let mut count2: HashMap<Term, u32> = HashMap::new();
+                let mut count2: HashMap<Term, u32> = HashMap::default();
                 for &elem in &hargs2 {
                     *count2.entry(elem).or_default() += 1;
                 }

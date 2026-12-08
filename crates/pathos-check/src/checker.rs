@@ -1,6 +1,8 @@
 //! The checker's state: the term store and what is known about symbols.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap};
+
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use pathos_term::{Integer, Kind, Lit, LitKind, SymbolKind, Term, TermStore};
 
@@ -173,16 +175,16 @@ pub trait EvalPlugin {
 pub struct Checker {
     pub store: TermStore,
     pub opts: Options,
-    pub(crate) app: HashMap<Term, AppInfo>,
+    pub(crate) app: FxHashMap<Term, AppInfo>,
     /// For each name bound to two or more terms, those terms in the order
     /// they were bound.
     pub(crate) overloads: HashMap<String, Vec<Term>>,
     /// The type rule of each literal kind, if declared.
-    pub(crate) literal_type_rules: HashMap<LitKind, Term>,
+    pub(crate) literal_type_rules: FxHashMap<LitKind, Term>,
     /// The numbers given out by `eo::hash`.
-    pub(crate) hashes: HashMap<Term, u64>,
+    pub(crate) hashes: FxHashMap<Term, u64>,
     pub(crate) hash_counter: u64,
-    pub(crate) sorry_rules: HashSet<Term>,
+    pub(crate) sorry_rules: FxHashSet<Term>,
     /// The rules and programs used, for the verdict and `--stats`.
     pub(crate) stats: Stats,
     /// Called with each warning; the binary writes them to stderr.
@@ -226,12 +228,12 @@ impl Checker {
         let mut ck = Checker {
             store,
             opts,
-            app: HashMap::new(),
+            app: FxHashMap::default(),
             overloads: HashMap::new(),
-            literal_type_rules: HashMap::new(),
-            hashes: HashMap::new(),
+            literal_type_rules: FxHashMap::default(),
+            hashes: FxHashMap::default(),
             hash_counter: 0,
-            sorry_rules: HashSet::new(),
+            sorry_rules: FxHashSet::default(),
             stats,
             warnings,
             plugin_events: None,

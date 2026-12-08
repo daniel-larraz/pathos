@@ -3,7 +3,9 @@
 //! An image is read in full, and checked, before any of it replaces the
 //! checker's state: [`Checker::read_image`] then [`Checker::install`].
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
+
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use pathos_term::codec::{Reader, Writer};
 use pathos_term::{Kind, LitKind, Term, TermStore};
@@ -87,7 +89,7 @@ fn is_program_term(s: &TermStore, prog: Term) -> bool {
 
 /// The entries of a map in the order of their keys, so that the same state
 /// is always written as the same bytes.
-pub fn sorted<K: Ord + Copy, V>(map: &HashMap<K, V>) -> Vec<(K, &V)> {
+pub fn sorted<K: Ord + Copy, V, S>(map: &HashMap<K, V, S>) -> Vec<(K, &V)> {
     let mut entries: Vec<(K, &V)> = map.iter().map(|(&k, v)| (k, v)).collect();
     entries.sort_by_key(|&(k, _)| k);
     entries
@@ -96,12 +98,12 @@ pub fn sorted<K: Ord + Copy, V>(map: &HashMap<K, V>) -> Vec<(K, &V)> {
 /// The checker's state as read from a snapshot.
 pub struct CheckerImage {
     store: TermStore,
-    app: HashMap<Term, AppInfo>,
+    app: FxHashMap<Term, AppInfo>,
     overloads: HashMap<String, Vec<Term>>,
-    literal_type_rules: HashMap<LitKind, Term>,
-    hashes: HashMap<Term, u64>,
+    literal_type_rules: FxHashMap<LitKind, Term>,
+    hashes: FxHashMap<Term, u64>,
     hash_counter: u64,
-    sorry_rules: HashSet<Term>,
+    sorry_rules: FxHashSet<Term>,
     rule_counts: Vec<(Term, u64)>,
     program_counts: Vec<(Term, u64)>,
     neg_one: Option<Term>,
@@ -253,7 +255,7 @@ impl Checker {
         let neg_one = read_opt_term(r, &store)?;
 
         let n = r.len(15)?;
-        let mut app = HashMap::with_capacity(n);
+        let mut app = FxHashMap::with_capacity_and_hasher(n, Default::default());
         for _ in 0..n {
             let t = read_term(r, &store)?;
             let attr = *ATTRS.get(usize::from(r.u8()?))?;
@@ -302,7 +304,7 @@ impl Checker {
         }
 
         let n = r.len(5)?;
-        let mut literal_type_rules = HashMap::with_capacity(n);
+        let mut literal_type_rules = FxHashMap::with_capacity_and_hasher(n, Default::default());
         for _ in 0..n {
             let kind = *LitKind::ALL.get(usize::from(r.u8()?))?;
             if literal_type_rules
@@ -315,7 +317,7 @@ impl Checker {
 
         let hash_counter = r.u64()?;
         let n = r.len(12)?;
-        let mut hashes = HashMap::with_capacity(n);
+        let mut hashes = FxHashMap::with_capacity_and_hasher(n, Default::default());
         for _ in 0..n {
             let t = read_term(r, &store)?;
             let h = r.u64()?;
@@ -325,7 +327,7 @@ impl Checker {
         }
 
         let n = r.len(4)?;
-        let mut sorry_rules = HashSet::with_capacity(n);
+        let mut sorry_rules = FxHashSet::with_capacity_and_hasher(n, Default::default());
         for _ in 0..n {
             sorry_rules.insert(read_term(r, &store)?);
         }

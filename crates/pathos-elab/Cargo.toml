@@ -12,5 +12,6 @@ workspace = true
 
 [dependencies]
 pathos-term = { path = "../pathos-term" }
+rustc-hash = { version = "=2.1.2", default-features = false, features = ["std"] }
 pathos-syntax = { path = "../pathos-syntax" }
 pathos-check = { path = "../pathos-check" }

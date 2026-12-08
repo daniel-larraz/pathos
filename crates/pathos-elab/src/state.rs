@@ -3,6 +3,8 @@
 
 use std::collections::{HashMap, HashSet};
 
+use rustc_hash::FxHashSet;
+
 use pathos_check::snapshot::{CheckerImage, read_opt_term, read_term, write_opt_term};
 use pathos_check::{Checker, Options};
 use pathos_syntax::{Error, Result};
@@ -42,7 +44,7 @@ pub struct State {
     pub skip_includes: bool,
     /// The function that normalizes reference assertions, if given.
     pub(crate) reference_nf: Option<Term>,
-    reference_asserts: HashSet<Term>,
+    reference_asserts: FxHashSet<Term>,
     /// Whether the reference file has had its query, its `check-sat` or
     /// `check-sat-assuming`: the commands after it do not change the
     /// reference assertions (cvc5/ethos#309).
@@ -80,7 +82,7 @@ impl State {
             has_reference: false,
             skip_includes: false,
             reference_nf: None,
-            reference_asserts: HashSet::new(),
+            reference_asserts: FxHashSet::default(),
             reference_has_query: false,
             last_step_proves_false_at_level_zero: false,
             out,
@@ -442,7 +444,7 @@ impl State {
         let has_reference = r.bool()?;
         let reference_nf = read_opt_term(r, store)?;
         let n = r.len(4)?;
-        let mut reference_asserts = HashSet::with_capacity(n);
+        let mut reference_asserts = FxHashSet::with_capacity_and_hasher(n, Default::default());
         for _ in 0..n {
             reference_asserts.insert(read_term(r, store)?);
         }
@@ -500,6 +502,6 @@ pub(crate) struct StateImage {
     assumptions_size_ctx: Vec<usize>,
     has_reference: bool,
     reference_nf: Option<Term>,
-    reference_asserts: HashSet<Term>,
+    reference_asserts: FxHashSet<Term>,
     last_step_proves_false_at_level_zero: bool,
 }

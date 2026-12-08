@@ -594,7 +594,7 @@ impl Checker {
     /// of Ethos's traversal: later terms and later children first.
     pub fn get_variables(&self, es: &[Term]) -> Vec<Term> {
         let mut ret = Vec::new();
-        let mut visited = std::collections::HashSet::new();
+        let mut visited = rustc_hash::FxHashSet::default();
         let mut to_visit = es.to_vec();
         while let Some(cur) = to_visit.pop() {
             if self.store.is_ground(cur) || !visited.insert(cur) {
@@ -611,7 +611,7 @@ impl Checker {
 
     /// Whether `var`, a parameter, occurs in `e`.
     pub fn has_variable(&self, e: Term, var: Term) -> bool {
-        let mut visited = std::collections::HashSet::new();
+        let mut visited = rustc_hash::FxHashSet::default();
         let mut to_visit = vec![e];
         while let Some(cur) = to_visit.pop() {
             if self.store.is_ground(cur) || !visited.insert(cur) {

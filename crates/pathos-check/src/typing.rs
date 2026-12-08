@@ -1,6 +1,6 @@
 //! Typing and matching (`TypeChecker::getType` and `match` in Ethos).
 
-use std::collections::HashSet;
+use rustc_hash::FxHashSet as HashSet;
 use std::fmt::Write;
 
 use pathos_term::{EvalOp, Kind, Lit, LitKind, NodeKind, Term};
@@ -95,7 +95,7 @@ impl Checker {
         if let Some(t) = self.store.ty(e) {
             return Some(t);
         }
-        let mut visited: HashSet<Term> = HashSet::new();
+        let mut visited: HashSet<Term> = HashSet::default();
         let mut to_visit = vec![e];
         let mut ret = None;
         while let Some(&cur) = to_visit.last() {
@@ -313,7 +313,7 @@ impl Checker {
             }
             return None;
         }
-        let mut visited = HashSet::new();
+        let mut visited = HashSet::default();
         for i in 1..hdtypes.len() {
             let mut hdt = hdtypes[i - 1];
             let mut child = children[i];

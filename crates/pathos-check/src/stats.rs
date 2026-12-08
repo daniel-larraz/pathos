@@ -5,11 +5,11 @@
 //! The times and the term-store counters are pathos's own: its store never
 //! deletes a term, so `deleteExprCount` is always 0.
 
-use std::collections::HashMap;
 use std::fmt::Write;
 use std::time::Instant;
 
 use pathos_term::Term;
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::Checker;
 
@@ -43,8 +43,8 @@ impl Stats {
         Stats {
             count_programs,
             start: Instant::now(),
-            rules: HashMap::new(),
-            programs: HashMap::new(),
+            rules: HashMap::default(),
+            programs: HashMap::default(),
             step_start: None,
         }
     }

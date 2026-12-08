@@ -1,6 +1,6 @@
 //! Printing terms (`Expr::printDebug` in Ethos's `expr.cpp`).
 
-use std::collections::{HashMap, HashSet};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use std::fmt::Write;
 
 use pathos_term::{Kind, Lit, NodeKind, Term};
@@ -48,8 +48,8 @@ impl Checker {
     /// The subterms of `e` that occur more than once, each after its own
     /// subterms, numbered in that order.
     pub fn compute_let_binding(&self, e: Term) -> (Vec<Term>, HashMap<Term, usize>) {
-        let mut count: HashMap<Term, usize> = HashMap::new();
-        let mut visited: HashSet<Term> = HashSet::new();
+        let mut count: HashMap<Term, usize> = HashMap::default();
+        let mut visited: HashSet<Term> = HashSet::default();
         let mut order = Vec::new();
         let mut visit = vec![e];
         while let Some(&cur) = visit.last() {
@@ -70,7 +70,7 @@ impl Checker {
             *n += 1;
         }
         let mut ll = Vec::new();
-        let mut lbind = HashMap::new();
+        let mut lbind = HashMap::default();
         for t in order {
             if count[&t] > 1 {
                 lbind.insert(t, ll.len());
@@ -174,7 +174,7 @@ impl Checker {
             return;
         }
         let mut cparen = String::new();
-        let mut lbind = HashMap::new();
+        let mut lbind = HashMap::default();
         if self.opts.print_dag {
             let (ll, lb) = self.compute_let_binding(e);
             lbind = lb;

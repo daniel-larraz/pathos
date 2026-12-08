@@ -1,6 +1,6 @@
 //! The parser of one input, and reading files.
 
-use std::collections::HashMap;
+use rustc_hash::FxHashMap as HashMap;
 use std::rc::Rc;
 
 use pathos_syntax::{Error, Lexer, Result, latin1, textmode};
@@ -58,8 +58,8 @@ impl<'a> Parser<'a> {
             is_reference,
             finished: false,
             let_terms: 0,
-            let_free_var_count: HashMap::new(),
-            free_var_cache: HashMap::new(),
+            let_free_var_count: HashMap::default(),
+            free_var_cache: HashMap::default(),
         }
     }
 

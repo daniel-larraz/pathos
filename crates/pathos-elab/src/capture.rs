@@ -35,7 +35,9 @@
 //! and another type is refused too. That, and the over-approximations
 //! above, can only refuse more, never accept a capture.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
+
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::rc::Rc;
 
 use pathos_check::{Attr, Checker};
@@ -112,7 +114,7 @@ pub(crate) struct Tracker {
     /// The variables bound by the enclosing binders, outermost first.
     binders: Vec<Term>,
     /// For each variable name, its positions in `binders`, innermost last.
-    positions: HashMap<Term, Vec<usize>>,
+    positions: FxHashMap<Term, Vec<usize>>,
     /// What each name bound inside a term carries, innermost last.
     carries: HashMap<String, Vec<Carry>>,
     /// The names given an entry in `carries`, in order, to undo.
@@ -120,9 +122,9 @@ pub(crate) struct Tracker {
     scopes: Vec<ScopeMark>,
     /// The bound variables mentioned by the terms being read with
     /// [`Tracker::begin_term`], innermost last; empty when none is.
-    used: Vec<HashSet<Term>>,
+    used: Vec<FxHashSet<Term>>,
     /// [`Tracker::lambda_captures`], for each macro.
-    lambdas: HashMap<Term, Rc<[Captures]>>,
+    lambdas: FxHashMap<Term, Rc<[Captures]>>,
 }
 
 /// A use that would capture a variable.
@@ -157,7 +159,7 @@ impl Tracker {
     pub(crate) fn push_scope(&mut self) {
         let used_open = !self.used.is_empty();
         if used_open {
-            self.used.push(HashSet::new());
+            self.used.push(FxHashSet::default());
         }
         self.scopes.push(ScopeMark {
             carries_log_len: self.carries_log.len(),
@@ -203,7 +205,7 @@ impl Tracker {
     }
 
     /// Adds `inner` to the innermost set of `used`, if there is one.
-    fn merge_used(&mut self, mut inner: HashSet<Term>) {
+    fn merge_used(&mut self, mut inner: FxHashSet<Term>) {
         if let Some(outer) = self.used.last_mut() {
             if inner.len() > outer.len() {
                 std::mem::swap(&mut inner, outer);
@@ -235,7 +237,7 @@ impl Tracker {
 
     /// Starts reading a term whose bound variables are wanted.
     pub(crate) fn begin_term(&mut self) {
-        self.used.push(HashSet::new());
+        self.used.push(FxHashSet::default());
     }
 
     /// Ends what [`Tracker::begin_term`] began: the bound variables the
@@ -481,7 +483,7 @@ fn spine(ck: &Checker, t: Term) -> (Term, Vec<Term>) {
 /// included.
 fn variables_in(ck: &Checker, list: Term) -> Vec<Term> {
     let mut names = Vec::new();
-    let mut seen = HashSet::new();
+    let mut seen = FxHashSet::default();
     let mut stack = vec![list];
     while let Some(cur) = stack.pop() {
         if !seen.insert(cur) {
@@ -565,12 +567,12 @@ fn bound_by(ck: &Checker, t: Term) -> Option<Bound> {
 fn captures_of(ck: &Checker, lambda: Term) -> Vec<Captures> {
     let params = ck.store.children(ck.store.child(lambda, 0)).to_vec();
     let body = ck.store.child(lambda, 1);
-    let index: HashMap<Term, usize> = params.iter().enumerate().map(|(i, &p)| (p, i)).collect();
+    let index: FxHashMap<Term, usize> = params.iter().enumerate().map(|(i, &p)| (p, i)).collect();
     let mut caps: Vec<Captures> = vec![Captures::default(); params.len()];
-    let mut names: Vec<HashSet<Term>> = vec![HashSet::new(); params.len()];
+    let mut names: Vec<FxHashSet<Term>> = vec![FxHashSet::default(); params.len()];
     // The parameters occurring in each subterm, computed bottom-up over the
     // body's DAG; ground subterms have none.
-    let mut occ: HashMap<Term, Rc<[usize]>> = HashMap::new();
+    let mut occ: FxHashMap<Term, Rc<[usize]>> = FxHashMap::default();
     let mut stack = vec![(body, false)];
     while let Some((cur, done)) = stack.pop() {
         if ck.store.is_ground(cur) || (!done && occ.contains_key(&cur)) {
