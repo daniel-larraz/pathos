@@ -623,7 +623,10 @@ impl Built {
                     acc
                 }
                 Shape::Indexed(c, n) => {
-                    let fields = children[1..=n].iter().map(get).collect::<Result<Vec<_>>>()?;
+                    let fields = children[1..=n]
+                        .iter()
+                        .map(get)
+                        .collect::<Result<Vec<_>>>()?;
                     let mut acc = self.store.construct(c, &fields).map_err(refused)?;
                     for a in &children[n + 1..] {
                         acc = self.store.apply(acc, get(a)?).map_err(refused)?;
