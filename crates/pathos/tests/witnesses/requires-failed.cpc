@@ -1,0 +1,5 @@
+(declare-const a Bool)
+(declare-const b Bool)
+(assume @a0 (not (= (or a b) (or a a))))
+(step @p1 :rule aci_norm :args ((= (or a b) (or a a))))
+(step @p2 false :rule contra :premises (@p1 @a0))

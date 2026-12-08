@@ -84,7 +84,8 @@ three `malachite` crates at the versions pathos pins.
    end (`pathos_elab::Plugin`). For each `assume` it converts the formula
    and adds it to the assumption list. For each `assume-push`, `step` and
    `step-pop` it adds a command to the command list; the rule programs of
-   the interpreter are not run.
+   the interpreter are run only for a step that states no conclusion, to
+   compute it (see "Commands").
 4. **`check_proof` runs once**, on the two lists, and gives the verdict.
 
 ### Terms
@@ -135,13 +136,21 @@ premise that is no longer in the state (it was proved inside a scope that a
 `check_proven` makes the checker compare what the rule gives with what the
 step states. A step without a stated conclusion is checked by the compiled
 checker all the same; to know which formula it leaves in the state, the
-adapter lets the interpreter compute it.
+adapter lets the interpreter compute it. The interpreter only computes it:
+the front end reads CPC's rules without their `:requires`
+(`skip_requires`, below), and the compiled checker checks the rule,
+requirements included, and compares what it gives with the formula the
+interpreter computed. So a step whose requirements fail is `incorrect`, as
+in logos, and not an error of the front end, as in Ethos and `pathos-eo`.
 
 ## Where the front end of `pathos` differs from `pathos-eo`'s
 
-`pathos` reads with `Options::cpc_checker()`: Ethos's defaults, and three
+`pathos` reads with `Options::cpc_checker()`: Ethos's defaults, and four
 options that are not Ethos's and that `pathos-eo` never sets
 ([daniel-larraz/pathos#1](https://github.com/daniel-larraz/pathos/issues/1)).
+The first three read a term as logos does where Ethos's reading is a bug;
+the fourth, `skip_requires`, leaves to the compiled checker a check the
+front end would only repeat.
 
 - **`keep_all_chars`: every character of a string literal, and of a bound
   variable's name, is kept, as UTF-8.** Ethos refuses a control character
@@ -281,6 +290,32 @@ options that are not Ethos's and that `pathos-eo` never sets
   none of these is in a proof cvc5 prints (none in the 1,251 proofs of the
   corpus). `declare-fun` and `set-info` are not commands of a Eunoia
   proof, for Ethos or `pathos`, outside reference files (see below).
+- **`skip_requires`: CPC's rules are read without their `:requires`.**
+  In Ethos a rule is a program whose result is its conclusion guarded by
+  its requirements (`eo::requires`), so the front end of `pathos-eo`
+  checks a step by evaluating both. In `pathos` the compiled checker
+  checks every step, requirements included, and `check_proven` compares
+  what it gives with the conclusion the front end has: the front end only
+  needs the conclusion of a step that states none, to know which formula
+  it leaves in the state (above). Evaluating the requirements too was the
+  same work as all of `pathos-eo`'s, done before the compiled checker did
+  it again: on a proof whose one `aci_norm` step has an `or` of about
+  20,000 disjuncts, it was a quarter of the time (85 s, 63 s without it).
+  Only the `:requires` attribute of `declare-rule` is left out (77 of
+  CPC's 631 rules have one); an `eo::requires` in a rule's conclusion or
+  in a program stays, so a `trans` step whose premises do not chain is
+  still an error of the front end (its requirement is in `$mk_trans`;
+  [proofs.md](proofs.md), "What Ethos does"). A step whose `:requires`
+  fail is `incorrect`, as in logos, where `pathos` stopped with Ethos's
+  `A step of rule aci_norm failed to check` and no verdict (witnesses
+  `requires-*`); `--explain` names the step. A wrong step that states no
+  conclusion, of a rule whose conclusion a program computes
+  (`instantiate`, `skolemize`, `concat_*`, ...), costs one evaluation of
+  that program before the compiled checker rejects it; should the program
+  get stuck there, the step is an error of the front end, as before. The
+  option changes what the
+  signature loads as, so it is part of the key of the signature image and
+  of snapshots, and the image built into `pathos` is made with it.
 - **Not changed: `declare-fun` is an error in a proof.** `pathos` reads
   proofs with `pathos-eo`'s front end, which follows Ethos, and in Ethos's
   `src/cmd_parser.cpp` (lines 50-63 at `REFERENCE_REV`, and 111 for `get-`) `declare-fun`,

@@ -35,6 +35,13 @@
 //!   program, or a proof rule, which captures as `define` did, is refused
 //!   with Ethos's message since cvc5/ethos#315: `program` and
 //!   `declare-rule` are commands only in signatures.
+//! - `requires-*`: a step whose rule's requirements fail is `incorrect`,
+//!   as in logos: the front end reads the rules without their
+//!   `:requires` (`skip_requires`) and the compiled checker checks them.
+//!   `pathos` stopped at such a step, without a stated conclusion, with
+//!   the interpreter's error (`A step of rule aci_norm failed to check`)
+//!   and no verdict, as Ethos does. `requires-met` is the step with its
+//!   requirements met.
 
 use std::path::Path;
 use std::process::Command;
@@ -66,6 +73,8 @@ const WITNESSES: &[(&str, &str)] = &[
     ("command-program.cpc", SIGNATURE),
     ("command-declare-rule.cpc", SIGNATURE),
     ("command-binder-declared.cpc", COMMAND),
+    ("requires-failed.cpc", "incorrect"),
+    ("requires-met.cpc", "correct"),
 ];
 
 /// No verdict: the front end refuses the proof, since reading it would
@@ -141,4 +150,27 @@ fn every_witness_is_run() {
     let mut listed: Vec<String> = WITNESSES.iter().map(|(f, _)| f.to_string()).collect();
     listed.sort();
     assert_eq!(files, listed);
+}
+
+/// `--explain` names the step whose requirements fail.
+#[test]
+fn explain_names_the_step_whose_requirements_fail() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/witnesses");
+    let out = Command::new(env!("CARGO_BIN_EXE_pathos"))
+        .arg("--explain")
+        .arg(dir.join("requires-failed.cpc"))
+        .output()
+        .unwrap();
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert_eq!(
+        stdout.trim_end_matches(['\n', '\r']),
+        "incorrect",
+        "{stderr}"
+    );
+    assert_eq!(out.status.code(), Some(1));
+    assert!(
+        stderr.contains("the checker does not accept the step @p1 (rule aci_norm)"),
+        "{stderr}"
+    );
 }

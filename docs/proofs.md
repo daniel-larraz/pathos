@@ -613,7 +613,8 @@ the harness's corpus):
 
 Ethos and `pathos-eo`: `Evaluation failed: (eo::requires b c (_ (_ = a)
 d))`. `pathos`: `A step of rule trans failed to check`, with the same
-line. logos: `incorrect`, naming the `trans` step. The same with the last
+line (the requirement is in `trans`'s conclusion, `$mk_trans`, which
+`skip_requires` keeps). logos: `incorrect`, naming the `trans` step. The same with the last
 line left out, and with `(assume-push @p4 e)` before the `trans` step and
 `(step-pop @p5 :rule scope :premises (@p3))` after it.
 

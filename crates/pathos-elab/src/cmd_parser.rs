@@ -725,7 +725,11 @@ impl Parser<'_> {
         for e in premises {
             prog_args.push(self.st.ck.mk_proof(e));
         }
-        // the requirements guard the conclusion
+        // The requirements guard the conclusion. Under `skip_requires`
+        // they are left out: the compiled checker of `pathos` checks them.
+        if self.st.ck.opts.skip_requires {
+            reqs.clear();
+        }
         let ret = self.st.ck.mk_requires_list(&reqs, conc);
         // The rule symbol itself has type Bool, which is not used.
         let mut pt = self.st.ck.mk_bool_type();

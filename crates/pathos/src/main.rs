@@ -314,6 +314,27 @@ mod tests {
         assert_ne!(verdict(&wrong), Ok(Verdict::Correct));
     }
 
+    /// `skip_requires`: the front end computes the conclusion of a step
+    /// without checking the rule's requirements, and the compiled checker
+    /// checks them. aci_norm requires the two sides to be equal up to
+    /// associativity, commutativity and idempotence: `(or a b)` and
+    /// `(or a a)` are not.
+    #[test]
+    fn a_step_that_fails_its_requirements_is_incorrect() {
+        let proof = "(declare-const a Bool)
+(declare-const b Bool)
+(assume @a0 (not (= (or a b) (or b a a))))
+(step @p1 :rule aci_norm :args ((= (or a b) (or b a a))))
+(step @p2 false :rule contra :premises (@p1 @a0))
+";
+        assert_eq!(verdict(proof), Ok(Verdict::Correct));
+        let wrong = proof.replace("(or b a a)", "(or a a)");
+        assert_eq!(verdict(&wrong), Ok(Verdict::Incorrect));
+        // with the requirements, as pathos-eo reads, the front end stops
+        let e = verdict_with(Options::default(), &wrong).unwrap_err();
+        assert!(e.contains("A step of rule aci_norm failed to check"), "{e}");
+    }
+
     #[test]
     fn step_pop_discharges_its_assumption() {
         let proof = "(declare-const p Bool)

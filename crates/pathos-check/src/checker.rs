@@ -52,6 +52,17 @@ pub struct Options {
     /// option of Ethos: `pathos` sets it ([`Options::cpc_checker`]),
     /// `pathos-eo` never does. It does not change how a signature loads.
     pub logos_commands: bool,
+    /// Read each `declare-rule` without its `:requires`, so that a step's
+    /// rule program only computes the step's conclusion. For `pathos`,
+    /// whose compiled checker checks every step again, requirements
+    /// included, and compares what the rule gives with the conclusion the
+    /// front end computed: the front end need not check the requirements
+    /// as well. A step that fails them gets the verdict `incorrect` instead
+    /// of a front-end error. An `eo::requires` written in a rule's
+    /// conclusion, or in a program, stays. Not an option of Ethos: `pathos`
+    /// sets it ([`Options::cpc_checker`]), `pathos-eo` never does. It
+    /// changes what a signature loads as.
+    pub skip_requires: bool,
 }
 
 impl Default for Options {
@@ -71,6 +82,7 @@ impl Default for Options {
             keep_all_chars: false,
             refuse_capture: false,
             logos_commands: false,
+            skip_requires: false,
         }
     }
 }
@@ -78,12 +90,15 @@ impl Default for Options {
 impl Options {
     /// The options `pathos`, the checker of CPC proofs, reads with: Ethos's
     /// defaults, and where Ethos's reading of a term is a bug, logos's
-    /// (`keep_all_chars`, `refuse_capture`, `logos_commands`).
+    /// (`keep_all_chars`, `refuse_capture`, `logos_commands`); and rules
+    /// without their requirements, which the compiled checker checks
+    /// (`skip_requires`).
     pub fn cpc_checker() -> Options {
         Options {
             keep_all_chars: true,
             refuse_capture: true,
             logos_commands: true,
+            skip_requires: true,
             ..Options::default()
         }
     }
