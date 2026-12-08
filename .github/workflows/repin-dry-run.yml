@@ -41,7 +41,9 @@
 #      verdict), writes the report as the run's summary, sets the commit
 #      status, and if green force-pushes the commit to repin/pr and opens
 #      the pull request from it, or updates the open one. Red or green, it
-#      then removes repin/dry-run's cache entries.
+#      then removes repin/dry-run's cache entries. If the Proofs logs
+#      cannot be fetched (each job's, with retries), there is no verdict:
+#      the status stays pending and the next two-hourly run tries again.
 #
 # Superseded (Daniel, 2026-12-08, after daniel-larraz/pathos#3): an attempt
 # whose base has other pins than this commit (main re-pinned by hand since:
@@ -660,7 +662,7 @@ jobs:
           scripts/repin report --before HEAD~1 --json target/repin/report.json \
             --markdown target/repin/report.md || true
 
-      # Each job's log, as GitHub keeps them (a file a job), of the
+      # Each job's log (a file a job), of the
       # attempt's Proofs run and of main's last green one (the trust base
       # the attempt must keep).
       - name: The logs of CI and Proofs
@@ -671,12 +673,34 @@ jobs:
           echo "default_branch=$main" >> "$GITHUB_OUTPUT"
           conclusion() { gh run view "$1" -R "$R" --json conclusion --jq .conclusion; }
           failed() { gh run view "$1" -R "$R" --json jobs --jq '[.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out") | .name] | join(", ")'; }
-          logs() { mkdir -p "$2" && gh api "repos/$R/actions/runs/$1/logs" > "$2.zip" && unzip -q -o "$2.zip" -d "$2"; }
+          # Each job's log, one by one, named as in the zip of the run's
+          # logs (<n>_<job>.txt). Not that zip: GitHub cuts its download
+          # off after about 30 s ("stream error: ... CANCEL"), and that of
+          # a Proofs run, over 100 MB, takes longer.
+          logs() {
+            local jobs n=0 id name
+            rm -rf "$2"; mkdir -p "$2"
+            jobs="$(gh api "repos/$R/actions/runs/$1/jobs?per_page=100" --paginate \
+              --jq '.jobs[] | select(.conclusion != "skipped") | "\(.id)\t\(.name)"')" || { rm -rf "$2"; return 1; }
+            while IFS=$'\t' read -r id name; do
+              [[ -n "$id" ]] || continue
+              n=$((n + 1))
+              curl -sSfL --retry 5 --retry-all-errors --retry-delay 15 -H "Authorization: Bearer $GH_TOKEN" \
+                -o "$2/${n}_${name//\//_}.txt" "$GITHUB_API_URL/repos/$R/actions/jobs/$id/logs" ||
+                { echo "::warning::the log of job $id ($name) of run $1 could not be fetched"; rm -rf "$2"; return 1; }
+            done <<< "$jobs"
+            [[ $n -gt 0 ]] || { rm -rf "$2"; return 1; }
+          }
           echo "ci=$(conclusion "$CI_RUN")" >> "$GITHUB_OUTPUT"
           echo "ci_failed=$(failed "$CI_RUN")" >> "$GITHUB_OUTPUT"
           echo "proofs=$(conclusion "$PROOFS_RUN")" >> "$GITHUB_OUTPUT"
           echo "proofs_failed=$(failed "$PROOFS_RUN")" >> "$GITHUB_OUTPUT"
-          logs "$PROOFS_RUN" target/proofs-logs || echo "::warning::no logs of Proofs run $PROOFS_RUN"
+          if logs "$PROOFS_RUN" target/proofs-logs; then
+            echo "proofs_logs=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "proofs_logs=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::no logs of Proofs run $PROOFS_RUN: the verdict waits for the next run"
+          fi
           id="$(gh run list -R "$R" -w proofs.yml -b "$main" -s success -L 1 --json databaseId --jq '.[0].databaseId // ""')"
           if [[ -n "$id" ]] && logs "$id" target/baseline-logs; then
             echo "baseline=$id" >> "$GITHUB_OUTPUT"
@@ -693,7 +717,26 @@ jobs:
           PROOFS: ${{ steps.runs.outputs.proofs }}
           PROOFS_FAILED: ${{ steps.runs.outputs.proofs_failed }}
           BASELINE: ${{ steps.runs.outputs.baseline }}
+          PROOFS_LOGS: ${{ steps.runs.outputs.proofs_logs }}
         run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # Without the Proofs logs there is no audit to read: no verdict
+          # (not red: nothing failed), the status stays pending, and the
+          # next two-hourly run tries again.
+          if [[ "$PROOFS_LOGS" != true ]]; then
+            echo "deferred=true" >> "$GITHUB_OUTPUT"
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$ATTEMPT" -f state=pending -f context="$STATUS_CONTEXT" \
+              -f description="no verdict yet: the Proofs logs could not be fetched; the next run tries again" \
+              -f target_url="$url" > /dev/null
+            {
+              echo "## Re-pin dry run: no verdict on ${ATTEMPT:0:12} yet"
+              echo
+              echo "The logs of Proofs run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$PROOFS_RUN"
+              echo "could not be fetched, so its axiom audit cannot be read. The status stays pending;"
+              echo "the next two-hourly run of this workflow tries again."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           baseline=(); [[ -d target/baseline-logs ]] && baseline=(--baseline-logs target/baseline-logs)
           rc=0
           scripts/repin verdict --report target/repin/report.json --ci "$CI" --ci-failed "$CI_FAILED" \
@@ -707,7 +750,6 @@ jobs:
           else
             echo "green=$([[ $rc == 0 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           fi
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [[ "$SUPERSEDED" == true ]]; then state=error desc="superseded: main re-pinned"
           elif [[ $rc == 0 ]]; then state=success desc="green: CI, Proofs, trust base, proofs of the programs"
           else state=failure desc="red: see the verdict"; fi
@@ -784,7 +826,7 @@ jobs:
       # proofs.yml's cache-cleanup, for the attempt's ref (after a green
       # Proofs run that job has removed them already).
       - name: Remove the throwaway branch's cache entries
-        if: always() && inputs.keep_caches != true
+        if: always() && inputs.keep_caches != true && steps.verdict.outputs.deferred != 'true'
         run: |
           ref="refs/heads/$ATTEMPT_BRANCH"
           for prefix in logos-proofs- lean-packages- pathos-proofs-; do
@@ -799,6 +841,11 @@ jobs:
         run: |
           echo "::error title=re-pin dry run::the re-pin ${ATTEMPT:0:12} is red; see the summary"
           exit 1
+
+      - name: No verdict yet
+        if: steps.verdict.outputs.deferred == 'true'
+        run: |
+          echo "::warning title=re-pin dry run::no verdict on ${ATTEMPT:0:12} yet: the logs of Proofs run $PROOFS_RUN could not be fetched; the next run tries again"
 
       - name: Superseded
         if: steps.verdict.outputs.superseded == 'true'

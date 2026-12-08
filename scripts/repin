@@ -95,9 +95,10 @@ person's work (the dry run of .github/workflows/repin-dry-run.yml):
     assumptions the same as main's (from --baseline-logs, the logs of main's
     last green Proofs run; else --expect, default CpcMini=31,CPC=33).
 
---proofs-logs and --baseline-logs are the logs of a Proofs run as GitHub
-gives them (`gh api repos/R/actions/runs/ID/logs`, unzipped): one file a
-job, `<n>_<job name>.txt`. CpcMini's audit is in the job "Lean proofs
+--proofs-logs and --baseline-logs are the logs of a Proofs run, one file a
+job, `<n>_<job name>.txt`, as in the zip of `gh api
+repos/R/actions/runs/ID/logs` (the workflow fetches each job's log instead:
+GitHub cuts the zip's download off). CpcMini's audit is in the job "Lean proofs
 (CpcMini)", the full CPC's in "... final" when the run fanned out into
 batches, else in "... base"; the modules that failed are gathered from
 every job (Lake's failures, its "Some required targets logged failures"
@@ -872,7 +873,7 @@ def read_audit(paths):
 
 
 def run_logs(d):
-    """The logs of a Proofs run (a directory, as `gh api .../logs` unzips):
+    """The logs of a Proofs run (a directory, a file a job, as `gh api .../logs` unzips):
     {project: [job log files]} for CpcMini, CPC and logos. CPC's audit is
     in the last of its files (final, else base)."""
     if not d or not Path(d).is_dir():
