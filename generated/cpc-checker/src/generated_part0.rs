@@ -7658,7 +7658,15 @@ impl Store {
             EvalOp::ListSingletonIntro => Ok(a[1]),
             EvalOp::ListErase => self.list_build(f, &without_first(&xs, a[2]), nil),
             EvalOp::ListEraseAll => self.list_build(f, &without(&xs, a[2]), nil),
-            EvalOp::ListSetof => self.list_build(f, &first_occurrences(&xs), nil),
+            EvalOp::ListSetof => {
+                // As Ethos does: the argument itself when nothing repeats.
+                let kept = first_occurrences(&xs);
+                if kept.len() == xs.len() {
+                    Ok(a[1])
+                } else {
+                    self.list_build(f, &kept, nil)
+                }
+            }
             _ => Ok(self.stuck()),
         }
     }
@@ -9988,12 +9996,4 @@ match s.enter() { Ok(v) => v, Err(e) => return Err(e) };
 let result = body_eo__24arith_5freduction_5fpred(s, a0);
 s.leave();
 result
-}
-pub(super) fn case_0_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
-let v0 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-if a0 != v0 { return Ok(None); }
-let v1 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v3))
 }

@@ -2,6 +2,14 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn case_0_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
+let v0 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
+if a0 != v0 { return Ok(None); }
+let v1 = match s.constant(Constructor::eo__3d) { Ok(v) => v, Err(e) => return Err(e) };
+let v2 = match s.apply(v1, a1) { Ok(v) => v, Err(e) => return Err(e) };
+let v3 = match s.apply(v2, a2) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v3))
+}
 pub(super) fn case_1_eo__24arith_5frel_5finv(s: &mut Store, a0: Term, a1: Term, a2: Term) -> CheckResult<Option<Term>> {
 let v0 = match s.constant(Constructor::eo__3c) { Ok(v) => v, Err(e) => return Err(e) };
 if a0 != v0 { return Ok(None); }

@@ -119,12 +119,16 @@ source "$root/difftest.env"
 # same) and #318 (60552d6d): lean-meta's cases of a program over the rules
 # test the rule first, then match the other arguments, so that no case's
 # match takes cases over CRule (CpcCases only: the crate and logos's Lean
-# are the same).
-default_rev=60552d6dec1abf30ae764fd08c25bd6d2e28cefb
+# are the same). Then, not yet on cvc5/ethos's main (branch
+# rust-meta-setof-unchanged of HARNESS_REPO, 63c36fea, on 60552d6d): the
+# runtime's eo::list_setof returns its argument when no element repeats,
+# as Ethos does, instead of building the same list again (the runtime
+# only, so the Lean is still logos's).
+default_rev=63c36fea85a0be7b8475b9c9915f31ff06b2f259
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=60552d6dec1abf30ae764fd08c25bd6d2e28cefb
+mini_default_rev=63c36fea85a0be7b8475b9c9915f31ff06b2f259
 mini_logos_rev=dd15961aa978b4705204fe34777a46b484d4d12f
 
 # The programs whose results the CPC checker does not cache although

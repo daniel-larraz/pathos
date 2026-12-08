@@ -9,7 +9,7 @@ logos's signature. `crates/pathos` builds its input and calls it.
 
 | Generated from | |
 | --- | --- |
-| Ethos (`ethos-eoc`, `tools/eoc/driver.py rust`, the runtime in `plugins/rust_meta/runtime`) | `60552d6dec1abf30ae764fd08c25bd6d2e28cefb` |
+| Ethos (`ethos-eoc`, `tools/eoc/driver.py rust`, the runtime in `plugins/rust_meta/runtime`) | `63c36fea85a0be7b8475b9c9915f31ff06b2f259` |
 | logos (`install/defs/Cpc.cached.eo`, with `Cpc.eos` as `--semantics` and `smt.eos` as `--smt-semantics`) | `dd15961aa978b4705204fe34777a46b484d4d12f` |
 
 `Cpc.cached.eo` is a copy of that signature: `crates/pathos` builds it in
