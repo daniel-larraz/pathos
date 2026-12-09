@@ -430,12 +430,22 @@ def main():
         # step 3
         out.append("### The compiled checker")
         out.append("")
+        # pathos may generate its checker with a newer Ethos than logos pins
+        # (scripts/generate-cpc's own Ethos, e.g. for rust-meta's speed-ups),
+        # so what matters is whether logos moved its own Ethos pin.
         main_ethos = logos_ethos(clone, main_c)
-        if main_ethos and main_ethos != crate_ethos:
-            errors.append("logos pins another Ethos")
+        pin_ethos = logos_ethos(clone, pin_c)
+        if main_ethos and main_ethos != pin_ethos:
+            errors.append("logos moved its Ethos pin")
             out.append(f"**logos `{a.main}` compiles its signature with Ethos `{short(main_ethos)}`**"
-                       f" ({ETHOS_PIN_FILE}), not with the `{short(crate_ethos)}` that generated/cpc-checker"
-                       " is generated with: a re-pin moves scripts/generate-cpc's Ethos too.")
+                       f" ({ETHOS_PIN_FILE}), where the pin uses `{short(pin_ethos or '?')}`:"
+                       " a re-pin has to follow it in scripts/generate-cpc's Ethos too"
+                       f" (generated/cpc-checker is generated with `{short(crate_ethos)}`).")
+            out.append("")
+        elif main_ethos and main_ethos != crate_ethos:
+            out.append(f"logos pins Ethos `{short(main_ethos)}` ({ETHOS_PIN_FILE}) at both revisions;"
+                       f" generated/cpc-checker is generated with `{short(crate_ethos)}`, pathos's own"
+                       " choice (scripts/generate-cpc).")
             out.append("")
         if not any(f.split(" ")[-1] in GENERATOR_INPUTS for f in groups["generator"]):
             out.append("The generator's input is the same at both revisions, so the checker"

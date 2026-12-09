@@ -114,8 +114,9 @@ also runs locally):
    constructors, files), checks that every removed program is gone from
    logos's signature (the count of programs may drop only for programs
    removed upstream), and runs `cargo check` on the crate. It also says
-   whether logos now pins another Ethos than the one the checker is
-   generated with, and whether the Lean that Ethos writes is still logos's.
+   whether logos moved its own Ethos pin (pathos may generate the checker
+   with a newer Ethos than logos pins, which alone needs no re-pin), and
+   whether the Lean that Ethos writes is still logos's.
 4. It compares, between the pin and `main`, the text of the logos
    declarations that `proofs/PathosProofs/Top.lean` and `TopCore.lean`
    name, in `Cpc/` and `CpcMini/`: `correct___eo_is_refutation` (its
