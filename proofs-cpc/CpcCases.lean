@@ -4328,7 +4328,9 @@ def __eo_prog_dt_collapse_selector.case_0 : Term -> Option (Term)
   | _ => none
 
 def __eo_prog_dt_collapse_tester.case_0 : Term -> Option (Term)
-  | (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp1 UserOp1.is c) t)) b) => some ((__eo_requires (__dt_eq_cons c t) b (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp1 UserOp1.is c) t)) b)))
+  | (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp1 UserOp1.is c) t)) b) => some (
+    let _v0 := (__eo_typeof t)
+    (__eo_requires (__dt_eq_cons (__assoc_nil_nth Term.__eo_List_cons (__eo_dt_constructors _v0) (__eo_list_find Term.__eo_List_cons (__dt_get_constructors _v0) c)) t) b (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp1 UserOp1.is c) t)) b)))
   | _ => none
 
 def __eo_prog_dt_collapse_tester_singleton.case_0 : Term -> Option (Term)
@@ -6715,7 +6717,11 @@ def __run_evaluate.case_33 : Term -> Option (Term)
   | _ => none
 
 def __run_evaluate.case_34 : Term -> Option (Term)
-  | (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_all) ssx) ssy) ssz) => some ((__eo_ite (__eo_and (__eo_and (__eo_is_str ssx) (__eo_is_str ssy)) (__eo_is_str ssz)) (__eo_ite (__eo_eq ssy (Term.String [])) ssx (__str_eval_replace_all_rec (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) ssx)) (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) ssy)) ssz (Term.Numeral 0) (__eo_len ssy))) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_all) ssx) ssy) ssz)))
+  | (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_all) ssx) ssy) ssz) => some (
+    let _v0 := (__run_evaluate ssz)
+    let _v1 := (__run_evaluate ssy)
+    let _v2 := (__run_evaluate ssx)
+    (__eo_ite (__eo_and (__eo_and (__eo_is_str _v2) (__eo_is_str _v1)) (__eo_is_str _v0)) (__eo_ite (__eo_eq _v1 (Term.String [])) _v2 (__str_eval_replace_all_rec (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) _v2)) (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) _v1)) _v0 (Term.Numeral 0) (__eo_len _v1))) (__eo_mk_apply (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_replace_all) _v2) _v1) _v0)))
   | _ => none
 
 def __run_evaluate.case_35 : Term -> Option (Term)

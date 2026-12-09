@@ -1533,62 +1533,74 @@ theorem case_34_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   pat_unapply h_v4 as ⟨v7, v8, x_v7, x_v8, h_v7, h_v8, hn_v7, hn_v8⟩ using hinv else hinv hG in EoCases.__run_evaluate.case_34
   store_step with CtorSpec.eo_str_2ereplace_5fall.constant s hinv h64 as ⟨v9, s1, hinv1, h_v9⟩ growing hG carrying h_v2 h_v5 h_v7 h_v8 dropping h_a0 h_v1 h_v4 v1 v4
   pat_same v7 v9 with h_v7 h_v9 using hinv1 else hinv1 hG in EoCases.__run_evaluate.case_34
-  step as ⟨e_v10, he_v10⟩
-  store_step with Store.builtin_spec_is_str s1 e_v10 (by rw [he_v10]; rfl) h_v8 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v7 h_v9 he_v10 hinv1 e_v10 s1 v7 v9
+  store_step with ih.eo__24run_5fevaluate s1 v8 _ hinv1 h64 (hG.rem hrem) h_v8 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v7 h_v9 hinv1 s1 v7 v9
   step as ⟨e_v11, he_v11⟩
-  store_step with Store.builtin_spec_is_str s2 e_v11 (by rw [he_v11]; rfl) h_v5 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_v2 h_v5 h_v8 h_v10 dropping he_v11 hinv2 e_v11 s2
-  step as ⟨e_v12, he_v12⟩
-  store_step with Store.builtin_spec_and s3 e_v12 (by rw [he_v12]; rfl) h_v10 h_v11 hinv3 h64 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v10 h_v11 he_v12 hinv3 e_v12 s3 v10 v11
+  store_step with Store.builtin_spec_is_str s2 e_v11 (by rw [he_v11]; rfl) h_v10 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v10 he_v11 hinv2 e_v11 s2 v10
+  store_step with ih.eo__24run_5fevaluate s3 v5 _ hinv3 h64 (hG.rem hrem) h_v5 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 dropping hinv3 s3
   step as ⟨e_v13, he_v13⟩
-  store_step with Store.builtin_spec_is_str s4 e_v13 (by rw [he_v13]; rfl) h_v2 hinv4 h64 as ⟨v13, s5, hinv5, h_v13⟩ growing hG carrying h_v2 h_v5 h_v8 h_v12 dropping he_v13 hinv4 e_v13 s4
+  store_step with Store.builtin_spec_is_str s4 e_v13 (by rw [he_v13]; rfl) h_v12 hinv4 h64 as ⟨v13, s5, hinv5, h_v13⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 dropping h_v12 he_v13 hinv4 e_v13 s4 v12
   step as ⟨e_v14, he_v14⟩
-  store_step with Store.builtin_spec_and s5 e_v14 (by rw [he_v14]; rfl) h_v12 h_v13 hinv5 h64 as ⟨v14, s6, hinv6, h_v14⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v12 h_v13 he_v14 hinv5 e_v14 s5 v12 v13
-  have h_ite_v31 := (show if_25_eo__24run_5fevaluate s6 v14 v5 v8 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_25_eo__24run_5fevaluate
+  store_step with Store.builtin_spec_and s5 e_v14 (by rw [he_v14]; rfl) h_v11 h_v13 hinv5 h64 as ⟨v14, s6, hinv6, h_v14⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v11 h_v13 he_v14 hinv5 e_v14 s5 v11 v13
+  store_step with ih.eo__24run_5fevaluate s6 v2 _ hinv6 h64 (hG.rem hrem) h_v2 as ⟨v15, s7, hinv7, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 h_v14 dropping hinv6 s6
+  step as ⟨e_v16, he_v16⟩
+  store_step with Store.builtin_spec_is_str s7 e_v16 (by rw [he_v16]; rfl) h_v15 hinv7 h64 as ⟨v16, s8, hinv8, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 h_v14 dropping h_v15 he_v16 hinv7 e_v16 s7 v15
+  step as ⟨e_v17, he_v17⟩
+  store_step with Store.builtin_spec_and s8 e_v17 (by rw [he_v17]; rfl) h_v14 h_v16 hinv8 h64 as ⟨v17, s9, hinv9, h_v17⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v14 h_v16 he_v17 hinv8 e_v17 s8 v14 v16
+  have h_ite_v43 := (show if_26_eo__24run_5fevaluate s9 v17 v5 v8 v2 ⦃ r s' => s'.Inv ∧ s9.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_26_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
-    have hG := Store.Grows.refl s6
-    rcases Store.boolean_value_term h_v14 with ⟨hx_15, hbv_15⟩ | ⟨hx_15, hbv_15⟩ | ⟨hx_15, hbv_15⟩
-    · ite_branch hbv_15
+    have hG := Store.Grows.refl s9
+    rcases Store.boolean_value_term h_v17 with ⟨hx_18, hbv_18⟩ | ⟨hx_18, hbv_18⟩ | ⟨hx_18, hbv_18⟩
+    · ite_branch hbv_18
+      store_step with ih.eo__24run_5fevaluate s9 v5 _ hinv9 h64 (hG.rem hrem) h_v5 as ⟨v18, s10, hinv10, h_v18⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v17 v17
       try simp only [eostring.EoString.from_code_points, Std.bind_ok]
-      store_step with Store.literal_str_vec_spec s6 _ _ rfl hinv6 h64 as ⟨v15, s7, hinv7, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v14 v14
-      step as ⟨e_v16, he_v16⟩
-      store_step with Store.builtin_spec_eq s7 e_v16 (by rw [he_v16]; rfl) h_v5 h_v15 hinv7 h64 as ⟨v16, s8, hinv8, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 e_v16 v15
-      have h_ite_v26 := (show if_24_eo__24run_5fevaluate s8 v16 v8 v5 v2 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_24_eo__24run_5fevaluate
+      store_step with Store.literal_str_vec_spec s10 _ _ rfl hinv10 h64 as ⟨v19, s11, hinv11, h_v19⟩ growing hG carrying h_v2 h_v5 h_v8 h_v18 dropping
+      step as ⟨e_v20, he_v20⟩
+      store_step with Store.builtin_spec_eq s11 e_v20 (by rw [he_v20]; rfl) h_v18 h_v19 hinv11 h64 as ⟨v20, s12, hinv12, h_v20⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v18 h_v19 he_v20 e_v20 v18 v19
+      have h_ite_v35 := (show if_25_eo__24run_5fevaluate s12 v20 v8 v5 v2 ⦃ r s' => s'.Inv ∧ s12.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_25_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
-        have hG := Store.Grows.refl s8
-        rcases Store.boolean_value_term h_v16 with ⟨hx_17, hbv_17⟩ | ⟨hx_17, hbv_17⟩ | ⟨hx_17, hbv_17⟩
-        · ite_branch hbv_17
-          ite_done hinv8 hG with (eo_ite_true_rep _ hx_17 h_v8)
-        · ite_branch hbv_17
-          store_step with CtorSpec.eo_str_2e_2b_2b.constant s8 hinv8 h64 as ⟨v17, s9, hinv9, h_v17⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v16 v16
-          step as ⟨e_v18, he_v18⟩
-          store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s9 e_v18 (by rw [he_v18]; rfl) h_v17 h_v8 hinv9 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v18, s10, hinv10, h_v18⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v17 he_v18 e_v18 v17
-          store_step with ih.eo__24str_5fflatten s10 v18 _ hinv10 h64 (hG.rem hrem) h_v18 as ⟨v19, s11, hinv11, h_v19⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v18 v18
-          store_step with CtorSpec.eo_str_2e_2b_2b.constant s11 hinv11 h64 as ⟨v20, s12, hinv12, h_v20⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping hinv11 s11
-          step as ⟨e_v21, he_v21⟩
-          store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s12 e_v21 (by rw [he_v21]; rfl) h_v20 h_v5 hinv12 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v21, s13, hinv13, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_v20 he_v21 hinv12 e_v21 s12 v20
-          store_step with ih.eo__24str_5fflatten s13 v21 _ hinv13 h64 (hG.rem hrem) h_v21 as ⟨v22, s14, hinv14, h_v22⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_v21 hinv13 s13 v21
-          try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
-          store_step with Store.literal_int_u32_spec s14 0#u32 (0) (by rfl) hinv14 h64 as ⟨v23, s15, hinv15, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 h_v22 dropping hinv14 s14
+        have hG := Store.Grows.refl s12
+        rcases Store.boolean_value_term h_v20 with ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩
+        · ite_branch hbv_21
+          store_step with ih.eo__24run_5fevaluate s12 v8 _ hinv12 h64 (hG.rem hrem) h_v8 as ⟨v21, s13, hinv13, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v20 v20
+          ite_done hinv13 hG with (eo_ite_true_rep _ hx_21 h_v21)
+        · ite_branch hbv_21
+          store_step with CtorSpec.eo_str_2e_2b_2b.constant s12 hinv12 h64 as ⟨v22, s13, hinv13, h_v22⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v20 v20
+          store_step with ih.eo__24run_5fevaluate s13 v8 _ hinv13 h64 (hG.rem hrem) h_v8 as ⟨v23, s14, hinv14, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 h_v22 dropping
           step as ⟨e_v24, he_v24⟩
-          store_step with Store.builtin_spec_len s15 e_v24 (by rw [he_v24]; rfl) h_v5 hinv15 h64 as ⟨v24, s16, hinv16, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 h_v22 h_v23 dropping he_v24 hinv15 e_v24 s15
-          store_step with ih.eo__24str_5feval_5freplace_5fall_5frec s16 v19 v22 v2 v23 v24 _ _ _ _ _ hinv16 h64 (hG.rem hrem) h_v19 h_v22 h_v2 h_v23 h_v24 as ⟨v25, s17, hinv17, h_v25⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v19 h_v22 h_v23 h_v24 hinv16 s16 v19 v22 v23 v24
-          ite_done hinv17 hG with (eo_ite_false_rep _ hx_17 h_v25)
-        · ite_branch hbv_17
-          ite_stuck hinv8 hG with hx_17)
-      store_step with h_ite_v26 as ⟨v26, s9, hinv9, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_ite_v26 h_v16 v16
-      ite_done hinv9 hG with (eo_ite_true_rep _ hx_15 h_v26)
-    · ite_branch hbv_15
-      store_step with CtorSpec.eo_str_2ereplace_5fall.constant s6 hinv6 h64 as ⟨v27, s7, hinv7, h_v27⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v14 v14
-      store_step with Store.apply_rep s7 v27 v8 _ _ hinv7 h64 h_v27 h_v8 (by ns_tac) (by ns_tac) as ⟨v28, s8, hinv8, h_v28⟩ growing hG carrying h_v2 h_v5 dropping h_v27 h_v8 v27 v8
-      store_step with Store.apply_rep s8 v28 v5 _ _ hinv8 h64 h_v28 h_v5 (by ns_tac) (by ns_tac) as ⟨v29, s9, hinv9, h_v29⟩ growing hG carrying h_v2 dropping h_v28 h_v5 hinv8 s8 v28 v5
-      store_step with Store.apply_rep s9 v29 v2 _ _ hinv9 h64 h_v29 h_v2 (by ns_tac) (by ns_tac) as ⟨v30, s10, hinv10, h_v30⟩ growing hG carrying dropping h_v2 h_v29 hinv9 s9 v2 v29
-      ite_done hinv10 hG with (eo_ite_false_rep _ hx_15 h_v30)
-    · ite_branch hbv_15
-      ite_stuck hinv6 hG with hx_15)
-  store_step with h_ite_v31 as ⟨v31, s7, hinv7, h_v31⟩ growing hG carrying dropping h_ite_v31 h_v14 h_v2 h_v5 h_v8 hinv6 s6 v14 v2 v5 v8
-  case_done hinv7 hG with h_v31 in EoCases.__run_evaluate.case_34 using hn_a0 hn_v1 hn_v2 hn_v4 hn_v5 hn_v7 hn_v8
+          store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s14 e_v24 (by rw [he_v24]; rfl) h_v22 h_v23 hinv14 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v24, s15, hinv15, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v22 h_v23 he_v24 e_v24 v22 v23
+          store_step with ih.eo__24str_5fflatten s15 v24 _ hinv15 h64 (hG.rem hrem) h_v24 as ⟨v25, s16, hinv16, h_v25⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v24 v24
+          store_step with CtorSpec.eo_str_2e_2b_2b.constant s16 hinv16 h64 as ⟨v26, s17, hinv17, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 dropping
+          store_step with ih.eo__24run_5fevaluate s17 v5 _ hinv17 h64 (hG.rem hrem) h_v5 as ⟨v27, s18, hinv18, h_v27⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 h_v26 dropping hinv17 s17
+          step as ⟨e_v28, he_v28⟩
+          store_step with Store.builtin_spec_list_singleton_intro n ih.eo__24eo_5fis_5flist_5fnil ih.eo__24eo_5ftypeof ih.eo__24eo_5fnil s18 e_v28 (by rw [he_v28]; rfl) h_v26 h_v27 hinv18 h64 (hG.rem hrem) op_not_left_eo_str_2e_2b_2b op_nil_self_eo_str_2e_2b_2b as ⟨v28, s19, hinv19, h_v28⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 dropping h_v26 h_v27 he_v28 hinv18 e_v28 s18 v26 v27
+          store_step with ih.eo__24str_5fflatten s19 v28 _ hinv19 h64 (hG.rem hrem) h_v28 as ⟨v29, s20, hinv20, h_v29⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 dropping h_v28 hinv19 s19 v28
+          store_step with ih.eo__24run_5fevaluate s20 v2 _ hinv20 h64 (hG.rem hrem) h_v2 as ⟨v30, s21, hinv21, h_v30⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 h_v29 dropping hinv20 s20
+          try simp only [num.Integer.from_u32_spec, num.Integer.neg_spec, num.Integer.toInt_ofInt, Std.bind_ok]
+          store_step with Store.literal_int_u32_spec s21 0#u32 (0) (by rfl) hinv21 h64 as ⟨v31, s22, hinv22, h_v31⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 h_v29 h_v30 dropping hinv21 s21
+          store_step with ih.eo__24run_5fevaluate s22 v5 _ hinv22 h64 (hG.rem hrem) h_v5 as ⟨v32, s23, hinv23, h_v32⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 h_v29 h_v30 h_v31 dropping hinv22 s22
+          step as ⟨e_v33, he_v33⟩
+          store_step with Store.builtin_spec_len s23 e_v33 (by rw [he_v33]; rfl) h_v32 hinv23 h64 as ⟨v33, s24, hinv24, h_v33⟩ growing hG carrying h_v2 h_v5 h_v8 h_v25 h_v29 h_v30 h_v31 dropping h_v32 he_v33 hinv23 e_v33 s23 v32
+          store_step with ih.eo__24str_5feval_5freplace_5fall_5frec s24 v25 v29 v30 v31 v33 _ _ _ _ _ hinv24 h64 (hG.rem hrem) h_v25 h_v29 h_v30 h_v31 h_v33 as ⟨v34, s25, hinv25, h_v34⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v25 h_v29 h_v30 h_v31 h_v33 hinv24 s24 v25 v29 v30 v31 v33
+          ite_done hinv25 hG with (eo_ite_false_rep _ hx_21 h_v34)
+        · ite_branch hbv_21
+          ite_stuck hinv12 hG with hx_21)
+      store_step with h_ite_v35 as ⟨v35, s13, hinv13, h_v35⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_ite_v35 h_v20 v20
+      ite_done hinv13 hG with (eo_ite_true_rep _ hx_18 h_v35)
+    · ite_branch hbv_18
+      store_step with CtorSpec.eo_str_2ereplace_5fall.constant s9 hinv9 h64 as ⟨v36, s10, hinv10, h_v36⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v17 v17
+      store_step with ih.eo__24run_5fevaluate s10 v8 _ hinv10 h64 (hG.rem hrem) h_v8 as ⟨v37, s11, hinv11, h_v37⟩ growing hG carrying h_v2 h_v5 h_v36 dropping h_v8 v8
+      store_step with Store.apply_mk_rep s11 v36 v37 _ _ hinv11 h64 h_v36 h_v37 as ⟨v38, s12, hinv12, h_v38⟩ growing hG carrying h_v2 h_v5 dropping h_v36 h_v37 hinv11 s11 v36 v37
+      store_step with ih.eo__24run_5fevaluate s12 v5 _ hinv12 h64 (hG.rem hrem) h_v5 as ⟨v39, s13, hinv13, h_v39⟩ growing hG carrying h_v2 h_v38 dropping h_v5 hinv12 s12 v5
+      store_step with Store.apply_mk_rep s13 v38 v39 _ _ hinv13 h64 h_v38 h_v39 as ⟨v40, s14, hinv14, h_v40⟩ growing hG carrying h_v2 dropping h_v38 h_v39 hinv13 s13 v38 v39
+      store_step with ih.eo__24run_5fevaluate s14 v2 _ hinv14 h64 (hG.rem hrem) h_v2 as ⟨v41, s15, hinv15, h_v41⟩ growing hG carrying h_v40 dropping h_v2 hinv14 s14 v2
+      store_step with Store.apply_mk_rep s15 v40 v41 _ _ hinv15 h64 h_v40 h_v41 as ⟨v42, s16, hinv16, h_v42⟩ growing hG carrying dropping h_v40 h_v41 hinv15 s15 v40 v41
+      ite_done hinv16 hG with (eo_ite_false_rep _ hx_18 h_v42)
+    · ite_branch hbv_18
+      ite_stuck hinv9 hG with hx_18)
+  store_step with h_ite_v43 as ⟨v43, s10, hinv10, h_v43⟩ growing hG carrying dropping h_ite_v43 h_v17 h_v2 h_v5 h_v8 hinv9 s9 v17 v2 v5 v8
+  case_done hinv10 hG with h_v43 in EoCases.__run_evaluate.case_34 using hn_a0 hn_v1 hn_v2 hn_v4 hn_v5 hn_v7 hn_v8
 
 set_option maxHeartbeats 18000000 in
 theorem case_35_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (a0 : Term) (x_a0 : _)
@@ -1705,8 +1717,8 @@ theorem case_37_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24run_5fevaluate s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v7 h_v9 hinv1 s1 v7 v9
   step as ⟨e_v11, he_v11⟩
   store_step with Store.builtin_spec_is_neg s2 e_v11 (by rw [he_v11]; rfl) h_v10 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v10 he_v11 hinv2 e_v11 s2 v10
-  have h_ite_v46 := (show if_30_eo__24run_5fevaluate s3 v11 v2 v8 v5 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_30_eo__24run_5fevaluate
+  have h_ite_v46 := (show if_32_eo__24run_5fevaluate s3 v11 v2 v8 v5 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_32_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     rcases Store.boolean_value_term h_v11 with ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩
@@ -1721,8 +1733,8 @@ theorem case_37_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_len s5 e_v15 (by rw [he_v15]; rfl) h_v14 hinv5 h64 as ⟨v15, s6, hinv6, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 h_v13 dropping h_v14 he_v15 hinv5 e_v15 s5 v14
       step as ⟨e_v16, he_v16⟩
       store_step with Store.builtin_spec_gt s6 e_v16 (by rw [he_v16]; rfl) h_v13 h_v15 hinv6 h64 as ⟨v16, s7, hinv7, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v13 h_v15 he_v16 hinv6 e_v16 s6 v13 v15
-      have h_ite_v45 := (show if_29_eo__24run_5fevaluate s7 v16 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s7.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_29_eo__24run_5fevaluate
+      have h_ite_v45 := (show if_31_eo__24run_5fevaluate s7 v16 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s7.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_31_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s7
         rcases Store.boolean_value_term h_v16 with ⟨hx_17, hbv_17⟩ | ⟨hx_17, hbv_17⟩ | ⟨hx_17, hbv_17⟩
@@ -1746,8 +1758,8 @@ theorem case_37_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_find s14 e_v25 (by rw [he_v25]; rfl) h_v22 h_v24 hinv14 h64 as ⟨v25, s15, hinv15, h_v25⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v22 h_v24 he_v25 hinv14 e_v25 s14 v22 v24
           step as ⟨e_v26, he_v26⟩
           store_step with Store.builtin_spec_is_neg s15 e_v26 (by rw [he_v26]; rfl) h_v25 hinv15 h64 as ⟨v26, s16, hinv16, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v25 he_v26 hinv15 e_v26 s15 v25
-          have h_ite_v44 := (show if_28_eo__24run_5fevaluate s16 v26 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s16.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_28_eo__24run_5fevaluate
+          have h_ite_v44 := (show if_30_eo__24run_5fevaluate s16 v26 v8 v2 v5 ⦃ r s' => s'.Inv ∧ s16.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_30_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s16
             rcases Store.boolean_value_term h_v26 with ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩
@@ -1825,8 +1837,8 @@ theorem case_38_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_int_u32_spec s3 1#u32 (1) (by rfl) hinv3 h64 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying h_v2 h_v5 dropping hinv3 s3
   step as ⟨e_v7, he_v7⟩
   store_step with Store.builtin_spec_eq s4 e_v7 (by rw [he_v7]; rfl) h_v5 h_v6 hinv4 h64 as ⟨v7, s5, hinv5, h_v7⟩ growing hG carrying h_v2 dropping h_v5 h_v6 he_v7 hinv4 e_v7 s4 v5 v6
-  have h_ite_v18 := (show if_32_eo__24run_5fevaluate s5 v7 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_32_eo__24run_5fevaluate
+  have h_ite_v18 := (show if_34_eo__24run_5fevaluate s5 v7 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_34_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s5
     rcases Store.boolean_value_term h_v7 with ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩
@@ -1841,8 +1853,8 @@ theorem case_38_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_len s6 e_v11 (by rw [he_v11]; rfl) h_v10 hinv6 h64 as ⟨v11, s7, hinv7, h_v11⟩ growing hG carrying h_v2 dropping h_v10 he_v11 e_v11 v10
       step as ⟨e_v12, he_v12⟩
       store_step with Store.builtin_spec_is_z s7 e_v12 (by rw [he_v12]; rfl) h_v11 hinv7 h64 as ⟨v12, s8, hinv8, h_v12⟩ growing hG carrying h_v2 dropping h_v11 he_v12 hinv7 e_v12 s7 v11
-      have h_ite_v17 := (show if_31_eo__24run_5fevaluate s8 v12 v2 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_31_eo__24run_5fevaluate
+      have h_ite_v17 := (show if_33_eo__24run_5fevaluate s8 v12 v2 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_33_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s8
         rcases Store.boolean_value_term h_v12 with ⟨hx_13, hbv_13⟩ | ⟨hx_13, hbv_13⟩ | ⟨hx_13, hbv_13⟩
@@ -1889,8 +1901,8 @@ theorem case_39_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24run_5fevaluate s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   step as ⟨e_v5, he_v5⟩
   store_step with Store.builtin_spec_is_z s2 e_v5 (by rw [he_v5]; rfl) h_v4 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v2 dropping h_v4 he_v5 hinv2 e_v5 s2 v4
-  have h_ite_v28 := (show if_37_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_37_eo__24run_5fevaluate
+  have h_ite_v28 := (show if_39_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_39_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     rcases Store.boolean_value_term h_v5 with ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩
@@ -1898,8 +1910,8 @@ theorem case_39_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with ih.eo__24run_5fevaluate s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying h_v2 dropping h_v5 v5
       step as ⟨e_v7, he_v7⟩
       store_step with Store.builtin_spec_is_z s4 e_v7 (by rw [he_v7]; rfl) h_v6 hinv4 h64 as ⟨v7, s5, hinv5, h_v7⟩ growing hG carrying h_v2 dropping h_v6 he_v7 e_v7 v6
-      have h_ite_v22 := (show if_35_eo__24run_5fevaluate s5 v7 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_35_eo__24run_5fevaluate
+      have h_ite_v22 := (show if_37_eo__24run_5fevaluate s5 v7 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_37_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s5
         rcases Store.boolean_value_term h_v7 with ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩
@@ -1911,8 +1923,8 @@ theorem case_39_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with ih.eo__24run_5fevaluate s6 v2 _ hinv6 h64 (hG.rem hrem) h_v2 as ⟨v9, s7, hinv7, h_v9⟩ growing hG carrying h_v2 h_v8 dropping
           step as ⟨e_v10, he_v10⟩
           store_step with Store.builtin_spec_eq s7 e_v10 (by rw [he_v10]; rfl) h_v8 h_v9 hinv7 h64 as ⟨v10, s8, hinv8, h_v10⟩ growing hG carrying h_v2 dropping h_v8 h_v9 he_v10 e_v10 v8 v9
-          have h_ite_v15 := (show if_33_eo__24run_5fevaluate s8 v10 v2 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_33_eo__24run_5fevaluate
+          have h_ite_v15 := (show if_35_eo__24run_5fevaluate s8 v10 v2 ⦃ r s' => s'.Inv ∧ s8.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_35_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s8
             rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
@@ -1931,8 +1943,8 @@ theorem case_39_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
             · ite_branch hbv_11
               ite_stuck hinv8 hG with hx_11)
           store_step with h_ite_v15 as ⟨v15, s9, hinv9, h_v15⟩ growing hG carrying h_v2 dropping h_ite_v15 h_v10 hinv8 s8 v10
-          have h_ite_v20 := (show if_34_eo__24run_5fevaluate s9 v15 v2 ⦃ r s' => s'.Inv ∧ s9.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_34_eo__24run_5fevaluate
+          have h_ite_v20 := (show if_36_eo__24run_5fevaluate s9 v15 v2 ⦃ r s' => s'.Inv ∧ s9.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_36_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s9
             rcases Store.boolean_value_term h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
@@ -1956,8 +1968,8 @@ theorem case_39_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
         · ite_branch hbv_8
           ite_stuck hinv5 hG with hx_8)
       store_step with h_ite_v22 as ⟨v22, s6, hinv6, h_v22⟩ growing hG carrying h_v2 dropping h_ite_v22 h_v7 v7
-      have h_ite_v25 := (show if_36_eo__24run_5fevaluate s6 v22 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_36_eo__24run_5fevaluate
+      have h_ite_v25 := (show if_38_eo__24run_5fevaluate s6 v22 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_38_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s6
         rcases Store.boolean_value_term h_v22 with ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩
@@ -2007,8 +2019,8 @@ theorem case_40_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24run_5fevaluate s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   step as ⟨e_v5, he_v5⟩
   store_step with Store.builtin_spec_is_str s2 e_v5 (by rw [he_v5]; rfl) h_v4 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v2 dropping h_v4 he_v5 hinv2 e_v5 s2 v4
-  have h_ite_v23 := (show if_39_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_39_eo__24run_5fevaluate
+  have h_ite_v23 := (show if_41_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_41_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     rcases Store.boolean_value_term h_v5 with ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩
@@ -2018,8 +2030,8 @@ theorem case_40_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.literal_str_vec_spec s4 _ _ rfl hinv4 h64 as ⟨v7, s5, hinv5, h_v7⟩ growing hG carrying h_v2 h_v6 dropping
       step as ⟨e_v8, he_v8⟩
       store_step with Store.builtin_spec_eq s5 e_v8 (by rw [he_v8]; rfl) h_v6 h_v7 hinv5 h64 as ⟨v8, s6, hinv6, h_v8⟩ growing hG carrying h_v2 dropping h_v6 h_v7 he_v8 e_v8 v6 v7
-      have h_ite_v19 := (show if_38_eo__24run_5fevaluate s6 v8 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_38_eo__24run_5fevaluate
+      have h_ite_v19 := (show if_40_eo__24run_5fevaluate s6 v8 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_40_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s6
         rcases Store.boolean_value_term h_v8 with ⟨hx_9, hbv_9⟩ | ⟨hx_9, hbv_9⟩ | ⟨hx_9, hbv_9⟩
@@ -2081,8 +2093,8 @@ theorem case_41_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24run_5fevaluate s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   step as ⟨e_v5, he_v5⟩
   store_step with Store.builtin_spec_is_z s2 e_v5 (by rw [he_v5]; rfl) h_v4 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v2 dropping h_v4 he_v5 hinv2 e_v5 s2 v4
-  have h_ite_v34 := (show if_42_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_42_eo__24run_5fevaluate
+  have h_ite_v34 := (show if_44_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_44_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     rcases Store.boolean_value_term h_v5 with ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩
@@ -2090,8 +2102,8 @@ theorem case_41_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with ih.eo__24run_5fevaluate s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying h_v2 dropping h_v5 v5
       step as ⟨e_v7, he_v7⟩
       store_step with Store.builtin_spec_is_neg s4 e_v7 (by rw [he_v7]; rfl) h_v6 hinv4 h64 as ⟨v7, s5, hinv5, h_v7⟩ growing hG carrying h_v2 dropping h_v6 he_v7 e_v7 v6
-      have h_ite_v30 := (show if_41_eo__24run_5fevaluate s5 v7 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_41_eo__24run_5fevaluate
+      have h_ite_v30 := (show if_43_eo__24run_5fevaluate s5 v7 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_43_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s5
         rcases Store.boolean_value_term h_v7 with ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩ | ⟨hx_8, hbv_8⟩
@@ -2112,8 +2124,8 @@ theorem case_41_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           step as ⟨e_v14, he_v14⟩
           store_step with Store.builtin_spec_is_neg s10 e_v14 (by rw [he_v14]; rfl) h_v13 hinv10 h64 as ⟨v14, s11, hinv11, h_v14⟩ growing hG carrying h_v2 dropping h_v13 he_v14 hinv10 e_v14 s10 v13
           store_step with Store.literal_boolean_spec s11 false hinv11 h64 as ⟨v15, s12, hinv12, h_v15⟩ growing hG carrying h_v2 h_v14 dropping hinv11 s11
-          have h_req_v26 := (show requires_40_eo__24run_5fevaluate s12 v14 v15 v2 ⦃ r s' => s'.Inv ∧ s12.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold requires_40_eo__24run_5fevaluate
+          have h_req_v26 := (show requires_42_eo__24run_5fevaluate s12 v14 v15 v2 ⦃ r s' => s'.Inv ∧ s12.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_requires _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold requires_42_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s12
             req_same v14 v15 with h_v14 h_v15 using hinv12 hG
@@ -2187,8 +2199,8 @@ theorem case_42_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.builtin_spec_is_str s4 e_v10 (by rw [he_v10]; rfl) h_v9 hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v9 he_v10 hinv4 e_v10 s4 v9
   step as ⟨e_v11, he_v11⟩
   store_step with Store.builtin_spec_and s5 e_v11 (by rw [he_v11]; rfl) h_v8 h_v10 hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_v2 h_v5 dropping h_v10 h_v8 he_v11 hinv5 e_v11 s5 v10 v8
-  have h_ite_v26 := (show if_43_eo__24run_5fevaluate s6 v11 v5 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_43_eo__24run_5fevaluate
+  have h_ite_v26 := (show if_45_eo__24run_5fevaluate s6 v11 v5 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_45_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s6
     rcases Store.boolean_value_term h_v11 with ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩
@@ -2242,8 +2254,8 @@ theorem case_43_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24run_5fevaluate s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   step as ⟨e_v5, he_v5⟩
   store_step with Store.builtin_spec_is_str s2 e_v5 (by rw [he_v5]; rfl) h_v4 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v2 dropping h_v4 he_v5 hinv2 e_v5 s2 v4
-  have h_ite_v15 := (show if_44_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_44_eo__24run_5fevaluate
+  have h_ite_v15 := (show if_46_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_46_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     rcases Store.boolean_value_term h_v5 with ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩
@@ -2291,8 +2303,8 @@ theorem case_44_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24run_5fevaluate s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   step as ⟨e_v5, he_v5⟩
   store_step with Store.builtin_spec_is_str s2 e_v5 (by rw [he_v5]; rfl) h_v4 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v2 dropping h_v4 he_v5 hinv2 e_v5 s2 v4
-  have h_ite_v15 := (show if_45_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_45_eo__24run_5fevaluate
+  have h_ite_v15 := (show if_47_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_47_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     rcases Store.boolean_value_term h_v5 with ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩
@@ -2340,8 +2352,8 @@ theorem case_45_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24run_5fevaluate s1 v2 _ hinv1 h64 (hG.rem hrem) h_v2 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_v2 dropping h_v1 h_v3 hinv1 s1 v1 v3
   step as ⟨e_v5, he_v5⟩
   store_step with Store.builtin_spec_is_str s2 e_v5 (by rw [he_v5]; rfl) h_v4 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_v2 dropping h_v4 he_v5 hinv2 e_v5 s2 v4
-  have h_ite_v18 := (show if_46_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_46_eo__24run_5fevaluate
+  have h_ite_v18 := (show if_48_eo__24run_5fevaluate s3 v5 v2 ⦃ r s' => s'.Inv ∧ s3.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_48_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s3
     rcases Store.boolean_value_term h_v5 with ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩ | ⟨hx_6, hbv_6⟩
@@ -2406,8 +2418,8 @@ theorem case_46_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.builtin_spec_gt s7 e_v16 (by rw [he_v16]; rfl) h_v13 h_v15 hinv7 h64 as ⟨v16, s8, hinv8, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 h_v12 dropping h_v13 h_v15 he_v16 hinv7 e_v16 s7 v13 v15
   step as ⟨e_v17, he_v17⟩
   store_step with Store.builtin_spec_or s8 e_v17 (by rw [he_v17]; rfl) h_v12 h_v16 hinv8 h64 as ⟨v17, s9, hinv9, h_v17⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v12 h_v16 he_v17 hinv8 e_v17 s8 v12 v16
-  have h_ite_v45 := (show if_49_eo__24run_5fevaluate s9 v17 v8 v5 v2 ⦃ r s' => s'.Inv ∧ s9.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_49_eo__24run_5fevaluate
+  have h_ite_v45 := (show if_51_eo__24run_5fevaluate s9 v17 v8 v5 v2 ⦃ r s' => s'.Inv ∧ s9.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_51_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s9
     rcases Store.boolean_value_term h_v17 with ⟨hx_18, hbv_18⟩ | ⟨hx_18, hbv_18⟩ | ⟨hx_18, hbv_18⟩
@@ -2606,8 +2618,8 @@ theorem case_51_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_int_u32_spec s3 0#u32 (0) (by rfl) hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v2 h_v5 h_v8 dropping hinv3 s3
   step as ⟨e_v10, he_v10⟩
   store_step with Store.builtin_spec_eq s4 e_v10 (by rw [he_v10]; rfl) h_v8 h_v9 hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v2 h_v5 dropping h_v8 h_v9 he_v10 hinv4 e_v10 s4 v8 v9
-  have h_ite_v36 := (show if_53_eo__24run_5fevaluate s5 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_53_eo__24run_5fevaluate
+  have h_ite_v36 := (show if_55_eo__24run_5fevaluate s5 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_55_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s5
     rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
@@ -2618,8 +2630,8 @@ theorem case_51_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with ih.eo__24bv_5fbitwidth s8 v13 _ hinv8 h64 (hG.rem hrem) h_v13 as ⟨v14, s9, hinv9, h_v14⟩ growing hG carrying h_v2 h_v5 h_v12 dropping h_v13 v13
       step as ⟨e_v15, he_v15⟩
       store_step with Store.builtin_spec_is_z s9 e_v15 (by rw [he_v15]; rfl) h_v14 hinv9 h64 as ⟨v15, s10, hinv10, h_v15⟩ growing hG carrying h_v2 h_v5 h_v12 dropping h_v14 he_v15 hinv9 e_v15 s9 v14
-      have h_ite_v29 := (show if_52_eo__24run_5fevaluate s10 v15 v5 ⦃ r s' => s'.Inv ∧ s10.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_52_eo__24run_5fevaluate
+      have h_ite_v29 := (show if_54_eo__24run_5fevaluate s10 v15 v5 ⦃ r s' => s'.Inv ∧ s10.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_54_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s10
         rcases Store.boolean_value_term h_v15 with ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩ | ⟨hx_16, hbv_16⟩
@@ -2628,8 +2640,8 @@ theorem case_51_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with ih.eo__24bv_5fbitwidth s11 v16 _ hinv11 h64 (hG.rem hrem) h_v16 as ⟨v17, s12, hinv12, h_v17⟩ growing hG carrying h_v2 h_v5 h_v12 dropping h_v16 v16
           step as ⟨e_v18, he_v18⟩
           store_step with Store.builtin_spec_is_neg s12 e_v18 (by rw [he_v18]; rfl) h_v17 hinv12 h64 as ⟨v18, s13, hinv13, h_v18⟩ growing hG carrying h_v2 h_v5 h_v12 dropping h_v17 he_v18 e_v18 v17
-          have h_ite_v24 := (show if_51_eo__24run_5fevaluate s13 v18 v5 ⦃ r s' => s'.Inv ∧ s13.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_51_eo__24run_5fevaluate
+          have h_ite_v24 := (show if_53_eo__24run_5fevaluate s13 v18 v5 ⦃ r s' => s'.Inv ∧ s13.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_53_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s13
             rcases Store.boolean_value_term h_v18 with ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩ | ⟨hx_19, hbv_19⟩
@@ -2706,8 +2718,8 @@ theorem case_52_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_int_u32_spec s3 0#u32 (0) (by rfl) hinv3 h64 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying h_v2 h_v5 h_v8 dropping hinv3 s3
   step as ⟨e_v10, he_v10⟩
   store_step with Store.builtin_spec_eq s4 e_v10 (by rw [he_v10]; rfl) h_v8 h_v9 hinv4 h64 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v2 h_v5 dropping h_v8 h_v9 he_v10 hinv4 e_v10 s4 v8 v9
-  have h_ite_v15 := (show if_54_eo__24run_5fevaluate s5 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_54_eo__24run_5fevaluate
+  have h_ite_v15 := (show if_56_eo__24run_5fevaluate s5 v10 v5 v2 ⦃ r s' => s'.Inv ∧ s5.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_56_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s5
     rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
@@ -3071,8 +3083,8 @@ theorem case_63_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s13 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv13 h64 as ⟨v19, s14, hinv14, h_v19⟩ growing hG carrying h_v2 h_v5 h_v18 dropping hinv13 s13
   step as ⟨e_v20, he_v20⟩
   store_step with Store.builtin_spec_eq s14 e_v20 (by rw [he_v20]; rfl) h_v18 h_v19 hinv14 h64 as ⟨v20, s15, hinv15, h_v20⟩ growing hG carrying h_v2 h_v5 dropping h_v18 h_v19 he_v20 hinv14 e_v20 s14 v18 v19
-  have h_ite_v70 := (show if_58_eo__24run_5fevaluate s15 v20 v2 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_58_eo__24run_5fevaluate
+  have h_ite_v70 := (show if_60_eo__24run_5fevaluate s15 v20 v2 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_60_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s15
     rcases Store.boolean_value_term h_v20 with ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩
@@ -3086,8 +3098,8 @@ theorem case_63_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s19 e_v25 (by rw [he_v25]; rfl) h_v23 h_v24 hinv19 h64 as ⟨v25, s20, hinv20, h_v25⟩ growing hG carrying h_v2 h_v5 dropping h_v23 h_v24 he_v25 e_v25 v23 v24
       step as ⟨e_v26, he_v26⟩
       store_step with Store.builtin_spec_is_z s20 e_v26 (by rw [he_v26]; rfl) h_v25 hinv20 h64 as ⟨v26, s21, hinv21, h_v26⟩ growing hG carrying h_v2 h_v5 dropping h_v25 he_v26 e_v26 v25
-      have h_ite_v49 := (show if_56_eo__24run_5fevaluate s21 v26 v2 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_56_eo__24run_5fevaluate
+      have h_ite_v49 := (show if_58_eo__24run_5fevaluate s21 v26 v2 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_58_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s21
         rcases Store.boolean_value_term h_v26 with ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩
@@ -3101,8 +3113,8 @@ theorem case_63_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s25 e_v31 (by rw [he_v31]; rfl) h_v29 h_v30 hinv25 h64 as ⟨v31, s26, hinv26, h_v31⟩ growing hG carrying h_v2 h_v5 dropping h_v29 h_v30 he_v31 e_v31 v29 v30
           step as ⟨e_v32, he_v32⟩
           store_step with Store.builtin_spec_is_neg s26 e_v32 (by rw [he_v32]; rfl) h_v31 hinv26 h64 as ⟨v32, s27, hinv27, h_v32⟩ growing hG carrying h_v2 h_v5 dropping h_v31 he_v32 e_v32 v31
-          have h_ite_v41 := (show if_55_eo__24run_5fevaluate s27 v32 v2 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_55_eo__24run_5fevaluate
+          have h_ite_v41 := (show if_57_eo__24run_5fevaluate s27 v32 v2 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_57_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s27
             rcases Store.boolean_value_term h_v32 with ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩
@@ -3200,8 +3212,8 @@ theorem case_63_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s28 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv28 h64 as ⟨v83, s29, hinv29, h_v83⟩ growing hG carrying h_v5 h_v70 h_v82 dropping hinv28 s28
   step as ⟨e_v84, he_v84⟩
   store_step with Store.builtin_spec_eq s29 e_v84 (by rw [he_v84]; rfl) h_v82 h_v83 hinv29 h64 as ⟨v84, s30, hinv30, h_v84⟩ growing hG carrying h_v5 h_v70 dropping h_v82 h_v83 he_v84 hinv29 e_v84 s29 v82 v83
-  have h_ite_v134 := (show if_62_eo__24run_5fevaluate s30 v84 v5 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_62_eo__24run_5fevaluate
+  have h_ite_v134 := (show if_64_eo__24run_5fevaluate s30 v84 v5 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_64_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s30
     rcases Store.boolean_value_term h_v84 with ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩
@@ -3215,8 +3227,8 @@ theorem case_63_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s34 e_v89 (by rw [he_v89]; rfl) h_v87 h_v88 hinv34 h64 as ⟨v89, s35, hinv35, h_v89⟩ growing hG carrying h_v5 h_v70 dropping h_v87 h_v88 he_v89 e_v89 v87 v88
       step as ⟨e_v90, he_v90⟩
       store_step with Store.builtin_spec_is_z s35 e_v90 (by rw [he_v90]; rfl) h_v89 hinv35 h64 as ⟨v90, s36, hinv36, h_v90⟩ growing hG carrying h_v5 h_v70 dropping h_v89 he_v90 e_v90 v89
-      have h_ite_v113 := (show if_60_eo__24run_5fevaluate s36 v90 v5 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_60_eo__24run_5fevaluate
+      have h_ite_v113 := (show if_62_eo__24run_5fevaluate s36 v90 v5 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_62_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s36
         rcases Store.boolean_value_term h_v90 with ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩
@@ -3230,8 +3242,8 @@ theorem case_63_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s40 e_v95 (by rw [he_v95]; rfl) h_v93 h_v94 hinv40 h64 as ⟨v95, s41, hinv41, h_v95⟩ growing hG carrying h_v5 h_v70 dropping h_v93 h_v94 he_v95 e_v95 v93 v94
           step as ⟨e_v96, he_v96⟩
           store_step with Store.builtin_spec_is_neg s41 e_v96 (by rw [he_v96]; rfl) h_v95 hinv41 h64 as ⟨v96, s42, hinv42, h_v96⟩ growing hG carrying h_v5 h_v70 dropping h_v95 he_v96 e_v96 v95
-          have h_ite_v105 := (show if_59_eo__24run_5fevaluate s42 v96 v5 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_59_eo__24run_5fevaluate
+          have h_ite_v105 := (show if_61_eo__24run_5fevaluate s42 v96 v5 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_61_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s42
             rcases Store.boolean_value_term h_v96 with ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩
@@ -3314,14 +3326,14 @@ theorem case_63_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
 
 set_option maxHeartbeats 18000000 in
 /-- A statement of case 64 of `$run_evaluate`, proved on its own (`lift_pass`). -/
-theorem case_64_eo__24run_5fevaluate_more_83 (n : Nat) (ih : Specs n) (s33 : Store) (v5 v136 v2 v135 : Term) {x_v5 x_v136 x_v2 x_v135 : Eo.Term}
+theorem case_64_eo__24run_5fevaluate_more_85 (n : Nat) (ih : Specs n) (s33 : Store) (v5 v136 v2 v135 : Term) {x_v5 x_v136 x_v2 x_v135 : Eo.Term}
     (hinv33 : s33.Inv) (h64 : Platform64) (hrem : s33.remaining ≤ n) (h_v5 : Represents.rep s33 v5 x_v5) (h_v136 : Represents.rep s33 v136 x_v136) (h_v2 : Represents.rep s33 v2 x_v2) (h_v135 : Represents.rep s33 v135 x_v135) (hn_v5 : x_v5 ≠ Eo.Term.Stuck) (hn_v2 : x_v2 ≠ Eo.Term.Stuck) :
-    more_83_eo__24run_5fevaluate s33 v5 v136 v2 v135 ⦃ r s' => s'.Inv ∧ s33.Grows s' ∧
+    more_85_eo__24run_5fevaluate s33 v5 v136 v2 v135 ⦃ r s' => s'.Inv ∧ s33.Grows s' ∧
       match r with
       | core.result.Result.Ok (some t) => Represents.rep s' t (Eo.__eo_or x_v135 (Eo.__eo_eq (Eo.__eo_ite (Eo.__eo_eq (Eo.__eo_extract x_v136 (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1))) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))) (Eo.Term.Binary (1) (1))) (Eo.__eo_add (Eo.__eo_neg (Eo.__eo_ite (Eo.__eo_is_z (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))) (Eo.__eo_ite (Eo.__eo_is_neg (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))) (Eo.Term.Numeral (0)) (Eo.__eo_pow (Eo.Term.Numeral (2)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1))))) (Eo.__eo_mk_apply (Eo.Term.UOp Eo.UserOp.int_pow2) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v5) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-2)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v5) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-2)))))) (Eo.__eo_ite (Eo.__eo_eq (Eo.__eo_extract (__run_evaluate x_v2) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1))) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))) (Eo.Term.Binary (1) (1))) (Eo.__eo_add (Eo.__eo_neg (Eo.__eo_ite (Eo.__eo_is_z (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))) (Eo.__eo_ite (Eo.__eo_is_neg (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))) (Eo.Term.Numeral (0)) (Eo.__eo_pow (Eo.Term.Numeral (2)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1))))) (Eo.__eo_mk_apply (Eo.Term.UOp Eo.UserOp.int_pow2) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v2) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-2)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v2) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-2))))))))
       | core.result.Result.Ok none => False
       | core.result.Result.Err _ => True ⦄div := by
-  unfold more_83_eo__24run_5fevaluate
+  unfold more_85_eo__24run_5fevaluate
   have hG := Store.Grows.refl s33
   store_step with ih.eo__24run_5fevaluate s33 v5 _ hinv33 h64 (hG.rem hrem) h_v5 as ⟨v137, s34, hinv34, h_v137⟩ growing hG carrying h_v2 h_v5 h_v135 h_v136 dropping hinv33 s33
   store_step with ih.eo__24eo_5ftypeof s34 v137 _ hinv34 h64 (hG.rem hrem) h_v137 as ⟨v138, s35, hinv35, h_v138⟩ growing hG carrying h_v2 h_v5 h_v135 h_v136 dropping h_v137 hinv34 s34 v137
@@ -3343,8 +3355,8 @@ theorem case_64_eo__24run_5fevaluate_more_83 (n : Nat) (ih : Specs n) (s33 : Sto
   store_step with Store.literal_binary_u32_spec s44 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv44 h64 as ⟨v148, s45, hinv45, h_v148⟩ growing hG carrying h_v2 h_v5 h_v135 h_v147 dropping hinv44 s44
   step as ⟨e_v149, he_v149⟩
   store_step with Store.builtin_spec_eq s45 e_v149 (by rw [he_v149]; rfl) h_v147 h_v148 hinv45 h64 as ⟨v149, s46, hinv46, h_v149⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v147 h_v148 he_v149 hinv45 e_v149 s45 v147 v148
-  have h_ite_v199 := (show if_76_eo__24run_5fevaluate s46 v149 v5 ⦃ r s' => s'.Inv ∧ s46.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_76_eo__24run_5fevaluate
+  have h_ite_v199 := (show if_78_eo__24run_5fevaluate s46 v149 v5 ⦃ r s' => s'.Inv ∧ s46.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_78_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s46
     rcases Store.boolean_value_term h_v149 with ⟨hx_150, hbv_150⟩ | ⟨hx_150, hbv_150⟩ | ⟨hx_150, hbv_150⟩
@@ -3358,8 +3370,8 @@ theorem case_64_eo__24run_5fevaluate_more_83 (n : Nat) (ih : Specs n) (s33 : Sto
       store_step with Store.builtin_spec_add s50 e_v154 (by rw [he_v154]; rfl) h_v152 h_v153 hinv50 h64 as ⟨v154, s51, hinv51, h_v154⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v152 h_v153 he_v154 e_v154 v152 v153
       step as ⟨e_v155, he_v155⟩
       store_step with Store.builtin_spec_is_z s51 e_v155 (by rw [he_v155]; rfl) h_v154 hinv51 h64 as ⟨v155, s52, hinv52, h_v155⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v154 he_v155 e_v155 v154
-      have h_ite_v178 := (show if_74_eo__24run_5fevaluate s52 v155 v5 ⦃ r s' => s'.Inv ∧ s52.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_74_eo__24run_5fevaluate
+      have h_ite_v178 := (show if_76_eo__24run_5fevaluate s52 v155 v5 ⦃ r s' => s'.Inv ∧ s52.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_76_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s52
         rcases Store.boolean_value_term h_v155 with ⟨hx_156, hbv_156⟩ | ⟨hx_156, hbv_156⟩ | ⟨hx_156, hbv_156⟩
@@ -3373,8 +3385,8 @@ theorem case_64_eo__24run_5fevaluate_more_83 (n : Nat) (ih : Specs n) (s33 : Sto
           store_step with Store.builtin_spec_add s56 e_v160 (by rw [he_v160]; rfl) h_v158 h_v159 hinv56 h64 as ⟨v160, s57, hinv57, h_v160⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v158 h_v159 he_v160 e_v160 v158 v159
           step as ⟨e_v161, he_v161⟩
           store_step with Store.builtin_spec_is_neg s57 e_v161 (by rw [he_v161]; rfl) h_v160 hinv57 h64 as ⟨v161, s58, hinv58, h_v161⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v160 he_v161 e_v161 v160
-          have h_ite_v170 := (show if_73_eo__24run_5fevaluate s58 v161 v5 ⦃ r s' => s'.Inv ∧ s58.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_73_eo__24run_5fevaluate
+          have h_ite_v170 := (show if_75_eo__24run_5fevaluate s58 v161 v5 ⦃ r s' => s'.Inv ∧ s58.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_75_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s58
             rcases Store.boolean_value_term h_v161 with ⟨hx_162, hbv_162⟩ | ⟨hx_162, hbv_162⟩ | ⟨hx_162, hbv_162⟩
@@ -3472,8 +3484,8 @@ theorem case_64_eo__24run_5fevaluate_more_83 (n : Nat) (ih : Specs n) (s33 : Sto
   store_step with Store.literal_binary_u32_spec s59 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv59 h64 as ⟨v212, s60, hinv60, h_v212⟩ growing hG carrying h_v2 h_v135 h_v199 h_v211 dropping hinv59 s59
   step as ⟨e_v213, he_v213⟩
   store_step with Store.builtin_spec_eq s60 e_v213 (by rw [he_v213]; rfl) h_v211 h_v212 hinv60 h64 as ⟨v213, s61, hinv61, h_v213⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v211 h_v212 he_v213 hinv60 e_v213 s60 v211 v212
-  have h_ite_v263 := (show if_80_eo__24run_5fevaluate s61 v213 v2 ⦃ r s' => s'.Inv ∧ s61.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_80_eo__24run_5fevaluate
+  have h_ite_v263 := (show if_82_eo__24run_5fevaluate s61 v213 v2 ⦃ r s' => s'.Inv ∧ s61.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_82_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s61
     rcases Store.boolean_value_term h_v213 with ⟨hx_214, hbv_214⟩ | ⟨hx_214, hbv_214⟩ | ⟨hx_214, hbv_214⟩
@@ -3487,8 +3499,8 @@ theorem case_64_eo__24run_5fevaluate_more_83 (n : Nat) (ih : Specs n) (s33 : Sto
       store_step with Store.builtin_spec_add s65 e_v218 (by rw [he_v218]; rfl) h_v216 h_v217 hinv65 h64 as ⟨v218, s66, hinv66, h_v218⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v216 h_v217 he_v218 e_v218 v216 v217
       step as ⟨e_v219, he_v219⟩
       store_step with Store.builtin_spec_is_z s66 e_v219 (by rw [he_v219]; rfl) h_v218 hinv66 h64 as ⟨v219, s67, hinv67, h_v219⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v218 he_v219 e_v219 v218
-      have h_ite_v242 := (show if_78_eo__24run_5fevaluate s67 v219 v2 ⦃ r s' => s'.Inv ∧ s67.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_78_eo__24run_5fevaluate
+      have h_ite_v242 := (show if_80_eo__24run_5fevaluate s67 v219 v2 ⦃ r s' => s'.Inv ∧ s67.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_80_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s67
         rcases Store.boolean_value_term h_v219 with ⟨hx_220, hbv_220⟩ | ⟨hx_220, hbv_220⟩ | ⟨hx_220, hbv_220⟩
@@ -3502,8 +3514,8 @@ theorem case_64_eo__24run_5fevaluate_more_83 (n : Nat) (ih : Specs n) (s33 : Sto
           store_step with Store.builtin_spec_add s71 e_v224 (by rw [he_v224]; rfl) h_v222 h_v223 hinv71 h64 as ⟨v224, s72, hinv72, h_v224⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v222 h_v223 he_v224 e_v224 v222 v223
           step as ⟨e_v225, he_v225⟩
           store_step with Store.builtin_spec_is_neg s72 e_v225 (by rw [he_v225]; rfl) h_v224 hinv72 h64 as ⟨v225, s73, hinv73, h_v225⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v224 he_v225 e_v225 v224
-          have h_ite_v234 := (show if_77_eo__24run_5fevaluate s73 v225 v2 ⦃ r s' => s'.Inv ∧ s73.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_77_eo__24run_5fevaluate
+          have h_ite_v234 := (show if_79_eo__24run_5fevaluate s73 v225 v2 ⦃ r s' => s'.Inv ∧ s73.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_79_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s73
             rcases Store.boolean_value_term h_v225 with ⟨hx_226, hbv_226⟩ | ⟨hx_226, hbv_226⟩ | ⟨hx_226, hbv_226⟩
@@ -3630,8 +3642,8 @@ theorem case_64_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s13 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv13 h64 as ⟨v19, s14, hinv14, h_v19⟩ growing hG carrying h_v2 h_v5 h_v18 dropping hinv13 s13
   step as ⟨e_v20, he_v20⟩
   store_step with Store.builtin_spec_eq s14 e_v20 (by rw [he_v20]; rfl) h_v18 h_v19 hinv14 h64 as ⟨v20, s15, hinv15, h_v20⟩ growing hG carrying h_v2 h_v5 dropping h_v18 h_v19 he_v20 hinv14 e_v20 s14 v18 v19
-  have h_ite_v70 := (show if_68_eo__24run_5fevaluate s15 v20 v2 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_68_eo__24run_5fevaluate
+  have h_ite_v70 := (show if_70_eo__24run_5fevaluate s15 v20 v2 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_70_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s15
     rcases Store.boolean_value_term h_v20 with ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩
@@ -3645,8 +3657,8 @@ theorem case_64_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s19 e_v25 (by rw [he_v25]; rfl) h_v23 h_v24 hinv19 h64 as ⟨v25, s20, hinv20, h_v25⟩ growing hG carrying h_v2 h_v5 dropping h_v23 h_v24 he_v25 e_v25 v23 v24
       step as ⟨e_v26, he_v26⟩
       store_step with Store.builtin_spec_is_z s20 e_v26 (by rw [he_v26]; rfl) h_v25 hinv20 h64 as ⟨v26, s21, hinv21, h_v26⟩ growing hG carrying h_v2 h_v5 dropping h_v25 he_v26 e_v26 v25
-      have h_ite_v49 := (show if_66_eo__24run_5fevaluate s21 v26 v2 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_66_eo__24run_5fevaluate
+      have h_ite_v49 := (show if_68_eo__24run_5fevaluate s21 v26 v2 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_68_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s21
         rcases Store.boolean_value_term h_v26 with ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩
@@ -3660,8 +3672,8 @@ theorem case_64_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s25 e_v31 (by rw [he_v31]; rfl) h_v29 h_v30 hinv25 h64 as ⟨v31, s26, hinv26, h_v31⟩ growing hG carrying h_v2 h_v5 dropping h_v29 h_v30 he_v31 e_v31 v29 v30
           step as ⟨e_v32, he_v32⟩
           store_step with Store.builtin_spec_is_neg s26 e_v32 (by rw [he_v32]; rfl) h_v31 hinv26 h64 as ⟨v32, s27, hinv27, h_v32⟩ growing hG carrying h_v2 h_v5 dropping h_v31 he_v32 e_v32 v31
-          have h_ite_v41 := (show if_65_eo__24run_5fevaluate s27 v32 v2 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_65_eo__24run_5fevaluate
+          have h_ite_v41 := (show if_67_eo__24run_5fevaluate s27 v32 v2 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_67_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s27
             rcases Store.boolean_value_term h_v32 with ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩
@@ -3759,8 +3771,8 @@ theorem case_64_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s28 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv28 h64 as ⟨v83, s29, hinv29, h_v83⟩ growing hG carrying h_v2 h_v5 h_v70 h_v82 dropping hinv28 s28
   step as ⟨e_v84, he_v84⟩
   store_step with Store.builtin_spec_eq s29 e_v84 (by rw [he_v84]; rfl) h_v82 h_v83 hinv29 h64 as ⟨v84, s30, hinv30, h_v84⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v82 h_v83 he_v84 hinv29 e_v84 s29 v82 v83
-  have h_ite_v134 := (show if_72_eo__24run_5fevaluate s30 v84 v5 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_72_eo__24run_5fevaluate
+  have h_ite_v134 := (show if_74_eo__24run_5fevaluate s30 v84 v5 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_74_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s30
     rcases Store.boolean_value_term h_v84 with ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩
@@ -3774,8 +3786,8 @@ theorem case_64_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s34 e_v89 (by rw [he_v89]; rfl) h_v87 h_v88 hinv34 h64 as ⟨v89, s35, hinv35, h_v89⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v87 h_v88 he_v89 e_v89 v87 v88
       step as ⟨e_v90, he_v90⟩
       store_step with Store.builtin_spec_is_z s35 e_v90 (by rw [he_v90]; rfl) h_v89 hinv35 h64 as ⟨v90, s36, hinv36, h_v90⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v89 he_v90 e_v90 v89
-      have h_ite_v113 := (show if_70_eo__24run_5fevaluate s36 v90 v5 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_70_eo__24run_5fevaluate
+      have h_ite_v113 := (show if_72_eo__24run_5fevaluate s36 v90 v5 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_72_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s36
         rcases Store.boolean_value_term h_v90 with ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩
@@ -3789,8 +3801,8 @@ theorem case_64_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s40 e_v95 (by rw [he_v95]; rfl) h_v93 h_v94 hinv40 h64 as ⟨v95, s41, hinv41, h_v95⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v93 h_v94 he_v95 e_v95 v93 v94
           step as ⟨e_v96, he_v96⟩
           store_step with Store.builtin_spec_is_neg s41 e_v96 (by rw [he_v96]; rfl) h_v95 hinv41 h64 as ⟨v96, s42, hinv42, h_v96⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v95 he_v96 e_v96 v95
-          have h_ite_v105 := (show if_69_eo__24run_5fevaluate s42 v96 v5 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_69_eo__24run_5fevaluate
+          have h_ite_v105 := (show if_71_eo__24run_5fevaluate s42 v96 v5 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_71_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s42
             rcases Store.boolean_value_term h_v96 with ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩
@@ -3870,7 +3882,7 @@ theorem case_64_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   step as ⟨e_v135, he_v135⟩
   store_step with Store.builtin_spec_gt s31 e_v135 (by rw [he_v135]; rfl) h_v70 h_v134 hinv31 h64 as ⟨v135, s32, hinv32, h_v135⟩ growing hG carrying h_v2 h_v5 dropping h_v134 h_v70 he_v135 hinv31 e_v135 s31 v134 v70
   store_step with ih.eo__24run_5fevaluate s32 v5 _ hinv32 h64 (hG.rem hrem) h_v5 as ⟨v136, s33, hinv33, h_v136⟩ growing hG carrying h_v2 h_v5 h_v135 dropping hinv32 s32
-  tail_step_some with case_64_eo__24run_5fevaluate_more_83 n ih s33 v5 v136 v2 v135 hinv33 h64 (hG.rem hrem) h_v5 h_v136 h_v2 h_v135 hn_v5 hn_v2 unfolding more_83_eo__24run_5fevaluate as ⟨v265, s64, hinv64, h_v265⟩ growing hG
+  tail_step_some with case_64_eo__24run_5fevaluate_more_85 n ih s33 v5 v136 v2 v135 hinv33 h64 (hG.rem hrem) h_v5 h_v136 h_v2 h_v135 hn_v5 hn_v2 unfolding more_85_eo__24run_5fevaluate as ⟨v265, s64, hinv64, h_v265⟩ growing hG
   case_done hinv64 hG with h_v265 in EoCases.__run_evaluate.case_64 using hn_a0 hn_v1 hn_v2 hn_v4 hn_v5
 
 set_option maxHeartbeats 18000000 in
@@ -3917,8 +3929,8 @@ theorem case_65_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s13 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv13 h64 as ⟨v19, s14, hinv14, h_v19⟩ growing hG carrying h_v2 h_v5 h_v18 dropping hinv13 s13
   step as ⟨e_v20, he_v20⟩
   store_step with Store.builtin_spec_eq s14 e_v20 (by rw [he_v20]; rfl) h_v18 h_v19 hinv14 h64 as ⟨v20, s15, hinv15, h_v20⟩ growing hG carrying h_v2 h_v5 dropping h_v18 h_v19 he_v20 hinv14 e_v20 s14 v18 v19
-  have h_ite_v70 := (show if_89_eo__24run_5fevaluate s15 v20 v5 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_89_eo__24run_5fevaluate
+  have h_ite_v70 := (show if_91_eo__24run_5fevaluate s15 v20 v5 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_91_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s15
     rcases Store.boolean_value_term h_v20 with ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩
@@ -3932,8 +3944,8 @@ theorem case_65_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s19 e_v25 (by rw [he_v25]; rfl) h_v23 h_v24 hinv19 h64 as ⟨v25, s20, hinv20, h_v25⟩ growing hG carrying h_v2 h_v5 dropping h_v23 h_v24 he_v25 e_v25 v23 v24
       step as ⟨e_v26, he_v26⟩
       store_step with Store.builtin_spec_is_z s20 e_v26 (by rw [he_v26]; rfl) h_v25 hinv20 h64 as ⟨v26, s21, hinv21, h_v26⟩ growing hG carrying h_v2 h_v5 dropping h_v25 he_v26 e_v26 v25
-      have h_ite_v49 := (show if_87_eo__24run_5fevaluate s21 v26 v5 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_87_eo__24run_5fevaluate
+      have h_ite_v49 := (show if_89_eo__24run_5fevaluate s21 v26 v5 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_89_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s21
         rcases Store.boolean_value_term h_v26 with ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩
@@ -3947,8 +3959,8 @@ theorem case_65_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s25 e_v31 (by rw [he_v31]; rfl) h_v29 h_v30 hinv25 h64 as ⟨v31, s26, hinv26, h_v31⟩ growing hG carrying h_v2 h_v5 dropping h_v29 h_v30 he_v31 e_v31 v29 v30
           step as ⟨e_v32, he_v32⟩
           store_step with Store.builtin_spec_is_neg s26 e_v32 (by rw [he_v32]; rfl) h_v31 hinv26 h64 as ⟨v32, s27, hinv27, h_v32⟩ growing hG carrying h_v2 h_v5 dropping h_v31 he_v32 e_v32 v31
-          have h_ite_v41 := (show if_86_eo__24run_5fevaluate s27 v32 v5 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_86_eo__24run_5fevaluate
+          have h_ite_v41 := (show if_88_eo__24run_5fevaluate s27 v32 v5 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_88_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s27
             rcases Store.boolean_value_term h_v32 with ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩
@@ -4046,8 +4058,8 @@ theorem case_65_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s28 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv28 h64 as ⟨v83, s29, hinv29, h_v83⟩ growing hG carrying h_v2 h_v70 h_v82 dropping hinv28 s28
   step as ⟨e_v84, he_v84⟩
   store_step with Store.builtin_spec_eq s29 e_v84 (by rw [he_v84]; rfl) h_v82 h_v83 hinv29 h64 as ⟨v84, s30, hinv30, h_v84⟩ growing hG carrying h_v2 h_v70 dropping h_v82 h_v83 he_v84 hinv29 e_v84 s29 v82 v83
-  have h_ite_v134 := (show if_93_eo__24run_5fevaluate s30 v84 v2 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_93_eo__24run_5fevaluate
+  have h_ite_v134 := (show if_95_eo__24run_5fevaluate s30 v84 v2 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_95_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s30
     rcases Store.boolean_value_term h_v84 with ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩
@@ -4061,8 +4073,8 @@ theorem case_65_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s34 e_v89 (by rw [he_v89]; rfl) h_v87 h_v88 hinv34 h64 as ⟨v89, s35, hinv35, h_v89⟩ growing hG carrying h_v2 h_v70 dropping h_v87 h_v88 he_v89 e_v89 v87 v88
       step as ⟨e_v90, he_v90⟩
       store_step with Store.builtin_spec_is_z s35 e_v90 (by rw [he_v90]; rfl) h_v89 hinv35 h64 as ⟨v90, s36, hinv36, h_v90⟩ growing hG carrying h_v2 h_v70 dropping h_v89 he_v90 e_v90 v89
-      have h_ite_v113 := (show if_91_eo__24run_5fevaluate s36 v90 v2 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_91_eo__24run_5fevaluate
+      have h_ite_v113 := (show if_93_eo__24run_5fevaluate s36 v90 v2 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_93_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s36
         rcases Store.boolean_value_term h_v90 with ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩
@@ -4076,8 +4088,8 @@ theorem case_65_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s40 e_v95 (by rw [he_v95]; rfl) h_v93 h_v94 hinv40 h64 as ⟨v95, s41, hinv41, h_v95⟩ growing hG carrying h_v2 h_v70 dropping h_v93 h_v94 he_v95 e_v95 v93 v94
           step as ⟨e_v96, he_v96⟩
           store_step with Store.builtin_spec_is_neg s41 e_v96 (by rw [he_v96]; rfl) h_v95 hinv41 h64 as ⟨v96, s42, hinv42, h_v96⟩ growing hG carrying h_v2 h_v70 dropping h_v95 he_v96 e_v96 v95
-          have h_ite_v105 := (show if_90_eo__24run_5fevaluate s42 v96 v2 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_90_eo__24run_5fevaluate
+          have h_ite_v105 := (show if_92_eo__24run_5fevaluate s42 v96 v2 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_92_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s42
             rcases Store.boolean_value_term h_v96 with ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩
@@ -4160,14 +4172,14 @@ theorem case_65_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
 
 set_option maxHeartbeats 18000000 in
 /-- A statement of case 66 of `$run_evaluate`, proved on its own (`lift_pass`). -/
-theorem case_66_eo__24run_5fevaluate_more_114 (n : Nat) (ih : Specs n) (s33 : Store) (v5 v136 v2 v135 : Term) {x_v5 x_v136 x_v2 x_v135 : Eo.Term}
+theorem case_66_eo__24run_5fevaluate_more_116 (n : Nat) (ih : Specs n) (s33 : Store) (v5 v136 v2 v135 : Term) {x_v5 x_v136 x_v2 x_v135 : Eo.Term}
     (hinv33 : s33.Inv) (h64 : Platform64) (hrem : s33.remaining ≤ n) (h_v5 : Represents.rep s33 v5 x_v5) (h_v136 : Represents.rep s33 v136 x_v136) (h_v2 : Represents.rep s33 v2 x_v2) (h_v135 : Represents.rep s33 v135 x_v135) (hn_v5 : x_v5 ≠ Eo.Term.Stuck) (hn_v2 : x_v2 ≠ Eo.Term.Stuck) :
-    more_114_eo__24run_5fevaluate s33 v5 v136 v2 v135 ⦃ r s' => s'.Inv ∧ s33.Grows s' ∧
+    more_116_eo__24run_5fevaluate s33 v5 v136 v2 v135 ⦃ r s' => s'.Inv ∧ s33.Grows s' ∧
       match r with
       | core.result.Result.Ok (some t) => Represents.rep s' t (Eo.__eo_or x_v135 (Eo.__eo_eq (Eo.__eo_ite (Eo.__eo_eq (Eo.__eo_extract x_v136 (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1))) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))) (Eo.Term.Binary (1) (1))) (Eo.__eo_add (Eo.__eo_neg (Eo.__eo_ite (Eo.__eo_is_z (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))) (Eo.__eo_ite (Eo.__eo_is_neg (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))) (Eo.Term.Numeral (0)) (Eo.__eo_pow (Eo.Term.Numeral (2)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1))))) (Eo.__eo_mk_apply (Eo.Term.UOp Eo.UserOp.int_pow2) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-1)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v5) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-2)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v5) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v5))) (Eo.Term.Numeral (-2)))))) (Eo.__eo_ite (Eo.__eo_eq (Eo.__eo_extract (__run_evaluate x_v2) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1))) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))) (Eo.Term.Binary (1) (1))) (Eo.__eo_add (Eo.__eo_neg (Eo.__eo_ite (Eo.__eo_is_z (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))) (Eo.__eo_ite (Eo.__eo_is_neg (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))) (Eo.Term.Numeral (0)) (Eo.__eo_pow (Eo.Term.Numeral (2)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1))))) (Eo.__eo_mk_apply (Eo.Term.UOp Eo.UserOp.int_pow2) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-1)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v2) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-2)))))) (Eo.__eo_to_z (Eo.__eo_extract (__run_evaluate x_v2) (Eo.Term.Numeral (0)) (Eo.__eo_add (__bv_bitwidth (__eo_typeof (__run_evaluate x_v2))) (Eo.Term.Numeral (-2))))))))
       | core.result.Result.Ok none => False
       | core.result.Result.Err _ => True ⦄div := by
-  unfold more_114_eo__24run_5fevaluate
+  unfold more_116_eo__24run_5fevaluate
   have hG := Store.Grows.refl s33
   store_step with ih.eo__24run_5fevaluate s33 v5 _ hinv33 h64 (hG.rem hrem) h_v5 as ⟨v137, s34, hinv34, h_v137⟩ growing hG carrying h_v2 h_v5 h_v135 h_v136 dropping hinv33 s33
   store_step with ih.eo__24eo_5ftypeof s34 v137 _ hinv34 h64 (hG.rem hrem) h_v137 as ⟨v138, s35, hinv35, h_v138⟩ growing hG carrying h_v2 h_v5 h_v135 h_v136 dropping h_v137 hinv34 s34 v137
@@ -4189,8 +4201,8 @@ theorem case_66_eo__24run_5fevaluate_more_114 (n : Nat) (ih : Specs n) (s33 : St
   store_step with Store.literal_binary_u32_spec s44 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv44 h64 as ⟨v148, s45, hinv45, h_v148⟩ growing hG carrying h_v2 h_v5 h_v135 h_v147 dropping hinv44 s44
   step as ⟨e_v149, he_v149⟩
   store_step with Store.builtin_spec_eq s45 e_v149 (by rw [he_v149]; rfl) h_v147 h_v148 hinv45 h64 as ⟨v149, s46, hinv46, h_v149⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v147 h_v148 he_v149 hinv45 e_v149 s45 v147 v148
-  have h_ite_v199 := (show if_107_eo__24run_5fevaluate s46 v149 v5 ⦃ r s' => s'.Inv ∧ s46.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_107_eo__24run_5fevaluate
+  have h_ite_v199 := (show if_109_eo__24run_5fevaluate s46 v149 v5 ⦃ r s' => s'.Inv ∧ s46.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_109_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s46
     rcases Store.boolean_value_term h_v149 with ⟨hx_150, hbv_150⟩ | ⟨hx_150, hbv_150⟩ | ⟨hx_150, hbv_150⟩
@@ -4204,8 +4216,8 @@ theorem case_66_eo__24run_5fevaluate_more_114 (n : Nat) (ih : Specs n) (s33 : St
       store_step with Store.builtin_spec_add s50 e_v154 (by rw [he_v154]; rfl) h_v152 h_v153 hinv50 h64 as ⟨v154, s51, hinv51, h_v154⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v152 h_v153 he_v154 e_v154 v152 v153
       step as ⟨e_v155, he_v155⟩
       store_step with Store.builtin_spec_is_z s51 e_v155 (by rw [he_v155]; rfl) h_v154 hinv51 h64 as ⟨v155, s52, hinv52, h_v155⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v154 he_v155 e_v155 v154
-      have h_ite_v178 := (show if_105_eo__24run_5fevaluate s52 v155 v5 ⦃ r s' => s'.Inv ∧ s52.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_105_eo__24run_5fevaluate
+      have h_ite_v178 := (show if_107_eo__24run_5fevaluate s52 v155 v5 ⦃ r s' => s'.Inv ∧ s52.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_107_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s52
         rcases Store.boolean_value_term h_v155 with ⟨hx_156, hbv_156⟩ | ⟨hx_156, hbv_156⟩ | ⟨hx_156, hbv_156⟩
@@ -4219,8 +4231,8 @@ theorem case_66_eo__24run_5fevaluate_more_114 (n : Nat) (ih : Specs n) (s33 : St
           store_step with Store.builtin_spec_add s56 e_v160 (by rw [he_v160]; rfl) h_v158 h_v159 hinv56 h64 as ⟨v160, s57, hinv57, h_v160⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v158 h_v159 he_v160 e_v160 v158 v159
           step as ⟨e_v161, he_v161⟩
           store_step with Store.builtin_spec_is_neg s57 e_v161 (by rw [he_v161]; rfl) h_v160 hinv57 h64 as ⟨v161, s58, hinv58, h_v161⟩ growing hG carrying h_v2 h_v5 h_v135 dropping h_v160 he_v161 e_v161 v160
-          have h_ite_v170 := (show if_104_eo__24run_5fevaluate s58 v161 v5 ⦃ r s' => s'.Inv ∧ s58.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_104_eo__24run_5fevaluate
+          have h_ite_v170 := (show if_106_eo__24run_5fevaluate s58 v161 v5 ⦃ r s' => s'.Inv ∧ s58.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_106_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s58
             rcases Store.boolean_value_term h_v161 with ⟨hx_162, hbv_162⟩ | ⟨hx_162, hbv_162⟩ | ⟨hx_162, hbv_162⟩
@@ -4318,8 +4330,8 @@ theorem case_66_eo__24run_5fevaluate_more_114 (n : Nat) (ih : Specs n) (s33 : St
   store_step with Store.literal_binary_u32_spec s59 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv59 h64 as ⟨v212, s60, hinv60, h_v212⟩ growing hG carrying h_v2 h_v135 h_v199 h_v211 dropping hinv59 s59
   step as ⟨e_v213, he_v213⟩
   store_step with Store.builtin_spec_eq s60 e_v213 (by rw [he_v213]; rfl) h_v211 h_v212 hinv60 h64 as ⟨v213, s61, hinv61, h_v213⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v211 h_v212 he_v213 hinv60 e_v213 s60 v211 v212
-  have h_ite_v263 := (show if_111_eo__24run_5fevaluate s61 v213 v2 ⦃ r s' => s'.Inv ∧ s61.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_111_eo__24run_5fevaluate
+  have h_ite_v263 := (show if_113_eo__24run_5fevaluate s61 v213 v2 ⦃ r s' => s'.Inv ∧ s61.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_113_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s61
     rcases Store.boolean_value_term h_v213 with ⟨hx_214, hbv_214⟩ | ⟨hx_214, hbv_214⟩ | ⟨hx_214, hbv_214⟩
@@ -4333,8 +4345,8 @@ theorem case_66_eo__24run_5fevaluate_more_114 (n : Nat) (ih : Specs n) (s33 : St
       store_step with Store.builtin_spec_add s65 e_v218 (by rw [he_v218]; rfl) h_v216 h_v217 hinv65 h64 as ⟨v218, s66, hinv66, h_v218⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v216 h_v217 he_v218 e_v218 v216 v217
       step as ⟨e_v219, he_v219⟩
       store_step with Store.builtin_spec_is_z s66 e_v219 (by rw [he_v219]; rfl) h_v218 hinv66 h64 as ⟨v219, s67, hinv67, h_v219⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v218 he_v219 e_v219 v218
-      have h_ite_v242 := (show if_109_eo__24run_5fevaluate s67 v219 v2 ⦃ r s' => s'.Inv ∧ s67.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_109_eo__24run_5fevaluate
+      have h_ite_v242 := (show if_111_eo__24run_5fevaluate s67 v219 v2 ⦃ r s' => s'.Inv ∧ s67.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_111_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s67
         rcases Store.boolean_value_term h_v219 with ⟨hx_220, hbv_220⟩ | ⟨hx_220, hbv_220⟩ | ⟨hx_220, hbv_220⟩
@@ -4348,8 +4360,8 @@ theorem case_66_eo__24run_5fevaluate_more_114 (n : Nat) (ih : Specs n) (s33 : St
           store_step with Store.builtin_spec_add s71 e_v224 (by rw [he_v224]; rfl) h_v222 h_v223 hinv71 h64 as ⟨v224, s72, hinv72, h_v224⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v222 h_v223 he_v224 e_v224 v222 v223
           step as ⟨e_v225, he_v225⟩
           store_step with Store.builtin_spec_is_neg s72 e_v225 (by rw [he_v225]; rfl) h_v224 hinv72 h64 as ⟨v225, s73, hinv73, h_v225⟩ growing hG carrying h_v2 h_v135 h_v199 dropping h_v224 he_v225 e_v225 v224
-          have h_ite_v234 := (show if_108_eo__24run_5fevaluate s73 v225 v2 ⦃ r s' => s'.Inv ∧ s73.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_108_eo__24run_5fevaluate
+          have h_ite_v234 := (show if_110_eo__24run_5fevaluate s73 v225 v2 ⦃ r s' => s'.Inv ∧ s73.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_110_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s73
             rcases Store.boolean_value_term h_v225 with ⟨hx_226, hbv_226⟩ | ⟨hx_226, hbv_226⟩ | ⟨hx_226, hbv_226⟩
@@ -4476,8 +4488,8 @@ theorem case_66_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s13 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv13 h64 as ⟨v19, s14, hinv14, h_v19⟩ growing hG carrying h_v2 h_v5 h_v18 dropping hinv13 s13
   step as ⟨e_v20, he_v20⟩
   store_step with Store.builtin_spec_eq s14 e_v20 (by rw [he_v20]; rfl) h_v18 h_v19 hinv14 h64 as ⟨v20, s15, hinv15, h_v20⟩ growing hG carrying h_v2 h_v5 dropping h_v18 h_v19 he_v20 hinv14 e_v20 s14 v18 v19
-  have h_ite_v70 := (show if_99_eo__24run_5fevaluate s15 v20 v5 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_99_eo__24run_5fevaluate
+  have h_ite_v70 := (show if_101_eo__24run_5fevaluate s15 v20 v5 ⦃ r s' => s'.Inv ∧ s15.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_101_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s15
     rcases Store.boolean_value_term h_v20 with ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩
@@ -4491,8 +4503,8 @@ theorem case_66_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s19 e_v25 (by rw [he_v25]; rfl) h_v23 h_v24 hinv19 h64 as ⟨v25, s20, hinv20, h_v25⟩ growing hG carrying h_v2 h_v5 dropping h_v23 h_v24 he_v25 e_v25 v23 v24
       step as ⟨e_v26, he_v26⟩
       store_step with Store.builtin_spec_is_z s20 e_v26 (by rw [he_v26]; rfl) h_v25 hinv20 h64 as ⟨v26, s21, hinv21, h_v26⟩ growing hG carrying h_v2 h_v5 dropping h_v25 he_v26 e_v26 v25
-      have h_ite_v49 := (show if_97_eo__24run_5fevaluate s21 v26 v5 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_97_eo__24run_5fevaluate
+      have h_ite_v49 := (show if_99_eo__24run_5fevaluate s21 v26 v5 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_99_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s21
         rcases Store.boolean_value_term h_v26 with ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩ | ⟨hx_27, hbv_27⟩
@@ -4506,8 +4518,8 @@ theorem case_66_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s25 e_v31 (by rw [he_v31]; rfl) h_v29 h_v30 hinv25 h64 as ⟨v31, s26, hinv26, h_v31⟩ growing hG carrying h_v2 h_v5 dropping h_v29 h_v30 he_v31 e_v31 v29 v30
           step as ⟨e_v32, he_v32⟩
           store_step with Store.builtin_spec_is_neg s26 e_v32 (by rw [he_v32]; rfl) h_v31 hinv26 h64 as ⟨v32, s27, hinv27, h_v32⟩ growing hG carrying h_v2 h_v5 dropping h_v31 he_v32 e_v32 v31
-          have h_ite_v41 := (show if_96_eo__24run_5fevaluate s27 v32 v5 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_96_eo__24run_5fevaluate
+          have h_ite_v41 := (show if_98_eo__24run_5fevaluate s27 v32 v5 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_98_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s27
             rcases Store.boolean_value_term h_v32 with ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩
@@ -4605,8 +4617,8 @@ theorem case_66_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s28 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv28 h64 as ⟨v83, s29, hinv29, h_v83⟩ growing hG carrying h_v2 h_v5 h_v70 h_v82 dropping hinv28 s28
   step as ⟨e_v84, he_v84⟩
   store_step with Store.builtin_spec_eq s29 e_v84 (by rw [he_v84]; rfl) h_v82 h_v83 hinv29 h64 as ⟨v84, s30, hinv30, h_v84⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v82 h_v83 he_v84 hinv29 e_v84 s29 v82 v83
-  have h_ite_v134 := (show if_103_eo__24run_5fevaluate s30 v84 v2 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_103_eo__24run_5fevaluate
+  have h_ite_v134 := (show if_105_eo__24run_5fevaluate s30 v84 v2 ⦃ r s' => s'.Inv ∧ s30.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_105_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s30
     rcases Store.boolean_value_term h_v84 with ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩ | ⟨hx_85, hbv_85⟩
@@ -4620,8 +4632,8 @@ theorem case_66_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s34 e_v89 (by rw [he_v89]; rfl) h_v87 h_v88 hinv34 h64 as ⟨v89, s35, hinv35, h_v89⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v87 h_v88 he_v89 e_v89 v87 v88
       step as ⟨e_v90, he_v90⟩
       store_step with Store.builtin_spec_is_z s35 e_v90 (by rw [he_v90]; rfl) h_v89 hinv35 h64 as ⟨v90, s36, hinv36, h_v90⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v89 he_v90 e_v90 v89
-      have h_ite_v113 := (show if_101_eo__24run_5fevaluate s36 v90 v2 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_101_eo__24run_5fevaluate
+      have h_ite_v113 := (show if_103_eo__24run_5fevaluate s36 v90 v2 ⦃ r s' => s'.Inv ∧ s36.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_103_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s36
         rcases Store.boolean_value_term h_v90 with ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩ | ⟨hx_91, hbv_91⟩
@@ -4635,8 +4647,8 @@ theorem case_66_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s40 e_v95 (by rw [he_v95]; rfl) h_v93 h_v94 hinv40 h64 as ⟨v95, s41, hinv41, h_v95⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v93 h_v94 he_v95 e_v95 v93 v94
           step as ⟨e_v96, he_v96⟩
           store_step with Store.builtin_spec_is_neg s41 e_v96 (by rw [he_v96]; rfl) h_v95 hinv41 h64 as ⟨v96, s42, hinv42, h_v96⟩ growing hG carrying h_v2 h_v5 h_v70 dropping h_v95 he_v96 e_v96 v95
-          have h_ite_v105 := (show if_100_eo__24run_5fevaluate s42 v96 v2 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_100_eo__24run_5fevaluate
+          have h_ite_v105 := (show if_102_eo__24run_5fevaluate s42 v96 v2 ⦃ r s' => s'.Inv ∧ s42.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_102_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s42
             rcases Store.boolean_value_term h_v96 with ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩ | ⟨hx_97, hbv_97⟩
@@ -4716,7 +4728,7 @@ theorem case_66_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   step as ⟨e_v135, he_v135⟩
   store_step with Store.builtin_spec_gt s31 e_v135 (by rw [he_v135]; rfl) h_v70 h_v134 hinv31 h64 as ⟨v135, s32, hinv32, h_v135⟩ growing hG carrying h_v2 h_v5 dropping h_v134 h_v70 he_v135 hinv31 e_v135 s31 v134 v70
   store_step with ih.eo__24run_5fevaluate s32 v5 _ hinv32 h64 (hG.rem hrem) h_v5 as ⟨v136, s33, hinv33, h_v136⟩ growing hG carrying h_v2 h_v5 h_v135 dropping hinv32 s32
-  tail_step_some with case_66_eo__24run_5fevaluate_more_114 n ih s33 v5 v136 v2 v135 hinv33 h64 (hG.rem hrem) h_v5 h_v136 h_v2 h_v135 hn_v5 hn_v2 unfolding more_114_eo__24run_5fevaluate as ⟨v265, s64, hinv64, h_v265⟩ growing hG
+  tail_step_some with case_66_eo__24run_5fevaluate_more_116 n ih s33 v5 v136 v2 v135 hinv33 h64 (hG.rem hrem) h_v5 h_v136 h_v2 h_v135 hn_v5 hn_v2 unfolding more_116_eo__24run_5fevaluate as ⟨v265, s64, hinv64, h_v265⟩ growing hG
   case_done hinv64 hG with h_v265 in EoCases.__run_evaluate.case_66 using hn_a0 hn_v1 hn_v2 hn_v4 hn_v5
 
 set_option maxHeartbeats 18000000 in
@@ -4749,8 +4761,8 @@ theorem case_67_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24bv_5fbitwidth s4 v9 _ hinv4 h64 (hG.rem hrem) h_v9 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v9 hinv4 s4 v9
   step as ⟨e_v11, he_v11⟩
   store_step with Store.builtin_spec_gt s5 e_v11 (by rw [he_v11]; rfl) h_v8 h_v10 hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_v2 h_v5 dropping h_v10 h_v8 he_v11 hinv5 e_v11 s5 v10 v8
-  have h_ite_v39 := (show if_119_eo__24run_5fevaluate s6 v11 v5 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_119_eo__24run_5fevaluate
+  have h_ite_v39 := (show if_121_eo__24run_5fevaluate s6 v11 v5 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_121_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s6
     rcases Store.boolean_value_term h_v11 with ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩
@@ -4773,8 +4785,8 @@ theorem case_67_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_to_z s11 e_v21 (by rw [he_v21]; rfl) h_v20 hinv11 h64 as ⟨v21, s12, hinv12, h_v21⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v20 he_v21 hinv11 e_v21 s11 v20
       step as ⟨e_v22, he_v22⟩
       store_step with Store.builtin_spec_is_z s12 e_v22 (by rw [he_v22]; rfl) h_v21 hinv12 h64 as ⟨v22, s13, hinv13, h_v22⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v21 he_v22 hinv12 e_v22 s12 v21
-      have h_ite_v36 := (show if_118_eo__24run_5fevaluate s13 v22 v2 ⦃ r s' => s'.Inv ∧ s13.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_118_eo__24run_5fevaluate
+      have h_ite_v36 := (show if_120_eo__24run_5fevaluate s13 v22 v2 ⦃ r s' => s'.Inv ∧ s13.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_120_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s13
         rcases Store.boolean_value_term h_v22 with ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩
@@ -4784,8 +4796,8 @@ theorem case_67_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_to_z s14 e_v24 (by rw [he_v24]; rfl) h_v23 hinv14 h64 as ⟨v24, s15, hinv15, h_v24⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v23 he_v24 e_v24 v23
           step as ⟨e_v25, he_v25⟩
           store_step with Store.builtin_spec_is_neg s15 e_v25 (by rw [he_v25]; rfl) h_v24 hinv15 h64 as ⟨v25, s16, hinv16, h_v25⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v24 he_v25 e_v25 v24
-          have h_ite_v31 := (show if_117_eo__24run_5fevaluate s16 v25 v2 ⦃ r s' => s'.Inv ∧ s16.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_117_eo__24run_5fevaluate
+          have h_ite_v31 := (show if_119_eo__24run_5fevaluate s16 v25 v2 ⦃ r s' => s'.Inv ∧ s16.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_119_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s16
             rcases Store.boolean_value_term h_v25 with ⟨hx_26, hbv_26⟩ | ⟨hx_26, hbv_26⟩ | ⟨hx_26, hbv_26⟩
@@ -4856,8 +4868,8 @@ theorem case_68_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with ih.eo__24bv_5fbitwidth s4 v9 _ hinv4 h64 (hG.rem hrem) h_v9 as ⟨v10, s5, hinv5, h_v10⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v9 hinv4 s4 v9
   step as ⟨e_v11, he_v11⟩
   store_step with Store.builtin_spec_gt s5 e_v11 (by rw [he_v11]; rfl) h_v8 h_v10 hinv5 h64 as ⟨v11, s6, hinv6, h_v11⟩ growing hG carrying h_v2 h_v5 dropping h_v10 h_v8 he_v11 hinv5 e_v11 s5 v10 v8
-  have h_ite_v39 := (show if_122_eo__24run_5fevaluate s6 v11 v5 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_122_eo__24run_5fevaluate
+  have h_ite_v39 := (show if_124_eo__24run_5fevaluate s6 v11 v5 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_124_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s6
     rcases Store.boolean_value_term h_v11 with ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩ | ⟨hx_12, hbv_12⟩
@@ -4880,8 +4892,8 @@ theorem case_68_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_to_z s11 e_v21 (by rw [he_v21]; rfl) h_v20 hinv11 h64 as ⟨v21, s12, hinv12, h_v21⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v20 he_v21 hinv11 e_v21 s11 v20
       step as ⟨e_v22, he_v22⟩
       store_step with Store.builtin_spec_is_z s12 e_v22 (by rw [he_v22]; rfl) h_v21 hinv12 h64 as ⟨v22, s13, hinv13, h_v22⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v21 he_v22 hinv12 e_v22 s12 v21
-      have h_ite_v36 := (show if_121_eo__24run_5fevaluate s13 v22 v2 ⦃ r s' => s'.Inv ∧ s13.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_121_eo__24run_5fevaluate
+      have h_ite_v36 := (show if_123_eo__24run_5fevaluate s13 v22 v2 ⦃ r s' => s'.Inv ∧ s13.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_123_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s13
         rcases Store.boolean_value_term h_v22 with ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩
@@ -4891,8 +4903,8 @@ theorem case_68_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_to_z s14 e_v24 (by rw [he_v24]; rfl) h_v23 hinv14 h64 as ⟨v24, s15, hinv15, h_v24⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v23 he_v24 e_v24 v23
           step as ⟨e_v25, he_v25⟩
           store_step with Store.builtin_spec_is_neg s15 e_v25 (by rw [he_v25]; rfl) h_v24 hinv15 h64 as ⟨v25, s16, hinv16, h_v25⟩ growing hG carrying h_v2 h_v17 h_v19 dropping h_v24 he_v25 e_v25 v24
-          have h_ite_v31 := (show if_120_eo__24run_5fevaluate s16 v25 v2 ⦃ r s' => s'.Inv ∧ s16.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_120_eo__24run_5fevaluate
+          have h_ite_v31 := (show if_122_eo__24run_5fevaluate s16 v25 v2 ⦃ r s' => s'.Inv ∧ s16.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_122_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s16
             rcases Store.boolean_value_term h_v25 with ⟨hx_26, hbv_26⟩ | ⟨hx_26, hbv_26⟩ | ⟨hx_26, hbv_26⟩
@@ -4979,8 +4991,8 @@ theorem case_69_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s15 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv15 h64 as ⟨v21, s16, hinv16, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 h_v20 dropping hinv15 s15
   step as ⟨e_v22, he_v22⟩
   store_step with Store.builtin_spec_eq s16 e_v22 (by rw [he_v22]; rfl) h_v20 h_v21 hinv16 h64 as ⟨v22, s17, hinv17, h_v22⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v20 h_v21 he_v22 hinv16 e_v22 s16 v20 v21
-  have h_ite_v72 := (show if_126_eo__24run_5fevaluate s17 v22 v5 ⦃ r s' => s'.Inv ∧ s17.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_126_eo__24run_5fevaluate
+  have h_ite_v72 := (show if_128_eo__24run_5fevaluate s17 v22 v5 ⦃ r s' => s'.Inv ∧ s17.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_128_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s17
     rcases Store.boolean_value_term h_v22 with ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩ | ⟨hx_23, hbv_23⟩
@@ -4994,8 +5006,8 @@ theorem case_69_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s21 e_v27 (by rw [he_v27]; rfl) h_v25 h_v26 hinv21 h64 as ⟨v27, s22, hinv22, h_v27⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v25 h_v26 he_v27 e_v27 v25 v26
       step as ⟨e_v28, he_v28⟩
       store_step with Store.builtin_spec_is_z s22 e_v28 (by rw [he_v28]; rfl) h_v27 hinv22 h64 as ⟨v28, s23, hinv23, h_v28⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v27 he_v28 e_v28 v27
-      have h_ite_v51 := (show if_124_eo__24run_5fevaluate s23 v28 v5 ⦃ r s' => s'.Inv ∧ s23.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_124_eo__24run_5fevaluate
+      have h_ite_v51 := (show if_126_eo__24run_5fevaluate s23 v28 v5 ⦃ r s' => s'.Inv ∧ s23.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_126_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s23
         rcases Store.boolean_value_term h_v28 with ⟨hx_29, hbv_29⟩ | ⟨hx_29, hbv_29⟩ | ⟨hx_29, hbv_29⟩
@@ -5009,8 +5021,8 @@ theorem case_69_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s27 e_v33 (by rw [he_v33]; rfl) h_v31 h_v32 hinv27 h64 as ⟨v33, s28, hinv28, h_v33⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v31 h_v32 he_v33 e_v33 v31 v32
           step as ⟨e_v34, he_v34⟩
           store_step with Store.builtin_spec_is_neg s28 e_v34 (by rw [he_v34]; rfl) h_v33 hinv28 h64 as ⟨v34, s29, hinv29, h_v34⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v33 he_v34 e_v34 v33
-          have h_ite_v43 := (show if_123_eo__24run_5fevaluate s29 v34 v5 ⦃ r s' => s'.Inv ∧ s29.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_123_eo__24run_5fevaluate
+          have h_ite_v43 := (show if_125_eo__24run_5fevaluate s29 v34 v5 ⦃ r s' => s'.Inv ∧ s29.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_125_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s29
             rcases Store.boolean_value_term h_v34 with ⟨hx_35, hbv_35⟩ | ⟨hx_35, hbv_35⟩ | ⟨hx_35, hbv_35⟩
@@ -5092,8 +5104,8 @@ theorem case_69_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.builtin_spec_to_z s19 e_v74 (by rw [he_v74]; rfl) h_v73 hinv19 h64 as ⟨v74, s20, hinv20, h_v74⟩ growing hG carrying h_v2 h_v8 h_v72 dropping h_v73 he_v74 hinv19 e_v74 s19 v73
   step as ⟨e_v75, he_v75⟩
   store_step with Store.builtin_spec_is_z s20 e_v75 (by rw [he_v75]; rfl) h_v74 hinv20 h64 as ⟨v75, s21, hinv21, h_v75⟩ growing hG carrying h_v2 h_v8 h_v72 dropping h_v74 he_v75 hinv20 e_v75 s20 v74
-  have h_ite_v89 := (show if_128_eo__24run_5fevaluate s21 v75 v2 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_128_eo__24run_5fevaluate
+  have h_ite_v89 := (show if_130_eo__24run_5fevaluate s21 v75 v2 ⦃ r s' => s'.Inv ∧ s21.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_130_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s21
     rcases Store.boolean_value_term h_v75 with ⟨hx_76, hbv_76⟩ | ⟨hx_76, hbv_76⟩ | ⟨hx_76, hbv_76⟩
@@ -5103,8 +5115,8 @@ theorem case_69_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_to_z s22 e_v77 (by rw [he_v77]; rfl) h_v76 hinv22 h64 as ⟨v77, s23, hinv23, h_v77⟩ growing hG carrying h_v2 h_v8 h_v72 dropping h_v76 he_v77 e_v77 v76
       step as ⟨e_v78, he_v78⟩
       store_step with Store.builtin_spec_is_neg s23 e_v78 (by rw [he_v78]; rfl) h_v77 hinv23 h64 as ⟨v78, s24, hinv24, h_v78⟩ growing hG carrying h_v2 h_v8 h_v72 dropping h_v77 he_v78 e_v78 v77
-      have h_ite_v84 := (show if_127_eo__24run_5fevaluate s24 v78 v2 ⦃ r s' => s'.Inv ∧ s24.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_127_eo__24run_5fevaluate
+      have h_ite_v84 := (show if_129_eo__24run_5fevaluate s24 v78 v2 ⦃ r s' => s'.Inv ∧ s24.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_129_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s24
         rcases Store.boolean_value_term h_v78 with ⟨hx_79, hbv_79⟩ | ⟨hx_79, hbv_79⟩ | ⟨hx_79, hbv_79⟩
@@ -5165,8 +5177,8 @@ theorem case_70_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.builtin_spec_not s4 e_v9 (by rw [he_v9]; rfl) h_v8 hinv4 h64 as ⟨v9, s5, hinv5, h_v9⟩ growing hG carrying h_v2 h_v4 h_v6 dropping h_v8 he_v9 hinv4 e_v9 s4 v8
   step as ⟨e_v10, he_v10⟩
   store_step with Store.builtin_spec_and s5 e_v10 (by rw [he_v10]; rfl) h_v6 h_v9 hinv5 h64 as ⟨v10, s6, hinv6, h_v10⟩ growing hG carrying h_v2 h_v4 dropping h_v6 h_v9 he_v10 hinv5 e_v10 s5 v6 v9
-  have h_ite_v20 := (show if_131_eo__24run_5fevaluate s6 v10 v2 v4 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_131_eo__24run_5fevaluate
+  have h_ite_v20 := (show if_133_eo__24run_5fevaluate s6 v10 v2 v4 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_133_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s6
     rcases Store.boolean_value_term h_v10 with ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩ | ⟨hx_11, hbv_11⟩
@@ -5231,8 +5243,8 @@ theorem case_71_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_binary_u32_spec s17 1#u32 1#u32 (1) (1) rfl rfl (by unfold Tree.okBv; norm_num) hinv17 h64 as ⟨v22, s18, hinv18, h_v22⟩ growing hG carrying h_v2 h_v9 h_v21 dropping hinv17 s17
   step as ⟨e_v23, he_v23⟩
   store_step with Store.builtin_spec_eq s18 e_v23 (by rw [he_v23]; rfl) h_v21 h_v22 hinv18 h64 as ⟨v23, s19, hinv19, h_v23⟩ growing hG carrying h_v2 h_v9 dropping h_v21 h_v22 he_v23 hinv18 e_v23 s18 v21 v22
-  have h_ite_v73 := (show if_135_eo__24run_5fevaluate s19 v23 v2 ⦃ r s' => s'.Inv ∧ s19.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_135_eo__24run_5fevaluate
+  have h_ite_v73 := (show if_137_eo__24run_5fevaluate s19 v23 v2 ⦃ r s' => s'.Inv ∧ s19.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_137_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s19
     rcases Store.boolean_value_term h_v23 with ⟨hx_24, hbv_24⟩ | ⟨hx_24, hbv_24⟩ | ⟨hx_24, hbv_24⟩
@@ -5246,8 +5258,8 @@ theorem case_71_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.builtin_spec_add s23 e_v28 (by rw [he_v28]; rfl) h_v26 h_v27 hinv23 h64 as ⟨v28, s24, hinv24, h_v28⟩ growing hG carrying h_v2 h_v9 dropping h_v26 h_v27 he_v28 e_v28 v26 v27
       step as ⟨e_v29, he_v29⟩
       store_step with Store.builtin_spec_is_z s24 e_v29 (by rw [he_v29]; rfl) h_v28 hinv24 h64 as ⟨v29, s25, hinv25, h_v29⟩ growing hG carrying h_v2 h_v9 dropping h_v28 he_v29 e_v29 v28
-      have h_ite_v52 := (show if_133_eo__24run_5fevaluate s25 v29 v2 ⦃ r s' => s'.Inv ∧ s25.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_133_eo__24run_5fevaluate
+      have h_ite_v52 := (show if_135_eo__24run_5fevaluate s25 v29 v2 ⦃ r s' => s'.Inv ∧ s25.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_135_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s25
         rcases Store.boolean_value_term h_v29 with ⟨hx_30, hbv_30⟩ | ⟨hx_30, hbv_30⟩ | ⟨hx_30, hbv_30⟩
@@ -5261,8 +5273,8 @@ theorem case_71_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with Store.builtin_spec_add s29 e_v34 (by rw [he_v34]; rfl) h_v32 h_v33 hinv29 h64 as ⟨v34, s30, hinv30, h_v34⟩ growing hG carrying h_v2 h_v9 dropping h_v32 h_v33 he_v34 e_v34 v32 v33
           step as ⟨e_v35, he_v35⟩
           store_step with Store.builtin_spec_is_neg s30 e_v35 (by rw [he_v35]; rfl) h_v34 hinv30 h64 as ⟨v35, s31, hinv31, h_v35⟩ growing hG carrying h_v2 h_v9 dropping h_v34 he_v35 e_v35 v34
-          have h_ite_v44 := (show if_132_eo__24run_5fevaluate s31 v35 v2 ⦃ r s' => s'.Inv ∧ s31.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_132_eo__24run_5fevaluate
+          have h_ite_v44 := (show if_134_eo__24run_5fevaluate s31 v35 v2 ⦃ r s' => s'.Inv ∧ s31.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_134_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s31
             rcases Store.boolean_value_term h_v35 with ⟨hx_36, hbv_36⟩ | ⟨hx_36, hbv_36⟩ | ⟨hx_36, hbv_36⟩
@@ -5473,8 +5485,8 @@ theorem case_76_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
   store_step with Store.literal_int_u32_spec s4 0#u32 (0) (by rfl) hinv4 h64 as ⟨v7, s5, hinv5, h_v7⟩ growing hG carrying h_v2 h_v6 dropping hinv4 s4
   step as ⟨e_v8, he_v8⟩
   store_step with Store.builtin_spec_eq s5 e_v8 (by rw [he_v8]; rfl) h_v6 h_v7 hinv5 h64 as ⟨v8, s6, hinv6, h_v8⟩ growing hG carrying h_v2 dropping h_v6 h_v7 he_v8 hinv5 e_v8 s5 v6 v7
-  have h_ite_v49 := (show if_140_eo__24run_5fevaluate s6 v8 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-    unfold if_140_eo__24run_5fevaluate
+  have h_ite_v49 := (show if_142_eo__24run_5fevaluate s6 v8 v2 ⦃ r s' => s'.Inv ∧ s6.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+    unfold if_142_eo__24run_5fevaluate
     have hrem := (hG.rem hrem)
     have hG := Store.Grows.refl s6
     rcases Store.boolean_value_term h_v8 with ⟨hx_9, hbv_9⟩ | ⟨hx_9, hbv_9⟩ | ⟨hx_9, hbv_9⟩
@@ -5501,8 +5513,8 @@ theorem case_76_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
       store_step with Store.literal_binary_u32_spec s15 1#u32 0#u32 (1) (0) rfl rfl (by unfold Tree.okBv; norm_num) hinv15 h64 as ⟨v19, s16, hinv16, h_v19⟩ growing hG carrying h_v2 h_v18 dropping hinv15 s15
       step as ⟨e_v20, he_v20⟩
       store_step with Store.builtin_spec_eq s16 e_v20 (by rw [he_v20]; rfl) h_v18 h_v19 hinv16 h64 as ⟨v20, s17, hinv17, h_v20⟩ growing hG carrying h_v2 dropping h_v18 h_v19 he_v20 hinv16 e_v20 s16 v18 v19
-      have h_ite_v48 := (show if_139_eo__24run_5fevaluate s17 v20 v2 ⦃ r s' => s'.Inv ∧ s17.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-        unfold if_139_eo__24run_5fevaluate
+      have h_ite_v48 := (show if_141_eo__24run_5fevaluate s17 v20 v2 ⦃ r s' => s'.Inv ∧ s17.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+        unfold if_141_eo__24run_5fevaluate
         have hrem := (hG.rem hrem)
         have hG := Store.Grows.refl s17
         rcases Store.boolean_value_term h_v20 with ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩ | ⟨hx_21, hbv_21⟩
@@ -5520,8 +5532,8 @@ theorem case_76_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
           store_step with ih.eo__24bv_5fbitwidth s21 v26 _ hinv21 h64 (hG.rem hrem) h_v26 as ⟨v27, s22, hinv22, h_v27⟩ growing hG carrying h_v2 h_v24 dropping h_v26 hinv21 s21 v26
           step as ⟨e_v28, he_v28⟩
           store_step with Store.builtin_spec_is_z s22 e_v28 (by rw [he_v28]; rfl) h_v27 hinv22 h64 as ⟨v28, s23, hinv23, h_v28⟩ growing hG carrying h_v2 h_v24 dropping h_v27 he_v28 hinv22 e_v28 s22 v27
-          have h_ite_v45 := (show if_138_eo__24run_5fevaluate s23 v28 v2 ⦃ r s' => s'.Inv ∧ s23.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-            unfold if_138_eo__24run_5fevaluate
+          have h_ite_v45 := (show if_140_eo__24run_5fevaluate s23 v28 v2 ⦃ r s' => s'.Inv ∧ s23.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+            unfold if_140_eo__24run_5fevaluate
             have hrem := (hG.rem hrem)
             have hG := Store.Grows.refl s23
             rcases Store.boolean_value_term h_v28 with ⟨hx_29, hbv_29⟩ | ⟨hx_29, hbv_29⟩ | ⟨hx_29, hbv_29⟩
@@ -5531,8 +5543,8 @@ theorem case_76_eo__24run_5fevaluate_spec (n : Nat) (ih : Specs n) (s : Store) (
               store_step with ih.eo__24bv_5fbitwidth s25 v30 _ hinv25 h64 (hG.rem hrem) h_v30 as ⟨v31, s26, hinv26, h_v31⟩ growing hG carrying h_v2 h_v24 dropping h_v30 v30
               step as ⟨e_v32, he_v32⟩
               store_step with Store.builtin_spec_is_neg s26 e_v32 (by rw [he_v32]; rfl) h_v31 hinv26 h64 as ⟨v32, s27, hinv27, h_v32⟩ growing hG carrying h_v2 h_v24 dropping h_v31 he_v32 e_v32 v31
-              have h_ite_v39 := (show if_137_eo__24run_5fevaluate s27 v32 v2 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
-                unfold if_137_eo__24run_5fevaluate
+              have h_ite_v39 := (show if_139_eo__24run_5fevaluate s27 v32 v2 ⦃ r s' => s'.Inv ∧ s27.Grows s' ∧ match r with | core.result.Result.Ok t => Represents.rep s' t (Eo.__eo_ite _ _ _) | core.result.Result.Err _ => True ⦄div from by
+                unfold if_139_eo__24run_5fevaluate
                 have hrem := (hG.rem hrem)
                 have hG := Store.Grows.refl s27
                 rcases Store.boolean_value_term h_v32 with ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩ | ⟨hx_33, hbv_33⟩
