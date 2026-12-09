@@ -267,6 +267,57 @@ fn a_reference_file_ends_its_assertions_at_the_query() {
     );
 }
 
+/// Runs `proof`, named `t.pf`, in a directory of its own with the files
+/// `files`, and returns the error, with the path of the file it is in cut
+/// to the file's name (the error is in one of `files`).
+fn run_in_dir(dir: &str, files: &[(&str, &str)], proof: &str) -> Result<(), String> {
+    let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join(dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    for (name, text) in files {
+        std::fs::write(dir.join(name), text).unwrap();
+    }
+    let path = dir.join("t.pf");
+    std::fs::write(&path, proof).unwrap();
+    let mut st = State::new(Options::default(), Box::new(|_| {}), Box::new(|_| {}));
+    let name = path.to_str().unwrap().to_string();
+    pathos_elab::include_file(&mut st, &name, false, false, None).map_err(|e| {
+        let e = e.to_string();
+        match files.iter().find_map(|(f, _)| e.find(&format!("{f}:"))) {
+            Some(i) => format!("Error: {}", &e[i..]),
+            None => e,
+        }
+    })
+}
+
+/// A signature for the reference files below.
+const REFERENCE_SIGNATURE: &str = "(declare-const Int Type)\n(declare-consts <numeral> Int)\n\
+    (declare-const String Type)\n(declare-consts <string> String)\n\
+    (define @List () eo::List)\n(define @list () eo::List::cons)\n\
+    (declare-parameterized-const = ((T Type :implicit)) (-> T T Bool))\n\
+    (declare-const forall (-> @List Bool Bool) :binder @list)\n\
+    (declare-const f (-> Int Int Bool))\n(declare-const f (-> Int Bool Bool))\n";
+
+/// In a reference file, `((_ f i1 ... in) a1 ... am)` is the application
+/// `(f i1 ... in a1 ... am)`, so that an overload of `f` is resolved by
+/// all its arguments (Ethos #321): before, `(_ f 1)` took the last
+/// overload, and `((_ f 1) 2)` did not type check.
+#[test]
+fn an_indexed_identifier_is_resolved_by_all_the_arguments() {
+    let r = run_in_dir(
+        "reference-indexed-overload",
+        &[
+            ("s.eo", REFERENCE_SIGNATURE),
+            (
+                "r.smt2",
+                "(assert ((_ f 1) true))\n(assert ((_ f 1) 2))\n(check-sat)\n",
+            ),
+        ],
+        "(include \"s.eo\")\n(reference \"r.smt2\")\n(assume @a (f 1 true))\n\
+         (assume @b (f 1 2))\n",
+    );
+    assert_eq!(r, Ok(()));
+}
+
 /// A tab, a line feed or a carriage return in a string literal must be
 /// written as an escape (Ethos #309), as in cvc5.
 #[test]

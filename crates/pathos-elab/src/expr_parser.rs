@@ -77,6 +77,13 @@ struct StackFrame {
     /// The free variables of those terms, one entry per term they are free
     /// in.
     let_free_vars: Vec<Term>,
+    /// The frame of the indexed identifier `(_ f i1 ... in)` at the head of
+    /// an application `((_ f i1 ... in) a1 ... am)` in a reference file
+    /// (`d_flatten`): when it closes, no term is built for it; its
+    /// arguments become the first ones of the (empty) frame of the
+    /// application, which is built as `(f i1 ... in a1 ... am)`
+    /// (cvc5/ethos#321).
+    flatten: bool,
 }
 
 impl StackFrame {
@@ -89,6 +96,7 @@ impl StackFrame {
             is_let: false,
             nlet_terms: 0,
             let_free_vars: Vec::new(),
+            flatten: false,
         }
     }
 }
@@ -159,7 +167,9 @@ impl Parser<'_> {
                             pstack.push(StackFrame::new(ParseCtx::TermAnnotateBody))
                         }
                         Token::Lparen | Token::Symbol | Token::QuotedSymbol => {
-                            if tok == Token::Lparen {
+                            // the term is an application ((_ ...) ...)
+                            let indexed_head = tok == Token::Lparen;
+                            if indexed_head {
                                 // ((_ ... and ((as ... may begin a term
                                 pstack.push(StackFrame::new(ParseCtx::NextArg));
                                 tok = self.lex.next_token()?;
@@ -171,7 +181,9 @@ impl Parser<'_> {
                                     ));
                                 }
                             }
-                            if let Some(t) = self.parse_application_head(tok, &mut pstack)? {
+                            if let Some(t) =
+                                self.parse_application_head(tok, indexed_head, &mut pstack)?
+                            {
                                 ret = Some(t);
                             }
                         }
@@ -203,6 +215,21 @@ impl Parser<'_> {
                         || (sf.args.len() == 1 && Some(sf.args[0]) == self.st.get_var("_"))
                     {
                         return Err(self.lex.parse_error("Expected an operator for _"));
+                    }
+                    // The indexed identifier (_ f i1 ... in) at the head of
+                    // an application ((_ f i1 ... in) a1 ... am) of a
+                    // reference file is the application (f i1 ... in a1 ...
+                    // am), built once with all its arguments: an overload
+                    // of f is resolved by all of them, not by the indices
+                    // only.
+                    if sf.flatten {
+                        for _ in 0..sf.nscopes {
+                            self.st.pop_scope()?;
+                        }
+                        if let Some(app) = pstack.last_mut() {
+                            app.args = sf.args;
+                        }
+                        continue;
                     }
                     if self.st.ck.opts.refuse_capture {
                         self.check_macro_application(&sf)?;
@@ -352,6 +379,7 @@ impl Parser<'_> {
     fn parse_application_head(
         &mut self,
         tok: Token,
+        indexed_head: bool,
         pstack: &mut Vec<StackFrame>,
     ) -> Result<Option<Term>> {
         let name = self.token_str_to_symbol(tok)?;
@@ -379,7 +407,10 @@ impl Parser<'_> {
                     return Ok(Some(self.st.ck.store.mk_lit(Lit::Binary(bv))));
                 }
             }
-            pstack.push(StackFrame::new(ParseCtx::NextArg));
+            pstack.push(StackFrame {
+                flatten: indexed_head,
+                ..StackFrame::new(ParseCtx::NextArg)
+            });
             return Ok(None);
         }
         let v = self.get_var(&name)?;
