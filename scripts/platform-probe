@@ -8,7 +8,9 @@ remaining recursions go before the stack ends.
 
 Both binaries run on the same small inputs, written to a scratch directory
 (--work, default: a temporary one), with that directory as the working
-directory. For each input the exit status (zero or not), standard output
+directory, and with --parse-signature before a signature (*.eo) input
+where the reference has that option (all but one case, which checks the
+error without it). For each input the exit status (zero or not), standard output
 and standard error must be the same, byte for byte, apart from Ethos's
 `Fatal failure within` line. Each difference is printed in full. Where
 Ethos ends on an uncaught C++ exception and pathos reports an error, the
@@ -46,6 +48,23 @@ def run(binary, args, cwd, stdin=b""):
     err = b"\n".join(l for l in p.stderr.split(b"\n")
                      if not l.startswith(b"Fatal failure within"))
     return (p.returncode, p.stdout, err)
+
+
+def signature_args(ref):
+    """The options with which a signature (*.eo) is the input file:
+    `--parse-signature` where the reference's --help names it (Ethos since
+    cvc5/ethos#319, which rejects a *.eo input without it), none before."""
+    return ["--parse-signature"] if b"--parse-signature" in run(ref, ["--help"], None)[1] else []
+
+
+def with_signature_args(args, sig):
+    """`args` with `sig` in front where the input file is a signature
+    (*.eo) and no parse-signature option is there already."""
+    if any("parse-signature" in a for a in args):
+        return list(args)
+    if any(not a.startswith("--") and a.endswith(".eo") for a in args):
+        return [*sig, *args]
+    return list(args)
 
 
 def status_class(code):
@@ -152,15 +171,17 @@ def behaviour_cases(work):
         ("--include that is not there", ["--include=nothing.eo", "ok.eo"], b""),
         ("--reference with a proof", ["--reference=ok.eo", "proof.smt2"], b""),
         ("a correct file", ["ok.eo"], b""),
+        ("a signature without --parse-signature", ["--no-parse-signature", "ok.eo"], b""),
         ("--help", ["--help"], b""),
         ("an unknown option", ["--nope"], b""),
     ]
     return cases
 
 
-def probe_behaviour(ref, cand, work):
+def probe_behaviour(ref, cand, work, sig):
     differing = 0
     for name, args, stdin in behaviour_cases(work):
+        args = with_signature_args(args, sig)
         r = run(ref, args, work, stdin)
         c = run(cand, args, work, stdin)
         same = (status_class(r[0]) == status_class(c[0])
@@ -230,11 +251,12 @@ class IncludeChain:
         return [f"i{self.limit - n}.eo"]
 
 
-def deepest(binary, chain, limit):
+def deepest(binary, chain, limit, sig):
     """The largest n up to `limit` on which the binary answers `correct`,
-    to within 2%, and what it did just past that."""
+    to within 2%, and what it did just past that. `sig`: the options for
+    a signature input (signature_args)."""
     def result(n):
-        return run(binary, chain.args(n), chain.dir)
+        return run(binary, with_signature_args(chain.args(n), sig), chain.dir)
 
     def ok(r):
         return r[0] == 0 and r[1].split() == [b"correct"]
@@ -270,7 +292,7 @@ def describe(failure):
     return f"then exit {code}" + (f", {text[-1][:100]!r}" if text else ", nothing printed")
 
 
-def probe_depths(ref, cand, work):
+def probe_depths(ref, cand, work, sig):
     shallower = 0
     chains = [
         ("f<i> of type (eo::typeof (f<i-1> x))", FileChain(work, "typeof", typeof_chain), 400_000),
@@ -278,8 +300,8 @@ def probe_depths(ref, cand, work):
         ("includes nested", IncludeChain(work, 20_000), 20_000),
     ]
     for name, chain, limit in chains:
-        r, r_fail = deepest(ref, chain, limit)
-        c, c_fail = deepest(cand, chain, limit)
+        r, r_fail = deepest(ref, chain, limit, sig)
+        c, c_fail = deepest(cand, chain, limit, sig)
         verdict = "ok       " if c >= r else "SHALLOWER"
         shallower += c < r
         print(f"  {verdict} {name} (limit tried {limit})")
@@ -306,11 +328,12 @@ def main():
     else:
         work = Path(tempfile.mkdtemp(prefix="platform-probe-")).resolve()
     print(f"platform: {platform.system()} {platform.machine()}; work: {work}")
+    sig = signature_args(ref)
     print("== behaviour")
-    bad = probe_behaviour(ref, cand, work / "behaviour")
+    bad = probe_behaviour(ref, cand, work / "behaviour", sig)
     if not args.no_depths:
         print("== depths")
-        bad += probe_depths(ref, cand, work / "depths")
+        bad += probe_depths(ref, cand, work / "depths", sig)
     if not args.work:
         shutil.rmtree(work, ignore_errors=True)
     print(f"{bad} problem(s)" if bad else "no differences")

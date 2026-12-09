@@ -16,6 +16,7 @@ const HELP: &str = "        --include=X: includes the file specified by X.
  --no-normalize-dec: do not treat decimal literals as syntax sugar for rational literals.
  --no-normalize-hex: do not treat hexadecimal literals as syntax sugar for binary literals.
      --no-parse-let: do not treat let in reference files as a builtin symbol for specifying terms having shared subterms.
+  --parse-signature: allow the input file to be a signature file (*.eo).
      --no-print-dag: do not dagify the output of terms in error messages and trace messages.
 --no-rule-sym-table: do not use a separate symbol table for proof rules and declared terms.
       --reference=X: includes the file specified by X as a reference file.
@@ -196,8 +197,16 @@ fn run(inv: Invocation) -> Result<String> {
     }
     match &inv.file {
         Some(file) => {
-            // files named *.eo are signatures
+            // files named *.eo are signatures, read only on request, so
+            // that a proof named *.eo is not taken for one (the option may
+            // also have been set by an included file)
             let is_signature = file.ends_with(".eo");
+            if is_signature && !st.ck.opts.parse_signature {
+                return Err(Error::plain(format!(
+                    "\"{file}\" is a signature file (*.eo), which is read only with \
+                     --parse-signature. Proofs should not be named *.eo."
+                )));
+            }
             include_file(&mut st, file, is_signature, false, None)?;
         }
         None => {

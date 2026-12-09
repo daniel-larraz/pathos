@@ -23,6 +23,10 @@ pub struct Options {
     pub rule_sym_table: bool,
     /// Require the last step at level zero to prove false.
     pub require_proof_of_false: bool,
+    /// Allow the file given on the command line to be a signature (`*.eo`).
+    /// Without it, such a file is an error, so that a proof is not taken
+    /// for a signature because of its name (cvc5/ethos#319).
+    pub parse_signature: bool,
     pub normalize_decimal: bool,
     pub normalize_hexadecimal: bool,
     pub normalize_numeral: bool,
@@ -77,6 +81,7 @@ impl Default for Options {
             stats_compact: false,
             rule_sym_table: true,
             require_proof_of_false: false,
+            parse_signature: false,
             normalize_decimal: true,
             normalize_hexadecimal: true,
             normalize_numeral: false,
@@ -121,6 +126,7 @@ impl Options {
             }
             "rule-sym-table" => self.rule_sym_table = val,
             "require-proof-of-false" => self.require_proof_of_false = val,
+            "parse-signature" => self.parse_signature = val,
             "normalize-dec" => self.normalize_decimal = val,
             "normalize-num" => self.normalize_numeral = val,
             "normalize-hex" => self.normalize_hexadecimal = val,

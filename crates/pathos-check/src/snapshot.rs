@@ -17,7 +17,9 @@ impl Options {
     /// The options that decide what a signature loads as, one byte each, and
     /// the maximum code point. A snapshot is only used under the options it
     /// was written with. The statistics options and `require-proof-of-false`
-    /// are not here: they only change what is printed at the end.
+    /// are not here: they only change what is printed at the end; nor is
+    /// `parse-signature`, which only decides whether the command line may
+    /// name a signature.
     pub fn snapshot_key(&self) -> Vec<u8> {
         let mut key = [
             self.print_dag,
