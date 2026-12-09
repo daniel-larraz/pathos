@@ -16,10 +16,11 @@ const HELP: &str = "        --include=X: includes the file specified by X.
  --no-normalize-dec: do not treat decimal literals as syntax sugar for rational literals.
  --no-normalize-hex: do not treat hexadecimal literals as syntax sugar for binary literals.
      --no-parse-let: do not treat let in reference files as a builtin symbol for specifying terms having shared subterms.
+  --parse-signature: allow the input file to be a signature file (*.eo).
      --no-print-dag: do not dagify the output of terms in error messages and trace messages.
 --no-rule-sym-table: do not use a separate symbol table for proof rules and declared terms.
       --reference=X: includes the file specified by X as a reference file.
---reference-define-fun-ho: in reference files, assume a define-fun with arguments as the higher-order equality (= f (lambda (x) t)) instead of (forall (x) (= (f x) t)).
+--reference-define-fun=X: in reference files, interpret define-fun and define-const as reference assertions, where a define-fun with arguments is (forall (x) (= (f x) t)) if X is quant (the default) or (= f (lambda (x) t)) if X is ho, or, if X is macro, as definitions that are expanded, where an expansion that would capture a variable, or a use other than as the head of an application to one argument per parameter, is an error.
 --require-proof-of-false: require the last proof step at level zero to prove false.
       --show-config: displays the build information for this binary.
             --stats: enables detailed statistics.
@@ -79,6 +80,14 @@ fn parse_args(args: &[String]) -> Result<Parsed> {
                     pathos_term::MIN_MAX_CODE_POINT,
                     pathos_term::MAX_MAX_CODE_POINT,
                     pathos_term::MAX_MAX_CODE_POINT
+                )));
+            }
+            continue;
+        }
+        if let Some(val) = arg.strip_prefix("--reference-define-fun=") {
+            if !opts.set_option_value("reference-define-fun", val) {
+                return Err(Error::plain(format!(
+                    "invalid value for --reference-define-fun: \"{val}\", must be quant, ho or macro"
                 )));
             }
             continue;
@@ -196,8 +205,16 @@ fn run(inv: Invocation) -> Result<String> {
     }
     match &inv.file {
         Some(file) => {
-            // files named *.eo are signatures
+            // files named *.eo are signatures, read only on request, so
+            // that a proof named *.eo is not taken for one (the option may
+            // also have been set by an included file)
             let is_signature = file.ends_with(".eo");
+            if is_signature && !st.ck.opts.parse_signature {
+                return Err(Error::plain(format!(
+                    "\"{file}\" is a signature file (*.eo), which is read only with \
+                     --parse-signature. Proofs should not be named *.eo."
+                )));
+            }
             include_file(&mut st, file, is_signature, false, None)?;
         }
         None => {

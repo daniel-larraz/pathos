@@ -1,6 +1,6 @@
 //! Parsing and running commands (`cmd_parser.cpp` in Ethos).
 
-use pathos_check::{Attr, Step};
+use pathos_check::{Attr, ReferenceDefineFun, Step};
 use pathos_syntax::{Error, Result, Token};
 use pathos_term::{Integer, Kind, Limit, SymbolKind, Term};
 
@@ -290,6 +290,8 @@ impl Parser<'_> {
                         if val == "true" || val == "false" {
                             let val = val == "true";
                             success = self.st.ck.opts.set_option(&key, val);
+                        } else {
+                            success = self.st.ck.opts.set_option_value(&key, val);
                         }
                     }
                     if !success {
@@ -518,6 +520,7 @@ impl Parser<'_> {
         let mut dtlist = Vec::new();
         for (name, &arity) in dnames.iter().zip(arities) {
             let t = self.st.ck.mk_type_constant(name, arity);
+            self.ensure_no_macro_overload(name, t)?;
             if !self.st.bind(name, t) {
                 return Ok(false);
             }
@@ -545,6 +548,7 @@ impl Parser<'_> {
                 let ty = self.st.ck.mk_type();
                 for sym in &sym_list {
                     let t = self.st.ck.mk_symbol(SymbolKind::Param, sym, ty);
+                    self.ensure_no_macro_overload(sym, t)?;
                     if !self.st.bind(sym, t) {
                         return Ok(false);
                     }
@@ -560,6 +564,7 @@ impl Parser<'_> {
             let mut rebind_dt = false;
             if i >= arities.len() {
                 let t = self.st.ck.mk_type_constant(&dnames[i], params.len());
+                self.ensure_no_macro_overload(&dnames[i], t)?;
                 if !self.st.bind(&dnames[i], t) {
                     return Ok(false);
                 }
@@ -592,6 +597,7 @@ impl Parser<'_> {
                 self.st.pop_scope()?;
             }
             for (name, t) in to_bind {
+                self.ensure_no_macro_overload(&name, t)?;
                 if !self.st.bind(&name, t) {
                     return Ok(false);
                 }
@@ -797,10 +803,15 @@ impl Parser<'_> {
         self.st.push_scope();
         let name = self.parse_symbol()?;
         let mut pattr_map: Vec<(Term, AttrMap)> = Vec::new();
-        // In a reference file, define-fun and define-const are always
-        // assertions about the symbol, never macros: expanding a macro would
-        // substitute its arguments into a body that may bind variables.
-        let define_as_reference_assert = tok != Token::Define && self.is_reference;
+        // In a reference file, define-fun and define-const are by default
+        // assertions about the symbol. With --reference-define-fun=macro
+        // they are macros instead, whose expansion substitutes the
+        // arguments into the body without renaming the variables it binds,
+        // so an expansion that would capture one is an error
+        // (`ensure_valid_macro_app`).
+        let define_as_reference_assert = tok != Token::Define
+            && self.is_reference
+            && self.st.ck.opts.reference_define_fun != ReferenceDefineFun::Macro;
         let mut vars = Vec::new();
         if tok != Token::DefineConst {
             // Assertions range over variables of the object language;
@@ -866,7 +877,7 @@ impl Parser<'_> {
                 expr = self.st.ck.mk_symbol(SymbolKind::Const, &name, ft);
                 // The binder, like `=`, is not builtin: the signature must
                 // define it, as a binder.
-                let is_forall = !self.st.ck.opts.reference_define_fun_ho;
+                let is_forall = self.st.ck.opts.reference_define_fun != ReferenceDefineFun::Ho;
                 let bname = if is_forall { "forall" } else { "lambda" };
                 let binder = self
                     .st
@@ -903,6 +914,11 @@ impl Parser<'_> {
             if !vars.is_empty() {
                 let vl = self.st.ck.mk_expr(Kind::TUPLE, &vars);
                 expr = self.st.ck.mk_expr(Kind::LAMBDA, &[vl, expr]);
+                // a define-fun in a reference file is expanded avoiding
+                // capture
+                if self.is_reference {
+                    self.mark_reference_macro(expr, &name);
+                }
             }
             if tok == Token::Define {
                 self.refuse_attributes("define")?;

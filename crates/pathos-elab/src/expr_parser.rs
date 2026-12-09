@@ -77,6 +77,13 @@ struct StackFrame {
     /// The free variables of those terms, one entry per term they are free
     /// in.
     let_free_vars: Vec<Term>,
+    /// The frame of the indexed identifier `(_ f i1 ... in)` at the head of
+    /// an application `((_ f i1 ... in) a1 ... am)` in a reference file
+    /// (`d_flatten`): when it closes, no term is built for it; its
+    /// arguments become the first ones of the (empty) frame of the
+    /// application, which is built as `(f i1 ... in a1 ... am)`
+    /// (cvc5/ethos#321).
+    flatten: bool,
 }
 
 impl StackFrame {
@@ -89,6 +96,7 @@ impl StackFrame {
             is_let: false,
             nlet_terms: 0,
             let_free_vars: Vec::new(),
+            flatten: false,
         }
     }
 }
@@ -159,7 +167,9 @@ impl Parser<'_> {
                             pstack.push(StackFrame::new(ParseCtx::TermAnnotateBody))
                         }
                         Token::Lparen | Token::Symbol | Token::QuotedSymbol => {
-                            if tok == Token::Lparen {
+                            // the term is an application ((_ ...) ...)
+                            let indexed_head = tok == Token::Lparen;
+                            if indexed_head {
                                 // ((_ ... and ((as ... may begin a term
                                 pstack.push(StackFrame::new(ParseCtx::NextArg));
                                 tok = self.lex.next_token()?;
@@ -171,7 +181,9 @@ impl Parser<'_> {
                                     ));
                                 }
                             }
-                            if let Some(t) = self.parse_application_head(tok, &mut pstack)? {
+                            if let Some(t) =
+                                self.parse_application_head(tok, indexed_head, &mut pstack)?
+                            {
                                 ret = Some(t);
                             }
                         }
@@ -204,6 +216,22 @@ impl Parser<'_> {
                     {
                         return Err(self.lex.parse_error("Expected an operator for _"));
                     }
+                    // The indexed identifier (_ f i1 ... in) at the head of
+                    // an application ((_ f i1 ... in) a1 ... am) of a
+                    // reference file is the application (f i1 ... in a1 ...
+                    // am), built once with all its arguments: an overload
+                    // of f is resolved by all of them, not by the indices
+                    // only.
+                    if sf.flatten {
+                        for _ in 0..sf.nscopes {
+                            self.st.pop_scope()?;
+                        }
+                        if let Some(app) = pstack.last_mut() {
+                            app.args = sf.args;
+                        }
+                        continue;
+                    }
+                    self.ensure_valid_macro_app(&sf.args)?;
                     if self.st.ck.opts.refuse_capture {
                         self.check_macro_application(&sf)?;
                     }
@@ -352,6 +380,7 @@ impl Parser<'_> {
     fn parse_application_head(
         &mut self,
         tok: Token,
+        indexed_head: bool,
         pstack: &mut Vec<StackFrame>,
     ) -> Result<Option<Term>> {
         let name = self.token_str_to_symbol(tok)?;
@@ -379,7 +408,10 @@ impl Parser<'_> {
                     return Ok(Some(self.st.ck.store.mk_lit(Lit::Binary(bv))));
                 }
             }
-            pstack.push(StackFrame::new(ParseCtx::NextArg));
+            pstack.push(StackFrame {
+                flatten: indexed_head,
+                ..StackFrame::new(ParseCtx::NextArg)
+            });
             return Ok(None);
         }
         let v = self.get_var(&name)?;
@@ -1198,6 +1230,157 @@ impl Parser<'_> {
         Ok(())
     }
 
+    /// Marks `lam` as the macro for `name` that a `define-fun` of this
+    /// reference file defines (`markReferenceMacro`), with
+    /// `--reference-define-fun=macro`: unlike other macros, its
+    /// applications are checked for capture (`ensure_valid_macro_app`).
+    pub(crate) fn mark_reference_macro(&mut self, lam: Term, name: &str) {
+        self.ref_macros.insert(lam, name.to_string());
+    }
+
+    /// `e` is being bound to `name`: an error if `name` is bound already
+    /// and either `e` or what `name` is bound to is a macro marked by
+    /// `mark_reference_macro` (`ensureNoMacroOverload`). Otherwise an
+    /// application by that name could be resolved to the macro, and
+    /// expanded without the checks of `ensure_valid_macro_app`.
+    pub(crate) fn ensure_no_macro_overload(&mut self, name: &str, e: Term) -> Result<()> {
+        if self.ref_macros.is_empty() {
+            return Ok(());
+        }
+        // a macro is never overloaded, so its name stays bound to it until
+        // it is forgotten, as by a reset
+        let Some(prev) = self.st.get_var(name) else {
+            return Ok(());
+        };
+        if self.ref_macros.contains_key(&e) {
+            return Err(self.lex.parse_error(format!(
+                "The definition of {name} has the name of another symbol, which is not \
+                 supported when definitions are expanded."
+            )));
+        }
+        if self.ref_macros.contains_key(&prev) {
+            return Err(self.lex.parse_error(format!(
+                "The symbol {name} has the name of a definition, which is not supported when \
+                 definitions are expanded."
+            )));
+        }
+        Ok(())
+    }
+
+    /// If `t` is the application of a binder to a term in the scope of its
+    /// variables, `((f vl) b)` with `f` a `:binder` or a `:let-binder`, or
+    /// more generally `((...((f vl) b1) ...) b)`, the list `vl` it binds
+    /// in `b` (`getBinderList`).
+    fn binder_list(&self, t: Term) -> Option<Term> {
+        let store = &self.st.ck.store;
+        if store.kind(t) != Kind::APPLY || store.num_children(t) != 2 {
+            return None;
+        }
+        let mut op = store.child(t, 0);
+        while store.kind(op) == Kind::APPLY && store.num_children(op) == 2 {
+            let a = self.st.ck.attribute_kind(store.child(op, 0));
+            if a == Attr::Binder || a == Attr::LetBinder {
+                return Some(store.child(op, 1));
+            }
+            op = store.child(op, 0);
+        }
+        None
+    }
+
+    /// Checks the application `args`, headed by `args[0]`, for the macros
+    /// marked by `mark_reference_macro` (`ensureValidMacroApp`): an error
+    /// if one of its arguments is such a macro, which is supported only as
+    /// the head of an application; or if its head is one and it is applied
+    /// to other than one argument per parameter, or expanding it would
+    /// capture a variable: one free in an argument and bound in the body
+    /// by a binder in whose scope the parameter occurs. A `:let-binder` is
+    /// taken, conservatively, to bind every variable of its bindings.
+    fn ensure_valid_macro_app(&mut self, args: &[Term]) -> Result<()> {
+        if self.ref_macros.is_empty() {
+            return Ok(());
+        }
+        // Applications are built bottom-up, so checking the arguments of
+        // each covers every use.
+        for a in &args[1..] {
+            if let Some(name) = self.ref_macros.get(a) {
+                return Err(self.lex.parse_error(format!(
+                    "The definition of {name} is used as an argument, which is not supported \
+                     when definitions are expanded."
+                )));
+            }
+        }
+        let hd = args[0];
+        let Some(name) = self.ref_macros.get(&hd).cloned() else {
+            return Ok(());
+        };
+        let store = &self.st.ck.store;
+        let params = store.children(store.child(hd, 0)).to_vec();
+        let body = store.child(hd, 1);
+        if params.len() != args.len() - 1 {
+            return Err(self.lex.parse_error(format!(
+                "The definition of {name} is applied to {} arguments, but has {} parameters. \
+                 Only applications to one argument per parameter are supported when \
+                 definitions are expanded.",
+                args.len() - 1,
+                params.len()
+            )));
+        }
+        // the variables free in the argument of each parameter, for the
+        // parameters whose argument has any: only these can be captured
+        let mut afvs = Vec::new();
+        for (&p, &a) in params.iter().zip(&args[1..]) {
+            let fvs = self.free_vars(a);
+            if !fvs.is_empty() {
+                afvs.push((p, fvs));
+            }
+        }
+        if afvs.is_empty() {
+            return Ok(());
+        }
+        // A binder ((f vl) b) in the body captures the variables of vl that
+        // are free in the argument for a parameter occurring in b.
+        // Parameters are never bound, so a parameter occurs in b if and
+        // only if it is free there. A subterm without parameters cannot
+        // capture.
+        let mut visited = rustc_hash::FxHashSet::default();
+        let mut visit = vec![body];
+        while let Some(cur) = visit.pop() {
+            if self.st.ck.store.is_ground(cur) || !visited.insert(cur) {
+                continue;
+            }
+            visit.extend_from_slice(self.st.ck.store.children(cur));
+            let Some(vl) = self.binder_list(cur) else {
+                continue;
+            };
+            // the variables vl binds once the arguments are put in place,
+            // with those of the arguments for the parameters in vl
+            let mut bvs = self.free_vars(vl).to_vec();
+            for (p, fvs) in &afvs {
+                if self.st.ck.has_variable(vl, *p) {
+                    bvs.extend_from_slice(fvs);
+                }
+            }
+            let b = self.st.ck.store.child(cur, 1);
+            for (p, fvs) in &afvs {
+                let Some(&v) = fvs.iter().find(|v| bvs.contains(v)) else {
+                    continue;
+                };
+                if !self.st.ck.has_variable(b, *p) {
+                    continue;
+                }
+                return Err(self.lex.parse_error(format!(
+                    "Expanding the definition of {name} would capture the variable {}, which is \
+                     free in the argument for its parameter {} and bound in its body. Since \
+                     definitions are expanded without renaming bound variables, rename the \
+                     bound variable.",
+                    self.st.ck.show(v),
+                    self.st.ck.show(*p)
+                )));
+            }
+        }
+        Ok(())
+    }
+
     pub(crate) fn get_proof_rule(&mut self, name: &str) -> Result<Term> {
         let Some(v) = self.st.get_proof_rule(name) else {
             return Err(self
@@ -1213,6 +1396,7 @@ impl Parser<'_> {
     }
 
     pub(crate) fn bind(&mut self, name: &str, e: Term) -> Result<()> {
+        self.ensure_no_macro_overload(name, e)?;
         if !self.st.bind(name, e) {
             return Err(self.lex.parse_error(format!(
                 "Failed to bind symbol {name}, since the symbol has already been defined"

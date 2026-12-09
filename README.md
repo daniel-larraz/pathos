@@ -69,7 +69,7 @@ how a proof is checked.
 `pathos-eo` checks proofs against any Eunoia signature by interpreting it,
 as the `ethos` checker does. It takes the same inputs and options, and
 gives the same verdicts and the same error messages, with the same
-positions; it is checked against Ethos `60552d6d` (`main` on 2026-12-07)
+positions; it is checked against Ethos `4ee814e0` (`main` on 2026-12-09)
 by differential testing on the six platforms Ethos's CI covers (Linux,
 macOS and Windows, each on x86-64 and arm64). It is not part of the
 verified pipeline, and pathos no longer aims to replace Ethos with it; it
@@ -89,7 +89,8 @@ Every option of `ethos` works the same way in `pathos-eo` (`pathos-eo
 its output is kept identical to Ethos's:
 
 - `--write-snapshot=FILE SIG.eo` loads a signature and saves the checker's
-  state to `FILE`.
+  state to `FILE`. It needs no `--parse-signature`: the file it is given
+  is a signature by what the option is.
 - `--snapshot=FILE` starts from that state instead of loading the
   signature again, which roughly halves the time on cvc5's proofs.
   A snapshot whose signature files have changed, or which is damaged,

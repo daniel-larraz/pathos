@@ -12,8 +12,9 @@ use std::path::PathBuf;
 use std::process::{Command, Output};
 use std::time::{Duration, Instant};
 
-/// Runs `pathos-eo` on `input`, with an address space of at most 1 GiB
-/// where `ulimit -v` can set one.
+/// Runs `pathos-eo` on the signature `input` (with `--parse-signature`,
+/// as Ethos's tests/CMakeLists.txt runs a *.eo file since cvc5/ethos#319),
+/// with an address space of at most 1 GiB where `ulimit -v` can set one.
 fn run(name: &str, input: &str) -> (Output, Duration) {
     let dir = std::env::temp_dir().join(format!("pathos-limits-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
@@ -24,12 +25,15 @@ fn run(name: &str, input: &str) -> (Output, Duration) {
     let out = if cfg!(unix) {
         Command::new("sh")
             .arg("-c")
-            .arg("ulimit -v 1048576 2>/dev/null; exec \"$0\" \"$1\"")
+            .arg("ulimit -v 1048576 2>/dev/null; exec \"$0\" --parse-signature \"$1\"")
             .arg(bin)
             .arg(&file)
             .output()
     } else {
-        Command::new(bin).arg(&file).output()
+        Command::new(bin)
+            .arg("--parse-signature")
+            .arg(&file)
+            .output()
     }
     .unwrap();
     let elapsed = start.elapsed();

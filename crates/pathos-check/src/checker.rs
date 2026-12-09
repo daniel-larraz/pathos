@@ -9,6 +9,20 @@ use pathos_term::{Integer, Kind, Lit, LitKind, SymbolKind, Term, TermStore};
 use crate::attr::{AppInfo, Attr};
 use crate::stats::Stats;
 
+/// How a `define-fun` or `define-const` in a reference file is read.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum ReferenceDefineFun {
+    /// A reference assertion; with parameters, the quantified formula
+    /// `(forall (x1 ... xn) (= (f x1 ... xn) t))`. The default.
+    Quant,
+    /// A reference assertion; with parameters, the higher-order equality
+    /// `(= f (lambda (x1 ... xn) t))`.
+    Ho,
+    /// A macro, expanded in the rest of the file and not a reference
+    /// assertion. An expansion that would capture a variable is an error.
+    Macro,
+}
+
 /// The options of Ethos that the checker reads.
 #[derive(Clone, Debug)]
 pub struct Options {
@@ -23,13 +37,16 @@ pub struct Options {
     pub rule_sym_table: bool,
     /// Require the last step at level zero to prove false.
     pub require_proof_of_false: bool,
+    /// Allow the file given on the command line to be a signature (`*.eo`).
+    /// Without it, such a file is an error, so that a proof is not taken
+    /// for a signature because of its name (cvc5/ethos#319).
+    pub parse_signature: bool,
     pub normalize_decimal: bool,
     pub normalize_hexadecimal: bool,
     pub normalize_numeral: bool,
-    /// In reference files, read a `define-fun` with arguments as the
-    /// higher-order equality `(= f (lambda (x) t))` instead of
-    /// `(forall (x) (= (f x) t))`.
-    pub reference_define_fun_ho: bool,
+    /// How `define-fun` and `define-const` in reference files are read
+    /// (`--reference-define-fun=X`, cvc5/ethos#322).
+    pub reference_define_fun: ReferenceDefineFun,
     /// Read string literals and bound variables' names as logos does: as
     /// UTF-8, a character being a code point, where Ethos takes each byte
     /// as one; and with every character a string literal holds, where
@@ -77,10 +94,11 @@ impl Default for Options {
             stats_compact: false,
             rule_sym_table: true,
             require_proof_of_false: false,
+            parse_signature: false,
             normalize_decimal: true,
             normalize_hexadecimal: true,
             normalize_numeral: false,
-            reference_define_fun_ho: false,
+            reference_define_fun: ReferenceDefineFun::Quant,
             keep_all_chars: false,
             refuse_capture: false,
             logos_commands: false,
@@ -121,10 +139,27 @@ impl Options {
             }
             "rule-sym-table" => self.rule_sym_table = val,
             "require-proof-of-false" => self.require_proof_of_false = val,
+            "parse-signature" => self.parse_signature = val,
             "normalize-dec" => self.normalize_decimal = val,
             "normalize-num" => self.normalize_numeral = val,
             "normalize-hex" => self.normalize_hexadecimal = val,
-            "reference-define-fun-ho" => self.reference_define_fun_ho = val,
+            _ => return false,
+        }
+        true
+    }
+
+    /// Sets the option named `key`, whose value is not Boolean, to `val`
+    /// (`setOptionValue`). Returns false for an unknown option or value.
+    pub fn set_option_value(&mut self, key: &str, val: &str) -> bool {
+        match key {
+            "reference-define-fun" => {
+                self.reference_define_fun = match val {
+                    "quant" => ReferenceDefineFun::Quant,
+                    "ho" => ReferenceDefineFun::Ho,
+                    "macro" => ReferenceDefineFun::Macro,
+                    _ => return false,
+                }
+            }
             _ => return false,
         }
         true
