@@ -58,11 +58,69 @@ theorem lit_clone_eq (l : lit.Lit) : lit.Lit.Insts.CoreCloneClone.clone l = ok l
     num.Rational.clone_spec, bitvec_clone_eq, eostring_clone_eq, lift,
     core.clone.impls.CloneBool.clone]
 
+/-- The operators that `builtin_boolean` computes on Boolean literals
+without making `Lit`s of them. -/
+def boolOp : kind.EvalOp → Bool
+  | kind.EvalOp.Not | kind.EvalOp.And | kind.EvalOp.Or | kind.EvalOp.Xor => true
+  | _ => false
+
+/-- What `builtin_boolean` gives two Booleans for a binary operator. -/
+def boolOp2 : kind.EvalOp → Bool → Bool → Bool
+  | kind.EvalOp.And, p, q => p && q
+  | kind.EvalOp.Or, p, q => p || q
+  | _, p, q => p != q
+
+/-- `builtin_boolean` answers nothing, and leaves the store, for an operator
+it does not compute. -/
+theorem Store.builtin_boolean_other (s : Store) (op : kind.EvalOp) (args : Slice Term)
+    (h : boolOp op = false) : Store.builtin_boolean s op args = ok (none, s) := by
+  unfold Store.builtin_boolean
+  cases op <;> simp_all [boolOp]
+
+/-- The rest of `builtin_literal`, after `builtin_boolean` answers nothing,
+for an operator other than `eo::extract` and `eo::concat`, the two whose
+limits it checks before evaluating: the literals, evaluated. -/
+noncomputable def Store.builtinLiteralRest (s : Store) (op : kind.EvalOp) (args : Slice Term) :
+    Result ((core.result.Result Term CheckError) × Store) := do
+  let o ← Store.literals s args
+  match o with
+  | none =>
+    let t ← Store.stuck s
+    ok (core.result.Result.Ok t, s)
+  | some lits =>
+    let o1 ← lit.Lit.evaluate op (alloc.vec.Vec.deref lits)
+    match o1 with
+    | none =>
+      let t ← Store.stuck s
+      ok (core.result.Result.Ok t, s)
+    | some literal => Store.literal s literal
+
 /-- `builtin_literal` for an operator other than `eo::extract` and
-`eo::concat`, the two whose limits it checks before evaluating: the
+`eo::concat`: `builtin_boolean`, then, if it answers nothing, the
 literals, evaluated. -/
-theorem Store.builtin_literal_plain (s : Store) (op : kind.EvalOp) (args : Slice Term)
+theorem Store.builtin_literal_split (s : Store) (op : kind.EvalOp) (args : Slice Term)
     (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) :
+    Store.builtin_literal s op args = (do
+      let (o, s1) ← Store.builtin_boolean s op args
+      match o with
+      | some r => ok (r, s1)
+      | none => Store.builtinLiteralRest s1 op args) := by
+  have e1 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Extract = ok false := by
+    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
+  have e2 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Concat = ok false := by
+    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
+  unfold Store.builtin_literal Store.builtinLiteralRest
+  simp only [e1, e2, Std.bind_ok, Bool.false_eq_true, ite_false]
+  congr 1
+  funext p
+  obtain ⟨o, s1⟩ := p
+  cases o <;> rfl
+
+/-- `builtin_literal` for an operator other than `eo::extract` and
+`eo::concat`, the two whose limits it checks before evaluating, and other
+than the Boolean ones `builtin_boolean` computes: the literals, evaluated. -/
+theorem Store.builtin_literal_plain (s : Store) (op : kind.EvalOp) (args : Slice Term)
+    (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) (h3 : boolOp op = false) :
     Store.builtin_literal s op args = (do
       let o ← Store.literals s args
       match o with
@@ -76,12 +134,8 @@ theorem Store.builtin_literal_plain (s : Store) (op : kind.EvalOp) (args : Slice
           let t ← Store.stuck s
           ok (core.result.Result.Ok t, s)
         | some literal => Store.literal s literal) := by
-  have e1 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Extract = ok false := by
-    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
-  have e2 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Concat = ok false := by
-    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
-  unfold Store.builtin_literal
-  simp only [e1, e2, Std.bind_ok, Bool.false_eq_true, ite_false]
+  rw [Store.builtin_literal_split s op args h1 h2, Store.builtin_boolean_other s op args h3]
+  simp only [Std.bind_ok]
   rfl
 
 /-- `literal_of` on a handle: its literal, if it is one. -/
@@ -337,7 +391,7 @@ theorem Store.builtin_spec_len (s : Store) (args : Slice Term) {a : Term} {x : E
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun) (by rfl)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -644,6 +698,103 @@ theorem eo_and_binary (w n1 n2 : Int) (h1 : Tree.okBv w n1) (h2 : Tree.okBv w n2
       exact bv_and_toInt_emod w.toNat n1 n2 hn1 hn2 hn1' hn2'
   simp [Eo.__eo_and, Eo.__eo_requires, SmtEval.native_ite, Eo.native_teq, SmtEval.native_not, hv]
 
+/-- What a handle of a Boolean literal stands for. -/
+theorem Store.rep_of_boolean_data {s : Store} {a : Term} {x : Eo.Term} {b : Bool}
+    (ha : s.Rep a x) (hd : s.nodes.val[a.val]! = TermData.Literal (lit.Lit.Boolean b)) :
+    x = Eo.Term.Boolean b := by
+  have hl : TermData.Literal (lit.Lit.Boolean b) = TermData.Literal (lit.Lit.Boolean b) := rfl
+  rcases Store.rep_lit ha hd with ⟨b', rfl, h⟩ | ⟨_, _, h⟩ | ⟨_, _, h⟩ | ⟨_, _, h⟩ |
+      ⟨_, _, _, h, _⟩
+  · cases h; rfl
+  all_goals cases h
+
+/-- `builtin_boolean` on two handles: nothing, with the store as it was, or
+for two Boolean literals the operator's Boolean. -/
+theorem Store.builtin_boolean_two (s : Store) (hinv : s.Inv) (h64 : Platform64)
+    (op : kind.EvalOp) (args : Slice Term) {a b : Term} (hargs : args.val = [a, b]) :
+    Store.builtin_boolean s op args ⦃ o s' =>
+      match o with
+      | none => s' = s
+      | some r => s'.Inv ∧ s.Grows s' ∧ ∃ p q : Bool,
+          s.nodes.val[a.val]! = TermData.Literal (lit.Lit.Boolean p) ∧
+          s.nodes.val[b.val]! = TermData.Literal (lit.Lit.Boolean q) ∧
+          match r with
+          | core.result.Result.Ok t => s'.Rep t (Eo.Term.Boolean (boolOp2 op p q))
+          | core.result.Result.Err _ => True ⦄div := by
+  have hlen : Slice.len args = 2#usize := by
+    apply UScalar.eq_of_val_eq; simp [Slice.len, hargs]
+  have h0 : Slice.index_usize args 0#usize = ok a := by simp [Slice.index_usize, hargs]
+  have h1 : Slice.index_usize args 1#usize = ok b := by simp [Slice.index_usize, hargs]
+  have hfin : ∀ (p q c : Bool), c = boolOp2 op p q →
+      s.nodes.val[a.val]! = TermData.Literal (lit.Lit.Boolean p) →
+      s.nodes.val[b.val]! = TermData.Literal (lit.Lit.Boolean q) →
+      (do
+        let (r1, self1) ← Store.boolean s c
+        ok (some r1, self1)) ⦃ o s' =>
+      match o with
+      | none => s' = s
+      | some r => s'.Inv ∧ s.Grows s' ∧ ∃ p q : Bool,
+          s.nodes.val[a.val]! = TermData.Literal (lit.Lit.Boolean p) ∧
+          s.nodes.val[b.val]! = TermData.Literal (lit.Lit.Boolean q) ∧
+          match r with
+          | core.result.Result.Ok t => s'.Rep t (Eo.Term.Boolean (boolOp2 op p q))
+          | core.result.Result.Err _ => True ⦄div := by
+    intro p q c hc hp hq
+    step with Store.boolean_spec s c hinv h64 as ⟨r, s1, hinv1, hg1, hr1⟩
+    simp only [WP.dspec_ok, WP.uncurry'_pair]
+    refine ⟨hinv1, hg1, p, q, hp, hq, ?_⟩
+    rw [← hc]; exact hr1
+  unfold Store.builtin_boolean
+  cases op
+  case And | Or | Xor =>
+    simp only [hlen, h0, h1, bne_self_eq_false, Bool.false_eq_true, ite_false, Std.bind_ok]
+    step with Store.bool_lit_some as ⟨o1, ho1⟩
+    cases o1 with
+    | none => simp
+    | some p =>
+      simp only [Std.bind_ok]
+      step with Store.bool_lit_some as ⟨o2, ho2⟩
+      cases o2 with
+      | none => simp
+      | some q =>
+        have hp := (ho1 p rfl).2
+        have hq := (ho2 q rfl).2
+        cases p <;> cases q <;> simp only [Bool.false_eq_true, ite_false, ite_true, Std.bind_ok] <;>
+          exact hfin _ _ _ (by simp [boolOp2]) hp hq
+  all_goals simp [hlen]
+
+/-- `builtin_boolean` on one handle: nothing, with the store as it was, or
+for a Boolean literal its negation (`eo::not`, the only unary operator it
+computes). -/
+theorem Store.builtin_boolean_one (s : Store) (hinv : s.Inv) (h64 : Platform64)
+    (op : kind.EvalOp) (args : Slice Term) {a : Term} (hargs : args.val = [a]) :
+    Store.builtin_boolean s op args ⦃ o s' =>
+      match o with
+      | none => s' = s
+      | some r => s'.Inv ∧ s.Grows s' ∧ ∃ p : Bool,
+          s.nodes.val[a.val]! = TermData.Literal (lit.Lit.Boolean p) ∧
+          match r with
+          | core.result.Result.Ok t => s'.Rep t (Eo.Term.Boolean (!p))
+          | core.result.Result.Err _ => True ⦄div := by
+  have hlen : Slice.len args = 1#usize := by
+    apply UScalar.eq_of_val_eq; simp [Slice.len, hargs]
+  have h0 : Slice.index_usize args 0#usize = ok a := by simp [Slice.index_usize, hargs]
+  unfold Store.builtin_boolean
+  cases op
+  case Not =>
+    simp only [hlen, h0, bne_self_eq_false, Bool.false_eq_true, ite_false, Std.bind_ok]
+    step with Store.bool_lit_some as ⟨o1, ho1⟩
+    cases o1 with
+    | none => simp
+    | some p =>
+      have hp := (ho1 p rfl).2
+      simp only
+      step with Store.boolean_spec s _ hinv h64 as ⟨r, s1, hinv1, hg1, hr1⟩
+      simp only [WP.dspec_ok, WP.uncurry'_pair]
+      refine ⟨hinv1, hg1, p, hp, ?_⟩
+      cases p <;> exact hr1
+  all_goals simp [hlen]
+
 theorem Store.builtin_spec_and (s : Store) (args : Slice Term) {a b : Term} {x y : Eo.Term}
     (hargs : args.val = [a, b]) (ha : s.Rep a x) (hb : s.Rep b y)
     (hinv : s.Inv) (h64 : Platform64) :
@@ -688,7 +839,21 @@ theorem Store.builtin_spec_and (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
+    rw [Store.builtin_literal_split _ _ _ (by nofun) (by nofun)]
+    step with Store.builtin_boolean_two s hinv h64 kind.EvalOp.And args hargs as ⟨o, s1, hbo⟩
+    cases o
+    case some r =>
+      obtain ⟨hinv1, hg1, p, q, hp, hq, hr⟩ := hbo
+      simp only [WP.dspec_ok, WP.uncurry'_pair]
+      refine ⟨hinv1, hg1, ?_⟩
+      rw [Store.rep_of_boolean_data ha hp, Store.rep_of_boolean_data hb hq]
+      cases r with
+      | Ok t => exact hr
+      | Err _ => trivial
+    simp only at hbo
+    subst s1
+    simp only
+    unfold Store.builtinLiteralRest
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>

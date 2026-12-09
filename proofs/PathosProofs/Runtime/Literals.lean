@@ -63,7 +63,8 @@ theorem Store.destruct_boolean_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.
       | core.result.Result.Err _ => True ⦄div := by
   have hlt := h.lt
   obtain ⟨hh, _⟩ := h
-  unfold Store.destruct
+  rw [Store.destruct_eq_full]
+  unfold Store.destruct_full
   simp only [show schema.Constructor.embedding schema.Constructor.eo__24emb_5fBoolean =
     ok Embedding.Boolean from rfl, Std.bind_ok]
   rw [Store.view_eq]

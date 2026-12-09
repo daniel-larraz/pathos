@@ -38,7 +38,8 @@ theorem Store.destruct_user_holds (s : Store) (c : schema.Constructor) (t : Term
           n.val ≠ xs.length + 1
       | core.result.Result.Err _ => True ⦄div := by
   have hlt := h.lt
-  unfold Store.destruct
+  rw [Store.destruct_eq_full]
+  unfold Store.destruct_full
   rw [hc]
   simp only [Std.bind_ok]
   unfold Store.destruct_user

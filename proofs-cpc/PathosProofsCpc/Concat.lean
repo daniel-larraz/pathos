@@ -316,7 +316,8 @@ theorem Store.builtin_literal_concat (s : Store) (args : Slice Term) :
       ok true := by
     simp [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq]
   unfold Store.builtin_literal
-  simp only [e1, e2, Std.bind_ok, Bool.false_eq_true, ite_false, ite_true]
+  simp only [Store.builtin_boolean_other s kind.EvalOp.Concat args rfl, e1, e2, Std.bind_ok,
+    Bool.false_eq_true, ite_false, ite_true]
   rfl
 
 /-- `eo::concat` on handles of two terms: logos's `__eo_concat`, or the

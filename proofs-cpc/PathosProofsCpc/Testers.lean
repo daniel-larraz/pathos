@@ -85,9 +85,9 @@ theorem Store.builtin_spec_is_bool (s : Store) (args : Slice Term) {a : Term} {x
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok u =>
     obtain ⟨b, hrec, hb⟩ := Store.recognizes_is_bool ha
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec, Store.boolean]
+    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec]
     rw [hb]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 /-- `recognizes` with `IsZ` on a handle of a term: logos's `__eo_is_z`. -/
 theorem Store.recognizes_is_z {s : Store} {t : Term} {x : Eo.Term} (h : s.Rep t x) :
@@ -152,9 +152,9 @@ theorem Store.builtin_spec_is_z (s : Store) (args : Slice Term) {a : Term} {x : 
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok u =>
     obtain ⟨b, hrec, hb⟩ := Store.recognizes_is_z ha
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec, Store.boolean]
+    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec]
     rw [hb]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 /-- `recognizes` with `IsQ` on a handle of a term: logos's `__eo_is_q`. -/
 theorem Store.recognizes_is_q {s : Store} {t : Term} {x : Eo.Term} (h : s.Rep t x) :
@@ -219,9 +219,9 @@ theorem Store.builtin_spec_is_q (s : Store) (args : Slice Term) {a : Term} {x : 
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok u =>
     obtain ⟨b, hrec, hb⟩ := Store.recognizes_is_q ha
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec, Store.boolean]
+    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec]
     rw [hb]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 /-- `recognizes` with `IsStr` on a handle of a term: logos's `__eo_is_str`. -/
 theorem Store.recognizes_is_str {s : Store} {t : Term} {x : Eo.Term} (h : s.Rep t x) :
@@ -286,9 +286,9 @@ theorem Store.builtin_spec_is_str (s : Store) (args : Slice Term) {a : Term} {x 
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok u =>
     obtain ⟨b, hrec, hb⟩ := Store.recognizes_is_str ha
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec, Store.boolean]
+    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec]
     rw [hb]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 /-- `recognizes` with `IsBin` on a handle of a term: logos's `__eo_is_bin`. -/
 theorem Store.recognizes_is_bin {s : Store} {t : Term} {x : Eo.Term} (h : s.Rep t x) :
@@ -353,9 +353,9 @@ theorem Store.builtin_spec_is_bin (s : Store) (args : Slice Term) {a : Term} {x 
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok u =>
     obtain ⟨b, hrec, hb⟩ := Store.recognizes_is_bin ha
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec, Store.boolean]
+    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec]
     rw [hb]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 /-- `eo::is_eq` on handles of two terms: whether they are the same term, not stuck. -/
 theorem Store.builtin_spec_is_eq (s : Store) (args : Slice Term) {a b : Term} {x y : Eo.Term}
@@ -387,13 +387,13 @@ theorem Store.builtin_spec_is_eq (s : Store) (args : Slice Term) {a b : Term} {x
     rw [hv]
     have hd : decide (a = b) = decide (x = y) := by simp [Represents.eq_iff hinv ha hb]
     simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, h1,
-      Store.Rep.is_stuck ha, Store.Rep.is_stuck hb, Store.boolean,
+      Store.Rep.is_stuck ha, Store.Rep.is_stuck hb, 
       Term.Insts.CoreCmpPartialEqTerm.eq, hd]
     by_cases hx : x = Eo.Term.Stuck <;> by_cases hy : y = Eo.Term.Stuck <;>
       simp only [hx, hy, decide_true, decide_false, Bool.not_true, Bool.not_false,
         Bool.false_eq_true, Bool.false_and, Bool.true_and, ite_true, ite_false,
         Std.bind_ok, Bool.and_false] <;>
-      exact Store.literal_boolean_spec s _ hinv h64
+      exact Store.boolean_spec s _ hinv h64
 
 /-- The node of a term that is not a variable has a constructor of the
 `Data` embedding: `Var`'s constructor is the only one of the `Var`
@@ -498,8 +498,8 @@ theorem Store.builtin_spec_is_var (s : Store) (args : Slice Term) {a : Term} {x 
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok u =>
     obtain ⟨b, hrec, hb⟩ := Store.recognizes_is_var ha
-    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec, Store.boolean]
+    simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0, hrec]
     rw [hb]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 end pathos_compiled_checker

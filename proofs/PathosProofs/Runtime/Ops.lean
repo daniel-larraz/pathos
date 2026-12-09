@@ -47,6 +47,80 @@ theorem Store.literal_boolean_spec (s : Store) (b : Bool) (hinv : s.Inv) (h64 : 
     simp only [Embed.embedded_enc_Term, Embed.enc_Term]
     exact Holds.lit t.val _ hres.1 hres.2
 
+/-- `bool_lit` answers a Boolean only of a handle of the store whose data
+is that Boolean's literal. -/
+theorem Store.bool_lit_some (s : Store) (t : Term) :
+    Store.bool_lit s t ⦃ o => ∀ b, o = some b → t.val < s.nodes.length ∧
+      s.nodes.val[t.val]! = TermData.Literal (lit.Lit.Boolean b) ⦄ := by
+  unfold Store.bool_lit
+  simp only [lift, core.slice.Slice.get, Std.bind_ok]
+  split
+  · simp
+  · rename_i td heq
+    have hd : (s.nodes.deref).val = s.nodes.val := by simp [alloc.vec.Vec.deref]
+    simp [hd] at heq
+    obtain ⟨hlt, hget⟩ := List.getElem?_eq_some_iff.mp heq
+    split
+    case h_2 l =>
+      split
+      case h_1 b' =>
+        simp only [WP.spec_ok]
+        intro b hb
+        cases hb
+        exact ⟨hlt, by rw [getElem!_eq _ _ hlt, hget]⟩
+      all_goals simp
+    all_goals simp
+
+/-- `boolean` gives a handle of the Boolean: the one it remembers if that
+is the Boolean's literal (the store is then the same), else `literal`'s,
+which it then remembers. -/
+theorem Store.boolean_spec (s : Store) (b : Bool) (hinv : s.Inv) (h64 : Platform64) :
+    Store.boolean s b ⦃ r s' =>
+      s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => s'.Rep t (Eo.Term.Boolean b)
+      | core.result.Result.Err _ => True ⦄div := by
+  have hwith : ∀ (s' : Store) (a : Array Std.U32 2#usize), s'.Inv → s.Grows s' →
+      ({ s' with booleans := a } : Store).Inv ∧ s.Grows { s' with booleans := a } :=
+    fun s' a hi hg =>
+      ⟨⟨⟨hi.table.hslots, hi.table.hbound, hi.table.hlen, hi.table.hmax, hi.table.hcache,
+          hi.table.placed, hi.table.hhash, hi.table.nodup⟩,
+        ⟨hi.terms.nonempty, hi.terms.stuck0, hi.terms.wf⟩,
+        ⟨hi.cache.wf, hi.cache.entries, hi.cache.types, hi.cache.count⟩, hi.jumps, hi.ends⟩,
+       ⟨hg.nodes, hg.limits, hg.depth, hg.budget⟩⟩
+  unfold Store.boolean
+  step as ⟨i, hi⟩
+  have hi2 : i.val < 2 := by cases b <;> simp_all
+  step as ⟨i1, hi1⟩
+  step with Store.bool_lit_some as ⟨o, ho⟩
+  -- the literal, remembered: when `bool_lit` answers `none` or the other
+  -- Boolean
+  have hmake := Store.literal_boolean_spec s b hinv h64
+  split
+  rotate_left
+  split
+  · rename_i hx
+    subst hx
+    obtain ⟨hlt, hd⟩ := ho _ rfl
+    simp only [WP.dspec_ok, WP.uncurry'_pair]
+    refine ⟨hinv, Store.Grows.refl s, ?_, by simp [Embed.embedded_emb_Term, Embed.emb_Term]⟩
+    simp only [Embed.embedded_enc_Term, Embed.enc_Term]
+    exact Holds.lit i1.val _ hlt hd
+  all_goals
+    step with hmake as ⟨r, s1, hinv1, hg1, hr⟩
+    try simp only [uncurry_apply_pair, Std.bind_ok] at hr
+    try simp only [uncurry_apply_pair, Std.bind_ok]
+    cases r with
+    | Err e =>
+      simp [core.result.Result.Insts.CoreOpsTry.branch,
+        core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
+      exact ⟨hinv1, hg1⟩
+    | Ok t =>
+      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
+      step as ⟨a, ha⟩
+      simp only [WP.dspec_ok, WP.uncurry'_pair]
+      exact ⟨(hwith s1 a hinv1 hg1).1, (hwith s1 a hinv1 hg1).2, hr⟩
+
 
 /-- `tick` counts a step of a loop: the terms are as they were, and a
 successful tick uses up some of the budget of calls (`Store.budget`). -/
@@ -340,7 +414,7 @@ theorem Store.framed_cached (s : Store) (hinv : s.Inv) {n : Nat} (hrem : s.remai
       cases o with
       | some value =>
         have hr1' : ∃ e, e ∈ s1.caches.programs.entries.val ∧ e.program = pid ∧
-            e.args.val = sl.val ∧ e.result = value := hr1
+            entryKey s1.caches.programs.keys.val e = sl.val ∧ e.result = value := hr1
         clear hr1
         dsimp only
         obtain ⟨e, he, hep, hea, her⟩ := hr1'
@@ -379,10 +453,7 @@ theorem Store.framed_cached (s : Store) (hinv : s.Inv) {n : Nat} (hrem : s.remai
           have hval5 : post s5 value := hpost s4 s5 value hn5 hres
           step with Store.cache_program_spec s5 hinv5 pid sl value
             (by
-              intro key hkey
-              unfold EntryOK
-              simp only
-              rw [hkey, hsl]
+              rw [hsl]
               exact hput s5 value hnodes5 hval5)
             as ⟨r2, s7, hinv7, hg7, hn7⟩
           cases r2 with

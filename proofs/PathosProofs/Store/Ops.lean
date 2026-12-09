@@ -114,13 +114,13 @@ structure Store.Wf (s : Store) : Prop where
 
 /-- What an entry of the cache of program results says, in a store whose
 terms are `nodes`: its result is a handle of the program's result on what
-its arguments stand for. What that is for each program is the generated
-table `ProgramSem` (`MiniCacheSem`). -/
-def EntryOK (nodes : List TermData) (e : cache.ProgramEntry) : Prop :=
-  ProgramSem nodes e.program.val e.args.val e.result
+its arguments (its key in the cache's `keys`) stand for. What that is
+for each program is the generated table `ProgramSem` (`MiniCacheSem`). -/
+def EntryOK (nodes : List TermData) (keys : List Term) (e : cache.ProgramEntry) : Prop :=
+  ProgramSem nodes e.program.val (entryKey keys e) e.result
 
-theorem EntryOK.mono {nodes nodes' : List TermData} {e : cache.ProgramEntry}
-    (hpre : nodes <+: nodes') (h : EntryOK nodes e) : EntryOK nodes' e :=
+theorem EntryOK.mono {nodes nodes' : List TermData} {keys : List Term} {e : cache.ProgramEntry}
+    (hpre : nodes <+: nodes') (h : EntryOK nodes keys e) : EntryOK nodes' keys e :=
   ProgramSem.mono hpre h
 
 /-- The type caches stand in the table `ProgramSem` as programs of one
@@ -182,7 +182,8 @@ theorem TypesOK.extend {nodes : List TermData} {a b : cache.Caches}
 and so is every filled slot of the type cache. -/
 structure CacheInv (s : Store) : Prop where
   wf : CacheWf s.caches.programs
-  entries : ∀ e ∈ s.caches.programs.entries.val, EntryOK s.nodes.val e
+  entries : ∀ e ∈ s.caches.programs.entries.val,
+    EntryOK s.nodes.val s.caches.programs.keys.val e
   types : TypesOK s.nodes.val s.caches.types.val
   /-- The count of entries that `type_insert` keeps is at most the number
   of filled slots, so it never overflows. -/
@@ -225,7 +226,7 @@ theorem Store.intern_inv (s : Store) (data : TermData) (hinv : s.Inv)
       constructor
       · rw [hp]; exact hinv.cache.wf
       · intro e he
-        rw [hp] at he
+        rw [hp] at he ⊢
         exact (hinv.cache.entries e he).mono hext.1
       · exact (hinv.cache.types.mono hext.1).extend hext.2.2.2.2.2.2.2
       · obtain ⟨⟨k, hk⟩, hst⟩ := hext.2.2.2.2.2.2.2
@@ -594,6 +595,48 @@ theorem alloc.vec.CloneVec.clone_terms (v : alloc.vec.Vec Term) :
   rw [hs]
   simp [← heq]
 
+/-- `destruct` is `destruct_full`: `may_destruct` answers `false` only of a
+handle that `destruct_full` answers nothing for, with the store unchanged. -/
+theorem Store.destruct_eq_full (s : Store) (c : schema.Constructor) (t : Term) :
+    Store.destruct s c t = Store.destruct_full s c t := by
+  unfold Store.destruct Store.may_destruct
+  simp only [lift, core.slice.Slice.get, Std.bind_ok]
+  have hdr : (s.nodes.deref).val = s.nodes.val := by simp [alloc.vec.Vec.deref]
+  split
+  · simp
+  · rename_i td heq
+    simp [hdr] at heq
+    obtain ⟨hlt, hget⟩ := List.getElem?_eq_some_iff.mp heq
+    have hlt' : t.val < s.nodes.length := hlt
+    have hdat : s.nodes.val[t.val]! = td := by rw [getElem!_eq _ _ hlt, hget]
+    obtain ⟨e, he⟩ : ∃ e, c.embedding = ok e := by cases c <;> exact ⟨_, rfl⟩
+    unfold Store.destruct_full
+    simp only [he, Std.bind_ok]
+    cases e
+    case UOp =>
+      unfold Store.destruct_user
+      rw [Store.view_eq]
+      simp only [hlt', ite_true, Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch, hdat]
+      cases td with
+      | Node u fields =>
+        obtain ⟨b, hb⟩ := schema.Constructor.is_user_ok u
+        simp only [hb, Std.bind_ok]
+        cases b <;> simp
+      | _ => simp
+    all_goals
+      rw [Store.view_eq]
+      simp only [hlt', ite_true, Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch, hdat]
+      cases td with
+      | Literal l => simp [Store.destruct_literal_data, Store.destruct_literal_var]
+      | Node d fields =>
+        obtain ⟨n1, h1, _⟩ := schema.Constructor.code_spec c
+        obtain ⟨n2, h2, _⟩ := schema.Constructor.code_spec d
+        simp only [h1, h2, Std.bind_ok]
+        by_cases hn : n2 = n1
+        · simp [hn]
+        · simp [hn, Ne.symm hn]
+      | _ => simp
+
 /-- `destruct` with a constructor that is plain data, or a variable: the
 fields of a node of that constructor, and nothing for any other term. -/
 theorem Store.destruct_data_eq (s : Store) (c : schema.Constructor) (t : Term)
@@ -604,7 +647,8 @@ theorem Store.destruct_data_eq (s : Store) (c : schema.Constructor) (t : Term)
           | TermData.Node d fields => if d = c then some fields else none
           | _ => none)
       else core.result.Result.Err CheckError.InvalidHandle), s) := by
-  unfold Store.destruct
+  rw [Store.destruct_eq_full]
+  unfold Store.destruct_full
   rcases hemb with hemb | hemb <;> rw [hemb] <;> simp only [Std.bind_ok]
   all_goals
   rw [Store.view_eq]

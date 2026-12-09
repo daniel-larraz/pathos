@@ -80,10 +80,10 @@ theorem Store.builtin_spec_cmp (s : Store) (args : Slice Term) {a b : Term} {x y
       have he : Eo.__eo_cmp x y = Eo.Term.Boolean (Eo.native_tcmp x y) := by
         unfold Eo.__eo_cmp; split <;> simp_all
       rw [he]
-      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, Store.boolean]
+      simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok]
       have hl : native.is_less (Eo.termCmp x y) = ok (Eo.native_tcmp x y) := by
         unfold native.is_less Eo.native_tcmp; split <;> simp_all
       rw [hl, Std.bind_ok]
-      exact Store.literal_boolean_spec s _ hinv h64
+      exact Store.boolean_spec s _ hinv h64
 
 end pathos_compiled_checker

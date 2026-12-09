@@ -1143,8 +1143,7 @@ theorem state_proven_nth_spec (n : Nat) (hp : ∀ m < n, StateObjProvenSpec m) :
       cases o with
       | none =>
         simp only at hr1 ⊢
-        unfold Store.boolean
-        step with Store.literal_boolean_spec s2 true hinv2 h64 as ⟨p3, hinv3, hg3, hr3⟩
+        step with Store.boolean_spec s2 true hinv2 h64 as ⟨p3, hinv3, hg3, hr3⟩
         obtain ⟨r3, s3⟩ := p3
         simp only [uncurry_apply_pair, Std.bind_ok]
         apply hleave _ _ hinv3 (hg2.trans hg3)

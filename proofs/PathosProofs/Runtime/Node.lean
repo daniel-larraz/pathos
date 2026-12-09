@@ -298,4 +298,139 @@ theorem Store.constant_holds (s : Store) (c : schema.Constructor) (hinv : s.Inv)
       · simp only [WP.dspec_ok, WP.uncurry'_pair]
         exact ⟨hinv1, hg1, hr⟩
 
+/-! ## The tests in front of a case (rust-meta's `try_` functions) -/
+
+/-- The tree `x` is the node of `c` without fields under `d` applications,
+as their function: `(c y1 … yd)` of a constant `c`. -/
+def Tree.HeadIs : Tree → Nat → schema.Constructor → Prop
+  | x, 0, c => x = Tree.node c []
+  | Tree.apply f _, d + 1, c => Tree.HeadIs f d c
+  | _, _ + 1, _ => False
+
+theorem Store.head_is_loop_spec (s : Store) (depth : Std.U32) (c : schema.Constructor)
+    (t : Term) (d : Std.U32) (hd : d.val ≤ depth.val) :
+    Store.head_is_loop s depth c t d ⦃ b => b = false →
+      ∀ x, Holds s.nodes.val t.val x → ¬ x.HeadIs (depth.val - d.val) c ⦄div := by
+  revert t d
+  apply Store.head_is_loop.fixpoint_induct s depth c
+    (motive := fun f => ∀ (t : Term) (d : Std.U32), d.val ≤ depth.val →
+      f t d ⦃ b => b = false →
+        ∀ x, Holds s.nodes.val t.val x → ¬ x.HeadIs (depth.val - d.val) c ⦄div)
+  · prove_adm
+  · intro loop ih t d hd
+    have hdr : (s.nodes.deref).val = s.nodes.val := by simp [alloc.vec.Vec.deref]
+    simp only [lift, core.slice.Slice.get, Std.bind_ok]
+    split
+    · rename_i hlt
+      have hk : depth.val - d.val = (depth.val - d.val - 1) + 1 := by scalar_tac
+      split
+      · simp
+      · rename_i td heq
+        simp [hdr] at heq
+        obtain ⟨hl, hget⟩ := List.getElem?_eq_some_iff.mp heq
+        have hdat : s.nodes.val[t.val]! = td := by rw [getElem!_eq _ _ hl, hget]
+        split
+        case h_5 f a =>
+          step as ⟨d1, hd1⟩
+          have hd1' : d1.val = d.val + 1 := by scalar_tac
+          have hlt' : d.val < depth.val := by scalar_tac
+          apply WP.dspec_mono (ih f d1 (by omega))
+          intro b hb hbf x hx hh
+          rw [hk] at hh
+          cases hx with
+          | apply _ f' a' x1 y1 _ hd' hf' _ =>
+            rw [hdat] at hd'
+            cases hd'
+            have : depth.val - d1.val = depth.val - d.val - 1 := by omega
+            exact hb hbf x1 hf' (by rw [this]; exact hh)
+          | stuck _ _ hd' => rw [hdat] at hd'; cases hd'
+          | lit _ _ _ hd' => rw [hdat] at hd'; cases hd'
+          | native _ _ _ hd' => rw [hdat] at hd'; cases hd'
+          | userop _ _ _ hd' => rw [hdat] at hd'; cases hd'
+          | node _ _ _ _ _ hd' _ => rw [hdat] at hd'; cases hd'
+        all_goals
+          simp only [WP.dspec_ok]
+          intro _ x hx hh
+          rw [hk] at hh
+          cases hx <;> simp_all [Tree.HeadIs]
+    · rename_i hge
+      have hk : depth.val - d.val = 0 := by scalar_tac
+      split
+      · simp
+      · rename_i td heq
+        simp [hdr] at heq
+        obtain ⟨hl, hget⟩ := List.getElem?_eq_some_iff.mp heq
+        have hdat : s.nodes.val[t.val]! = td := by rw [getElem!_eq _ _ hl, hget]
+        split
+        case h_6 e fields =>
+          obtain ⟨n1, h1, _⟩ := schema.Constructor.code_spec e
+          obtain ⟨n2, h2, _⟩ := schema.Constructor.code_spec c
+          simp only [h1, h2, Std.bind_ok]
+          by_cases hec : n1 = n2
+          · simp only [hec, ite_true, alloc.vec.Vec.is_empty, WP.dspec_ok]
+            intro hb x hx hh
+            rw [hk] at hh
+            simp only [Tree.HeadIs] at hh
+            subst hh
+            cases hx with
+            | node _ _ v xs _ hd' hxs =>
+              rw [hdat] at hd'
+              cases hd'
+              have hl0 := hxs.length
+              simp only [List.length_nil] at hl0
+              simp [alloc.vec.Vec.length, hl0] at hb
+            | _ => simp_all
+          · simp only [hec, ite_false, WP.dspec_ok]
+            intro _ x hx hh
+            rw [hk] at hh
+            simp only [Tree.HeadIs] at hh
+            subst hh
+            cases hx with
+            | node _ _ v xs _ hd' hxs =>
+              rw [hdat] at hd'
+              cases hd'
+              exact hec (by rw [h1] at h2; simpa using h2)
+            | _ => simp_all
+        all_goals
+          simp only [WP.dspec_ok]
+          intro _ x hx hh
+          rw [hk] at hh
+          simp only [Tree.HeadIs] at hh
+          subst hh
+          cases hx <;> simp_all
+
+/-- `head_is` answers `false` only of a handle whose tree is not the
+constant `c` under `depth` applications. -/
+theorem Store.head_is_spec (s : Store) (t : Term) (depth : Std.U32) (c : schema.Constructor) :
+    Store.head_is s t depth c ⦃ b => b = false →
+      ∀ x, Holds s.nodes.val t.val x → ¬ x.HeadIs depth.val c ⦄div := by
+  unfold Store.head_is
+  apply WP.dspec_mono (Store.head_is_loop_spec s depth c t 0#u32 (by simp))
+  intro b hb hbf x hx
+  simpa using hb hbf x hx
+
+/-- A case behind `may_destruct` of the constructor and term its first
+`destruct` is of: the test fails only where that `destruct` answers
+`none`, and the case with it. -/
+theorem Store.guard_destruct {α : Type} (s : Store) (c : schema.Constructor) (t : Term)
+    (K : (core.result.Result (Option (alloc.vec.Vec Term)) CheckError × Store) →
+      Result (core.result.Result (Option α) CheckError × Store))
+    (hK : K (core.result.Result.Ok none, s) = ok (core.result.Result.Ok none, s)) :
+    (do
+      let b ← Store.may_destruct s c t
+      if b then Store.destruct s c t >>= K
+      else ok (core.result.Result.Ok none, s)) = (Store.destruct s c t >>= K) := by
+  conv => rhs; unfold Store.destruct
+  cases h : Store.may_destruct s c t with
+  | ret b => cases b <;> simp [Store.destruct, h, hK]
+  | vis i k =>
+    cases i with
+    | fail e =>
+      have hk : k = PEmpty.elim := funext (fun x => x.elim)
+      subst hk
+      have hf : (Result.vis (.fail e) PEmpty.elim : Result Bool) = Result.fail e := rfl
+      rw [hf]
+      simp
+  | div => simp
+
 end pathos_compiled_checker
