@@ -11,11 +11,12 @@ first is behaviour of Ethos that looks like a bug and that pathos
 reproduces, so as to stay comparable with the reference. The second is
 where pathos does not behave like Ethos.
 
-The reference is Ethos `60552d6d` (cvc5/ethos main, 2026-12-07; #315, a
-tighter parser, with #316 and #317, rust-meta's runtime and caches, and
-#318, lean-meta, after `4387d4c6`, #313, reference checking of `let`, and
-#314, rust-meta, after `97ce8fce`, #311, a trace line, after `10a4a049`).
-Its checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
+The reference is Ethos `4ee814e0` (cvc5/ethos main, 2026-12-09, version
+0.3.0; #323, faster compiled checkers, after #319, #321, #322 and #324,
+after #320, rust-meta's runtime, after `60552d6d`, #315, a tighter parser,
+with #316 and #317, rust-meta's runtime and caches, and #318, lean-meta,
+after `4387d4c6`, #313, reference checking of `let`, and #314, rust-meta,
+after `97ce8fce`, #311, a trace line, after `10a4a049`). Its checker (`src/`) differs from that of `bde41a79` (2026-11-23) by #284 (the
 configurable maximum code point), #292 (`define-fun` in reference files),
 #296 and #297 (`eo::concat` and `eo::extract` past `2^32 - 1` characters or
 bits are errors), #278 (`as` on symbols that are not ambiguous), #301
@@ -32,18 +33,38 @@ and #315 (`:` is a symbol character only in signatures, so the `eo::`
 symbols are read only there: in a proof or a reference file `eo::add` is
 the symbol `eo`, unknown, or an error at `::`, each with a note saying
 why; and `program`, `declare-rule` and `declare-parameterized-const` are
-commands only in signatures, an error in a proof). "Probed"
-means the behaviour was compared with the reference binary on a small
+commands only in signatures, an error in a proof), #319 (an input file
+named `*.eo` is an error unless `--parse-signature` is given; files
+included by `include` or `--include` are not affected), #321 (in a
+reference file, `((_ f i1 ... in) a1 ... am)` is the single application
+`(f i1 ... in a1 ... am)`, so that an overload of `f` is resolved by all
+the arguments, not by the indices only) and #322
+(`--reference-define-fun-ho` is replaced by
+`--reference-define-fun=quant|ho|macro`, which `set-option` also sets,
+the first option of Ethos whose value is not Boolean; with `macro`,
+`define-fun` and `define-const` in reference files are macros, and an
+expansion that would capture a variable, a use of a defined function
+other than as the head of an application to one argument per parameter,
+or the name of a defined function given to another symbol, is an error).
+"Probed" means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 
 ## Ethos main since the reference
 
-Nothing is outstanding: the reference is `60552d6d` (2026-12-07), the
-parent of Ethos main `8df3dbe0` (#320), which changes only rust-meta's
-runtime (the generator of the checker, which is at `8df3dbe0`). The last change pathos had to follow was #315 (above),
-the only one of the four commits past `4387d4c6` that changes the checker;
-`scripts/drift` against `60552d6d` agrees everywhere. No cvc5 proof of the
-corpora uses `eo::` symbols or those commands.
+Nothing is outstanding: the reference is `4ee814e0` (2026-12-09), Ethos
+main, at which the compiled checkers are also generated. The last changes
+pathos had to follow were #319, #321 and #322 (above), the three of the
+six commits past `60552d6d` that change the checker (#320 and #323 change
+only rust-meta, #324 only the version that `--show-config` prints, where
+`pathos-eo` prints its own); the comparisons `scripts/drift` makes
+(`tests`, `cli`, `bignum`, `fuzz`) agree everywhere at `4ee814e0`. #322 also fixed `Expr::hasVariable`, which tested whether the
+whole term was ground where it meant the subterm being visited; that only
+cost time, and pathos's `Checker::has_variable` never had it. No cvc5 proof
+of the corpora is named `*.eo` or has a `reference` command, so none of
+the three changes what `pathos` reads in them: #321 and #322 change the
+front end that `pathos` shares with `pathos-eo` in reference files only,
+and `pathos` cannot set `reference-define-fun` (it has no such option,
+and refuses `set-option` in a proof).
 
 ## Reported to Ethos
 
@@ -69,7 +90,7 @@ pathos follows in a milestone of its own.
 | An `eo::` operator applied to the wrong number of arguments is not evaluated; each attempt warns `Wrong number of arguments when applying literal op <kind>, <n> arguments ([<arguments>])`. A recursive program whose `eo::ite` condition is such an application, e.g. `(eo::is_eq x)`, never stops: it warns on every call. | `TypeChecker::evaluateLiteralOpInternal` returns the null expression, and the application stays as it is. | Probed (stopped after 20 seconds and two million warnings) |
 | The nil terminator of an operator with a parameterized terminator is found through the operator's type even if that type does not have two arguments: for `(-> T L)` the "second argument type" is the first child of `L`. | `TypeChecker::evaluateNil` asserts the shape only in debug builds. | Probed |
 | A byte from 128 up in a quoted symbol is a character of its own in the name of a bound variable, which is read as a string literal of the symbol's bytes: `\|é\|` is the variable named `"\u{c3}\u{a9}"`, not `"\u{e9}"`. (Until #309, these bytes, and a raw tab, line feed or carriage return, were dropped, from names and string literals alike, so that `\|a<tab>b\|` and `ab` were one variable; in a string literal the parser refuses them now.) | `String::toInternal` adds each `char` of the text as its value (`addCharToInternal`), and `State::getBoundVar` names the variable with a string literal of the symbol. | Probed (2026-12-04, Ethos `10a4a049`): `(forall ((\|é<newline>\| Int)) ...)` prints its variable as `(eo::var "\u{c3}\u{a9}\u{a}" Int)`. Only `pathos-eo`: `pathos` decodes the name as UTF-8, as logos does ([pathos-cpc.md](pathos-cpc.md)) |
-| Substitution can capture: a bound variable is `(eo::var "x" T)`, one for each name and type, and `eo::define` and a `define` with parameters put the value or argument in place without renaming, so a binder of `x` in the body captures an `x` the value has free: `(forall ((x Int)) (f x))` with `(define f ((y Int)) (forall ((x Int)) (= x y)))` is the term `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Since #313 this is intended (the user manual says so), and `let`, which is now read in reference files only, refuses a binder of a variable free in the term of an enclosing `let`; before, `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` captured too, in proofs as well. | `State::getBoundVar` makes one variable of a name and type; macro application substitutes with `TypeChecker::evaluate`; `ExprParser::ensureNoLetCapture` checks `let`. | Probed (2026-12-04, Ethos `6a4c7d13` with CPC): both refutations of those equalities were `correct`, a proof of a false statement; at `4387d4c6`, the regression `tests/define-capture.eo` checks that `define` and `eo::define` still capture (since #315, `eo::define` is read only in signatures). Not reported. Only `pathos-eo`: `pathos` refuses such an input with a parse error, as logos does since cvc5/logos#552 ([pathos-cpc.md](pathos-cpc.md), `refuse_capture`) |
+| Substitution can capture: a bound variable is `(eo::var "x" T)`, one for each name and type, and `eo::define` and a `define` with parameters put the value or argument in place without renaming, so a binder of `x` in the body captures an `x` the value has free: `(forall ((x Int)) (f x))` with `(define f ((y Int)) (forall ((x Int)) (= x y)))` is the term `(forall ((x Int)) (forall ((x Int)) (= x x)))`. Since #313 this is intended (the user manual says so), and `let`, which is now read in reference files only, refuses a binder of a variable free in the term of an enclosing `let`; before, `(forall ((x Int)) (let ((y x)) (forall ((x Int)) (= x y))))` captured too, in proofs as well. Since #322, a `define-fun` of a reference file read as a macro (`--reference-define-fun=macro`) refuses an expansion that would capture, as `let` does. | `State::getBoundVar` makes one variable of a name and type; macro application substitutes with `TypeChecker::evaluate`; `ExprParser::ensureNoLetCapture` checks `let`, `ExprParser::ensureValidMacroApp` reference macros. | Probed (2026-12-04, Ethos `6a4c7d13` with CPC): both refutations of those equalities were `correct`, a proof of a false statement; at `4387d4c6`, the regression `tests/define-capture.eo` checks that `define` and `eo::define` still capture (since #315, `eo::define` is read only in signatures). Not reported. Only `pathos-eo`: `pathos` refuses such an input with a parse error, as logos does since cvc5/logos#552 ([pathos-cpc.md](pathos-cpc.md), `refuse_capture`) |
 
 ## Where pathos differs
 
