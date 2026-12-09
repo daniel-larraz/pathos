@@ -584,7 +584,8 @@ theorem Store.builtin_literal_extract (s : Store) (args : Slice Term) :
       ok false := by
     simp [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
   unfold Store.builtin_literal
-  simp only [e1, e2, Std.bind_ok, Bool.false_eq_true, ite_false, ite_true]
+  simp only [Store.builtin_boolean_other s kind.EvalOp.Extract args rfl, e1, e2, Std.bind_ok,
+    Bool.false_eq_true, ite_false, ite_true]
   rfl
 
 /-! ## `Lit::evaluate` and the builtin -/

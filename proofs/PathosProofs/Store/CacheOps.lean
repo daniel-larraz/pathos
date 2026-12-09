@@ -44,7 +44,7 @@ theorem cache.Caches.program_get_spec (c : cache.Caches) (hwf : CacheWf c.progra
       c'.types = c.types ∧ c'.programs = c.programs ∧
       c'.stats.type_entries = c.stats.type_entries ∧
       ∀ v, r = some v → ∃ e, e ∈ c.programs.entries.val ∧ e.program = program ∧
-        e.args.val = args.val ∧ e.result = v ⦄div := by
+        entryKey c.programs.keys.val e = args.val ∧ e.result = v ⦄div := by
   unfold cache.Caches.program_get
   split
   · step with cache.ProgramCache.get_spec c.programs hwf as ⟨result, hres⟩
@@ -64,7 +64,7 @@ theorem cache.Caches.program_insert_spec (c : cache.Caches) (hwf : CacheWf c.pro
     simp only [WP.dspec_ok]
     exact ⟨trivial, trivial, hpc⟩
   · simp only [WP.dspec_ok]
-    exact ⟨trivial, trivial, hwf, rfl, Or.inl rfl⟩
+    exact ⟨trivial, trivial, CacheAdds.refl _ hwf program args result⟩
 
 /-- `cached_program`: the terms are untouched, and a result it answers is
 that of an entry of the cache with that program and those arguments. -/
@@ -75,7 +75,7 @@ theorem Store.cached_program_spec (s : Store) (hinv : s.Inv) (program : cache.Pr
       match r with
       | core.result.Result.Ok (some v) =>
         ∃ e, e ∈ s.caches.programs.entries.val ∧ e.program = program ∧
-          e.args.val = args.val ∧ e.result = v
+          entryKey s.caches.programs.keys.val e = args.val ∧ e.result = v
       | _ => True ⦄div := by
   unfold Store.cached_program
   generalize 0#usize = i
@@ -86,7 +86,7 @@ theorem Store.cached_program_spec (s : Store) (hinv : s.Inv) (program : cache.Pr
       match r with
       | core.result.Result.Ok (some v) =>
         ∃ e, e ∈ s.caches.programs.entries.val ∧ e.program = program ∧
-          e.args.val = args.val ∧ e.result = v
+          entryKey s.caches.programs.keys.val e = args.val ∧ e.result = v
       | _ => True ⦄div)
   · prove_adm
   · intro loop ih i
@@ -112,8 +112,7 @@ theorem Store.cached_program_spec (s : Store) (hinv : s.Inv) (program : cache.Pr
 the terms are untouched and the invariant holds. -/
 theorem Store.cache_program_spec (s : Store) (hinv : s.Inv) (program : cache.ProgramId)
     (args : Slice Term) (result : Term)
-    (hnew : ∀ key : alloc.vec.Vec Term, key.val = args.val →
-      EntryOK s.nodes.val { program, args := key, result }) :
+    (hnew : ProgramSem s.nodes.val program.val args.val result) :
     Store.cache_program s program args result ⦃ _r s' =>
       s'.Inv ∧ s.Grows s' ∧ s'.nodes = s.nodes ⦄div := by
   unfold Store.cache_program
@@ -145,18 +144,14 @@ theorem Store.cache_program_spec (s : Store) (hinv : s.Inv) (program : cache.Pro
         refine ⟨hwf', ?_, by rw [hct]; exact hinv.cache.types,
           by rw [hct, hcs]; exact hinv.cache.count⟩
         intro e he
-        rcases hent with hsame | ⟨key, hkey, happ⟩
-        · have he' : e ∈ s.caches.programs.entries.val := by
-            have : c.programs.entries.val = s.caches.programs.entries.val := by rw [hsame]
-            rw [← this]; exact he
-          exact hinv.cache.entries e he'
-        · have he' : e ∈ s.caches.programs.entries.val ++
-              [({ program, args := key, result } : cache.ProgramEntry)] := by
-            rw [← happ]; exact he
-          rcases List.mem_append.mp he' with h1 | h2
-          · exact hinv.cache.entries e h1
-          · have : e = { program, args := key, result } := by simpa using h2
-            rw [this]; exact hnew key hkey
+        rcases hent e he with ⟨hold, hkey⟩ | ⟨hp, hkey, hr⟩
+        · have := hinv.cache.entries e hold
+          unfold EntryOK at this ⊢
+          dsimp only at hkey ⊢
+          rw [hkey]; exact this
+        · unfold EntryOK
+          dsimp only at hkey ⊢
+          rw [hp, hkey, hr]; exact hnew
       · simp [hv, core.result.Result.Insts.CoreOpsTry.branch,
           core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual]
         exact ⟨hinv, Store.Grows.refl s⟩

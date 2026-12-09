@@ -75,7 +75,7 @@ theorem Store.place_spec (s : Store) (t : Term) (hash : Std.U32)
       s'.nodes = s.nodes ∧ s'.hashes = s.hashes ∧ s'.caches = s.caches ∧
       s'.limits = s.limits ∧ s'.calls = s.calls ∧ s'.depth = s.depth ∧
       s'.state_jumps = s.state_jumps ∧ s'.list_ends = s.list_ends ∧
-      s'.constants = s.constants ⦄div := by
+      s'.constants = s.constants ∧ s'.booleans = s.booleans ⦄div := by
   unfold Store.place
   step as ⟨mask, hmask⟩
   step as ⟨i1, hi1⟩
@@ -144,21 +144,21 @@ theorem Store.grow_loop_spec (s : Store) (t : Std.Usize)
     (hlen : 0 < s.slots.length) (hmax : s.hashes.length ≤ U32.max)
     (ht : t.val ≤ s.hashes.length)
     (h : Placed s.hashes.val s.slots.val t.val) :
-    Store.grow_loop s t ⦃ nodes hashes slots caches limits calls depth jumps ends consts =>
+    Store.grow_loop s t ⦃ nodes hashes slots caches limits calls depth jumps ends consts bools =>
       Placed hashes.val slots.val hashes.length ∧ slots.length = s.slots.length ∧
       nodes = s.nodes ∧ hashes = s.hashes ∧ caches = s.caches ∧ limits = s.limits ∧
       calls = s.calls ∧ depth = s.depth ∧ jumps = s.state_jumps ∧ ends = s.list_ends ∧
-      consts = s.constants ⦄div := by
+      consts = s.constants ∧ bools = s.booleans ⦄div := by
   revert s t
   apply Store.grow_loop.fixpoint_induct
     (motive := fun f => ∀ (s : Store) (t : Std.Usize),
       0 < s.slots.length → s.hashes.length ≤ U32.max → t.val ≤ s.hashes.length →
       Placed s.hashes.val s.slots.val t.val →
-      f s t ⦃ nodes hashes slots caches limits calls depth jumps ends consts =>
+      f s t ⦃ nodes hashes slots caches limits calls depth jumps ends consts bools =>
         Placed hashes.val slots.val hashes.length ∧ slots.length = s.slots.length ∧
         nodes = s.nodes ∧ hashes = s.hashes ∧ caches = s.caches ∧ limits = s.limits ∧
         calls = s.calls ∧ depth = s.depth ∧ jumps = s.state_jumps ∧ ends = s.list_ends ∧
-      consts = s.constants ⦄div)
+      consts = s.constants ∧ bools = s.booleans ⦄div)
   · prove_adm
   · intro grow_loop ih s t hlen hmax ht h
     simp only
@@ -167,7 +167,7 @@ theorem Store.grow_loop_spec (s : Store) (t : Std.Usize)
       step as ⟨i1, hi1⟩
       step as ⟨i2, hi2⟩
       have hi1v : i1.val = t.val := by rw [hi1]; scalar_tac
-      step with Store.place_spec as ⟨s1, z, x, hx, hz, hfree, hpath, hslots, hn, hh, hc, hl, hca, hd, hj, hle, hk⟩
+      step with Store.place_spec as ⟨s1, z, x, hx, hz, hfree, hpath, hslots, hn, hh, hc, hl, hca, hd, hj, hle, hk, hbo⟩
       step as ⟨t1, ht1⟩
       have hlen1 : s1.slots.length = s.slots.length := by
         simp only [alloc.vec.Vec.length, hslots, List.length_set]
@@ -177,7 +177,7 @@ theorem Store.grow_loop_spec (s : Store) (t : Std.Usize)
         have hlt' : t.val < s.hashes.val.length := by scalar_tac
         have : (s.hashes.val[t.val]! : Std.U32) = i2 := by simp [hi2, hlt']
         rw [this]; exact hpath
-      step with ih as ⟨nodes, hashes, slots, caches, limits, calls, depth, jumps, ends, consts, hpost⟩
+      step with ih as ⟨nodes, hashes, slots, caches, limits, calls, depth, jumps, ends, consts, bools, hpost⟩
       simp_all
     · rename_i hge
       simp only [WP.dspec_ok]
@@ -207,7 +207,7 @@ theorem Store.grow_spec (s : Store)
   unfold Store.grow
   step as ⟨i1, hi1⟩
   step as ⟨v, hv, hvlen⟩
-  step with Store.grow_loop_spec as ⟨nodes, hashes, slots, caches, limits, calls, depth, jumps, ends, consts, hpost⟩
+  step with Store.grow_loop_spec as ⟨nodes, hashes, slots, caches, limits, calls, depth, jumps, ends, consts, bools, hpost⟩
   · simp only [hv]; exact Placed.empty _ _
   · simp_all
 

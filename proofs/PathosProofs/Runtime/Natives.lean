@@ -244,11 +244,11 @@ theorem Store.builtin_spec_eq (s : Store) (args : Slice Term) {a b : Term} {x y 
         unfold Eo.__eo_eq; split <;> simp_all
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false, h1,
-      Std.bind_ok, Term.Insts.CoreCmpPartialEqTerm.eq, Store.boolean]
+      Std.bind_ok, Term.Insts.CoreCmpPartialEqTerm.eq]
     have hd : decide (a = b) = decide (y = x) := by
       simp [Represents.eq_iff hinv ha hb, eq_comm]
     rw [hd, eo_eq_of_ne x y hx hy]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 /-- `eo::is_ok` on a handle of a term: whether it is not stuck. -/
 theorem Store.builtin_spec_is_ok (s : Store) (args : Slice Term) {a : Term} {x : Eo.Term}
@@ -274,10 +274,10 @@ theorem Store.builtin_spec_is_ok (s : Store) (args : Slice Term) {a : Term} {x :
     exact ⟨hinv, Store.Grows.refl s⟩
   | Ok u =>
     simp only [core.result.Result.Insts.CoreOpsTry.branch, Std.bind_ok, h0,
-      Store.Rep.is_stuck ha, Store.boolean]
+      Store.Rep.is_stuck ha]
     have hv : Eo.__eo_is_ok x = Eo.Term.Boolean (!decide (x = Eo.Term.Stuck)) := by
       simp [Eo.__eo_is_ok, Eo.native_teq, SmtEval.native_not]
     rw [hv]
-    exact Store.literal_boolean_spec s _ hinv h64
+    exact Store.boolean_spec s _ hinv h64
 
 end pathos_compiled_checker

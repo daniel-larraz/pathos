@@ -172,7 +172,8 @@ theorem Store.destruct_numeral_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.
       | core.result.Result.Err _ => True ⦄div := by
   have hlt := h.lt
   obtain ⟨hh, _⟩ := h
-  unfold Store.destruct
+  rw [Store.destruct_eq_full]
+  unfold Store.destruct_full
   simp only [show schema.Constructor.embedding schema.Constructor.eo__24emb_5fNumeral =
     ok Embedding.Numeral from rfl, Std.bind_ok]
   rw [Store.view_eq]
@@ -234,7 +235,8 @@ theorem Store.destruct_rational_spec (s : Store) (t : Term) {x : Eo.Term} (h : s
       | core.result.Result.Err _ => True ⦄div := by
   have hlt := h.lt
   obtain ⟨hh, _⟩ := h
-  unfold Store.destruct
+  rw [Store.destruct_eq_full]
+  unfold Store.destruct_full
   simp only [show schema.Constructor.embedding schema.Constructor.eo__24emb_5fRational =
     ok Embedding.Rational from rfl, Std.bind_ok]
   rw [Store.view_eq]

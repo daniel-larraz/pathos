@@ -220,7 +220,21 @@ theorem Store.builtin_spec_or (s : Store) (args : Slice Term) {a b : Term} {x y 
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun)]
+    rw [Store.builtin_literal_split _ _ _ (by nofun) (by nofun)]
+    step with Store.builtin_boolean_two s hinv h64 kind.EvalOp.Or args hargs as ⟨o, s1, hbo⟩
+    cases o
+    case some r =>
+      obtain ⟨hinv1, hg1, p, q, hp, hq, hr⟩ := hbo
+      simp only [WP.dspec_ok, WP.uncurry'_pair]
+      refine ⟨hinv1, hg1, ?_⟩
+      rw [Store.rep_of_boolean_data ha hp, Store.rep_of_boolean_data hb hq]
+      cases r with
+      | Ok t => cases p <;> cases q <;> exact hr
+      | Err _ => trivial
+    simp only at hbo
+    subst s1
+    simp only
+    unfold Store.builtinLiteralRest
     step with Store.literals_two s args hargs ha.lt hb.lt as ⟨o, ho⟩
     cases o with
     | none =>

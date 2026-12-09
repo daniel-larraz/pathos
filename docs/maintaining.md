@@ -8,10 +8,13 @@ of each:
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
   [difftest.env](../difftest.env)). The two may differ, and today they
-  do, by one commit that changes only the generator: the checker is
-  generated at `8df3dbe0`, cvc5/ethos's main (#320: rust-meta's runtime
-  returns the argument of `eo::list_setof` when no element repeats), and
-  the reference is its parent `60552d6d` (the reference moved there from
+  do, by commits that change only the generator and, since #321 and
+  #322, by two parser changes the front end has not followed: the checker is
+  generated at `4ee814e0` (cvc5/ethos#323, the faster compiled checkers,
+  past #321 and #322, which change only the parser and leave the
+  generated checkers as at `f9f16331`; before it #320 (`8df3dbe0`): rust-meta's runtime returns
+  the argument of `eo::list_setof` when no element repeats, and #319, an
+  error for a proof file named `*.eo`), and the reference is `60552d6d` (the reference moved there from
   `4387d4c6` once pathos followed #315, a tighter parser: no `eo::`
   symbols, `program`, `declare-rule` or `declare-parameterized-const` in
   proofs; the other three commits since, #316 and #317, rust-meta's

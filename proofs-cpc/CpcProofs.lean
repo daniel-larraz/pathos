@@ -90,6 +90,10 @@ public import CpcProofs.Part87
 public import CpcProofs.Part88
 public import CpcProofs.Part89
 public import CpcProofs.Part90
+public import CpcProofs.Part91
+public import CpcProofs.Part92
+public import CpcProofs.Part93
+public import CpcProofs.Part94
 public import CpcChecker
 public import Cpc.Logos
 import all Cpc.Logos
@@ -124,7 +128,7 @@ namespace pathos_compiled_checker
 open Aeneas Aeneas.Std Result
 open Eo hiding Term
 open Smtm
-open generated generated.part0 generated.part1 generated.part2 generated.part3 generated.part4 generated.part5 generated.part6 generated.part7 generated.part8 generated.part9 generated.part10 generated.part11 generated.part12
+open generated generated.part0 generated.part1 generated.part2 generated.part3 generated.part4 generated.part5 generated.part6 generated.part7 generated.part8 generated.part9 generated.part10 generated.part11 generated.part12 generated.part13
 
 /-- **Every program with a generated proof computes what logos's function does.** -/
 theorem specs (n : Nat) : Specs n := by

@@ -77,7 +77,8 @@ theorem Store.destruct_string_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.R
       | core.result.Result.Err _ => True ⦄div := by
   have hlt := h.lt
   obtain ⟨hh, he⟩ := h
-  unfold Store.destruct
+  rw [Store.destruct_eq_full]
+  unfold Store.destruct_full
   simp only [show schema.Constructor.embedding schema.Constructor.eo__24emb_5fString =
     ok Embedding.Str from rfl, Std.bind_ok]
   rw [Store.view_eq]
@@ -300,7 +301,8 @@ theorem Store.destruct_binary_spec (s : Store) (t : Term) {x : Eo.Term} (h : s.R
       | core.result.Result.Err _ => True ⦄div := by
   have hlt := h.lt
   obtain ⟨hh, he⟩ := h
-  unfold Store.destruct
+  rw [Store.destruct_eq_full]
+  unfold Store.destruct_full
   simp only [show schema.Constructor.embedding schema.Constructor.eo__24emb_5fBinary =
     ok Embedding.Binary from rfl, Std.bind_ok]
   rw [Store.view_eq]

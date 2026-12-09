@@ -569,6 +569,20 @@ class Case:
         self.cut = None
 
 
+def has_ctor_lemma(trace, name):
+    """Whether the constructor `name` is stored as a node and so has its
+    lemmas in the constructors' file (`CtorSpec.<name>`)."""
+    if name in NOT_NODES or name.startswith("$emb_UOp"):
+        return False
+    if name.startswith("$emb_"):
+        dot = name.find(".")
+        prefix = name[5:] if dot < 0 else name[5:dot]
+        kind = trace["embedding_kinds"].get(prefix)
+        if prefix == "rsm" or kind in ("SMT_VALUE", "SMT_MAP", "SMT_SEQ"):
+            return False
+    return True
+
+
 class Proof:
     """What is proved of a program (rust-meta #288's `LeanProof`)."""
 
@@ -584,6 +598,10 @@ class Proof:
         self.cases = []
         self.groups = []
         self.top = []
+        # the test of its first pattern's head that each case begins with
+        # (rust-meta's `head_is`), or None: what the trace's `guards` says,
+        # with the Lean of a head's constant
+        self.guards = []
         self.loop = False
         self.hand = ""
         # a constant (`define`): the lines of its body and the variable of
@@ -691,15 +709,7 @@ class Emitter:
                   + " using " + self.inv() + " " + self.els())
 
     def has_ctor_lemma(self, name):
-        if name in NOT_NODES or name.startswith("$emb_UOp"):
-            return False
-        if name.startswith("$emb_"):
-            dot = name.find(".")
-            prefix = name[5:] if dot < 0 else name[5:dot]
-            kind = self.g.trace["embedding_kinds"].get(prefix)
-            if prefix == "rsm" or kind in ("SMT_VALUE", "SMT_MAP", "SMT_SEQ"):
-                return False
-        return True
+        return has_ctor_lemma(self.g.trace, name)
 
     def apply(self, f, a, guarded, v):
         if guarded:
@@ -1693,6 +1703,15 @@ class Generator:
         proof.groups = p["groups"]
         proof.top = p["top"]
         proof.loop = p["loop"]
+        proof.guards = list(p.get("guards") or [None] * len(p["cases"]))
+        for g in proof.guards:
+            if g and g["kind"] == "head":
+                c = getattr(self, "const_lean", {}).get(g["ctor"])
+                if c is None or not has_ctor_lemma(self.trace, g["ctor"]):
+                    proof.why = ("a case behind a test of the constant " + g["ctor"]
+                                 + ", which has no term of logos (no lemma yet)")
+                    break
+                g["lean"] = c
         # `[pinned]`: an argument that every call passes one of a few
         # constants, as the hypothesis `Pinned [c1, ...] x` (Pin.lean) that
         # the callers discharge; each case is proved once for each constant
@@ -2146,6 +2165,33 @@ class Generator:
                       "set_option maxHeartbeats %d in\n\\1" % limit, text,
                       flags=re.M | re.S)
 
+    def guard_lines(self, p, c, g):
+        """The first lines of the proof of case `c` when the case begins
+        with the test of its first pattern's head (rust-meta's `head_is`):
+        where the test fails the case answers `none`, since the test fails
+        only where the argument's term is not the constant `d` applications
+        down (`Store.head_is_spec`), against which the pattern does not
+        match; where it passes, the case's own lines follow."""
+        a = "a%d" % g["arg"]
+        value, ty, unfold = g["lean"]
+        d = g["depth"]
+        term = "(" + value + ")"
+        ys = ""
+        for i in range(1, d + 1):
+            term = "(Eo.Term.Apply " + term + " y%d)" % i
+            ys += " y%d" % i
+        hne = ("∀" + ys + ", " if d else "") + "x_" + a + " ≠ " + term
+        return ("  step with Store.head_is_spec s " + a + " %d#u32 " % d
+                + "schema.Constructor." + ident(g["ctor"]) + " as ⟨b, hf⟩\n"
+                "  cases b\n"
+                "  · have hne : " + hne + " := by\n"
+                "      intro" + ys + " he\n"
+                "      exact hf rfl _ h_" + a + ".1 (by subst he; simp [Tree.HeadIs, "
+                "Embed.embedded_enc_" + ty + ", Embed.enc_" + ty + unfold + "])\n"
+                "    simp only [Bool.false_eq_true, ite_false]\n"
+                "    no_match hinv hG in EoCases." + p.lean + ".case_%d\n" % c
+                + "  simp only [ite_true]\n")
+
     def print_program(self, p, n, resolve, ok, err):
         o = []
         if p.define is not None:
@@ -2175,7 +2221,7 @@ class Generator:
         for i in p.stuck:
             stuck += " (hn_a%d : x_a%d ≠ Eo.Term.Stuck)" % (i, i)
             facts += " hn_a%d" % i
-        not_stuck = facts
+        not_stuck = stuck_facts = facts
         post = " ⦃ r s' => s'.Inv ∧ s.Grows s' ∧\n      match r with\n"
         nxt = lst = ""
         for i in range(p.nargs):
@@ -2199,19 +2245,31 @@ class Generator:
             fn = "case_%d_%s" % (c, n.id)
             defs += " " + cd
             cds += ("" if c == 0 else ", ") + cd + n.xs
+            start = len(o)
             o.append("theorem " + fn + "_spec" + head + stuck + " :\n    " + fn + " s"
                      + n.as_ + post)
+            # the conclusion's match
             if p.loop:
-                o.append("      | " + ok + " (some (Next.Done t)) =>\n        ∃ res, " + cd
-                         + n.xs + " = some res ∧ Represents.rep s' t res\n      | " + ok
-                         + " (some (Next.Again arr)) =>\n        " + again
-                         + " ∧\n          " + cd + n.xs + " = some (" + n.lean + ys + ")\n")
+                statement = ("      | " + ok + " (some (Next.Done t)) =>\n        ∃ res, " + cd
+                             + n.xs + " = some res ∧ Represents.rep s' t res\n      | " + ok
+                             + " (some (Next.Again arr)) =>\n        " + again
+                             + " ∧\n          " + cd + n.xs + " = some (" + n.lean + ys
+                             + ")\n")
             else:
-                o.append("      | " + ok + " (some t) =>\n        ∃ res, " + cd + n.xs
-                         + " = some res ∧ Represents.rep s' t res\n")
-            o.append("      | " + ok + " none => " + cd + n.xs + " = none\n      | " + err
-                     + " _ => True ⦄div := by\n  unfold " + fn + case.unfolds
+                statement = ("      | " + ok + " (some t) =>\n        ∃ res, " + cd + n.xs
+                             + " = some res ∧ Represents.rep s' t res\n")
+            statement += ("      | " + ok + " none => " + cd + n.xs + " = none\n      | " + err
+                          + " _ => True ⦄div")
+            g = p.guards[c] if c < len(p.guards) else None
+            internal = g and g["lean"][0].rsplit(".", 1)[-1].startswith("_")
+            if internal:
+                # (a constructor that logos names with an underscore first
+                # is internal to Mathlib's linter)
+                o.insert(start, "set_option linter.internalConstructors false in\n")
+            o.append(statement + " := by\n  unfold " + fn + case.unfolds
                      + "\n  have hG := Store.Grows.refl s\n")
+            if g:
+                o.append(self.guard_lines(p, c, g))
             body = case.lines
             if case.cut is not None:
                 main, lemmas = case.cut
@@ -2229,9 +2287,8 @@ class Generator:
                 # (what a call's arguments are assumed to be is proved from
                 # the case's context, which a lemma does not have)
                 if not re.search(r"good_tac|Pinned|rfl, by simp", "".join(text)):
-                    # before the theorem: its statement, then the two lines
-                    # of its conclusion's matches
-                    o.insert(len(o) - 3, "".join(text))
+                    # before the theorem
+                    o.insert(start, "".join(text))
                     body = main
             for l in body:
                 o.append("  " + resolve(l, None) + "\n")
@@ -2372,8 +2429,8 @@ class Generator:
                      + splitting + "\n\n")
         else:
             for c in range(len(p.cases)):
-                o.append("  " + ("round_step" if p.loop else "case_step") + " with case_%d_"
-                         % c + n.id + "_spec n ih s" + st() + n.as_ + n.xs + " hinv" + st()
+                o.append("  " + ("round_step" if p.loop else "case_step") + " with "
+                         + p.top[c]["name"] + "_spec n ih s" + st() + n.as_ + n.xs + " hinv" + st()
                          + " h64 " + ("hrem" if store == 0 else "(hG.rem hrem)") + n.reps
                          + n.goods + not_stuck + "\n    as ⟨s%d, hinv%d, hc%d⟩" % (
                              store + 1, store + 1, c)
@@ -3665,6 +3722,26 @@ def main():
                         and d["eo"] not in LITS and d["eo"] not in ("$emb_Stuck", "$emb_Apply")):
                     gen.ctor_lean[d["eo"]] = ("Eo.__eo_mk_var" if d["eo"] == "$emb_Var"
                                               else "Eo.Term." + d["lean"])
+    # the Lean term of each constant (a constructor without fields that is
+    # a node), with its type and what `simp` unfolds its encoding with: the
+    # head a case tests first (`head_is`, `guard_lines`)
+    gen.const_lean = {}
+    if args.embedding:
+        with open(args.embedding, encoding="utf-8") as f:
+            seen = {}
+            for d in json.load(f)["constructors"]:
+                if (d["fields"] or d["unsupported"] or d["eo"] in LITS
+                        or d["eo"] in ("$emb_Stuck", "$emb_Apply", "$emb_Var")):
+                    continue
+                if d["user_op"]:
+                    if d["type"] != "UserOp":
+                        continue
+                    c = ("Eo.Term.UOp Eo.UserOp." + d["lean"], "Term", ", Embed.uop")
+                else:
+                    c = (qualified(d["type"]) + "." + d["lean"], d["type"], "")
+                # (a name of constructors of two types is not one constant)
+                seen[d["eo"]] = c if d["eo"] not in seen else None
+            gen.const_lean = {k: v for k, v in seen.items() if v is not None}
     # the Lean term of each user operator with indices, built from them
     # (its `construct` lemma's, CpcCtors)
     gen.uop_construct = {}

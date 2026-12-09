@@ -3209,8 +3209,7 @@ theorem Store.builtin_spec_list_minclude (n : Nat) (hnil : IsListNilSpec n) (s :
           rw [get_elements_rec_eoList hxf (is_list_nil_not_apply hn) hxr,
             get_elements_rec_eoList hxf (is_list_nil_not_apply hn) hxr,
             minclude_rec_eoList ys xs hnx hny]
-        unfold Store.boolean
-        apply WP.dspec_mono (Store.literal_boolean_spec s2 contained hinv2 h64)
+        apply WP.dspec_mono (Store.boolean_spec s2 contained hinv2 h64)
         rintro ⟨r3, s3⟩ ⟨hinv3, hg3, hr3⟩
         refine ⟨hinv3, hg2.trans hg3, ?_⟩
         cases r3 with
@@ -3374,8 +3373,7 @@ theorem Store.builtin_spec_list_meq_core (n : Nat) (hnil : IsListNilSpec n) (s :
               | core.result.Result.Ok t => s'.Rep t (Eo.__eo_list_meq xf xa xb)
               | core.result.Result.Err _ => True ⦄div := by
           intro b s3 hinv3 hg3 hb
-          unfold Store.boolean
-          apply WP.dspec_mono (Store.literal_boolean_spec s3 b hinv3 h64)
+          apply WP.dspec_mono (Store.boolean_spec s3 b hinv3 h64)
           rintro ⟨r4, s4⟩ ⟨hinv4, hg4, hr4⟩
           refine ⟨hinv4, hg3.trans hg4, ?_⟩
           cases r4 with
