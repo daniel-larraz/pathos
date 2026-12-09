@@ -11,7 +11,7 @@ use pathos_term::codec::{Reader, Writer};
 use pathos_term::{Kind, LitKind, Term, TermStore};
 
 use crate::attr::{AppInfo, Attr};
-use crate::checker::{Checker, Options};
+use crate::checker::{Checker, Options, ReferenceDefineFun};
 
 impl Options {
     /// The options that decide what a signature loads as, one byte each, and
@@ -28,13 +28,22 @@ impl Options {
             self.normalize_decimal,
             self.normalize_hexadecimal,
             self.normalize_numeral,
-            self.reference_define_fun_ho,
             self.keep_all_chars,
             self.refuse_capture,
             self.skip_requires,
         ]
         .map(u8::from)
         .to_vec();
+        // How reference files read define-fun: 0 quant, 1 ho, 2 macro, in
+        // the place of the byte that was --reference-define-fun-ho.
+        key.insert(
+            6,
+            match self.reference_define_fun {
+                ReferenceDefineFun::Quant => 0,
+                ReferenceDefineFun::Ho => 1,
+                ReferenceDefineFun::Macro => 2,
+            },
+        );
         // The maximum code point decides which string literals the signature
         // has, and what eo::max_code_point is.
         key.extend_from_slice(&pathos_term::max_code_point().to_le_bytes());

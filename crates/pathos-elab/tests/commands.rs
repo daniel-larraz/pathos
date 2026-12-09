@@ -318,6 +318,35 @@ fn an_indexed_identifier_is_resolved_by_all_the_arguments() {
     assert_eq!(r, Ok(()));
 }
 
+/// With `reference-define-fun` set to `macro`, here by `set-option` (Ethos
+/// #322), a `define-fun` in a reference file is a macro, and an expansion
+/// that would capture a variable is an error.
+#[test]
+fn a_reference_macro_does_not_capture() {
+    let r = run_in_dir(
+        "reference-macro-capture",
+        &[
+            ("s.eo", REFERENCE_SIGNATURE),
+            (
+                "r.smt2",
+                "(define-fun P ((y Int)) Bool (forall ((x Int)) (= x y)))\n\
+                 (assert (forall ((x Int)) (P x)))\n(check-sat)\n",
+            ),
+        ],
+        "(include \"s.eo\")\n(set-option :reference-define-fun macro)\n(reference \"r.smt2\")\n",
+    );
+    assert_eq!(
+        r,
+        Err(
+            "Error: r.smt2:2.31: Expanding the definition of P would capture the variable \
+             (eo::var \"x\" Int), which is free in the argument for its parameter y and bound \
+             in its body. Since definitions are expanded without renaming bound variables, \
+             rename the bound variable.\n"
+                .to_string()
+        )
+    );
+}
+
 /// A tab, a line feed or a carriage return in a string literal must be
 /// written as an escape (Ethos #309), as in cvc5.
 #[test]

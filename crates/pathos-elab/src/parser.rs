@@ -34,6 +34,11 @@ pub struct Parser<'a> {
     /// The free variables of terms, computed while a `let` is in scope
     /// (`Parser::free_vars`).
     pub(crate) free_var_cache: HashMap<Term, Rc<[Term]>>,
+    /// The macros that `define-fun` in this reference file defined, with
+    /// `--reference-define-fun=macro`, and their names (`d_refMacros`):
+    /// their applications are checked for capture
+    /// (`Parser::ensure_valid_macro_app`).
+    pub(crate) ref_macros: HashMap<Term, String>,
 }
 
 impl<'a> Parser<'a> {
@@ -60,6 +65,7 @@ impl<'a> Parser<'a> {
             let_terms: 0,
             let_free_var_count: HashMap::default(),
             free_var_cache: HashMap::default(),
+            ref_macros: HashMap::default(),
         }
     }
 
