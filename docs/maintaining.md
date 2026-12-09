@@ -9,7 +9,7 @@ of each:
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
   [difftest.env](../difftest.env)). The two may differ, and today they
   do, by commits that change only the generator: the checker is
-  generated at `f087e784` (faster compiled checkers, on cvc5/ethos's main
+  generated at `f9f16331` (faster compiled checkers, on cvc5/ethos's main
   `955b54b8`; before it #320 (`8df3dbe0`): rust-meta's runtime returns
   the argument of `eo::list_setof` when no element repeats, and #319, an
   error for a proof file named `*.eo`), and the reference is `60552d6d` (the reference moved there from

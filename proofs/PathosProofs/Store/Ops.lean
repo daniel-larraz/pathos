@@ -586,6 +586,16 @@ theorem Store.destruct_literal_var (l : lit.Lit) :
   unfold Store.destruct_literal
   cases l <;> simp [Embedding.Insts.CoreCmpPartialEqEmbedding.eq, Embedding.read_discriminant]
 
+theorem Store.destruct_literal_stuck (l : lit.Lit) :
+    Store.destruct_literal Embedding.Stuck l = ok (Hit.Done none) := by
+  unfold Store.destruct_literal
+  cases l <;> simp [Embedding.Insts.CoreCmpPartialEqEmbedding.eq, Embedding.read_discriminant]
+
+theorem Store.destruct_literal_apply (l : lit.Lit) :
+    Store.destruct_literal Embedding.Apply l = ok (Hit.Done none) := by
+  unfold Store.destruct_literal
+  cases l <;> simp [Embedding.Insts.CoreCmpPartialEqEmbedding.eq, Embedding.read_discriminant]
+
 theorem alloc.vec.CloneVec.clone_terms (v : alloc.vec.Vec Term) :
     alloc.vec.CloneVec.clone Term.Insts.CoreCloneClone v = ok v := by
   unfold alloc.vec.CloneVec.clone
@@ -627,7 +637,9 @@ theorem Store.destruct_eq_full (s : Store) (c : schema.Constructor) (t : Term) :
       rw [Store.view_eq]
       simp only [hlt', ite_true, Std.bind_ok, core.result.Result.Insts.CoreOpsTry.branch, hdat]
       cases td with
-      | Literal l => simp [Store.destruct_literal_data, Store.destruct_literal_var]
+      | Literal l =>
+        simp [Store.destruct_literal_data, Store.destruct_literal_var,
+          Store.destruct_literal_stuck, Store.destruct_literal_apply]
       | Node d fields =>
         obtain ⟨n1, h1, _⟩ := schema.Constructor.code_spec c
         obtain ⟨n2, h2, _⟩ := schema.Constructor.code_spec d

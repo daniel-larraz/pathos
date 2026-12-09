@@ -94,12 +94,6 @@ public import $PROOFS$.Part91
 public import $PROOFS$.Part92
 public import $PROOFS$.Part93
 public import $PROOFS$.Part94
-public import $PROOFS$.Part95
-public import $PROOFS$.Part96
-public import $PROOFS$.Part97
-public import $PROOFS$.Part98
-public import $PROOFS$.Part99
-public import $PROOFS$.Part100
 public import $CHECKER$
 public import $CALC$.Logos
 import all $CALC$.Logos

@@ -598,9 +598,9 @@ class Proof:
         self.cases = []
         self.groups = []
         self.top = []
-        # the test each case is called behind (rust-meta's `try_<c>`), or
-        # None: what the trace's `guards` says, with the Lean of a head's
-        # constant
+        # the test of its first pattern's head that each case begins with
+        # (rust-meta's `head_is`), or None: what the trace's `guards` says,
+        # with the Lean of a head's constant
         self.guards = []
         self.loop = False
         self.hand = ""
@@ -2165,33 +2165,15 @@ class Generator:
                       "set_option maxHeartbeats %d in\n\\1" % limit, text,
                       flags=re.M | re.S)
 
-    def guard_spec(self, p, n, c, g, head, post, statement, stuck_facts):
-        """The spec of `try_<c>`, which calls case `c` behind the test of
-        the case's first pattern (rust-meta): the case's own spec, where
-        the test passes; where it fails, the case answers `none`. A test of
-        `may_destruct` fails only where the case's `destruct` answers
-        `None`, so the two functions are equal (`Store.guard_destruct`); a
-        test of the head (`head_is`) fails only where the argument's term is
-        not the constant `d` applications down (`Store.head_is_spec`),
-        against which the case's pattern does not match."""
-        fn = "case_%d_%s" % (c, n.id)
-        tfn = g["fn"]
-        spec = (fn + "_spec n ih s" + n.as_ + n.xs + " hinv h64 hrem" + n.reps + n.goods
-                + stuck_facts)
-        out = ("/-- Case %d of `%s`, called behind the test of its first pattern. -/\n"
-               % (c, p.name) + "theorem " + tfn + "_spec" + head + " :\n    " + tfn + " s"
-               + n.as_ + post + statement + " := by\n")
+    def guard_lines(self, p, c, g):
+        """The first lines of the proof of case `c` when the case begins
+        with the test of its first pattern's head (rust-meta's `head_is`):
+        where the test fails the case answers `none`, since the test fails
+        only where the argument's term is not the constant `d` applications
+        down (`Store.head_is_spec`), against which the pattern does not
+        match; where it passes, the case's own lines follow."""
         a = "a%d" % g["arg"]
-        if g["kind"] == "destruct":
-            return out + ("  rw [show " + tfn + " s" + n.as_ + " = " + fn + " s" + n.as_
-                          + " from by\n    unfold " + tfn + " " + fn
-                          + "\n    exact Store.guard_destruct _ _ _ _ rfl]\n  exact "
-                          + spec + "\n\n")
         value, ty, unfold = g["lean"]
-        # (a constructor that logos names with an underscore first is
-        # internal to Mathlib's linter)
-        if value.rsplit(".", 1)[-1].startswith("_"):
-            out = "set_option linter.internalConstructors false in\n" + out
         d = g["depth"]
         term = "(" + value + ")"
         ys = ""
@@ -2199,19 +2181,16 @@ class Generator:
             term = "(Eo.Term.Apply " + term + " y%d)" % i
             ys += " y%d" % i
         hne = ("∀" + ys + ", " if d else "") + "x_" + a + " ≠ " + term
-        return out + (
-            "  unfold " + tfn + "\n"
-            "  step with Store.head_is_spec s " + a + " %d#u32 " % d
-            + "schema.Constructor." + ident(g["ctor"]) + " as ⟨b, hf⟩\n"
-            "  cases b\n"
-            "  · have hne : " + hne + " := by\n"
-            "      intro" + ys + " he\n"
-            "      exact hf rfl _ h_" + a + ".1 (by subst he; simp [Tree.HeadIs, "
-            "Embed.embedded_enc_" + ty + ", Embed.enc_" + ty + unfold + "])\n"
-            "    have hG := Store.Grows.refl s\n"
-            "    simp only [Bool.false_eq_true, ite_false]\n"
-            "    no_match hinv hG in EoCases." + p.lean + ".case_%d\n" % c
-            + "  · simp only [ite_true]\n    exact " + spec + "\n\n")
+        return ("  step with Store.head_is_spec s " + a + " %d#u32 " % d
+                + "schema.Constructor." + ident(g["ctor"]) + " as ⟨b, hf⟩\n"
+                "  cases b\n"
+                "  · have hne : " + hne + " := by\n"
+                "      intro" + ys + " he\n"
+                "      exact hf rfl _ h_" + a + ".1 (by subst he; simp [Tree.HeadIs, "
+                "Embed.embedded_enc_" + ty + ", Embed.enc_" + ty + unfold + "])\n"
+                "    simp only [Bool.false_eq_true, ite_false]\n"
+                "    no_match hinv hG in EoCases." + p.lean + ".case_%d\n" % c
+                + "  simp only [ite_true]\n")
 
     def print_program(self, p, n, resolve, ok, err):
         o = []
@@ -2269,7 +2248,7 @@ class Generator:
             start = len(o)
             o.append("theorem " + fn + "_spec" + head + stuck + " :\n    " + fn + " s"
                      + n.as_ + post)
-            # the conclusion's match, which `try_<c>` has too
+            # the conclusion's match
             if p.loop:
                 statement = ("      | " + ok + " (some (Next.Done t)) =>\n        ∃ res, " + cd
                              + n.xs + " = some res ∧ Represents.rep s' t res\n      | " + ok
@@ -2281,8 +2260,16 @@ class Generator:
                              + " = some res ∧ Represents.rep s' t res\n")
             statement += ("      | " + ok + " none => " + cd + n.xs + " = none\n      | " + err
                           + " _ => True ⦄div")
+            g = p.guards[c] if c < len(p.guards) else None
+            internal = g and g["lean"][0].rsplit(".", 1)[-1].startswith("_")
+            if internal:
+                # (a constructor that logos names with an underscore first
+                # is internal to Mathlib's linter)
+                o.insert(start, "set_option linter.internalConstructors false in\n")
             o.append(statement + " := by\n  unfold " + fn + case.unfolds
                      + "\n  have hG := Store.Grows.refl s\n")
+            if g:
+                o.append(self.guard_lines(p, c, g))
             body = case.lines
             if case.cut is not None:
                 main, lemmas = case.cut
@@ -2306,10 +2293,6 @@ class Generator:
             for l in body:
                 o.append("  " + resolve(l, None) + "\n")
             o.append("\n")
-            g = p.guards[c] if c < len(p.guards) else None
-            if g:
-                o.append(self.guard_spec(p, n, c, g, head + stuck, post, statement,
-                                         stuck_facts))
 
         def leaves(lo, hi):
             return "[" + ", ".join(cd_of(c) + n.xs for c in range(lo, hi)) + "]"
@@ -3741,7 +3724,7 @@ def main():
                                               else "Eo.Term." + d["lean"])
     # the Lean term of each constant (a constructor without fields that is
     # a node), with its type and what `simp` unfolds its encoding with: the
-    # head a case tests before it is called (`try_<c>`, `guard_head`)
+    # head a case tests first (`head_is`, `guard_lines`)
     gen.const_lean = {}
     if args.embedding:
         with open(args.embedding, encoding="utf-8") as f:

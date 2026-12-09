@@ -670,9 +670,7 @@ impl Store {
     /// The fields of `t` as constructor `c` builds them, or `None` if `t`
     /// is not built by `c`. The misses are answered inline: `may_destruct`
     /// is false only where `destruct_full` answers `None`, and most of the
-    /// calls of a program's cases are misses. Generated code also tests
-    /// `may_destruct` before it calls a case whose patterns begin with
-    /// `destruct`, and so does not call it where it would answer `None`.
+    /// calls of a program's cases are misses.
     #[inline(always)]
     pub fn destruct(&mut self, c: Constructor, t: Term) -> CheckResult<Option<Vec<Term>>> {
         if !self.may_destruct(c, t) {
@@ -702,18 +700,32 @@ impl Store {
         match d {
             TermData::Stuck => matches!(e, Embedding::Stuck),
             TermData::Apply(..) => matches!(e, Embedding::Apply),
-            // (`destruct_literal` answers `None` for these two)
-            TermData::Literal(_) => !matches!(e, Embedding::Data | Embedding::Var),
+            // (`destruct_literal` answers `None` for the other embeddings)
+            TermData::Literal(_) => matches!(
+                e,
+                Embedding::Boolean
+                    | Embedding::Numeral
+                    | Embedding::Rational
+                    | Embedding::Str
+                    | Embedding::Binary
+            ),
             TermData::Node(x, _) => x.code() == c.code(),
             _ => false,
         }
     }
     /// Whether the term `depth` function parts down from `t` (following
     /// applications) is the node `c` without fields: false only where a
-    /// pattern with that head, the constant `c`, cannot match. Generated
-    /// code tests it before it calls a case whose patterns begin so (see
-    /// `destruct`). True for an invalid handle, so that its error stays the
-    /// case's.
+    /// pattern with that head, the constant `c`, cannot match. A generated
+    /// case whose patterns begin so tests it first. True for an invalid
+    /// handle, so that its error stays the case's.
+    ///
+    /// The case with the test is not quite the same as without: where the
+    /// head is not `c`, the test answers `Ok(None)` without the case's
+    /// `constant(c)`, which interns `c` if it is new and so can fail on the
+    /// term limit (or, for a `c` with fields, with `InvalidConstructor`).
+    /// The case would not match there either, so a run that the case
+    /// alone would stop with that error goes on to the next case instead.
+    /// The result of every run that ends without such an error is the same.
     #[inline(always)]
     pub(crate) fn head_is(&self, t: Term, depth: u32, c: Constructor) -> bool {
         let mut t = t;
@@ -1599,6 +1611,149 @@ mod cache_tests {
             }
         }
         assert!(seen.iter().all(|&b| b));
+    }
+
+    /// The constructors that the tests of the guards use: one of each
+    /// embedding, and some of data and user operators that every signature
+    /// the tests run on has.
+    fn sample_constructors() -> Vec<Constructor> {
+        let mut cs = Vec::new();
+        for name in [
+            "$emb_Stuck", "$emb_Apply", "$emb_Boolean", "$emb_Numeral", "$emb_Rational",
+            "$emb_String", "$emb_Binary", "$emb_UOp", "$emb_Var", "$emb_Bool", "$emb_Type",
+            "$emb_UConst", "$emb_al.nil", "$emb_al.cons", "not", "and", "=",
+        ] {
+            if let Some(c) = Constructor::from_name(name) {
+                cs.push(c);
+            }
+        }
+        cs
+    }
+
+    /// Terms of every shape: the stuck term, an application, literals and
+    /// native values of each kind, and a node of each sample constructor
+    /// that its arity allows.
+    fn sample_terms(s: &mut Store, cs: &[Constructor]) -> Vec<Term> {
+        let one = Integer::from(1u32);
+        let lits = [
+            Lit::Boolean(true),
+            Lit::Numeral(Integer::from(3u32)),
+            Lit::Decimal(Rational::from_integer(&one)),
+            Lit::Rational(Rational::from_integer(&one)),
+            Lit::Hex(BitVec::new(4, &one)),
+            Lit::Binary(BitVec::new(2, &one)),
+            Lit::Str(EoString::from_code_points(vec![97])),
+        ];
+        let mut ts = vec![s.stuck()];
+        for l in lits {
+            ts.push(s.literal(l.clone()).unwrap());
+            ts.push(s.raw(l).unwrap());
+        }
+        let x = ts[1];
+        for &c in cs {
+            let args = vec![x; c.arity()];
+            if let Ok(t) = s.construct(c, &args) {
+                ts.push(t);
+            }
+        }
+        let f = ts[ts.len() - 1];
+        let a = s.apply(f, x).unwrap();
+        ts.push(a);
+        ts.push(s.apply(a, x).unwrap());
+        ts
+    }
+
+    #[test]
+    fn may_destruct_is_false_only_where_destruct_finds_nothing() {
+        let mut s = Store::default();
+        let cs = sample_constructors();
+        let ts = sample_terms(&mut s, &cs);
+        let mut misses = 0;
+        for &c in &cs {
+            for &t in &ts {
+                if !s.may_destruct(c, t) {
+                    misses += 1;
+                    assert_eq!(s.destruct_full(c, t), Ok(None), "{:?} {:?}", c.name(), s.view(t));
+                    assert_eq!(s.destruct(c, t), Ok(None));
+                }
+            }
+        }
+        assert!(misses > 0);
+        // an invalid handle: the error is destruct's
+        let c = cs[0];
+        assert!(s.may_destruct(c, Term(u32::MAX)));
+        assert_eq!(s.destruct(c, Term(u32::MAX)), Err(CheckError::InvalidHandle));
+    }
+
+    /// `head_is` by its definition: the head `depth` applications down is
+    /// the node `c` without fields.
+    fn head_is_reference(s: &Store, t: Term, depth: u32, c: Constructor) -> bool {
+        let mut t = t;
+        for _ in 0..depth {
+            match s.unapply(t).unwrap() {
+                Some((f, _)) => t = f,
+                None => return false,
+            }
+        }
+        matches!(s.view(t).unwrap(), TermData::Node(x, f) if *x == c && f.is_empty())
+    }
+
+    #[test]
+    fn head_is_follows_the_function_parts() {
+        let mut s = Store::default();
+        let cs = sample_constructors();
+        let mut ts = sample_terms(&mut s, &cs);
+        // the constants applied once and twice
+        let x = s.boolean(false).unwrap();
+        for &c in &cs {
+            if let Ok(k) = s.constant(c) {
+                let a = s.apply(k, x).unwrap();
+                let b = s.apply(a, x).unwrap();
+                ts.extend([k, a, b]);
+            }
+        }
+        let mut hits = [0; 3];
+        for &c in &cs {
+            for &t in &ts {
+                for depth in 0..3u32 {
+                    let r = s.head_is(t, depth, c);
+                    assert_eq!(r, head_is_reference(&s, t, depth, c));
+                    if r {
+                        hits[depth as usize] += 1;
+                    }
+                }
+            }
+        }
+        assert!(hits.iter().all(|&h| h > 0), "{hits:?}");
+        assert!(s.head_is(Term(u32::MAX), 1, cs[0]));
+    }
+
+    #[test]
+    fn the_boolean_fast_path_agrees_with_evaluate() {
+        let mut s = Store::default();
+        let t = s.boolean(true).unwrap();
+        let f = s.boolean(false).unwrap();
+        let n = s.numeral(Integer::from(1u32)).unwrap();
+        let terms = [(t, Some(true)), (f, Some(false)), (n, None)];
+        for op in [EvalOp::Not, EvalOp::And, EvalOp::Or, EvalOp::Xor] {
+            let arity = if op == EvalOp::Not { 1 } else { 2 };
+            for &(a, va) in &terms {
+                for &(b, vb) in &terms {
+                    let args: Vec<Term> = [a, b][..arity].to_vec();
+                    let values: Vec<Option<bool>> = [va, vb][..arity].to_vec();
+                    let fast = s.builtin_boolean(op, &args);
+                    if values.iter().all(|v| v.is_some()) {
+                        let lits: Vec<Lit> = values.iter().map(|v| Lit::Boolean(v.unwrap())).collect();
+                        let want = s.literal(Lit::evaluate(op, &lits).unwrap()).unwrap();
+                        assert_eq!(fast, Some(Ok(want)));
+                    } else {
+                        assert_eq!(fast, None);
+                    }
+                }
+            }
+            // the wrong number of arguments
+            assert_eq!(s.builtin_boolean(op, &[t, t, t]), None);
+        }
     }
 
     #[test]

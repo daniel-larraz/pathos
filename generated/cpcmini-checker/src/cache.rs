@@ -104,8 +104,10 @@ impl ProgramCache {
     #[inline(always)]
     fn find(&self, program: ProgramId, args: &[Term], hash: u64) -> usize {
         let mask = self.slots.len() - 1;
+        // (the probe starts from the hash's low 32 bits, which the slots
+        // keep, so that `grow` places an entry without hashing its key)
         let h = hash as u32;
-        let mut slot = (hash as usize) & mask;
+        let mut slot = (h as usize) & mask;
         loop {
             let (sh, index) = self.slots[slot];
             if index == 0
@@ -144,10 +146,7 @@ impl ProgramCache {
         while i < self.slots.len() {
             let (h, index) = self.slots[i];
             if index != 0 {
-                let entry = &self.entries[(index - 1) as usize];
-                let start = entry.start as usize;
-                let hash = Self::hash(entry.program, &self.keys[start..start + entry.len as usize]);
-                let mut slot = (hash as usize) & (size - 1);
+                let mut slot = (h as usize) & (size - 1);
                 while slots[slot].1 != 0 {
                     slot = (slot + 1) & (size - 1);
                 }
@@ -339,6 +338,36 @@ mod tests {
         assert_eq!(table.get(ProgramId(1), &[keys[0]]), None);
         table.insert(ProgramId(1), &[keys[0]], Term(7));
         assert_eq!(table.get(ProgramId(1), &[keys[0]]), Some(Term(7)));
+    }
+
+    #[test]
+    fn entries_are_found_again_across_each_grow() {
+        let mut table = ProgramCache::new(100_000);
+        let key = |i: u32| -> Vec<Term> { (0..=i % 4).map(|j| Term(i * 7 + j)).collect() };
+        let mut grows = 0;
+        let mut size = table.slots.len();
+        for i in 0..5000u32 {
+            table.insert(ProgramId(i % 3), &key(i), Term(i));
+            if table.slots.len() != size {
+                grows += 1;
+                size = table.slots.len();
+                // after each grow, every entry so far is found, and its
+                // slot keeps its hash's low bits
+                for j in 0..=i {
+                    assert_eq!(table.get(ProgramId(j % 3), &key(j)), Some(Term(j)));
+                }
+                for &(h, index) in &table.slots {
+                    if index != 0 {
+                        let e = &table.entries[(index - 1) as usize];
+                        let k = &table.keys[e.start as usize..(e.start + e.len) as usize];
+                        assert_eq!(h, ProgramCache::hash(e.program, k) as u32);
+                    }
+                }
+            }
+        }
+        assert!(grows >= 8, "{grows}");
+        assert_eq!(table.entries.len(), 5000);
+        assert_eq!(table.get(ProgramId(3), &key(1)), None);
     }
 
     #[test]

@@ -1,6 +1,8 @@
 module
 public import CpcProofs.Head
-public import CpcProofs.Part11
+public import CpcProofs.Part6
+public import CpcProofs.Part7
+public import CpcProofs.Part8
 public import CpcChecker
 public import Cpc.Logos
 import all Cpc.Logos
@@ -38,3435 +40,1280 @@ open Eo hiding Term
 open Smtm
 open generated generated.part0 generated.part1 generated.part2 generated.part3 generated.part4 generated.part5 generated.part6 generated.part7 generated.part8 generated.part9 generated.part10 generated.part11 generated.part12 generated.part13
 
-/-- Case 464 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_464_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_464_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_464 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_464 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_464_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fchar as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_contains_char) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_464
-  · simp only [ite_true]
-    exact case_464_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_465_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_465_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_465 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_465 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_465_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fat_5felim.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_465
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_465
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_465
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_465
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_465
-  store_step with ih.eo__24eo_5fprog_5fstr_2dat_2delim s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_465 using
-
-/-- Case 465 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_465_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_465_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_465 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_465 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_465_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fat_5felim as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_at_elim) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_465
-  · simp only [ite_true]
-    exact case_465_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_466_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_466_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_466 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_466 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_466_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fself.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_466
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_466
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_466
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_466
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_466
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dself s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_466 using
-
-/-- Case 466 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_466_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_466_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_466 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_466 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_466_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_self) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_466
-  · simp only [ite_true]
-    exact case_466_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_467_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_467_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_467 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_467 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_467_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fid.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_467
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_467
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_467
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_467
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_467
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2did s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_467 using
-
-/-- Case 467 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_467_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_467_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_467 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_467 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_467_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fid as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_id) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_467
-  · simp only [ite_true]
-    exact case_467_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_468_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_468_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_468 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_468 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_468_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fprefix.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_468
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_468
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_468
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_468
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_468
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_468
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 dropping h_v12 h_v13 hinv2 s2 v12 v13
-  pat_same a3 v14 with h_a3 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_468
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dprefix s3 v2 v5 v8 v11 _ _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying dropping h_a3 h_v11 h_v14 h_v2 h_v5 h_v8 hinv3 s3 v11 v14 v2 v5 v8
-  case_done hinv4 hG with h_v15 in EoCases.__eo_cmd_step_proven.case_468 using
-
-/-- Case 468 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_468_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_468_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_468 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_468 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_468_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_prefix) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_468
-  · simp only [ite_true]
-    exact case_468_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_469_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_469_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_469 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_469 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_469_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_469
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_469
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_469
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_469
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_469
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_469
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 dropping h_v12 h_v13 hinv2 s2 v12 v13
-  pat_same a3 v14 with h_a3 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_469
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dprefix_2dconcat s3 v2 v5 v8 v11 _ _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying dropping h_a3 h_v11 h_v14 h_v2 h_v5 h_v8 hinv3 s3 v11 v14 v2 v5 v8
-  case_done hinv4 hG with h_v15 in EoCases.__eo_cmd_step_proven.case_469 using
-
-/-- Case 469 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_469_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_469_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_469 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_469 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_469_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_prefix_concat) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_469
-  · simp only [ite_true]
-    exact case_469_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_470_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_470_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_470 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_470 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_470_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_470
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_470
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_470
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_470
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_470
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_470
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_470
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dno_2dcontains s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_470 using hn_v15
-
-/-- Case 470 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_470_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_470_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_470 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_470 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_470_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_no_contains) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_470
-  · simp only [ite_true]
-    exact case_470_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_471_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_471_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_471 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_471 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_471_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_471
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_471
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v22 as ⟨v24, x_v24, h_v24⟩ ⟨v25, x_v25, h_v25⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_471
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v26, s3, hinv3, h_v26⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v21 h_v24 h_v25 dropping h_a3 h_v15 h_v16 h_v19 h_v22 hinv2 s2 v15 v16 v19 v22
-  pat_same v25 v26 with h_v25 h_v26 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_471
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v27, s4, hinv4, h_v27⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 dropping h_v18 h_v25 h_v26 hinv3 s3 v18 v25 v26
-  have hn_v27 := state_proven_nth_ne_stuck_of h_v27 (by good_tac)
-  step as ⟨e_v28, he_v28⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v28 (by rw [he_v28]; rfl) h_v27 hinv4 h64 as ⟨v28, s5, hinv5, h_v28⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 dropping h_v27 he_v28 hinv4 e_v28 s4 v27
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v21 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v29, s6, hinv6, h_v29⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v28 dropping h_v21 hinv5 s5 v21
-  have hn_v29 := state_proven_nth_ne_stuck_of h_v29 (by good_tac)
-  step as ⟨e_v30, he_v30⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v30 (by rw [he_v30]; rfl) h_v29 hinv6 h64 as ⟨v30, s7, hinv7, h_v30⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v28 dropping h_v29 he_v30 hinv6 e_v30 s6 v29
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v24 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v24 (by good_tac) as ⟨v31, s8, hinv8, h_v31⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v28 h_v30 dropping h_a0 h_v24 hinv7 s7 v24
-  have hn_v31 := state_proven_nth_ne_stuck_of h_v31 (by good_tac)
-  step as ⟨e_v32, he_v32⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v32 (by rw [he_v32]; rfl) h_v31 hinv8 h64 as ⟨v32, s9, hinv9, h_v32⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v28 h_v30 dropping h_v31 he_v32 hinv8 e_v32 s8 v31
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dbase s9 v2 v5 v8 v11 v14 v28 v30 v32 _ _ _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v28 h_v30 h_v32 as ⟨v33, s10, hinv10, h_v33⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v28 h_v30 h_v32 h_v5 h_v8 hinv9 s9 v11 v14 v2 v28 v30 v32 v5 v8
-  case_done hinv10 hG with h_v33 in EoCases.__eo_cmd_step_proven.case_471 using hn_v27 hn_v29 hn_v31
-
-/-- Case 471 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_471_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_471_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_471 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_471 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_471_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_find_base) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_471
-  · simp only [ite_true]
-    exact case_471_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_472_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_472_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_472 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_472 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_472_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v15 as ⟨v17, x_v17, h_v17⟩ ⟨v18, x_v18, h_v18⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_472
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v19, s2, hinv2, h_v19⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v18 dropping h_a1 h_a2 h_v0 h_v12 h_v15 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v15 v3 v6 v9
-  pat_same v18 v19 with h_v18 h_v19 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v22 as ⟨v24, x_v24, h_v24⟩ ⟨v25, x_v25, h_v25⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_472
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v25 as ⟨v27, x_v27, h_v27⟩ ⟨v28, x_v28, h_v28⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_472
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v29, s3, hinv3, h_v29⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v21 h_v24 h_v27 h_v28 dropping h_a3 h_v18 h_v19 h_v22 h_v25 hinv2 s2 v18 v19 v22 v25
-  pat_same v28 v29 with h_v28 h_v29 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_472
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v21 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v30, s4, hinv4, h_v30⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v24 h_v27 dropping h_v21 h_v28 h_v29 hinv3 s3 v21 v28 v29
-  have hn_v30 := state_proven_nth_ne_stuck_of h_v30 (by good_tac)
-  step as ⟨e_v31, he_v31⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v31 (by rw [he_v31]; rfl) h_v30 hinv4 h64 as ⟨v31, s5, hinv5, h_v31⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v24 h_v27 dropping h_v30 he_v31 hinv4 e_v31 s4 v30
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v24 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v24 (by good_tac) as ⟨v32, s6, hinv6, h_v32⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v27 h_v31 dropping h_v24 hinv5 s5 v24
-  have hn_v32 := state_proven_nth_ne_stuck_of h_v32 (by good_tac)
-  step as ⟨e_v33, he_v33⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v33 (by rw [he_v33]; rfl) h_v32 hinv6 h64 as ⟨v33, s7, hinv7, h_v33⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v27 h_v31 dropping h_v32 he_v33 hinv6 e_v33 s6 v32
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v27 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v27 (by good_tac) as ⟨v34, s8, hinv8, h_v34⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v31 h_v33 dropping h_a0 h_v27 hinv7 s7 v27
-  have hn_v34 := state_proven_nth_ne_stuck_of h_v34 (by good_tac)
-  step as ⟨e_v35, he_v35⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v35 (by rw [he_v35]; rfl) h_v34 hinv8 h64 as ⟨v35, s9, hinv9, h_v35⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v31 h_v33 dropping h_v34 he_v35 hinv8 e_v35 s8 v34
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dfirst_2dconcat s9 v2 v5 v8 v11 v14 v17 v31 v33 v35 _ _ _ _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v31 h_v33 h_v35 as ⟨v36, s10, hinv10, h_v36⟩ growing hG carrying dropping h_v11 h_v14 h_v17 h_v2 h_v31 h_v33 h_v35 h_v5 h_v8 hinv9 s9 v11 v14 v17 v2 v31 v33 v35 v5 v8
-  case_done hinv10 hG with h_v36 in EoCases.__eo_cmd_step_proven.case_472 using hn_v30 hn_v32 hn_v34
-
-/-- Case 472 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_472_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_472_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_472 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_472 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_472_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_find_first_concat) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_472
-  · simp only [ite_true]
-    exact case_472_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_473_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_473_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_473 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_473 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_473_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fempty.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_473
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_473
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_473
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_473
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_473
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_473
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_473
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dempty s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_473 using hn_v15
-
-/-- Case 473 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_473_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_473_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_473 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_473 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_473_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fempty as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_empty) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_473
-  · simp only [ite_true]
-    exact case_473_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_474_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_474_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_474 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_474 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_474_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v15 as ⟨v17, x_v17, h_v17⟩ ⟨v18, x_v18, h_v18⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v18 as ⟨v20, x_v20, h_v20⟩ ⟨v21, x_v21, h_v21⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_474
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v22, s2, hinv2, h_v22⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v20 h_v21 dropping h_a1 h_a2 h_v0 h_v12 h_v15 h_v18 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v15 v18 v3 v6 v9
-  pat_same v21 v22 with h_v21 h_v22 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_474
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v24, x_v24, h_v24⟩ ⟨v25, x_v25, h_v25⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_474
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v26, s3, hinv3, h_v26⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v20 h_v24 h_v25 dropping h_a3 h_v21 h_v22 hinv2 s2 v21 v22
-  pat_same v25 v26 with h_v25 h_v26 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_474
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v24 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v24 (by good_tac) as ⟨v27, s4, hinv4, h_v27⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v20 dropping h_a0 h_v24 h_v25 h_v26 hinv3 s3 v24 v25 v26
-  have hn_v27 := state_proven_nth_ne_stuck_of h_v27 (by good_tac)
-  step as ⟨e_v28, he_v28⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v28 (by rw [he_v28]; rfl) h_v27 hinv4 h64 as ⟨v28, s5, hinv5, h_v28⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v20 dropping h_v27 he_v28 hinv4 e_v28 s4 v27
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dsubstr_2didx s5 v2 v5 v8 v11 v14 v17 v20 v28 _ _ _ _ _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v17 h_v20 h_v28 as ⟨v29, s6, hinv6, h_v29⟩ growing hG carrying dropping h_v11 h_v14 h_v17 h_v2 h_v20 h_v28 h_v5 h_v8 hinv5 s5 v11 v14 v17 v2 v20 v28 v5 v8
-  case_done hinv6 hG with h_v29 in EoCases.__eo_cmd_step_proven.case_474 using hn_v27
-
-/-- Case 474 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_474_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_474_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_474 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_474 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_474_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_substr_idx) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_474
-  · simp only [ite_true]
-    exact case_474_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_475_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_475_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_475 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_475 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_475_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_475
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_475
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_475
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_475
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_475
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_475
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_475
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_475
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v19 dropping h_a3 h_v15 h_v16 hinv2 s2 v15 v16
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_475
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 dropping h_a0 h_v18 h_v19 h_v20 hinv3 s3 v18 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dsubstr_2didx_2dsingle s5 v2 v5 v8 v11 v14 v22 _ _ _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v22 as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v22 h_v5 h_v8 hinv5 s5 v11 v14 v2 v22 v5 v8
-  case_done hinv6 hG with h_v23 in EoCases.__eo_cmd_step_proven.case_475 using hn_v21
-
-/-- Case 475 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_475_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_475_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_475 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_475 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_475_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fsubstr_5fidx_5fsingle as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_substr_idx_single) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_475
-  · simp only [ite_true]
-    exact case_475_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_476_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_476_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_476 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_476 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_476_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fone_5fpre.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_476
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_476
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_476
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_476
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_476
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_476
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_476
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_476
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v19 dropping h_a3 h_v15 h_v16 hinv2 s2 v15 v16
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_476
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 dropping h_a0 h_v18 h_v19 h_v20 hinv3 s3 v18 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2done_2dpre s5 v2 v5 v8 v11 v14 v22 _ _ _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v22 as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v22 h_v5 h_v8 hinv5 s5 v11 v14 v2 v22 v5 v8
-  case_done hinv6 hG with h_v23 in EoCases.__eo_cmd_step_proven.case_476 using hn_v21
-
-/-- Case 476 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_476_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_476_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_476 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_476 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_476_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fone_5fpre as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_one_pre) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_476
-  · simp only [ite_true]
-    exact case_476_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_477_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_477_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_477 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_477 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_477_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5ffind_5fpre.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_477
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_477
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_477
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_477
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_477
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_477
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 dropping h_v12 h_v13 hinv2 s2 v12 v13
-  pat_same a3 v14 with h_a3 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_477
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dfind_2dpre s3 v2 v5 v8 v11 _ _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying dropping h_a3 h_v11 h_v14 h_v2 h_v5 h_v8 hinv3 s3 v11 v14 v2 v5 v8
-  case_done hinv4 hG with h_v15 in EoCases.__eo_cmd_step_proven.case_477 using
-
-/-- Case 477 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_477_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_477_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_477 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_477 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_477_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fpre as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_find_pre) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_477
-  · simp only [ite_true]
-    exact case_477_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_478_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_478_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_478 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_478 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_478_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fall_5fno_5fcontains.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_478
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_478
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_478
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_478
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_478
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_478
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_478
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dall_2dno_2dcontains s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_478 using hn_v15
-
-/-- Case 478 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_478_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_478_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_478 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_478 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_478_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fno_5fcontains as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_all_no_contains) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_478
-  · simp only [ite_true]
-    exact case_478_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_479_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_479_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_479 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_479 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_479_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fall_5ffind_5fpre.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_479
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_479
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_479
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_479
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_479
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_479
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_479
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_479
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_479
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v23, s3, hinv3, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v18 h_v21 h_v22 dropping h_a3 h_v12 h_v13 h_v16 h_v19 hinv2 s2 v12 v13 v16 v19
-  pat_same v22 v23 with h_v22 h_v23 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_479
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v24, s4, hinv4, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 h_v21 dropping h_v15 h_v22 h_v23 hinv3 s3 v15 v22 v23
-  have hn_v24 := state_proven_nth_ne_stuck_of h_v24 (by good_tac)
-  step as ⟨e_v25, he_v25⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v25 (by rw [he_v25]; rfl) h_v24 hinv4 h64 as ⟨v25, s5, hinv5, h_v25⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 h_v21 dropping h_v24 he_v25 hinv4 e_v25 s4 v24
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v18 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v26, s6, hinv6, h_v26⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v21 h_v25 dropping h_v18 hinv5 s5 v18
-  have hn_v26 := state_proven_nth_ne_stuck_of h_v26 (by good_tac)
-  step as ⟨e_v27, he_v27⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v27 (by rw [he_v27]; rfl) h_v26 hinv6 h64 as ⟨v27, s7, hinv7, h_v27⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v21 h_v25 dropping h_v26 he_v27 hinv6 e_v27 s6 v26
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v21 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v28, s8, hinv8, h_v28⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 dropping h_a0 h_v21 hinv7 s7 v21
-  have hn_v28 := state_proven_nth_ne_stuck_of h_v28 (by good_tac)
-  step as ⟨e_v29, he_v29⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v29 (by rw [he_v29]; rfl) h_v28 hinv8 h64 as ⟨v29, s9, hinv9, h_v29⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 dropping h_v28 he_v29 hinv8 e_v29 s8 v28
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dall_2dfind_2dpre s9 v2 v5 v8 v11 v25 v27 v29 _ _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 h_v29 as ⟨v30, s10, hinv10, h_v30⟩ growing hG carrying dropping h_v11 h_v2 h_v25 h_v27 h_v29 h_v5 h_v8 hinv9 s9 v11 v2 v25 v27 v29 v5 v8
-  case_done hinv10 hG with h_v30 in EoCases.__eo_cmd_step_proven.case_479 using hn_v24 hn_v26 hn_v28
-
-/-- Case 479 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_479_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_479_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_479 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_479 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_479_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind_5fpre as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_all_find_pre) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_479
-  · simp only [ite_true]
-    exact case_479_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_480_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_480_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_480 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_480 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_480_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fall_5ffind.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_480
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v22 as ⟨v24, x_v24, h_v24⟩ ⟨v25, x_v25, h_v25⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_480
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v25 as ⟨v27, x_v27, h_v27⟩ ⟨v28, x_v28, h_v28⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_480
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v29, s3, hinv3, h_v29⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v21 h_v24 h_v27 h_v28 dropping h_a3 h_v15 h_v16 h_v19 h_v22 h_v25 hinv2 s2 v15 v16 v19 v22 v25
-  pat_same v28 v29 with h_v28 h_v29 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_480
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v30, s4, hinv4, h_v30⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 h_v27 dropping h_v18 h_v28 h_v29 hinv3 s3 v18 v28 v29
-  have hn_v30 := state_proven_nth_ne_stuck_of h_v30 (by good_tac)
-  step as ⟨e_v31, he_v31⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v31 (by rw [he_v31]; rfl) h_v30 hinv4 h64 as ⟨v31, s5, hinv5, h_v31⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 h_v27 dropping h_v30 he_v31 hinv4 e_v31 s4 v30
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v21 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v32, s6, hinv6, h_v32⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v27 h_v31 dropping h_v21 hinv5 s5 v21
-  have hn_v32 := state_proven_nth_ne_stuck_of h_v32 (by good_tac)
-  step as ⟨e_v33, he_v33⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v33 (by rw [he_v33]; rfl) h_v32 hinv6 h64 as ⟨v33, s7, hinv7, h_v33⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v27 h_v31 dropping h_v32 he_v33 hinv6 e_v33 s6 v32
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v24 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v24 (by good_tac) as ⟨v34, s8, hinv8, h_v34⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v27 h_v31 h_v33 dropping h_v24 hinv7 s7 v24
-  have hn_v34 := state_proven_nth_ne_stuck_of h_v34 (by good_tac)
-  step as ⟨e_v35, he_v35⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v35 (by rw [he_v35]; rfl) h_v34 hinv8 h64 as ⟨v35, s9, hinv9, h_v35⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v27 h_v31 h_v33 dropping h_v34 he_v35 hinv8 e_v35 s8 v34
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s9 a0 v27 _ _ hinv9 h64 (hG.rem hrem) h_a0 h_v27 (by good_tac) as ⟨v36, s10, hinv10, h_v36⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v31 h_v33 h_v35 dropping h_a0 h_v27 hinv9 s9 v27
-  have hn_v36 := state_proven_nth_ne_stuck_of h_v36 (by good_tac)
-  step as ⟨e_v37, he_v37⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s10 e_v37 (by rw [he_v37]; rfl) h_v36 hinv10 h64 as ⟨v37, s11, hinv11, h_v37⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v31 h_v33 h_v35 dropping h_v36 he_v37 hinv10 e_v37 s10 v36
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dall_2dfind s11 v2 v5 v8 v11 v14 v31 v33 v35 v37 _ _ _ _ _ _ _ _ _ hinv11 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v31 h_v33 h_v35 h_v37 as ⟨v38, s12, hinv12, h_v38⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v31 h_v33 h_v35 h_v37 h_v5 h_v8 hinv11 s11 v11 v14 v2 v31 v33 v35 v37 v5 v8
-  case_done hinv12 hG with h_v38 in EoCases.__eo_cmd_step_proven.case_480 using hn_v30 hn_v32 hn_v34 hn_v36
-
-/-- Case 480 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_480_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_480_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_480 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_480 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_480_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5ffind as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_all_find) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_480
-  · simp only [ite_true]
-    exact case_480_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_481_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_481_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_481 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_481 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_481_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fall_5fempty.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_481
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_481
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_481
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_481
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_481
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_481
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_481
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dall_2dempty s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_481 using hn_v15
-
-/-- Case 481 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_481_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_481_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_481 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_481 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_481_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fempty as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_all_empty) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_481
-  · simp only [ite_true]
-    exact case_481_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_482_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_482_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_482 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_482 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_482_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fall_5fid.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_482
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_482
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_482
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_482
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_482
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dall_2did s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_482 using
-
-/-- Case 482 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_482_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_482_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_482 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_482 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_482_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fid as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_all_id) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_482
-  · simp only [ite_true]
-    exact case_482_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_483_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_483_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_483 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_483 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_483_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fall_5fself.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_483
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_483
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_483
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_483
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v9, x_v9, h_v9⟩ ⟨v10, x_v10, h_v10⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_483
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_a0 h_v2 h_v5 h_v9 h_v10 dropping h_a3 h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same v10 v11 with h_v10 h_v11 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_483
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v9 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v9 (by good_tac) as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying h_v2 h_v5 dropping h_a0 h_v10 h_v11 h_v9 hinv3 s3 v10 v11 v9
-  have hn_v12 := state_proven_nth_ne_stuck_of h_v12 (by good_tac)
-  step as ⟨e_v13, he_v13⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v13 (by rw [he_v13]; rfl) h_v12 hinv4 h64 as ⟨v13, s5, hinv5, h_v13⟩ growing hG carrying h_v2 h_v5 dropping h_v12 he_v13 hinv4 e_v13 s4 v12
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dall_2dself s5 v2 v5 v13 _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v13 as ⟨v14, s6, hinv6, h_v14⟩ growing hG carrying dropping h_v13 h_v2 h_v5 hinv5 s5 v13 v2 v5
-  case_done hinv6 hG with h_v14 in EoCases.__eo_cmd_step_proven.case_483 using hn_v12
-
-/-- Case 483 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_483_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_483_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_483 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_483 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_483_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fself as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_all_self) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_483
-  · simp only [ite_true]
-    exact case_483_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_484_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_484_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_484 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_484 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_484_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fre_5fnone.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_484
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_484
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_484
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_484
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_484
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dre_2dnone s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_484 using
-
-/-- Case 484 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_484_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_484_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_484 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_484 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_484_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_re_none) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_484
-  · simp only [ite_true]
-    exact case_484_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_485_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_485_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_485 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_485 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_485_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5fnone.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_485
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_485
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_485
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_485
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_485
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2dnone s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_485 using
-
-/-- Case 485 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_485_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_485_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_485 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_485 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_485_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5fnone as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_re_all_none) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_485
-  · simp only [ite_true]
-    exact case_485_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_486_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_486_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_486 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_486 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_486_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5flen_5fconcat_5frec.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_486
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_486
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_486
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_486
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_486
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 dropping h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same a3 v11 with h_a3 h_v11 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_486
-  store_step with ih.eo__24eo_5fprog_5fstr_2dlen_2dconcat_2drec s3 v2 v5 v8 _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying dropping h_a3 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v11 v2 v5 v8
-  case_done hinv4 hG with h_v12 in EoCases.__eo_cmd_step_proven.case_486 using
-
-/-- Case 486 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_486_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_486_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_486 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_486 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_486_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5flen_5fconcat_5frec as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_len_concat_rec) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_486
-  · simp only [ite_true]
-    exact case_486_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_487_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_487_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_487 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_487 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_487_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fconcat_5frec.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_487
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_487
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_487
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_487
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_487
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_487
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 dropping h_v12 h_v13 hinv2 s2 v12 v13
-  pat_same a3 v14 with h_a3 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_487
-  store_step with ih.eo__24eo_5fprog_5fstr_2dlen_2deq_2dzero_2dconcat_2drec s3 v2 v5 v8 v11 _ _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying dropping h_a3 h_v11 h_v14 h_v2 h_v5 h_v8 hinv3 s3 v11 v14 v2 v5 v8
-  case_done hinv4 hG with h_v15 in EoCases.__eo_cmd_step_proven.case_487 using
-
-/-- Case 487 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_487_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_487_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_487 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_487 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_487_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fconcat_5frec as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_len_eq_zero_concat_rec) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_487
-  · simp only [ite_true]
-    exact case_487_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_488_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_488_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_488 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_488 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_488_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fbase.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_488
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_488
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_488
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_488
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_488
-  store_step with ih.eo__24eo_5fprog_5fstr_2dlen_2deq_2dzero_2dbase s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_488 using
-
-/-- Case 488 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_488_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_488_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_488 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_488 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_488_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5flen_5feq_5fzero_5fbase as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_len_eq_zero_base) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_488
-  · simp only [ite_true]
-    exact case_488_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_489_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_489_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_489 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_489 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_489_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fself.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_489
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_489
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_489
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_489
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_489
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 dropping h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same a3 v11 with h_a3 h_v11 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_489
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dself s3 v2 v5 v8 _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying dropping h_a3 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v11 v2 v5 v8
-  case_done hinv4 hG with h_v12 in EoCases.__eo_cmd_step_proven.case_489 using
-
-/-- Case 489 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_489_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_489_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_489 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_489 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_489_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fself as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_self) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_489
-  · simp only [ite_true]
-    exact case_489_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_490_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_490_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_490 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_490 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_490_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fno_5fcontains.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_490
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_490
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_490
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_490
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_490
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_490
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_490
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dno_2dcontains s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_490 using hn_v15
-
-/-- Case 490 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_490_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_490_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_490 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_490 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_490_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fno_5fcontains as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_no_contains) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_490
-  · simp only [ite_true]
-    exact case_490_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_491_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_491_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_491 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_491 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_491_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5foob.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_491
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_491
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_491
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_491
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_491
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_491
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_491
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2doob s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_491 using hn_v15
-
-/-- Case 491 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_491_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_491_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_491 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_491 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_491_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5foob as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_oob) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_491
-  · simp only [ite_true]
-    exact case_491_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_492_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_492_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_492 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_492 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_492_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5foob2.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_492
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_492
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_492
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_492
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_492
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_492
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_492
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2doob2 s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_492 using hn_v15
-
-/-- Case 492 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_492_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_492_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_492 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_492 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_492_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5foob2 as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_oob2) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_492
-  · simp only [ite_true]
-    exact case_492_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_493_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_493_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_493 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_493 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_493_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5flen.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_493
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_493
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_493
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_493
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_493
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_493
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_493
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dlen s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_493 using hn_v15
-
-/-- Case 493 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_493_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_493_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_493 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_493 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_493_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_len) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_493
-  · simp only [ite_true]
-    exact case_493_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_494_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_494_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_494 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_494 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_494_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_494
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_494
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_494
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_494
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_494
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_494
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_494
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_494
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_494
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v23, s3, hinv3, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v18 h_v21 h_v22 dropping h_a3 h_v12 h_v13 h_v16 h_v19 hinv2 s2 v12 v13 v16 v19
-  pat_same v22 v23 with h_v22 h_v23 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_494
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v24, s4, hinv4, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 h_v21 dropping h_v15 h_v22 h_v23 hinv3 s3 v15 v22 v23
-  have hn_v24 := state_proven_nth_ne_stuck_of h_v24 (by good_tac)
-  step as ⟨e_v25, he_v25⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v25 (by rw [he_v25]; rfl) h_v24 hinv4 h64 as ⟨v25, s5, hinv5, h_v25⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 h_v21 dropping h_v24 he_v25 hinv4 e_v25 s4 v24
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v18 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v26, s6, hinv6, h_v26⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v21 h_v25 dropping h_v18 hinv5 s5 v18
-  have hn_v26 := state_proven_nth_ne_stuck_of h_v26 (by good_tac)
-  step as ⟨e_v27, he_v27⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v27 (by rw [he_v27]; rfl) h_v26 hinv6 h64 as ⟨v27, s7, hinv7, h_v27⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v21 h_v25 dropping h_v26 he_v27 hinv6 e_v27 s6 v26
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v21 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v28, s8, hinv8, h_v28⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 dropping h_a0 h_v21 hinv7 s7 v21
-  have hn_v28 := state_proven_nth_ne_stuck_of h_v28 (by good_tac)
-  step as ⟨e_v29, he_v29⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v29 (by rw [he_v29]; rfl) h_v28 hinv8 h64 as ⟨v29, s9, hinv9, h_v29⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 dropping h_v28 he_v29 hinv8 e_v29 s8 v28
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dstrip_2dchar_2dpre s9 v2 v5 v8 v11 v25 v27 v29 _ _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 h_v29 as ⟨v30, s10, hinv10, h_v30⟩ growing hG carrying dropping h_v11 h_v2 h_v25 h_v27 h_v29 h_v5 h_v8 hinv9 s9 v11 v2 v25 v27 v29 v5 v8
-  case_done hinv10 hG with h_v30 in EoCases.__eo_cmd_step_proven.case_494 using hn_v24 hn_v26 hn_v28
-
-/-- Case 494 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_494_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_494_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_494 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_494 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_494_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fchar_5fpre as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_strip_char_pre) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_494
-  · simp only [ite_true]
-    exact case_494_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_495_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_495_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_495 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_495 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_495_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fstrip_5fprefix_5flen.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_495
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_495
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_495
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_495
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_495
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_495
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_495
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_495
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v18 h_v19 dropping h_a3 h_v12 h_v13 h_v16 hinv2 s2 v12 v13 v16
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_495
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v15 h_v19 h_v20 hinv3 s3 v15 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v18 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_a0 h_v18 hinv5 s5 v18
-  have hn_v23 := state_proven_nth_ne_stuck_of h_v23 (by good_tac)
-  step as ⟨e_v24, he_v24⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v24 (by rw [he_v24]; rfl) h_v23 hinv6 h64 as ⟨v24, s7, hinv7, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_v23 he_v24 hinv6 e_v24 s6 v23
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dstrip_2dprefix_2dlen s7 v2 v5 v8 v11 v22 v24 _ _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v22 h_v24 as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying dropping h_v11 h_v2 h_v22 h_v24 h_v5 h_v8 hinv7 s7 v11 v2 v22 v24 v5 v8
-  case_done hinv8 hG with h_v25 in EoCases.__eo_cmd_step_proven.case_495 using hn_v21 hn_v23
-
-/-- Case 495 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_495_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_495_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_495 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_495 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_495_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fprefix_5flen as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_strip_prefix_len) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_495
-  · simp only [ite_true]
-    exact case_495_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_496_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_496_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_496 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_496 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_496_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fstrip_5fsym_5flen.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_496
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v22 as ⟨v24, x_v24, h_v24⟩ ⟨v25, x_v25, h_v25⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_496
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v25 as ⟨v27, x_v27, h_v27⟩ ⟨v28, x_v28, h_v28⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_496
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v29, s3, hinv3, h_v29⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v21 h_v24 h_v27 h_v28 dropping h_a3 h_v15 h_v16 h_v19 h_v22 h_v25 hinv2 s2 v15 v16 v19 v22 v25
-  pat_same v28 v29 with h_v28 h_v29 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_496
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v30, s4, hinv4, h_v30⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 h_v27 dropping h_v18 h_v28 h_v29 hinv3 s3 v18 v28 v29
-  have hn_v30 := state_proven_nth_ne_stuck_of h_v30 (by good_tac)
-  step as ⟨e_v31, he_v31⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v31 (by rw [he_v31]; rfl) h_v30 hinv4 h64 as ⟨v31, s5, hinv5, h_v31⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 h_v27 dropping h_v30 he_v31 hinv4 e_v31 s4 v30
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v21 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v32, s6, hinv6, h_v32⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v27 h_v31 dropping h_v21 hinv5 s5 v21
-  have hn_v32 := state_proven_nth_ne_stuck_of h_v32 (by good_tac)
-  step as ⟨e_v33, he_v33⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v33 (by rw [he_v33]; rfl) h_v32 hinv6 h64 as ⟨v33, s7, hinv7, h_v33⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v27 h_v31 dropping h_v32 he_v33 hinv6 e_v33 s6 v32
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v24 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v24 (by good_tac) as ⟨v34, s8, hinv8, h_v34⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v27 h_v31 h_v33 dropping h_v24 hinv7 s7 v24
-  have hn_v34 := state_proven_nth_ne_stuck_of h_v34 (by good_tac)
-  step as ⟨e_v35, he_v35⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v35 (by rw [he_v35]; rfl) h_v34 hinv8 h64 as ⟨v35, s9, hinv9, h_v35⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v27 h_v31 h_v33 dropping h_v34 he_v35 hinv8 e_v35 s8 v34
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s9 a0 v27 _ _ hinv9 h64 (hG.rem hrem) h_a0 h_v27 (by good_tac) as ⟨v36, s10, hinv10, h_v36⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v31 h_v33 h_v35 dropping h_a0 h_v27 hinv9 s9 v27
-  have hn_v36 := state_proven_nth_ne_stuck_of h_v36 (by good_tac)
-  step as ⟨e_v37, he_v37⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s10 e_v37 (by rw [he_v37]; rfl) h_v36 hinv10 h64 as ⟨v37, s11, hinv11, h_v37⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v31 h_v33 h_v35 dropping h_v36 he_v37 hinv10 e_v37 s10 v36
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dstrip_2dsym_2dlen s11 v2 v5 v8 v11 v14 v31 v33 v35 v37 _ _ _ _ _ _ _ _ _ hinv11 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v31 h_v33 h_v35 h_v37 as ⟨v38, s12, hinv12, h_v38⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v31 h_v33 h_v35 h_v37 h_v5 h_v8 hinv11 s11 v11 v14 v2 v31 v33 v35 v37 v5 v8
-  case_done hinv12 hG with h_v38 in EoCases.__eo_cmd_step_proven.case_496 using hn_v30 hn_v32 hn_v34 hn_v36
-
-/-- Case 496 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_496_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_496_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_496 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_496 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_496_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fstrip_5fsym_5flen as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_strip_sym_len) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_496
-  · simp only [ite_true]
-    exact case_496_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_497_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_497_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_497 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_497 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_497_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fcontains_5fpre.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_497
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_497
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_497
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_497
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_497
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_497
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_497
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_497
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v18 h_v19 dropping h_a3 h_v12 h_v13 h_v16 hinv2 s2 v12 v13 v16
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_497
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v15 h_v19 h_v20 hinv3 s3 v15 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v18 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_a0 h_v18 hinv5 s5 v18
-  have hn_v23 := state_proven_nth_ne_stuck_of h_v23 (by good_tac)
-  step as ⟨e_v24, he_v24⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v24 (by rw [he_v24]; rfl) h_v23 hinv6 h64 as ⟨v24, s7, hinv7, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_v23 he_v24 hinv6 e_v24 s6 v23
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dpre s7 v2 v5 v8 v11 v22 v24 _ _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v22 h_v24 as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying dropping h_v11 h_v2 h_v22 h_v24 h_v5 h_v8 hinv7 s7 v11 v2 v22 v24 v5 v8
-  case_done hinv8 hG with h_v25 in EoCases.__eo_cmd_step_proven.case_497 using hn_v21 hn_v23
-
-/-- Case 497 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_497_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_497_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_497 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_497 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_497_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fcontains_5fpre as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_contains_pre) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_497
-  · simp only [ite_true]
-    exact case_497_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_498_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_498_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_498 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_498 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_498_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fcontains_5fconcat_5fpre.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_498
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_498
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_498
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_498
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_498
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_498
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v11 dropping h_v12 h_v13 hinv2 s2 v12 v13
-  pat_same a3 v14 with h_a3 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_498
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dcontains_2dconcat_2dpre s3 v2 v5 v8 v11 _ _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying dropping h_a3 h_v11 h_v14 h_v2 h_v5 h_v8 hinv3 s3 v11 v14 v2 v5 v8
-  case_done hinv4 hG with h_v15 in EoCases.__eo_cmd_step_proven.case_498 using
-
-/-- Case 498 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_498_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_498_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_498 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_498 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_498_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fcontains_5fconcat_5fpre as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_contains_concat_pre) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_498
-  · simp only [ite_true]
-    exact case_498_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_499_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_499_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_499 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_499 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_499_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fprefix_5fconcat.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_499
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_499
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_499
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_499
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_499
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 dropping h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same a3 v11 with h_a3 h_v11 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_499
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dprefix_2dconcat s3 v2 v5 v8 _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying dropping h_a3 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v11 v2 v5 v8
-  case_done hinv4 hG with h_v12 in EoCases.__eo_cmd_step_proven.case_499 using
-
-/-- Case 499 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_499_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_499_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_499 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_499 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_499_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fprefix_5fconcat as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_prefix_concat) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_499
-  · simp only [ite_true]
-    exact case_499_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_500_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_500_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_500 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_500 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_500_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5flen_5foob.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_500
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_500
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_500
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_500
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_500
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_500
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_500
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_500
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_500
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v23, s3, hinv3, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v21 h_v22 dropping h_a3 h_v15 h_v16 h_v19 hinv2 s2 v15 v16 v19
-  pat_same v22 v23 with h_v22 h_v23 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_500
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v24, s4, hinv4, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 dropping h_v18 h_v22 h_v23 hinv3 s3 v18 v22 v23
-  have hn_v24 := state_proven_nth_ne_stuck_of h_v24 (by good_tac)
-  step as ⟨e_v25, he_v25⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v25 (by rw [he_v25]; rfl) h_v24 hinv4 h64 as ⟨v25, s5, hinv5, h_v25⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 dropping h_v24 he_v25 hinv4 e_v25 s4 v24
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v21 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v26, s6, hinv6, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 dropping h_a0 h_v21 hinv5 s5 v21
-  have hn_v26 := state_proven_nth_ne_stuck_of h_v26 (by good_tac)
-  step as ⟨e_v27, he_v27⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v27 (by rw [he_v27]; rfl) h_v26 hinv6 h64 as ⟨v27, s7, hinv7, h_v27⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 dropping h_v26 he_v27 hinv6 e_v27 s6 v26
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dlen_2doob s7 v2 v5 v8 v11 v14 v25 v27 _ _ _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 h_v27 as ⟨v28, s8, hinv8, h_v28⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v25 h_v27 h_v5 h_v8 hinv7 s7 v11 v14 v2 v25 v27 v5 v8
-  case_done hinv8 hG with h_v28 in EoCases.__eo_cmd_step_proven.case_500 using hn_v24 hn_v26
-
-/-- Case 500 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_500_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_500_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_500 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_500 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_500_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen_5foob as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_len_oob) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_500
-  · simp only [ite_true]
-    exact case_500_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_501_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_501_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_501 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_501 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_501_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5flen_5foob2.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_501
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_501
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_501
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_501
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_501
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_501
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_501
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_501
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_501
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v23, s3, hinv3, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v21 h_v22 dropping h_a3 h_v15 h_v16 h_v19 hinv2 s2 v15 v16 v19
-  pat_same v22 v23 with h_v22 h_v23 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_501
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v24, s4, hinv4, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 dropping h_v18 h_v22 h_v23 hinv3 s3 v18 v22 v23
-  have hn_v24 := state_proven_nth_ne_stuck_of h_v24 (by good_tac)
-  step as ⟨e_v25, he_v25⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v25 (by rw [he_v25]; rfl) h_v24 hinv4 h64 as ⟨v25, s5, hinv5, h_v25⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 dropping h_v24 he_v25 hinv4 e_v25 s4 v24
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v21 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v26, s6, hinv6, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 dropping h_a0 h_v21 hinv5 s5 v21
-  have hn_v26 := state_proven_nth_ne_stuck_of h_v26 (by good_tac)
-  step as ⟨e_v27, he_v27⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v27 (by rw [he_v27]; rfl) h_v26 hinv6 h64 as ⟨v27, s7, hinv7, h_v27⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 dropping h_v26 he_v27 hinv6 e_v27 s6 v26
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dlen_2doob2 s7 v2 v5 v8 v11 v14 v25 v27 _ _ _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 h_v27 as ⟨v28, s8, hinv8, h_v28⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v25 h_v27 h_v5 h_v8 hinv7 s7 v11 v14 v2 v25 v27 v5 v8
-  case_done hinv8 hG with h_v28 in EoCases.__eo_cmd_step_proven.case_501 using hn_v24 hn_v26
-
-/-- Case 501 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_501_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_501_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_501 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_501 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_501_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5flen_5foob2 as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_len_oob2) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_501
-  · simp only [ite_true]
-    exact case_501_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_502_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_502_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_502 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_502 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_502_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5ffind_5femp.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_502
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_502
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_502
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_502
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_502
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_502
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v13 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_502
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_502
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v15 h_v18 h_v19 dropping h_a3 h_v10 h_v13 h_v16 h_v9 hinv2 s2 v10 v13 v16 v9
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_502
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 h_v18 dropping h_v12 h_v19 h_v20 hinv3 s3 v12 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 h_v18 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v15 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v18 h_v22 dropping h_v15 hinv5 s5 v15
-  have hn_v23 := state_proven_nth_ne_stuck_of h_v23 (by good_tac)
-  step as ⟨e_v24, he_v24⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v24 (by rw [he_v24]; rfl) h_v23 hinv6 h64 as ⟨v24, s7, hinv7, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v18 h_v22 dropping h_v23 he_v24 hinv6 e_v24 s6 v23
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v18 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying h_v2 h_v5 h_v8 h_v22 h_v24 dropping h_a0 h_v18 hinv7 s7 v18
-  have hn_v25 := state_proven_nth_ne_stuck_of h_v25 (by good_tac)
-  step as ⟨e_v26, he_v26⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v26 (by rw [he_v26]; rfl) h_v25 hinv8 h64 as ⟨v26, s9, hinv9, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 h_v22 h_v24 dropping h_v25 he_v26 hinv8 e_v26 s8 v25
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dfind_2demp s9 v2 v5 v8 v22 v24 v26 _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v22 h_v24 h_v26 as ⟨v27, s10, hinv10, h_v27⟩ growing hG carrying dropping h_v2 h_v22 h_v24 h_v26 h_v5 h_v8 hinv9 s9 v2 v22 v24 v26 v5 v8
-  case_done hinv10 hG with h_v27 in EoCases.__eo_cmd_step_proven.case_502 using hn_v21 hn_v23 hn_v25
-
-/-- Case 502 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_502_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_502_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_502 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_502 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_502_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5ffind_5femp as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_find_emp) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_502
-  · simp only [ite_true]
-    exact case_502_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_503_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_503_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_503 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_503 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_503_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5feq_5firr.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_503
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_503
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_503
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_503
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_503
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_503
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_503
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_503
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_503
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v23, s3, hinv3, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v18 h_v21 h_v22 dropping h_a3 h_v12 h_v13 h_v16 h_v19 hinv2 s2 v12 v13 v16 v19
-  pat_same v22 v23 with h_v22 h_v23 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_503
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v24, s4, hinv4, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 h_v21 dropping h_v15 h_v22 h_v23 hinv3 s3 v15 v22 v23
-  have hn_v24 := state_proven_nth_ne_stuck_of h_v24 (by good_tac)
-  step as ⟨e_v25, he_v25⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v25 (by rw [he_v25]; rfl) h_v24 hinv4 h64 as ⟨v25, s5, hinv5, h_v25⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 h_v21 dropping h_v24 he_v25 hinv4 e_v25 s4 v24
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v18 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v26, s6, hinv6, h_v26⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v21 h_v25 dropping h_v18 hinv5 s5 v18
-  have hn_v26 := state_proven_nth_ne_stuck_of h_v26 (by good_tac)
-  step as ⟨e_v27, he_v27⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v27 (by rw [he_v27]; rfl) h_v26 hinv6 h64 as ⟨v27, s7, hinv7, h_v27⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v21 h_v25 dropping h_v26 he_v27 hinv6 e_v27 s6 v26
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v21 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v28, s8, hinv8, h_v28⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 dropping h_a0 h_v21 hinv7 s7 v21
-  have hn_v28 := state_proven_nth_ne_stuck_of h_v28 (by good_tac)
-  step as ⟨e_v29, he_v29⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v29 (by rw [he_v29]; rfl) h_v28 hinv8 h64 as ⟨v29, s9, hinv9, h_v29⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 dropping h_v28 he_v29 hinv8 e_v29 s8 v28
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2deq_2dirr s9 v2 v5 v8 v11 v25 v27 v29 _ _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v25 h_v27 h_v29 as ⟨v30, s10, hinv10, h_v30⟩ growing hG carrying dropping h_v11 h_v2 h_v25 h_v27 h_v29 h_v5 h_v8 hinv9 s9 v11 v2 v25 v27 v29 v5 v8
-  case_done hinv10 hG with h_v30 in EoCases.__eo_cmd_step_proven.case_503 using hn_v24 hn_v26 hn_v28
-
-/-- Case 503 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_503_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_503_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_503 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_503 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_503_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5feq_5firr as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_eq_irr) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_503
-  · simp only [ite_true]
-    exact case_503_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_504_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_504_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_504 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_504 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_504_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fre_5foob.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_504
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_504
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_504
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_504
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_504
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_504
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_504
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dre_2doob s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_504 using hn_v15
-
-/-- Case 504 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_504_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_504_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_504 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_504 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_504_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_re_oob) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_504
-  · simp only [ite_true]
-    exact case_504_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_505_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_505_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_505 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_505 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_505_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fre_5foob2.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_505
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_505
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_505
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_505
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_505
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_505
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_505
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dre_2doob2 s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_505 using hn_v15
-
-/-- Case 505 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_505_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_505_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_505 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_505 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_505_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5foob2 as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_re_oob2) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_505
-  · simp only [ite_true]
-    exact case_505_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_506_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_506_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_506 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_506 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_506_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fre_5fnone.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_506
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_506
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_506
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_506
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_506
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dre_2dnone s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_506 using
-
-/-- Case 506 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_506_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_506_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_506 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_506 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_506_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5fnone as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_re_none) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_506
-  · simp only [ite_true]
-    exact case_506_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_507_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_507_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_507 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_507 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_507_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5findexof_5fre_5femp_5fre.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_507
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_507
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_507
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_507
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_507
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_507
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v13 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_507
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_507
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v15 h_v18 h_v19 dropping h_a3 h_v10 h_v13 h_v16 h_v9 hinv2 s2 v10 v13 v16 v9
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_507
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 h_v18 dropping h_v12 h_v19 h_v20 hinv3 s3 v12 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 h_v18 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v15 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v18 h_v22 dropping h_v15 hinv5 s5 v15
-  have hn_v23 := state_proven_nth_ne_stuck_of h_v23 (by good_tac)
-  step as ⟨e_v24, he_v24⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v24 (by rw [he_v24]; rfl) h_v23 hinv6 h64 as ⟨v24, s7, hinv7, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v18 h_v22 dropping h_v23 he_v24 hinv6 e_v24 s6 v23
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v18 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying h_v2 h_v5 h_v8 h_v22 h_v24 dropping h_a0 h_v18 hinv7 s7 v18
-  have hn_v25 := state_proven_nth_ne_stuck_of h_v25 (by good_tac)
-  step as ⟨e_v26, he_v26⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v26 (by rw [he_v26]; rfl) h_v25 hinv8 h64 as ⟨v26, s9, hinv9, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 h_v22 h_v24 dropping h_v25 he_v26 hinv8 e_v26 s8 v25
-  store_step with ih.eo__24eo_5fprog_5fstr_2dindexof_2dre_2demp_2dre s9 v2 v5 v8 v22 v24 v26 _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v22 h_v24 h_v26 as ⟨v27, s10, hinv10, h_v27⟩ growing hG carrying dropping h_v2 h_v22 h_v24 h_v26 h_v5 h_v8 hinv9 s9 v2 v22 v24 v26 v5 v8
-  case_done hinv10 hG with h_v27 in EoCases.__eo_cmd_step_proven.case_507 using hn_v21 hn_v23 hn_v25
-
-/-- Case 507 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_507_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_507_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_507 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_507 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_507_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5findexof_5fre_5femp_5fre as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_indexof_re_emp_re) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_507
-  · simp only [ite_true]
-    exact case_507_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_508_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_508_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_508 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_508 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_508_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5flower_5fconcat.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_508
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_508
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_508
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_508
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_508
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 dropping h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same a3 v11 with h_a3 h_v11 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_508
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dlower_2dconcat s3 v2 v5 v8 _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying dropping h_a3 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v11 v2 v5 v8
-  case_done hinv4 hG with h_v12 in EoCases.__eo_cmd_step_proven.case_508 using
-
-/-- Case 508 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_508_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_508_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_508 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_508 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_508_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fconcat as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_lower_concat) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_508
-  · simp only [ite_true]
-    exact case_508_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_509_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_509_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_509 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_509 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_509_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5fupper_5fconcat.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_509
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_509
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_509
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_509
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_509
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 dropping h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same a3 v11 with h_a3 h_v11 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_509
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dupper_2dconcat s3 v2 v5 v8 _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying dropping h_a3 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v11 v2 v5 v8
-  case_done hinv4 hG with h_v12 in EoCases.__eo_cmd_step_proven.case_509 using
-
-/-- Case 509 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_509_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_509_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_509 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_509 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_509_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fconcat as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_upper_concat) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_509
-  · simp only [ite_true]
-    exact case_509_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_510_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_510_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_510 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_510 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_510_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5flower_5fupper.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_510
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_510
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_510
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_510
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dlower_2dupper s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_510 using
-
-/-- Case 510 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_510_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_510_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_510 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_510 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_510_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fupper as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_lower_upper) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_510
-  · simp only [ite_true]
-    exact case_510_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_511_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_511_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_511 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_511 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_511_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5flower_5fidem.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_511
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_511
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_511
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_511
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dlower_2didem s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_511 using
-
-/-- Case 511 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_511_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_511_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_511 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_511 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_511_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5fidem as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_lower_idem) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_511
-  · simp only [ite_true]
-    exact case_511_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_512_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_512_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_512 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_512 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_512_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5fupper_5flower.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_512
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_512
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_512
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_512
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dupper_2dlower s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_512 using
-
-/-- Case 512 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_512_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_512_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_512 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_512 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_512_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flower as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_upper_lower) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_512
-  · simp only [ite_true]
-    exact case_512_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_513_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_513_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_513 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_513 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_513_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5fupper_5fidem.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_513
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_513
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_513
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_513
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dupper_2didem s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_513 using
-
-/-- Case 513 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_513_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_513_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_513 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_513 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_513_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5fidem as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_upper_idem) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_513
-  · simp only [ite_true]
-    exact case_513_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_514_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_514_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_514 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_514 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_514_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5flower_5flen.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_514
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_514
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_514
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_514
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dlower_2dlen s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_514 using
-
-/-- Case 514 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_514_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_514_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_514 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_514 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_514_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5flen as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_lower_len) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_514
-  · simp only [ite_true]
-    exact case_514_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_515_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_515_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_515 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_515 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_515_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5fupper_5flen.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_515
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_515
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_515
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_515
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dupper_2dlen s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_515 using
-
-/-- Case 515 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_515_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_515_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_515 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_515 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_515_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5flen as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_upper_len) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_515
-  · simp only [ite_true]
-    exact case_515_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_516_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_516_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_516 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_516 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_516_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5flower_5ffrom_5fint.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_516
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_516
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_516
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_516
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dlower_2dfrom_2dint s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_516 using
-
-/-- Case 516 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_516_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_516_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_516 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_516 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_516_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5flower_5ffrom_5fint as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_lower_from_int) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_516
-  · simp only [ite_true]
-    exact case_516_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_517_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_517_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_517 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_517 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_517_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5fupper_5ffrom_5fint.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_517
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_517
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_517
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_517
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dupper_2dfrom_2dint s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_517 using
-
-/-- Case 517 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_517_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_517_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_517 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_517 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_517_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5fupper_5ffrom_5fint as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_upper_from_int) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_517
-  · simp only [ite_true]
-    exact case_517_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_518_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_518_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_518 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_518 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_518_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fto_5fint_5fconcat_5fneg_5fone.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_518
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_518
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_518
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_518
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_518
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_518
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v13 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_518
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v17, s3, hinv3, h_v17⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v15 h_v16 dropping h_a3 h_v10 h_v13 h_v9 hinv2 s2 v10 v13 v9
-  pat_same v16 v17 with h_v16 h_v17 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_518
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v18, s4, hinv4, h_v18⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 dropping h_v12 h_v16 h_v17 hinv3 s3 v12 v16 v17
-  have hn_v18 := state_proven_nth_ne_stuck_of h_v18 (by good_tac)
-  step as ⟨e_v19, he_v19⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v19 (by rw [he_v19]; rfl) h_v18 hinv4 h64 as ⟨v19, s5, hinv5, h_v19⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 dropping h_v18 he_v19 hinv4 e_v19 s4 v18
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v15 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v20, s6, hinv6, h_v20⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_a0 h_v15 hinv5 s5 v15
-  have hn_v20 := state_proven_nth_ne_stuck_of h_v20 (by good_tac)
-  step as ⟨e_v21, he_v21⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v21 (by rw [he_v21]; rfl) h_v20 hinv6 h64 as ⟨v21, s7, hinv7, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_v20 he_v21 hinv6 e_v21 s6 v20
-  store_step with ih.eo__24eo_5fprog_5fstr_2dto_2dint_2dconcat_2dneg_2done s7 v2 v5 v8 v19 v21 _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v19 h_v21 as ⟨v22, s8, hinv8, h_v22⟩ growing hG carrying dropping h_v19 h_v2 h_v21 h_v5 h_v8 hinv7 s7 v19 v2 v21 v5 v8
-  case_done hinv8 hG with h_v22 in EoCases.__eo_cmd_step_proven.case_518 using hn_v18 hn_v20
-
-/-- Case 518 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_518_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_518_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_518 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_518 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_518_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fto_5fint_5fconcat_5fneg_5fone as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_to_int_concat_neg_one) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_518
-  · simp only [ite_true]
-    exact case_518_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_519_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_519_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_519 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_519 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_519_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fis_5fdigit_5felim.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_519
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_519
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_519
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_519
-  store_step with ih.eo__24eo_5fprog_5fstr_2dis_2ddigit_2delim s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_519 using
-
-/-- Case 519 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_519_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_519_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_519 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_519 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_519_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fis_5fdigit_5felim as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_is_digit_elim) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_519
-  · simp only [ite_true]
-    exact case_519_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_520_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_520_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_520 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_520 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_520_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fleq_5fempty.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_520
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_520
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_520
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_520
-  store_step with ih.eo__24eo_5fprog_5fstr_2dleq_2dempty s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_520 using
-
-/-- Case 520 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_520_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_520_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_520 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_520 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_520_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_leq_empty) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_520
-  · simp only [ite_true]
-    exact case_520_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_521_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_521_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_521 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_521 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_521_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fleq_5fempty_5feq.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_521
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_521
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_521
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_521
-  store_step with ih.eo__24eo_5fprog_5fstr_2dleq_2dempty_2deq s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_521 using
-
-/-- Case 521 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_521_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_521_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_521 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_521 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_521_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fempty_5feq as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_leq_empty_eq) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_521
-  · simp only [ite_true]
-    exact case_521_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_522_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_522_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_522 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_522 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_522_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fleq_5fid.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_522
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_522
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v4, s2, hinv2, h_v4⟩ growing hG carrying h_a3 h_v2 h_v3 dropping h_a1 h_a2 h_v0 hinv1 s1 v0
-  pat_same v3 v4 with h_v3 h_v4 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_522
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v5, s3, hinv3, h_v5⟩ growing hG carrying h_a3 h_v2 dropping h_v3 h_v4 hinv2 s2 v3 v4
-  pat_same a3 v5 with h_a3 h_v5 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_522
-  store_step with ih.eo__24eo_5fprog_5fstr_2dleq_2did s3 v2 _ hinv3 h64 (hG.rem hrem) h_v2 as ⟨v6, s4, hinv4, h_v6⟩ growing hG carrying dropping h_a3 h_v2 h_v5 hinv3 s3 v2 v5
-  case_done hinv4 hG with h_v6 in EoCases.__eo_cmd_step_proven.case_522 using
-
-/-- Case 522 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_522_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_522_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_522 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_522 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_522_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fid as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_leq_id) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_522
-  · simp only [ite_true]
-    exact case_522_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_523_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_523_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_523 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_523 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_523_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fleq_5fconcat_5ffalse.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_523
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_523
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_523
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_523
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_523
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_523
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_523
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_523
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_523
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v23, s3, hinv3, h_v23⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v21 h_v22 dropping h_a3 h_v15 h_v16 h_v19 hinv2 s2 v15 v16 v19
-  pat_same v22 v23 with h_v22 h_v23 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_523
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v24, s4, hinv4, h_v24⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 dropping h_v18 h_v22 h_v23 hinv3 s3 v18 v22 v23
-  have hn_v24 := state_proven_nth_ne_stuck_of h_v24 (by good_tac)
-  step as ⟨e_v25, he_v25⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v25 (by rw [he_v25]; rfl) h_v24 hinv4 h64 as ⟨v25, s5, hinv5, h_v25⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 dropping h_v24 he_v25 hinv4 e_v25 s4 v24
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v21 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v26, s6, hinv6, h_v26⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 dropping h_a0 h_v21 hinv5 s5 v21
-  have hn_v26 := state_proven_nth_ne_stuck_of h_v26 (by good_tac)
-  step as ⟨e_v27, he_v27⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v27 (by rw [he_v27]; rfl) h_v26 hinv6 h64 as ⟨v27, s7, hinv7, h_v27⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 dropping h_v26 he_v27 hinv6 e_v27 s6 v26
-  store_step with ih.eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dfalse s7 v2 v5 v8 v11 v14 v25 v27 _ _ _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v25 h_v27 as ⟨v28, s8, hinv8, h_v28⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v25 h_v27 h_v5 h_v8 hinv7 s7 v11 v14 v2 v25 v27 v5 v8
-  case_done hinv8 hG with h_v28 in EoCases.__eo_cmd_step_proven.case_523 using hn_v24 hn_v26
-
-/-- Case 523 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_523_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_523_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_523 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_523 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_523_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ffalse as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_leq_concat_false) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_523
-  · simp only [ite_true]
-    exact case_523_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_524_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_524_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_524 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_524 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_524_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v12 as ⟨v14, x_v14, h_v14⟩ ⟨v15, x_v15, h_v15⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_524
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v16, s2, hinv2, h_v16⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v14 h_v15 dropping h_a1 h_a2 h_v0 h_v12 h_v3 h_v6 h_v9 hinv1 s1 v0 v12 v3 v6 v9
-  pat_same v15 v16 with h_v15 h_v16 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v19 as ⟨v21, x_v21, h_v21⟩ ⟨v22, x_v22, h_v22⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_524
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v22 as ⟨v24, x_v24, h_v24⟩ ⟨v25, x_v25, h_v25⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_524
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v26, s3, hinv3, h_v26⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v18 h_v21 h_v24 h_v25 dropping h_a3 h_v15 h_v16 h_v19 h_v22 hinv2 s2 v15 v16 v19 v22
-  pat_same v25 v26 with h_v25 h_v26 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_524
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v18 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v27, s4, hinv4, h_v27⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 dropping h_v18 h_v25 h_v26 hinv3 s3 v18 v25 v26
-  have hn_v27 := state_proven_nth_ne_stuck_of h_v27 (by good_tac)
-  step as ⟨e_v28, he_v28⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v28 (by rw [he_v28]; rfl) h_v27 hinv4 h64 as ⟨v28, s5, hinv5, h_v28⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v21 h_v24 dropping h_v27 he_v28 hinv4 e_v28 s4 v27
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v21 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v21 (by good_tac) as ⟨v29, s6, hinv6, h_v29⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v28 dropping h_v21 hinv5 s5 v21
-  have hn_v29 := state_proven_nth_ne_stuck_of h_v29 (by good_tac)
-  step as ⟨e_v30, he_v30⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v30 (by rw [he_v30]; rfl) h_v29 hinv6 h64 as ⟨v30, s7, hinv7, h_v30⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v14 h_v24 h_v28 dropping h_v29 he_v30 hinv6 e_v30 s6 v29
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s7 a0 v24 _ _ hinv7 h64 (hG.rem hrem) h_a0 h_v24 (by good_tac) as ⟨v31, s8, hinv8, h_v31⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v28 h_v30 dropping h_a0 h_v24 hinv7 s7 v24
-  have hn_v31 := state_proven_nth_ne_stuck_of h_v31 (by good_tac)
-  step as ⟨e_v32, he_v32⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s8 e_v32 (by rw [he_v32]; rfl) h_v31 hinv8 h64 as ⟨v32, s9, hinv9, h_v32⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v14 h_v28 h_v30 dropping h_v31 he_v32 hinv8 e_v32 s8 v31
-  store_step with ih.eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dtrue s9 v2 v5 v8 v11 v14 v28 v30 v32 _ _ _ _ _ _ _ _ hinv9 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v14 h_v28 h_v30 h_v32 as ⟨v33, s10, hinv10, h_v33⟩ growing hG carrying dropping h_v11 h_v14 h_v2 h_v28 h_v30 h_v32 h_v5 h_v8 hinv9 s9 v11 v14 v2 v28 v30 v32 v5 v8
-  case_done hinv10 hG with h_v33 in EoCases.__eo_cmd_step_proven.case_524 using hn_v27 hn_v29 hn_v31
-
-/-- Case 524 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_524_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_524_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_524 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_524 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_524_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_leq_concat_true) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_524
-  · simp only [ite_true]
-    exact case_524_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_525_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_525_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_525 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_525 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_525_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f1.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_525
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_525
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_525
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_525
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_525
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_525
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v13 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_525
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v17, s3, hinv3, h_v17⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v15 h_v16 dropping h_a3 h_v10 h_v13 h_v9 hinv2 s2 v10 v13 v9
-  pat_same v16 v17 with h_v16 h_v17 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_525
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v18, s4, hinv4, h_v18⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 dropping h_v12 h_v16 h_v17 hinv3 s3 v12 v16 v17
-  have hn_v18 := state_proven_nth_ne_stuck_of h_v18 (by good_tac)
-  step as ⟨e_v19, he_v19⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v19 (by rw [he_v19]; rfl) h_v18 hinv4 h64 as ⟨v19, s5, hinv5, h_v19⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 dropping h_v18 he_v19 hinv4 e_v19 s4 v18
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v15 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v20, s6, hinv6, h_v20⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_a0 h_v15 hinv5 s5 v15
-  have hn_v20 := state_proven_nth_ne_stuck_of h_v20 (by good_tac)
-  step as ⟨e_v21, he_v21⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v21 (by rw [he_v21]; rfl) h_v20 hinv6 h64 as ⟨v21, s7, hinv7, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_v20 he_v21 hinv6 e_v21 s6 v20
-  store_step with ih.eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dbase_2d1 s7 v2 v5 v8 v19 v21 _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v19 h_v21 as ⟨v22, s8, hinv8, h_v22⟩ growing hG carrying dropping h_v19 h_v2 h_v21 h_v5 h_v8 hinv7 s7 v19 v2 v21 v5 v8
-  case_done hinv8 hG with h_v22 in EoCases.__eo_cmd_step_proven.case_525 using hn_v18 hn_v20
-
-/-- Case 525 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_525_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_525_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_525 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_525 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_525_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f1 as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_leq_concat_base_1) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_525
-  · simp only [ite_true]
-    exact case_525_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_526_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_526_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_526 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_526 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_526_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f2.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_526
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_526
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_526
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_526
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_526
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_526
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v13 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_526
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v17, s3, hinv3, h_v17⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v15 h_v16 dropping h_a3 h_v10 h_v13 h_v9 hinv2 s2 v10 v13 v9
-  pat_same v16 v17 with h_v16 h_v17 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_526
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v18, s4, hinv4, h_v18⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 dropping h_v12 h_v16 h_v17 hinv3 s3 v12 v16 v17
-  have hn_v18 := state_proven_nth_ne_stuck_of h_v18 (by good_tac)
-  step as ⟨e_v19, he_v19⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v19 (by rw [he_v19]; rfl) h_v18 hinv4 h64 as ⟨v19, s5, hinv5, h_v19⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v15 dropping h_v18 he_v19 hinv4 e_v19 s4 v18
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v15 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v20, s6, hinv6, h_v20⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_a0 h_v15 hinv5 s5 v15
-  have hn_v20 := state_proven_nth_ne_stuck_of h_v20 (by good_tac)
-  step as ⟨e_v21, he_v21⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v21 (by rw [he_v21]; rfl) h_v20 hinv6 h64 as ⟨v21, s7, hinv7, h_v21⟩ growing hG carrying h_v2 h_v5 h_v8 h_v19 dropping h_v20 he_v21 hinv6 e_v21 s6 v20
-  store_step with ih.eo__24eo_5fprog_5fstr_2dleq_2dconcat_2dbase_2d2 s7 v2 v5 v8 v19 v21 _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v19 h_v21 as ⟨v22, s8, hinv8, h_v22⟩ growing hG carrying dropping h_v19 h_v2 h_v21 h_v5 h_v8 hinv7 s7 v19 v2 v21 v5 v8
-  case_done hinv8 hG with h_v22 in EoCases.__eo_cmd_step_proven.case_526 using hn_v18 hn_v20
-
-/-- Case 526 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_526_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_526_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_526 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_526 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_526_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f2 as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_leq_concat_base_2) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_526
-  · simp only [ite_true]
-    exact case_526_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_527_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_527_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_527 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_527 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_527_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5flt_5felim.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_527
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_527
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_527
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_527
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_527
-  store_step with ih.eo__24eo_5fprog_5fstr_2dlt_2delim s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_527 using
-
-/-- Case 527 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_527_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_527_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_527 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_527 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_527_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_lt_elim) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_527
-  · simp only [ite_true]
-    exact case_527_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_528_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_528_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_528 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_528 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_528_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5ffrom_5fint_5fno_5fctn_5fnondigit.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_528
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_528
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_528
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_528
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v9, x_v9, h_v9⟩ ⟨v10, x_v10, h_v10⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_528
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v10 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_528
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v9 h_v12 h_v13 dropping h_a3 h_v10 h_v6 h_v7 hinv2 s2 v10 v6 v7
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_528
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v9 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v9 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_a0 h_v2 h_v5 h_v12 dropping h_v13 h_v14 h_v9 hinv3 s3 v13 v14 v9
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_a0 h_v2 h_v5 h_v12 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v12 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying h_v2 h_v5 h_v16 dropping h_a0 h_v12 hinv5 s5 v12
-  have hn_v17 := state_proven_nth_ne_stuck_of h_v17 (by good_tac)
-  step as ⟨e_v18, he_v18⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v18 (by rw [he_v18]; rfl) h_v17 hinv6 h64 as ⟨v18, s7, hinv7, h_v18⟩ growing hG carrying h_v2 h_v5 h_v16 dropping h_v17 he_v18 hinv6 e_v18 s6 v17
-  store_step with ih.eo__24eo_5fprog_5fstr_2dfrom_2dint_2dno_2dctn_2dnondigit s7 v2 v5 v16 v18 _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v16 h_v18 as ⟨v19, s8, hinv8, h_v19⟩ growing hG carrying dropping h_v16 h_v18 h_v2 h_v5 hinv7 s7 v16 v18 v2 v5
-  case_done hinv8 hG with h_v19 in EoCases.__eo_cmd_step_proven.case_528 using hn_v15 hn_v17
-
-/-- Case 528 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_528_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_528_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_528 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_528 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_528_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5ffrom_5fint_5fno_5fctn_5fnondigit as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_from_int_no_ctn_nondigit) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_528
-  · simp only [ite_true]
-    exact case_528_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_529_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_529_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_529 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_529 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_529_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fsubstr_5fctn_5fcontra.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_529
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_529
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_529
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_529
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_529
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_529
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_529
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v17, s3, hinv3, h_v17⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v16 dropping h_a3 h_v12 h_v13 hinv2 s2 v12 v13
-  pat_same v16 v17 with h_v16 h_v17 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_529
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v18, s4, hinv4, h_v18⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 dropping h_a0 h_v15 h_v16 h_v17 hinv3 s3 v15 v16 v17
-  have hn_v18 := state_proven_nth_ne_stuck_of h_v18 (by good_tac)
-  step as ⟨e_v19, he_v19⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v19 (by rw [he_v19]; rfl) h_v18 hinv4 h64 as ⟨v19, s5, hinv5, h_v19⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 dropping h_v18 he_v19 hinv4 e_v19 s4 v18
-  store_step with ih.eo__24eo_5fprog_5fstr_2dsubstr_2dctn_2dcontra s5 v2 v5 v8 v11 v19 _ _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v19 as ⟨v20, s6, hinv6, h_v20⟩ growing hG carrying dropping h_v11 h_v19 h_v2 h_v5 h_v8 hinv5 s5 v11 v19 v2 v5 v8
-  case_done hinv6 hG with h_v20 in EoCases.__eo_cmd_step_proven.case_529 using hn_v18
-
-/-- Case 529 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_529_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_529_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_529 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_529 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_529_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn_5fcontra as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_substr_ctn_contra) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_529
-  · simp only [ite_true]
-    exact case_529_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_530_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_530_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_530 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_530 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_530_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fsubstr_5fctn.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_530
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_530
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_530
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_530
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_530
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v11, s3, hinv3, h_v11⟩ growing hG carrying h_a3 h_v2 h_v5 h_v8 dropping h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same a3 v11 with h_a3 h_v11 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_530
-  store_step with ih.eo__24eo_5fprog_5fstr_2dsubstr_2dctn s3 v2 v5 v8 _ _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 h_v8 as ⟨v12, s4, hinv4, h_v12⟩ growing hG carrying dropping h_a3 h_v11 h_v2 h_v5 h_v8 hinv3 s3 v11 v2 v5 v8
-  case_done hinv4 hG with h_v12 in EoCases.__eo_cmd_step_proven.case_530 using
-
-/-- Case 530 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_530_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_530_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_530 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_530 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_530_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_substr_ctn) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_530
-  · simp only [ite_true]
-    exact case_530_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_531_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_531_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_531 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_531 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_531_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_531
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_531
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_531
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_531
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_531
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_531
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_531
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_531
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v18 h_v19 dropping h_a3 h_v12 h_v13 h_v16 hinv2 s2 v12 v13 v16
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_531
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v15 h_v19 h_v20 hinv3 s3 v15 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v18 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_a0 h_v18 hinv5 s5 v18
-  have hn_v23 := state_proven_nth_ne_stuck_of h_v23 (by good_tac)
-  step as ⟨e_v24, he_v24⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v24 (by rw [he_v24]; rfl) h_v23 hinv6 h64 as ⟨v24, s7, hinv7, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_v23 he_v24 hinv6 e_v24 s6 v23
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2ddual_2dctn s7 v2 v5 v8 v11 v22 v24 _ _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v22 h_v24 as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying dropping h_v11 h_v2 h_v22 h_v24 h_v5 h_v8 hinv7 s7 v11 v2 v22 v24 v5 v8
-  case_done hinv8 hG with h_v25 in EoCases.__eo_cmd_step_proven.case_531 using hn_v21 hn_v23
-
-/-- Case 531 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_531_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_531_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_531 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_531 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_531_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_dual_ctn) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_531
-  · simp only [ite_true]
-    exact case_531_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_532_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_532_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_532 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_532 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_532_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn_5ffalse.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_532
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_532
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_532
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_532
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v9 as ⟨v11, x_v11, h_v11⟩ ⟨v12, x_v12, h_v12⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_532
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v13, s2, hinv2, h_v13⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v11 h_v12 dropping h_a1 h_a2 h_v0 h_v3 h_v6 h_v9 hinv1 s1 v0 v3 v6 v9
-  pat_same v12 v13 with h_v12 h_v13 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_532
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v15, x_v15, h_v15⟩ ⟨v16, x_v16, h_v16⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_532
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_v16 as ⟨v18, x_v18, h_v18⟩ ⟨v19, x_v19, h_v19⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_532
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v20, s3, hinv3, h_v20⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v15 h_v18 h_v19 dropping h_a3 h_v12 h_v13 h_v16 hinv2 s2 v12 v13 v16
-  pat_same v19 v20 with h_v19 h_v20 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_532
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v15 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v15 (by good_tac) as ⟨v21, s4, hinv4, h_v21⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v15 h_v19 h_v20 hinv3 s3 v15 v19 v20
-  have hn_v21 := state_proven_nth_ne_stuck_of h_v21 (by good_tac)
-  step as ⟨e_v22, he_v22⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v22 (by rw [he_v22]; rfl) h_v21 hinv4 h64 as ⟨v22, s5, hinv5, h_v22⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v11 h_v18 dropping h_v21 he_v22 hinv4 e_v22 s4 v21
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s5 a0 v18 _ _ hinv5 h64 (hG.rem hrem) h_a0 h_v18 (by good_tac) as ⟨v23, s6, hinv6, h_v23⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_a0 h_v18 hinv5 s5 v18
-  have hn_v23 := state_proven_nth_ne_stuck_of h_v23 (by good_tac)
-  step as ⟨e_v24, he_v24⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s6 e_v24 (by rw [he_v24]; rfl) h_v23 hinv6 h64 as ⟨v24, s7, hinv7, h_v24⟩ growing hG carrying h_v2 h_v5 h_v8 h_v11 h_v22 dropping h_v23 he_v24 hinv6 e_v24 s6 v23
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2ddual_2dctn_2dfalse s7 v2 v5 v8 v11 v22 v24 _ _ _ _ _ _ hinv7 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v11 h_v22 h_v24 as ⟨v25, s8, hinv8, h_v25⟩ growing hG carrying dropping h_v11 h_v2 h_v22 h_v24 h_v5 h_v8 hinv7 s7 v11 v2 v22 v24 v5 v8
-  case_done hinv8 hG with h_v25 in EoCases.__eo_cmd_step_proven.case_532 using hn_v21 hn_v23
-
-/-- Case 532 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_532_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_532_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_532 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_532 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_532_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fdual_5fctn_5ffalse as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_dual_ctn_false) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_532
-  · simp only [ite_true]
-    exact case_532_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_533_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_533_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_533 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_533 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_533_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_533
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_533
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_533
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v7, s2, hinv2, h_v7⟩ growing hG carrying h_a3 h_v2 h_v5 h_v6 dropping h_a1 h_a2 h_v0 h_v3 hinv1 s1 v0 v3
-  pat_same v6 v7 with h_v6 h_v7 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_533
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v8, s3, hinv3, h_v8⟩ growing hG carrying h_a3 h_v2 h_v5 dropping h_v6 h_v7 hinv2 s2 v6 v7
-  pat_same a3 v8 with h_a3 h_v8 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_533
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2dself_2dctn_2dsimp s3 v2 v5 _ _ hinv3 h64 (hG.rem hrem) h_v2 h_v5 as ⟨v9, s4, hinv4, h_v9⟩ growing hG carrying dropping h_a3 h_v2 h_v5 h_v8 hinv3 s3 v2 v5 v8
-  case_done hinv4 hG with h_v9 in EoCases.__eo_cmd_step_proven.case_533 using
-
-/-- Case 533 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_533_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_533_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_533 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_533 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_533_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself_5fctn_5fsimp as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_self_ctn_simp) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_533
-  · simp only [ite_true]
-    exact case_533_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_534_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_534_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_534 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_534 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_534_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5freplace_5femp_5fctn_5fsrc.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_534
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_534
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_534
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_534
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_534
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_534
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_534
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dreplace_2demp_2dctn_2dsrc s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_534 using hn_v15
-
-/-- Case 534 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_534_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_534_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_534 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_534 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_534_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5freplace_5femp_5fctn_5fsrc as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_replace_emp_ctn_src) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_534
-  · simp only [ite_true]
-    exact case_534_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
-
-theorem case_535_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    case_535_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_535 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_535 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold case_535_eo__24eo_5fcmd_5fstep_5fproven
-  have hG := Store.Grows.refl s
-  store_step with CtorSpec.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen.constant s hinv h64 as ⟨v0, s1, hinv1, h_v0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3 dropping
-  pat_same a1 v0 with h_a1 h_v0 using hinv1 else hinv1 hG in EoCases.__eo_cmd_step_proven.case_535
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_a2 as ⟨v2, x_v2, h_v2⟩ ⟨v3, x_v3, h_v3⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_535
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v3 as ⟨v5, x_v5, h_v5⟩ ⟨v6, x_v6, h_v6⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_535
-  pat_destruct CtorSpec.eo__24emb_5fal_2econs.destruct h_v6 as ⟨v8, x_v8, h_v8⟩ ⟨v9, x_v9, h_v9⟩ else hinv1 hG in EoCases.__eo_cmd_step_proven.case_535
-  store_step with CtorSpec.eo__24emb_5fal_2enil.constant s1 hinv1 h64 as ⟨v10, s2, hinv2, h_v10⟩ growing hG carrying h_a0 h_a3 h_v2 h_v5 h_v8 h_v9 dropping h_a1 h_a2 h_v0 h_v3 h_v6 hinv1 s1 v0 v3 v6
-  pat_same v9 v10 with h_v9 h_v10 using hinv2 else hinv2 hG in EoCases.__eo_cmd_step_proven.case_535
-  pat_destruct CtorSpec.eo__24emb_5findl_2econs.destruct h_a3 as ⟨v12, x_v12, h_v12⟩ ⟨v13, x_v13, h_v13⟩ else hinv2 hG in EoCases.__eo_cmd_step_proven.case_535
-  store_step with CtorSpec.eo__24emb_5findl_2enil.constant s2 hinv2 h64 as ⟨v14, s3, hinv3, h_v14⟩ growing hG carrying h_a0 h_v2 h_v5 h_v8 h_v12 h_v13 dropping h_a3 h_v10 h_v9 hinv2 s2 v10 v9
-  pat_same v13 v14 with h_v13 h_v14 using hinv3 else hinv3 hG in EoCases.__eo_cmd_step_proven.case_535
-  store_step with ih.eo__24eo_5fstate_5fproven_5fnth s3 a0 v12 _ _ hinv3 h64 (hG.rem hrem) h_a0 h_v12 (by good_tac) as ⟨v15, s4, hinv4, h_v15⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_a0 h_v12 h_v13 h_v14 hinv3 s3 v12 v13 v14
-  have hn_v15 := state_proven_nth_ne_stuck_of h_v15 (by good_tac)
-  step as ⟨e_v16, he_v16⟩
-  store_step with CtorSpec.eo__24eo_5fpf.construct s4 e_v16 (by rw [he_v16]; rfl) h_v15 hinv4 h64 as ⟨v16, s5, hinv5, h_v16⟩ growing hG carrying h_v2 h_v5 h_v8 dropping h_v15 he_v16 hinv4 e_v16 s4 v15
-  store_step with ih.eo__24eo_5fprog_5fstr_2dsubstr_2dchar_2dstart_2deq_2dlen s5 v2 v5 v8 v16 _ _ _ _ hinv5 h64 (hG.rem hrem) h_v2 h_v5 h_v8 h_v16 as ⟨v17, s6, hinv6, h_v17⟩ growing hG carrying dropping h_v16 h_v2 h_v5 h_v8 hinv5 s5 v16 v2 v5 v8
-  case_done hinv6 hG with h_v17 in EoCases.__eo_cmd_step_proven.case_535 using hn_v15
-
-/-- Case 535 of `$eo_cmd_step_proven`, called behind the test of its first pattern. -/
-theorem try_535_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
-    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
-    try_535_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
-      match r with
-      | core.result.Result.Ok (some t) =>
-        ∃ res, EoCases.__eo_cmd_step_proven.case_535 x_a0 x_a1 x_a2 x_a3 = some res ∧ Represents.rep s' t res
-      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_535 x_a0 x_a1 x_a2 x_a3 = none
-      | core.result.Result.Err _ => True ⦄div := by
-  unfold try_535_eo__24eo_5fcmd_5fstep_5fproven
-  step with Store.head_is_spec s a1 0#u32 schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fchar_5fstart_5feq_5flen as ⟨b, hf⟩
-  cases b
-  · have hne : x_a1 ≠ (Eo.CRule.str_substr_char_start_eq_len) := by
-      intro he
-      exact hf rfl _ h_a1.1 (by subst he; simp [Tree.HeadIs, Embed.embedded_enc_CRule, Embed.enc_CRule])
-    have hG := Store.Grows.refl s
-    simp only [Bool.false_eq_true, ite_false]
-    no_match hinv hG in EoCases.__eo_cmd_step_proven.case_535
-  · simp only [ite_true]
-    exact case_535_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+theorem cases_0_23_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_23_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_23_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_184_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_184⟩ using
+  group_step with case_185_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_185⟩ using hl_184
+  group_step with case_186_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_186⟩ using hl_184 hl_185
+  group_step with case_187_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_187⟩ using hl_184 hl_185 hl_186
+  group_step with case_188_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_188⟩ using hl_184 hl_185 hl_186 hl_187
+  group_step with case_189_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_189⟩ using hl_184 hl_185 hl_186 hl_187 hl_188
+  group_step with case_190_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_190⟩ using hl_184 hl_185 hl_186 hl_187 hl_188 hl_189
+  group_step with case_191_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_184 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_185 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_186 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_187 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_188 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_189 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_190 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_191 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_191⟩ using hl_184 hl_185 hl_186 hl_187 hl_188 hl_189 hl_190
+  group_none hinv8 hG with ⟨hl_184, hl_185, hl_186, hl_187, hl_188, hl_189, hl_190, hl_191⟩
+
+theorem cases_0_24_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_24_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_24_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_192_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_192⟩ using
+  group_step with case_193_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_193⟩ using hl_192
+  group_step with case_194_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_194⟩ using hl_192 hl_193
+  group_step with case_195_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_195⟩ using hl_192 hl_193 hl_194
+  group_step with case_196_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_196⟩ using hl_192 hl_193 hl_194 hl_195
+  group_step with case_197_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_197⟩ using hl_192 hl_193 hl_194 hl_195 hl_196
+  group_step with case_198_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_198⟩ using hl_192 hl_193 hl_194 hl_195 hl_196 hl_197
+  group_step with case_199_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_192 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_193 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_194 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_195 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_196 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_197 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_198 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_199 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_199⟩ using hl_192 hl_193 hl_194 hl_195 hl_196 hl_197 hl_198
+  group_none hinv8 hG with ⟨hl_192, hl_193, hl_194, hl_195, hl_196, hl_197, hl_198, hl_199⟩
+
+theorem cases_0_25_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_25_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_25_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_200_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_200⟩ using
+  group_step with case_201_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_201⟩ using hl_200
+  group_step with case_202_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_202⟩ using hl_200 hl_201
+  group_step with case_203_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_203⟩ using hl_200 hl_201 hl_202
+  group_step with case_204_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_204⟩ using hl_200 hl_201 hl_202 hl_203
+  group_step with case_205_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_205⟩ using hl_200 hl_201 hl_202 hl_203 hl_204
+  group_step with case_206_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_206⟩ using hl_200 hl_201 hl_202 hl_203 hl_204 hl_205
+  group_step with case_207_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_200 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_201 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_202 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_203 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_204 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_205 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_206 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_207 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_207⟩ using hl_200 hl_201 hl_202 hl_203 hl_204 hl_205 hl_206
+  group_none hinv8 hG with ⟨hl_200, hl_201, hl_202, hl_203, hl_204, hl_205, hl_206, hl_207⟩
+
+theorem cases_0_26_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_26_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_26_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_208_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_208⟩ using
+  group_step with case_209_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_209⟩ using hl_208
+  group_step with case_210_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_210⟩ using hl_208 hl_209
+  group_step with case_211_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_211⟩ using hl_208 hl_209 hl_210
+  group_step with case_212_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_212⟩ using hl_208 hl_209 hl_210 hl_211
+  group_step with case_213_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_213⟩ using hl_208 hl_209 hl_210 hl_211 hl_212
+  group_step with case_214_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_214⟩ using hl_208 hl_209 hl_210 hl_211 hl_212 hl_213
+  group_step with case_215_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_208 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_209 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_210 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_211 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_212 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_213 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_214 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_215 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_215⟩ using hl_208 hl_209 hl_210 hl_211 hl_212 hl_213 hl_214
+  group_none hinv8 hG with ⟨hl_208, hl_209, hl_210, hl_211, hl_212, hl_213, hl_214, hl_215⟩
+
+theorem cases_0_27_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_27_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_27_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_216_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_216⟩ using
+  group_step with case_217_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_217⟩ using hl_216
+  group_step with case_218_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_218⟩ using hl_216 hl_217
+  group_step with case_219_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_219⟩ using hl_216 hl_217 hl_218
+  group_step with case_220_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_220⟩ using hl_216 hl_217 hl_218 hl_219
+  group_step with case_221_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_221⟩ using hl_216 hl_217 hl_218 hl_219 hl_220
+  group_step with case_222_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_222⟩ using hl_216 hl_217 hl_218 hl_219 hl_220 hl_221
+  group_step with case_223_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_216 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_217 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_218 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_219 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_220 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_221 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_222 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_223 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_223⟩ using hl_216 hl_217 hl_218 hl_219 hl_220 hl_221 hl_222
+  group_none hinv8 hG with ⟨hl_216, hl_217, hl_218, hl_219, hl_220, hl_221, hl_222, hl_223⟩
+
+theorem cases_0_28_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_28_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_28_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_224_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_224⟩ using
+  group_step with case_225_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_225⟩ using hl_224
+  group_step with case_226_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_226⟩ using hl_224 hl_225
+  group_step with case_227_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_227⟩ using hl_224 hl_225 hl_226
+  group_step with case_228_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_228⟩ using hl_224 hl_225 hl_226 hl_227
+  group_step with case_229_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_229⟩ using hl_224 hl_225 hl_226 hl_227 hl_228
+  group_step with case_230_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_230⟩ using hl_224 hl_225 hl_226 hl_227 hl_228 hl_229
+  group_step with case_231_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_224 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_225 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_226 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_227 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_228 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_229 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_230 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_231 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_231⟩ using hl_224 hl_225 hl_226 hl_227 hl_228 hl_229 hl_230
+  group_none hinv8 hG with ⟨hl_224, hl_225, hl_226, hl_227, hl_228, hl_229, hl_230, hl_231⟩
+
+theorem cases_0_29_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_29_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_29_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_232_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_232⟩ using
+  group_step with case_233_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_233⟩ using hl_232
+  group_step with case_234_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_234⟩ using hl_232 hl_233
+  group_step with case_235_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_235⟩ using hl_232 hl_233 hl_234
+  group_step with case_236_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_236⟩ using hl_232 hl_233 hl_234 hl_235
+  group_step with case_237_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_237⟩ using hl_232 hl_233 hl_234 hl_235 hl_236
+  group_step with case_238_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_238⟩ using hl_232 hl_233 hl_234 hl_235 hl_236 hl_237
+  group_step with case_239_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_232 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_233 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_234 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_235 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_236 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_237 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_238 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_239 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_239⟩ using hl_232 hl_233 hl_234 hl_235 hl_236 hl_237 hl_238
+  group_none hinv8 hG with ⟨hl_232, hl_233, hl_234, hl_235, hl_236, hl_237, hl_238, hl_239⟩
+
+theorem cases_0_30_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_30_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_30_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_240_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_240⟩ using
+  group_step with case_241_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_241⟩ using hl_240
+  group_step with case_242_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_242⟩ using hl_240 hl_241
+  group_step with case_243_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_243⟩ using hl_240 hl_241 hl_242
+  group_step with case_244_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_244⟩ using hl_240 hl_241 hl_242 hl_243
+  group_step with case_245_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_245⟩ using hl_240 hl_241 hl_242 hl_243 hl_244
+  group_step with case_246_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_246⟩ using hl_240 hl_241 hl_242 hl_243 hl_244 hl_245
+  group_step with case_247_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_240 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_241 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_242 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_243 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_244 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_245 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_246 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_247 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_247⟩ using hl_240 hl_241 hl_242 hl_243 hl_244 hl_245 hl_246
+  group_none hinv8 hG with ⟨hl_240, hl_241, hl_242, hl_243, hl_244, hl_245, hl_246, hl_247⟩
+
+theorem cases_0_31_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_31_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_31_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_248_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_248⟩ using
+  group_step with case_249_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_249⟩ using hl_248
+  group_step with case_250_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_250⟩ using hl_248 hl_249
+  group_step with case_251_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_251⟩ using hl_248 hl_249 hl_250
+  group_step with case_252_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_252⟩ using hl_248 hl_249 hl_250 hl_251
+  group_step with case_253_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_253⟩ using hl_248 hl_249 hl_250 hl_251 hl_252
+  group_step with case_254_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_254⟩ using hl_248 hl_249 hl_250 hl_251 hl_252 hl_253
+  group_step with case_255_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_248 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_249 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_250 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_251 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_252 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_253 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_254 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_255 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_255⟩ using hl_248 hl_249 hl_250 hl_251 hl_252 hl_253 hl_254
+  group_none hinv8 hG with ⟨hl_248, hl_249, hl_250, hl_251, hl_252, hl_253, hl_254, hl_255⟩
+
+theorem cases_0_32_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_32_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_32_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_256_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_256⟩ using
+  group_step with case_257_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_257⟩ using hl_256
+  group_step with case_258_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_258⟩ using hl_256 hl_257
+  group_step with case_259_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_259⟩ using hl_256 hl_257 hl_258
+  group_step with case_260_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_260⟩ using hl_256 hl_257 hl_258 hl_259
+  group_step with case_261_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_261⟩ using hl_256 hl_257 hl_258 hl_259 hl_260
+  group_step with case_262_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_262⟩ using hl_256 hl_257 hl_258 hl_259 hl_260 hl_261
+  group_step with case_263_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_256 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_257 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_258 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_259 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_260 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_261 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_262 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_263 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_263⟩ using hl_256 hl_257 hl_258 hl_259 hl_260 hl_261 hl_262
+  group_none hinv8 hG with ⟨hl_256, hl_257, hl_258, hl_259, hl_260, hl_261, hl_262, hl_263⟩
+
+theorem cases_0_33_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_33_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_33_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_264_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_264⟩ using
+  group_step with case_265_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_265⟩ using hl_264
+  group_step with case_266_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_266⟩ using hl_264 hl_265
+  group_step with case_267_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_267⟩ using hl_264 hl_265 hl_266
+  group_step with case_268_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_268⟩ using hl_264 hl_265 hl_266 hl_267
+  group_step with case_269_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_269⟩ using hl_264 hl_265 hl_266 hl_267 hl_268
+  group_step with case_270_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_270⟩ using hl_264 hl_265 hl_266 hl_267 hl_268 hl_269
+  group_step with case_271_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_264 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_265 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_266 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_267 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_268 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_269 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_270 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_271 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_271⟩ using hl_264 hl_265 hl_266 hl_267 hl_268 hl_269 hl_270
+  group_none hinv8 hG with ⟨hl_264, hl_265, hl_266, hl_267, hl_268, hl_269, hl_270, hl_271⟩
+
+theorem cases_0_34_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_34_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_34_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_272_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_272⟩ using
+  group_step with case_273_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_273⟩ using hl_272
+  group_step with case_274_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_274⟩ using hl_272 hl_273
+  group_step with case_275_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_275⟩ using hl_272 hl_273 hl_274
+  group_step with case_276_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_276⟩ using hl_272 hl_273 hl_274 hl_275
+  group_step with case_277_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_277⟩ using hl_272 hl_273 hl_274 hl_275 hl_276
+  group_step with case_278_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_278⟩ using hl_272 hl_273 hl_274 hl_275 hl_276 hl_277
+  group_step with case_279_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_272 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_273 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_274 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_275 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_276 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_277 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_278 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_279 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_279⟩ using hl_272 hl_273 hl_274 hl_275 hl_276 hl_277 hl_278
+  group_none hinv8 hG with ⟨hl_272, hl_273, hl_274, hl_275, hl_276, hl_277, hl_278, hl_279⟩
+
+theorem cases_0_35_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_35_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_35_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_280_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_280⟩ using
+  group_step with case_281_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_281⟩ using hl_280
+  group_step with case_282_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_282⟩ using hl_280 hl_281
+  group_step with case_283_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_283⟩ using hl_280 hl_281 hl_282
+  group_step with case_284_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_284⟩ using hl_280 hl_281 hl_282 hl_283
+  group_step with case_285_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_285⟩ using hl_280 hl_281 hl_282 hl_283 hl_284
+  group_step with case_286_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_286⟩ using hl_280 hl_281 hl_282 hl_283 hl_284 hl_285
+  group_step with case_287_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_280 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_281 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_282 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_283 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_284 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_285 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_286 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_287 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_287⟩ using hl_280 hl_281 hl_282 hl_283 hl_284 hl_285 hl_286
+  group_none hinv8 hG with ⟨hl_280, hl_281, hl_282, hl_283, hl_284, hl_285, hl_286, hl_287⟩
+
+theorem cases_0_36_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_36_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_36_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_288_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_288⟩ using
+  group_step with case_289_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_289⟩ using hl_288
+  group_step with case_290_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_290⟩ using hl_288 hl_289
+  group_step with case_291_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_291⟩ using hl_288 hl_289 hl_290
+  group_step with case_292_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_292⟩ using hl_288 hl_289 hl_290 hl_291
+  group_step with case_293_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_293⟩ using hl_288 hl_289 hl_290 hl_291 hl_292
+  group_step with case_294_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_294⟩ using hl_288 hl_289 hl_290 hl_291 hl_292 hl_293
+  group_step with case_295_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_288 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_289 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_290 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_291 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_292 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_293 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_294 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_295 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_295⟩ using hl_288 hl_289 hl_290 hl_291 hl_292 hl_293 hl_294
+  group_none hinv8 hG with ⟨hl_288, hl_289, hl_290, hl_291, hl_292, hl_293, hl_294, hl_295⟩
+
+theorem cases_0_37_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_37_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_37_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_296_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_296⟩ using
+  group_step with case_297_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_297⟩ using hl_296
+  group_step with case_298_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_298⟩ using hl_296 hl_297
+  group_step with case_299_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_299⟩ using hl_296 hl_297 hl_298
+  group_step with case_300_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_300⟩ using hl_296 hl_297 hl_298 hl_299
+  group_step with case_301_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_301⟩ using hl_296 hl_297 hl_298 hl_299 hl_300
+  group_step with case_302_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_302⟩ using hl_296 hl_297 hl_298 hl_299 hl_300 hl_301
+  group_step with case_303_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_296 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_297 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_298 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_299 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_300 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_301 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_302 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_303 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_303⟩ using hl_296 hl_297 hl_298 hl_299 hl_300 hl_301 hl_302
+  group_none hinv8 hG with ⟨hl_296, hl_297, hl_298, hl_299, hl_300, hl_301, hl_302, hl_303⟩
+
+theorem cases_0_38_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_38_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_38_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_304_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_304⟩ using
+  group_step with case_305_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_305⟩ using hl_304
+  group_step with case_306_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_306⟩ using hl_304 hl_305
+  group_step with case_307_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_307⟩ using hl_304 hl_305 hl_306
+  group_step with case_308_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_308⟩ using hl_304 hl_305 hl_306 hl_307
+  group_step with case_309_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_309⟩ using hl_304 hl_305 hl_306 hl_307 hl_308
+  group_step with case_310_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_310⟩ using hl_304 hl_305 hl_306 hl_307 hl_308 hl_309
+  group_step with case_311_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_304 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_305 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_306 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_307 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_308 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_309 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_310 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_311 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_311⟩ using hl_304 hl_305 hl_306 hl_307 hl_308 hl_309 hl_310
+  group_none hinv8 hG with ⟨hl_304, hl_305, hl_306, hl_307, hl_308, hl_309, hl_310, hl_311⟩
+
+theorem cases_0_39_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_39_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_39_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_312_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_312⟩ using
+  group_step with case_313_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_313⟩ using hl_312
+  group_step with case_314_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_314⟩ using hl_312 hl_313
+  group_step with case_315_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_315⟩ using hl_312 hl_313 hl_314
+  group_step with case_316_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_316⟩ using hl_312 hl_313 hl_314 hl_315
+  group_step with case_317_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_317⟩ using hl_312 hl_313 hl_314 hl_315 hl_316
+  group_step with case_318_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_318⟩ using hl_312 hl_313 hl_314 hl_315 hl_316 hl_317
+  group_step with case_319_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_312 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_313 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_314 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_315 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_316 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_317 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_318 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_319 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_319⟩ using hl_312 hl_313 hl_314 hl_315 hl_316 hl_317 hl_318
+  group_none hinv8 hG with ⟨hl_312, hl_313, hl_314, hl_315, hl_316, hl_317, hl_318, hl_319⟩
+
+theorem cases_0_40_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_40_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_40_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_320_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_320⟩ using
+  group_step with case_321_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_321⟩ using hl_320
+  group_step with case_322_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_322⟩ using hl_320 hl_321
+  group_step with case_323_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_323⟩ using hl_320 hl_321 hl_322
+  group_step with case_324_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_324⟩ using hl_320 hl_321 hl_322 hl_323
+  group_step with case_325_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_325⟩ using hl_320 hl_321 hl_322 hl_323 hl_324
+  group_step with case_326_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_326⟩ using hl_320 hl_321 hl_322 hl_323 hl_324 hl_325
+  group_step with case_327_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_320 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_321 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_322 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_323 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_324 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_325 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_326 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_327 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_327⟩ using hl_320 hl_321 hl_322 hl_323 hl_324 hl_325 hl_326
+  group_none hinv8 hG with ⟨hl_320, hl_321, hl_322, hl_323, hl_324, hl_325, hl_326, hl_327⟩
+
+theorem cases_0_41_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_41_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_41_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_328_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_328⟩ using
+  group_step with case_329_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_329⟩ using hl_328
+  group_step with case_330_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_330⟩ using hl_328 hl_329
+  group_step with case_331_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_331⟩ using hl_328 hl_329 hl_330
+  group_step with case_332_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_332⟩ using hl_328 hl_329 hl_330 hl_331
+  group_step with case_333_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_333⟩ using hl_328 hl_329 hl_330 hl_331 hl_332
+  group_step with case_334_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_334⟩ using hl_328 hl_329 hl_330 hl_331 hl_332 hl_333
+  group_step with case_335_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_328 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_329 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_330 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_331 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_332 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_333 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_334 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_335 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_335⟩ using hl_328 hl_329 hl_330 hl_331 hl_332 hl_333 hl_334
+  group_none hinv8 hG with ⟨hl_328, hl_329, hl_330, hl_331, hl_332, hl_333, hl_334, hl_335⟩
+
+theorem cases_0_42_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_42_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_42_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_336_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_336⟩ using
+  group_step with case_337_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_337⟩ using hl_336
+  group_step with case_338_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_338⟩ using hl_336 hl_337
+  group_step with case_339_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_339⟩ using hl_336 hl_337 hl_338
+  group_step with case_340_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_340⟩ using hl_336 hl_337 hl_338 hl_339
+  group_step with case_341_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_341⟩ using hl_336 hl_337 hl_338 hl_339 hl_340
+  group_step with case_342_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_342⟩ using hl_336 hl_337 hl_338 hl_339 hl_340 hl_341
+  group_step with case_343_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_336 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_337 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_338 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_339 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_340 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_341 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_342 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_343 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_343⟩ using hl_336 hl_337 hl_338 hl_339 hl_340 hl_341 hl_342
+  group_none hinv8 hG with ⟨hl_336, hl_337, hl_338, hl_339, hl_340, hl_341, hl_342, hl_343⟩
+
+theorem cases_0_43_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_43_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_43_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_344_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_344⟩ using
+  group_step with case_345_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_345⟩ using hl_344
+  group_step with case_346_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_346⟩ using hl_344 hl_345
+  group_step with case_347_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_347⟩ using hl_344 hl_345 hl_346
+  group_step with case_348_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_348⟩ using hl_344 hl_345 hl_346 hl_347
+  group_step with case_349_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_349⟩ using hl_344 hl_345 hl_346 hl_347 hl_348
+  group_step with case_350_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_350⟩ using hl_344 hl_345 hl_346 hl_347 hl_348 hl_349
+  group_step with case_351_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_344 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_345 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_346 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_347 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_348 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_349 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_350 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_351 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_351⟩ using hl_344 hl_345 hl_346 hl_347 hl_348 hl_349 hl_350
+  group_none hinv8 hG with ⟨hl_344, hl_345, hl_346, hl_347, hl_348, hl_349, hl_350, hl_351⟩
+
+theorem cases_0_44_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_44_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_44_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_352_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_352⟩ using
+  group_step with case_353_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_353⟩ using hl_352
+  group_step with case_354_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_354⟩ using hl_352 hl_353
+  group_step with case_355_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_355⟩ using hl_352 hl_353 hl_354
+  group_step with case_356_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_356⟩ using hl_352 hl_353 hl_354 hl_355
+  group_step with case_357_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_357⟩ using hl_352 hl_353 hl_354 hl_355 hl_356
+  group_step with case_358_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_358⟩ using hl_352 hl_353 hl_354 hl_355 hl_356 hl_357
+  group_step with case_359_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_352 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_353 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_354 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_355 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_356 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_357 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_358 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_359 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_359⟩ using hl_352 hl_353 hl_354 hl_355 hl_356 hl_357 hl_358
+  group_none hinv8 hG with ⟨hl_352, hl_353, hl_354, hl_355, hl_356, hl_357, hl_358, hl_359⟩
+
+theorem cases_0_45_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_45_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_45_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_360_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_360⟩ using
+  group_step with case_361_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_361⟩ using hl_360
+  group_step with case_362_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_362⟩ using hl_360 hl_361
+  group_step with case_363_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_363⟩ using hl_360 hl_361 hl_362
+  group_step with case_364_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_364⟩ using hl_360 hl_361 hl_362 hl_363
+  group_step with case_365_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_365⟩ using hl_360 hl_361 hl_362 hl_363 hl_364
+  group_step with case_366_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_366⟩ using hl_360 hl_361 hl_362 hl_363 hl_364 hl_365
+  group_step with case_367_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_360 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_361 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_362 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_363 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_364 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_365 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_366 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_367 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_367⟩ using hl_360 hl_361 hl_362 hl_363 hl_364 hl_365 hl_366
+  group_none hinv8 hG with ⟨hl_360, hl_361, hl_362, hl_363, hl_364, hl_365, hl_366, hl_367⟩
+
+theorem cases_0_46_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_46_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_46_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_368_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_368⟩ using
+  group_step with case_369_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_369⟩ using hl_368
+  group_step with case_370_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_370⟩ using hl_368 hl_369
+  group_step with case_371_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_371⟩ using hl_368 hl_369 hl_370
+  group_step with case_372_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_372⟩ using hl_368 hl_369 hl_370 hl_371
+  group_step with case_373_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_373⟩ using hl_368 hl_369 hl_370 hl_371 hl_372
+  group_step with case_374_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_374⟩ using hl_368 hl_369 hl_370 hl_371 hl_372 hl_373
+  group_step with case_375_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_368 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_369 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_370 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_371 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_372 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_373 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_374 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_375 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_375⟩ using hl_368 hl_369 hl_370 hl_371 hl_372 hl_373 hl_374
+  group_none hinv8 hG with ⟨hl_368, hl_369, hl_370, hl_371, hl_372, hl_373, hl_374, hl_375⟩
+
+theorem cases_0_47_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_47_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_47_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_376_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_376⟩ using
+  group_step with case_377_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_377⟩ using hl_376
+  group_step with case_378_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_378⟩ using hl_376 hl_377
+  group_step with case_379_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_379⟩ using hl_376 hl_377 hl_378
+  group_step with case_380_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_380⟩ using hl_376 hl_377 hl_378 hl_379
+  group_step with case_381_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_381⟩ using hl_376 hl_377 hl_378 hl_379 hl_380
+  group_step with case_382_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_382⟩ using hl_376 hl_377 hl_378 hl_379 hl_380 hl_381
+  group_step with case_383_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_376 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_377 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_378 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_379 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_380 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_381 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_382 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_383 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_383⟩ using hl_376 hl_377 hl_378 hl_379 hl_380 hl_381 hl_382
+  group_none hinv8 hG with ⟨hl_376, hl_377, hl_378, hl_379, hl_380, hl_381, hl_382, hl_383⟩
+
+theorem cases_0_48_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_48_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_48_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_384_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_384⟩ using
+  group_step with case_385_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_385⟩ using hl_384
+  group_step with case_386_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_386⟩ using hl_384 hl_385
+  group_step with case_387_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_387⟩ using hl_384 hl_385 hl_386
+  group_step with case_388_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_388⟩ using hl_384 hl_385 hl_386 hl_387
+  group_step with case_389_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_389⟩ using hl_384 hl_385 hl_386 hl_387 hl_388
+  group_step with case_390_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_390⟩ using hl_384 hl_385 hl_386 hl_387 hl_388 hl_389
+  group_step with case_391_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_384 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_385 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_386 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_387 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_388 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_389 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_390 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_391 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_391⟩ using hl_384 hl_385 hl_386 hl_387 hl_388 hl_389 hl_390
+  group_none hinv8 hG with ⟨hl_384, hl_385, hl_386, hl_387, hl_388, hl_389, hl_390, hl_391⟩
+
+theorem cases_0_49_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_49_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_49_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_392_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_392⟩ using
+  group_step with case_393_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_393⟩ using hl_392
+  group_step with case_394_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_394⟩ using hl_392 hl_393
+  group_step with case_395_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_395⟩ using hl_392 hl_393 hl_394
+  group_step with case_396_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_396⟩ using hl_392 hl_393 hl_394 hl_395
+  group_step with case_397_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_397⟩ using hl_392 hl_393 hl_394 hl_395 hl_396
+  group_step with case_398_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_398⟩ using hl_392 hl_393 hl_394 hl_395 hl_396 hl_397
+  group_step with case_399_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_392 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_393 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_394 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_395 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_396 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_397 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_398 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_399 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_399⟩ using hl_392 hl_393 hl_394 hl_395 hl_396 hl_397 hl_398
+  group_none hinv8 hG with ⟨hl_392, hl_393, hl_394, hl_395, hl_396, hl_397, hl_398, hl_399⟩
+
+theorem cases_0_50_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_50_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_50_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_400_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_400⟩ using
+  group_step with case_401_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_401⟩ using hl_400
+  group_step with case_402_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_402⟩ using hl_400 hl_401
+  group_step with case_403_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_403⟩ using hl_400 hl_401 hl_402
+  group_step with case_404_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_404⟩ using hl_400 hl_401 hl_402 hl_403
+  group_step with case_405_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_405⟩ using hl_400 hl_401 hl_402 hl_403 hl_404
+  group_step with case_406_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_406⟩ using hl_400 hl_401 hl_402 hl_403 hl_404 hl_405
+  group_step with case_407_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_400 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_401 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_402 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_403 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_404 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_405 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_406 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_407 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_407⟩ using hl_400 hl_401 hl_402 hl_403 hl_404 hl_405 hl_406
+  group_none hinv8 hG with ⟨hl_400, hl_401, hl_402, hl_403, hl_404, hl_405, hl_406, hl_407⟩
+
+theorem cases_0_51_eo__24eo_5fcmd_5fstep_5fproven_spec (n : Nat) (ih : Specs n) (s : Store) (a0 a1 a2 a3 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _)
+    (hinv : s.Inv) (h64 : Platform64) (hrem : s.remaining ≤ n) (h_a0 : Represents.rep s a0 x_a0) (h_a1 : Represents.rep s a1 x_a1) (h_a2 : Represents.rep s a2 x_a2) (h_a3 : Represents.rep s a3 x_a3) (hg_a0 : StateOK x_a0) :
+    cases_0_51_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok (some t) =>
+        ∃ res, (∀ d, firstSome [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] d = res) ∧ Represents.rep s' t res
+      | core.result.Result.Ok none => EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3 = none ∧ EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3 = none
+      | core.result.Result.Err _ => True ⦄div := by
+  unfold cases_0_51_eo__24eo_5fcmd_5fstep_5fproven
+  have hG := Store.Grows.refl s
+  group_step with case_408_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv h64 hrem h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s1, hinv1, hc0⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [] ++ [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_408⟩ using
+  group_step with case_409_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s1 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv1 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s2, hinv2, hc1⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_409⟩ using hl_408
+  group_step with case_410_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s2 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv2 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s3, hinv3, hc2⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_410⟩ using hl_408 hl_409
+  group_step with case_411_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s3 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv3 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s4, hinv4, hc3⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_411⟩ using hl_408 hl_409 hl_410
+  group_step with case_412_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s4 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv4 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s5, hinv5, hc4⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_412⟩ using hl_408 hl_409 hl_410 hl_411
+  group_step with case_413_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s5 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv5 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s6, hinv6, hc5⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_413⟩ using hl_408 hl_409 hl_410 hl_411 hl_412
+  group_step with case_414_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s6 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv6 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s7, hinv7, hc6⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] from rfl)
+    otherwise ⟨hl_414⟩ using hl_408 hl_409 hl_410 hl_411 hl_412 hl_413
+  group_step with case_415_eo__24eo_5fcmd_5fstep_5fproven_spec n ih s7 a0 a1 a2 a3 x_a0 x_a1 x_a2 x_a3 hinv7 h64 (hG.rem hrem) h_a0 h_a1 h_a2 h_a3 hg_a0
+    as ⟨s8, hinv8, hc7⟩ growing hG carrying h_a0 h_a1 h_a2 h_a3
+    split (show [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] = [EoCases.__eo_cmd_step_proven.case_408 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_409 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_410 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_411 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_412 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_413 x_a0 x_a1 x_a2 x_a3, EoCases.__eo_cmd_step_proven.case_414 x_a0 x_a1 x_a2 x_a3] ++ [EoCases.__eo_cmd_step_proven.case_415 x_a0 x_a1 x_a2 x_a3] ++ [] from rfl)
+    otherwise ⟨hl_415⟩ using hl_408 hl_409 hl_410 hl_411 hl_412 hl_413 hl_414
+  group_none hinv8 hG with ⟨hl_408, hl_409, hl_410, hl_411, hl_412, hl_413, hl_414, hl_415⟩
 
 end pathos_compiled_checker

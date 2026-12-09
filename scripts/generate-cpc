@@ -123,16 +123,16 @@ source "$root/difftest.env"
 # returns its argument when no element repeats, as Ethos does, instead of
 # building the same list again (the runtime only, so the Lean is still
 # logos's); then #319 (an error for a proof file named *.eo; rust-meta
-# writes the same) and the faster compiled checkers (f087e784): a cheap
-# test before destructuring, a guard before a case whose pattern's head
-# cannot match, the cache's keys in one arena with the hash in the slots,
+# writes the same) and the faster compiled checkers (f9f16331): a cheap
+# test before destructuring, a test at the start of a case whose pattern's
+# head cannot match, the cache's keys in one arena with the hash in the slots,
 # the two booleans made once, and literals boxed in TermData (the runtime
 # and the code rust-meta writes; the Lean of logos is the same).
-default_rev=f087e7845156007e6e428c770fa37292565c3f39
+default_rev=f9f16331bdb0b162d2e1e8111157e909fefce906
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=f087e7845156007e6e428c770fa37292565c3f39
+mini_default_rev=f9f16331bdb0b162d2e1e8111157e909fefce906
 mini_logos_rev=7059277d8c70c73d17c835c39574834d587ae569
 
 # The programs whose results the CPC checker does not cache although

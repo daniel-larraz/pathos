@@ -349,20 +349,18 @@ theorem cache.ProgramCache.grow_loop1_loop0_spec (size : Std.Usize)
       scalar_tac
     · simp only [WP.dspec_ok]; exact hslot
 
-theorem cache.ProgramCache.grow_loop0_spec (v : alloc.vec.Vec cache.ProgramEntry)
-    (v1 : alloc.vec.Vec Term) (v2 : alloc.vec.Vec (Std.U32 × Std.U32))
-    (hold : SlotsValid v2.val v.length)
-    (hkeys : ∀ e ∈ v.val, e.start.val + e.len.val ≤ v1.length)
+theorem cache.ProgramCache.grow_loop0_spec (n : Nat) (v2 : alloc.vec.Vec (Std.U32 × Std.U32))
+    (hold : SlotsValid v2.val n)
     (slots : alloc.vec.Vec (Std.U32 × Std.U32)) (i : Std.Usize)
-    (hlen : slots.length = 16) (hvalid : SlotsValid slots.val v.length) :
-    cache.ProgramCache.grow_loop0 v v1 v2 slots i ⦃ slots' =>
-      slots'.length = slots.length ∧ SlotsValid slots'.val v.length ⦄div := by
+    (hlen : slots.length = 16) (hvalid : SlotsValid slots.val n) :
+    cache.ProgramCache.grow_loop0 v2 slots i ⦃ slots' =>
+      slots'.length = slots.length ∧ SlotsValid slots'.val n ⦄div := by
   revert slots i
-  apply cache.ProgramCache.grow_loop0.fixpoint_induct v v1 v2
+  apply cache.ProgramCache.grow_loop0.fixpoint_induct v2
     (motive := fun f => ∀ (slots : alloc.vec.Vec (Std.U32 × Std.U32)) (i : Std.Usize),
-      slots.length = 16 → SlotsValid slots.val v.length →
+      slots.length = 16 → SlotsValid slots.val n →
       f slots i ⦃ slots' =>
-        slots'.length = slots.length ∧ SlotsValid slots'.val v.length ⦄div)
+        slots'.length = slots.length ∧ SlotsValid slots'.val n ⦄div)
   · prove_adm
   · intro loop ih slots i hlen hvalid
     simp only
@@ -379,20 +377,6 @@ theorem cache.ProgramCache.grow_loop0_spec (v : alloc.vec.Vec cache.ProgramEntry
         have hpos : 0 < index.val := by
           have : index ≠ 0#u32 := by simpa using hnz
           scalar_tac
-        step as ⟨i2, hi2⟩
-        step as ⟨i3, hi3⟩
-        have hi3lt : i3.val < v.val.length := by
-          have : v.val.length = v.length := rfl
-          scalar_tac
-        step as ⟨entry, hentry⟩
-        have hmem : entry ∈ v.val := by rw [hentry]; exact List.getElem_mem hi3lt
-        have hk := hkeys entry hmem
-        have hkmax : v1.length ≤ Usize.max := by scalar_tac
-        step as ⟨start, hstart⟩
-        step as ⟨i4, hi4⟩
-        step as ⟨i5, hi5⟩
-        step as ⟨s, hs⟩
-        step as ⟨hash⟩
         step as ⟨i6⟩
         step as ⟨i7, hi7⟩
         step as ⟨slot, hslot⟩
@@ -415,20 +399,18 @@ theorem cache.ProgramCache.grow_loop0_spec (v : alloc.vec.Vec cache.ProgramEntry
     · simp only [WP.dspec_ok]
       exact ⟨trivial, hvalid⟩
 
-theorem cache.ProgramCache.grow_loop1_spec (v : alloc.vec.Vec cache.ProgramEntry)
-    (v1 : alloc.vec.Vec Term) (v2 : alloc.vec.Vec (Std.U32 × Std.U32)) (size : Std.Usize)
-    (hold : SlotsValid v2.val v.length)
-    (hkeys : ∀ e ∈ v.val, e.start.val + e.len.val ≤ v1.length)
+theorem cache.ProgramCache.grow_loop1_spec (n : Nat) (v2 : alloc.vec.Vec (Std.U32 × Std.U32))
+    (size : Std.Usize) (hold : SlotsValid v2.val n)
     (slots : alloc.vec.Vec (Std.U32 × Std.U32)) (i : Std.Usize)
-    (hlen : slots.length = size.val ∧ 0 < size.val) (hvalid : SlotsValid slots.val v.length) :
-    cache.ProgramCache.grow_loop1 v v1 v2 size slots i ⦃ slots' =>
-      slots'.length = slots.length ∧ SlotsValid slots'.val v.length ⦄div := by
+    (hlen : slots.length = size.val ∧ 0 < size.val) (hvalid : SlotsValid slots.val n) :
+    cache.ProgramCache.grow_loop1 v2 size slots i ⦃ slots' =>
+      slots'.length = slots.length ∧ SlotsValid slots'.val n ⦄div := by
   revert slots i
-  apply cache.ProgramCache.grow_loop1.fixpoint_induct v v1 v2 size
+  apply cache.ProgramCache.grow_loop1.fixpoint_induct v2 size
     (motive := fun f => ∀ (slots : alloc.vec.Vec (Std.U32 × Std.U32)) (i : Std.Usize),
-      slots.length = size.val ∧ 0 < size.val → SlotsValid slots.val v.length →
+      slots.length = size.val ∧ 0 < size.val → SlotsValid slots.val n →
       f slots i ⦃ slots' =>
-        slots'.length = slots.length ∧ SlotsValid slots'.val v.length ⦄div)
+        slots'.length = slots.length ∧ SlotsValid slots'.val n ⦄div)
   · prove_adm
   · intro loop ih slots i hlen hvalid
     simp only
@@ -445,20 +427,6 @@ theorem cache.ProgramCache.grow_loop1_spec (v : alloc.vec.Vec cache.ProgramEntry
         have hpos : 0 < index.val := by
           have : index ≠ 0#u32 := by simpa using hnz
           scalar_tac
-        step as ⟨i2, hi2⟩
-        step as ⟨i3, hi3⟩
-        have hi3lt : i3.val < v.val.length := by
-          have : v.val.length = v.length := rfl
-          scalar_tac
-        step as ⟨entry, hentry⟩
-        have hmem : entry ∈ v.val := by rw [hentry]; exact List.getElem_mem hi3lt
-        have hk := hkeys entry hmem
-        have hkmax : v1.length ≤ Usize.max := by scalar_tac
-        step as ⟨start, hstart⟩
-        step as ⟨i4, hi4⟩
-        step as ⟨i5, hi5⟩
-        step as ⟨s, hs⟩
-        step as ⟨hash⟩
         step as ⟨i6⟩
         step as ⟨i7, hi7⟩
         step as ⟨slot, hslot⟩
@@ -548,7 +516,7 @@ theorem cache.ProgramCache.grow_spec (pc : cache.ProgramCache) (hwf : CacheWf pc
   step as ⟨b, hb⟩
   split
   · step with alloc.vec.from_elem_spec (BuiltinClone (Std.U32 × Std.U32)) (0#u32, 0#u32) _ rfl as ⟨slots, hslots, hslen⟩
-    step with cache.ProgramCache.grow_loop0_spec pc.entries pc.keys pc.slots hwf.valid hwf.keys
+    step with cache.ProgramCache.grow_loop0_spec pc.entries.length pc.slots hwf.valid
       slots 0#usize (by simpa using hslen) (by rw [hslots]; exact SlotsValid.replicate _ _)
       as ⟨slots1, hl1, hv1⟩
     simp only [WP.dspec_ok, WP.uncurry'_pair]
@@ -569,8 +537,8 @@ theorem cache.ProgramCache.grow_spec (pc : cache.ProgramCache) (hwf : CacheWf pc
       have hsz : 0 < size.val := by
         have : pc.slots.len.val = pc.slots.length := by scalar_tac
         rw [hsize, this]; omega
-      step with cache.ProgramCache.grow_loop1_spec pc.entries pc.keys pc.slots size hwf.valid
-        hwf.keys slots 0#usize ⟨by simpa using hslen, hsz⟩
+      step with cache.ProgramCache.grow_loop1_spec pc.entries.length pc.slots size hwf.valid
+        slots 0#usize ⟨by simpa using hslen, hsz⟩
         (by rw [hslots]; exact SlotsValid.replicate _ _)
         as ⟨slots1, hl1, hv1⟩
       simp only [WP.dspec_ok, WP.uncurry'_pair]

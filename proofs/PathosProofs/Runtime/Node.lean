@@ -409,28 +409,4 @@ theorem Store.head_is_spec (s : Store) (t : Term) (depth : Std.U32) (c : schema.
   intro b hb hbf x hx
   simpa using hb hbf x hx
 
-/-- A case behind `may_destruct` of the constructor and term its first
-`destruct` is of: the test fails only where that `destruct` answers
-`none`, and the case with it. -/
-theorem Store.guard_destruct {α : Type} (s : Store) (c : schema.Constructor) (t : Term)
-    (K : (core.result.Result (Option (alloc.vec.Vec Term)) CheckError × Store) →
-      Result (core.result.Result (Option α) CheckError × Store))
-    (hK : K (core.result.Result.Ok none, s) = ok (core.result.Result.Ok none, s)) :
-    (do
-      let b ← Store.may_destruct s c t
-      if b then Store.destruct s c t >>= K
-      else ok (core.result.Result.Ok none, s)) = (Store.destruct s c t >>= K) := by
-  conv => rhs; unfold Store.destruct
-  cases h : Store.may_destruct s c t with
-  | ret b => cases b <;> simp [Store.destruct, h, hK]
-  | vis i k =>
-    cases i with
-    | fail e =>
-      have hk : k = PEmpty.elim := funext (fun x => x.elim)
-      subst hk
-      have hf : (Result.vis (.fail e) PEmpty.elim : Result Bool) = Result.fail e := rfl
-      rw [hf]
-      simp
-  | div => simp
-
 end pathos_compiled_checker

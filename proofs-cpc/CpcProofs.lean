@@ -94,12 +94,6 @@ public import CpcProofs.Part91
 public import CpcProofs.Part92
 public import CpcProofs.Part93
 public import CpcProofs.Part94
-public import CpcProofs.Part95
-public import CpcProofs.Part96
-public import CpcProofs.Part97
-public import CpcProofs.Part98
-public import CpcProofs.Part99
-public import CpcProofs.Part100
 public import CpcChecker
 public import Cpc.Logos
 import all Cpc.Logos
