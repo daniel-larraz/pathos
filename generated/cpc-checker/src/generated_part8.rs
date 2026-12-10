@@ -2,6 +2,21 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn more_13_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3(s: &mut Store, v206: Term, a2: Term, a7: Term, a8: Term, a0: Term, a1: Term, v205: Term, v197: Term, a9: Term, a4: Term, v196: Term, v173: Term) -> CheckResult<Option<Term>> {
+let v207 = match s.apply(v206, a2) { Ok(v) => v, Err(e) => return Err(e) };
+let v208 = match s.constant(Constructor::eo_bvand) { Ok(v) => v, Err(e) => return Err(e) };
+let v209 = match s.construct(Constructor::eo_extract, &[a7, a8]) { Ok(v) => v, Err(e) => return Err(e) };
+let v210 = match s.constant(Constructor::eo_bvand) { Ok(v) => v, Err(e) => return Err(e) };
+let v211 = match s.constant(Constructor::eo_bvand) { Ok(v) => v, Err(e) => return Err(e) };
+let v212 = match s.builtin_list(EvalOp::ListConcat, &[v211, a0, a1]) { Ok(v) => v, Err(e) => return Err(e) };
+let v213 = match s.builtin_list(EvalOp::ListSingletonElim, &[v210, v212]) { Ok(v) => v, Err(e) => return Err(e) };
+let v214 = match s.apply(v209, v213) { Ok(v) => v, Err(e) => return Err(e) };
+let v215 = match eo__24eo_5ftypeof(s, v214) { Ok(v) => v, Err(e) => return Err(e) };
+let v216 = match eo__24eo_5fnil(s, v208, v215) { Ok(v) => v, Err(e) => return Err(e) };
+let v217 = match s.apply(v207, v216) { Ok(v) => v, Err(e) => return Err(e) };
+let v218 = match s.apply(v205, v217) { Ok(v) => v, Err(e) => return Err(e) };
+more_14_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3(s, v197, v218, a9, a0, a1, a4, v196, v173)
+}
 pub(super) fn more_12_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3(s: &mut Store, v182: Term, v194: Term, v174: Term, a7: Term, a8: Term, a0: Term, a1: Term, a2: Term, a9: Term, a4: Term, v173: Term) -> CheckResult<Option<Term>> {
 let v195 = match s.apply(v182, v194) { Ok(v) => v, Err(e) => return Err(e) };
 let v196 = match s.apply(v174, v195) { Ok(v) => v, Err(e) => return Err(e) };
@@ -9982,14 +9997,4 @@ let v21 = fields[0];
 let v22 = fields[1];
 let v23 = match s.constant(Constructor::eo__24emb_5findl_2enil) { Ok(v) => v, Err(e) => return Err(e) };
 more_107_eo__24eo_5fcmd_5fstep_5fproven(s, v22, v23, a0, v15, v18, v21, v2, v5, v8, v11)
-}
-pub(super) fn more_2_eo__24eo_5fprog_5fstr_2dsubstr_2dz_2deq_2dempty_2dleq(s: &mut Store, v43: Term, a1: Term, v36: Term, a2: Term) -> CheckResult<Option<Term>> {
-let v44 = match s.apply(v43, a1) { Ok(v) => v, Err(e) => return Err(e) };
-let v45 = match s.apply(v36, v44) { Ok(v) => v, Err(e) => return Err(e) };
-let v46 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
-let v47 = match s.apply(v46, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v48 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
-let v49 = match s.apply(v47, v48) { Ok(v) => v, Err(e) => return Err(e) };
-let v50 = match s.apply(v45, v49) { Ok(v) => v, Err(e) => return Err(e) };
-Ok(Some(v50))
 }

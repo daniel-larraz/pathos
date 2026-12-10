@@ -2,6 +2,30 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn more_1_eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1(s: &mut Store, a4: Term, v26: Term) -> CheckResult<Option<Term>> {
+let v27 = match s.constant(Constructor::eo_bvnot) { Ok(v) => v, Err(e) => return Err(e) };
+let v28 = match s.construct(Constructor::eo_int_5fto_5fbv, &[a4]) { Ok(v) => v, Err(e) => return Err(e) };
+let v29 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
+let v30 = match s.apply(v28, v29) { Ok(v) => v, Err(e) => return Err(e) };
+let v31 = match s.apply(v27, v30) { Ok(v) => v, Err(e) => return Err(e) };
+let v32 = match s.apply(v26, v31) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v32))
+}
+pub(super) fn more_0_eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1(s: &mut Store, a3: Term, a2: Term, a1: Term, v14: Term, a0: Term, v13: Term, a4: Term) -> CheckResult<Option<Term>> {
+let v15 = match s.constant(Constructor::eo_bvor) { Ok(v) => v, Err(e) => return Err(e) };
+let v16 = match s.constant(Constructor::eo_bvnot) { Ok(v) => v, Err(e) => return Err(e) };
+let v17 = match s.apply(v16, a3) { Ok(v) => v, Err(e) => return Err(e) };
+let v18 = match s.apply(v15, v17) { Ok(v) => v, Err(e) => return Err(e) };
+let v19 = match s.constant(Constructor::eo_bvor) { Ok(v) => v, Err(e) => return Err(e) };
+let v20 = match s.constant(Constructor::eo_bvor) { Ok(v) => v, Err(e) => return Err(e) };
+let v21 = match s.apply(v20, a3) { Ok(v) => v, Err(e) => return Err(e) };
+let v22 = match s.apply(v21, a2) { Ok(v) => v, Err(e) => return Err(e) };
+let v23 = match s.builtin_list(EvalOp::ListConcat, &[v19, a1, v22]) { Ok(v) => v, Err(e) => return Err(e) };
+let v24 = match s.apply(v18, v23) { Ok(v) => v, Err(e) => return Err(e) };
+let v25 = match s.builtin_list(EvalOp::ListConcat, &[v14, a0, v24]) { Ok(v) => v, Err(e) => return Err(e) };
+let v26 = match s.apply(v13, v25) { Ok(v) => v, Err(e) => return Err(e) };
+more_1_eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1(s, a4, v26)
+}
 pub(super) fn case_0_eo__24eo_5fprog_5fbv_2dor_2dsimplify_2d1(s: &mut Store, a0: Term, a1: Term, a2: Term, a3: Term, a4: Term, a5: Term) -> CheckResult<Option<Term>> {
 let v0 = match s.destruct(Constructor::eo__24eo_5fpf, a5) { Ok(v) => v, Err(e) => return Err(e) };
 let Some(fields) = v0 else { return Ok(None); }
@@ -9973,19 +9997,4 @@ let v228 = match s.apply(v223, v227) { Ok(v) => v, Err(e) => return Err(e) };
 let v229 = match s.apply(v221, v228) { Ok(v) => v, Err(e) => return Err(e) };
 let v230 = match s.constant(Constructor::eo_bvand) { Ok(v) => v, Err(e) => return Err(e) };
 more_15_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3(s, v230, a4, a9, a0, a1, v229, v220, v219, v196, v173)
-}
-pub(super) fn more_13_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3(s: &mut Store, v206: Term, a2: Term, a7: Term, a8: Term, a0: Term, a1: Term, v205: Term, v197: Term, a9: Term, a4: Term, v196: Term, v173: Term) -> CheckResult<Option<Term>> {
-let v207 = match s.apply(v206, a2) { Ok(v) => v, Err(e) => return Err(e) };
-let v208 = match s.constant(Constructor::eo_bvand) { Ok(v) => v, Err(e) => return Err(e) };
-let v209 = match s.construct(Constructor::eo_extract, &[a7, a8]) { Ok(v) => v, Err(e) => return Err(e) };
-let v210 = match s.constant(Constructor::eo_bvand) { Ok(v) => v, Err(e) => return Err(e) };
-let v211 = match s.constant(Constructor::eo_bvand) { Ok(v) => v, Err(e) => return Err(e) };
-let v212 = match s.builtin_list(EvalOp::ListConcat, &[v211, a0, a1]) { Ok(v) => v, Err(e) => return Err(e) };
-let v213 = match s.builtin_list(EvalOp::ListSingletonElim, &[v210, v212]) { Ok(v) => v, Err(e) => return Err(e) };
-let v214 = match s.apply(v209, v213) { Ok(v) => v, Err(e) => return Err(e) };
-let v215 = match eo__24eo_5ftypeof(s, v214) { Ok(v) => v, Err(e) => return Err(e) };
-let v216 = match eo__24eo_5fnil(s, v208, v215) { Ok(v) => v, Err(e) => return Err(e) };
-let v217 = match s.apply(v207, v216) { Ok(v) => v, Err(e) => return Err(e) };
-let v218 = match s.apply(v205, v217) { Ok(v) => v, Err(e) => return Err(e) };
-more_14_eo__24eo_5fprog_5fbv_2dand_2dconcat_2dpullup3(s, v197, v218, a9, a0, a1, a4, v196, v173)
 }

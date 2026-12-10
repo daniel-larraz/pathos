@@ -2,6 +2,16 @@
 #[allow(unused_imports)]
 use super::*;
 use crate::*;
+pub(super) fn more_2_eo__24eo_5fprog_5fstr_2dsubstr_2dz_2deq_2dempty_2dleq(s: &mut Store, v43: Term, a1: Term, v36: Term, a2: Term) -> CheckResult<Option<Term>> {
+let v44 = match s.apply(v43, a1) { Ok(v) => v, Err(e) => return Err(e) };
+let v45 = match s.apply(v36, v44) { Ok(v) => v, Err(e) => return Err(e) };
+let v46 = match s.constant(Constructor::eo__3c_3d) { Ok(v) => v, Err(e) => return Err(e) };
+let v47 = match s.apply(v46, a2) { Ok(v) => v, Err(e) => return Err(e) };
+let v48 = match s.literal(Lit::Numeral(Integer::from(0u32))) { Ok(v) => v, Err(e) => return Err(e) };
+let v49 = match s.apply(v47, v48) { Ok(v) => v, Err(e) => return Err(e) };
+let v50 = match s.apply(v45, v49) { Ok(v) => v, Err(e) => return Err(e) };
+Ok(Some(v50))
+}
 pub(super) fn more_1_eo__24eo_5fprog_5fstr_2dsubstr_2dz_2deq_2dempty_2dleq(s: &mut Store, v32: Term, v34: Term, v33: Term, a1: Term, v26: Term, a0: Term, a2: Term) -> CheckResult<Option<Term>> {
 if v32 != v34 { return Ok(None); }
 if v33 != a1 { return Ok(None); }
