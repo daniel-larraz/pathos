@@ -2209,12 +2209,16 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.str_contains_cnst_split_leq_one => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fcnst_5fsplit_5fleq_5fone []
   | Eo.CRule.str_contains_strip_from_int_pre => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5ffrom_5fint_5fpre []
   | Eo.CRule.str_contains_strip_from_int_post => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5ffrom_5fint_5fpost []
+  | Eo.CRule.str_contains_strip_from_int_post_char => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5ffrom_5fint_5fpost_5fchar []
+  | Eo.CRule.str_contains_strip_char_pre => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5fchar_5fpre []
+  | Eo.CRule.str_contains_strip_char_post => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5fchar_5fpost []
   | Eo.CRule.str_contains_char => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fchar []
   | Eo.CRule.str_at_elim => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fat_5felim []
   | Eo.CRule.str_replace_self => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself []
   | Eo.CRule.str_replace_id => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fid []
   | Eo.CRule.str_replace_prefix => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix []
   | Eo.CRule.str_replace_prefix_concat => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat []
+  | Eo.CRule.str_replace_strip_char_pre => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpre []
   | Eo.CRule.str_replace_no_contains => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains []
   | Eo.CRule.str_replace_find_base => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase []
   | Eo.CRule.str_replace_find_first_concat => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat []
@@ -2844,12 +2848,16 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fcnst_5fsplit_5fleq_5fone [] => some Eo.CRule.str_contains_cnst_split_leq_one
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5ffrom_5fint_5fpre [] => some Eo.CRule.str_contains_strip_from_int_pre
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5ffrom_5fint_5fpost [] => some Eo.CRule.str_contains_strip_from_int_post
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5ffrom_5fint_5fpost_5fchar [] => some Eo.CRule.str_contains_strip_from_int_post_char
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5fchar_5fpre [] => some Eo.CRule.str_contains_strip_char_pre
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5fchar_5fpost [] => some Eo.CRule.str_contains_strip_char_post
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fchar [] => some Eo.CRule.str_contains_char
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fat_5felim [] => some Eo.CRule.str_at_elim
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fself [] => some Eo.CRule.str_replace_self
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fid [] => some Eo.CRule.str_replace_id
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix [] => some Eo.CRule.str_replace_prefix
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat [] => some Eo.CRule.str_replace_prefix_concat
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpre [] => some Eo.CRule.str_replace_strip_char_pre
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains [] => some Eo.CRule.str_replace_no_contains
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase [] => some Eo.CRule.str_replace_find_base
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat [] => some Eo.CRule.str_replace_find_first_concat
@@ -3480,12 +3488,16 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.str_contains_cnst_split_leq_one => True
   | Eo.CRule.str_contains_strip_from_int_pre => True
   | Eo.CRule.str_contains_strip_from_int_post => True
+  | Eo.CRule.str_contains_strip_from_int_post_char => True
+  | Eo.CRule.str_contains_strip_char_pre => True
+  | Eo.CRule.str_contains_strip_char_post => True
   | Eo.CRule.str_contains_char => True
   | Eo.CRule.str_at_elim => True
   | Eo.CRule.str_replace_self => True
   | Eo.CRule.str_replace_id => True
   | Eo.CRule.str_replace_prefix => True
   | Eo.CRule.str_replace_prefix_concat => True
+  | Eo.CRule.str_replace_strip_char_pre => True
   | Eo.CRule.str_replace_no_contains => True
   | Eo.CRule.str_replace_find_base => True
   | Eo.CRule.str_replace_find_first_concat => True
@@ -4579,6 +4591,12 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
     rfl
   | Eo.CRule.str_contains_strip_from_int_post, h => by
     rfl
+  | Eo.CRule.str_contains_strip_from_int_post_char, h => by
+    rfl
+  | Eo.CRule.str_contains_strip_char_pre, h => by
+    rfl
+  | Eo.CRule.str_contains_strip_char_post, h => by
+    rfl
   | Eo.CRule.str_contains_char, h => by
     rfl
   | Eo.CRule.str_at_elim, h => by
@@ -4590,6 +4608,8 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
   | Eo.CRule.str_replace_prefix, h => by
     rfl
   | Eo.CRule.str_replace_prefix_concat, h => by
+    rfl
+  | Eo.CRule.str_replace_strip_char_pre, h => by
     rfl
   | Eo.CRule.str_replace_no_contains, h => by
     rfl
@@ -10491,6 +10511,42 @@ theorem inv_CRule_str_contains_strip_from_int_post {x : Eo.CRule} {ts : List Tre
   · change none = _ at hd
     cases hd
 
+theorem inv_CRule_str_contains_strip_from_int_post_char {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5ffrom_5fint_5fpost_5fchar ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_contains_strip_from_int_post_char ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_contains_strip_from_int_post_char)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_contains_strip_char_pre {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5fchar_5fpre ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_contains_strip_char_pre ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_contains_strip_char_pre)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_contains_strip_char_post {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fstrip_5fchar_5fpost ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_contains_strip_char_post ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_contains_strip_char_post)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
 theorem inv_CRule_str_contains_char {x : Eo.CRule} {ts : List Tree}
     (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5fchar ts) (he : emb_CRule x) :
     x = Eo.CRule.str_contains_char ∧ ts = [] := by
@@ -10558,6 +10614,18 @@ theorem inv_CRule_str_replace_prefix_concat {x : Eo.CRule} {ts : List Tree}
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
   · change (some (Eo.CRule.str_replace_prefix_concat)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_replace_strip_char_pre {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpre ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_replace_strip_char_pre ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_replace_strip_char_pre)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
   · change none = _ at hd

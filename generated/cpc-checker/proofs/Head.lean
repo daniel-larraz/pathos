@@ -5201,6 +5201,24 @@ def eo__24eo_5fprog_5fstr_2dcontains_2dsplit_2dchar.Spec (n : Nat) : Prop :=
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_split_char x_a0 x_a1 x_a2 x_a3 x_a4)
       | core.result.Result.Err _ => True ⦄div
 
+/-- What is proved of `$eo_prog_str-contains-strip-char-post`. -/
+def eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpost.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 →
+    eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpost s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_strip_char_post x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-contains-strip-char-pre`. -/
+def eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpre.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 →
+    eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpre s a0 a1 a2 a3 a4 a5 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_strip_char_pre x_a0 x_a1 x_a2 x_a3 x_a4 x_a5)
+      | core.result.Result.Err _ => True ⦄div
+
 /-- What is proved of `$eo_prog_str-contains-strip-from-int-post`. -/
 def eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost.Spec (n : Nat) : Prop :=
   ∀ (s : Store) (a0 a1 a2 a3 a4 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _), s.Inv → Platform64 → s.remaining ≤ n →
@@ -5208,6 +5226,15 @@ def eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost.Spec (n : Nat) 
     eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost s a0 a1 a2 a3 a4 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_strip_from_int_post x_a0 x_a1 x_a2 x_a3 x_a4)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-contains-strip-from-int-post-char`. -/
+def eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost_2dchar.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 →
+    eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost_2dchar s a0 a1 a2 a3 a4 a5 a6 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_contains_strip_from_int_post_char x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-contains-strip-from-int-pre`. -/
@@ -6144,6 +6171,15 @@ def eo__24eo_5fprog_5fstr_2dreplace_2dself_2dctn_2dsimp.Spec (n : Nat) : Prop :=
     eo__24eo_5fprog_5fstr_2dreplace_2dself_2dctn_2dsimp s a0 a1 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
       match r with
       | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_self_ctn_simp x_a0 x_a1)
+      | core.result.Result.Err _ => True ⦄div
+
+/-- What is proved of `$eo_prog_str-replace-strip-char-pre`. -/
+def eo__24eo_5fprog_5fstr_2dreplace_2dstrip_2dchar_2dpre.Spec (n : Nat) : Prop :=
+  ∀ (s : Store) (a0 a1 a2 a3 a4 a5 a6 : Term) (x_a0 : _) (x_a1 : _) (x_a2 : _) (x_a3 : _) (x_a4 : _) (x_a5 : _) (x_a6 : _), s.Inv → Platform64 → s.remaining ≤ n →
+    Represents.rep s a0 x_a0 → Represents.rep s a1 x_a1 → Represents.rep s a2 x_a2 → Represents.rep s a3 x_a3 → Represents.rep s a4 x_a4 → Represents.rep s a5 x_a5 → Represents.rep s a6 x_a6 →
+    eo__24eo_5fprog_5fstr_2dreplace_2dstrip_2dchar_2dpre s a0 a1 a2 a3 a4 a5 a6 ⦃ r s' => s'.Inv ∧ s.Grows s' ∧
+      match r with
+      | core.result.Result.Ok t => Represents.rep s' t (__eo_prog_str_replace_strip_char_pre x_a0 x_a1 x_a2 x_a3 x_a4 x_a5 x_a6)
       | core.result.Result.Err _ => True ⦄div
 
 /-- What is proved of `$eo_prog_str-replace-substr-idx`. -/
@@ -10866,7 +10902,10 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dself_2dtgt_2dleq_2done : eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dself_2dtgt_2dleq_2done.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dtgt : eo__24eo_5fprog_5fstr_2dcontains_2drepl_2dtgt.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2dsplit_2dchar : eo__24eo_5fprog_5fstr_2dcontains_2dsplit_2dchar.Spec n
+  eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpost : eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpost.Spec n
+  eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpre : eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dchar_2dpre.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost : eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost.Spec n
+  eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost_2dchar : eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpost_2dchar.Spec n
   eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpre : eo__24eo_5fprog_5fstr_2dcontains_2dstrip_2dfrom_2dint_2dpre.Spec n
   eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset : eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset.Spec n
   eo__24eo_5fprog_5fstr_2deq_2dctn_2dfalse : eo__24eo_5fprog_5fstr_2deq_2dctn_2dfalse.Spec n
@@ -10971,6 +11010,7 @@ structure Specs (n : Nat) : Prop where
   eo__24eo_5fprog_5fstr_2dreplace_2dre_2dnone : eo__24eo_5fprog_5fstr_2dreplace_2dre_2dnone.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dself : eo__24eo_5fprog_5fstr_2dreplace_2dself.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dself_2dctn_2dsimp : eo__24eo_5fprog_5fstr_2dreplace_2dself_2dctn_2dsimp.Spec n
+  eo__24eo_5fprog_5fstr_2dreplace_2dstrip_2dchar_2dpre : eo__24eo_5fprog_5fstr_2dreplace_2dstrip_2dchar_2dpre.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dsubstr_2didx : eo__24eo_5fprog_5fstr_2dreplace_2dsubstr_2didx.Spec n
   eo__24eo_5fprog_5fstr_2dreplace_2dsubstr_2didx_2dsingle : eo__24eo_5fprog_5fstr_2dreplace_2dsubstr_2didx_2dsingle.Spec n
   eo__24eo_5fprog_5fstr_2dsubstr_2dchar_2dstart_2deq_2dlen : eo__24eo_5fprog_5fstr_2dsubstr_2dchar_2dstart_2deq_2dlen.Spec n

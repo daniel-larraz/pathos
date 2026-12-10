@@ -573,7 +573,10 @@ $eo_prog_str-contains-repl-self-tgt-char	generated
 $eo_prog_str-contains-repl-self-tgt-leq-one	generated	
 $eo_prog_str-contains-repl-tgt	generated	
 $eo_prog_str-contains-split-char	generated	
+$eo_prog_str-contains-strip-char-post	generated	
+$eo_prog_str-contains-strip-char-pre	generated	
 $eo_prog_str-contains-strip-from-int-post	generated	
+$eo_prog_str-contains-strip-from-int-post-char	generated	
 $eo_prog_str-contains-strip-from-int-pre	generated	
 $eo_prog_str-ctn-multiset-subset	generated	
 $eo_prog_str-eq-ctn-false	generated	
@@ -678,6 +681,7 @@ $eo_prog_str-replace-re-eval	generated
 $eo_prog_str-replace-re-none	generated	
 $eo_prog_str-replace-self	generated	
 $eo_prog_str-replace-self-ctn-simp	generated	
+$eo_prog_str-replace-strip-char-pre	generated	
 $eo_prog_str-replace-substr-idx	generated	
 $eo_prog_str-replace-substr-idx-single	generated	
 $eo_prog_str-substr-char-start-eq-len	generated	
