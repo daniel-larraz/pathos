@@ -6143,19 +6143,19 @@ set_option maxHeartbeats 18000000 in
 theorem eo__24run_5fevaluate_spec (n : Nat) (ih : ∀ m < n, Specs m) : eo__24run_5fevaluate.Spec n := by
   intro s a0 x_a0 hinv h64 hrem h_a0
   unfold eo__24run_5fevaluate
-  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1004#u32 _ [a0] rfl
+  apply WP.dspec_mono (Store.framed_cached s hinv hrem 1008#u32 _ [a0] rfl
     (fun s1 => body_eo__24run_5fevaluate s1 a0) (fun s' t => Represents.rep s' t (__run_evaluate x_a0))
     (by intro _ _ _ hn h; congr_one h hn)
     (by
       intro s1 res hn hsem
-      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_1004 hsem
+      obtain ⟨b0, y0, hargs, hb0, hr⟩ := ProgramSem.of_1008 hsem
       simp only [List.cons.injEq, and_true] at hargs
       obtain ⟨rfl⟩ := hargs
       obtain rfl := Rep.functional hb0 (Represents.congr h_a0 hn)
       exact hr)
     (by
       intro s1 res hpre h
-      exact ProgramSem.to_1004 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
+      exact ProgramSem.to_1008 ⟨a0, x_a0, rfl, Rep.mono hpre h_a0, h⟩)
     (fun s1 m hinv1 hn hm hrem1 => by
       spec_exact body_eo__24run_5fevaluate_spec m (ih m hm) s1 a0 x_a0 hinv1 h64 hrem1 (by congr_one h_a0 hn)))
   rintro ⟨r, s'⟩ h
