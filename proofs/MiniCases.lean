@@ -361,38 +361,26 @@ def __smtx_type_wf_rec.case_0 : SmtType -> Option (native_Bool)
   | _ => none
 
 def __smtx_type_wf_rec.case_1 : SmtType -> Option (native_Bool)
-  | SmtType.RegLan => some (false)
-  | _ => none
-
-def __smtx_type_wf_rec.case_2 : SmtType -> Option (native_Bool)
-  | (SmtType.Map x1 x2) => some ((native_and (native_and (__smtx_inhabited_type x1) (__smtx_type_wf_rec x1)) (native_and (__smtx_inhabited_type x2) (__smtx_type_wf_rec x2))))
-  | _ => none
-
-def __smtx_type_wf_rec.case_3 : SmtType -> Option (native_Bool)
-  | (SmtType.Set x1) => some ((native_and (__smtx_inhabited_type x1) (__smtx_type_wf_rec x1)))
-  | _ => none
-
-def __smtx_type_wf_rec.case_4 : SmtType -> Option (native_Bool)
   | (SmtType.Seq x1) => some ((native_and (__smtx_inhabited_type x1) (__smtx_type_wf_rec x1)))
   | _ => none
 
-def __smtx_type_wf_rec.case_5 : SmtType -> Option (native_Bool)
+def __smtx_type_wf_rec.case_2 : SmtType -> Option (native_Bool)
   | (SmtType.Datatype s1 dd2) => some ((native_and (__smtx_dd_has_dt s1 dd2) (__smtx_decl_wf_rec dd2 dd2)))
   | _ => none
 
-def __smtx_type_wf_rec.case_6 : SmtType -> Option (native_Bool)
+def __smtx_type_wf_rec.case_3 : SmtType -> Option (native_Bool)
   | (SmtType.TypeRef s1) => some (false)
   | _ => none
 
-def __smtx_type_wf_rec.case_7 : SmtType -> Option (native_Bool)
+def __smtx_type_wf_rec.case_4 : SmtType -> Option (native_Bool)
   | (SmtType.FunType x1 x2) => some (false)
   | _ => none
 
-def __smtx_type_wf_rec.case_8 : SmtType -> Option (native_Bool)
+def __smtx_type_wf_rec.case_5 : SmtType -> Option (native_Bool)
   | (SmtType.DtcAppType x1 x2) => some (false)
   | _ => none
 
-def __smtx_type_wf_rec.case_9 : SmtType -> Option (native_Bool)
+def __smtx_type_wf_rec.case_6 : SmtType -> Option (native_Bool)
   | U => some (true)
 
 def __smtx_typeof_seq_value.case_0 : SmtSeq -> Option (SmtType)
@@ -436,51 +424,7 @@ def __smtx_typeof_eq.case_0 : SmtType -> SmtType -> Option (SmtType)
   | T, U => some ((__smtx_typeof_guard T (native_ite (native_Teq T U) SmtType.Bool SmtType.None)))
 
 def __smtx_model_eval_eq.case_0 : SmtValue -> SmtValue -> Option (SmtValue)
-  | (SmtValue.RegLan r1), (SmtValue.RegLan r2) => some ((SmtValue.Boolean (native_re_ext_eq r1 r2)))
-  | _, _ => none
-
-def __smtx_model_eval_eq.case_1 : SmtValue -> SmtValue -> Option (SmtValue)
   | v1, v2 => some ((SmtValue.Boolean (native_veq v1 v2)))
-
-def __smtx_map_get_default.case_0 : SmtMap -> Option (SmtValue)
-  | (SmtMap.cons j e m) => some ((__smtx_map_get_default m))
-  | _ => none
-
-def __smtx_map_get_default.case_1 : SmtMap -> Option (SmtValue)
-  | (SmtMap.default T e) => some (e)
-  | _ => none
-
-def __smtx_map_lookup.case_0 : SmtMap -> SmtValue -> Option (SmtValue)
-  | (SmtMap.cons j e m), i => some ((native_ite (native_veq j i) e (__smtx_map_lookup m i)))
-  | _, _ => none
-
-def __smtx_map_lookup.case_1 : SmtMap -> SmtValue -> Option (SmtValue)
-  | (SmtMap.default T e), i => some (e)
-  | _, _ => none
-
-def __smtx_typeof_map_value.case_0 : SmtMap -> Option (SmtType)
-  | (SmtMap.cons i e m) => some (
-    let _v0 := (__smtx_typeof_map_value m)
-    (native_ite (native_Teq (SmtType.Map (__smtx_typeof_value i) (__smtx_typeof_value e)) _v0) _v0 SmtType.None))
-  | _ => none
-
-def __smtx_typeof_map_value.case_1 : SmtMap -> Option (SmtType)
-  | (SmtMap.default T e) => some ((SmtType.Map T (__smtx_typeof_value e)))
-  | _ => none
-
-def __smtx_map_entries_ordered_after.case_0 : SmtValue -> SmtMap -> Option (native_Bool)
-  | i, (SmtMap.cons j e m) => some ((native_vcmp j i))
-  | _, _ => none
-
-def __smtx_map_entries_ordered_after.case_1 : SmtValue -> SmtMap -> Option (native_Bool)
-  | i, m => some (true)
-
-def __smtx_map_to_set_type.case_0 : SmtType -> Option (SmtType)
-  | (SmtType.Map T SmtType.Bool) => some ((SmtType.Set T))
-  | _ => none
-
-def __smtx_map_to_set_type.case_1 : SmtType -> Option (SmtType)
-  | T => some (SmtType.None)
 
 def __smtx_type_wf_component.case_0 : SmtType -> Option (native_Bool)
   | T => some ((native_and (__smtx_inhabited_type T) (__smtx_type_wf_rec T)))
@@ -497,21 +441,14 @@ def __smtx_typeof_apply.case_2 : SmtType -> SmtType -> Option (SmtType)
   | T, U => some (SmtType.None)
 
 def __smtx_type_wf.case_0 : SmtType -> Option (native_Bool)
-  | SmtType.RegLan => some (true)
-  | _ => none
-
-def __smtx_type_wf.case_1 : SmtType -> Option (native_Bool)
   | (SmtType.FunType T U) => some ((native_and (__smtx_type_wf_component T) (__smtx_type_wf U)))
   | _ => none
 
-def __smtx_type_wf.case_2 : SmtType -> Option (native_Bool)
+def __smtx_type_wf.case_1 : SmtType -> Option (native_Bool)
   | T => some ((__smtx_type_wf_component T))
 
 def __smtx_typeof_guard_wf.case_0 : SmtType -> SmtType -> Option (SmtType)
   | T, U => some ((native_ite (__smtx_type_wf T) U SmtType.None))
-
-def __smtx_is_finite_type.case_0 : SmtUSortDom -> SmtType -> Option (native_Bool)
-  | uc, T => some ((__smtx_type_bounded uc false T))
 
 def __smtx_apply_head_value.case_0 : SmtValue -> Option (SmtValue)
   | (SmtValue.Apply f a) => some ((__smtx_apply_head_value f))
@@ -672,54 +609,12 @@ def __smtx_typeof_dt_cons_rec.case_2 : SmtType -> SmtDatatype -> native_Nat -> O
 def __smtx_typeof_dt_cons_rec.case_3 : SmtType -> SmtDatatype -> native_Nat -> Option (SmtType)
   | T, d, n => some (SmtType.None)
 
-def __smtx_field_type_bounded.case_0 : SmtUSortDom -> native_Bool -> SmtType -> SmtDatatypeDecl -> Option (native_Bool)
-  | uc, u, (SmtType.TypeRef s), ddB => some ((__smtx_dd_has_dt s ddB))
-  | _, _, _, _ => none
-
-def __smtx_field_type_bounded.case_1 : SmtUSortDom -> native_Bool -> SmtType -> SmtDatatypeDecl -> Option (native_Bool)
-  | uc, u, T, ddB => some ((__smtx_type_bounded uc u T))
-
 def __smtx_field_type_default.case_0 : SmtDatatypeDecl -> SmtType -> SmtDatatypeDecl -> Option (SmtValue)
   | dd, (SmtType.TypeRef s), ddF => some ((__smtx_datatype_decl_default s dd ddF))
   | _, _, _ => none
 
 def __smtx_field_type_default.case_1 : SmtDatatypeDecl -> SmtType -> SmtDatatypeDecl -> Option (SmtValue)
   | dd, T, ddF => some ((__smtx_type_default T))
-
-def __smtx_datatype_cons_bounded.case_0 : SmtUSortDom -> native_Bool -> SmtDatatypeCons -> SmtDatatypeDecl -> Option (native_Bool)
-  | uc, u, SmtDatatypeCons.unit, ddB => some (true)
-  | _, _, _, _ => none
-
-def __smtx_datatype_cons_bounded.case_1 : SmtUSortDom -> native_Bool -> SmtDatatypeCons -> SmtDatatypeDecl -> Option (native_Bool)
-  | uc, u, (SmtDatatypeCons.cons T c), ddB => some ((native_and (__smtx_field_type_bounded uc u T ddB) (__smtx_datatype_cons_bounded uc u c ddB)))
-  | _, _, _, _ => none
-
-def __smtx_datatype_bounded.case_0 : SmtUSortDom -> native_Bool -> SmtDatatype -> SmtDatatypeDecl -> Option (native_Bool)
-  | uc, u, (SmtDatatype.sum c SmtDatatype.null), ddB => some ((__smtx_datatype_cons_bounded uc u c ddB))
-  | _, _, _, _ => none
-
-def __smtx_datatype_bounded.case_1 : SmtUSortDom -> native_Bool -> SmtDatatype -> SmtDatatypeDecl -> Option (native_Bool)
-  | uc, u, (SmtDatatype.sum c dF), ddB => some ((native_and (native_not u) (native_and (__smtx_datatype_cons_bounded uc u c ddB) (__smtx_datatype_bounded uc u dF ddB))))
-  | _, _, _, _ => none
-
-def __smtx_datatype_bounded.case_2 : SmtUSortDom -> native_Bool -> SmtDatatype -> SmtDatatypeDecl -> Option (native_Bool)
-  | uc, u, dF, ddB => some ((native_not u))
-
-def __smtx_datatype_decl_bounded_step.case_0 : SmtUSortDom -> native_Bool -> SmtDatatypeDecl -> SmtDatatypeDecl -> Option (SmtDatatypeDecl)
-  | uc, u, (SmtDatatypeDecl.cons sF dF ddR), ddB => some ((__smtx_datatype_decl_bounded_step uc u ddR (native_ite (native_and (native_not (__smtx_dd_has_dt sF ddB)) (__smtx_datatype_bounded uc u dF ddB)) (SmtDatatypeDecl.cons sF dF ddB) ddB)))
-  | _, _, _, _ => none
-
-def __smtx_datatype_decl_bounded_step.case_1 : SmtUSortDom -> native_Bool -> SmtDatatypeDecl -> SmtDatatypeDecl -> Option (SmtDatatypeDecl)
-  | uc, u, SmtDatatypeDecl.nil, ddB => some (ddB)
-  | _, _, _, _ => none
-
-def __smtx_datatype_decl_bounded.case_0 : SmtUSortDom -> native_Bool -> SmtDatatypeDecl -> SmtDatatypeDecl -> SmtDatatypeDecl -> Option (SmtDatatypeDecl)
-  | uc, u, (SmtDatatypeDecl.cons sC dC ddC), dd, ddB => some ((__smtx_datatype_decl_bounded uc u ddC dd (__smtx_datatype_decl_bounded_step uc u dd ddB)))
-  | _, _, _, _, _ => none
-
-def __smtx_datatype_decl_bounded.case_1 : SmtUSortDom -> native_Bool -> SmtDatatypeDecl -> SmtDatatypeDecl -> SmtDatatypeDecl -> Option (SmtDatatypeDecl)
-  | uc, u, SmtDatatypeDecl.nil, dd, ddB => some (ddB)
-  | _, _, _, _, _ => none
 
 def __smtx_datatype_cons_default.case_0 : SmtValue -> SmtDatatypeDecl -> SmtDatatypeCons -> SmtDatatypeDecl -> Option (SmtValue)
   | v, dd, SmtDatatypeCons.unit, ddF => some (v)
@@ -804,42 +699,30 @@ def __smtx_typeof_value.case_3 : SmtValue -> Option (SmtType)
   | _ => none
 
 def __smtx_typeof_value.case_4 : SmtValue -> Option (SmtType)
-  | (SmtValue.Map m1) => some ((__smtx_typeof_map_value m1))
-  | _ => none
-
-def __smtx_typeof_value.case_5 : SmtValue -> Option (SmtType)
   | (SmtValue.Fun e1 T2 T3) => some ((SmtType.FunType T2 T3))
   | _ => none
 
-def __smtx_typeof_value.case_6 : SmtValue -> Option (SmtType)
-  | (SmtValue.Set m1) => some ((__smtx_map_to_set_type (__smtx_typeof_map_value m1)))
-  | _ => none
-
-def __smtx_typeof_value.case_7 : SmtValue -> Option (SmtType)
+def __smtx_typeof_value.case_5 : SmtValue -> Option (SmtType)
   | (SmtValue.Seq q1) => some ((__smtx_typeof_seq_value q1))
   | _ => none
 
-def __smtx_typeof_value.case_8 : SmtValue -> Option (SmtType)
+def __smtx_typeof_value.case_6 : SmtValue -> Option (SmtType)
   | (SmtValue.Char c1) => some ((native_ite (native_char_valid c1) SmtType.Char SmtType.None))
   | _ => none
 
-def __smtx_typeof_value.case_9 : SmtValue -> Option (SmtType)
+def __smtx_typeof_value.case_7 : SmtValue -> Option (SmtType)
   | (SmtValue.UValue n1 e2) => some ((SmtType.USort n1))
   | _ => none
 
-def __smtx_typeof_value.case_10 : SmtValue -> Option (SmtType)
-  | (SmtValue.RegLan re1) => some (SmtType.RegLan)
-  | _ => none
-
-def __smtx_typeof_value.case_11 : SmtValue -> Option (SmtType)
+def __smtx_typeof_value.case_8 : SmtValue -> Option (SmtType)
   | (SmtValue.DtCons s1 dd2 n3) => some ((__smtx_typeof_dt_cons_value_rec (SmtType.Datatype s1 dd2) (__smtx_dt_resolve (__smtx_dd_lookup s1 dd2) dd2) n3))
   | _ => none
 
-def __smtx_typeof_value.case_12 : SmtValue -> Option (SmtType)
+def __smtx_typeof_value.case_9 : SmtValue -> Option (SmtType)
   | (SmtValue.Apply v1 v2) => some ((__smtx_typeof_apply_value (__smtx_typeof_value v1) (__smtx_typeof_value v2)))
   | _ => none
 
-def __smtx_typeof_value.case_13 : SmtValue -> Option (SmtType)
+def __smtx_typeof_value.case_10 : SmtValue -> Option (SmtType)
   | v => some (SmtType.None)
 
 def __smtx_model_eval_apply.case_0 : SmtModel -> SmtValue -> SmtValue -> Option (SmtValue)
@@ -1085,37 +968,6 @@ def __eo_to_smt.case_13 : Term -> Option (SmtTerm)
 def __eo_to_smt.case_14 : Term -> Option (SmtTerm)
   | y => some (SmtTerm.None)
 
-def __smtx_type_bounded.case_0 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, SmtType.Bool => some ((native_not u))
-  | _, _, _ => none
-
-def __smtx_type_bounded.case_1 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, (SmtType.BitVec n1) => some ((native_or (native_not u) (native_nateq n1 native_nat_zero)))
-  | _, _, _ => none
-
-def __smtx_type_bounded.case_2 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, (SmtType.Map x1 x2) => some ((native_or (__smtx_type_bounded uc true x2) (native_and (native_not u) (native_and (__smtx_type_bounded uc u x1) (__smtx_type_bounded uc u x2)))))
-  | _, _, _ => none
-
-def __smtx_type_bounded.case_3 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, (SmtType.Set x1) => some ((native_and (native_not u) (__smtx_type_bounded uc u x1)))
-  | _, _, _ => none
-
-def __smtx_type_bounded.case_4 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, SmtType.Char => some ((native_not u))
-  | _, _, _ => none
-
-def __smtx_type_bounded.case_5 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, (SmtType.Datatype s1 dd2) => some ((__smtx_dd_has_dt s1 (__smtx_datatype_decl_bounded uc u dd2 dd2 SmtDatatypeDecl.nil)))
-  | _, _, _ => none
-
-def __smtx_type_bounded.case_6 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, (SmtType.USort n1) => some ((native_ite u (native_usort_unit uc n1) (native_usort_finite uc n1)))
-  | _, _, _ => none
-
-def __smtx_type_bounded.case_7 : SmtUSortDom -> native_Bool -> SmtType -> Option (native_Bool)
-  | uc, u, T => some (false)
-
 def __smtx_type_default.case_0 : SmtType -> Option (SmtValue)
   | SmtType.Bool => some ((SmtValue.Boolean false))
   | _ => none
@@ -1129,44 +981,30 @@ def __smtx_type_default.case_2 : SmtType -> Option (SmtValue)
   | _ => none
 
 def __smtx_type_default.case_3 : SmtType -> Option (SmtValue)
-  | SmtType.RegLan => some ((SmtValue.RegLan native_re_none))
-  | _ => none
-
-def __smtx_type_default.case_4 : SmtType -> Option (SmtValue)
   | (SmtType.BitVec n1) => some ((SmtValue.Binary (native_nat_to_int n1) 0))
   | _ => none
 
-def __smtx_type_default.case_5 : SmtType -> Option (SmtValue)
-  | (SmtType.Map x1 x2) => some (
-    let _v0 := (__smtx_type_default x2)
-    (native_ite (native_veq _v0 SmtValue.NotValue) SmtValue.NotValue (SmtValue.Map (SmtMap.default x1 _v0))))
-  | _ => none
-
-def __smtx_type_default.case_6 : SmtType -> Option (SmtValue)
-  | (SmtType.Set x1) => some ((SmtValue.Set (SmtMap.default x1 (SmtValue.Boolean false))))
-  | _ => none
-
-def __smtx_type_default.case_7 : SmtType -> Option (SmtValue)
+def __smtx_type_default.case_4 : SmtType -> Option (SmtValue)
   | (SmtType.Seq x1) => some ((SmtValue.Seq (SmtSeq.empty x1)))
   | _ => none
 
-def __smtx_type_default.case_8 : SmtType -> Option (SmtValue)
+def __smtx_type_default.case_5 : SmtType -> Option (SmtValue)
   | SmtType.Char => some ((SmtValue.Char native_nat_zero))
   | _ => none
 
-def __smtx_type_default.case_9 : SmtType -> Option (SmtValue)
+def __smtx_type_default.case_6 : SmtType -> Option (SmtValue)
   | (SmtType.Datatype s1 dd2) => some ((__smtx_datatype_decl_default s1 dd2 dd2))
   | _ => none
 
-def __smtx_type_default.case_10 : SmtType -> Option (SmtValue)
+def __smtx_type_default.case_7 : SmtType -> Option (SmtValue)
   | (SmtType.USort n1) => some ((SmtValue.UValue n1 native_id_zero))
   | _ => none
 
-def __smtx_type_default.case_11 : SmtType -> Option (SmtValue)
+def __smtx_type_default.case_8 : SmtType -> Option (SmtValue)
   | (SmtType.FunType x1 x2) => some ((SmtValue.Fun native_default_fun_id x1 x2))
   | _ => none
 
-def __smtx_type_default.case_12 : SmtType -> Option (SmtValue)
+def __smtx_type_default.case_9 : SmtType -> Option (SmtValue)
   | T => some (SmtValue.NotValue)
 
 def __smtx_inhabited_type.case_0 : SmtType -> Option (native_Bool)
@@ -1174,22 +1012,18 @@ def __smtx_inhabited_type.case_0 : SmtType -> Option (native_Bool)
   | _ => none
 
 def __smtx_inhabited_type.case_1 : SmtType -> Option (native_Bool)
-  | (SmtType.Map x1 x2) => some ((__smtx_inhabited_type x2))
-  | _ => none
-
-def __smtx_inhabited_type.case_2 : SmtType -> Option (native_Bool)
   | (SmtType.Datatype s1 dd2) => some ((__smtx_decl_inhabited s1 dd2))
   | _ => none
 
-def __smtx_inhabited_type.case_3 : SmtType -> Option (native_Bool)
+def __smtx_inhabited_type.case_2 : SmtType -> Option (native_Bool)
   | (SmtType.TypeRef s1) => some (false)
   | _ => none
 
-def __smtx_inhabited_type.case_4 : SmtType -> Option (native_Bool)
+def __smtx_inhabited_type.case_3 : SmtType -> Option (native_Bool)
   | (SmtType.DtcAppType x1 x2) => some (false)
   | _ => none
 
-def __smtx_inhabited_type.case_5 : SmtType -> Option (native_Bool)
+def __smtx_inhabited_type.case_4 : SmtType -> Option (native_Bool)
   | T => some (true)
 
 def __smtx_seq_canonical.case_0 : SmtUSortDom -> SmtSeq -> Option (native_Bool)
@@ -1200,90 +1034,27 @@ def __smtx_seq_canonical.case_1 : SmtUSortDom -> SmtSeq -> Option (native_Bool)
   | uc, (SmtSeq.cons v s) => some ((native_and (__smtx_value_canonical uc v) (__smtx_seq_canonical uc s)))
   | _, _ => none
 
-def __smtx_re_canonical.case_0 : SmtRegLan -> Option (native_Bool)
-  | SmtRegLan.empty => some (true)
-  | _ => none
-
-def __smtx_re_canonical.case_1 : SmtRegLan -> Option (native_Bool)
-  | SmtRegLan.epsilon => some (true)
-  | _ => none
-
-def __smtx_re_canonical.case_2 : SmtRegLan -> Option (native_Bool)
-  | SmtRegLan.allchar => some (true)
-  | _ => none
-
-def __smtx_re_canonical.case_3 : SmtRegLan -> Option (native_Bool)
-  | (SmtRegLan.char c) => some ((native_re_elem_valid c))
-  | _ => none
-
-def __smtx_re_canonical.case_4 : SmtRegLan -> Option (native_Bool)
-  | (SmtRegLan.range lo hi) => some ((native_and (native_re_elem_valid lo) (native_re_elem_valid hi)))
-  | _ => none
-
-def __smtx_re_canonical.case_5 : SmtRegLan -> Option (native_Bool)
-  | (SmtRegLan.concat r r2) => some ((native_and (__smtx_re_canonical r) (__smtx_re_canonical r2)))
-  | _ => none
-
-def __smtx_re_canonical.case_6 : SmtRegLan -> Option (native_Bool)
-  | (SmtRegLan.union r r2) => some ((native_and (__smtx_re_canonical r) (__smtx_re_canonical r2)))
-  | _ => none
-
-def __smtx_re_canonical.case_7 : SmtRegLan -> Option (native_Bool)
-  | (SmtRegLan.inter r r2) => some ((native_and (__smtx_re_canonical r) (__smtx_re_canonical r2)))
-  | _ => none
-
-def __smtx_re_canonical.case_8 : SmtRegLan -> Option (native_Bool)
-  | (SmtRegLan.star r) => some ((__smtx_re_canonical r))
-  | _ => none
-
-def __smtx_re_canonical.case_9 : SmtRegLan -> Option (native_Bool)
-  | (SmtRegLan.comp r) => some ((__smtx_re_canonical r))
-  | _ => none
-
-def __smtx_map_default_canonical.case_0 : SmtUSortDom -> SmtType -> SmtValue -> Option (native_Bool)
-  | uc, T, e => some ((native_ite (__smtx_is_finite_type uc T) (native_veq e (__smtx_type_default (__smtx_typeof_value e))) true))
-
-def __smtx_map_canonical.case_0 : SmtUSortDom -> SmtMap -> Option (native_Bool)
-  | uc, (SmtMap.default T e) => some ((native_and (__smtx_map_default_canonical uc T e) (__smtx_value_canonical uc e)))
-  | _, _ => none
-
-def __smtx_map_canonical.case_1 : SmtUSortDom -> SmtMap -> Option (native_Bool)
-  | uc, (SmtMap.cons i e m) => some ((native_and (native_and (native_and (native_and (__smtx_value_canonical uc i) (__smtx_value_canonical uc e)) (__smtx_map_canonical uc m)) (__smtx_map_entries_ordered_after i m)) (native_not (native_veq e (__smtx_map_get_default m)))))
-  | _, _ => none
-
 def __smtx_value_canonical.case_0 : SmtUSortDom -> SmtValue -> Option (native_Bool)
   | uc, (SmtValue.Binary i1 i2) => some ((native_ite (native_zleq 0 i1) (native_zeq i2 (native_mod_total i2 (native_int_pow2 i1))) true))
   | _, _ => none
 
 def __smtx_value_canonical.case_1 : SmtUSortDom -> SmtValue -> Option (native_Bool)
-  | uc, (SmtValue.Map m1) => some ((__smtx_map_canonical uc m1))
-  | _, _ => none
-
-def __smtx_value_canonical.case_2 : SmtUSortDom -> SmtValue -> Option (native_Bool)
-  | uc, (SmtValue.Set m1) => some ((native_and (__smtx_map_canonical uc m1) (native_veq (__smtx_map_get_default m1) (SmtValue.Boolean false))))
-  | _, _ => none
-
-def __smtx_value_canonical.case_3 : SmtUSortDom -> SmtValue -> Option (native_Bool)
   | uc, (SmtValue.Seq q1) => some ((__smtx_seq_canonical uc q1))
   | _, _ => none
 
-def __smtx_value_canonical.case_4 : SmtUSortDom -> SmtValue -> Option (native_Bool)
+def __smtx_value_canonical.case_2 : SmtUSortDom -> SmtValue -> Option (native_Bool)
   | uc, (SmtValue.Char c1) => some ((native_char_valid c1))
   | _, _ => none
 
-def __smtx_value_canonical.case_5 : SmtUSortDom -> SmtValue -> Option (native_Bool)
+def __smtx_value_canonical.case_3 : SmtUSortDom -> SmtValue -> Option (native_Bool)
   | uc, (SmtValue.UValue n1 e2) => some ((native_usort_mem uc n1 e2))
   | _, _ => none
 
-def __smtx_value_canonical.case_6 : SmtUSortDom -> SmtValue -> Option (native_Bool)
-  | uc, (SmtValue.RegLan re1) => some ((__smtx_re_canonical re1))
-  | _, _ => none
-
-def __smtx_value_canonical.case_7 : SmtUSortDom -> SmtValue -> Option (native_Bool)
+def __smtx_value_canonical.case_4 : SmtUSortDom -> SmtValue -> Option (native_Bool)
   | uc, (SmtValue.Apply v1 v2) => some ((native_and (__smtx_value_canonical uc v1) (__smtx_value_canonical uc v2)))
   | _, _ => none
 
-def __smtx_value_canonical.case_8 : SmtUSortDom -> SmtValue -> Option (native_Bool)
+def __smtx_value_canonical.case_5 : SmtUSortDom -> SmtValue -> Option (native_Bool)
   | uc, v => some (true)
 
 def __eo_StateObj_proven.case_0 : CStateObj -> Option (Term)

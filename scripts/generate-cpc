@@ -130,12 +130,12 @@ source "$root/difftest.env"
 # and the code rust-meta writes; the Lean of logos is the same), merged as
 # #323 (4ee814e0, on main past #321 and #322, which change only src/ and
 # leave what rust-meta writes the same as at f9f16331).
-default_rev=4ee814e0ba2ad850653e5d67c1a4e795676dca0b
+default_rev=e13c7a42f7a380a074f47eba6ddfc10f8b92644b
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=4ee814e0ba2ad850653e5d67c1a4e795676dca0b
-mini_logos_rev=7d6ace3cf9d21769b302b3ceb912ef097b3fadad
+mini_default_rev=e13c7a42f7a380a074f47eba6ddfc10f8b92644b
+mini_logos_rev=03240ccd6290e4543d6bcb53124083acb1bb720a
 
 # The programs whose results the CPC checker does not cache although
 # rust-meta would (its list walks with one recursive call, whose arguments
