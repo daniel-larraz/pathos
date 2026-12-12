@@ -62,6 +62,47 @@ theorem rat_parts (sn sd : Bool) (A D : Nat) (hD : 0 < D) :
   obtain ⟨r, hr, h⟩ := Integer.sgn_spec a
   rw [hr]; simpa using h
 
+@[step] theorem rat_small_parts_spec (n d : Integer) :
+    rat_small_parts n d ⦃ o => ∀ s a b, o = some (s, a, b) →
+      ((n.toInt : ℚ) / (d.toInt : ℚ)).num = (if s then -(a.val : Int) else a.val) ∧
+      ((((n.toInt : ℚ) / (d.toInt : ℚ)).den : Nat) : Int) = b.val ⦄ := by
+  unfold rat_small_parts
+  step*
+  intro s a b h
+  simp only [Option.some.injEq, Prod.mk.injEq] at h
+  obtain ⟨hs, ha, hb⟩ := h; subst hs ha hb
+  have hx := o_post x ‹_›; have hy := o1_post y ‹_›
+  have hy0 : y.val ≠ 0 := fun h => ‹¬y = 0#u32› (UScalar.eq_of_val_eq (by simp [h]))
+  have hD : 0 < d.toInt.natAbs := by omega
+  have hp := rat_parts n.negative d.negative n.toInt.natAbs d.toInt.natAbs hD
+  simp only at hp
+  rw [← Integer.toInt_sign n, ← Integer.toInt_sign d] at hp
+  rw [hp.1, hp.2, i_post, i1_post, g_post, hx, hy]
+  simp
+
+@[step] theorem rat_small_spec (n d : Integer) :
+    rat_small n d ⦃ o => ∀ r, o = some r → r = Rational.ofRat ((n.toInt : ℚ) / (d.toInt : ℚ)) ⦄ := by
+  unfold rat_small
+  step*
+  obtain ⟨s, x, y⟩ := t
+  have h := o_post s x y ‹_›
+  step*
+  intro r hr; simp only [Option.some.injEq] at hr; subst hr
+  subst i_post i2_post
+  rw [i1_post, i3_post, Rational.ofRat, h.1, h.2]
+  simp [U32.cast_U64_val_eq]
+
+@[step] theorem rat_big_spec (n d : Integer) (hd : d.toInt ≠ 0) :
+    rat_big n d ⦃ r => r = Rational.ofRat ((n.toInt : ℚ) / (d.toInt : ℚ)) ⦄ := by
+  unfold rat_big
+  have hD : 0 < d.toInt.natAbs := Int.natAbs_pos.mpr hd
+  step*
+  have hp := rat_parts n.negative d.negative n.toInt.natAbs d.toInt.natAbs hD
+  simp only at hp
+  rw [← Integer.toInt_sign n, ← Integer.toInt_sign d] at hp
+  rw [i_post, i1_post, Rational.ofRat, hp.1, hp.2, qa_post, qb_post, g_post, a_post, b_post]
+  simp
+
 @[step] theorem Rational.from_integers_wp (n d : Integer) :
     Rational.from_integers n d ⦃ o => o = if d.toInt = 0 then none
       else some (Rational.ofRat ((n.toInt : ℚ) / (d.toInt : ℚ))) ⦄ := by
@@ -72,15 +113,9 @@ theorem rat_parts (sn sd : Bool) (A D : Nat) (hD : 0 < D) :
   all_goals
     have hd : d.toInt ≠ 0 := by
       intro h0; apply ‹¬i = 0#i32›; apply IScalar.eq_of_val_eq; rw [i_post, h0]; rfl
-    have hD : 0 < d.toInt.natAbs := Int.natAbs_pos.mpr hd
-  · rw [g_post, b_post]; exact Nat.gcd_pos_of_pos_right _ hD
-  · rw [g_post, b_post]; exact Nat.gcd_pos_of_pos_right _ hD
-  · rw [if_neg hd]
-    have hp := rat_parts n.negative d.negative n.toInt.natAbs d.toInt.natAbs hD
-    simp only at hp
-    rw [← Integer.toInt_sign n, ← Integer.toInt_sign d] at hp
-    rw [i1_post, i2_post, Rational.ofRat, hp.1, hp.2, qa_post, qb_post, g_post, a_post, b_post]
-    simp
+    rw [if_neg hd]
+  · rw [r_post]
+  · rename_i v hv; rw [o_post v hv]
 
 theorem Rational.from_integers_spec (n d : Integer) :
     Rational.from_integers n d
@@ -102,14 +137,22 @@ theorem Rational.numerator_spec (a : Rational) :
   apply eq_ok_of_spec
   unfold Rational.numerator
   step*
-  rw [r_post]; rfl
+  · rw [r_post]; rfl
+  · obtain ⟨s, x, y⟩ := t
+    have h := o_post s x y ‹_›
+    step*
+    rw [r_post, Rational.toRat, h.1]; subst i_post; simp [U32.cast_U64_val_eq]
 
 theorem Rational.denominator_spec (a : Rational) :
     Rational.denominator a = ok (Integer.ofInt (a.toRat.den : Int)) := by
   apply eq_ok_of_spec
   unfold Rational.denominator
   step*
-  rw [r_post]; rfl
+  · rw [r_post]; rfl
+  · obtain ⟨s, x, y⟩ := t
+    have h := o_post s x y ‹_›
+    step*
+    rw [r_post, Rational.toRat, h.2]; subst i_post; simp [U32.cast_U64_val_eq]
 
 theorem Rational.from_integer_spec (n : Integer) :
     Rational.from_integer n = ok (Rational.ofRat (n.toInt : ℚ)) := by

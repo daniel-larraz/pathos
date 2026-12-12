@@ -214,13 +214,86 @@ macro "int_signs" x:term:max y:term:max : tactic =>
     generalize ($y).toInt.natAbs = NB at *
     cases hxn : ($x).negative <;> cases hyn : ($y).negative <;> simp_all <;> omega))
 
-@[step] theorem Integer.add_wp (x y : Integer) :
-    Integer.add x y ⦃ r => r = Integer.ofInt (x.toInt + y.toInt) ⦄ := by
-  unfold Integer.add
+@[step] theorem int_add_big_wp (x y : Integer) :
+    int_add_big x y ⦃ r => r = Integer.ofInt (x.toInt + y.toInt) ⦄ := by
+  unfold int_add_big
   step*
   all_goals
     rw [r_post]; congr 1
     int_signs x y
+
+@[step] theorem int_mul_big_wp (x y : Integer) :
+    int_mul_big x y ⦃ r => r = Integer.ofInt (x.toInt * y.toInt) ⦄ := by
+  unfold int_mul_big
+  step*
+  rw [r_post]; congr 1
+  rw [Integer.toInt_sign x, Integer.toInt_sign y]
+  generalize x.toInt.natAbs = NA at *
+  generalize y.toInt.natAbs = NB at *
+  cases hxn : x.negative <;> cases hyn : y.negative <;> simp_all
+
+@[step] theorem int_small_spec (a : Integer) :
+    int_small a ⦃ o => ∀ x, o = some x → x.val = a.toInt.natAbs ⦄ := by
+  obtain ⟨s, m⟩ := a
+  unfold int_small
+  cases m with
+  | Nil => cases s <;> simp [Integer.toInt_mk]
+  | Cons d r =>
+    simp only
+    step*
+    all_goals first
+      | (simp; done)
+      | (intro x hx; simp only [Option.some.injEq] at hx; subst hx
+         have hr : r = .Nil := b_post.mp ‹_›; subst hr
+         simp_all [Integer.toInt_mk]
+         try omega
+         done)
+      | (simp_all [u32_max_val, U32.max, U32.rMax, U32.numBits, UScalar.lt_equiv]; try omega; done)
+
+@[step] theorem word_bij_spec (w : U64) : word_bij w ⦃ l => l.bij = w.val ⦄ := by
+  unfold word_bij
+  step*
+  · simp_all
+  all_goals
+    have hw := w.hBounds; simp only [UScalarTy.numBits] at hw
+    have hi32 : i.val = 4294967296 := by rw [i_post, Nat.one_shiftLeft, u64_size]
+    have hlo : lo.val = (w.val - 1) % 4294967296 := by
+      rw [lo_post, UScalar.cast_val_eq, i1_post, hi32, p_post]; simp only [UScalarTy.numBits]; omega
+    have hhi : hi.val = (w.val - 1) / 4294967296 := by rw [hi_post, hi32, p_post]
+  · have h0 : hi.val = 0 := by rw [‹hi = 0#u64›]; rfl
+    subst_vars; simp only [Limbs.bij_cons, Limbs.bij_nil]; omega
+  · have h0 : hi.val ≠ 0 := fun h => ‹¬hi = 0#u64› (UScalar.eq_of_val_eq (by simp [h]))
+    have h3 : i3.val = hi.val - 1 := by
+      rw [i3_post, UScalar.cast_val_eq, i2_post]; simp only [UScalarTy.numBits]; omega
+    subst_vars; simp only [Limbs.bij_cons, Limbs.bij_nil]; omega
+
+@[step] theorem int_of_word_spec (neg : Bool) (v : U64) :
+    int_of_word neg v ⦃ r => r = Integer.ofInt (if neg then -(v.val : Int) else v.val) ⦄ := by
+  unfold int_of_word
+  step*
+  · rw [Integer.eq_ofInt_iff]; cases neg <;> simp [Integer.toInt_mk]
+  · rw [Integer.eq_ofInt_iff, Integer.toInt_mk]
+    simp only [ite_true, Int.negSucc_eq]; rw [l_post, i_post]; omega
+  · rw [Integer.eq_ofInt_iff, Integer.toInt_mk]; simp [l_post]
+
+@[step] theorem int_add_small_spec (an : Bool) (a : U32) (bn : Bool) (b : U32) :
+    int_add_small an a bn b ⦃ r => r = Integer.ofInt
+      ((if an then -(a.val : Int) else a.val) + (if bn then -(b.val : Int) else b.val)) ⦄ := by
+  unfold int_add_small
+  step*
+  all_goals
+    rw [r_post]; congr 1
+    subst_vars
+    simp only [U32.cast_U64_val_eq] at *
+    split_ifs <;> simp_all [UScalar.lt_equiv] <;> omega
+
+@[step] theorem Integer.add_wp (x y : Integer) :
+    Integer.add x y ⦃ r => r = Integer.ofInt (x.toInt + y.toInt) ⦄ := by
+  unfold Integer.add
+  step*
+  rw [r_post]; congr 1
+  have ha := o_post a ‹_›; have hb := o1_post b ‹_›
+  rw [Integer.toInt_sign x, Integer.toInt_sign y, ← ha, ← hb]
 
 theorem Integer.add_spec (a b : Integer) :
     Integer.add a b = ok (Integer.ofInt (a.toInt + b.toInt)) := eq_ok_of_spec (Integer.add_wp a b)
@@ -230,10 +303,11 @@ theorem Integer.add_spec (a b : Integer) :
   unfold Integer.mul
   step*
   rw [r_post]; congr 1
-  rw [Integer.toInt_sign x, Integer.toInt_sign y]
-  generalize x.toInt.natAbs = NA at *
-  generalize y.toInt.natAbs = NB at *
-  cases hxn : x.negative <;> cases hyn : y.negative <;> simp_all
+  have ha := o_post a ‹_›; have hb := o1_post b ‹_›
+  subst i_post i1_post
+  simp only [U32.cast_U64_val_eq] at i2_post
+  rw [i2_post, Integer.toInt_sign x, Integer.toInt_sign y, ← ha, ← hb]
+  cases x.negative <;> cases y.negative <;> simp
 
 theorem Integer.mul_spec (a b : Integer) :
     Integer.mul a b = ok (Integer.ofInt (a.toInt * b.toInt)) := eq_ok_of_spec (Integer.mul_wp a b)

@@ -396,10 +396,121 @@ theorem mod_digits (x m P : Nat) (hx : x < B) (hP : 0 < P) :
       rw [key, Nat.add_mul_div_left _ _ hb, Nat.add_mul_mod_self_left]
       exact ⟨rfl, rfl⟩
 
+@[step] theorem nat_limb_spec (a : Limbs) : nat_limb a ⦃ o => ∀ x, o = some x → x.val = a.val ⦄ := by
+  cases a with
+  | Nil => rw [nat_limb]; simp
+  | Cons d r =>
+    rw [nat_limb]
+    step*
+    intro x hx; simp_all
+
+@[step] theorem nat_word_spec (a : Limbs) : nat_word a ⦃ o => ∀ x, o = some x → x.val = a.val ⦄ := by
+  cases a with
+  | Nil => rw [nat_word]; simp
+  | Cons d r =>
+    rw [nat_word]
+    have hd := u32_lt d
+    step
+    split
+    · simp
+    · rename_i _ h
+      have hr := o_post h rfl
+      have hh' := u32_lt h
+      have hmul : h.val * 4294967296 ≤ 18446744069414584320 := by nlinarith
+      step*
+      all_goals simp only [Nat.one_shiftLeft, u64_size, U32.cast_U64_val_eq, UScalar.cast_val_eq,
+        UScalarTy.numBits] at *
+      have h32 : (2:Nat) ^ 32 % 18446744073709551616 = 4294967296 := by norm_num
+      intro x hx
+      simp only [Option.some.injEq] at hx; subst hx
+      subst i_post i3_post
+      rw [i4_post, i2_post, i1_post, h32]
+      simp only [U32.cast_U64_val_eq, Limbs.val_cons, hr]
+      ring
+
+theorem u32_ne_of_bne {x : U32} (h : (x != 0#u32) = true) : x.val ≠ 0 := by
+  intro h0
+  have : x = 0#u32 := by apply UScalar.eq_of_val_eq; rw [h0]; rfl
+  simp [this] at h
+
+theorem u32_eq_of_not_bne {x : U32} (h : ¬(x != 0#u32) = true) : x.val = 0 := by
+  simpa using h
+
+@[step] theorem word_list_spec (v : U64) : word_list v ⦃ l => l.val = v.val ∧ l.Trim ⦄ := by
+  rw [word_list]
+  have hv := v.hBounds
+  simp only [UScalarTy.numBits] at hv
+  step*
+  all_goals
+    have hi32 : i.val = 4294967296 := by
+      rw [i_post, Nat.one_shiftLeft, u64_size]
+    have hhi : hi.val = v.val / 4294967296 := by
+      rw [hi_post, UScalar.cast_val_eq, i1_post, hi32]; simp only [UScalarTy.numBits]; omega
+    have hlo : lo.val = v.val % 4294967296 := by
+      rw [lo_post, UScalar.cast_val_eq, i2_post, hi32]; simp only [UScalarTy.numBits]; omega
+  · have h1 := u32_ne_of_bne ‹(hi != 0#u32) = true›
+    subst_vars
+    simp only [Limbs.val_cons, Limbs.val_nil, Limbs.Trim]
+    refine ⟨by omega, ⟨⟨trivial, fun _ => h1⟩, fun h => by cases h⟩⟩
+  · have h1 := u32_eq_of_not_bne ‹¬(hi != 0#u32) = true›
+    have h2 := u32_ne_of_bne ‹(lo != 0#u32) = true›
+    subst_vars
+    simp only [Limbs.val_cons, Limbs.val_nil, Limbs.Trim]
+    refine ⟨by omega, ⟨trivial, fun _ => h2⟩⟩
+  · have h1 := u32_eq_of_not_bne ‹¬(hi != 0#u32) = true›
+    have h2 := u32_eq_of_not_bne ‹¬(lo != 0#u32) = true›
+    simp only [Limbs.val_nil, Limbs.Trim]
+    refine ⟨by omega, trivial⟩
+
+@[step] theorem word_gcd_spec (x y : U64) : word_gcd x y ⦃ r => r.val = Nat.gcd x.val y.val ⦄ := by
+  induction hm : y.val using Nat.strong_induction_on generalizing x y with
+  | _ m ih =>
+    rw [word_gcd]
+    split
+    · simp_all
+    · rename_i hy
+      have hy' : y.val ≠ 0 := fun h => hy (UScalar.eq_of_val_eq (by simp [h]))
+      step
+      have hlt : i.val < y.val := by rw [i_post]; exact Nat.mod_lt _ (by omega)
+      have := ih i.val (hm ▸ hlt) y i rfl
+      apply WP.spec_mono this
+      intro r hr
+      rw [hr, i_post, Nat.gcd_comm, ← Nat.gcd_rec, Nat.gcd_comm, hm]
+
+@[step] theorem limb_gcd_spec (x y : U32) : limb_gcd x y ⦃ r => r.val = Nat.gcd x.val y.val ⦄ := by
+  induction hm : y.val using Nat.strong_induction_on generalizing x y with
+  | _ m ih =>
+    rw [limb_gcd]
+    split
+    · simp_all
+    · rename_i hy
+      have hy' : y.val ≠ 0 := fun h => hy (UScalar.eq_of_val_eq (by simp [h]))
+      step
+      have hlt : i.val < y.val := by rw [i_post]; exact Nat.mod_lt _ (by omega)
+      have := ih i.val (hm ▸ hlt) y i rfl
+      apply WP.spec_mono this
+      intro r hr
+      rw [hr, i_post, Nat.gcd_comm, ← Nat.gcd_rec, Nat.gcd_comm, hm]
+
+@[step] theorem word_divmod_spec (x y : U64) (hy : y.val ≠ 0) :
+    word_divmod x y ⦃ p => p.1.val = x.val / y.val ∧ p.2.val = x.val % y.val ⦄ := by
+  rw [word_divmod]
+  step*
+
+@[step] theorem small_divmod_spec (a b : Limbs) :
+    small_divmod a b ⦃ o => ∀ p, o = some p → p.1.val = a.val / b.val ∧ p.2.val = a.val % b.val ⦄ := by
+  rw [small_divmod]
+  step*
+
 @[step] theorem nat_divmod_spec (a b : Limbs) (hb : 0 < b.val) :
     nat_divmod a b ⦃ p => p.1.val = a.val / b.val ∧ p.2.val = a.val % b.val ⦄ := by
   rw [nat_divmod]
   step* <;> subst_vars <;> simp_all [Limbs.val_cons, Limbs.val_nil] <;> omega
+
+@[step] theorem small_gcd_spec (a b : Limbs) :
+    small_gcd a b ⦃ o => ∀ g, o = some g → g.val = Nat.gcd a.val b.val ∧ g.Trim ⦄ := by
+  rw [small_gcd]
+  step*
 
 @[step] theorem nat_gcd_spec (a b : Limbs) :
     nat_gcd a b ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ := by
