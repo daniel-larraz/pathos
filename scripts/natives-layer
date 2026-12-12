@@ -2,7 +2,7 @@
 """Writes proofs/PathosProofs/Eunoia/Natives.lean, pathos's own definitions
 of Eunoia's natives.
 
-  scripts/natives-layer [--ethos DIR] [--check]
+  scripts/natives-layer [--ethos DIR] [--logos DIR] [--check]
 
 The natives are what a signature written in Eunoia may call and no compiler
 writes (Ethos's plugins/desugar/natives.eos). What each one *is* in Lean is
@@ -22,6 +22,10 @@ those that use one left out.
   --ethos  an Ethos checkout at the revision the checkers are generated from
            (default: target/generate-cpc/ethos, which scripts/generate-cpc
            clones)
+  --logos  a logos checkout at the revision proofs/ pins, whose CpcMini/ the
+           bridge is about (default: proofs/.lake/packages/LogosVerification,
+           which Lake clones; scripts/repin and CI pass the checkout
+           scripts/generate-mini made)
   --check  write nothing; exit 1 if the files would differ
 """
 
@@ -239,7 +243,12 @@ def main():
                  "(run scripts/generate-cpc once, or pass --ethos)")
     kept, left, names = layer(ethos)
     recursive = recursive_natives(kept)
-    calc = ROOT / "proofs" / ".lake" / "packages" / "LogosVerification" / "CpcMini"
+    logos = ROOT / "proofs" / ".lake" / "packages" / "LogosVerification"
+    if "--logos" in args:
+        logos = Path(args[args.index("--logos") + 1])
+    calc = logos / "CpcMini"
+    if not calc.is_dir():
+        sys.exit(f"scripts/natives-layer: no {calc} (pass --logos, a logos checkout)")
     files = {OUT: natives_text(kept, left),
              BRIDGE: bridge_text("CpcMini", calc_natives(calc), names,
                                  ["CpcMini.Logos", "CpcMini.SmtEval", "CpcMini.SmtModel"],
@@ -247,7 +256,8 @@ def main():
     differs = [p for p, t in files.items() if not p.exists() or p.read_text() != t]
     if check:
         for p in differs:
-            print(f"scripts/natives-layer: {p.relative_to(ROOT)} is not what this writes")
+            print(f"scripts/natives-layer: {p.relative_to(ROOT)} is not what this writes "
+                  "(run it without --check, with the same --ethos and --logos)")
         sys.exit(1 if differs else 0)
     for p, t in files.items():
         p.parent.mkdir(parents=True, exist_ok=True)

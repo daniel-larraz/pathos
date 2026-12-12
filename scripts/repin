@@ -62,7 +62,12 @@ a person to fix before merging; `comments` prints only that list.
    Lean of proofs-cpc/ and proofs/ that comes with them (scripts/generate-cpc,
    scripts/generate-mini, at the new revisions explicitly), unless their
    GENERATED.md already names those revisions; the program proofs are
-   scripts/proofgen's, which they run;
+   scripts/proofgen's, which they run; then, when CpcMini's was
+   regenerated, writes Eunoia's natives and CpcMini's bridge to them
+   (scripts/natives-layer, proofs/PathosProofs/Eunoia/Natives.lean and
+   Bridge.lean) from the same Ethos and logos checkouts: a native that logos
+   defines in another namespace changes the bridge (the CPC's bridge is
+   written when its proofs are built, scripts/proofs-instance);
 2. translates each crate whose translation stamp no longer matches
    (scripts/proofs-build [--cpc] --translate TOOLS --write --no-build:
    scripts/aeneas-translate and aeneas-stitch, then the stamp);
@@ -756,6 +761,11 @@ def do_run(a):
                       "--ethos", p["ethos"]["repo"], "--rev", ethos,
                       "--logos", p["logos"]["repo"], "--logos-rev", logos,
                       "--work", str(work / f"generate-{name}")])
+        mini = work / "generate-CpcMini"
+        if (mini / "logos").is_dir() and (mini / "ethos").is_dir():
+            step(work, "natives-layer",
+                 [str(ROOT / "scripts/natives-layer"),
+                  "--ethos", str(mini / "ethos"), "--logos", str(mini / "logos")])
         for name, calc in CALCULI.items():
             if a.no_translate:
                 continue

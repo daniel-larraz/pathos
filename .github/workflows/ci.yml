@@ -130,6 +130,17 @@ jobs:
         if: ${{ !cancelled() }}
         run: scripts/generate-mini --check --from-note
 
+      # Eunoia's natives and CpcMini's bridge to them (proofs/PathosProofs/
+      # Eunoia/Natives.lean, Bridge.lean) are what scripts/natives-layer
+      # writes from that Ethos and that logos (the checkouts of the step
+      # above): when logos defines a native in another namespace, the bridge
+      # names it there.
+      - name: Eunoia's natives and CpcMini's bridge are what natives-layer writes
+        if: ${{ !cancelled() }}
+        run: >-
+          scripts/natives-layer --check
+          --ethos target/generate-mini/ethos --logos target/generate-mini/logos
+
       - name: Keep the difference
         if: failure()
         uses: actions/upload-artifact@v7
