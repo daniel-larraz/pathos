@@ -129,7 +129,11 @@ source "$root/difftest.env"
 # the two booleans made once, and literals boxed in TermData (the runtime
 # and the code rust-meta writes; the Lean of logos is the same), merged as
 # #323 (4ee814e0, on main past #321 and #322, which change only src/ and
-# leave what rust-meta writes the same as at f9f16331).
+# leave what rust-meta writes the same as at f9f16331); then #326 (macOS on
+# Intel no longer supported) and #325 (e13c7a42): ethos-eoc writes only the
+# SMT-LIB theories a calculus uses, which logos pins since cvc5/logos#566
+# (CpcMini's Lean, and so its crate, lose Map, Set and RegLan; the CPC's Lean
+# and crate stay the same).
 default_rev=e13c7a42f7a380a074f47eba6ddfc10f8b92644b
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
