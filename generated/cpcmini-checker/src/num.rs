@@ -8,7 +8,8 @@
 //! and the proofs of pathos are about what they write. It is written for
 //! that rather than for speed: recursion over linked lists of limbs,
 //! schoolbook multiplication, division bit by bit (by a single limb, with
-//! the machine's division), Euclid's gcd. The text of numbers (parsing,
+//! the machine's division), Euclid's gcd; with the machine's division and
+//! gcd on 64-bit words when the numbers are less than `2^64`. The text of numbers (parsing,
 //! printing) is in `numtext.rs`, which is not translated.
 //!
 //! # Representation
@@ -282,30 +283,133 @@ fn nat_divmod_long(a: &Limbs, b: &Limbs) -> (Limbs, Limbs) {
     }
 }
 
-/// The quotient and the remainder of `a` divided by `b`, which must not be
-/// zero: by the machine's division when `b` is one limb.
-pub(crate) fn nat_divmod(a: &Limbs, b: &Limbs) -> (Limbs, Limbs) {
-    let bt = nat_trim(b);
-    match &bt {
-        Limbs::Cons(y, ys) => {
-            if is_nil(ys) {
-                let (q, r) = nat_divmod_limb(a, *y);
-                (q, cons(r, Limbs::Nil))
+/// `a` when it is less than `2^32`, with no allocation.
+fn nat_limb(a: &Limbs) -> Option<u32> {
+    match a {
+        Limbs::Nil => Some(0),
+        Limbs::Cons(d, rest) => {
+            if nat_is_zero(rest) {
+                Some(*d)
             } else {
-                nat_divmod_long(a, &bt)
+                None
             }
         }
-        Limbs::Nil => nat_divmod_long(a, &bt),
     }
 }
 
-/// The greatest common divisor, by Euclid's algorithm.
-pub(crate) fn nat_gcd(a: &Limbs, b: &Limbs) -> Limbs {
-    if nat_is_zero(b) {
-        nat_trim(a)
+/// `a` when it is less than `2^64`, with no allocation.
+fn nat_word(a: &Limbs) -> Option<u64> {
+    match a {
+        Limbs::Nil => Some(0),
+        Limbs::Cons(d, rest) => match nat_limb(rest) {
+            Some(h) => Some((h as u64) * (1u64 << 32) + (*d as u64)),
+            None => None,
+        },
+    }
+}
+
+/// The list of `v`, without zero limbs.
+fn word_list(v: u64) -> Limbs {
+    let hi = (v / (1u64 << 32)) as u32;
+    let lo = (v % (1u64 << 32)) as u32;
+    if hi != 0 {
+        cons(lo, cons(hi, Limbs::Nil))
+    } else if lo != 0 {
+        cons(lo, Limbs::Nil)
     } else {
-        let (_, r) = nat_divmod(a, b);
-        nat_gcd(b, &r)
+        Limbs::Nil
+    }
+}
+
+/// The greatest common divisor of two words, by Euclid's algorithm.
+fn word_gcd(x: u64, y: u64) -> u64 {
+    if y == 0 {
+        x
+    } else {
+        word_gcd(y, x % y)
+    }
+}
+
+/// The greatest common divisor of two limbs, by Euclid's algorithm.
+fn limb_gcd(x: u32, y: u32) -> u32 {
+    if y == 0 {
+        x
+    } else {
+        limb_gcd(y, x % y)
+    }
+}
+
+/// The quotient and the remainder of the word `x` divided by the word
+/// `y`, which must not be zero.
+fn word_divmod(x: u64, y: u64) -> (Limbs, Limbs) {
+    (word_list(x / y), word_list(x % y))
+}
+
+/// `nat_divmod` on words, when `a` and `b` are less than `2^64` and `b` is
+/// not zero; else `None`.
+fn small_divmod(a: &Limbs, b: &Limbs) -> Option<(Limbs, Limbs)> {
+    match nat_word(b) {
+        Some(y) => {
+            if y == 0 {
+                None
+            } else {
+                match nat_word(a) {
+                    Some(x) => Some(word_divmod(x, y)),
+                    None => None,
+                }
+            }
+        }
+        None => None,
+    }
+}
+
+/// The quotient and the remainder of `a` divided by `b`, which must not be
+/// zero: by the machine's division when `a` and `b` are less than `2^64`
+/// or `b` is one limb.
+pub(crate) fn nat_divmod(a: &Limbs, b: &Limbs) -> (Limbs, Limbs) {
+    match small_divmod(a, b) {
+        Some(p) => p,
+        None => {
+            let bt = nat_trim(b);
+            match &bt {
+                Limbs::Cons(y, ys) => {
+                    if is_nil(ys) {
+                        let (q, r) = nat_divmod_limb(a, *y);
+                        (q, cons(r, Limbs::Nil))
+                    } else {
+                        nat_divmod_long(a, &bt)
+                    }
+                }
+                Limbs::Nil => nat_divmod_long(a, &bt),
+            }
+        }
+    }
+}
+
+/// `nat_gcd` on words, when `a` and `b` are less than `2^64`; else `None`.
+fn small_gcd(a: &Limbs, b: &Limbs) -> Option<Limbs> {
+    match nat_word(a) {
+        Some(x) => match nat_word(b) {
+            Some(y) => Some(word_list(word_gcd(x, y))),
+            None => None,
+        },
+        None => None,
+    }
+}
+
+/// The greatest common divisor, by Euclid's algorithm: on words once `a`
+/// and `b` are less than `2^64`.
+pub(crate) fn nat_gcd(a: &Limbs, b: &Limbs) -> Limbs {
+    match small_gcd(a, b) {
+        Some(g) => g,
+        None => {
+            if nat_is_zero(b) {
+                nat_trim(a)
+            } else {
+                let (_, r) = nat_divmod(a, b);
+                nat_gcd(b, &r)
+            }
+        }
     }
 }
 
@@ -489,6 +593,38 @@ fn hash_limbs(a: &Limbs, h: u64) -> u64 {
     }
 }
 
+/// `x + y` on lists.
+fn int_add_big(x: &Integer, y: &Integer) -> Integer {
+    let a = int_abs(x);
+    let b = int_abs(y);
+    if x.negative == y.negative {
+        int_of_abs(x.negative, &nat_add(&a, &b, 0))
+    } else if nat_lt(&a, &b) {
+        int_of_abs(y.negative, &nat_sub(&b, &a, 0))
+    } else {
+        int_of_abs(x.negative, &nat_sub(&a, &b, 0))
+    }
+}
+
+/// `x * y` on lists.
+fn int_mul_big(x: &Integer, y: &Integer) -> Integer {
+    int_of_abs(
+        x.negative != y.negative,
+        &nat_mul(&int_abs(x), &int_abs(y)),
+    )
+}
+
+/// `(-a if an else a) + (-b if bn else b)`, on words.
+fn int_add_small(an: bool, a: u32, bn: bool, b: u32) -> Integer {
+    if an == bn {
+        int_of_word(an, (a as u64) + (b as u64))
+    } else if a < b {
+        int_of_word(bn, (b - a) as u64)
+    } else {
+        int_of_word(an, (a - b) as u64)
+    }
+}
+
 impl Integer {
     /// A hash of the number: equal numbers have equal hashes.
     pub fn hash_code(&self) -> u64 {
@@ -525,22 +661,23 @@ impl Integer {
     }
 
     pub fn add(&self, y: &Integer) -> Integer {
-        let a = int_abs(self);
-        let b = int_abs(y);
-        if self.negative == y.negative {
-            int_of_abs(self.negative, &nat_add(&a, &b, 0))
-        } else if nat_lt(&a, &b) {
-            int_of_abs(y.negative, &nat_sub(&b, &a, 0))
-        } else {
-            int_of_abs(self.negative, &nat_sub(&a, &b, 0))
+        match int_small(self) {
+            Some(a) => match int_small(y) {
+                Some(b) => int_add_small(self.negative, a, y.negative, b),
+                None => int_add_big(self, y),
+            },
+            None => int_add_big(self, y),
         }
     }
 
     pub fn mul(&self, y: &Integer) -> Integer {
-        int_of_abs(
-            self.negative != y.negative,
-            &nat_mul(&int_abs(self), &int_abs(y)),
-        )
+        match int_small(self) {
+            Some(a) => match int_small(y) {
+                Some(b) => int_of_word(self.negative != y.negative, (a as u64) * (b as u64)),
+                None => int_mul_big(self, y),
+            },
+            None => int_mul_big(self, y),
+        }
     }
 
     pub fn pow(&self, exp: u32) -> Integer {
@@ -787,6 +924,109 @@ pub struct Rational {
     pub(crate) denom: Integer,
 }
 
+/// `|a|` when it is less than `2^32`, with no allocation.
+fn int_small(a: &Integer) -> Option<u32> {
+    match &a.mag {
+        Limbs::Nil => Some(if a.negative { 1 } else { 0 }),
+        Limbs::Cons(m, rest) => {
+            if !is_nil(rest) {
+                None
+            } else if a.negative {
+                if *m < u32::MAX - 1 {
+                    Some(*m + 2)
+                } else {
+                    None
+                }
+            } else if *m < u32::MAX {
+                Some(*m + 1)
+            } else {
+                None
+            }
+        }
+    }
+}
+
+/// The bijective list of `w`.
+fn word_bij(w: u64) -> Limbs {
+    if w == 0 {
+        Limbs::Nil
+    } else {
+        let p = w - 1;
+        let hi = p / (1u64 << 32);
+        let lo = (p % (1u64 << 32)) as u32;
+        if hi == 0 {
+            cons(lo, Limbs::Nil)
+        } else {
+            cons(lo, cons((hi - 1) as u32, Limbs::Nil))
+        }
+    }
+}
+
+/// The integer `-v` if `negative`, else `v`.
+fn int_of_word(negative: bool, v: u64) -> Integer {
+    if v == 0 {
+        Integer {
+            negative: false,
+            mag: Limbs::Nil,
+        }
+    } else if negative {
+        Integer {
+            negative: true,
+            mag: word_bij(v - 1),
+        }
+    } else {
+        Integer {
+            negative: false,
+            mag: word_bij(v),
+        }
+    }
+}
+
+/// The sign, the absolute value of the numerator and the denominator of
+/// `n / d` in lowest terms, on limbs, when `|n|` and `|d|` are less than
+/// `2^32` and `d` is not zero; else `None`.
+fn rat_small_parts(n: &Integer, d: &Integer) -> Option<(bool, u32, u32)> {
+    match int_small(n) {
+        Some(x) => match int_small(d) {
+            Some(y) => {
+                if y == 0 {
+                    None
+                } else {
+                    let g = limb_gcd(x, y);
+                    Some((n.negative != d.negative, x / g, y / g))
+                }
+            }
+            None => None,
+        },
+        None => None,
+    }
+}
+
+/// `n / d` in lowest terms, on limbs, when `|n|` and `|d|` are less than
+/// `2^32` and `d` is not zero; else `None`.
+fn rat_small(n: &Integer, d: &Integer) -> Option<Rational> {
+    match rat_small_parts(n, d) {
+        Some((s, a, b)) => Some(Rational {
+            numer: int_of_word(s, a as u64),
+            denom: int_of_word(false, b as u64),
+        }),
+        None => None,
+    }
+}
+
+/// `n / d` in lowest terms, for `d` not zero.
+fn rat_big(n: &Integer, d: &Integer) -> Rational {
+    let a = int_abs(n);
+    let b = int_abs(d);
+    let g = nat_gcd(&a, &b);
+    let (qa, _) = nat_divmod(&a, &g);
+    let (qb, _) = nat_divmod(&b, &g);
+    Rational {
+        numer: int_of_abs(n.negative != d.negative, &qa),
+        denom: int_of_abs(false, &qb),
+    }
+}
+
 /// `n / d` in lowest terms, or zero when `d` is zero.
 fn rat_of(n: &Integer, d: &Integer) -> Rational {
     match Rational::from_integers(n, d) {
@@ -813,26 +1053,27 @@ impl Rational {
         if d.sgn() == 0 {
             None
         } else {
-            let a = int_abs(n);
-            let b = int_abs(d);
-            let g = nat_gcd(&a, &b);
-            let (qa, _) = nat_divmod(&a, &g);
-            let (qb, _) = nat_divmod(&b, &g);
-            Some(Rational {
-                numer: int_of_abs(n.negative != d.negative, &qa),
-                denom: int_of_abs(false, &qb),
-            })
+            match rat_small(n, d) {
+                Some(r) => Some(r),
+                None => Some(rat_big(n, d)),
+            }
         }
     }
 
     /// The numerator of the number in lowest terms, with its sign.
     pub fn numerator(&self) -> Integer {
-        rat_of(&self.numer, &self.denom).numer
+        match rat_small_parts(&self.numer, &self.denom) {
+            Some((s, a, _)) => int_of_word(s, a as u64),
+            None => rat_of(&self.numer, &self.denom).numer,
+        }
     }
 
     /// The denominator of the number in lowest terms, which is positive.
     pub fn denominator(&self) -> Integer {
-        rat_of(&self.numer, &self.denom).denom
+        match rat_small_parts(&self.numer, &self.denom) {
+            Some((_, _, b)) => int_of_word(false, b as u64),
+            None => rat_of(&self.numer, &self.denom).denom,
+        }
     }
 
     pub fn from_integer(n: &Integer) -> Rational {
