@@ -331,6 +331,257 @@ theorem mod_digits (x m P : Nat) (hx : x < B) (hP : 0 < P) :
     · ring
     · rfl
 
+@[step] theorem nat_div_bits_spec (n b : Limbs) (k acc : U32) (hb : 0 < b.val) (hk : k.val ≤ 32)
+    (hn : n.val < 2 ^ k.val * b.val) (hacc : acc.val + 2 ^ k.val ≤ B) :
+    nat_div_bits n b k acc ⦃ p => p.1.val = acc.val + n.val / b.val ∧ p.2.val = n.val % b.val ⦄ := by
+  induction hm : k.val using Nat.strong_induction_on generalizing k n acc with
+  | _ m ih =>
+    have ih' : ∀ (k' acc' : U32) (n' : Limbs), k'.val < k.val → n'.val < 2 ^ k'.val * b.val →
+        acc'.val + 2 ^ k'.val ≤ B →
+        nat_div_bits n' b k' acc' ⦃ p => p.1.val = acc'.val + n'.val / b.val ∧ p.2.val = n'.val % b.val ⦄ :=
+      fun k' acc' n' h h1 h2 => ih _ (hm ▸ h) n' k' acc' (by omega) h1 h2 rfl
+    rw [nat_div_bits]
+    step*
+    · have : k.val = 0 := by simp_all
+      have hnb : n.val < b.val := by simp_all
+      simp [Nat.div_eq_of_lt hnb, Nat.mod_eq_of_lt hnb]
+    · have hnb : n.val < b.val := by simp_all
+      simp [Nat.div_eq_of_lt hnb, Nat.mod_eq_of_lt hnb]
+    all_goals (
+      have hi32 : i.val < 32 := by omega
+      have hp : 2 ^ k.val = 2 * 2 ^ i.val := by
+        rw [show k.val = i.val + 1 by omega, pow_succ]; ring
+      have hi1 : i1.val = 2 ^ i.val := by
+        rw [i1_post, Nat.one_shiftLeft, u32_size]
+        exact Nat.mod_eq_of_lt (Nat.pow_lt_pow_right (by omega) hi32)
+      have hpos : 1 ≤ 2 ^ i.val := Nat.one_le_two_pow)
+    · have h := b2_post.mp ‹_›
+      rw [shifted_post, hi1] at h; linarith [Nat.mul_comm b.val (2 ^ i.val)]
+    · omega
+    · scalar_tac
+    · have h : ¬ n.val < shifted.val := fun h => ‹¬b2 = true› (b2_post.mpr h)
+      have h2 : 2 ^ k.val * b.val = 2 * (b.val * 2 ^ i.val) := by rw [hp]; ring
+      rw [shifted_post, hi1] at h; rw [l_post, shifted_post, hi1, Nat.mul_comm (2 ^ i.val)]
+      rw [h2] at hn
+      generalize b.val * 2 ^ i.val = X at *
+      omega
+    · omega
+    · have h : ¬ n.val < shifted.val := fun h => ‹¬b2 = true› (b2_post.mpr h)
+      rw [shifted_post, hi1] at h
+      have hle : b.val * 2 ^ i.val ≤ n.val := by omega
+      have hq : 2 ^ i.val ≤ n.val / b.val := (Nat.le_div_iff_mul_le hb).mpr (by linarith [Nat.mul_comm b.val (2 ^ i.val)])
+      rw [p_post, p_post1, l_post, shifted_post, hi1, i2_post, hi1, Nat.add_zero, Nat.sub_zero,
+        Nat.sub_mul_div, Nat.sub_mul_mod hle]
+      omega
+
+@[step] theorem nat_divmod_long_spec (a b : Limbs) (hb : 0 < b.val) :
+    nat_divmod_long a b ⦃ p => p.1.val = a.val / b.val ∧ p.2.val = a.val % b.val ⦄ := by
+  induction a with
+  | Nil => rw [nat_divmod_long]; simp
+  | Cons x xs ih =>
+    rw [nat_divmod_long]
+    have hx := u32_lt x
+    have hm : xs.val % b.val < b.val := Nat.mod_lt _ hb
+    step*
+    · subst_vars
+      simp only [Limbs.val_cons, l_post, q_post1] at *
+      have : (2:Nat) ^ (32#u32 : U32).val = B := by simp
+      rw [this]; nlinarith
+    · subst_vars
+      simp only [Limbs.val_cons, l_post, q_post, q_post1] at *
+      rw [d_post, d_post1, Nat.zero_add]
+      have key : x.val + B * xs.val = (x.val + B * (xs.val % b.val)) + b.val * (B * (xs.val / b.val)) := by
+        have := Nat.mod_add_div xs.val b.val
+        nlinarith
+      rw [key, Nat.add_mul_div_left _ _ hb, Nat.add_mul_mod_self_left]
+      exact ⟨rfl, rfl⟩
+
+@[step] theorem nat_divmod_spec (a b : Limbs) (hb : 0 < b.val) :
+    nat_divmod a b ⦃ p => p.1.val = a.val / b.val ∧ p.2.val = a.val % b.val ⦄ := by
+  rw [nat_divmod]
+  step* <;> subst_vars <;> simp_all [Limbs.val_cons, Limbs.val_nil] <;> omega
+
+@[step] theorem nat_gcd_spec (a b : Limbs) :
+    nat_gcd a b ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ := by
+  induction hm : b.val using Nat.strong_induction_on generalizing a b with
+  | _ m ih =>
+    have ih' : ∀ (a' b' : Limbs), b'.val < b.val →
+        nat_gcd a' b' ⦃ r => r.val = Nat.gcd a'.val b'.val ∧ r.Trim ⦄ :=
+      fun a' b' h => ih _ (hm ▸ h) a' b' rfl
+    rw [nat_gcd]
+    step*
+    refine ⟨?_, r_post1⟩
+    rw [r_post, __post1, ← hm, Nat.gcd_comm b.val, ← Nat.gcd_rec, Nat.gcd_comm]
+
+def bitOp (op : U8) : Bool → Bool → Bool := fun a b =>
+  if op = 0#u8 then a && b else if op = 1#u8 then a || b
+  else if op = 2#u8 then (a ^^ b) else (a && !b)
+
+theorem bitOp_ff (op : U8) : bitOp op false false = false := by
+  unfold bitOp; split_ifs <;> rfl
+
+theorem val_testBit (x : U32) (i : Nat) : x.val.testBit i = x.bv.getLsbD i := by
+  rw [← UScalar.bv_toNat, BitVec.testBit_toNat]
+
+@[step] theorem limb_bitwise_spec (op : U8) (x y : U32) :
+    limb_bitwise op x y ⦃ r => r.val = Nat.bitwise (bitOp op) x.val y.val ⦄ := by
+  unfold limb_bitwise
+  have h0 : ∀ i, 32 ≤ i → x.bv.getLsbD i = false := fun i h => BitVec.getLsbD_of_ge _ _ h
+  split_ifs <;> simp [lift] <;>
+    (apply Nat.eq_of_testBit_eq; intro i
+     rw [Nat.testBit_bitwise (bitOp_ff op)]
+     simp only [Nat.testBit_and, Nat.testBit_or, Nat.testBit_xor, val_testBit, UScalar.bv_not,
+       BitVec.getLsbD_not]
+     by_cases hi : i < 32 <;> simp_all [bitOp])
+
+theorem bitwise_digits {f : Bool → Bool → Bool} (hf : f false false = false) (x y m n : Nat)
+    (hx : x < B) (hy : y < B) :
+    Nat.bitwise f (x + B * m) (y + B * n) = Nat.bitwise f x y + B * Nat.bitwise f m n := by
+  have hB : B = 2 ^ 32 := by norm_num
+  have hl : Nat.bitwise f x y < 2 ^ 32 := Nat.bitwise_lt_two_pow (by omega) (by omega)
+  apply Nat.eq_of_testBit_eq; intro i
+  rw [Nat.testBit_bitwise hf, hB, Nat.add_comm x, Nat.add_comm y, Nat.add_comm _ (2 ^ 32 * _),
+    Nat.testBit_two_pow_mul_add _ (by omega), Nat.testBit_two_pow_mul_add _ (by omega),
+    Nat.testBit_two_pow_mul_add _ hl]
+  split <;> simp [Nat.testBit_bitwise hf]
+
+@[step] theorem nat_bitwise_spec (op : U8) (a b : Limbs) :
+    nat_bitwise op a b ⦃ r => r.val = Nat.bitwise (bitOp op) a.val b.val ⦄ := by
+  induction a generalizing b with
+  | Nil =>
+    induction b with
+    | Nil => rw [nat_bitwise]; simp
+    | Cons y ys ih =>
+      rw [nat_bitwise]
+      step*
+      subst_vars
+      have := bitwise_digits (bitOp_ff op) 0 y.val 0 ys.val (by norm_num) (u32_lt y)
+      simp only [Limbs.val_cons, Limbs.val_nil, Nat.mul_zero, Nat.add_zero] at *
+      rw [this, i_post, l_post]
+  | Cons x xs ih =>
+    cases b with
+    | Nil =>
+      rw [nat_bitwise]
+      step*
+      subst_vars
+      have := bitwise_digits (bitOp_ff op) x.val 0 xs.val 0 (u32_lt x) (by norm_num)
+      simp only [Limbs.val_cons, Limbs.val_nil, Nat.mul_zero, Nat.add_zero] at *
+      rw [this, i_post, l_post]
+    | Cons y ys =>
+      rw [nat_bitwise]
+      step*
+      subst_vars
+      have := bitwise_digits (bitOp_ff op) x.val y.val xs.val ys.val (u32_lt x) (u32_lt y)
+      simp only [Limbs.val_cons] at *
+      rw [this, i_post, l_post]
+
+theorem Limbs.clone_eq (a : Limbs) : Limbs.Insts.CoreCloneClone.clone a = ok a := by
+  induction a with
+  | Nil => rw [Limbs.Insts.CoreCloneClone.clone]
+  | Cons x xs ih =>
+    rw [Limbs.Insts.CoreCloneClone.clone]
+    simp [lift, ih, core.clone.impls.CloneU32.clone]
+
+@[step] theorem Limbs.clone_spec (a : Limbs) :
+    Limbs.Insts.CoreCloneClone.clone a ⦃ r => r = a ⦄ := by
+  rw [Limbs.clone_eq]; simp
+
+@[step] theorem limbs_eq_spec (a b : Limbs) : limbs_eq a b ⦃ r => (r = true ↔ a = b) ⦄ := by
+  induction a generalizing b with
+  | Nil => rw [limbs_eq]; step*
+  | Cons x xs ih =>
+    cases b with
+    | Nil => rw [limbs_eq]; simp
+    | Cons y ys =>
+      rw [limbs_eq]
+      split
+      · step*; simp_all
+      · simp_all
+
+theorem hash_limbs_ok (a : Limbs) (h : U64) : ∃ h', hash_limbs a h = ok h' := by
+  induction a generalizing h with
+  | Nil => rw [hash_limbs]; simp
+  | Cons x xs ih =>
+    rw [hash_limbs]
+    simp only [lift]
+    simp only [bind_ok]
+    exact ih _
+
+@[step] theorem bij_to_nat_spec (n : Limbs) (c : U32) (hc : c.val ≤ 1) :
+    bij_to_nat n c ⦃ r => r.val = n.bij + c.val ⦄ := by
+  induction n generalizing c with
+  | Nil =>
+    rw [bij_to_nat]
+    split
+    · simp_all
+    · step*; simp_all
+  | Cons d ds ih =>
+    rw [bij_to_nat]
+    have hd := u32_lt d
+    step*
+    subst_vars
+    simp only [Limbs.val_cons, Limbs.bij_cons, UScalar.cast_val_eq, U32.cast_U64_val_eq,
+      UScalarTy.numBits, Nat.shiftRight_eq_div_pow] at *
+    omega
+
+@[step] theorem nat_to_bij_spec (a : Limbs) (w : U32) (hw : w.val ≤ 1) (ht : a.Trim)
+    (h : w.val ≤ a.val) : nat_to_bij a w ⦃ r => r.bij = a.val - w.val ⦄ := by
+  induction a generalizing w with
+  | Nil => rw [nat_to_bij]; simp
+  | Cons d ds ih =>
+    rw [nat_to_bij]
+    have hd := u32_lt d
+    simp only [Limbs.Trim] at ht
+    have hds : ds ≠ .Nil → 1 ≤ ds.val := fun hn => by
+      have := (Limbs.Trim.eq_nil_iff ht.1).not.mp hn; omega
+    step*
+    all_goals subst_vars
+    all_goals simp only [Limbs.bij_cons, Limbs.val_cons, Limbs.bij_nil, Limbs.val_nil,
+      UScalar.cast_val_eq, U32.cast_U64_val_eq, UScalarTy.numBits, Nat.one_shiftLeft, u64_size] at *
+    · have := b_post.mp trivial; subst this; simp
+    · omega
+    · omega
+    · have h1 := hds (fun h => ‹¬b = true› (b_post.mpr h))
+      have hdw : d.val ≤ w.val := by scalar_tac
+      have hd64 : d.val % 2 ^ 64 = d.val := Nat.mod_eq_of_lt (by omega)
+      have hw64 : w.val % 2 ^ 64 = w.val := Nat.mod_eq_of_lt (by omega)
+      rw [hd64] at i2_post; rw [hw64] at i4_post
+      norm_num at i1_post
+      omega
+
+theorem compare_bij_digits (x y m n : Nat) (hx : x < B) (hy : y < B) :
+    compare (x + 1 + B * m) (y + 1 + B * n) =
+      (match compare m n with
+       | .lt => .lt
+       | .eq => compare x y
+       | .gt => .gt) := by
+  have hs : ∀ a b : Nat, compare (a + 1) (b + 1) = compare a b := by
+    intro a b
+    rcases Nat.lt_trichotomy a b with h | h | h
+    · rw [compare_lt_iff_lt.mpr h, compare_lt_iff_lt.mpr (by omega)]
+    · rw [h, compare_eq_iff_eq.mpr rfl, compare_eq_iff_eq.mpr rfl]
+    · rw [compare_gt_iff_gt.mpr h, compare_gt_iff_gt.mpr (by omega)]
+  rw [Nat.add_right_comm x, Nat.add_right_comm y, hs]
+  exact compare_digits x y m n hx hy
+
+@[step] theorem bij_cmp_spec (a b : Limbs) : bij_cmp a b ⦃ o => o = compare a.bij b.bij ⦄ := by
+  induction a generalizing b with
+  | Nil =>
+    rw [bij_cmp]
+    step* <;> cases b <;> first | (simp_all; done) | rw [compare_lt_iff_lt.mpr (by simp)]
+  | Cons x xs ih =>
+    cases b with
+    | Nil =>
+      rw [bij_cmp]
+      simp only [WP.spec_ok]
+      rw [compare_gt_iff_gt.mpr (by simp)]
+    | Cons y ys =>
+      rw [bij_cmp]
+      step* <;>
+      · simp only [Limbs.bij_cons]
+        rw [compare_bij_digits _ _ _ _ (u32_lt x) (u32_lt y)]
+        cases hc : compare xs.bij ys.bij <;> simp_all
+
 end num
 
 end pathos_compiled_checker
