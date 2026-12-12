@@ -42,8 +42,6 @@ open Aeneas Aeneas.Std
 noncomputable section
 
 /-! Not embedded (a field or a constructor that has no encoding):
-- `SmtMap`: the field SmtValue of cons
-- `SmtRegLan`: the field SmtValue of char
 - `SmtSeq`: the field SmtValue of cons
 - `SmtValue`: the field native_Real of Real
 -/
@@ -1499,10 +1497,7 @@ def enc_SmtType : Smtm.SmtType → Tree
   | Smtm.SmtType.Bool => Tree.node schema.Constructor.eo__24emb_5ftsm_2eBool []
   | Smtm.SmtType.Int => Tree.node schema.Constructor.eo__24emb_5ftsm_2eInt []
   | Smtm.SmtType.Real => Tree.node schema.Constructor.eo__24emb_5ftsm_2eReal []
-  | Smtm.SmtType.RegLan => Tree.node schema.Constructor.eo__24emb_5ftsm_2eRegLan []
   | Smtm.SmtType.BitVec x0 => Tree.node schema.Constructor.eo__24emb_5ftsm_2eBitVec [(Tree.encNat x0)]
-  | Smtm.SmtType.Map x0 x1 => Tree.node schema.Constructor.eo__24emb_5ftsm_2eMap [(enc_SmtType x0), (enc_SmtType x1)]
-  | Smtm.SmtType.Set x0 => Tree.node schema.Constructor.eo__24emb_5ftsm_2eSet [(enc_SmtType x0)]
   | Smtm.SmtType.Seq x0 => Tree.node schema.Constructor.eo__24emb_5ftsm_2eSeq [(enc_SmtType x0)]
   | Smtm.SmtType.Char => Tree.node schema.Constructor.eo__24emb_5ftsm_2eChar []
   | Smtm.SmtType.Datatype x0 x1 => Tree.node schema.Constructor.eo__24emb_5ftsm_2eDatatype [(Tree.encStr x0), (enc_SmtDatatypeDecl x1)]
@@ -1544,17 +1539,9 @@ def dec_SmtType : Tree → Option Smtm.SmtType
   | Tree.node schema.Constructor.eo__24emb_5ftsm_2eBool [] => some Smtm.SmtType.Bool
   | Tree.node schema.Constructor.eo__24emb_5ftsm_2eInt [] => some Smtm.SmtType.Int
   | Tree.node schema.Constructor.eo__24emb_5ftsm_2eReal [] => some Smtm.SmtType.Real
-  | Tree.node schema.Constructor.eo__24emb_5ftsm_2eRegLan [] => some Smtm.SmtType.RegLan
   | Tree.node schema.Constructor.eo__24emb_5ftsm_2eBitVec [t0] => do
     let x0 ← Tree.decNat t0
     some (Smtm.SmtType.BitVec x0)
-  | Tree.node schema.Constructor.eo__24emb_5ftsm_2eMap [t0, t1] => do
-    let x0 ← dec_SmtType t0
-    let x1 ← dec_SmtType t1
-    some (Smtm.SmtType.Map x0 x1)
-  | Tree.node schema.Constructor.eo__24emb_5ftsm_2eSet [t0] => do
-    let x0 ← dec_SmtType t0
-    some (Smtm.SmtType.Set x0)
   | Tree.node schema.Constructor.eo__24emb_5ftsm_2eSeq [t0] => do
     let x0 ← dec_SmtType t0
     some (Smtm.SmtType.Seq x0)
@@ -1599,10 +1586,7 @@ def emb_SmtType : Smtm.SmtType → Prop
   | Smtm.SmtType.Bool => True
   | Smtm.SmtType.Int => True
   | Smtm.SmtType.Real => True
-  | Smtm.SmtType.RegLan => True
   | Smtm.SmtType.BitVec x0 => Tree.okNat x0
-  | Smtm.SmtType.Map x0 x1 => emb_SmtType x0 ∧ emb_SmtType x1
-  | Smtm.SmtType.Set x0 => emb_SmtType x0
   | Smtm.SmtType.Seq x0 => emb_SmtType x0
   | Smtm.SmtType.Char => True
   | Smtm.SmtType.Datatype x0 x1 => Tree.okStr x0 ∧ emb_SmtDatatypeDecl x1
@@ -1646,23 +1630,11 @@ theorem dec_enc_SmtType : (x : Smtm.SmtType) → emb_SmtType x → dec_SmtType (
     rfl
   | Smtm.SmtType.Real, h => by
     rfl
-  | Smtm.SmtType.RegLan, h => by
-    rfl
   | Smtm.SmtType.BitVec x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
     show (Option.bind (Tree.decNat (Tree.encNat x0)) fun y0 => some (Smtm.SmtType.BitVec y0)) = _
     simp only [Tree.dec_encNat x0 h0, Option.bind_some]
-  | Smtm.SmtType.Map x0 x1, h => by
-    simp only [emb_SmtType] at h
-    obtain ⟨h0, h1⟩ := h
-    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => Option.bind (dec_SmtType (enc_SmtType x1)) fun y1 => some (Smtm.SmtType.Map y0 y1)) = _
-    simp only [dec_enc_SmtType x0 h0, dec_enc_SmtType x1 h1, Option.bind_some]
-  | Smtm.SmtType.Set x0, h => by
-    simp only [emb_SmtType] at h
-    have h0 := h
-    show (Option.bind (dec_SmtType (enc_SmtType x0)) fun y0 => some (Smtm.SmtType.Set y0)) = _
-    simp only [dec_enc_SmtType x0 h0, Option.bind_some]
   | Smtm.SmtType.Seq x0, h => by
     simp only [emb_SmtType] at h
     have h0 := h
@@ -1837,18 +1809,6 @@ theorem inv_SmtType_Real {x : Smtm.SmtType} {ts : List Tree}
   · change none = _ at hd
     cases hd
 
-theorem inv_SmtType_RegLan {x : Smtm.SmtType} {ts : List Tree}
-    (h : enc_SmtType x = Tree.node schema.Constructor.eo__24emb_5ftsm_2eRegLan ts) (he : emb_SmtType x) :
-    x = Smtm.SmtType.RegLan ∧ ts = [] := by
-  have hd := dec_enc_SmtType x he
-  rw [h] at hd
-  rcases ts with _ | ⟨_, _⟩
-  · change (some (Smtm.SmtType.RegLan)) = _ at hd
-    cases hd
-    exact ⟨rfl, rfl⟩
-  · change none = _ at hd
-    cases hd
-
 theorem inv_SmtType_BitVec {x : Smtm.SmtType} {ts : List Tree}
     (h : enc_SmtType x = Tree.node schema.Constructor.eo__24emb_5ftsm_2eBitVec ts) (he : emb_SmtType x) :
     ∃ x0, x = Smtm.SmtType.BitVec x0 ∧ ts = [(Tree.encNat x0)] := by
@@ -1858,40 +1818,6 @@ theorem inv_SmtType_BitVec {x : Smtm.SmtType} {ts : List Tree}
   · change none = _ at hd
     cases hd
   · change (Option.bind (Tree.decNat t0) fun y0 => some (Smtm.SmtType.BitVec y0)) = _ at hd
-    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
-    obtain ⟨x0, -, rfl⟩ := hd
-    simp only [enc_SmtType, Tree.node.injEq, true_and] at h
-    exact ⟨_, rfl, h.symm⟩
-  · change none = _ at hd
-    cases hd
-
-theorem inv_SmtType_Map {x : Smtm.SmtType} {ts : List Tree}
-    (h : enc_SmtType x = Tree.node schema.Constructor.eo__24emb_5ftsm_2eMap ts) (he : emb_SmtType x) :
-    ∃ x0 x1, x = Smtm.SmtType.Map x0 x1 ∧ ts = [(enc_SmtType x0), (enc_SmtType x1)] := by
-  have hd := dec_enc_SmtType x he
-  rw [h] at hd
-  rcases ts with _ | ⟨t0, _ | ⟨t1, _ | ⟨_, _⟩⟩⟩
-  · change none = _ at hd
-    cases hd
-  · change none = _ at hd
-    cases hd
-  · change (Option.bind (dec_SmtType t0) fun y0 => Option.bind (dec_SmtType t1) fun y1 => some (Smtm.SmtType.Map y0 y1)) = _ at hd
-    simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
-    obtain ⟨x0, -, x1, -, rfl⟩ := hd
-    simp only [enc_SmtType, Tree.node.injEq, true_and] at h
-    exact ⟨_, _, rfl, h.symm⟩
-  · change none = _ at hd
-    cases hd
-
-theorem inv_SmtType_Set {x : Smtm.SmtType} {ts : List Tree}
-    (h : enc_SmtType x = Tree.node schema.Constructor.eo__24emb_5ftsm_2eSet ts) (he : emb_SmtType x) :
-    ∃ x0, x = Smtm.SmtType.Set x0 ∧ ts = [(enc_SmtType x0)] := by
-  have hd := dec_enc_SmtType x he
-  rw [h] at hd
-  rcases ts with _ | ⟨t0, _ | ⟨_, _⟩⟩
-  · change none = _ at hd
-    cases hd
-  · change (Option.bind (dec_SmtType t0) fun y0 => some (Smtm.SmtType.Set y0)) = _ at hd
     simp only [Option.bind_eq_some_iff, Option.some.injEq] at hd
     obtain ⟨x0, -, rfl⟩ := hd
     simp only [enc_SmtType, Tree.node.injEq, true_and] at h

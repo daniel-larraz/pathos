@@ -298,12 +298,12 @@ theorem Bridge.native_string_prefix_eq : @Smtm.native_string_prefix_eq = @Eunoia
     simp_all [Smtm.native_string_prefix_eq, Eunoia.native_string_prefix_eq, Bridge.native_Bool, Bridge.native_String]
 
 /-- `native_string_valid` of CpcMini is Eunoia's. -/
-theorem Bridge.native_string_valid : @SmtEval.native_string_valid = @Eunoia.native_string_valid := by
+theorem Bridge.native_string_valid : @Smtm.native_string_valid = @Eunoia.native_string_valid := by
   first
     | rfl
-    | (funext x0; simp only [SmtEval.native_string_valid, Eunoia.native_string_valid, Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid]; done)
-    | (funext x0; simp only [SmtEval.native_string_valid, Eunoia.native_string_valid, Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid]; split <;> simp_all [Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid])
-    | (funext x0; unfold SmtEval.native_string_valid Eunoia.native_string_valid; split <;> split <;> simp_all [Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid])
+    | (funext x0; simp only [Smtm.native_string_valid, Eunoia.native_string_valid, Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid]; done)
+    | (funext x0; simp only [Smtm.native_string_valid, Eunoia.native_string_valid, Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid]; split <;> simp_all [Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid])
+    | (funext x0; unfold Smtm.native_string_valid Eunoia.native_string_valid; split <;> split <;> simp_all [Bridge.native_Bool, Bridge.native_String, Bridge.native_char_valid])
 
 /-- `native_to_int` of CpcMini is Eunoia's. -/
 theorem Bridge.native_to_int : @Smtm.native_to_int = @Eunoia.native_to_int := by

@@ -1543,7 +1543,7 @@ def CheckError.Insts.CoreFmtDisplay : core.fmt.Display CheckError := {
 }
 
 /-- [pathos_compiled_checker::schema::Constructor]
-    Source: 'src/schema.rs', lines 3:0-141:1
+    Source: 'src/schema.rs', lines 3:0-121:1
     Visibility: public -/
 @[discriminant isize]
 inductive schema.Constructor where
@@ -1588,28 +1588,14 @@ inductive schema.Constructor where
 | eo__24emb_5fedtc_2eunit : schema.Constructor
 | eo__24emb_5findl_2econs : schema.Constructor
 | eo__24emb_5findl_2enil : schema.Constructor
-| eo__24emb_5fmsm_2econs : schema.Constructor
-| eo__24emb_5fmsm_2edefault : schema.Constructor
 | eo__24emb_5fr_2econtra : schema.Constructor
 | eo__24emb_5fr_2erefl : schema.Constructor
 | eo__24emb_5fr_2escope : schema.Constructor
 | eo__24emb_5fr_2esymm : schema.Constructor
 | eo__24emb_5fr_2etrans : schema.Constructor
-| eo__24emb_5frsm_2eallchar : schema.Constructor
-| eo__24emb_5frsm_2echar : schema.Constructor
-| eo__24emb_5frsm_2ecomp : schema.Constructor
-| eo__24emb_5frsm_2econcat : schema.Constructor
-| eo__24emb_5frsm_2eempty : schema.Constructor
-| eo__24emb_5frsm_2eepsilon : schema.Constructor
-| eo__24emb_5frsm_2einter : schema.Constructor
-| eo__24emb_5frsm_2erange : schema.Constructor
-| eo__24emb_5frsm_2estar : schema.Constructor
-| eo__24emb_5frsm_2eunion : schema.Constructor
 | eo__24emb_5fs_2eStuck : schema.Constructor
 | eo__24emb_5fs_2econs : schema.Constructor
 | eo__24emb_5fs_2enil : schema.Constructor
-| eo__24emb_5fsbd_2econs : schema.Constructor
-| eo__24emb_5fsbd_2enil : schema.Constructor
 | eo__24emb_5fsm_2e_3d : schema.Constructor
 | eo__24emb_5fsm_2e_3d_3e : schema.Constructor
 | eo__24emb_5fsm_2eApply : schema.Constructor
@@ -1640,12 +1626,9 @@ inductive schema.Constructor where
 | eo__24emb_5ftsm_2eDtcAppType : schema.Constructor
 | eo__24emb_5ftsm_2eFunType : schema.Constructor
 | eo__24emb_5ftsm_2eInt : schema.Constructor
-| eo__24emb_5ftsm_2eMap : schema.Constructor
 | eo__24emb_5ftsm_2eNone : schema.Constructor
 | eo__24emb_5ftsm_2eReal : schema.Constructor
-| eo__24emb_5ftsm_2eRegLan : schema.Constructor
 | eo__24emb_5ftsm_2eSeq : schema.Constructor
-| eo__24emb_5ftsm_2eSet : schema.Constructor
 | eo__24emb_5ftsm_2eTypeRef : schema.Constructor
 | eo__24emb_5ftsm_2eUSort : schema.Constructor
 | eo__24emb_5fvsm_2eApply : schema.Constructor
@@ -1654,13 +1637,10 @@ inductive schema.Constructor where
 | eo__24emb_5fvsm_2eChar : schema.Constructor
 | eo__24emb_5fvsm_2eDtCons : schema.Constructor
 | eo__24emb_5fvsm_2eFun : schema.Constructor
-| eo__24emb_5fvsm_2eMap : schema.Constructor
 | eo__24emb_5fvsm_2eNotValue : schema.Constructor
 | eo__24emb_5fvsm_2eNumeral : schema.Constructor
 | eo__24emb_5fvsm_2eReal : schema.Constructor
-| eo__24emb_5fvsm_2eRegLan : schema.Constructor
 | eo__24emb_5fvsm_2eSeq : schema.Constructor
-| eo__24emb_5fvsm_2eSet : schema.Constructor
 | eo__24emb_5fvsm_2eUValue : schema.Constructor
 | eo__24eo_5fCmd : schema.Constructor
 | eo__24eo_5fList : schema.Constructor
@@ -1702,7 +1682,7 @@ inductive Embedding where
 | Data : Embedding
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::embedding]:
-    Source: 'src/schema.rs', lines 580:0-590:24
+    Source: 'src/schema.rs', lines 500:0-510:24
     Visibility: public -/
 def schema.Constructor.embedding
   (self : schema.Constructor) : Result Embedding := do
@@ -1748,28 +1728,14 @@ def schema.Constructor.embedding
   | schema.Constructor.eo__24emb_5fedtc_2eunit => ok Embedding.Data
   | schema.Constructor.eo__24emb_5findl_2econs => ok Embedding.Data
   | schema.Constructor.eo__24emb_5findl_2enil => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5fmsm_2econs => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5fmsm_2edefault => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2econtra => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2erefl => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2escope => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2esymm => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fr_2etrans => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2eallchar => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2echar => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2ecomp => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2econcat => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2eempty => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2eepsilon => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2einter => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2erange => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2estar => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5frsm_2eunion => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fs_2eStuck => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fs_2econs => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fs_2enil => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5fsbd_2econs => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5fsbd_2enil => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fsm_2e_3d => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fsm_2eApply => ok Embedding.Data
@@ -1800,12 +1766,9 @@ def schema.Constructor.embedding
   | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok Embedding.Data
   | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok Embedding.Data
   | schema.Constructor.eo__24emb_5ftsm_2eInt => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5ftsm_2eMap => ok Embedding.Data
   | schema.Constructor.eo__24emb_5ftsm_2eNone => ok Embedding.Data
   | schema.Constructor.eo__24emb_5ftsm_2eReal => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5ftsm_2eRegLan => ok Embedding.Data
   | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5ftsm_2eSet => ok Embedding.Data
   | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok Embedding.Data
   | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eApply => ok Embedding.Data
@@ -1814,13 +1777,10 @@ def schema.Constructor.embedding
   | schema.Constructor.eo__24emb_5fvsm_2eChar => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eFun => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5fvsm_2eMap => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eReal => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5fvsm_2eRegLan => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok Embedding.Data
-  | schema.Constructor.eo__24emb_5fvsm_2eSet => ok Embedding.Data
   | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok Embedding.Data
   | schema.Constructor.eo__24eo_5fCmd => ok Embedding.Data
   | schema.Constructor.eo__24eo_5fList => ok Embedding.Data
@@ -1846,7 +1806,7 @@ def schema.Constructor.embedding
   | schema.Constructor.eo_not => ok Embedding.Data
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::code]:
-    Source: 'src/schema.rs', lines 150:0-288:2
+    Source: 'src/schema.rs', lines 130:0-248:2
     Visibility: public -/
 def schema.Constructor.code (self : schema.Constructor) : Result Std.U32 := do
   match self with
@@ -1891,102 +1851,82 @@ def schema.Constructor.code (self : schema.Constructor) : Result Std.U32 := do
   | schema.Constructor.eo__24emb_5fedtc_2eunit => ok 38#u32
   | schema.Constructor.eo__24emb_5findl_2econs => ok 39#u32
   | schema.Constructor.eo__24emb_5findl_2enil => ok 40#u32
-  | schema.Constructor.eo__24emb_5fmsm_2econs => ok 41#u32
-  | schema.Constructor.eo__24emb_5fmsm_2edefault => ok 42#u32
-  | schema.Constructor.eo__24emb_5fr_2econtra => ok 43#u32
-  | schema.Constructor.eo__24emb_5fr_2erefl => ok 44#u32
-  | schema.Constructor.eo__24emb_5fr_2escope => ok 45#u32
-  | schema.Constructor.eo__24emb_5fr_2esymm => ok 46#u32
-  | schema.Constructor.eo__24emb_5fr_2etrans => ok 47#u32
-  | schema.Constructor.eo__24emb_5frsm_2eallchar => ok 48#u32
-  | schema.Constructor.eo__24emb_5frsm_2echar => ok 49#u32
-  | schema.Constructor.eo__24emb_5frsm_2ecomp => ok 50#u32
-  | schema.Constructor.eo__24emb_5frsm_2econcat => ok 51#u32
-  | schema.Constructor.eo__24emb_5frsm_2eempty => ok 52#u32
-  | schema.Constructor.eo__24emb_5frsm_2eepsilon => ok 53#u32
-  | schema.Constructor.eo__24emb_5frsm_2einter => ok 54#u32
-  | schema.Constructor.eo__24emb_5frsm_2erange => ok 55#u32
-  | schema.Constructor.eo__24emb_5frsm_2estar => ok 56#u32
-  | schema.Constructor.eo__24emb_5frsm_2eunion => ok 57#u32
-  | schema.Constructor.eo__24emb_5fs_2eStuck => ok 58#u32
-  | schema.Constructor.eo__24emb_5fs_2econs => ok 59#u32
-  | schema.Constructor.eo__24emb_5fs_2enil => ok 60#u32
-  | schema.Constructor.eo__24emb_5fsbd_2econs => ok 61#u32
-  | schema.Constructor.eo__24emb_5fsbd_2enil => ok 62#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3d => ok 63#u32
-  | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok 64#u32
-  | schema.Constructor.eo__24emb_5fsm_2eApply => ok 65#u32
-  | schema.Constructor.eo__24emb_5fsm_2eBinary => ok 66#u32
-  | schema.Constructor.eo__24emb_5fsm_2eBoolean => ok 67#u32
-  | schema.Constructor.eo__24emb_5fsm_2eDtCons => ok 68#u32
-  | schema.Constructor.eo__24emb_5fsm_2eDtSel => ok 69#u32
-  | schema.Constructor.eo__24emb_5fsm_2eDtTester => ok 70#u32
-  | schema.Constructor.eo__24emb_5fsm_2eNone => ok 71#u32
-  | schema.Constructor.eo__24emb_5fsm_2eNumeral => ok 72#u32
-  | schema.Constructor.eo__24emb_5fsm_2eRational => ok 73#u32
-  | schema.Constructor.eo__24emb_5fsm_2eString => ok 74#u32
-  | schema.Constructor.eo__24emb_5fsm_2eUConst => ok 75#u32
-  | schema.Constructor.eo__24emb_5fsm_2eVar => ok 76#u32
-  | schema.Constructor.eo__24emb_5fsm_2eand => ok 77#u32
-  | schema.Constructor.eo__24emb_5fsm_2eite => ok 78#u32
-  | schema.Constructor.eo__24emb_5fsm_2enot => ok 79#u32
-  | schema.Constructor.eo__24emb_5fsm_2eor => ok 80#u32
-  | schema.Constructor.eo__24emb_5fso_2eassume => ok 81#u32
-  | schema.Constructor.eo__24emb_5fso_2eassume_5fpush => ok 82#u32
-  | schema.Constructor.eo__24emb_5fso_2eproven => ok 83#u32
-  | schema.Constructor.eo__24emb_5fssm_2econs => ok 84#u32
-  | schema.Constructor.eo__24emb_5fssm_2eempty => ok 85#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eBitVec => ok 86#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eBool => ok 87#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eChar => ok 88#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eDatatype => ok 89#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok 90#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok 91#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eInt => ok 92#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eMap => ok 93#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eNone => ok 94#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eReal => ok 95#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eRegLan => ok 96#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok 97#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eSet => ok 98#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok 99#u32
-  | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok 100#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eApply => ok 101#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eBinary => ok 102#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eBoolean => ok 103#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eChar => ok 104#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok 105#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eFun => ok 106#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eMap => ok 107#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok 108#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok 109#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eReal => ok 110#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eRegLan => ok 111#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok 112#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eSet => ok 113#u32
-  | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok 114#u32
-  | schema.Constructor.eo__24eo_5fCmd => ok 115#u32
-  | schema.Constructor.eo__24eo_5fList => ok 116#u32
-  | schema.Constructor.eo__24eo_5fList_5fcons => ok 117#u32
-  | schema.Constructor.eo__24eo_5fList_5fnil => ok 118#u32
-  | schema.Constructor.eo__24eo_5fProof => ok 119#u32
-  | schema.Constructor.eo__24eo_5fRule => ok 120#u32
-  | schema.Constructor.eo__24eo_5fTerm => ok 121#u32
-  | schema.Constructor.eo__24eo_5fpf => ok 122#u32
-  | schema.Constructor.eo__24smt_5fMap => ok 123#u32
-  | schema.Constructor.eo__24smt_5fSeq => ok 124#u32
-  | schema.Constructor.eo__24smt_5fTerm => ok 125#u32
-  | schema.Constructor.eo__24smt_5fType => ok 126#u32
-  | schema.Constructor.eo__24smt_5fValue => ok 127#u32
-  | schema.Constructor.eo__3d => ok 128#u32
-  | schema.Constructor.eo__3d_3e => ok 129#u32
-  | schema.Constructor.eo_BitVec => ok 130#u32
-  | schema.Constructor.eo_Char => ok 131#u32
-  | schema.Constructor.eo_Int => ok 132#u32
-  | schema.Constructor.eo_Real => ok 133#u32
-  | schema.Constructor.eo_Seq => ok 134#u32
-  | schema.Constructor.eo_and => ok 135#u32
-  | schema.Constructor.eo_not => ok 136#u32
+  | schema.Constructor.eo__24emb_5fr_2econtra => ok 41#u32
+  | schema.Constructor.eo__24emb_5fr_2erefl => ok 42#u32
+  | schema.Constructor.eo__24emb_5fr_2escope => ok 43#u32
+  | schema.Constructor.eo__24emb_5fr_2esymm => ok 44#u32
+  | schema.Constructor.eo__24emb_5fr_2etrans => ok 45#u32
+  | schema.Constructor.eo__24emb_5fs_2eStuck => ok 46#u32
+  | schema.Constructor.eo__24emb_5fs_2econs => ok 47#u32
+  | schema.Constructor.eo__24emb_5fs_2enil => ok 48#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3d => ok 49#u32
+  | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok 50#u32
+  | schema.Constructor.eo__24emb_5fsm_2eApply => ok 51#u32
+  | schema.Constructor.eo__24emb_5fsm_2eBinary => ok 52#u32
+  | schema.Constructor.eo__24emb_5fsm_2eBoolean => ok 53#u32
+  | schema.Constructor.eo__24emb_5fsm_2eDtCons => ok 54#u32
+  | schema.Constructor.eo__24emb_5fsm_2eDtSel => ok 55#u32
+  | schema.Constructor.eo__24emb_5fsm_2eDtTester => ok 56#u32
+  | schema.Constructor.eo__24emb_5fsm_2eNone => ok 57#u32
+  | schema.Constructor.eo__24emb_5fsm_2eNumeral => ok 58#u32
+  | schema.Constructor.eo__24emb_5fsm_2eRational => ok 59#u32
+  | schema.Constructor.eo__24emb_5fsm_2eString => ok 60#u32
+  | schema.Constructor.eo__24emb_5fsm_2eUConst => ok 61#u32
+  | schema.Constructor.eo__24emb_5fsm_2eVar => ok 62#u32
+  | schema.Constructor.eo__24emb_5fsm_2eand => ok 63#u32
+  | schema.Constructor.eo__24emb_5fsm_2eite => ok 64#u32
+  | schema.Constructor.eo__24emb_5fsm_2enot => ok 65#u32
+  | schema.Constructor.eo__24emb_5fsm_2eor => ok 66#u32
+  | schema.Constructor.eo__24emb_5fso_2eassume => ok 67#u32
+  | schema.Constructor.eo__24emb_5fso_2eassume_5fpush => ok 68#u32
+  | schema.Constructor.eo__24emb_5fso_2eproven => ok 69#u32
+  | schema.Constructor.eo__24emb_5fssm_2econs => ok 70#u32
+  | schema.Constructor.eo__24emb_5fssm_2eempty => ok 71#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eBitVec => ok 72#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eBool => ok 73#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eChar => ok 74#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eDatatype => ok 75#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok 76#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok 77#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eInt => ok 78#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eNone => ok 79#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eReal => ok 80#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok 81#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok 82#u32
+  | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok 83#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eApply => ok 84#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eBinary => ok 85#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eBoolean => ok 86#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eChar => ok 87#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok 88#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eFun => ok 89#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok 90#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok 91#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eReal => ok 92#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok 93#u32
+  | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok 94#u32
+  | schema.Constructor.eo__24eo_5fCmd => ok 95#u32
+  | schema.Constructor.eo__24eo_5fList => ok 96#u32
+  | schema.Constructor.eo__24eo_5fList_5fcons => ok 97#u32
+  | schema.Constructor.eo__24eo_5fList_5fnil => ok 98#u32
+  | schema.Constructor.eo__24eo_5fProof => ok 99#u32
+  | schema.Constructor.eo__24eo_5fRule => ok 100#u32
+  | schema.Constructor.eo__24eo_5fTerm => ok 101#u32
+  | schema.Constructor.eo__24eo_5fpf => ok 102#u32
+  | schema.Constructor.eo__24smt_5fMap => ok 103#u32
+  | schema.Constructor.eo__24smt_5fSeq => ok 104#u32
+  | schema.Constructor.eo__24smt_5fTerm => ok 105#u32
+  | schema.Constructor.eo__24smt_5fType => ok 106#u32
+  | schema.Constructor.eo__24smt_5fValue => ok 107#u32
+  | schema.Constructor.eo__3d => ok 108#u32
+  | schema.Constructor.eo__3d_3e => ok 109#u32
+  | schema.Constructor.eo_BitVec => ok 110#u32
+  | schema.Constructor.eo_Char => ok 111#u32
+  | schema.Constructor.eo_Int => ok 112#u32
+  | schema.Constructor.eo_Real => ok 113#u32
+  | schema.Constructor.eo_Seq => ok 114#u32
+  | schema.Constructor.eo_and => ok 115#u32
+  | schema.Constructor.eo_not => ok 116#u32
 
 /-- [pathos_compiled_checker::num::Rational]
     Source: 'src/num.rs', lines 215:0-215:26
@@ -2007,7 +1947,7 @@ inductive lit.Lit where
 | Str : eostring.EoString → lit.Lit
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::arity]:
-    Source: 'src/schema.rs', lines 300:0-438:2
+    Source: 'src/schema.rs', lines 260:0-378:2
     Visibility: public -/
 def schema.Constructor.arity
   (self : schema.Constructor) : Result Std.Usize := do
@@ -2053,28 +1993,14 @@ def schema.Constructor.arity
   | schema.Constructor.eo__24emb_5fedtc_2eunit => ok 0#usize
   | schema.Constructor.eo__24emb_5findl_2econs => ok 2#usize
   | schema.Constructor.eo__24emb_5findl_2enil => ok 0#usize
-  | schema.Constructor.eo__24emb_5fmsm_2econs => ok 3#usize
-  | schema.Constructor.eo__24emb_5fmsm_2edefault => ok 2#usize
   | schema.Constructor.eo__24emb_5fr_2econtra => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2erefl => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2escope => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2esymm => ok 0#usize
   | schema.Constructor.eo__24emb_5fr_2etrans => ok 0#usize
-  | schema.Constructor.eo__24emb_5frsm_2eallchar => ok 0#usize
-  | schema.Constructor.eo__24emb_5frsm_2echar => ok 1#usize
-  | schema.Constructor.eo__24emb_5frsm_2ecomp => ok 1#usize
-  | schema.Constructor.eo__24emb_5frsm_2econcat => ok 2#usize
-  | schema.Constructor.eo__24emb_5frsm_2eempty => ok 0#usize
-  | schema.Constructor.eo__24emb_5frsm_2eepsilon => ok 0#usize
-  | schema.Constructor.eo__24emb_5frsm_2einter => ok 2#usize
-  | schema.Constructor.eo__24emb_5frsm_2erange => ok 2#usize
-  | schema.Constructor.eo__24emb_5frsm_2estar => ok 1#usize
-  | schema.Constructor.eo__24emb_5frsm_2eunion => ok 2#usize
   | schema.Constructor.eo__24emb_5fs_2eStuck => ok 0#usize
   | schema.Constructor.eo__24emb_5fs_2econs => ok 2#usize
   | schema.Constructor.eo__24emb_5fs_2enil => ok 0#usize
-  | schema.Constructor.eo__24emb_5fsbd_2econs => ok 4#usize
-  | schema.Constructor.eo__24emb_5fsbd_2enil => ok 0#usize
   | schema.Constructor.eo__24emb_5fsm_2e_3d => ok 2#usize
   | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok 2#usize
   | schema.Constructor.eo__24emb_5fsm_2eApply => ok 2#usize
@@ -2105,12 +2031,9 @@ def schema.Constructor.arity
   | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok 2#usize
   | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok 2#usize
   | schema.Constructor.eo__24emb_5ftsm_2eInt => ok 0#usize
-  | schema.Constructor.eo__24emb_5ftsm_2eMap => ok 2#usize
   | schema.Constructor.eo__24emb_5ftsm_2eNone => ok 0#usize
   | schema.Constructor.eo__24emb_5ftsm_2eReal => ok 0#usize
-  | schema.Constructor.eo__24emb_5ftsm_2eRegLan => ok 0#usize
   | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok 1#usize
-  | schema.Constructor.eo__24emb_5ftsm_2eSet => ok 1#usize
   | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok 1#usize
   | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok 1#usize
   | schema.Constructor.eo__24emb_5fvsm_2eApply => ok 2#usize
@@ -2119,13 +2042,10 @@ def schema.Constructor.arity
   | schema.Constructor.eo__24emb_5fvsm_2eChar => ok 1#usize
   | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok 3#usize
   | schema.Constructor.eo__24emb_5fvsm_2eFun => ok 3#usize
-  | schema.Constructor.eo__24emb_5fvsm_2eMap => ok 1#usize
   | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok 0#usize
   | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok 1#usize
   | schema.Constructor.eo__24emb_5fvsm_2eReal => ok 1#usize
-  | schema.Constructor.eo__24emb_5fvsm_2eRegLan => ok 1#usize
   | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok 1#usize
-  | schema.Constructor.eo__24emb_5fvsm_2eSet => ok 1#usize
   | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok 2#usize
   | schema.Constructor.eo__24eo_5fCmd => ok 0#usize
   | schema.Constructor.eo__24eo_5fList => ok 0#usize
@@ -2151,7 +2071,7 @@ def schema.Constructor.arity
   | schema.Constructor.eo_not => ok 0#usize
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::is_user]:
-    Source: 'src/schema.rs', lines 289:0-299:14
+    Source: 'src/schema.rs', lines 249:0-259:14
     Visibility: public -/
 def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
   match self with
@@ -2196,28 +2116,14 @@ def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
   | schema.Constructor.eo__24emb_5fedtc_2eunit => ok false
   | schema.Constructor.eo__24emb_5findl_2econs => ok false
   | schema.Constructor.eo__24emb_5findl_2enil => ok false
-  | schema.Constructor.eo__24emb_5fmsm_2econs => ok false
-  | schema.Constructor.eo__24emb_5fmsm_2edefault => ok false
   | schema.Constructor.eo__24emb_5fr_2econtra => ok false
   | schema.Constructor.eo__24emb_5fr_2erefl => ok false
   | schema.Constructor.eo__24emb_5fr_2escope => ok false
   | schema.Constructor.eo__24emb_5fr_2esymm => ok false
   | schema.Constructor.eo__24emb_5fr_2etrans => ok false
-  | schema.Constructor.eo__24emb_5frsm_2eallchar => ok false
-  | schema.Constructor.eo__24emb_5frsm_2echar => ok false
-  | schema.Constructor.eo__24emb_5frsm_2ecomp => ok false
-  | schema.Constructor.eo__24emb_5frsm_2econcat => ok false
-  | schema.Constructor.eo__24emb_5frsm_2eempty => ok false
-  | schema.Constructor.eo__24emb_5frsm_2eepsilon => ok false
-  | schema.Constructor.eo__24emb_5frsm_2einter => ok false
-  | schema.Constructor.eo__24emb_5frsm_2erange => ok false
-  | schema.Constructor.eo__24emb_5frsm_2estar => ok false
-  | schema.Constructor.eo__24emb_5frsm_2eunion => ok false
   | schema.Constructor.eo__24emb_5fs_2eStuck => ok false
   | schema.Constructor.eo__24emb_5fs_2econs => ok false
   | schema.Constructor.eo__24emb_5fs_2enil => ok false
-  | schema.Constructor.eo__24emb_5fsbd_2econs => ok false
-  | schema.Constructor.eo__24emb_5fsbd_2enil => ok false
   | schema.Constructor.eo__24emb_5fsm_2e_3d => ok false
   | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok false
   | schema.Constructor.eo__24emb_5fsm_2eApply => ok false
@@ -2248,12 +2154,9 @@ def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
   | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok false
   | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok false
   | schema.Constructor.eo__24emb_5ftsm_2eInt => ok false
-  | schema.Constructor.eo__24emb_5ftsm_2eMap => ok false
   | schema.Constructor.eo__24emb_5ftsm_2eNone => ok false
   | schema.Constructor.eo__24emb_5ftsm_2eReal => ok false
-  | schema.Constructor.eo__24emb_5ftsm_2eRegLan => ok false
   | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok false
-  | schema.Constructor.eo__24emb_5ftsm_2eSet => ok false
   | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok false
   | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eApply => ok false
@@ -2262,13 +2165,10 @@ def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
   | schema.Constructor.eo__24emb_5fvsm_2eChar => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eFun => ok false
-  | schema.Constructor.eo__24emb_5fvsm_2eMap => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eReal => ok false
-  | schema.Constructor.eo__24emb_5fvsm_2eRegLan => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok false
-  | schema.Constructor.eo__24emb_5fvsm_2eSet => ok false
   | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok false
   | schema.Constructor.eo__24eo_5fCmd => ok false
   | schema.Constructor.eo__24eo_5fList => ok false
@@ -8461,7 +8361,7 @@ def literal_cmp
       ok (core.result.Result.Ok o)
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::of_embedding]:
-    Source: 'src/schema.rs', lines 592:0-601:13
+    Source: 'src/schema.rs', lines 512:0-521:13
     Visibility: public -/
 def schema.Constructor.of_embedding
   (e : Embedding) : Result (Option schema.Constructor) := do
@@ -8478,7 +8378,7 @@ def schema.Constructor.of_embedding
   | Embedding.Data => ok none
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::order_key]:
-    Source: 'src/schema.rs', lines 441:0-579:2
+    Source: 'src/schema.rs', lines 381:0-499:2
     Visibility: public -/
 def schema.Constructor.order_key
   (self : schema.Constructor) : Result (Std.Usize × Std.Usize) := do
@@ -8502,52 +8402,38 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fUOp => ok (0#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fUSort => ok (20#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fVar => ok (14#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fal_2econs => ok (109#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fal_2enil => ok (108#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fal_2econs => ok (89#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fal_2enil => ok (88#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fcmd_2eassume_5fpush =>
-    ok (123#usize, 0#usize)
+    ok (103#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fcmd_2echeck_5fproven =>
-    ok (124#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmd_2estep => ok (125#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmd_2estep_5fpop => ok (126#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmdl_2econs => ok (128#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fcmdl_2enil => ok (127#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fdd_2econs => ok (89#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fdd_2enil => ok (88#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fdt_2enull => ok (86#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fdt_2esum => ok (87#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fdtc_2econs => ok (85#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fdtc_2eunit => ok (84#usize, 0#usize)
+    ok (104#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmd_2estep => ok (105#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmd_2estep_5fpop => ok (106#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmdl_2econs => ok (108#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fcmdl_2enil => ok (107#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fdd_2econs => ok (74#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fdd_2enil => ok (73#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fdt_2enull => ok (71#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fdt_2esum => ok (72#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fdtc_2econs => ok (70#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fdtc_2eunit => ok (69#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fedd_2econs => ok (31#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fedd_2enil => ok (30#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fedt_2enull => ok (28#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fedt_2esum => ok (29#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fedtc_2econs => ok (27#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fedtc_2eunit => ok (26#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5findl_2econs => ok (107#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5findl_2enil => ok (106#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fmsm_2econs => ok (70#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fmsm_2edefault => ok (71#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2econtra => ok (119#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2erefl => ok (120#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2escope => ok (118#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2esymm => ok (121#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fr_2etrans => ok (122#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2eallchar => ok (78#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2echar => ok (76#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2ecomp => ok (83#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2econcat => ok (79#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2eempty => ok (74#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2eepsilon => ok (75#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2einter => ok (81#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2erange => ok (77#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2estar => ok (82#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5frsm_2eunion => ok (80#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fs_2eStuck => ok (116#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fs_2econs => ok (117#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fs_2enil => ok (115#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fsbd_2econs => ok (105#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fsbd_2enil => ok (104#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5findl_2econs => ok (87#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5findl_2enil => ok (86#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2econtra => ok (99#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2erefl => ok (100#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2escope => ok (98#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2esymm => ok (101#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fr_2etrans => ok (102#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fs_2eStuck => ok (96#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fs_2econs => ok (97#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fs_2enil => ok (95#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fsm_2e_3d => ok (51#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fsm_2e_3d_3e => ok (50#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fsm_2eApply => ok (41#usize, 0#usize)
@@ -8566,51 +8452,44 @@ def schema.Constructor.order_key
   | schema.Constructor.eo__24emb_5fsm_2eite => ok (52#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fsm_2enot => ok (47#usize, 0#usize)
   | schema.Constructor.eo__24emb_5fsm_2eor => ok (49#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fso_2eassume => ok (112#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fso_2eassume_5fpush =>
-    ok (113#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fso_2eproven => ok (114#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fssm_2econs => ok (72#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fssm_2eempty => ok (73#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eBitVec => ok (58#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fso_2eassume => ok (92#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fso_2eassume_5fpush => ok (93#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fso_2eproven => ok (94#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fssm_2econs => ok (67#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fssm_2eempty => ok (68#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eBitVec => ok (57#usize, 0#usize)
   | schema.Constructor.eo__24emb_5ftsm_2eBool => ok (54#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eChar => ok (62#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eDatatype => ok (63#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok (67#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok (66#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eChar => ok (59#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eDatatype => ok (60#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eDtcAppType => ok (64#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eFunType => ok (63#usize, 0#usize)
   | schema.Constructor.eo__24emb_5ftsm_2eInt => ok (55#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eMap => ok (59#usize, 0#usize)
   | schema.Constructor.eo__24emb_5ftsm_2eNone => ok (53#usize, 0#usize)
   | schema.Constructor.eo__24emb_5ftsm_2eReal => ok (56#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eRegLan => ok (57#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok (61#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eSet => ok (60#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok (64#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok (65#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eApply => ok (103#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eBinary => ok (94#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eBoolean => ok (91#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eChar => ok (99#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok (102#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eFun => ok (96#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eMap => ok (95#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok (90#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok (92#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eReal => ok (93#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eRegLan => ok (101#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok (98#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eSet => ok (97#usize, 0#usize)
-  | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok (100#usize, 0#usize)
-  | schema.Constructor.eo__24eo_5fCmd => ok (111#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eSeq => ok (58#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eTypeRef => ok (61#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5ftsm_2eUSort => ok (62#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eApply => ok (85#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eBinary => ok (79#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eBoolean => ok (76#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eChar => ok (82#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eDtCons => ok (84#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eFun => ok (80#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eNotValue => ok (75#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eNumeral => ok (77#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eReal => ok (78#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eSeq => ok (81#usize, 0#usize)
+  | schema.Constructor.eo__24emb_5fvsm_2eUValue => ok (83#usize, 0#usize)
+  | schema.Constructor.eo__24eo_5fCmd => ok (91#usize, 0#usize)
   | schema.Constructor.eo__24eo_5fList => ok (1#usize, 0#usize)
   | schema.Constructor.eo__24eo_5fList_5fcons => ok (3#usize, 0#usize)
   | schema.Constructor.eo__24eo_5fList_5fnil => ok (2#usize, 0#usize)
   | schema.Constructor.eo__24eo_5fProof => ok (23#usize, 0#usize)
-  | schema.Constructor.eo__24eo_5fRule => ok (110#usize, 0#usize)
+  | schema.Constructor.eo__24eo_5fRule => ok (90#usize, 0#usize)
   | schema.Constructor.eo__24eo_5fTerm => ok (25#usize, 0#usize)
   | schema.Constructor.eo__24eo_5fpf => ok (24#usize, 0#usize)
-  | schema.Constructor.eo__24smt_5fMap => ok (68#usize, 0#usize)
-  | schema.Constructor.eo__24smt_5fSeq => ok (69#usize, 0#usize)
+  | schema.Constructor.eo__24smt_5fMap => ok (65#usize, 0#usize)
+  | schema.Constructor.eo__24smt_5fSeq => ok (66#usize, 0#usize)
   | schema.Constructor.eo__24smt_5fTerm => ok (32#usize, 0#usize)
   | schema.Constructor.eo__24smt_5fType => ok (33#usize, 0#usize)
   | schema.Constructor.eo__24smt_5fValue => ok (34#usize, 0#usize)
@@ -13117,7 +12996,7 @@ def Store.object_index
       (Option Std.U32) (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::schema::{pathos_compiled_checker::schema::Constructor}::is_left_assoc]:
-    Source: 'src/schema.rs', lines 439:0-440:14
+    Source: 'src/schema.rs', lines 379:0-380:14
     Visibility: public -/
 def schema.Constructor.is_left_assoc
   (self : schema.Constructor) : Result Bool := do
@@ -13800,7 +13679,7 @@ inductive TermDataView where
 | Node : schema.Constructor → alloc.vec.Vec Term → TermDataView
 
 /-- [pathos_compiled_checker::front::names::{impl core::fmt::Debug for pathos_compiled_checker::schema::Constructor}::fmt]:
-    Source: 'src/names.rs', lines 284:0-422:4
+    Source: 'src/names.rs', lines 244:0-362:4
     Visibility: public -/
 axiom schema.Constructor.Insts.CoreFmtDebug.fmt
   :
@@ -13808,7 +13687,7 @@ axiom schema.Constructor.Insts.CoreFmtDebug.fmt
     Unit core.fmt.Error) × core.fmt.Formatter)
 
 /-- Trait implementation: [pathos_compiled_checker::front::names::{impl core::fmt::Debug for pathos_compiled_checker::schema::Constructor}]
-    Source: 'src/names.rs', lines 283:0-423:1 -/
+    Source: 'src/names.rs', lines 243:0-363:1 -/
 @[reducible]
 def schema.Constructor.Insts.CoreFmtDebug : core.fmt.Debug schema.Constructor
   := {
@@ -14097,10 +13976,10 @@ impl_def Verdict.Insts.CoreCmpEq : core.cmp.Eq Verdict := {
 }
 
 /-- [pathos_compiled_checker::schema::CONSTRUCTOR_COUNT]
-    Source: 'src/schema.rs', lines 143:0-143:41
+    Source: 'src/schema.rs', lines 123:0-123:41
     Visibility: public -/
 @[global_simps, irreducible]
-def schema.CONSTRUCTOR_COUNT : Std.Usize := 137#usize
+def schema.CONSTRUCTOR_COUNT : Std.Usize := 117#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::new]:
     Source: 'src/lib.rs', lines 271:4-289:5
@@ -14413,7 +14292,7 @@ def schema.Constructor.Insts.CoreMarkerCopy : core.marker.Copy
 }
 
 /-- [pathos_compiled_checker::schema::{impl core::cmp::PartialEq<pathos_compiled_checker::schema::Constructor> for pathos_compiled_checker::schema::Constructor}::eq]:
-    Source: 'src/schema.rs', lines 145:0-145:66
+    Source: 'src/schema.rs', lines 125:0-125:66
     Visibility: public -/
 def schema.Constructor.Insts.CoreCmpPartialEqConstructor.eq
   (self : schema.Constructor) (other : schema.Constructor) : Result Bool := do
@@ -14422,7 +14301,7 @@ def schema.Constructor.Insts.CoreCmpPartialEqConstructor.eq
   ok (i = i1)
 
 /-- Trait implementation: [pathos_compiled_checker::schema::{impl core::cmp::PartialEq<pathos_compiled_checker::schema::Constructor> for pathos_compiled_checker::schema::Constructor}]
-    Source: 'src/schema.rs', lines 144:0-146:1 -/
+    Source: 'src/schema.rs', lines 124:0-126:1 -/
 @[reducible]
 impl_def schema.Constructor.Insts.CoreCmpPartialEqConstructor :
   core.cmp.PartialEq schema.Constructor schema.Constructor := {
@@ -14432,7 +14311,7 @@ impl_def schema.Constructor.Insts.CoreCmpPartialEqConstructor :
 }
 
 /-- Trait implementation: [pathos_compiled_checker::schema::{impl core::cmp::Eq for pathos_compiled_checker::schema::Constructor}]
-    Source: 'src/schema.rs', lines 147:0-147:26 -/
+    Source: 'src/schema.rs', lines 127:0-127:26 -/
 @[reducible]
 impl_def schema.Constructor.Insts.CoreCmpEq : core.cmp.Eq schema.Constructor
   := {
