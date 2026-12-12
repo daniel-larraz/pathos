@@ -1,6 +1,7 @@
 module
 public import PathosProofs.Num.Integer
 public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Rat.Floor
 
 /-!
 # `Rational` in `num.rs`
@@ -133,6 +134,103 @@ theorem Rational.hash_code_spec (a : Rational) : ∃ h, Rational.hash_code a = o
   have h1 := Integer.eq_wp n n'
   have h2 := Integer.eq_wp d d'
   step* <;> simp_all
+
+theorem Rational.neg_spec (a : Rational) : Rational.neg a = ok (Rational.ofRat (-a.toRat)) := by
+  apply eq_ok_of_spec
+  unfold Rational.neg
+  step*
+  rw [r_post, Rational.toRat, i_post, Integer.toInt_ofInt]; push_cast; rw [neg_div]
+
+theorem Rational.mul_spec (a b : Rational) :
+    Rational.mul a b = ok (Rational.ofRat (a.toRat * b.toRat)) := by
+  apply eq_ok_of_spec
+  unfold Rational.mul
+  step*
+  rw [r_post, Rational.toRat, Rational.toRat, i_post, i1_post, Integer.toInt_ofInt,
+    Integer.toInt_ofInt]; push_cast; rw [div_mul_div_comm]
+
+theorem Rational.div_spec (a b : Rational) :
+    Rational.div a b = ok (Rational.ofRat (a.toRat / b.toRat)) := by
+  apply eq_ok_of_spec
+  unfold Rational.div
+  step*
+  rw [r_post, Rational.toRat, Rational.toRat, i_post, i1_post, Integer.toInt_ofInt,
+    Integer.toInt_ofInt]; push_cast; rw [div_div_div_eq]
+
+theorem Rational.pow_spec (a : Rational) (n : Std.U32) :
+    Rational.pow a n = ok (Rational.ofRat (a.toRat ^ n.val)) := by
+  apply eq_ok_of_spec
+  unfold Rational.pow
+  step*
+  rw [r_post, Rational.toRat, i_post, i1_post, Integer.toInt_ofInt,
+    Integer.toInt_ofInt]; push_cast; rw [div_pow]
+
+theorem Rational.add_spec (x y : Rational) :
+    Rational.add x y = ok (Rational.ofRat (x.toRat + y.toRat)) := by
+  apply eq_ok_of_spec
+  unfold Rational.add
+  step*
+  rw [r_post]; congr 1
+  rw [i2_post, i3_post, i_post, i1_post, Integer.toInt_ofInt, Integer.toInt_ofInt,
+    Integer.toInt_ofInt, Integer.toInt_ofInt, a_post, b_post]
+  simp only [Rational.ofRat, Integer.toInt_ofInt]
+  unfold Rational.toRat
+  generalize ((x.numer.toInt : ℚ) / (x.denom.toInt : ℚ)) = q1
+  generalize ((y.numer.toInt : ℚ) / (y.denom.toInt : ℚ)) = q2
+  have h1 : (q1.den : ℚ) ≠ 0 := by have := q1.den_pos; positivity
+  have h2 : (q2.den : ℚ) ≠ 0 := by have := q2.den_pos; positivity
+  push_cast
+  conv_rhs => rw [← Rat.num_div_den q1, ← Rat.num_div_den q2]
+  rw [div_add_div _ _ h1 h2]; ring
+
+theorem Rational.floor_spec (a : Rational) :
+    Rational.floor a = ok (Integer.ofInt ⌊a.toRat⌋) := by
+  apply eq_ok_of_spec
+  unfold Rational.floor
+  step*
+  · rw [r_post]; simp [Rational.ofRat, Integer.toInt_ofInt]
+  · rw [i_post, r_post]
+    simp only [Rational.ofRat, Integer.toInt_ofInt]
+    rw [Int.fdiv_eq_ediv_of_nonneg _ (by positivity), ← Rat.floor_def']; rfl
+
+theorem sign_bounds (z : Int) : -1 ≤ z.sign ∧ z.sign ≤ 1 := by
+  rcases lt_trichotomy z 0 with h | h | h
+  · rw [Int.sign_eq_neg_one_of_neg h]; omega
+  · subst h; simp
+  · rw [Int.sign_eq_one_of_pos h]; omega
+
+theorem num_div_sign (n d : Int) : ((n : ℚ) / d).num.sign = n.sign * d.sign := by
+  rw [← Int.sign_mul]
+  rcases lt_trichotomy ((n : ℚ) / d) 0 with h | h | h
+  · have h1 := Rat.num_neg.mpr h
+    have h2 : n * d < 0 := by
+      rcases div_neg_iff.mp h with ⟨a, b⟩ | ⟨a, b⟩
+      · exact mul_neg_of_pos_of_neg (by exact_mod_cast a) (by exact_mod_cast b)
+      · exact mul_neg_of_neg_of_pos (by exact_mod_cast a) (by exact_mod_cast b)
+    rw [Int.sign_eq_neg_one_of_neg h1, Int.sign_eq_neg_one_of_neg h2]
+  · rw [h]
+    rcases div_eq_zero_iff.mp h with a | a
+    · have : n = 0 := by exact_mod_cast a
+      simp [this]
+    · have : d = 0 := by exact_mod_cast a
+      simp [this]
+  · have h1 := Rat.num_pos.mpr h
+    have h2 : 0 < n * d := by
+      rcases div_pos_iff.mp h with ⟨a, b⟩ | ⟨a, b⟩
+      · exact mul_pos (by exact_mod_cast a) (by exact_mod_cast b)
+      · exact mul_pos_of_neg_of_neg (by exact_mod_cast a) (by exact_mod_cast b)
+    rw [Int.sign_eq_one_of_pos h1, Int.sign_eq_one_of_pos h2]
+
+theorem Rational.sgn_spec (a : Rational) :
+    ∃ r : Std.I32, Rational.sgn a = ok r ∧ r.val = Int.sign a.toRat.num := by
+  apply spec_returns
+  unfold Rational.sgn
+  have b1 := sign_bounds a.numer.toInt
+  have b2 := sign_bounds a.denom.toInt
+  have hp : -1 ≤ a.numer.toInt.sign * a.denom.toInt.sign ∧
+      a.numer.toInt.sign * a.denom.toInt.sign ≤ 1 := by constructor <;> nlinarith
+  step*
+  rw [v_post, i_post, i1_post, Rational.toRat, num_div_sign]
 
 end num
 

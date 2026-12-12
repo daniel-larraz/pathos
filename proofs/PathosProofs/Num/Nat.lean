@@ -582,6 +582,56 @@ theorem compare_bij_digits (x y m n : Nat) (hx : x < B) (hy : y < B) :
         rw [compare_bij_digits _ _ _ _ (u32_lt x) (u32_lt y)]
         cases hc : compare xs.bij ys.bij <;> simp_all
 
+@[step] theorem nat_shift_limbs_spec (n : U32) (a : Limbs) :
+    nat_shift_limbs n a ⦃ r => r.val = B ^ n.val * a.val ⦄ := by
+  induction hn : n.val using Nat.strong_induction_on generalizing n with
+  | _ m ih =>
+    have ih' : ∀ n' : U32, n'.val < n.val → nat_shift_limbs n' a ⦃ r => r.val = B ^ n'.val * a.val ⦄ :=
+      fun n' h => ih _ (hn ▸ h) n' rfl
+    rw [nat_shift_limbs]
+    step*
+    obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
+    rw [r_post]; simp only [Limbs.val_cons, l_post, i_post, hn]
+    simp [pow_succ]; ring
+
+@[step] theorem nat_drop_limbs_spec (n : U32) (a : Limbs) :
+    nat_drop_limbs n a ⦃ r => r.val = a.val / B ^ n.val ⦄ := by
+  induction a generalizing n with
+  | Nil => rw [nat_drop_limbs]; split <;> simp [Limbs.clone_eq]
+  | Cons x xs ih =>
+    rw [nat_drop_limbs]
+    split
+    · simp_all [Limbs.clone_eq]
+    · step*
+      simp only [Limbs.val_cons]
+      rw [r_post, i_post]
+      have : n.val = (n.val - 1) + 1 := by omega
+      rw [this, pow_succ', ← Nat.div_div_eq_div_mul]
+      congr 1
+      have hx := u32_lt x
+      rw [Nat.add_mul_div_left _ _ (by norm_num), Nat.div_eq_of_lt hx]; simp
+
+theorem pow_split (k : Nat) : 2 ^ k = B ^ (k / 32) * 2 ^ (k % 32) := by
+  rw [show B = 2 ^ 32 by norm_num, ← pow_mul, ← pow_add]; congr 1; omega
+
+@[step] theorem nat_shl_spec (a : Limbs) (k : U32) :
+    nat_shl a k ⦃ r => r.val = a.val * 2 ^ k.val ⦄ := by
+  unfold nat_shl
+  have h32 : 2 ^ (k.val % 32) < 4294967296 := lt_of_lt_of_eq (Nat.pow_lt_pow_right (by norm_num) (Nat.mod_lt _ (by norm_num))) (by norm_num)
+  step*
+  rw [r_post, l_post, i_post, i2_post, Nat.one_shiftLeft, u32_size, i1_post, Nat.mod_eq_of_lt h32,
+    pow_split k.val]
+  ring
+
+@[step] theorem nat_shr_spec (a : Limbs) (k : U32) :
+    nat_shr a k ⦃ r => r.val = a.val / 2 ^ k.val ⦄ := by
+  unfold nat_shr
+  have h32 : 2 ^ (k.val % 32) < 4294967296 := lt_of_lt_of_eq (Nat.pow_lt_pow_right (by norm_num) (Nat.mod_lt _ (by norm_num))) (by norm_num)
+  step*
+  · rw [i2_post, Nat.one_shiftLeft, u32_size, i1_post, Nat.mod_eq_of_lt h32]; positivity
+  · rw [q_post, l_post, i2_post, Nat.one_shiftLeft, u32_size, i1_post, i_post, Nat.mod_eq_of_lt h32,
+      Nat.div_div_eq_div_mul, ← pow_split]
+
 end num
 
 end pathos_compiled_checker

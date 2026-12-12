@@ -471,6 +471,109 @@ theorem Integer.euclidean_qr_spec (a b : Integer) (h : b.toInt ≠ 0) :
             Integer.ofInt (Int.emod a.toInt b.toInt)) :=
   eq_ok_of_spec (Integer.euclidean_qr_wp a b h)
 
+theorem Integer.bitwise_not_spec (a : Integer) :
+    Integer.bitwise_not a = ok (Integer.ofInt (-a.toInt - 1)) := by
+  unfold Integer.bitwise_not
+  rw [Limbs.clone_eq]
+  simp only [bind_ok]
+  congr 1
+  rw [Integer.eq_ofInt_iff]
+  obtain ⟨s, m⟩ := a
+  cases s <;> simp [Integer.toInt_mk, Int.negSucc_eq] <;> omega
+
+@[step] theorem Integer.multiply_by_pow2_wp (a : Integer) (n : Std.U32) :
+    Integer.multiply_by_pow2 a n ⦃ r => r = Integer.ofInt (a.toInt * 2 ^ n.val) ⦄ := by
+  unfold Integer.multiply_by_pow2
+  step*
+  rw [r_post]; congr 1
+  rw [l1_post, l_post, Integer.toInt_sign a]
+  cases a.negative <;> simp
+
+theorem Integer.multiply_by_pow2_spec (a : Integer) (n : Std.U32) :
+    Integer.multiply_by_pow2 a n = ok (Integer.ofInt (a.toInt * 2 ^ n.val)) :=
+  eq_ok_of_spec (Integer.multiply_by_pow2_wp a n)
+
+@[step] theorem Integer.extract_bit_range_wp (a : Integer) (count low : Std.U32) :
+    Integer.extract_bit_range a count low ⦃ r =>
+      r = Integer.ofInt (a.toInt % 2 ^ (low.val + count.val) / 2 ^ low.val) ⦄ := by
+  unfold Integer.extract_bit_range
+  step*
+  rw [r_post]; congr 1
+  have hi2 : i2.val = low.val + count.val := by
+    rw [i2_post, i_post, i1_post, U32.cast_U64_val_eq, U32.cast_U64_val_eq]
+  rw [l1_post, l_post, rem_post, Integer.toInt_ofInt, hi2]
+  simp only [Bool.false_eq_true, ite_false]
+  have hnn : 0 ≤ a.toInt % 2 ^ (low.val + count.val) := Int.emod_nonneg _ (by positivity)
+  rw [Int.natCast_div, Int.natAbs_of_nonneg hnn]
+  push_cast; rfl
+
+@[step] theorem Integer.one_extend_wp (a : Integer) (size amount : Std.U32) :
+    Integer.one_extend a size amount ⦃ r =>
+      r = Integer.ofInt (Int.lor a.toInt ((2 ^ amount.val - 1) * 2 ^ size.val)) ⦄ := by
+  unfold Integer.one_extend
+  step*
+  rw [r_post, i1_post, Integer.toInt_ofInt]
+  simp only [Bool.false_eq_true, ite_false, l1_post, l_post, i_post, U32.cast_U64_val_eq]
+  have : 1 ≤ 2 ^ amount.val := Nat.one_le_two_pow
+  push_cast [Nat.cast_sub this]; rfl
+
+theorem fdiv_fmod_of (a b q r : Int) (hb : b ≠ 0) (h : r + b * q = a)
+    (hp : 0 < b → 0 ≤ r ∧ r < b) (hn : b < 0 → b < r ∧ r ≤ 0) :
+    Int.fdiv a b = q ∧ Int.fmod a b = r := by
+  rcases lt_or_gt_of_ne hb with h' | h'
+  · exact (Int.fdiv_fmod_unique' h').mpr ⟨h, hn h'⟩
+  · exact (Int.fdiv_fmod_unique h').mpr ⟨h, hp h'⟩
+
+theorem pair_of_f (x y qi ri : Int) (i i1 : Integer) (hi : i = Integer.ofInt qi)
+    (hi1 : i1 = Integer.ofInt ri) (h : Int.fdiv x y = qi ∧ Int.fmod x y = ri) :
+    i = Integer.ofInt (Int.fdiv x y) ∧ i1 = Integer.ofInt (Int.fmod x y) := by
+  rw [hi, hi1]
+  exact ⟨congrArg _ h.1.symm, congrArg _ h.2.symm⟩
+
+@[step] theorem int_floor_div_spec (x y : Integer) (h : y.toInt ≠ 0) :
+    int_floor_div x y ⦃ p => p = (Integer.ofInt (Int.fdiv x.toInt y.toInt),
+          Integer.ofInt (Int.fmod x.toInt y.toInt)) ⦄ := by
+  unfold int_floor_div
+  have hb : 0 < y.toInt.natAbs := by omega
+  step*
+  all_goals
+    apply pair_of_f _ _ _ _ _ _ i_post i1_post
+    apply fdiv_fmod_of _ _ _ _ h
+    all_goals
+      have hdiv : (x.toInt.natAbs : Int) = (y.toInt.natAbs : Int) * (q.val : Int) + (r.val : Int) := by
+        rw [q_post, q_post1, a_post, b_post]; exact_mod_cast (Nat.div_add_mod _ _).symm
+      have hrl : r.val < y.toInt.natAbs := by rw [q_post1, b_post]; exact Nat.mod_lt _ hb
+      try have hr0 : r.val = 0 := b1_post.mp ‹_›
+      try have hrne : r.val ≠ 0 := fun h => ‹¬b1 = true› (b1_post.mpr h)
+      try rw [l_post]
+      try rw [l1_post, b_post]
+      try intro hsgn
+      try rw [Integer.toInt_sign x]
+      try rw [Integer.toInt_sign y]
+      try rw [Integer.toInt_sign y] at hsgn
+      generalize x.toInt.natAbs = A at *
+      generalize y.toInt.natAbs = NB at *
+      cases hxn : x.negative <;> cases hyn : y.negative <;> (try simp only [hxn, hyn] at *) <;>
+        (try simp only [Limbs.val_nil] at *) <;> (try simp at *) <;>
+        first
+        | omega
+        | (simp only [hxn, hyn] at *; contradiction)
+        | linarith
+        | (rw [Nat.cast_sub (by omega)]; linarith)
+        | (constructor <;> omega)
+
+theorem Integer.floor_div_quotient_spec (a b : Integer) (h : b.toInt ≠ 0) :
+    Integer.floor_div_quotient a b = ok (Integer.ofInt (Int.fdiv a.toInt b.toInt)) := by
+  apply eq_ok_of_spec
+  unfold Integer.floor_div_quotient
+  step*
+
+theorem Integer.floor_div_remainder_spec (a b : Integer) (h : b.toInt ≠ 0) :
+    Integer.floor_div_remainder a b = ok (Integer.ofInt (Int.fmod a.toInt b.toInt)) := by
+  apply eq_ok_of_spec
+  unfold Integer.floor_div_remainder
+  step*
+
 end num
 
 end pathos_compiled_checker
