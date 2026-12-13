@@ -10,6 +10,15 @@ repository.workspace = true
 [lints]
 workspace = true
 
+# `malachite`: the compiled checker computes with malachite's numbers
+# instead of its own, for comparing the two (speed, verdicts). The proofs
+# still hold for it, with a larger trusted base: that malachite's numbers
+# meet the specifications the proofs use of its built-in numbers. `pathos
+# --version` says which a binary is; scripts/package keeps releases on the
+# smaller trusted base.
+[features]
+malachite = ["pathos-compiled-checker/malachite"]
+
 [dependencies]
 pathos-term = { path = "../pathos-term" }
 pathos-syntax = { path = "../pathos-syntax" }
