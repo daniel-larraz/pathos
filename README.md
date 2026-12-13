@@ -17,14 +17,14 @@ What the theorem does not cover, and so what is trusted: the front end
 that reads the proof file and builds the checker's input (pathos's parser
 and elaborator, shared with `pathos-eo`, and the adapter), which is tested
 against Ethos and logos but not verified; the small untranslated part of
-the checker crate (`front.rs`: the checker's thread and text helpers); the
-33 assumptions listed in `proofs/axioms-allowed.txt` and enforced by
-`scripts/proofs-axioms` (Lean's three axioms and 30 specifications of the
-`malachite`-backed integer and rational functions); that Charon and
-Aeneas give the Rust its meaning; logos's definitions of CPC's semantics
-(and, for a downloaded build of logos's proofs, the logos CI run that
-built it); Lean's kernel; and the Rust toolchain and `malachite` that
-build the binary. The theorem is partial correctness of `correct`:
+the checker crate (`front.rs`: the checker's thread and text helpers, and
+the parsing and printing of numbers); Lean's three axioms, the only
+assumptions (`proofs/axioms-allowed.txt`, enforced by
+`scripts/proofs-axioms`; the checker's integer and rational arithmetic is
+translated and proved); that Charon and Aeneas give the Rust its meaning;
+logos's definitions of CPC's semantics (and, for a downloaded build of
+logos's proofs, the logos CI run that built it); Lean's kernel; and the
+Rust toolchain that builds the binary. The theorem is partial correctness of `correct`:
 `incorrect`, `incomplete`, errors and runs that do not finish carry no
 guarantee.
 
