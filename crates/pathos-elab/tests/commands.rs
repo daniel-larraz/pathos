@@ -584,6 +584,20 @@ fn list_operators_must_be_symbols_that_are_not_overloaded() {
     }
 }
 
+/// `define` cannot bind a name that is already bound (Ethos #328,
+/// overload-define-fail.eo): a second name for an operator could change how
+/// the operator itself is parsed.
+#[test]
+fn define_cannot_overload_a_name() {
+    let r = run("(declare-const Int Type)
+(declare-const f (-> Int Int))
+(define f () Int)");
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:3.9: Cannot define f, since the symbol is already bound\n"
+    );
+}
+
 #[test]
 fn deep_terms_do_not_overflow_the_stack() {
     // 200,000 nested applications: parsed, typed and printed iteratively.

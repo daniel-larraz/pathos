@@ -829,6 +829,13 @@ impl Parser<'_> {
     fn cmd_define(&mut self, tok: Token) -> Result<()> {
         self.st.push_scope();
         let name = self.parse_symbol()?;
+        if tok == Token::Define && self.st.get_var(&name).is_some() {
+            // A second name for an operator could change how the operator
+            // itself is parsed (cvc5/ethos#328).
+            return Err(self.lex.parse_error(format!(
+                "Cannot define {name}, since the symbol is already bound"
+            )));
+        }
         let mut pattr_map: Vec<(Term, AttrMap)> = Vec::new();
         // In a reference file, define-fun and define-const are by default
         // assertions about the symbol. With --reference-define-fun=macro
