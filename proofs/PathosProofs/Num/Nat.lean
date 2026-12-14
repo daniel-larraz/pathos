@@ -512,18 +512,6 @@ theorem u32_eq_of_not_bne {x : U32} (h : ¬(x != 0#u32) = true) : x.val = 0 := b
   rw [small_gcd]
   step*
 
-@[step] theorem nat_gcd_spec (a b : Limbs) :
-    nat_gcd a b ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ := by
-  induction hm : b.val using Nat.strong_induction_on generalizing a b with
-  | _ m ih =>
-    have ih' : ∀ (a' b' : Limbs), b'.val < b.val →
-        nat_gcd a' b' ⦃ r => r.val = Nat.gcd a'.val b'.val ∧ r.Trim ⦄ :=
-      fun a' b' h => ih _ (hm ▸ h) a' b' rfl
-    rw [nat_gcd]
-    step*
-    refine ⟨?_, r_post1⟩
-    rw [r_post, __post1, ← hm, Nat.gcd_comm b.val, ← Nat.gcd_rec, Nat.gcd_comm]
-
 def bitOp (op : U8) : Bool → Bool → Bool := fun a b =>
   if op = 0#u8 then a && b else if op = 1#u8 then a || b
   else if op = 2#u8 then (a ^^ b) else (a && !b)
@@ -742,6 +730,258 @@ theorem pow_split (k : Nat) : 2 ^ k = B ^ (k / 32) * 2 ^ (k % 32) := by
   · rw [i2_post, Nat.one_shiftLeft, u32_size, i1_post, Nat.mod_eq_of_lt h32]; positivity
   · rw [q_post, l_post, i2_post, Nat.one_shiftLeft, u32_size, i1_post, i_post, Nat.mod_eq_of_lt h32,
       Nat.div_div_eq_div_mul, ← pow_split]
+
+/-! ### The binary gcd -/
+
+theorem u32_eq_iff_val {x y : U32} : x = y ↔ x.val = y.val :=
+  ⟨fun h => by rw [h], fun h => UScalar.eq_of_val_eq h⟩
+
+theorem two_pow_dvd_B {k : Nat} (hk : k ≤ 32) : 2 ^ k ∣ B := by
+  rw [show (4294967296 : Nat) = 2 ^ 32 by norm_num]; exact Nat.pow_dvd_pow 2 hk
+
+/-- Below `2^32`, divisibility by a power of two is the low limb's. -/
+theorem two_pow_dvd_cons_iff {k : Nat} (hk : k ≤ 32) (x : U32) (r : Limbs) :
+    2 ^ k ∣ (Limbs.Cons x r).val ↔ 2 ^ k ∣ x.val := by
+  rw [Limbs.val_cons]
+  exact Nat.dvd_add_left (Dvd.dvd.mul_right (two_pow_dvd_B hk) _)
+
+/-- `n / 2^k` is odd when `2^k` divides `n` and `2^(k+1)` does not. -/
+theorem div_two_pow_odd {n k : Nat} (h1 : 2 ^ k ∣ n) (h2 : ¬ 2 ^ (k + 1) ∣ n) :
+    n / 2 ^ k % 2 = 1 := by
+  obtain ⟨m, rfl⟩ := h1
+  rw [Nat.mul_div_cancel_left _ (Nat.two_pow_pos k)]
+  by_contra h
+  apply h2
+  obtain ⟨c, rfl⟩ : 2 ∣ m := by omega
+  exact ⟨c, by rw [pow_succ]; ring⟩
+
+theorem lt_32_of_two_pow_dvd {x : U32} {k : Nat} (hx : x.val ≠ 0) (h : 2 ^ k ∣ x.val) :
+    k < 32 := by
+  have hle : 2 ^ k ≤ x.val := Nat.le_of_dvd (by omega) h
+  have hlt := u32_lt x
+  by_contra hk
+  have : 2 ^ 32 ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) (by omega)
+  omega
+
+@[step] theorem limb_twos_spec (x : U32) (hx : x.val ≠ 0) :
+    limb_twos x ⦃ r => r.val < 32 ∧ 2 ^ r.val ∣ x.val ∧ ¬ 2 ^ (r.val + 1) ∣ x.val ⦄ := by
+  induction hm : x.val using Nat.strong_induction_on generalizing x with
+  | _ m ih =>
+    have ih' : ∀ (x' : U32), x'.val < x.val → x'.val ≠ 0 →
+        limb_twos x' ⦃ r => r.val < 32 ∧ 2 ^ r.val ∣ x'.val ∧ ¬ 2 ^ (r.val + 1) ∣ x'.val ⦄ :=
+      fun x' h h0 => ih _ (hm ▸ h) x' h0 rfl
+    rw [limb_twos]
+    have hx0 : ¬ x = 0#u32 := fun h => hx (by simp [h])
+    simp only [hx0, ite_false]
+    step*
+    · have h1 : i.val = 1 := by simp_all
+      norm_num
+      omega
+    · subst hm
+      have hne : i.val ≠ 1 := fun h => ‹¬i = 1#u32› (UScalar.eq_of_val_eq (by simp [h]))
+      have hx2 : x.val = i1.val * 2 := by omega
+      have hd : 2 ^ r.val ∣ x.val := by
+        rw [r_post, hx2, pow_succ]; exact Nat.mul_dvd_mul_right i2_post1 2
+      refine ⟨lt_32_of_two_pow_dvd hx hd, hd, ?_⟩
+      rw [r_post, hx2, pow_succ]
+      intro h; exact i2_post2 (Nat.dvd_of_mul_dvd_mul_right (by norm_num) h)
+  
+@[step] theorem limb_common_twos_spec (x y : U32) (hxy : x.val ≠ 0 ∨ y.val ≠ 0) :
+    limb_common_twos x y ⦃ s => s.val < 32 ∧ 2 ^ s.val ∣ x.val ∧ 2 ^ s.val ∣ y.val ∧
+      (¬ 2 ^ (s.val + 1) ∣ x.val ∨ ¬ 2 ^ (s.val + 1) ∣ y.val) ⦄ := by
+  rw [limb_common_twos]
+  split
+  · have hx : x.val = 0 := by simp_all
+    have hy : y.val ≠ 0 := by omega
+    step*
+    rw [hx]
+    exact ⟨‹_›, dvd_zero _, ‹_›, Or.inr ‹_›⟩
+  · have hx : x.val ≠ 0 := fun h => ‹¬x = 0#u32› (UScalar.eq_of_val_eq (by simp [h]))
+    split
+    · have hy : y.val = 0 := by simp_all
+      step*
+      rw [hy]
+      exact ⟨‹_›, ‹_›, dvd_zero _, Or.inl ‹_›⟩
+    · have hy : y.val ≠ 0 := fun h => ‹¬y = 0#u32› (UScalar.eq_of_val_eq (by simp [h]))
+      step*
+      · exact ⟨p_post, p_post1, Nat.pow_dvd_of_le_of_pow_dvd (by scalar_tac) q_post1, Or.inl p_post2⟩
+      · exact ⟨q_post, Nat.pow_dvd_of_le_of_pow_dvd (by scalar_tac) p_post1, q_post1, Or.inr q_post2⟩
+
+@[step] theorem nat_is_odd_spec (a : Limbs) : nat_is_odd a ⦃ b => (b ↔ a.val % 2 = 1) ⦄ := by
+  unfold nat_is_odd
+  split <;> step*
+  · simp
+  · rw [decide_eq_true_eq, u32_eq_iff_val, Limbs.val_cons]
+    have : (1#u32).val = 1 := rfl
+    omega
+
+@[step] theorem nat_odd_part_spec (a : Limbs) (ha : a.val ≠ 0) :
+    nat_odd_part a ⦃ o => o.val % 2 = 1 ∧ ∃ j, a.val = o.val * 2 ^ j ⦄ := by
+  induction a with
+  | Nil => simp at ha
+  | Cons x xs ih =>
+    rw [nat_odd_part]
+    split
+    · have hx : x.val = 0 := by simp_all
+      have hxs : xs.val ≠ 0 := by simp only [Limbs.val_cons] at ha; omega
+      apply WP.spec_mono (ih hxs)
+      rintro o ⟨hodd, j, hj⟩
+      refine ⟨hodd, j + 32, ?_⟩
+      rw [Limbs.val_cons, hx, hj, pow_add]; ring
+    · have hx : x.val ≠ 0 := fun h => ‹¬x = 0#u32› (UScalar.eq_of_val_eq (by simp [h]))
+      step
+      apply WP.spec_mono (nat_shr_spec _ _)
+      intro r r_post
+      have hd : 2 ^ i.val ∣ (Limbs.Cons x xs).val :=
+        (two_pow_dvd_cons_iff (by omega) x xs).2 i_post1
+      have hnd : ¬ 2 ^ (i.val + 1) ∣ (Limbs.Cons x xs).val := by
+        rw [two_pow_dvd_cons_iff (by omega)]; exact i_post2
+      rw [r_post]
+      exact ⟨div_two_pow_odd hd hnd, i.val, (Nat.div_mul_cancel hd).symm⟩
+
+@[step] theorem nat_odd_gcd_loop_spec (a b : Limbs) (hb : b.val % 2 = 1) :
+    nat_odd_gcd_loop a b ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ := by
+  induction hm : a.val + b.val using Nat.strong_induction_on generalizing a b with
+  | _ m ih =>
+    have ih' : ∀ (a' b' : Limbs), a'.val + b'.val < a.val + b.val → b'.val % 2 = 1 →
+        nat_odd_gcd_loop a' b' ⦃ r => r.val = Nat.gcd a'.val b'.val ∧ r.Trim ⦄ :=
+      fun a' b' h hb' => ih _ (hm ▸ h) a' b' hb' rfl
+    rw [nat_odd_gcd_loop]
+    step
+    split
+    · have ha : a.val = 0 := by simp_all
+      apply WP.spec_mono (nat_trim_spec b)
+      rintro t ⟨ht, htr⟩
+      rw [ha, Nat.gcd_zero_left]; exact ⟨ht, htr⟩
+    · have ha : a.val ≠ 0 := by simp_all
+      step
+      have hodd := o_post
+      have hj := o_post1
+      have hcop : Nat.Coprime (2 ^ j) b.val :=
+        Nat.Coprime.pow_left j (Nat.coprime_two_left.mpr (Nat.odd_iff.mpr hb))
+      have hg : Nat.gcd a.val b.val = Nat.gcd o.val b.val := by
+        rw [hj]; exact Nat.Coprime.gcd_mul_right_cancel o.val hcop
+      have hoa : o.val ≤ a.val := by rw [hj]; exact Nat.le_mul_of_pos_right _ (Nat.two_pow_pos j)
+      step
+      split
+      · have hlt : o.val < b.val := compare_lt_iff_lt.1 o1_post.symm
+        step
+        apply WP.spec_mono (ih' a1 o (by omega) hodd)
+        rintro r ⟨hr, htr⟩
+        refine ⟨?_, htr⟩
+        rw [hr, a1_post, hg, Nat.sub_zero, Nat.gcd_sub_self_left (by omega), Nat.gcd_comm]
+      · have heq : o.val = b.val := compare_eq_iff_eq.1 o1_post.symm
+        apply WP.spec_mono (nat_trim_spec b)
+        rintro t ⟨ht, htr⟩
+        rw [hg, heq, Nat.gcd_self]; exact ⟨ht, htr⟩
+      · have hgt : b.val < o.val := compare_gt_iff_gt.1 o1_post.symm
+        step
+        apply WP.spec_mono (ih' a1 b (by omega) hb)
+        rintro r ⟨hr, htr⟩
+        refine ⟨?_, htr⟩
+        rw [hr, a1_post, hg, Nat.sub_zero, Nat.gcd_sub_self_left (by omega)]
+
+@[step] theorem nat_odd_gcd_spec (a b : Limbs) (hb : b.val % 2 = 1) :
+    nat_odd_gcd a b ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ :=
+  nat_odd_gcd_loop_spec a b hb
+
+@[step] theorem nat_gcd_twos_spec (a b : Limbs) (s : U32)
+    (ha : 2 ^ s.val ∣ a.val) (hb : 2 ^ s.val ∣ b.val)
+    (hodd : ¬ 2 ^ (s.val + 1) ∣ a.val ∨ ¬ 2 ^ (s.val + 1) ∣ b.val) :
+    nat_gcd_twos a b s ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ := by
+  rw [nat_gcd_twos]
+  step
+  step
+  step
+  have hA : a.val = a2.val * 2 ^ s.val := by rw [a2_post]; exact (Nat.div_mul_cancel ha).symm
+  have hB : b.val = b2.val * 2 ^ s.val := by rw [b2_post]; exact (Nat.div_mul_cancel hb).symm
+  have hgab : Nat.gcd a.val b.val = Nat.gcd a2.val b2.val * 2 ^ s.val := by
+    rw [hA, hB, Nat.gcd_mul_right]
+  split
+  · have hb2 : b2.val % 2 = 1 := b1_post.1 (by assumption)
+    step
+    step
+    apply WP.spec_mono (nat_trim_spec _)
+    rintro t ⟨ht, htr⟩
+    exact ⟨by rw [ht, l_post, g_post, hgab], htr⟩
+  · have ha2 : a2.val % 2 = 1 := by
+      rcases hodd with h | h
+      · rw [a2_post]; exact div_two_pow_odd ha h
+      · exfalso; apply ‹¬b1 = true›; rw [b1_post, b2_post]; exact div_two_pow_odd hb h
+    step
+    step
+    apply WP.spec_mono (nat_trim_spec _)
+    rintro t ⟨ht, htr⟩
+    exact ⟨by rw [ht, l_post, g_post, hgab, Nat.gcd_comm], htr⟩
+
+@[step] theorem nat_binary_gcd_spec (a b : Limbs) :
+    nat_binary_gcd a b ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ := by
+  induction a generalizing b with
+  | Nil =>
+    unfold nat_binary_gcd
+    step
+    split
+    · apply WP.spec_mono (nat_trim_spec b)
+      rintro t ⟨ht, htr⟩
+      rw [Limbs.val_nil, Nat.gcd_zero_left]; exact ⟨ht, htr⟩
+    · simp_all
+  | Cons x xs ih =>
+    unfold nat_binary_gcd
+    step
+    split
+    · have ha : (Limbs.Cons x xs).val = 0 := by simp_all
+      apply WP.spec_mono (nat_trim_spec b)
+      rintro t ⟨ht, htr⟩
+      rw [ha, Nat.gcd_zero_left]; exact ⟨ht, htr⟩
+    · have ha : (Limbs.Cons x xs).val ≠ 0 := by simp_all
+      step
+      split
+      · have hb : b.val = 0 := by simp_all
+        apply WP.spec_mono (nat_trim_spec _)
+        rintro t ⟨ht, htr⟩
+        rw [hb, Nat.gcd_zero_right]; exact ⟨ht, htr⟩
+      · have hb : b.val ≠ 0 := by simp_all
+        cases b with
+        | Nil => simp at hb
+        | Cons y ys =>
+          simp only []
+          have twos : ∀ (sv : U32), sv.val < 32 → 2 ^ sv.val ∣ x.val → 2 ^ sv.val ∣ y.val →
+              (¬ 2 ^ (sv.val + 1) ∣ x.val ∨ ¬ 2 ^ (sv.val + 1) ∣ y.val) →
+              nat_gcd_twos (Limbs.Cons x xs) (Limbs.Cons y ys) sv ⦃ r =>
+                r.val = Nat.gcd (Limbs.Cons x xs).val (Limbs.Cons y ys).val ∧ r.Trim ⦄ := by
+            intro sv h32 hx hy hodd
+            apply nat_gcd_twos_spec _ _ sv
+            · exact (two_pow_dvd_cons_iff (by omega) x xs).2 hx
+            · exact (two_pow_dvd_cons_iff (by omega) y ys).2 hy
+            · rw [two_pow_dvd_cons_iff (by omega), two_pow_dvd_cons_iff (by omega)]; exact hodd
+          split
+          · have hx : x.val = 0 := by simp_all
+            split
+            · have hy : y.val = 0 := by simp_all
+              have hxs : xs.val ≠ 0 := by simp only [Limbs.val_cons] at ha; omega
+              step with ih ys as ⟨l, hl, hlt⟩
+              apply WP.spec_mono (cons_spec _ _)
+              intro c l_post
+              refine ⟨?_, ?_⟩
+              · rw [l_post, Limbs.val_cons, Limbs.val_cons, Limbs.val_cons, hl, hx, hy]
+                simp only [Nat.zero_add, show (0#u32).val = 0 from rfl]
+                rw [Nat.gcd_mul_left]
+              · rw [l_post, Limbs.Trim]
+                refine ⟨hlt, fun h => ?_⟩
+                have : l.val = 0 := (Limbs.Trim.eq_nil_iff hlt).1 h
+                rw [hl] at this
+                exact absurd (Nat.eq_zero_of_gcd_eq_zero_left this) hxs
+            · have hy : y.val ≠ 0 := fun h => ‹¬y = 0#u32› (UScalar.eq_of_val_eq (by simp [h]))
+              step
+              exact twos i i_post i_post1 i_post2 i_post3
+          · have hx : x.val ≠ 0 := fun h => ‹¬x = 0#u32› (UScalar.eq_of_val_eq (by simp [h]))
+            step
+            exact twos i i_post i_post1 i_post2 i_post3
+
+@[step] theorem nat_gcd_spec (a b : Limbs) :
+    nat_gcd a b ⦃ r => r.val = Nat.gcd a.val b.val ∧ r.Trim ⦄ := by
+  rw [nat_gcd]
+  step*
 
 end num
 

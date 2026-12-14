@@ -65,9 +65,8 @@ theorem Integer.bits_ok (a : Integer) : ∃ b, Integer.bits a = ok b := by
 
 theorem Rational.bits_ok (a : Rational) : ∃ b, Rational.bits a = ok b := by
   unfold Rational.bits
-  rw [Rational.numerator_spec, Rational.denominator_spec]
-  obtain ⟨n, hn⟩ := Integer.bits_ok (Integer.ofInt a.toRat.num)
-  obtain ⟨d, hd⟩ := Integer.bits_ok (Integer.ofInt (a.toRat.den : Int))
+  obtain ⟨n, hn⟩ := Integer.bits_ok a.numer
+  obtain ⟨d, hd⟩ := Integer.bits_ok a.denom
   simp only [hn, hd, bind_ok]
   have : (do
       let i2 ← core.num.U64.MAX - d

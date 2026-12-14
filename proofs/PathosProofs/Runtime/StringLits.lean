@@ -422,6 +422,11 @@ theorem Store.construct_binary_spec' (s : Store) {a0 a1 : Term} {w n : Int}
   obtain ⟨r, hr, hrv⟩ := num.Integer.to_u32_spec (num.Integer.ofInt w)
   rw [hr]
   simp only [num.Integer.toInt_ofInt, hfit, and_self, ite_true] at hrv
+  simp only [Std.bind_ok, lift]
+  -- a width past `Limits::bits` is refused, the store as it was
+  split
+  · simp only [WP.dspec_ok, WP.uncurry'_pair]
+    exact ⟨hinv, Store.Grows.refl s, trivial⟩
   simp only [Std.bind_ok, bitvec.BitVec.new, num.Integer.mod_by_pow2_spec, num.Integer.toInt_ofInt]
   have hpow : ((2 : Int) ^ r.val) = 2 ^ w.toNat := by
     have : r.val = w.toNat := by omega
