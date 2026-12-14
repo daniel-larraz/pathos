@@ -133,13 +133,19 @@ source "$root/difftest.env"
 # Intel no longer supported) and #325 (e13c7a42): ethos-eoc writes only the
 # SMT-LIB theories a calculus uses, which logos pins since cvc5/logos#566
 # (CpcMini's Lean, and so its crate, lose Map, Set and RegLan; the CPC's Lean
-# and crate stay the same).
-default_rev=e13c7a42f7a380a074f47eba6ddfc10f8b92644b
+# and crate stay the same); then #327 (ethos-eoc for further signatures, and
+# the docs) and #328 (5998e6c0: the policies of premise lists with a nil
+# that is not a single term; src/ and tests/, the checking itself, which the
+# harness follows only when REFERENCE_REV moves), neither of which changes
+# what rust-meta writes, and #329 (01cb82e7): the runtime's own integers and
+# rationals, bounded by Limits::bits, which pathos proves (Malachite only as
+# an option); logos pins 01cb82e7 since cvc5/logos#569.
+default_rev=01cb82e794792c544ce6307be79c5a5064db7578
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=e13c7a42f7a380a074f47eba6ddfc10f8b92644b
-mini_logos_rev=03240ccd6290e4543d6bcb53124083acb1bb720a
+mini_default_rev=01cb82e794792c544ce6307be79c5a5064db7578
+mini_logos_rev=2d3a3a9635047ab420211aa578b7c970b29a1504
 
 # The programs whose results the CPC checker does not cache although
 # rust-meta would (its list walks with one recursive call, whose arguments

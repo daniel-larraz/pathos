@@ -9,8 +9,8 @@ logos's signature. `crates/pathos` builds its input and calls it.
 
 | Generated from | |
 | --- | --- |
-| Ethos (`ethos-eoc`, `tools/eoc/driver.py rust`, the runtime in `plugins/rust_meta/runtime`) | `e27167d64ae1151d84cd11d02636bc1eceaf57ee` |
-| logos (`install/defs/Cpc.cached.eo`, with `Cpc.eos` as `--semantics` and `smt.eos` as `--smt-semantics`) | `03240ccd6290e4543d6bcb53124083acb1bb720a` |
+| Ethos (`ethos-eoc`, `tools/eoc/driver.py rust`, the runtime in `plugins/rust_meta/runtime`) | `01cb82e794792c544ce6307be79c5a5064db7578` |
+| logos (`install/defs/Cpc.cached.eo`, with `Cpc.eos` as `--semantics` and `smt.eos` as `--smt-semantics`) | `2d3a3a9635047ab420211aa578b7c970b29a1504` |
 
 `Cpc.cached.eo` is a copy of that signature: `crates/pathos` builds it in
 and reads proofs against it, so that the names it gives the checker are the

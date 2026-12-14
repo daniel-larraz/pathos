@@ -295,10 +295,6 @@ def __eo_gt.case_2 : Term -> Term -> Option (Term)
 def __eo_cmp.case_0 : Term -> Term -> Option (Term)
   | a, b => some ((Term.Boolean (native_tcmp a b)))
 
-def __eo_nameof.case_0 : Term -> Option (Term)
-  | (Term.Var s T) => some (s)
-  | _ => none
-
 def __eo_is_var_internal.case_0 : Term -> Option (Term)
   | (Term.Var s T) => some ((Term.Boolean true))
   | _ => none
@@ -470,15 +466,6 @@ def __eo_list_diff_rec.case_0 : Term -> Term -> Option (Term)
 def __eo_list_diff_rec.case_1 : Term -> Term -> Option (Term)
   | nil, z => some (nil)
 
-def __eo_list_inter_rec.case_0 : Term -> Term -> Option (Term)
-  | (Term.Apply (Term.Apply f x) y), z => some (
-    let _v0 := (__eo_list_erase_rec z x)
-    (__eo_prepend_if (__eo_not (__eo_eq _v0 z)) f x (__eo_list_inter_rec y _v0)))
-  | _, _ => none
-
-def __eo_list_inter_rec.case_1 : Term -> Term -> Option (Term)
-  | nil, z => some (nil)
-
 def __eo_list_singleton_elim_2.case_0 : Term -> Option (Term)
   | (Term.Apply (Term.Apply f x) y) => some ((__eo_ite (__eo_is_list_nil f y) x (Term.Apply (Term.Apply f x) y)))
   | _ => none
@@ -509,23 +496,12 @@ def __typed_list_element_type.case_0 : Term -> Option (Term)
   | (Term.Apply (Term.UOp UserOp._at__at_TypedList) T) => some (T)
   | _ => none
 
-def __evaluate_internal.case_0 : Term -> Term -> Option (Term)
-  | t, (Term.Apply (Term.Apply Term.__eo_List_cons tev) Term.__eo_List_nil) => some (tev)
-  | _, _ => none
-
 def __get_arg_list_rec.case_0 : Term -> Term -> Option (Term)
   | (Term.Apply f x), acc => some ((__get_arg_list_rec f (Term.Apply (Term.Apply Term.__eo_List_cons x) acc)))
   | _, _ => none
 
 def __get_arg_list_rec.case_1 : Term -> Term -> Option (Term)
   | y, acc => some (acc)
-
-def __is_app.case_0 : Term -> Term -> Option (Term)
-  | f, (Term.Apply g x) => some ((__is_app f g))
-  | _, _ => none
-
-def __is_app.case_1 : Term -> Term -> Option (Term)
-  | f, x => some ((__eo_eq f x))
 
 def __is_var_list.case_0 : Term -> Option (Term)
   | (Term.Apply (Term.Apply Term.__eo_List_cons x) xs) => some ((__eo_ite (__eo_is_var x) (__is_var_list xs) (Term.Boolean false)))
@@ -7033,14 +7009,6 @@ def __run_evaluate.case_76 : Term -> Option (Term)
 
 def __run_evaluate.case_77 : Term -> Option (Term)
   | z => some (z)
-
-def __evaluate_list.case_0 : Term -> Option (Term)
-  | (Term.Apply (Term.Apply Term.__eo_List_cons t) ts) => some ((__eo_mk_apply (__eo_mk_apply Term.__eo_List_cons (__run_evaluate t)) (__evaluate_list ts)))
-  | _ => none
-
-def __evaluate_list.case_1 : Term -> Option (Term)
-  | Term.__eo_List_nil => some (Term.__eo_List_nil)
-  | _ => none
 
 def __eo_prog_evaluate.case_0 : Term -> Option (Term)
   | t => some ((__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) t) (__run_evaluate t)))
