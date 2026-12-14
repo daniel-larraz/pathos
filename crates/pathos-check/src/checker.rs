@@ -436,6 +436,14 @@ impl Checker {
         ov.push(e);
     }
 
+    /// Takes back the mark that [`Checker::add_overload`] put on `t`.
+    pub fn forget_overload(&mut self, t: Term) {
+        if let Some(ai) = self.app.get_mut(&t) {
+            ai.overloaded = false;
+            ai.overload_name.clear();
+        }
+    }
+
     /// The name under whose overloads applications of `t` are resolved, if
     /// `t` was ever bound as an overload ([`Checker::add_overload`]).
     pub fn overload_name(&self, t: Term) -> Option<&str> {

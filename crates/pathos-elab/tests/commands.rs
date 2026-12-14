@@ -598,6 +598,41 @@ fn define_cannot_overload_a_name() {
     );
 }
 
+/// The proof of a step whose name is reused is marked as overloaded; once
+/// no name is bound to it, at the end of its scope, a proof of the same
+/// formula is not (Ethos #328, which erases the attributes of the terms it
+/// deletes; overload-reuse-step-name.eo). While another name is bound to
+/// it, it stays marked, as in Ethos.
+#[test]
+fn a_reused_step_name_does_not_outlive_its_scope() {
+    let sig = "(declare-const or (-> Bool Bool Bool) :right-assoc-nil false)
+(declare-const => (-> Bool Bool Bool) :right-assoc)
+(declare-const a Bool)
+(declare-const b Bool)
+(declare-rule or-intro ((F Bool) (G Bool)) :premises (F) :args (G) :conclusion (or F G))
+(declare-rule scope ((F Bool) (G Bool)) :assumption F :premises (G) :conclusion (=> F G))
+(assume q a)
+";
+    let scope = "(assume-push @a a)
+(step @p (or a a) :rule or-intro :premises (@a) :args (a))
+(step @p (or a b) :rule or-intro :premises (@a) :args (b))
+(step-pop @r (=> a a) :rule scope :premises (@a))
+";
+    let step = "(step @s (or a b) :rule or-intro :premises (q) :args (b))\n";
+    let r = run(&format!("{sig}{scope}{step}(define x () (@s a))"));
+    assert_eq!(r.result, Ok(false));
+    assert!(r.warnings.is_empty(), "{:?}", r.warnings);
+    let r = run(&format!("{sig}{step}{scope}(define x () (@s a))"));
+    assert_eq!(r.result, Ok(false));
+    assert_eq!(
+        r.warnings,
+        [
+            "No overload found when constructing application [(eo::pf (_ (_ or a) (_ (_ or b) \
+          false))), a]"
+        ]
+    );
+}
+
 #[test]
 fn deep_terms_do_not_overflow_the_stack() {
     // 200,000 nested applications: parsed, typed and printed iteratively.
