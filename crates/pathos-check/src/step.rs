@@ -74,27 +74,17 @@ impl Checker {
         if let Some(pl_cons) = pl_cons {
             // The premises (eo::pf F1) ... (eo::pf Fn) are collected into
             // (eo::pf (and F1 ... Fn)), for the :premise-list operator `and`.
-            let mut achildren = vec![pl_cons];
+            // This is a list also for n = 1 (cvc5/ethos#328): one premise F1
+            // is (_ and F1 true) even if `and` is marked
+            // :right-assoc-non-singleton-nil, and no premises the nil.
+            let mut fs = Vec::with_capacity(step.premises.len());
             for &e in step.premises {
                 if self.store.kind(e) != Kind::PROOF {
                     fail!("Provided premise is not a proof");
                 }
-                achildren.push(self.store.child(e, 0));
+                fs.push(self.store.child(e, 0));
             }
-            let ap = if achildren.len() == 1 {
-                // no premises: the nil terminator
-                let nil = match self.app_info(pl_cons) {
-                    Some(aic) if aic.attr.is_list_nil() => aic.cons,
-                    _ => None,
-                };
-                let Some(nil) = nil else {
-                    let s = self.show(pl_cons);
-                    fail!("Premise list constructor {s} has no nil element");
-                };
-                nil
-            } else {
-                self.mk_expr(Kind::APPLY, &achildren)
-            };
+            let ap = self.mk_op_list(pl_cons, &fs);
             let pf = self.mk_proof(ap);
             children.push(pf);
         } else {

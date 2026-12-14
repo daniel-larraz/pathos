@@ -423,6 +423,84 @@ fn overloads_compute_their_own_parameterized_nil() {
     assert_eq!(r.result, Ok(false));
 }
 
+/// The premises of a `:premise-list` rule are a list also if there is one,
+/// and the operator is marked `:right-assoc-non-singleton-nil` (Ethos #328,
+/// premise-list-non-singleton.eo): one premise `a` is `(_ and a true)`, so
+/// a premise `(and a b)` is not taken to be the two premises `a` and `b`.
+#[test]
+fn a_premise_list_of_one_premise_is_not_collapsed() {
+    let sig = "(declare-const and (-> Bool Bool Bool) :right-assoc-non-singleton-nil true)
+(declare-rule and-intro ((F Bool)) :premise-list F and :conclusion F)
+(declare-rule first ((F Bool) (Fs Bool :list)) :premise-list (_ and F Fs) and :conclusion F)
+(declare-const a Bool)
+(declare-const b Bool)
+(assume p0 a)
+(assume p2 (and a b))
+(step s0 true :rule and-intro :premises ())
+(step s1 (_ and a true) :rule and-intro :premises (p0))
+(step s2 (_ and (and a b) true) :rule and-intro :premises (p2))
+(step s3 (and a b) :rule first :premises (p2))
+";
+    assert_eq!(run(sig).result, Ok(false));
+    let r = run(&format!("{sig}(step s4 a :rule and-intro :premises (p0))"));
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:12.42: Unexpected conclusion for rule and-intro:\n    Proves: (_ (_ and a) \
+         true)\n  Expected: a\n"
+    );
+}
+
+/// The lists built for `:arg-list`, `:binder` and `:let-binder`
+/// applications are not collapsed either (Ethos #328,
+/// arg-list-non-singleton.eo and binder-non-singleton.eo); what the user
+/// writes is: `(and a)` is `a`.
+#[test]
+fn argument_and_binder_lists_of_one_element_are_not_collapsed() {
+    let sig = "(declare-const and (-> Bool Bool Bool) :right-assoc-non-singleton-nil true)
+(declare-const f (-> Bool Bool) :arg-list and)
+(declare-const a Bool)
+(declare-const b Bool)
+(declare-const Int Type)
+(declare-const @List Type)
+(declare-const @nil @List)
+(declare-parameterized-const @cons ((T Type :implicit)) (-> T @List @List) :right-assoc-non-singleton-nil @nil)
+(declare-parameterized-const @pair ((U Type :implicit) (T Type :implicit)) (-> U T @List))
+(declare-const forall (-> @List Bool Bool) :binder @cons)
+(declare-const let (-> @List Bool Bool) :let-binder (@pair @cons))
+(declare-const P (-> Int Bool))
+(define t1 () (f a) :is_eq (_ f (_ and a true)))
+(define t2 () (f a b) :is_eq (_ f (and a b)))
+(define t3 () (forall ((x Int)) (P x)) :is_eq (forall (_ @cons (eo::var \"x\" Int) @nil) (P (eo::var \"x\" Int))))
+(define t4 () (let ((y a)) y) :is_eq (let (_ @cons (@pair (eo::var \"y\" Bool) a) @nil) (eo::var \"y\" Bool)))
+(define t5 () (and a) :is_eq a)
+";
+    assert_eq!(run(sig).result, Ok(false));
+    let r = run(&format!("{sig}(define t6 () (f a) :is_eq (_ f a))"));
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:18.34: Terms are not equal:\nExpression: (_ f (_ (_ and a) true))\nTarget \
+         expression: (_ f a)\n\n"
+    );
+}
+
+/// The operator of a `:premise-list` may be overloaded after the rule is
+/// declared: the premises are still built with it (Ethos #328,
+/// premise-list-overload-after.eo).
+#[test]
+fn a_premise_list_operator_may_be_overloaded_afterwards() {
+    let r = run("(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const and (-> Bool Bool Bool) :right-assoc-non-singleton-nil true)
+(declare-rule r ((F Bool)) :premise-list F and :conclusion F)
+(declare-const a Bool)
+(define a-list () (_ and a true))
+(declare-const and (-> Int Int Int) :right-assoc-nil 0)
+(assume p0 a)
+(step s0 true :rule r :premises ())
+(step s1 a-list :rule r :premises (p0))");
+    assert_eq!(r.result, Ok(false));
+}
+
 #[test]
 fn deep_terms_do_not_overflow_the_stack() {
     // 200,000 nested applications: parsed, typed and printed iteratively.
