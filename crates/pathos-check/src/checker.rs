@@ -445,6 +445,12 @@ impl Checker {
         }
     }
 
+    /// Whether `t` is one of the terms that an overloaded name is bound to,
+    /// the first one included (`State::isOverloaded`).
+    pub fn is_overloaded(&self, t: Term) -> bool {
+        self.overloads.values().any(|ov| ov.contains(&t))
+    }
+
     /// The terms `name` is bound to, oldest first, if there are several.
     pub fn overloads_of(&self, name: &str) -> &[Term] {
         self.overloads.get(name).map_or(&[], Vec::as_slice)

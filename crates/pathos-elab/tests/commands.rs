@@ -501,6 +501,89 @@ fn a_premise_list_operator_may_be_overloaded_afterwards() {
     assert_eq!(r.result, Ok(false));
 }
 
+/// The operator of a `:premise-list` must have a ground nil terminator and
+/// take formulas as its elements (Ethos #328): `:right-assoc` operators
+/// and nils with parameters are refused where the rule is declared.
+#[test]
+fn a_premise_list_operator_needs_a_ground_nil_and_formulas() {
+    let cases = [
+        (
+            "(declare-const and (-> Bool Bool Bool) :right-assoc)
+(declare-rule r ((F Bool)) :premise-list F and :conclusion F)",
+            "Error: t.eo:2.44: Expected an n-ary operator with a ground nil terminator for \
+             :premise-list, got and\n",
+        ),
+        (
+            "(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const plus (-> Int Int Int) :right-assoc-nil 0)
+(declare-rule r ((F Int)) :premise-list F plus :conclusion true)",
+            "Error: t.eo:4.43: Expected an operator that takes formulas as its elements for \
+             :premise-list, got plus\n",
+        ),
+        (
+            "(declare-const List (-> Type Type))
+(declare-parameterized-const nil ((T Type)) (List T))
+(declare-parameterized-const cons ((T Type :implicit)) (-> T (List T) (List T)) :right-assoc-nil (nil T))
+(declare-rule r ((F (List Bool))) :premise-list F cons :conclusion true)",
+            "Error: t.eo:4.51: Expected an n-ary operator with a ground nil terminator for \
+             :premise-list, got cons\n",
+        ),
+    ];
+    for (input, err) in cases {
+        assert_eq!(run(input).result.unwrap_err(), err, "{input}");
+    }
+}
+
+/// The operators given to `:premise-list`, `:chainable`, `:pairwise`,
+/// `:arg-list`, `:binder` and `:let-binder` must be symbols that are not
+/// overloaded where they are given (Ethos #328), the overload declared
+/// first included, so `eo::as` and `as` cannot choose one.
+#[test]
+fn list_operators_must_be_symbols_that_are_not_overloaded() {
+    let cases = [
+        (
+            "(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const and (-> Bool Bool Bool) :right-assoc-nil true)
+(declare-const and (-> Int Int Int) :right-assoc-nil 0)
+(declare-rule r ((F Bool)) :premise-list F (eo::as and (-> Bool Bool Bool)) :conclusion F)",
+            "Error: t.eo:5.75: Expected a symbol that is not overloaded for :premise-list, got \
+             and\n",
+        ),
+        (
+            "(declare-const and (-> Bool Bool Bool) :right-assoc-nil true)
+(declare-const and (-> Bool Bool) )
+(declare-parameterized-const = ((T Type :implicit)) (-> T T Bool) :chainable and)",
+            "Error: t.eo:3.78: Expected a symbol that is not overloaded for :chainable, got and\n",
+        ),
+        (
+            "(declare-const Int Type)
+(declare-const @List Type)
+(declare-const @nil @List)
+(declare-const @pair (-> Int Int Int))
+(declare-const @cons (-> Int @List @List) :right-assoc-nil @nil)
+(declare-const @cons (-> Bool @List @List) :right-assoc-nil @nil)
+(declare-const let (-> @List Bool Bool) :let-binder (@pair @cons))",
+            "Error: t.eo:7.65: Expected a symbol that is not overloaded for :let-binder, got \
+             @cons\n",
+        ),
+        (
+            "(declare-const Int Type)
+(declare-const @List Type)
+(declare-const @nil @List)
+(declare-const @cons (-> Int @List @List) :right-assoc-nil @nil)
+(declare-const @cons (-> Bool @List @List) :right-assoc-nil @nil)
+(declare-const forall (-> @List Bool Bool) :binder (as @cons @List))",
+            "Error: t.eo:6.67: Expected a symbol that is not overloaded for :binder, got (as @cons \
+             @List)\n",
+        ),
+    ];
+    for (input, err) in cases {
+        assert_eq!(run(input).result.unwrap_err(), err, "{input}");
+    }
+}
+
 #[test]
 fn deep_terms_do_not_overflow_the_stack() {
     // 200,000 nested applications: parsed, typed and printed iteratively.
