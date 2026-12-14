@@ -106,6 +106,13 @@ jobs:
       - name: Tests (release)
         run: cargo test --locked --release
 
+      # The same checker on malachite's numbers (crates/pathos's feature
+      # `malachite`, for comparisons): it must still build, lint and pass.
+      - name: Clippy and tests (release), the checker on malachite's numbers
+        run: |
+          cargo clippy --locked --all-targets -p pathos --features malachite -- -D warnings
+          cargo test --locked --release -p pathos --features malachite
+
   # generated/cpc-checker and generated/cpcmini-checker are never edited by
   # hand: regenerate each from the Ethos and logos commits its GENERATED.md
   # names and compare.

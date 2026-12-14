@@ -10,7 +10,7 @@ The table of terms compares the data of two terms with `Store.same_data`,
 which is written out in the runtime (the derived `==` on a term's data is
 not in the subset that is translated). This file proves that it answers
 `true` exactly when the two are equal, from the equality of the numbers
-that `Trusted.lean` states.
+(`Num/Integer.lean`, `Num/Rational.lean`).
 -/
 
 @[expose] public section
@@ -19,29 +19,11 @@ namespace pathos_compiled_checker
 
 open Aeneas Aeneas.Std Result
 
-theorem num.Integer.toInt_inj {a b : num.Integer} : a.toInt = b.toInt ↔ a = b := by
-  constructor
-  · intro h
-    rw [← num.Integer.ofInt_toInt a, ← num.Integer.ofInt_toInt b, h]
-  · intro h; rw [h]
-
-theorem num.Rational.toRat_inj {a b : num.Rational} : a.toRat = b.toRat ↔ a = b := by
-  constructor
-  · intro h
-    rw [← num.Rational.ofRat_toRat a, ← num.Rational.ofRat_toRat b, h]
-  · intro h; rw [h]
-
 @[step]
 theorem num.Integer.eq_iff (a b : num.Integer) :
     num.Integer.Insts.CoreCmpPartialEqInteger.eq a b ⦃ r => (r = true ↔ a = b) ⦄ := by
   rw [num.Integer.eq_spec]
   simp [num.Integer.toInt_inj]
-
-@[step]
-theorem num.Rational.eq_iff (a b : num.Rational) :
-    num.Rational.Insts.CoreCmpPartialEqRational.eq a b ⦃ r => (r = true ↔ a = b) ⦄ := by
-  rw [num.Rational.eq_spec]
-  simp [num.Rational.toRat_inj]
 
 @[step]
 theorem bitvec.BitVec.eq_iff (a b : bitvec.BitVec) :

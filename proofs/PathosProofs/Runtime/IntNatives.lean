@@ -214,7 +214,18 @@ theorem Store.native_spec_int_pow2 (s : Store) (args : Slice Term) {a : Term} {x
         have : u.val = x.toNat := by omega
         rw [this]; simp
       rw [hpow]
-      exact Store.raw_int_spec s _ hinv h64
+      -- 2^n has n + 1 binary digits: past `limits.bits`, an error
+      simp only [and_self, decide_true, ite_true, lift, Std.bind_ok]
+      have hadd : (core.convert.num.FromU64U32.from u + 1#u64) ⦃ _ => True ⦄ := by
+        have : (core.convert.num.FromU64U32.from u).val = u.val := by
+          simp [core.convert.num.FromU64U32.from_val_eq]
+        step*
+      obtain ⟨i3, hi3, -⟩ := spec_returns hadd
+      rw [hi3]; simp only [Std.bind_ok]
+      split
+      · simp only [WP.dspec_ok, WP.uncurry'_pair]
+        exact ⟨hinv, Store.Grows.refl s, trivial⟩
+      · exact Store.raw_int_spec s _ hinv h64
     · simp only [hf, decide_false, Bool.false_eq_true, ite_false, Std.bind_ok, WP.dspec_ok,
         WP.uncurry'_pair]
       exact ⟨hinv, Store.Grows.refl s, trivial⟩

@@ -1,159 +1,32 @@
 module
 public import MiniChecker.Runtime
 public import Mathlib.Data.Rat.Floor
-public import Mathlib.Data.Int.Bitwise
+public import PathosProofs.Num.Integer
+public import PathosProofs.Num.Rational
 
 /-!
-# What the proofs trust about the checker's Rust
+# What the proofs trust about the checker's Rust: nothing more
 
-Charon and Aeneas translate all of the compiled checker except two modules,
-which they leave as axioms without a meaning: `num.rs`, the integers and
-rationals over `malachite`, and `front.rs`, which works on text and which
-the checking functions no longer call (the names of constants are built in
-`native.rs` and proved, Runtime/ConstNames.lean). This file says what the
-functions of `num.rs` compute. Every statement here is
-an **axiom**: nothing checks it against the Rust. It is, with Lean's own
-axioms and logos's, everything that a theorem of `PathosProofs` rests on
-beyond what Charon and Aeneas did (`scripts/proofs-axioms` checks that).
+Charon and Aeneas translate all of the compiled checker except `front.rs`,
+which works on text and which the checking functions no longer call (the
+names of constants are built in `native.rs` and proved,
+Runtime/ConstNames.lean). The integers and rationals of `num.rs` are
+limbs in Rust that Aeneas translates like the rest, and what they compute
+is proved, not assumed:
 
-How to read it against `generated/cpcmini-checker/src/num.rs`:
+* `Num/Defs.lean`: what a value of `num.Integer` and of `num.Rational`
+  stands for (`toInt`, `toRat`) and the value for a number (`ofInt`,
+  `ofRat`). An `Integer` is a sign and a bijective list of limbs, so
+  `toInt` and `ofInt` are inverse to each other: a value is determined
+  by its number and every integer has one. A `Rational` is a pair; the
+  pair that `ofRat` gives is in lowest terms.
+* `Num/Nat.lean`: the arithmetic on lists of limbs.
+* `Num/Integer.lean`, `Num/Rational.lean`: the statements this file used
+  to assume, under their old names (`num.Integer.add_spec`, ...), now
+  theorems. Each function returns `ok`: Lean's semantics of the translated
+  Rust has no running out of memory.
 
-* `num.Integer` is the mathematical integers and `num.Rational` the
-  rationals: `toInt`/`ofInt` and `toRat`/`ofRat` are inverse to each other.
-  This says that a value of the Rust type is determined by the number it
-  stands for, and that every number has one. (`malachite` keeps integers
-  and rationals in one normal form; a rational is always in lowest terms.)
-* Each function returns `ok`: it does not panic and it ends. For the
-  functions that take an exponent or a shift this ignores running out of
-  memory, which ends the process rather than giving a wrong answer.
-* Where the Rust documents a precondition (`y` must be non-zero), the
-  axiom has it as a hypothesis and nothing is said without it.
-* `hash_code` is only said to return: a Lean function gives equal results
-  on equal arguments, which is all that the table of terms needs.
-* Nothing is said about the functions that print (`Debug`, `Display`),
-  which no checking function calls, nor about `MaybeUninit` and `!=` on
-  `bool`, which Aeneas declares and nothing uses.
+So a theorem of `PathosProofs` rests on Lean's own axioms, logos's and
+what Charon and Aeneas did, and nothing else (`scripts/proofs-axioms`
+checks that). The module stays for the modules that import it.
 -/
-
-@[expose] public section
-
-namespace pathos_compiled_checker
-
-open Aeneas Aeneas.Std Result
-
-namespace num
-
-/-! ## The numbers -/
-
-/-- The integer a value of the Rust type stands for. -/
-axiom Integer.toInt : Integer → Int
-/-- The value of the Rust type for an integer. -/
-axiom Integer.ofInt : Int → Integer
-axiom Integer.toInt_ofInt (z : Int) : (Integer.ofInt z).toInt = z
-axiom Integer.ofInt_toInt (a : Integer) : Integer.ofInt a.toInt = a
-
-/-- The rational a value of the Rust type stands for. -/
-axiom Rational.toRat : Rational → ℚ
-/-- The value of the Rust type for a rational. -/
-axiom Rational.ofRat : ℚ → Rational
-axiom Rational.toRat_ofRat (q : ℚ) : (Rational.ofRat q).toRat = q
-axiom Rational.ofRat_toRat (a : Rational) : Rational.ofRat a.toRat = a
-
-/-! ## `Integer` -/
-
-axiom Integer.clone_spec (a : Integer) :
-  Integer.Insts.CoreCloneClone.clone a = ok a
-
-axiom Integer.eq_spec (a b : Integer) :
-  Integer.Insts.CoreCmpPartialEqInteger.eq a b = ok (decide (a.toInt = b.toInt))
-
-axiom Integer.partial_cmp_spec (a b : Integer) :
-  Integer.Insts.CoreCmpPartialOrdInteger.partial_cmp a b
-    = ok (some (compare a.toInt b.toInt))
-
-axiom Integer.hash_code_spec (a : Integer) : ∃ h, Integer.hash_code a = ok h
-
-axiom Integer.zero_spec : Integer.zero = ok (Integer.ofInt 0)
-axiom Integer.one_spec : Integer.one = ok (Integer.ofInt 1)
-
-axiom Integer.from_u32_spec (v : Std.U32) :
-  Integer.Insts.CoreConvertFromU32.from v = ok (Integer.ofInt v.val)
-
-axiom Integer.from_usize_spec (v : Std.Usize) :
-  Integer.Insts.CoreConvertFromUsize.from v = ok (Integer.ofInt v.val)
-
-/-- The sign: -1, 0 or 1. -/
-axiom Integer.sgn_spec (a : Integer) :
-  ∃ r : Std.I32, Integer.sgn a = ok r ∧ r.val = Int.sign a.toInt
-
-axiom Integer.neg_spec (a : Integer) :
-  Integer.neg a = ok (Integer.ofInt (-a.toInt))
-
-axiom Integer.add_spec (a b : Integer) :
-  Integer.add a b = ok (Integer.ofInt (a.toInt + b.toInt))
-
-axiom Integer.mul_spec (a b : Integer) :
-  Integer.mul a b = ok (Integer.ofInt (a.toInt * b.toInt))
-
-axiom Integer.pow_spec (a : Integer) (n : Std.U32) :
-  Integer.pow a n = ok (Integer.ofInt (a.toInt ^ n.val))
-
-/-- The bitwise operations are those of two's complement with infinitely
-many sign bits, as `mpz_ior`, `mpz_and`, `mpz_xor` and `mpz_com`. -/
-axiom Integer.bitwise_or_spec (a b : Integer) :
-  Integer.bitwise_or a b = ok (Integer.ofInt (Int.lor a.toInt b.toInt))
-
-axiom Integer.bitwise_and_spec (a b : Integer) :
-  Integer.bitwise_and a b = ok (Integer.ofInt (Int.land a.toInt b.toInt))
-
-axiom Integer.bitwise_xor_spec (a b : Integer) :
-  Integer.bitwise_xor a b = ok (Integer.ofInt (Int.xor a.toInt b.toInt))
-
-/-- The remainder of the floor division by `2^n`; never negative. -/
-axiom Integer.mod_by_pow2_spec (a : Integer) (n : Std.U32) :
-  Integer.mod_by_pow2 a n = ok (Integer.ofInt (Int.emod a.toInt (2 ^ n.val)))
-
-/-- Euclidean division: the remainder is never negative. -/
-axiom Integer.euclidean_qr_spec (a b : Integer) (h : b.toInt ≠ 0) :
-  Integer.euclidean_qr a b
-    = ok (Integer.ofInt (Int.ediv a.toInt b.toInt),
-          Integer.ofInt (Int.emod a.toInt b.toInt))
-
-axiom Integer.fits_u32_spec (a : Integer) :
-  Integer.fits_u32 a = ok (decide (0 ≤ a.toInt ∧ a.toInt < 2 ^ 32))
-
-/-- The value as a `u32`; 0 when it is not one. -/
-axiom Integer.to_u32_spec (a : Integer) :
-  ∃ r : Std.U32, Integer.to_u32 a = ok r ∧
-    (r.val : Int) = if 0 ≤ a.toInt ∧ a.toInt < 2 ^ 32 then a.toInt else 0
-
-/-! ## `Rational` -/
-
-axiom Rational.clone_spec (a : Rational) :
-  Rational.Insts.CoreCloneClone.clone a = ok a
-
-axiom Rational.eq_spec (a b : Rational) :
-  Rational.Insts.CoreCmpPartialEqRational.eq a b = ok (decide (a.toRat = b.toRat))
-
-axiom Rational.hash_code_spec (a : Rational) : ∃ h, Rational.hash_code a = ok h
-
-/-- `n / d`, or `None` when `d` is zero. -/
-axiom Rational.from_integers_spec (n d : Integer) :
-  Rational.from_integers n d
-    = ok (if d.toInt = 0 then none
-          else some (Rational.ofRat ((n.toInt : ℚ) / (d.toInt : ℚ))))
-
-axiom Rational.from_integer_spec (n : Integer) :
-  Rational.from_integer n = ok (Rational.ofRat (n.toInt : ℚ))
-
-/-- The numerator of the number in lowest terms, with its sign. -/
-axiom Rational.numerator_spec (a : Rational) :
-  Rational.numerator a = ok (Integer.ofInt a.toRat.num)
-
-/-- The denominator of the number in lowest terms, which is positive. -/
-axiom Rational.denominator_spec (a : Rational) :
-  Rational.denominator a = ok (Integer.ofInt (a.toRat.den : Int))
-
-end num
-
-end pathos_compiled_checker

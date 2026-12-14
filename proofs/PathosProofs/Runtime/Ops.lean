@@ -8,6 +8,7 @@ public import PathosProofs.Store.Sem
 public import PathosProofs.Store.CacheOps
 public import PathosProofs.Runtime.Frame
 public import PathosProofs.Runtime.Embed
+public import PathosProofs.Num.Bits
 
 /-!
 # The runtime's operations that generated code calls
@@ -27,6 +28,51 @@ open Aeneas Aeneas.Std Result
 
 theorem empty_args : (Array.to_slice (Std.Array.empty Term)).val = [] := rfl
 
+/-! ## `raw` and `literal`: `intern`, after the limit on bits
+
+Both refuse a number longer than `limits.bits` (`Lit.bits`) with an error,
+the store unchanged, and otherwise intern the literal (`literal` with
+decimals as rationals and hexadecimals as binaries). Measuring the number
+never fails (`lit.Lit.bits_ok`), so both have what `intern` has. -/
+
+/-- The literal `literal` interns: one constructor for rationals and one
+for binaries, as logos has. -/
+def litNorm : lit.Lit → lit.Lit
+  | lit.Lit.Decimal q => lit.Lit.Rational q
+  | lit.Lit.Hex b => lit.Lit.Binary b
+  | l => l
+
+theorem Store.raw_inv (s : Store) (l : lit.Lit) (hinv : s.Inv)
+    (hd : (TermData.Native l).Wf s.nodes.val) (h64 : Platform64) :
+    Store.raw s l ⦃ r s' =>
+      s'.Inv ∧ s.Extends s' ∧
+      match r with
+      | core.result.Result.Ok t => t.val < s'.nodes.length ∧ s'.data t = TermData.Native l
+      | core.result.Result.Err _ => s' = s ⦄div := by
+  unfold Store.raw
+  obtain ⟨b, hb⟩ := lit.Lit.bits_ok l
+  simp only [hb, Std.bind_ok]
+  split
+  · simp only [WP.dspec_ok, WP.uncurry'_pair]
+    exact ⟨hinv, Store.Extends.refl s, trivial⟩
+  · exact Store.intern_inv s _ hinv hd h64
+
+theorem Store.literal_inv (s : Store) (l : lit.Lit) (hinv : s.Inv)
+    (hd : (TermData.Literal (litNorm l)).Wf s.nodes.val) (h64 : Platform64) :
+    Store.literal s l ⦃ r s' =>
+      s'.Inv ∧ s.Extends s' ∧
+      match r with
+      | core.result.Result.Ok t =>
+        t.val < s'.nodes.length ∧ s'.data t = TermData.Literal (litNorm l)
+      | core.result.Result.Err _ => s' = s ⦄div := by
+  unfold Store.literal
+  obtain ⟨b, hb⟩ := lit.Lit.bits_ok l
+  simp only [hb, Std.bind_ok]
+  split
+  · simp only [WP.dspec_ok, WP.uncurry'_pair]
+    exact ⟨hinv, Store.Extends.refl s, trivial⟩
+  · cases l <;> simp only [Std.bind_ok] <;> exact Store.intern_inv s _ hinv hd h64
+
 /-- `literal` with a Boolean gives a handle of it. -/
 theorem Store.literal_boolean_spec (s : Store) (b : Bool) (hinv : s.Inv) (h64 : Platform64) :
     Store.literal s (lit.Lit.Boolean b) ⦃ r s' =>
@@ -34,9 +80,7 @@ theorem Store.literal_boolean_spec (s : Store) (b : Bool) (hinv : s.Inv) (h64 : 
       match r with
       | core.result.Result.Ok t => s'.Rep t (Eo.Term.Boolean b)
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.literal
-  simp only [Std.bind_ok]
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Literal (lit.Lit.Boolean b)) hinv trivial h64)
+  apply WP.dspec_mono (Store.literal_inv s (lit.Lit.Boolean b) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -148,8 +192,8 @@ theorem Store.native_bool_spec (s : Store) (b : Bool) (hinv : s.Inv) (h64 : Plat
       match r with
       | core.result.Result.Ok t => Represents.rep s' t b
       | core.result.Result.Err _ => True ⦄div := by
-  unfold native.Store.native_bool Store.raw
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Native (lit.Lit.Boolean b)) hinv trivial h64)
+  unfold native.Store.native_bool
+  apply WP.dspec_mono (Store.raw_inv s (lit.Lit.Boolean b) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩

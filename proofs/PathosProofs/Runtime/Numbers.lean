@@ -40,8 +40,7 @@ theorem Store.raw_int_spec (s : Store) (i : Int) (hinv : s.Inv) (h64 : Platform6
       match r with
       | core.result.Result.Ok t => Represents.rep s' t i
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.raw
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Native (lit.Lit.Numeral _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.raw_inv s (lit.Lit.Numeral _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -56,8 +55,7 @@ theorem Store.raw_rat_spec (s : Store) (q : ℚ) (hinv : s.Inv) (h64 : Platform6
       match r with
       | core.result.Result.Ok t => Represents.rep s' t q
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.raw
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Native (lit.Lit.Rational _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.raw_inv s (lit.Lit.Rational _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -72,9 +70,7 @@ theorem Store.literal_numeral_spec (s : Store) (i : Int) (hinv : s.Inv) (h64 : P
       match r with
       | core.result.Result.Ok t => s'.Rep t (Eo.Term.Numeral i)
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.literal
-  simp only [Std.bind_ok]
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Literal (lit.Lit.Numeral _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.literal_inv s (lit.Lit.Numeral _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -114,9 +110,7 @@ theorem Store.literal_rational_spec (s : Store) (q : ℚ) (hinv : s.Inv) (h64 : 
       match r with
       | core.result.Result.Ok t => s'.Rep t (Eo.Term.Rational q)
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.literal
-  simp only [Std.bind_ok]
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Literal (lit.Lit.Rational _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.literal_inv s (lit.Lit.Rational _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩

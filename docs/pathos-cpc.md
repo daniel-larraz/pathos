@@ -38,7 +38,24 @@ accept, `--profile` which rules its time goes to; `--no-cache` and
 how deep the checker's functions may nest (the checker's own default,
 262,144 on its 4 GiB stack, unless given; 16,384 before Ethos `60e3e86c`,
 when the stack was 256 MiB). A proof that nests deeper stops with `Limit`, and
-the message names the depth and `--depth`.
+the message names the depth and `--depth`. `--version` says which numbers
+the checker computes with.
+
+### The checker on malachite's numbers
+
+`cargo build --release --locked --features malachite` builds `pathos` with
+the compiled checker computing on `malachite`'s integers and rationals
+(`num_malachite.rs` of its crate, the runtime's numbers before Ethos
+had its own) instead of its own (`num.rs`, which the proofs are about).
+It is for comparing the two, in speed and in verdicts, on the same
+code otherwise. The proofs hold for it too, with a larger trusted base:
+they then assume that `malachite`'s numbers meet the specifications they
+use of `num.rs`, as pathos did before it proved them (the axioms of
+`proofs/PathosProofs/Trusted.lean` at pathos `3782c7f`). `pathos
+--version` says which a binary is (`numbers: built-in, proved` or
+`numbers: malachite, trusted`), and `scripts/package` keeps releases
+on the smaller trusted base by refusing a build with the feature. CI
+builds, lints and tests it too.
 
 ## The parts
 

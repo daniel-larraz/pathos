@@ -43,7 +43,26 @@ correct, incorrect or incomplete (exit status 0, 1 or 2).
                  instead of an error
   --profile      print on standard error the checker's time by rule (it
                  runs the checker once more for that)
+  --version      print the version, and which numbers the checker computes
+                 with
 ";
+
+/// What `--version` prints: which numbers the checker computes with, its
+/// built-in ones (proved), or with the feature `malachite`, malachite's
+/// (trusted to meet the specifications the proofs use).
+const VERSION: &str = if cfg!(feature = "malachite") {
+    concat!(
+        "pathos ",
+        env!("CARGO_PKG_VERSION"),
+        " (numbers: malachite, trusted)\n"
+    )
+} else {
+    concat!(
+        "pathos ",
+        env!("CARGO_PKG_VERSION"),
+        " (numbers: built-in, proved)\n"
+    )
+};
 
 fn write_line(mut w: impl Write + IsTerminal, line: &str) {
     let utf8_only = textmode::wants_utf8(&w);
@@ -156,6 +175,10 @@ fn check() -> ExitCode {
         .collect();
     if args.iter().any(|a| a == "--help") {
         write_text(std::io::stdout().lock(), USAGE);
+        return ExitCode::SUCCESS;
+    }
+    if args.iter().any(|a| a == "--version") {
+        write_text(std::io::stdout().lock(), VERSION);
         return ExitCode::SUCCESS;
     }
     let Some(inv) = parse_args(&args) else {

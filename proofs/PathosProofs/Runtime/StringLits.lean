@@ -39,8 +39,7 @@ theorem Store.raw_str_spec (s : Store) (str : List Nat) (hok : Tree.okStr str) (
       match r with
       | core.result.Result.Ok t => Represents.rep s' t str
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.raw
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Native (lit.Lit.Str _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.raw_inv s (lit.Lit.Str _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -141,9 +140,7 @@ theorem Store.literal_string_spec (s : Store) (str : List Nat) (hok : Tree.okStr
       match r with
       | core.result.Result.Ok t => s'.Rep t (Eo.Term.String str)
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.literal
-  simp only [Std.bind_ok]
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Literal (lit.Lit.Str _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.literal_inv s (lit.Lit.Str _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -425,6 +422,11 @@ theorem Store.construct_binary_spec' (s : Store) {a0 a1 : Term} {w n : Int}
   obtain ⟨r, hr, hrv⟩ := num.Integer.to_u32_spec (num.Integer.ofInt w)
   rw [hr]
   simp only [num.Integer.toInt_ofInt, hfit, and_self, ite_true] at hrv
+  simp only [Std.bind_ok, lift]
+  -- a width past `Limits::bits` is refused, the store as it was
+  split
+  · simp only [WP.dspec_ok, WP.uncurry'_pair]
+    exact ⟨hinv, Store.Grows.refl s, trivial⟩
   simp only [Std.bind_ok, bitvec.BitVec.new, num.Integer.mod_by_pow2_spec, num.Integer.toInt_ofInt]
   have hpow : ((2 : Int) ^ r.val) = 2 ^ w.toNat := by
     have : r.val = w.toNat := by omega

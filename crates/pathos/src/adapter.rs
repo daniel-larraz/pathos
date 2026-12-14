@@ -212,6 +212,8 @@ impl Built {
             calls: u64::MAX,
             // the checker's own default: what its stack is sized for
             depth: Limits::default().depth,
+            // and the numbers its stack, and this thread's, are sized for
+            bits: Limits::default().bits,
         };
         let mut store = Store::new(limits);
         store.set_caching(caching);
@@ -511,12 +513,19 @@ impl Built {
                     Some(Lit::Bool(b)) => return self.store.boolean(*b).map_err(refused),
                     Some(Lit::Numeral(n)) => cc::Lit::Numeral(integer(n)?),
                     // logos has rationals only
-                    Some(Lit::Decimal(q) | Lit::Rational(q)) => cc::Lit::Rational(
-                        cc::Rational::parse(&q.to_string())
-                            .ok_or_else(|| unsupported(format!("the rational {q}")))?,
-                    ),
+                    Some(Lit::Decimal(q) | Lit::Rational(q)) => {
+                        let text = q.to_string();
+                        short_enough(&text)?;
+                        cc::Lit::Rational(
+                            cc::Rational::parse(&text)
+                                .ok_or_else(|| unsupported(format!("the rational {q}")))?,
+                        )
+                    }
                     // and bit-vectors in binary only
                     Some(Lit::Hex(b) | Lit::Binary(b)) => {
+                        if u64::from(b.size()) > Limits::default().bits {
+                            return Err(refused(cc::CheckError::Limit));
+                        }
                         cc::Lit::Binary(cc::BitVec::new(b.size(), &integer(b.value())?))
                     }
                     Some(Lit::String(s)) => {
@@ -1346,6 +1355,7 @@ impl Built {
             terms: u32::MAX,
             calls: u64::MAX,
             depth,
+            bits: Limits::default().bits,
         });
         self.store.set_caching(caching);
         self.depth = depth;
@@ -1422,8 +1432,20 @@ impl Built {
 }
 
 fn integer(n: &pathos_term::Integer) -> Result<cc::Integer> {
-    cc::Integer::parse(&n.to_string_base(10), 10)
-        .ok_or_else(|| unsupported(format!("the integer {n}")))
+    let text = n.to_string_base(10);
+    short_enough(&text)?;
+    cc::Integer::parse(&text, 10).ok_or_else(|| unsupported(format!("the integer {n}")))
+}
+
+/// Refuses the text of a number that is surely past the checker's limit on
+/// binary digits (`Limits::bits`): more decimal digits than that. Parsing
+/// it would recurse once per 32 bits, on this thread. A shorter number past
+/// the limit is refused by the store.
+fn short_enough(text: &str) -> Result<()> {
+    if text.len() as u64 > Limits::default().bits {
+        return Err(refused(cc::CheckError::Limit));
+    }
+    Ok(())
 }
 
 /// The type of the field a selector selects: what the selector returns.

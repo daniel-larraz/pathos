@@ -37,8 +37,7 @@ theorem Store.raw_nat_spec (s : Store) (n : Nat) (hinv : s.Inv) (h64 : Platform6
       match r with
       | core.result.Result.Ok t => Represents.rep s' t n
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.raw
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Native (lit.Lit.Numeral _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.raw_inv s (lit.Lit.Numeral _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩

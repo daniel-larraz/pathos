@@ -291,7 +291,7 @@ theorem eo_concat_bin {w1 n1 w2 n2 : Int} (h1 : Tree.okBv w1 n1) (h2 : Tree.okBv
 /-! ## `builtin_literal` and the builtin -/
 
 /-- `builtin_literal` for `eo::concat`: the limit on widths and lengths,
-then the literals evaluated. -/
+the limit on bits (`result_past_bits`), then the literals evaluated. -/
 theorem Store.builtin_literal_concat (s : Store) (args : Slice Term) :
     Store.builtin_literal s kind.EvalOp.Concat args = (do
       let o ← Store.literals s args
@@ -303,12 +303,16 @@ theorem Store.builtin_literal_concat (s : Store) (args : Slice Term) :
         let b1 ← lit.Lit.concat_past_limit (alloc.vec.Vec.deref lits)
         if b1 then ok (core.result.Result.Err CheckError.Limit, s)
         else
-          let o1 ← lit.Lit.evaluate kind.EvalOp.Concat (alloc.vec.Vec.deref lits)
-          match o1 with
-          | none =>
-            let t ← Store.stuck s
-            ok (core.result.Result.Ok t, s)
-          | some literal => Store.literal s literal) := by
+          let b2 ← lit.Lit.result_past_bits kind.EvalOp.Concat (alloc.vec.Vec.deref lits)
+            s.limits.bits
+          if b2 then ok (core.result.Result.Err CheckError.Limit, s)
+          else
+            let o1 ← lit.Lit.evaluate kind.EvalOp.Concat (alloc.vec.Vec.deref lits)
+            match o1 with
+            | none =>
+              let t ← Store.stuck s
+              ok (core.result.Result.Ok t, s)
+            | some literal => Store.literal s literal) := by
   have e1 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Concat kind.EvalOp.Extract =
       ok false := by
     simp [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
@@ -398,6 +402,13 @@ theorem Store.builtin_spec_concat (s : Store) (args : Slice Term) {a b : Term} {
         simp only [ite_true, WP.dspec_ok, WP.uncurry'_pair]
         exact ⟨hinv, Store.Grows.refl s, trivial⟩
       simp only [Bool.false_eq_true, ite_false]
+      -- `result_past_bits` refuses binaries whose widths add up past `limits.bits`
+      obtain ⟨bp, hbp⟩ := lit.Lit.result_past_bits_ok kind.EvalOp.Concat (alloc.vec.Vec.deref v)
+        s.limits.bits
+      rw [hbp]; simp only [Std.bind_ok]
+      split
+      · simp only [WP.dspec_ok, WP.uncurry'_pair]
+        exact ⟨hinv, Store.Grows.refl s, trivial⟩
       step with lit_evaluate_concat (alloc.vec.Vec.deref v) hvd ht1 ht2 hpast as ⟨o1, ho1⟩
       rcases hx' with ⟨b1, rfl, rfl⟩ | ⟨i1, rfl, rfl⟩ | ⟨q1, rfl, rfl⟩ | ⟨s1, rfl, rfl⟩ |
           ⟨w1, n1, rfl, rfl, hok1⟩ <;>

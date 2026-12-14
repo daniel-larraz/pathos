@@ -24,13 +24,14 @@ the call graph: functions that call each other are in one module, and a
 module calls only itself, earlier modules and the runtime. For each part
 this runs
 
-  charon cargo --preset=aeneas --opaque <crate>::front --opaque <crate>::num
+  charon cargo --preset=aeneas --opaque <crate>::front
                --opaque <crate>::generated::part<j> (for every other part j)
   aeneas -backend lean -loops-to-rec -max-heartbeats 20000000
 
 so that one run translates the runtime and one part. `front` (what works
-on text) and `num` (the numbers, over malachite) are never translated:
-their functions are axioms of the Lean. The functions of other parts that
+on text, with the text of numbers, `numtext.rs`) is never translated: its
+functions are axioms of the Lean. `num` (the numbers, on limbs) is
+translated. The functions of other parts that
 a part calls are axioms of its Lean file too, under the names they have
 in their own part's file.
 
@@ -55,7 +56,7 @@ set. Charon is run on all cores (a part needs under 2 GiB).
 
 Checked for each part, and the script exits 1 if one fails:
   - Charon and Aeneas end without an error, and Aeneas writes a Lean file;
-  - in Charon's output no function of `front`, of `num` or of another part
+  - in Charon's output no function of `front` or of another part
     has a body (Charon accepts a pattern that matches nothing without a
     word, so the options above are not taken on trust);
   - every axiom of the Lean file for a generated function names an
@@ -165,7 +166,7 @@ def main():
         shutil.rmtree(work, ignore_errors=True)
         work.mkdir(parents=True)
         llbc = work / "part.llbc"
-        opaque = ["--opaque", f"{crate}::front", "--opaque", f"{crate}::num"]
+        opaque = ["--opaque", f"{crate}::front"]
         for j in range(count):
             if j != k:
                 opaque += ["--opaque", f"{crate}::generated::part{j}"]
@@ -184,7 +185,7 @@ def main():
         have = bodies(llbc, crate)
         for module, names in sorted(have.items()):
             other_part = module.startswith("part") and module != f"part{k}"
-            if module in ("front", "num") or other_part:
+            if module == "front" or other_part:
                 problems.append(f"{len(names)} functions of {module} have a body, e.g. {names[0]}")
         status, aeneas_s, aeneas_gib, text = capped(
             args.memory, args.timeout,
