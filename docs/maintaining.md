@@ -8,24 +8,18 @@ of each:
   `generated/cpc-checker/GENERATED.md` names), and its C++ checker is the
   reference for pathos's front end and for `pathos-eo` (`REFERENCE_REV` in
   [difftest.env](../difftest.env)). The two may differ, by commits that
-  change only the generator; today they do not: both are `4ee814e0`
-  (cvc5/ethos#323, the faster compiled checkers; the reference moved
-  there from `60552d6d` once pathos followed #319, an error for an input
-  file named `*.eo` without `--parse-signature`, #321, an overloaded
-  indexed identifier in a reference file resolved by all the arguments,
-  and #322, `--reference-define-fun=quant|ho|macro`, with macros in
-  reference files expanded without capture; the other three commits
-  since, #320 and #323, rust-meta's runtime and generated code, and #324,
-  the version, change nothing pathos follows). logos pins `604726b5`,
-  fifteen commits before the reference (#307, #309, #313, #315, #319, #321
-  and #322, which change only the C++ checker's front end, #311, a trace
-  line, #324, the version, and #314, #316, #317, #318, #320 and #323,
-  which change only the generators).
+  change only the generator; today they do not: both are `01cb82e7`
+  (cvc5/ethos#329, the runtime's own integers and rationals; the
+  reference moved there from `4ee814e0` once pathos followed #328, the
+  lists the checker builds kept as lists of one element and new errors
+  for the operators of list attributes and for `define` of a bound name;
+  the other four commits since, #325, #326, #327 and #329, change nothing
+  pathos follows). logos pins the same `01cb82e7` (since cvc5/logos#569).
 - **logos.** Its CPC signature is what the checker is compiled from
   (`LOGOS_REV` in `difftest.env`), and its Lean definitions and soundness
   proofs are what the theorem is about and rests on (`LOGOS_PROOFS_REV` in
   [proofs/pins.env](../proofs/pins.env)). The two are the same revision
-  (`dd15961a`), and `scripts/proofs-build` checks that the other places
+  (`2d3a3a96`), and `scripts/proofs-build` checks that the other places
   that name it agree.
 
 A workflow of its own, [drift.yml](../.github/workflows/drift.yml) ("Drift

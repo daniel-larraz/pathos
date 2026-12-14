@@ -11,8 +11,10 @@ first is behaviour of Ethos that looks like a bug and that pathos
 reproduces, so as to stay comparable with the reference. The second is
 where pathos does not behave like Ethos.
 
-The reference is Ethos `4ee814e0` (cvc5/ethos main, 2026-12-09, version
-0.3.0; #323, faster compiled checkers, after #319, #321, #322 and #324,
+The reference is Ethos `01cb82e7` (cvc5/ethos main, 2026-12-14, version
+0.3.0; #329, rust-meta's runtime, after #328, the lists the checker
+builds, #327, ethos-eoc, #326, the platforms, and #325, ethos-eoc,
+after `4ee814e0`, #323, faster compiled checkers, after #319, #321, #322 and #324,
 after #320, rust-meta's runtime, after `60552d6d`, #315, a tighter parser,
 with #316 and #317, rust-meta's runtime and caches, and #318, lean-meta,
 after `4387d4c6`, #313, reference checking of `let`, and #314, rust-meta,
@@ -49,15 +51,13 @@ or the name of a defined function given to another symbol, is an error).
 "Probed" means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 
-## Ethos main since the reference
+## Since `4ee814e0`: cvc5/ethos#328
 
-Ethos main is `01cb82e7` (2026-12-14), five commits past the reference,
-at which the compiled checkers are also generated. Of the five, only #328
-changes the checker (`src/`) and `tests/`; #325, #327 and #329 change
-ethos-eoc and rust-meta, #326 the platforms Ethos supports. pathos follows
-#328, so that the comparisons `scripts/drift` makes (`tests`, `cli`,
-`bignum`, `fuzz`) agree everywhere at `01cb82e7`; the harness compares
-with it once `REFERENCE_REV` moves. #328:
+The reference moved from `4ee814e0` to `01cb82e7` (2026-12-14), five
+commits on, at which the compiled checkers are also generated. Of the
+five, only #328 changes the checker (`src/`) and `tests/`; #325, #327 and
+#329 change ethos-eoc and rust-meta, #326 the platforms Ethos supports.
+pathos follows #328:
 
 - **Lists the checker builds are not collapsed.** The premises of a
   `:premise-list` rule and the lists of `:arg-list`, `:binder` and
