@@ -223,7 +223,7 @@ theorem Store.builtin_spec_xor (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    rw [Store.builtin_literal_split _ _ _ (by nofun) (by nofun)]
+    rw [Store.builtin_literal_split _ _ _ (by nofun) (by nofun) (by rfl)]
     step with Store.builtin_boolean_two s hinv h64 kind.EvalOp.Xor args hargs as ⟨o, s1, hbo⟩
     cases o
     case some r =>

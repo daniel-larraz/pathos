@@ -231,7 +231,7 @@ def num.cons (d : Std.U32) (rest : num.Limbs) : Result num.Limbs := do
   ok (num.Limbs.Cons d rest)
 
 /-- [pathos_compiled_checker::num::{impl core::convert::From<u32> for pathos_compiled_checker::num::Integer}::from]:
-    Source: 'src/num.rs', lines 896:4-905:5
+    Source: 'src/num.rs', lines 928:4-937:5
     Visibility: public -/
 def num.Integer.Insts.CoreConvertFromU32.from
   (v : Std.U32) : Result num.Integer := do
@@ -537,7 +537,7 @@ def num.nat_is_zero (a : num.Limbs) : Result Bool := do
 partial_fixpoint
 
 /-- [pathos_compiled_checker::num::int_mod_pow2]:
-    Source: 'src/num.rs', lines 815:0-826:1 -/
+    Source: 'src/num.rs', lines 847:0-858:1 -/
 def num.int_mod_pow2 (a : num.Integer) (k : Std.U64) : Result num.Integer := do
   let l ← num.int_abs a
   let low ← num.nat_low_bits l k
@@ -589,7 +589,7 @@ def bitvec.BitVec.impl.value (self : bitvec.BitVec) : Result num.Integer := do
   ok self.value
 
 /-- [pathos_compiled_checker::num::word_bij]:
-    Source: 'src/num.rs', lines 950:0-963:1 -/
+    Source: 'src/num.rs', lines 982:0-995:1 -/
 def num.word_bij (w : Std.U64) : Result num.Limbs := do
   if w = 0#u64
   then ok num.Limbs.Nil
@@ -608,7 +608,7 @@ def num.word_bij (w : Std.U64) : Result num.Limbs := do
       num.cons lo l
 
 /-- [pathos_compiled_checker::num::int_of_word]:
-    Source: 'src/num.rs', lines 966:0-983:1 -/
+    Source: 'src/num.rs', lines 998:0-1015:1 -/
 def num.int_of_word (negative : Bool) (v : Std.U64) : Result num.Integer := do
   if v = 0#u64
   then ok { negative := false, mag := num.Limbs.Nil }
@@ -622,7 +622,7 @@ def num.int_of_word (negative : Bool) (v : Std.U64) : Result num.Integer := do
          ok { negative := false, mag := l }
 
 /-- [pathos_compiled_checker::num::int_small]:
-    Source: 'src/num.rs', lines 928:0-947:1 -/
+    Source: 'src/num.rs', lines 960:0-979:1 -/
 def num.int_small (a : num.Integer) : Result (Option Std.U32) := do
   match a.mag with
   | num.Limbs.Nil => if a.negative
@@ -3479,7 +3479,7 @@ inductive schema.Constructor where
 | eo_zero_5fextend : schema.Constructor
 
 /-- [pathos_compiled_checker::num::Rational]
-    Source: 'src/num.rs', lines 922:0-925:1
+    Source: 'src/num.rs', lines 954:0-957:1
     Visibility: public -/
 structure num.Rational where
   numer : num.Integer
@@ -4812,12 +4812,13 @@ def schema.Constructor.code (self : schema.Constructor) : Result Std.U32 := do
   | schema.Constructor.eo_zero_5fextend => ok 1080#u32
 
 /-- [pathos_compiled_checker::Limits]
-    Source: 'src/lib.rs', lines 176:0-180:1
+    Source: 'src/lib.rs', lines 176:0-186:1
     Visibility: public -/
 structure Limits where
   terms : Std.U32
   calls : Std.U64
   depth : Std.U32
+  bits : Std.U64
 
 /-- [pathos_compiled_checker::TermData]
     Source: 'src/lib.rs', lines 137:0-144:1
@@ -4832,7 +4833,7 @@ inductive TermData where
 | Node : schema.Constructor → alloc.vec.Vec Term → TermData
 
 /-- [pathos_compiled_checker::Store]
-    Source: 'src/lib.rs', lines 228:0-271:1
+    Source: 'src/lib.rs', lines 244:0-287:1
     Visibility: public -/
 structure Store where
   nodes : alloc.vec.Vec TermData
@@ -4848,7 +4849,7 @@ structure Store where
   booleans : Array Std.U32 2#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::head_is]: loop 0:
-    Source: 'src/lib.rs', lines 740:8-753:5 -/
+    Source: 'src/lib.rs', lines 762:8-775:5 -/
 @[rust_loop]
 def Store.head_is_loop
   (self : Store) (depth : Std.U32) (c : schema.Constructor) (t : Term)
@@ -4896,7 +4897,7 @@ def Store.head_is_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::head_is]:
-    Source: 'src/lib.rs', lines 737:4-753:5 -/
+    Source: 'src/lib.rs', lines 759:4-775:5 -/
 @[reducible]
 def Store.head_is
   (self : Store) (t : Term) (depth : Std.U32) (c : schema.Constructor) :
@@ -4905,7 +4906,7 @@ def Store.head_is
   Store.head_is_loop self depth c t 0#u32
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_constant]:
-    Source: 'src/lib.rs', lines 628:4-633:5 -/
+    Source: 'src/lib.rs', lines 650:4-655:5 -/
 def Store.is_constant
   (self : Store) (t : Term) (c : schema.Constructor) : Result Bool := do
   let s := alloc.vec.Vec.deref self.nodes
@@ -9053,7 +9054,7 @@ def schema.Constructor.is_user (self : schema.Constructor) : Result Bool := do
   | schema.Constructor.eo_zero_5fextend => ok true
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::view]:
-    Source: 'src/lib.rs', lines 300:4-304:5
+    Source: 'src/lib.rs', lines 316:4-320:5
     Visibility: public -/
 def Store.view
   (self : Store) (t : Term) :
@@ -9066,7 +9067,7 @@ def Store.view
   core.option.Option.ok_or o CheckError.InvalidHandle
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::stuck_or_foreign]:
-    Source: 'src/lib.rs', lines 1349:4-1355:5 -/
+    Source: 'src/lib.rs', lines 1377:4-1383:5 -/
 def Store.stuck_or_foreign (self : Store) (t : Term) : Result Bool := do
   let r ← Store.view self t
   match r with
@@ -9081,7 +9082,7 @@ def Store.stuck_or_foreign (self : Store) (t : Term) : Result Bool := do
   | core.result.Result.Err _ => ok true
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::any_stuck]: loop 0:
-    Source: 'src/lib.rs', lines 1340:8-1345:9 -/
+    Source: 'src/lib.rs', lines 1368:8-1373:9 -/
 @[rust_loop]
 def Store.any_stuck_loop
   (self : Store) (args : Slice Term) (any : Bool) (i : Std.Usize) :
@@ -9101,13 +9102,13 @@ def Store.any_stuck_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::any_stuck]:
-    Source: 'src/lib.rs', lines 1337:4-1347:5 -/
+    Source: 'src/lib.rs', lines 1365:4-1375:5 -/
 @[reducible]
 def Store.any_stuck (self : Store) (args : Slice Term) : Result Bool := do
   Store.any_stuck_loop self args false 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::check_handles]: loop 0:
-    Source: 'src/lib.rs', lines 1330:8-1335:5 -/
+    Source: 'src/lib.rs', lines 1358:8-1363:5 -/
 @[rust_loop]
 def Store.check_handles_loop
   (self : Store) (args : Slice Term) (i : Std.Usize) :
@@ -9130,7 +9131,7 @@ def Store.check_handles_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::check_handles]:
-    Source: 'src/lib.rs', lines 1328:4-1335:5 -/
+    Source: 'src/lib.rs', lines 1356:4-1363:5 -/
 @[reducible]
 def Store.check_handles
   (self : Store) (args : Slice Term) :
@@ -9171,7 +9172,7 @@ def num.Integer.fits_u32 (self : num.Integer) : Result Bool := do
       else ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::raw_int]:
-    Source: 'src/lib.rs', lines 987:4-995:5 -/
+    Source: 'src/lib.rs', lines 1009:4-1017:5 -/
 def Store.raw_int
   (self : Store) (t : Term) :
   Result (core.result.Result num.Integer CheckError)
@@ -9207,8 +9208,223 @@ def Store.raw_int
     core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual
       num.Integer (core.convert.FromSame CheckError) residual
 
+/-- [pathos_compiled_checker::num::word_gcd]:
+    Source: 'src/num.rs', lines 325:0-331:1 -/
+def num.word_gcd (x : Std.U64) (y : Std.U64) : Result Std.U64 := do
+  if y = 0#u64
+  then ok x
+  else let i ← x % y
+       num.word_gcd y i
+partial_fixpoint
+
+/-- [pathos_compiled_checker::num::small_gcd]:
+    Source: 'src/num.rs', lines 390:0-398:1 -/
+def num.small_gcd
+  (a : num.Limbs) (b : num.Limbs) : Result (Option num.Limbs) := do
+  let o ← num.nat_word a
+  match o with
+  | none => ok none
+  | some x =>
+    let o1 ← num.nat_word b
+    match o1 with
+    | none => ok none
+    | some y =>
+      let i ← num.word_gcd x y
+      let l ← num.word_list i
+      ok (some l)
+
+/-- [pathos_compiled_checker::num::nat_gcd]:
+    Source: 'src/num.rs', lines 402:0-414:1 -/
+def num.nat_gcd (a : num.Limbs) (b : num.Limbs) : Result num.Limbs := do
+  let o ← num.small_gcd a b
+  match o with
+  | none =>
+    let b1 ← num.nat_is_zero b
+    if b1
+    then num.nat_trim a
+    else let (_, r) ← num.nat_divmod a b
+         num.nat_gcd b r
+  | some g => ok g
+partial_fixpoint
+
+/-- [pathos_compiled_checker::num::rat_big]:
+    Source: 'src/num.rs', lines 1050:0-1060:1 -/
+def num.rat_big (n : num.Integer) (d : num.Integer) : Result num.Rational := do
+  let a ← num.int_abs n
+  let b ← num.int_abs d
+  let g ← num.nat_gcd a b
+  let (qa, _) ← num.nat_divmod a g
+  let (qb, _) ← num.nat_divmod b g
+  let i ← num.int_of_abs (n.negative != d.negative) qa
+  let i1 ← num.int_of_abs false qb
+  ok { numer := i, denom := i1 }
+
+/-- [pathos_compiled_checker::num::limb_gcd]:
+    Source: 'src/num.rs', lines 334:0-340:1 -/
+def num.limb_gcd (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
+  if y = 0#u32
+  then ok x
+  else let i ← x % y
+       num.limb_gcd y i
+partial_fixpoint
+
+/-- [pathos_compiled_checker::num::rat_small_parts]:
+    Source: 'src/num.rs', lines 1020:0-1035:1 -/
+def num.rat_small_parts
+  (n : num.Integer) (d : num.Integer) :
+  Result (Option (Bool × Std.U32 × Std.U32))
+  := do
+  let o ← num.int_small n
+  match o with
+  | none => ok none
+  | some x =>
+    let o1 ← num.int_small d
+    match o1 with
+    | none => ok none
+    | some y =>
+      if y = 0#u32
+      then ok none
+      else
+        let g ← num.limb_gcd x y
+        let i ← x / g
+        let i1 ← y / g
+        ok (some (n.negative != d.negative, i, i1))
+
+/-- [pathos_compiled_checker::num::rat_small]:
+    Source: 'src/num.rs', lines 1039:0-1047:1 -/
+def num.rat_small
+  (n : num.Integer) (d : num.Integer) : Result (Option num.Rational) := do
+  let o ← num.rat_small_parts n d
+  match o with
+  | none => ok none
+  | some t =>
+    let (s, a, b) := t
+    let i ← lift (UScalar.cast .U64 a)
+    let i1 ← num.int_of_word s i
+    let i2 ← lift (UScalar.cast .U64 b)
+    let i3 ← num.int_of_word false i2
+    ok (some { numer := i1, denom := i3 })
+
+/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::from_integers]:
+    Source: 'src/num.rs', lines 1084:4-1093:5
+    Visibility: public -/
+def num.Rational.from_integers
+  (n : num.Integer) (d : num.Integer) : Result (Option num.Rational) := do
+  let i ← num.Integer.sgn d
+  if i = 0#i32
+  then ok none
+  else
+    let o ← num.rat_small n d
+    match o with
+    | none => let r ← num.rat_big n d
+              ok (some r)
+    | some _ => ok o
+
+/-- [pathos_compiled_checker::num::rat_of]:
+    Source: 'src/num.rs', lines 1063:0-1071:1 -/
+def num.rat_of (n : num.Integer) (d : num.Integer) : Result num.Rational := do
+  let o ← num.Rational.from_integers n d
+  match o with
+  | none =>
+    let i ← num.Integer.zero
+    let i1 ← num.Integer.one
+    ok { numer := i, denom := i1 }
+  | some r => ok r
+
+/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::denominator]:
+    Source: 'src/num.rs', lines 1104:4-1109:5
+    Visibility: public -/
+def num.Rational.denominator (self : num.Rational) : Result num.Integer := do
+  let o ← num.rat_small_parts self.numer self.denom
+  match o with
+  | none => let r ← num.rat_of self.numer self.denom
+            ok r.denom
+  | some t =>
+    let (_, _, b) := t
+    let i ← lift (UScalar.cast .U64 b)
+    num.int_of_word false i
+
+/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::numerator]:
+    Source: 'src/num.rs', lines 1096:4-1101:5
+    Visibility: public -/
+def num.Rational.numerator (self : num.Rational) : Result num.Integer := do
+  let o ← num.rat_small_parts self.numer self.denom
+  match o with
+  | none => let r ← num.rat_of self.numer self.denom
+            ok r.numer
+  | some t =>
+    let (s, a, _) := t
+    let i ← lift (UScalar.cast .U64 a)
+    num.int_of_word s i
+
+/-- [pathos_compiled_checker::num::limb_bits]:
+    Source: 'src/num.rs', lines 823:0-825:1 -/
+def num.limb_bits (d : Std.U32) : Result Std.U64 := do
+  if d = 0#u32
+  then ok 0#u64
+  else let i ← d / 2#u32
+       let i1 ← num.limb_bits i
+       i1 + 1#u64
+partial_fixpoint
+
+/-- [pathos_compiled_checker::num::nat_bits]:
+    Source: 'src/num.rs', lines 829:0-843:1 -/
+def num.nat_bits (a : num.Limbs) : Result Std.U64 := do
+  match a with
+  | num.Limbs.Nil => ok 0#u64
+  | num.Limbs.Cons d rest =>
+    let r ← num.nat_bits rest
+    if r = 0#u64
+    then num.limb_bits d
+    else
+      let i ← core.num.U64.MAX - 32#u64
+      if r > i
+      then ok core.num.U64.MAX
+      else r + 32#u64
+partial_fixpoint
+
+/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Integer}::bits]:
+    Source: 'src/num.rs', lines 814:4-819:5
+    Visibility: public -/
+def num.Integer.bits (self : num.Integer) : Result Std.U64 := do
+  let o ← num.int_small self
+  match o with
+  | none => let l ← num.int_abs self
+            num.nat_bits l
+  | some a => num.limb_bits a
+
+/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::bits]:
+    Source: 'src/num.rs', lines 1113:4-1117:5
+    Visibility: public -/
+def num.Rational.bits (self : num.Rational) : Result Std.U64 := do
+  let i ← num.Rational.numerator self
+  let n ← num.Integer.bits i
+  let i1 ← num.Rational.denominator self
+  let d ← num.Integer.bits i1
+  let i2 ← core.num.U64.MAX - d
+  if n > i2
+  then ok core.num.U64.MAX
+  else n + d
+
+/-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::bits]:
+    Source: 'src/lit.rs', lines 108:4-115:5
+    Visibility: public -/
+def lit.Lit.bits (self : lit.Lit) : Result Std.U64 := do
+  match self with
+  | lit.Lit.Boolean _ => ok 0#u64
+  | lit.Lit.Numeral n => num.Integer.bits n
+  | lit.Lit.Decimal q => num.Rational.bits q
+  | lit.Lit.Rational q => num.Rational.bits q
+  | lit.Lit.Hex b =>
+    let i ← bitvec.BitVec.impl.size b
+    ok (core.convert.num.FromU64U32.from i)
+  | lit.Lit.Binary b =>
+    let i ← bitvec.BitVec.impl.size b
+    ok (core.convert.num.FromU64U32.from i)
+  | lit.Lit.Str _ => ok 0#u64
+
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::place]: loop 0:
-    Source: 'src/lib.rs', lines 418:8-420:9 -/
+    Source: 'src/lib.rs', lines 434:8-436:9 -/
 @[rust_loop]
 def Store.place_loop
   (v : alloc.vec.Vec Std.U32) (mask : Std.Usize) (i : Std.Usize) :
@@ -9225,7 +9441,7 @@ def Store.place_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::place]:
-    Source: 'src/lib.rs', lines 415:4-422:5 -/
+    Source: 'src/lib.rs', lines 431:4-438:5 -/
 def Store.place (self : Store) (t : Term) (hash : Std.U32) : Result Store := do
   let i := alloc.vec.Vec.len self.slots
   let mask ← i - 1#usize
@@ -9240,7 +9456,7 @@ def Store.place (self : Store) (t : Term) (hash : Std.U32) : Result Store := do
   ok { self with slots := v }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::grow]: loop 0:
-    Source: 'src/lib.rs', lines 427:8-430:9 -/
+    Source: 'src/lib.rs', lines 443:8-446:9 -/
 @[rust_loop]
 def Store.grow_loop
   (self : Store) (t : Std.Usize) :
@@ -9266,7 +9482,7 @@ def Store.grow_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::grow]:
-    Source: 'src/lib.rs', lines 424:4-431:5 -/
+    Source: 'src/lib.rs', lines 440:4-447:5 -/
 def Store.grow (self : Store) : Result Store := do
   let i := alloc.vec.Vec.len self.slots
   let i1 ← i * 2#usize
@@ -9289,7 +9505,7 @@ def Store.grow (self : Store) : Result Store := do
     }
 
 /-- [pathos_compiled_checker::num::{impl core::cmp::PartialEq<pathos_compiled_checker::num::Rational> for pathos_compiled_checker::num::Rational}::eq]:
-    Source: 'src/num.rs', lines 921:16-921:25
+    Source: 'src/num.rs', lines 953:16-953:25
     Visibility: public -/
 def num.Rational.Insts.CoreCmpPartialEqRational.eq
   (self : num.Rational) (other : num.Rational) : Result Bool := do
@@ -9299,7 +9515,7 @@ def num.Rational.Insts.CoreCmpPartialEqRational.eq
   else ok false
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::cmp::PartialEq<pathos_compiled_checker::num::Rational> for pathos_compiled_checker::num::Rational}]
-    Source: 'src/num.rs', lines 921:16-921:25 -/
+    Source: 'src/num.rs', lines 953:16-953:25 -/
 @[reducible]
 impl_def num.Rational.Insts.CoreCmpPartialEqRational : core.cmp.PartialEq
   num.Rational num.Rational := {
@@ -9401,7 +9617,7 @@ def lit.Lit.Insts.CoreCmpPartialEqLit.eq
   else ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::same_terms]: loop 0:
-    Source: 'src/lib.rs', lines 384:8-389:9 -/
+    Source: 'src/lib.rs', lines 400:8-405:9 -/
 @[rust_loop]
 def Store.same_terms_loop
   (a : Slice Term) (b : Slice Term) (same : Bool) (i : Std.Usize) :
@@ -9421,7 +9637,7 @@ def Store.same_terms_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::same_terms]:
-    Source: 'src/lib.rs', lines 378:4-391:5 -/
+    Source: 'src/lib.rs', lines 394:4-407:5 -/
 def Store.same_terms (a : Slice Term) (b : Slice Term) : Result Bool := do
   let i := Slice.len a
   let i1 := Slice.len b
@@ -9430,7 +9646,7 @@ def Store.same_terms (a : Slice Term) (b : Slice Term) : Result Bool := do
   else Store.same_terms_loop a b true 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::same_data]:
-    Source: 'src/lib.rs', lines 350:4-377:5 -/
+    Source: 'src/lib.rs', lines 366:4-393:5 -/
 def Store.same_data (a : TermData) (b : TermData) : Result Bool := do
   match a with
   | TermData.Stuck =>
@@ -9496,7 +9712,7 @@ def Store.same_data (a : TermData) (b : TermData) : Result Bool := do
       else ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::find]: loop 0:
-    Source: 'src/lib.rs', lines 398:8-411:9 -/
+    Source: 'src/lib.rs', lines 414:8-427:9 -/
 @[rust_loop]
 def Store.find_loop
   (v : alloc.vec.Vec TermData) (v1 : alloc.vec.Vec Std.U32)
@@ -9536,7 +9752,7 @@ def Store.find_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::find]:
-    Source: 'src/lib.rs', lines 393:4-413:5 -/
+    Source: 'src/lib.rs', lines 409:4-429:5 -/
 def Store.find
   (self : Store) (data : TermData) (hash : Std.U32) :
   Result (Option Term)
@@ -9575,7 +9791,7 @@ def num.hash_limbs (a : num.Limbs) (h : Std.U64) : Result Std.U64 := do
 partial_fixpoint
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::hash_code]:
-    Source: 'src/num.rs', lines 1043:4-1049:5
+    Source: 'src/num.rs', lines 1075:4-1081:5
     Visibility: public -/
 def num.Rational.hash_code (self : num.Rational) : Result Std.U64 := do
   let i ← if self.numer.negative
@@ -9645,7 +9861,7 @@ def lit.Lit.hash_code (self : lit.Lit) : Result Std.U64 := do
     lit.Lit.hash_code_loop codes h 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::data_hash]: loop 0:
-    Source: 'src/lib.rs', lines 340:16-343:17 -/
+    Source: 'src/lib.rs', lines 356:16-359:17 -/
 @[rust_loop]
 def Store.data_hash_loop
   (fields : alloc.vec.Vec Term) (h : Std.U64) (i : Std.Usize) :
@@ -9664,7 +9880,7 @@ def Store.data_hash_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::data_hash]:
-    Source: 'src/lib.rs', lines 330:4-348:5 -/
+    Source: 'src/lib.rs', lines 346:4-364:5 -/
 def Store.data_hash (data : TermData) : Result Std.U32 := do
   match data with
   | TermData.Stuck => table.fold 0#u64
@@ -9695,7 +9911,7 @@ def Store.data_hash (data : TermData) : Result Std.U32 := do
     table.fold h1
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::intern]:
-    Source: 'src/lib.rs', lines 305:4-328:5 -/
+    Source: 'src/lib.rs', lines 321:4-344:5 -/
 def Store.intern
   (self : Store) (data : TermData) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9728,25 +9944,29 @@ def Store.intern
   | some t => ok (core.result.Result.Ok t, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literal]:
-    Source: 'src/lib.rs', lines 489:4-497:5
+    Source: 'src/lib.rs', lines 505:4-516:5
     Visibility: public -/
 def Store.literal
   (self : Store) (literal : lit.Lit) :
   Result ((core.result.Result Term CheckError) × Store)
   := do
-  let literal1 ←
-    match literal with
-    | lit.Lit.Boolean _ => ok literal
-    | lit.Lit.Numeral _ => ok literal
-    | lit.Lit.Decimal q => ok (lit.Lit.Rational q)
-    | lit.Lit.Rational _ => ok literal
-    | lit.Lit.Hex b => ok (lit.Lit.Binary b)
-    | lit.Lit.Binary _ => ok literal
-    | lit.Lit.Str _ => ok literal
-  Store.intern self (TermData.Literal literal1)
+  let i ← lit.Lit.bits literal
+  if i > self.limits.bits
+  then ok (core.result.Result.Err CheckError.Limit, self)
+  else
+    let literal1 ←
+      match literal with
+      | lit.Lit.Boolean _ => ok literal
+      | lit.Lit.Numeral _ => ok literal
+      | lit.Lit.Decimal q => ok (lit.Lit.Rational q)
+      | lit.Lit.Rational _ => ok literal
+      | lit.Lit.Hex b => ok (lit.Lit.Binary b)
+      | lit.Lit.Binary _ => ok literal
+      | lit.Lit.Str _ => ok literal
+    Store.intern self (TermData.Literal literal1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct_binary]:
-    Source: 'src/lib.rs', lines 669:4-676:5 -/
+    Source: 'src/lib.rs', lines 691:4-698:5 -/
 def Store.construct_binary
   (self : Store) (w : Term) (v : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9778,7 +9998,7 @@ def Store.construct_binary
     ok (r1, self)
 
 /-- [pathos_compiled_checker::num::{impl core::clone::Clone for pathos_compiled_checker::num::Rational}::clone]:
-    Source: 'src/num.rs', lines 921:9-921:14
+    Source: 'src/num.rs', lines 953:9-953:14
     Visibility: public -/
 def num.Rational.Insts.CoreCloneClone.clone
   (self : num.Rational) : Result num.Rational := do
@@ -9823,7 +10043,7 @@ def Embedding.Insts.CoreCmpPartialEqEmbedding.eq
   ok (self1 = other1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct_literal]:
-    Source: 'src/lib.rs', lines 646:4-667:5 -/
+    Source: 'src/lib.rs', lines 668:4-689:5 -/
 def Store.construct_literal
   (self : Store) (e : Embedding) (v : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9886,7 +10106,7 @@ def Store.construct_literal
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_stuck]:
-    Source: 'src/lib.rs', lines 528:4-530:5
+    Source: 'src/lib.rs', lines 550:4-552:5
     Visibility: public -/
 def Store.is_stuck
   (self : Store) (t : Term) : Result (core.result.Result Bool CheckError) := do
@@ -9906,13 +10126,13 @@ def Store.is_stuck
       Bool (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::stuck]:
-    Source: 'src/lib.rs', lines 297:4-299:5
+    Source: 'src/lib.rs', lines 313:4-315:5
     Visibility: public -/
 def Store.stuck (self : Store) : Result Term := do
   ok 0#u32
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::apply]:
-    Source: 'src/lib.rs', lines 547:4-552:5
+    Source: 'src/lib.rs', lines 569:4-574:5
     Visibility: public -/
 def Store.apply
   (self : Store) (f : Term) (a : Term) :
@@ -9961,7 +10181,7 @@ def Term.Insts.CoreCloneClone : core.clone.Clone Term := {
 mutual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct]:
-    Source: 'src/lib.rs', lines 577:4-606:5
+    Source: 'src/lib.rs', lines 599:4-628:5
     Visibility: public -/
 def Store.construct
   (self : Store) (c : schema.Constructor) (args : Slice Term) :
@@ -10287,7 +10507,7 @@ def Store.construct
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::construct_user]:
-    Source: 'src/lib.rs', lines 635:4-644:5 -/
+    Source: 'src/lib.rs', lines 657:4-666:5 -/
 def Store.construct_user
   (self : Store) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -10328,7 +10548,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::constant]:
-    Source: 'src/lib.rs', lines 613:4-626:5
+    Source: 'src/lib.rs', lines 635:4-648:5
     Visibility: public -/
 def Store.constant
   (self : Store) (c : schema.Constructor) :
@@ -10387,7 +10607,7 @@ def Store.constant
       ok (r1, self1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::unapply]:
-    Source: 'src/lib.rs', lines 553:4-558:5
+    Source: 'src/lib.rs', lines 575:4-580:5
     Visibility: public -/
 def Store.unapply
   (self : Store) (t : Term) :
@@ -10486,7 +10706,7 @@ inductive kind.EvalOp where
 | DtSelectors : kind.EvalOp
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_variable]:
-    Source: 'src/lib.rs', lines 568:4-576:5 -/
+    Source: 'src/lib.rs', lines 590:4-598:5 -/
 def Store.is_variable
   (self : Store) (t : Term) : Result (core.result.Result Bool CheckError) := do
   let r ← Store.view self t
@@ -10526,7 +10746,7 @@ def kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq
   ok (self1 = other1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::recognizes]:
-    Source: 'src/lib.rs', lines 1364:4-1379:5 -/
+    Source: 'src/lib.rs', lines 1392:4-1407:5 -/
 def Store.recognizes
   (self : Store) (op : kind.EvalOp) (x : Term) :
   Result (core.result.Result Bool CheckError)
@@ -10574,7 +10794,7 @@ def Store.recognizes
         Bool (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::native::is_less]:
-    Source: 'src/native.rs', lines 416:0-421:1 -/
+    Source: 'src/native.rs', lines 420:0-425:1 -/
 def native.is_less (order : Ordering) : Result Bool := do
   match order with
   | Ordering.lt => ok true
@@ -10582,7 +10802,7 @@ def native.is_less (order : Ordering) : Result Bool := do
   | Ordering.gt => ok false
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::extract_past_limit]:
-    Source: 'src/lit.rs', lines 612:4-620:5
+    Source: 'src/lit.rs', lines 717:4-725:5
     Visibility: public -/
 def lit.Lit.extract_past_limit (args : Slice lit.Lit) : Result Bool := do
   let b ← core.slice.Slice.is_empty args
@@ -10603,7 +10823,7 @@ def lit.Lit.extract_past_limit (args : Slice lit.Lit) : Result Bool := do
       ok (i > i1)
 
 /-- [pathos_compiled_checker::num::{impl core::convert::From<u64> for pathos_compiled_checker::num::Integer}::from]:
-    Source: 'src/num.rs', lines 909:4-911:5
+    Source: 'src/num.rs', lines 941:4-943:5
     Visibility: public -/
 def num.Integer.Insts.CoreConvertFromU64.from
   (v : Std.U64) : Result num.Integer := do
@@ -10615,157 +10835,21 @@ def num.Integer.Insts.CoreConvertFromU64.from
   num.int_of_abs false l1
 
 /-- [pathos_compiled_checker::num::{impl core::convert::From<usize> for pathos_compiled_checker::num::Integer}::from]:
-    Source: 'src/num.rs', lines 915:4-917:5
+    Source: 'src/num.rs', lines 947:4-949:5
     Visibility: public -/
 def num.Integer.Insts.CoreConvertFromUsize.from
   (v : Std.Usize) : Result num.Integer := do
   let i ← lift (UScalar.cast .U64 v)
   num.Integer.Insts.CoreConvertFromU64.from i
 
-/-- [pathos_compiled_checker::num::word_gcd]:
-    Source: 'src/num.rs', lines 325:0-331:1 -/
-def num.word_gcd (x : Std.U64) (y : Std.U64) : Result Std.U64 := do
-  if y = 0#u64
-  then ok x
-  else let i ← x % y
-       num.word_gcd y i
-partial_fixpoint
-
-/-- [pathos_compiled_checker::num::small_gcd]:
-    Source: 'src/num.rs', lines 390:0-398:1 -/
-def num.small_gcd
-  (a : num.Limbs) (b : num.Limbs) : Result (Option num.Limbs) := do
-  let o ← num.nat_word a
-  match o with
-  | none => ok none
-  | some x =>
-    let o1 ← num.nat_word b
-    match o1 with
-    | none => ok none
-    | some y =>
-      let i ← num.word_gcd x y
-      let l ← num.word_list i
-      ok (some l)
-
-/-- [pathos_compiled_checker::num::nat_gcd]:
-    Source: 'src/num.rs', lines 402:0-414:1 -/
-def num.nat_gcd (a : num.Limbs) (b : num.Limbs) : Result num.Limbs := do
-  let o ← num.small_gcd a b
-  match o with
-  | none =>
-    let b1 ← num.nat_is_zero b
-    if b1
-    then num.nat_trim a
-    else let (_, r) ← num.nat_divmod a b
-         num.nat_gcd b r
-  | some g => ok g
-partial_fixpoint
-
-/-- [pathos_compiled_checker::num::rat_big]:
-    Source: 'src/num.rs', lines 1018:0-1028:1 -/
-def num.rat_big (n : num.Integer) (d : num.Integer) : Result num.Rational := do
-  let a ← num.int_abs n
-  let b ← num.int_abs d
-  let g ← num.nat_gcd a b
-  let (qa, _) ← num.nat_divmod a g
-  let (qb, _) ← num.nat_divmod b g
-  let i ← num.int_of_abs (n.negative != d.negative) qa
-  let i1 ← num.int_of_abs false qb
-  ok { numer := i, denom := i1 }
-
-/-- [pathos_compiled_checker::num::limb_gcd]:
-    Source: 'src/num.rs', lines 334:0-340:1 -/
-def num.limb_gcd (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
-  if y = 0#u32
-  then ok x
-  else let i ← x % y
-       num.limb_gcd y i
-partial_fixpoint
-
-/-- [pathos_compiled_checker::num::rat_small_parts]:
-    Source: 'src/num.rs', lines 988:0-1003:1 -/
-def num.rat_small_parts
-  (n : num.Integer) (d : num.Integer) :
-  Result (Option (Bool × Std.U32 × Std.U32))
-  := do
-  let o ← num.int_small n
-  match o with
-  | none => ok none
-  | some x =>
-    let o1 ← num.int_small d
-    match o1 with
-    | none => ok none
-    | some y =>
-      if y = 0#u32
-      then ok none
-      else
-        let g ← num.limb_gcd x y
-        let i ← x / g
-        let i1 ← y / g
-        ok (some (n.negative != d.negative, i, i1))
-
-/-- [pathos_compiled_checker::num::rat_small]:
-    Source: 'src/num.rs', lines 1007:0-1015:1 -/
-def num.rat_small
-  (n : num.Integer) (d : num.Integer) : Result (Option num.Rational) := do
-  let o ← num.rat_small_parts n d
-  match o with
-  | none => ok none
-  | some t =>
-    let (s, a, b) := t
-    let i ← lift (UScalar.cast .U64 a)
-    let i1 ← num.int_of_word s i
-    let i2 ← lift (UScalar.cast .U64 b)
-    let i3 ← num.int_of_word false i2
-    ok (some { numer := i1, denom := i3 })
-
-/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::from_integers]:
-    Source: 'src/num.rs', lines 1052:4-1061:5
-    Visibility: public -/
-def num.Rational.from_integers
-  (n : num.Integer) (d : num.Integer) : Result (Option num.Rational) := do
-  let i ← num.Integer.sgn d
-  if i = 0#i32
-  then ok none
-  else
-    let o ← num.rat_small n d
-    match o with
-    | none => let r ← num.rat_big n d
-              ok (some r)
-    | some _ => ok o
-
-/-- [pathos_compiled_checker::num::rat_of]:
-    Source: 'src/num.rs', lines 1031:0-1039:1 -/
-def num.rat_of (n : num.Integer) (d : num.Integer) : Result num.Rational := do
-  let o ← num.Rational.from_integers n d
-  match o with
-  | none =>
-    let i ← num.Integer.zero
-    let i1 ← num.Integer.one
-    ok { numer := i, denom := i1 }
-  | some r => ok r
-
-/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::numerator]:
-    Source: 'src/num.rs', lines 1064:4-1069:5
-    Visibility: public -/
-def num.Rational.numerator (self : num.Rational) : Result num.Integer := do
-  let o ← num.rat_small_parts self.numer self.denom
-  match o with
-  | none => let r ← num.rat_of self.numer self.denom
-            ok r.numer
-  | some t =>
-    let (s, a, _) := t
-    let i ← lift (UScalar.cast .U64 a)
-    num.int_of_word s i
-
 /-- [pathos_compiled_checker::lit::rat_sgn]:
-    Source: 'src/lit.rs', lines 705:0-707:1 -/
+    Source: 'src/lit.rs', lines 820:0-822:1 -/
 def lit.rat_sgn (a : num.Rational) : Result Std.I32 := do
   let i ← num.Rational.numerator a
   num.Integer.sgn i
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::from_integer]:
-    Source: 'src/num.rs', lines 1079:4-1084:5
+    Source: 'src/num.rs', lines 1119:4-1124:5
     Visibility: public -/
 def num.Rational.from_integer (n : num.Integer) : Result num.Rational := do
   let i ← num.Integer.Insts.CoreCloneClone.clone n
@@ -10773,7 +10857,7 @@ def num.Rational.from_integer (n : num.Integer) : Result num.Rational := do
   ok { numer := i, denom := i1 }
 
 /-- [pathos_compiled_checker::lit::rat]:
-    Source: 'src/lit.rs', lines 670:0-675:1 -/
+    Source: 'src/lit.rs', lines 785:0-790:1 -/
 def lit.rat (n : num.Integer) (d : num.Integer) : Result num.Rational := do
   let o ← num.Rational.from_integers n d
   match o with
@@ -10782,13 +10866,13 @@ def lit.rat (n : num.Integer) (d : num.Integer) : Result num.Rational := do
   | some q => ok q
 
 /-- [pathos_compiled_checker::lit::rat_from_integer]:
-    Source: 'src/lit.rs', lines 677:0-679:1 -/
+    Source: 'src/lit.rs', lines 792:0-794:1 -/
 def lit.rat_from_integer (n : num.Integer) : Result num.Rational := do
   let i ← num.Integer.one
   lit.rat n i
 
 /-- [pathos_compiled_checker::num::bij_cmp]:
-    Source: 'src/num.rs', lines 876:0-893:1 -/
+    Source: 'src/num.rs', lines 908:0-925:1 -/
 def num.bij_cmp (a : num.Limbs) (b : num.Limbs) : Result Ordering := do
   match a with
   | num.Limbs.Nil =>
@@ -10808,7 +10892,7 @@ def num.bij_cmp (a : num.Limbs) (b : num.Limbs) : Result Ordering := do
 partial_fixpoint
 
 /-- [pathos_compiled_checker::num::int_cmp]:
-    Source: 'src/num.rs', lines 860:0-872:1 -/
+    Source: 'src/num.rs', lines 892:0-904:1 -/
 def num.int_cmp (a : num.Integer) (b : num.Integer) : Result Ordering := do
   if a.negative != b.negative
   then if a.negative
@@ -10819,14 +10903,14 @@ def num.int_cmp (a : num.Integer) (b : num.Integer) : Result Ordering := do
        else num.bij_cmp a.mag b.mag
 
 /-- [pathos_compiled_checker::num::{impl core::cmp::Ord for pathos_compiled_checker::num::Integer}::cmp]:
-    Source: 'src/num.rs', lines 854:4-856:5
+    Source: 'src/num.rs', lines 886:4-888:5
     Visibility: public -/
 def num.Integer.Insts.CoreCmpOrd.cmp
   (self : num.Integer) (other : num.Integer) : Result Ordering := do
   num.int_cmp self other
 
 /-- [pathos_compiled_checker::num::{impl core::cmp::PartialOrd<pathos_compiled_checker::num::Integer> for pathos_compiled_checker::num::Integer}::partial_cmp]:
-    Source: 'src/num.rs', lines 848:4-850:5
+    Source: 'src/num.rs', lines 880:4-882:5
     Visibility: public -/
 def num.Integer.Insts.CoreCmpPartialOrdInteger.partial_cmp
   (self : num.Integer) (other : num.Integer) : Result (Option Ordering) := do
@@ -10834,7 +10918,7 @@ def num.Integer.Insts.CoreCmpPartialOrdInteger.partial_cmp
   ok (some o)
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::cmp::PartialOrd<pathos_compiled_checker::num::Integer> for pathos_compiled_checker::num::Integer}]
-    Source: 'src/num.rs', lines 847:0-851:1 -/
+    Source: 'src/num.rs', lines 879:0-883:1 -/
 @[reducible]
 impl_def num.Integer.Insts.CoreCmpPartialOrdInteger : core.cmp.PartialOrd
   num.Integer num.Integer := {
@@ -10897,7 +10981,7 @@ def lit.Lit.kind (self : lit.Lit) : Result kind.LitKind := do
   | lit.Lit.Str _ => ok kind.LitKind.Str
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_extract]:
-    Source: 'src/lit.rs', lines 622:4-658:5 -/
+    Source: 'src/lit.rs', lines 727:4-763:5 -/
 def lit.Lit.evaluate_extract
   (s : lit.Lit) (i1 : num.Integer) (i2 : num.Integer) :
   Result (Option lit.Lit)
@@ -11065,7 +11149,7 @@ def lit.Lit.evaluate_extract
             ok (some (lit.Lit.Str es))
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::as_str]:
-    Source: 'src/lit.rs', lines 146:4-152:5 -/
+    Source: 'src/lit.rs', lines 251:4-257:5 -/
 def lit.Lit.as_str (self : lit.Lit) : Result (Option eostring.EoString) := do
   match self with
   | lit.Lit.Boolean _ => ok none
@@ -11077,7 +11161,7 @@ def lit.Lit.as_str (self : lit.Lit) : Result (Option eostring.EoString) := do
   | lit.Lit.Str s => ok (some s)
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_str]: loop 0:
-    Source: 'src/lit.rs', lines 594:8-603:9 -/
+    Source: 'src/lit.rs', lines 699:8-708:9 -/
 @[rust_loop]
 def lit.Lit.fold_str_loop
   (args : Slice lit.Lit) (res : Option eostring.EoString) (i : Std.Usize) :
@@ -11103,7 +11187,7 @@ def lit.Lit.fold_str_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_str]:
-    Source: 'src/lit.rs', lines 587:4-608:5 -/
+    Source: 'src/lit.rs', lines 692:4-713:5 -/
 def lit.Lit.fold_str
   (op : kind.EvalOp) (first : eostring.EoString) (args : Slice lit.Lit) :
   Result (Option lit.Lit)
@@ -11172,7 +11256,7 @@ def lit.Lit.fold_str
   | kind.EvalOp.DtSelectors => ok none
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::as_bv]:
-    Source: 'src/lit.rs', lines 139:4-144:5 -/
+    Source: 'src/lit.rs', lines 244:4-249:5 -/
 def lit.Lit.as_bv (self : lit.Lit) : Result (Option bitvec.BitVec) := do
   match self with
   | lit.Lit.Boolean _ => ok none
@@ -11184,7 +11268,7 @@ def lit.Lit.as_bv (self : lit.Lit) : Result (Option bitvec.BitVec) := do
   | lit.Lit.Str _ => ok none
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::is_bv_of_size]:
-    Source: 'src/lit.rs', lines 533:4-538:5 -/
+    Source: 'src/lit.rs', lines 638:4-643:5 -/
 def lit.Lit.is_bv_of_size (self : lit.Lit) (size : Std.U32) : Result Bool := do
   let o ← lit.Lit.as_bv self
   match o with
@@ -11193,7 +11277,7 @@ def lit.Lit.is_bv_of_size (self : lit.Lit) (size : Std.U32) : Result Bool := do
               ok (i = size)
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::all_of_size]: loop 0:
-    Source: 'src/lit.rs', lines 544:8-549:9 -/
+    Source: 'src/lit.rs', lines 649:8-654:9 -/
 @[rust_loop]
 def lit.Lit.all_of_size_loop
   (args : Slice lit.Lit) (size : Std.U32) (all : Bool) (i : Std.Usize) :
@@ -11213,14 +11297,14 @@ def lit.Lit.all_of_size_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::all_of_size]:
-    Source: 'src/lit.rs', lines 541:4-551:5 -/
+    Source: 'src/lit.rs', lines 646:4-656:5 -/
 @[reducible]
 def lit.Lit.all_of_size
   (args : Slice lit.Lit) (size : Std.U32) : Result Bool := do
   lit.Lit.all_of_size_loop args size true 1#usize
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_bv]: loop 0:
-    Source: 'src/lit.rs', lines 563:8-580:9 -/
+    Source: 'src/lit.rs', lines 668:8-685:9 -/
 @[rust_loop]
 def lit.Lit.fold_bv_loop0
   (op : kind.EvalOp) (args : Slice lit.Lit) (res : Option bitvec.BitVec)
@@ -11322,7 +11406,7 @@ def lit.Lit.fold_bv_loop0
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_bv]: loop 1:
-    Source: 'src/lit.rs', lines 563:8-580:9 -/
+    Source: 'src/lit.rs', lines 668:8-685:9 -/
 @[rust_loop]
 def lit.Lit.fold_bv_loop1
   (op : kind.EvalOp) (args : Slice lit.Lit) (res : Option bitvec.BitVec)
@@ -11424,7 +11508,7 @@ def lit.Lit.fold_bv_loop1
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_bv]:
-    Source: 'src/lit.rs', lines 553:4-585:5 -/
+    Source: 'src/lit.rs', lines 658:4-690:5 -/
 def lit.Lit.fold_bv
   (op : kind.EvalOp) (ka : kind.LitKind) (first : bitvec.BitVec)
   (args : Slice lit.Lit) :
@@ -11509,21 +11593,8 @@ def lit.Lit.fold_bv
                   ok (some l)
     else ok none
 
-/-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::denominator]:
-    Source: 'src/num.rs', lines 1072:4-1077:5
-    Visibility: public -/
-def num.Rational.denominator (self : num.Rational) : Result num.Integer := do
-  let o ← num.rat_small_parts self.numer self.denom
-  match o with
-  | none => let r ← num.rat_of self.numer self.denom
-            ok r.denom
-  | some t =>
-    let (_, _, b) := t
-    let i ← lift (UScalar.cast .U64 b)
-    num.int_of_word false i
-
 /-- [pathos_compiled_checker::lit::rat_mul]:
-    Source: 'src/lit.rs', lines 688:0-690:1 -/
+    Source: 'src/lit.rs', lines 803:0-805:1 -/
 def lit.rat_mul
   (a : num.Rational) (b : num.Rational) : Result num.Rational := do
   let i ← num.Rational.numerator a
@@ -11535,7 +11606,7 @@ def lit.rat_mul
   lit.rat i2 i5
 
 /-- [pathos_compiled_checker::lit::rat_add]:
-    Source: 'src/lit.rs', lines 681:0-686:1 -/
+    Source: 'src/lit.rs', lines 796:0-801:1 -/
 def lit.rat_add
   (a : num.Rational) (b : num.Rational) : Result num.Rational := do
   let i ← num.Rational.numerator a
@@ -11571,7 +11642,7 @@ def lit.Lit.rational
   else ok (lit.Lit.Rational r)
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_rat]: loop 0:
-    Source: 'src/lit.rs', lines 513:8-526:9 -/
+    Source: 'src/lit.rs', lines 618:8-631:9 -/
 @[rust_loop]
 def lit.Lit.fold_rat_loop
   (op : kind.EvalOp) (args : Slice lit.Lit) (res : Option num.Rational)
@@ -11660,7 +11731,7 @@ def lit.Lit.fold_rat_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_rat]:
-    Source: 'src/lit.rs', lines 510:4-531:5 -/
+    Source: 'src/lit.rs', lines 615:4-636:5 -/
 def lit.Lit.fold_rat
   (op : kind.EvalOp) (ka : kind.LitKind) (first : num.Rational)
   (args : Slice lit.Lit) :
@@ -11686,7 +11757,7 @@ def lit.Lit.as_int (self : lit.Lit) : Result (Option num.Integer) := do
   | lit.Lit.Str _ => ok none
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_int]: loop 0:
-    Source: 'src/lit.rs', lines 490:8-503:9 -/
+    Source: 'src/lit.rs', lines 595:8-608:9 -/
 @[rust_loop]
 def lit.Lit.fold_int_loop
   (op : kind.EvalOp) (args : Slice lit.Lit) (res : Option num.Integer)
@@ -11775,7 +11846,7 @@ def lit.Lit.fold_int_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_int]:
-    Source: 'src/lit.rs', lines 487:4-508:5 -/
+    Source: 'src/lit.rs', lines 592:4-613:5 -/
 def lit.Lit.fold_int
   (op : kind.EvalOp) (first : num.Integer) (args : Slice lit.Lit) :
   Result (Option lit.Lit)
@@ -11799,7 +11870,7 @@ def lit.Lit.as_bool (self : lit.Lit) : Result (Option Bool) := do
   | lit.Lit.Str _ => ok none
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_bool]: loop 0:
-    Source: 'src/lit.rs', lines 466:8-480:9 -/
+    Source: 'src/lit.rs', lines 571:8-585:9 -/
 @[rust_loop]
 def lit.Lit.fold_bool_loop
   (op : kind.EvalOp) (args : Slice lit.Lit) (res : Option Bool) (i : Std.Usize)
@@ -11906,7 +11977,7 @@ def lit.Lit.fold_bool_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::fold_bool]:
-    Source: 'src/lit.rs', lines 463:4-485:5 -/
+    Source: 'src/lit.rs', lines 568:4-590:5 -/
 def lit.Lit.fold_bool
   (op : kind.EvalOp) (first : Bool) (args : Slice lit.Lit) :
   Result (Option lit.Lit)
@@ -11917,7 +11988,7 @@ def lit.Lit.fold_bool
   | some r => ok (some (lit.Lit.Boolean r))
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_nary]:
-    Source: 'src/lit.rs', lines 453:4-461:5 -/
+    Source: 'src/lit.rs', lines 558:4-566:5 -/
 def lit.Lit.evaluate_nary
   (op : kind.EvalOp) (ka : kind.LitKind) (args : Slice lit.Lit) :
   Result (Option lit.Lit)
@@ -11933,7 +12004,7 @@ def lit.Lit.evaluate_nary
   | lit.Lit.Str s => lit.Lit.fold_str op s args
 
 /-- [pathos_compiled_checker::lit::rat_cmp]:
-    Source: 'src/lit.rs', lines 715:0-730:1 -/
+    Source: 'src/lit.rs', lines 830:0-845:1 -/
 def lit.rat_cmp (a : num.Rational) (b : num.Rational) : Result Ordering := do
   let sa ← lit.rat_sgn a
   let sb ← lit.rat_sgn b
@@ -11956,7 +12027,7 @@ def lit.rat_cmp (a : num.Rational) (b : num.Rational) : Result Ordering := do
         ok (core.option.Option.unwrap_or o Ordering.eq)
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::arg]:
-    Source: 'src/lit.rs', lines 155:4-157:5 -/
+    Source: 'src/lit.rs', lines 260:4-262:5 -/
 def lit.Lit.arg
   (args : Slice lit.Lit) (i : Std.Usize) : Result (Option lit.Lit) := do
   let i1 := Slice.len args
@@ -11966,7 +12037,7 @@ def lit.Lit.arg
   else ok none
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_gt]:
-    Source: 'src/lit.rs', lines 424:4-449:5 -/
+    Source: 'src/lit.rs', lines 529:4-554:5 -/
 def lit.Lit.evaluate_gt
   (first : lit.Lit) (args : Slice lit.Lit) : Result (Option lit.Lit) := do
   let o ← lit.Lit.arg args 1#usize
@@ -12612,7 +12683,7 @@ def lit.Lit.evaluate_gt
 @[global_simps, irreducible] def MAX_CODE_POINT : Std.U32 := 196607#u32
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_to_string]:
-    Source: 'src/lit.rs', lines 409:4-422:5 -/
+    Source: 'src/lit.rs', lines 514:4-527:5 -/
 def lit.Lit.evaluate_to_string
   (first : lit.Lit) : Result (Option lit.Lit) := do
   match first with
@@ -12641,7 +12712,7 @@ def lit.Lit.evaluate_to_string
     ok (some l)
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_to_bin]:
-    Source: 'src/lit.rs', lines 391:4-407:5 -/
+    Source: 'src/lit.rs', lines 496:4-512:5 -/
 def lit.Lit.evaluate_to_bin
   (first : lit.Lit) (args : Slice lit.Lit) : Result (Option lit.Lit) := do
   let o ← lit.Lit.as_int first
@@ -12675,7 +12746,7 @@ def lit.Lit.evaluate_to_bin
     else ok none
 
 /-- [pathos_compiled_checker::lit::rat_floor]:
-    Source: 'src/lit.rs', lines 709:0-711:1 -/
+    Source: 'src/lit.rs', lines 824:0-826:1 -/
 def lit.rat_floor (a : num.Rational) : Result num.Integer := do
   let i ← num.Rational.numerator a
   let i1 ← num.Rational.denominator a
@@ -12683,7 +12754,7 @@ def lit.rat_floor (a : num.Rational) : Result num.Integer := do
   ok i2
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_to_int]:
-    Source: 'src/lit.rs', lines 367:4-389:5 -/
+    Source: 'src/lit.rs', lines 472:4-494:5 -/
 def lit.Lit.evaluate_to_int (first : lit.Lit) : Result (Option lit.Lit) := do
   match first with
   | lit.Lit.Boolean _ => ok none
@@ -12718,7 +12789,7 @@ def lit.Lit.evaluate_to_int (first : lit.Lit) : Result (Option lit.Lit) := do
     else ok none
 
 /-- [pathos_compiled_checker::lit::rat_div]:
-    Source: 'src/lit.rs', lines 693:0-695:1 -/
+    Source: 'src/lit.rs', lines 808:0-810:1 -/
 def lit.rat_div
   (a : num.Rational) (b : num.Rational) : Result num.Rational := do
   let i ← num.Rational.numerator a
@@ -12730,7 +12801,7 @@ def lit.rat_div
   lit.rat i2 i5
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_rat_div]:
-    Source: 'src/lit.rs', lines 343:4-365:5 -/
+    Source: 'src/lit.rs', lines 448:4-470:5 -/
 def lit.Lit.evaluate_rat_div
   (first : lit.Lit) (args : Slice lit.Lit) : Result (Option lit.Lit) := do
   let o ← lit.Lit.arg args 1#usize
@@ -12915,7 +12986,7 @@ def lit.Lit.evaluate_rat_div
                ok (some (lit.Lit.Rational r))
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_int_div]:
-    Source: 'src/lit.rs', lines 307:4-341:5 -/
+    Source: 'src/lit.rs', lines 412:4-446:5 -/
 def lit.Lit.evaluate_int_div
   (op : kind.EvalOp) (first : lit.Lit) (ka : kind.LitKind)
   (args : Slice lit.Lit) :
@@ -13237,7 +13308,7 @@ def lit.Lit.evaluate_int_div
             ok (some l)
 
 /-- [pathos_compiled_checker::lit::integer_floor_log]: loop 0:
-    Source: 'src/lit.rs', lines 741:4-745:5 -/
+    Source: 'src/lit.rs', lines 856:4-860:5 -/
 @[rust_loop]
 def lit.integer_floor_log_loop
   (base : num.Integer) (one : num.Integer) (result : num.Integer)
@@ -13256,7 +13327,7 @@ def lit.integer_floor_log_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::integer_floor_log]:
-    Source: 'src/lit.rs', lines 734:0-747:1 -/
+    Source: 'src/lit.rs', lines 849:0-862:1 -/
 def lit.integer_floor_log
   (base : num.Integer) (value : num.Integer) : Result num.Integer := do
   let one ← num.Integer.one
@@ -13275,7 +13346,7 @@ def lit.integer_floor_log
       lit.integer_floor_log_loop base one result remaining
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_log]:
-    Source: 'src/lit.rs', lines 292:4-305:5 -/
+    Source: 'src/lit.rs', lines 397:4-410:5 -/
 def lit.Lit.evaluate_log
   (first : lit.Lit) (args : Slice lit.Lit) : Result (Option lit.Lit) := do
   let o ← lit.Lit.as_int first
@@ -13305,7 +13376,7 @@ def lit.Lit.evaluate_log
       | lit.Lit.Str _ => ok none
 
 /-- [pathos_compiled_checker::lit::rat_pow]:
-    Source: 'src/lit.rs', lines 701:0-703:1 -/
+    Source: 'src/lit.rs', lines 816:0-818:1 -/
 def lit.rat_pow (a : num.Rational) (exp : Std.U32) : Result num.Rational := do
   let i ← num.Rational.numerator a
   let i1 ← num.Integer.pow i exp
@@ -13314,7 +13385,7 @@ def lit.rat_pow (a : num.Rational) (exp : Std.U32) : Result num.Rational := do
   lit.rat i1 i3
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::int_arg]:
-    Source: 'src/lit.rs', lines 160:4-165:5 -/
+    Source: 'src/lit.rs', lines 265:4-270:5 -/
 def lit.Lit.int_arg
   (args : Slice lit.Lit) (i : Std.Usize) : Result (Option num.Integer) := do
   let o ← lit.Lit.arg args i
@@ -13323,7 +13394,7 @@ def lit.Lit.int_arg
   | some a => lit.Lit.as_int a
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_pow]:
-    Source: 'src/lit.rs', lines 277:4-290:5 -/
+    Source: 'src/lit.rs', lines 382:4-395:5 -/
 def lit.Lit.evaluate_pow
   (first : lit.Lit) (ka : kind.LitKind) (args : Slice lit.Lit) :
   Result (Option lit.Lit)
@@ -13355,7 +13426,7 @@ def lit.Lit.evaluate_pow
     else ok none
 
 /-- [pathos_compiled_checker::lit::rat_neg]:
-    Source: 'src/lit.rs', lines 697:0-699:1 -/
+    Source: 'src/lit.rs', lines 812:0-814:1 -/
 def lit.rat_neg (a : num.Rational) : Result num.Rational := do
   let i ← num.Rational.numerator a
   let i1 ← num.Integer.neg i
@@ -13363,7 +13434,7 @@ def lit.rat_neg (a : num.Rational) : Result num.Rational := do
   lit.rat i1 i2
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_neg]:
-    Source: 'src/lit.rs', lines 268:4-275:5 -/
+    Source: 'src/lit.rs', lines 373:4-380:5 -/
 def lit.Lit.evaluate_neg
   (first : lit.Lit) (ka : kind.LitKind) : Result (Option lit.Lit) := do
   match first with
@@ -13390,7 +13461,7 @@ def lit.Lit.evaluate_neg
   | lit.Lit.Str _ => ok none
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate_not]:
-    Source: 'src/lit.rs', lines 260:4-266:5 -/
+    Source: 'src/lit.rs', lines 365:4-371:5 -/
 def lit.Lit.evaluate_not
   (first : lit.Lit) (ka : kind.LitKind) : Result (Option lit.Lit) := do
   match first with
@@ -13419,7 +13490,7 @@ impl_def kind.LitKind.Insts.CoreCmpPartialEqLitKind : core.cmp.PartialEq
 }
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::all_of_kind]: loop 0:
-    Source: 'src/lit.rs', lines 179:8-184:9 -/
+    Source: 'src/lit.rs', lines 284:8-289:9 -/
 @[rust_loop]
 def lit.Lit.all_of_kind_loop
   (args : Slice lit.Lit) (ka : kind.LitKind) (all : Bool) (i : Std.Usize) :
@@ -13442,14 +13513,14 @@ def lit.Lit.all_of_kind_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::all_of_kind]:
-    Source: 'src/lit.rs', lines 176:4-186:5 -/
+    Source: 'src/lit.rs', lines 281:4-291:5 -/
 @[reducible]
 def lit.Lit.all_of_kind
   (args : Slice lit.Lit) (ka : kind.LitKind) : Result Bool := do
   lit.Lit.all_of_kind_loop args ka true 0#usize
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::str_arg]:
-    Source: 'src/lit.rs', lines 168:4-173:5 -/
+    Source: 'src/lit.rs', lines 273:4-278:5 -/
 def lit.Lit.str_arg
   (args : Slice lit.Lit) (i : Std.Usize) :
   Result (Option eostring.EoString)
@@ -13460,7 +13531,7 @@ def lit.Lit.str_arg
   | some a => lit.Lit.as_str a
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::evaluate]:
-    Source: 'src/lit.rs', lines 191:4-258:5
+    Source: 'src/lit.rs', lines 296:4-363:5
     Visibility: public -/
 def lit.Lit.evaluate
   (op : kind.EvalOp) (args : Slice lit.Lit) : Result (Option lit.Lit) := do
@@ -13790,7 +13861,7 @@ def lit.Lit.evaluate
       else ok none
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::concat_past_limit]: loop 0:
-    Source: 'src/lit.rs', lines 116:8-137:5
+    Source: 'src/lit.rs', lines 221:8-242:5
     Visibility: public -/
 @[rust_loop]
 def lit.Lit.concat_past_limit_loop
@@ -13853,7 +13924,7 @@ def lit.Lit.concat_past_limit_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::concat_past_limit]:
-    Source: 'src/lit.rs', lines 108:4-137:5
+    Source: 'src/lit.rs', lines 213:4-242:5
     Visibility: public -/
 def lit.Lit.concat_past_limit (args : Slice lit.Lit) : Result Bool := do
   let b ← core.slice.Slice.is_empty args
@@ -13864,8 +13935,374 @@ def lit.Lit.concat_past_limit (args : Slice lit.Lit) : Result Bool := do
     let ka ← lit.Lit.kind l
     lit.Lit.concat_past_limit_loop args ka 0#u64 0#usize
 
+/-- [pathos_compiled_checker::lit::pow_bits_at_least]:
+    Source: 'src/lit.rs', lines 777:0-783:1 -/
+def lit.pow_bits_at_least (b : Std.U64) (e : Std.U32) : Result Std.U128 := do
+  if b <= 1#u64
+  then ok (core.convert.num.FromU128U64.from b)
+  else
+    let i ← b - 1#u64
+    let i1 ← lift (core.convert.num.FromU128U64.from i)
+    let i2 ← lift (core.convert.num.FromU128U32.from e)
+    let i3 ← i1 * i2
+    i3 + 1#u128
+
+/-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::bits_past]: loop 0:
+    Source: 'src/lit.rs', lines 198:8-208:5 -/
+@[rust_loop]
+def lit.Lit.bits_past_loop
+  (args : Slice lit.Lit) (integers : Bool) (limit : Std.U64) (total : Std.U128)
+  (i : Std.Usize) :
+  Result Bool
+  := do
+  let i1 := Slice.len args
+  if i < i1
+  then
+    let l ← Slice.index_usize args i
+    let b ← lit.Lit.bits l
+    let lower ←
+      if integers
+      then if i > 0#usize
+           then if b > 0#u64
+                then b - 1#u64
+                else ok b
+           else ok b
+      else ok b
+    let i2 ← lift (core.convert.num.FromU128U64.from lower)
+    let total1 ← total + i2
+    let i3 ← lift (core.convert.num.FromU128U64.from limit)
+    if total1 > i3
+    then ok true
+    else
+      let i4 ← i + 1#usize
+      lit.Lit.bits_past_loop args integers limit total1 i4
+  else ok false
+partial_fixpoint
+
+/-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::bits_past]:
+    Source: 'src/lit.rs', lines 194:4-208:5 -/
+@[reducible]
+def lit.Lit.bits_past
+  (args : Slice lit.Lit) (integers : Bool) (limit : Std.U64) :
+  Result Bool
+  := do
+  lit.Lit.bits_past_loop args integers limit 0#u128 0#usize
+
+/-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::any_zero]: loop 0:
+    Source: 'src/lit.rs', lines 182:8-189:5 -/
+@[rust_loop]
+def lit.Lit.any_zero_loop
+  (args : Slice lit.Lit) (i : Std.Usize) : Result Bool := do
+  let i1 := Slice.len args
+  if i < i1
+  then
+    let l ← Slice.index_usize args i
+    let i2 ← lit.Lit.bits l
+    if i2 = 0#u64
+    then ok true
+    else let i3 ← i + 1#usize
+         lit.Lit.any_zero_loop args i3
+  else ok false
+partial_fixpoint
+
+/-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::any_zero]:
+    Source: 'src/lit.rs', lines 180:4-189:5 -/
+@[reducible]
+def lit.Lit.any_zero (args : Slice lit.Lit) : Result Bool := do
+  lit.Lit.any_zero_loop args 0#usize
+
+/-- [pathos_compiled_checker::lit::{pathos_compiled_checker::lit::Lit}::result_past_bits]:
+    Source: 'src/lit.rs', lines 124:4-177:5
+    Visibility: public -/
+def lit.Lit.result_past_bits
+  (op : kind.EvalOp) (args : Slice lit.Lit) (limit : Std.U64) :
+  Result Bool
+  := do
+  let b ← core.slice.Slice.is_empty args
+  if b
+  then ok false
+  else
+    match op with
+    | kind.EvalOp.IsOk => ok false
+    | kind.EvalOp.IsEq => ok false
+    | kind.EvalOp.IfThenElse => ok false
+    | kind.EvalOp.Requires => ok false
+    | kind.EvalOp.Hash => ok false
+    | kind.EvalOp.TypeOf => ok false
+    | kind.EvalOp.NameOf => ok false
+    | kind.EvalOp.Compare => ok false
+    | kind.EvalOp.Log => ok false
+    | kind.EvalOp.IsZ => ok false
+    | kind.EvalOp.IsQ => ok false
+    | kind.EvalOp.IsBin => ok false
+    | kind.EvalOp.IsStr => ok false
+    | kind.EvalOp.IsBool => ok false
+    | kind.EvalOp.IsVar => ok false
+    | kind.EvalOp.Eq => ok false
+    | kind.EvalOp.Nil => ok false
+    | kind.EvalOp.Cons => ok false
+    | kind.EvalOp.ListLength => ok false
+    | kind.EvalOp.ListConcat => ok false
+    | kind.EvalOp.ListNth => ok false
+    | kind.EvalOp.ListFind => ok false
+    | kind.EvalOp.ListErase => ok false
+    | kind.EvalOp.ListEraseAll => ok false
+    | kind.EvalOp.ListRev => ok false
+    | kind.EvalOp.ListSetof => ok false
+    | kind.EvalOp.ListMinclude => ok false
+    | kind.EvalOp.ListMeq => ok false
+    | kind.EvalOp.ListDiff => ok false
+    | kind.EvalOp.ListInter => ok false
+    | kind.EvalOp.ListSingletonElim => ok false
+    | kind.EvalOp.ListSingletonIntro => ok false
+    | kind.EvalOp.ListRepeat => ok false
+    | kind.EvalOp.Not => ok false
+    | kind.EvalOp.And => ok false
+    | kind.EvalOp.Or => ok false
+    | kind.EvalOp.Xor => ok false
+    | kind.EvalOp.Add =>
+      let l ← Slice.index_usize args 0#usize
+      let ka ← lit.Lit.kind l
+      let integers ←
+        kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka kind.LitKind.Numeral
+      let b1 ←
+        kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka kind.LitKind.Binary
+      let binaries ←
+        if b1
+        then ok true
+        else
+          kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka
+            kind.LitKind.Hexadecimal
+      if integers
+      then
+        let b2 ←
+          kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Add
+            kind.EvalOp.Add
+        if b2
+        then ok false
+        else
+          let b3 ←
+            kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Add
+              kind.EvalOp.Concat
+          if b3 != binaries
+          then ok false
+          else
+            let b4 ← lit.Lit.all_of_kind args ka
+            if b4
+            then
+              if integers
+              then
+                let b5 ← lit.Lit.any_zero args
+                if b5
+                then ok false
+                else lit.Lit.bits_past args integers limit
+              else lit.Lit.bits_past args integers limit
+            else ok false
+      else
+        let b2 ←
+          kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Add
+            kind.EvalOp.Concat
+        if b2 != binaries
+        then ok false
+        else
+          let b3 ← lit.Lit.all_of_kind args ka
+          if b3
+          then
+            if integers
+            then
+              let b4 ← lit.Lit.any_zero args
+              if b4
+              then ok false
+              else lit.Lit.bits_past args integers limit
+            else lit.Lit.bits_past args integers limit
+          else ok false
+    | kind.EvalOp.Neg => ok false
+    | kind.EvalOp.Mul =>
+      let l ← Slice.index_usize args 0#usize
+      let ka ← lit.Lit.kind l
+      let integers ←
+        kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka kind.LitKind.Numeral
+      let b1 ←
+        kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka kind.LitKind.Binary
+      let binaries ←
+        if b1
+        then ok true
+        else
+          kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka
+            kind.LitKind.Hexadecimal
+      if integers
+      then
+        let b2 ←
+          kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Mul
+            kind.EvalOp.Add
+        if b2
+        then ok false
+        else
+          let b3 ←
+            kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Mul
+              kind.EvalOp.Concat
+          if b3 != binaries
+          then ok false
+          else
+            let b4 ← lit.Lit.all_of_kind args ka
+            if b4
+            then
+              if integers
+              then
+                let b5 ← lit.Lit.any_zero args
+                if b5
+                then ok false
+                else lit.Lit.bits_past args integers limit
+              else lit.Lit.bits_past args integers limit
+            else ok false
+      else
+        let b2 ←
+          kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Mul
+            kind.EvalOp.Concat
+        if b2 != binaries
+        then ok false
+        else
+          let b3 ← lit.Lit.all_of_kind args ka
+          if b3
+          then
+            if integers
+            then
+              let b4 ← lit.Lit.any_zero args
+              if b4
+              then ok false
+              else lit.Lit.bits_past args integers limit
+            else lit.Lit.bits_past args integers limit
+          else ok false
+    | kind.EvalOp.Pow =>
+      let o ← lit.Lit.int_arg args 1#usize
+      match o with
+      | none => ok false
+      | some exp =>
+        let b1 ← num.Integer.fits_u32 exp
+        if b1
+        then
+          let e ← num.Integer.to_u32 exp
+          let l ← Slice.index_usize args 0#usize
+          match l with
+          | lit.Lit.Boolean _ => ok false
+          | lit.Lit.Numeral i =>
+            let i1 ← num.Integer.bits i
+            let i2 ← lit.pow_bits_at_least i1 e
+            let i3 ← lift (core.convert.num.FromU128U64.from limit)
+            ok (i2 > i3)
+          | lit.Lit.Decimal q =>
+            let i ← num.Rational.numerator q
+            let i1 ← num.Integer.bits i
+            let i2 ← lit.pow_bits_at_least i1 e
+            let i3 ← num.Rational.denominator q
+            let i4 ← num.Integer.bits i3
+            let i5 ← lit.pow_bits_at_least i4 e
+            let i6 ← i2 + i5
+            let i7 ← lift (core.convert.num.FromU128U64.from limit)
+            ok (i6 > i7)
+          | lit.Lit.Rational q =>
+            let i ← num.Rational.numerator q
+            let i1 ← num.Integer.bits i
+            let i2 ← lit.pow_bits_at_least i1 e
+            let i3 ← num.Rational.denominator q
+            let i4 ← num.Integer.bits i3
+            let i5 ← lit.pow_bits_at_least i4 e
+            let i6 ← i2 + i5
+            let i7 ← lift (core.convert.num.FromU128U64.from limit)
+            ok (i6 > i7)
+          | lit.Lit.Hex _ => ok false
+          | lit.Lit.Binary _ => ok false
+          | lit.Lit.Str _ => ok false
+        else ok false
+    | kind.EvalOp.IntDiv => ok false
+    | kind.EvalOp.IntMod => ok false
+    | kind.EvalOp.RatDiv => ok false
+    | kind.EvalOp.IsNeg => ok false
+    | kind.EvalOp.Gt => ok false
+    | kind.EvalOp.Length => ok false
+    | kind.EvalOp.Concat =>
+      let l ← Slice.index_usize args 0#usize
+      let ka ← lit.Lit.kind l
+      let integers ←
+        kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka kind.LitKind.Numeral
+      let b1 ←
+        kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka kind.LitKind.Binary
+      let binaries ←
+        if b1
+        then ok true
+        else
+          kind.LitKind.Insts.CoreCmpPartialEqLitKind.eq ka
+            kind.LitKind.Hexadecimal
+      if integers
+      then
+        let b2 ←
+          kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Concat
+            kind.EvalOp.Add
+        if b2
+        then ok false
+        else
+          let b3 ←
+            kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Concat
+              kind.EvalOp.Concat
+          if b3 != binaries
+          then ok false
+          else
+            let b4 ← lit.Lit.all_of_kind args ka
+            if b4
+            then
+              if integers
+              then
+                let b5 ← lit.Lit.any_zero args
+                if b5
+                then ok false
+                else lit.Lit.bits_past args integers limit
+              else lit.Lit.bits_past args integers limit
+            else ok false
+      else
+        let b2 ←
+          kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq kind.EvalOp.Concat
+            kind.EvalOp.Concat
+        if b2 != binaries
+        then ok false
+        else
+          let b3 ← lit.Lit.all_of_kind args ka
+          if b3
+          then
+            if integers
+            then
+              let b4 ← lit.Lit.any_zero args
+              if b4
+              then ok false
+              else lit.Lit.bits_past args integers limit
+            else lit.Lit.bits_past args integers limit
+          else ok false
+    | kind.EvalOp.Extract => ok false
+    | kind.EvalOp.Find => ok false
+    | kind.EvalOp.ToInt => ok false
+    | kind.EvalOp.ToRat => ok false
+    | kind.EvalOp.ToBin =>
+      let l ← Slice.index_usize args 0#usize
+      match l with
+      | lit.Lit.Boolean _ => ok false
+      | lit.Lit.Numeral size =>
+        let b1 ← num.Integer.fits_u32 size
+        if b1
+        then
+          let i ← num.Integer.to_u32 size
+          let i1 ← lift (core.convert.num.FromU64U32.from i)
+          ok (i1 > limit)
+        else ok false
+      | lit.Lit.Decimal _ => ok false
+      | lit.Lit.Rational _ => ok false
+      | lit.Lit.Hex _ => ok false
+      | lit.Lit.Binary _ => ok false
+      | lit.Lit.Str _ => ok false
+    | kind.EvalOp.ToString => ok false
+    | kind.EvalOp.DtConstructors => ok false
+    | kind.EvalOp.DtSelectors => ok false
+
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literal_of]:
-    Source: 'src/lib.rs', lines 1357:4-1362:5 -/
+    Source: 'src/lib.rs', lines 1385:4-1390:5 -/
 def Store.literal_of (self : Store) (t : Term) : Result (Option lit.Lit) := do
   let r ← Store.view self t
   match r with
@@ -13882,7 +14319,7 @@ def Store.literal_of (self : Store) (t : Term) : Result (Option lit.Lit) := do
   | core.result.Result.Err _ => ok none
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literals]: loop 0:
-    Source: 'src/lib.rs', lines 1385:8-1391:9 -/
+    Source: 'src/lib.rs', lines 1413:8-1419:9 -/
 @[rust_loop]
 def Store.literals_loop
   (self : Store) (args : Slice Term) (lits : alloc.vec.Vec lit.Lit)
@@ -13907,7 +14344,7 @@ def Store.literals_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::literals]:
-    Source: 'src/lib.rs', lines 1381:4-1393:5 -/
+    Source: 'src/lib.rs', lines 1409:4-1421:5 -/
 def Store.literals
   (self : Store) (args : Slice Term) :
   Result (Option (alloc.vec.Vec lit.Lit))
@@ -13920,7 +14357,7 @@ def Store.literals
   else ok none
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::bool_lit]:
-    Source: 'src/lib.rs', lines 516:4-524:5 -/
+    Source: 'src/lib.rs', lines 538:4-546:5 -/
 def Store.bool_lit (self : Store) (t : Term) : Result (Option Bool) := do
   let s := alloc.vec.Vec.deref self.nodes
   let i ← lift (UScalar.cast .Usize t)
@@ -13946,7 +14383,7 @@ def Store.bool_lit (self : Store) (t : Term) : Result (Option Bool) := do
     | TermData.Node _ _ => ok none
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::boolean]:
-    Source: 'src/lib.rs', lines 501:4-512:5
+    Source: 'src/lib.rs', lines 523:4-534:5
     Visibility: public -/
 def Store.boolean
   (self : Store) (b : Bool) :
@@ -13985,7 +14422,7 @@ def Store.boolean
         ok (r1, self1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::builtin_boolean]:
-    Source: 'src/lib.rs', lines 1268:4-1300:5 -/
+    Source: 'src/lib.rs', lines 1290:4-1322:5 -/
 def Store.builtin_boolean
   (self : Store) (op : kind.EvalOp) (args : Slice Term) :
   Result ((Option (core.result.Result Term CheckError)) × Store)
@@ -14114,7 +14551,7 @@ def Store.builtin_boolean
   | kind.EvalOp.DtSelectors => ok (none, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::builtin_literal]:
-    Source: 'src/lib.rs', lines 1301:4-1326:5 -/
+    Source: 'src/lib.rs', lines 1323:4-1354:5 -/
 def Store.builtin_literal
   (self : Store) (op : kind.EvalOp) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14146,20 +14583,30 @@ def Store.builtin_literal
             then ok (core.result.Result.Err CheckError.Limit, self1)
             else
               let s2 := alloc.vec.Vec.deref lits
+              let b4 ← lit.Lit.result_past_bits op s2 self1.limits.bits
+              if b4
+              then ok (core.result.Result.Err CheckError.Limit, self1)
+              else
+                let s3 := alloc.vec.Vec.deref lits
+                let o2 ← lit.Lit.evaluate op s3
+                match o2 with
+                | none =>
+                  let t ← Store.stuck self1
+                  ok (core.result.Result.Ok t, self1)
+                | some literal => Store.literal self1 literal
+          else
+            let s1 := alloc.vec.Vec.deref lits
+            let b3 ← lit.Lit.result_past_bits op s1 self1.limits.bits
+            if b3
+            then ok (core.result.Result.Err CheckError.Limit, self1)
+            else
+              let s2 := alloc.vec.Vec.deref lits
               let o2 ← lit.Lit.evaluate op s2
               match o2 with
               | none =>
                 let t ← Store.stuck self1
                 ok (core.result.Result.Ok t, self1)
               | some literal => Store.literal self1 literal
-          else
-            let s1 := alloc.vec.Vec.deref lits
-            let o2 ← lit.Lit.evaluate op s1
-            match o2 with
-            | none =>
-              let t ← Store.stuck self1
-              ok (core.result.Result.Ok t, self1)
-            | some literal => Store.literal self1 literal
       else
         let b1 ←
           kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Concat
@@ -14171,24 +14618,34 @@ def Store.builtin_literal
           then ok (core.result.Result.Err CheckError.Limit, self1)
           else
             let s1 := alloc.vec.Vec.deref lits
+            let b3 ← lit.Lit.result_past_bits op s1 self1.limits.bits
+            if b3
+            then ok (core.result.Result.Err CheckError.Limit, self1)
+            else
+              let s2 := alloc.vec.Vec.deref lits
+              let o2 ← lit.Lit.evaluate op s2
+              match o2 with
+              | none =>
+                let t ← Store.stuck self1
+                ok (core.result.Result.Ok t, self1)
+              | some literal => Store.literal self1 literal
+        else
+          let s := alloc.vec.Vec.deref lits
+          let b2 ← lit.Lit.result_past_bits op s self1.limits.bits
+          if b2
+          then ok (core.result.Result.Err CheckError.Limit, self1)
+          else
+            let s1 := alloc.vec.Vec.deref lits
             let o2 ← lit.Lit.evaluate op s1
             match o2 with
             | none =>
               let t ← Store.stuck self1
               ok (core.result.Result.Ok t, self1)
             | some literal => Store.literal self1 literal
-        else
-          let s := alloc.vec.Vec.deref lits
-          let o2 ← lit.Lit.evaluate op s
-          match o2 with
-          | none =>
-            let t ← Store.stuck self1
-            ok (core.result.Result.Ok t, self1)
-          | some literal => Store.literal self1 literal
   | some r => ok (r, self1)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::name_of]:
-    Source: 'src/lib.rs', lines 1251:4-1259:5 -/
+    Source: 'src/lib.rs', lines 1273:4-1281:5 -/
 def Store.name_of
   (self : Store) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14283,7 +14740,7 @@ def table.PairStack.new : Result table.PairStack := do
   ok { items := (alloc.vec.Vec.new (Term × Term)), len := 0#usize }
 
 /-- [pathos_compiled_checker::code_points_cmp]: loop 0:
-    Source: 'src/lib.rs', lines 1449:4-1459:5 -/
+    Source: 'src/lib.rs', lines 1477:4-1487:5 -/
 @[rust_loop]
 def code_points_cmp_loop
   (a : Slice Std.U32) (b : Slice Std.U32) (order : Ordering) (i : Std.Usize)
@@ -14320,20 +14777,20 @@ def code_points_cmp_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::code_points_cmp]:
-    Source: 'src/lib.rs', lines 1444:0-1461:1 -/
+    Source: 'src/lib.rs', lines 1472:0-1489:1 -/
 @[reducible]
 def code_points_cmp
   (a : Slice Std.U32) (b : Slice Std.U32) : Result Ordering := do
   code_points_cmp_loop a b Ordering.eq 0#usize true
 
 /-- [pathos_compiled_checker::integer_cmp]:
-    Source: 'src/lib.rs', lines 1439:0-1441:1 -/
+    Source: 'src/lib.rs', lines 1467:0-1469:1 -/
 def integer_cmp (a : num.Integer) (b : num.Integer) : Result Ordering := do
   let o ← num.Integer.Insts.CoreCmpPartialOrdInteger.partial_cmp a b
   ok (core.option.Option.unwrap_or o Ordering.eq)
 
 /-- [pathos_compiled_checker::literal_cmp]:
-    Source: 'src/lib.rs', lines 1399:0-1436:1 -/
+    Source: 'src/lib.rs', lines 1427:0-1464:1 -/
 def literal_cmp
   (a : lit.Lit) (b : lit.Lit) :
   Result (core.result.Result Ordering CheckError)
@@ -16190,7 +16647,7 @@ def schema.Constructor.order_key
   | schema.Constructor.eo_zero_5fextend => ok (1#usize, 1#usize)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::order_key]:
-    Source: 'src/lib.rs', lines 1015:4-1034:5 -/
+    Source: 'src/lib.rs', lines 1037:4-1056:5 -/
 def Store.order_key
   (d : TermData) :
   Result (core.result.Result (Std.Usize × Std.Usize) CheckError)
@@ -16235,7 +16692,7 @@ def Store.order_key
     ok (core.result.Result.Ok p)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare_step]: loop 0:
-    Source: 'src/lib.rs', lines 1109:20-1112:21 -/
+    Source: 'src/lib.rs', lines 1131:20-1134:21 -/
 @[rust_loop]
 def Store.compare_step_loop
   (todo : table.PairStack) (xs : alloc.vec.Vec Term) (ys : alloc.vec.Vec Term)
@@ -16255,7 +16712,7 @@ def Store.compare_step_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare_step]:
-    Source: 'src/lib.rs', lines 1060:4-1119:5 -/
+    Source: 'src/lib.rs', lines 1082:4-1141:5 -/
 def Store.compare_step
   (self : Store) (a : Term) (b : Term) (todo : table.PairStack) :
   Result ((core.result.Result Ordering CheckError) × table.PairStack)
@@ -16424,7 +16881,7 @@ def Store.compare_step
       ok (r1, todo)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare]: loop 0:
-    Source: 'src/lib.rs', lines 1044:8-1057:5
+    Source: 'src/lib.rs', lines 1066:8-1079:5
     Visibility: public -/
 @[rust_loop]
 def Store.compare_loop
@@ -16453,7 +16910,7 @@ def Store.compare_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::compare]:
-    Source: 'src/lib.rs', lines 1037:4-1057:5
+    Source: 'src/lib.rs', lines 1059:4-1079:5
     Visibility: public -/
 def Store.compare
   (self : Store) (a : Term) (b : Term) :
@@ -16526,7 +16983,7 @@ def kind.EvalOp.is_list_op (self : kind.EvalOp) : Result Bool := do
   | kind.EvalOp.DtSelectors => ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::builtin_strict]:
-    Source: 'src/lib.rs', lines 1230:4-1249:5 -/
+    Source: 'src/lib.rs', lines 1252:4-1271:5 -/
 def Store.builtin_strict
   (self : Store) (op : kind.EvalOp) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -16888,7 +17345,7 @@ def kind.EvalOp.is_nary (self : kind.EvalOp) : Result Bool := do
   | kind.EvalOp.DtSelectors => ok false
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::takes]:
-    Source: 'src/lib.rs', lines 1190:4-1228:5 -/
+    Source: 'src/lib.rs', lines 1212:4-1250:5 -/
 def Store.takes (op : kind.EvalOp) (count : Std.Usize) : Result Bool := do
   let arity ←
     match op with
@@ -16954,7 +17411,7 @@ def Store.takes (op : kind.EvalOp) (count : Std.Usize) : Result Bool := do
   else ok (count = arity)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::boolean_value]:
-    Source: 'src/lib.rs', lines 531:4-539:5
+    Source: 'src/lib.rs', lines 553:4-561:5
     Visibility: public -/
 def Store.boolean_value
   (self : Store) (t : Term) (native : Bool) :
@@ -17002,7 +17459,7 @@ def Store.boolean_value
       (Option Bool) (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::builtin_core]:
-    Source: 'src/lib.rs', lines 1144:4-1188:5 -/
+    Source: 'src/lib.rs', lines 1166:4-1210:5 -/
 def Store.builtin_core
   (self : Store) (op : kind.EvalOp) (args : Slice Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -17250,13 +17707,13 @@ def Store.builtin_core
        ok (core.result.Result.Ok t, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::leave]:
-    Source: 'src/lib.rs', lines 1135:4-1137:5 -/
+    Source: 'src/lib.rs', lines 1157:4-1159:5 -/
 def Store.leave (self : Store) : Result Store := do
   let i ← self.depth - 1#u32
   ok { self with depth := i }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::enter]:
-    Source: 'src/lib.rs', lines 1120:4-1127:5 -/
+    Source: 'src/lib.rs', lines 1142:4-1149:5 -/
 def Store.enter
   (self : Store) : Result ((core.result.Result Unit CheckError) × Store) := do
   if self.depth >= self.limits.depth
@@ -17270,7 +17727,7 @@ def Store.enter
       ok (core.result.Result.Ok (), { self with calls := i1, depth := i })
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_program]: loop 0:
-    Source: 'src/lib.rs', lines 1:0-488:5 -/
+    Source: 'src/lib.rs', lines 1:0-504:5 -/
 @[rust_loop]
 def Store.cache_program_loop
   (self : Store) (program : cache.ProgramId) (args : Slice Term)
@@ -17307,7 +17764,7 @@ def Store.cache_program_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_program]:
-    Source: 'src/lib.rs', lines 474:4-488:5 -/
+    Source: 'src/lib.rs', lines 490:4-504:5 -/
 @[reducible]
 def Store.cache_program
   (self : Store) (program : cache.ProgramId) (args : Slice Term)
@@ -17317,7 +17774,7 @@ def Store.cache_program
   Store.cache_program_loop self program args result 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cached_program]: loop 0:
-    Source: 'src/lib.rs', lines 468:8-473:5 -/
+    Source: 'src/lib.rs', lines 484:8-489:5 -/
 @[rust_loop]
 def Store.cached_program_loop
   (self : Store) (program : cache.ProgramId) (args : Slice Term)
@@ -17345,7 +17802,7 @@ def Store.cached_program_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cached_program]:
-    Source: 'src/lib.rs', lines 462:4-473:5 -/
+    Source: 'src/lib.rs', lines 478:4-489:5 -/
 @[reducible]
 def Store.cached_program
   (self : Store) (program : cache.ProgramId) (args : Slice Term) :
@@ -17354,7 +17811,7 @@ def Store.cached_program
   Store.cached_program_loop self program args 0#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::destruct_user]:
-    Source: 'src/lib.rs', lines 811:4-823:5 -/
+    Source: 'src/lib.rs', lines 833:4-845:5 -/
 def Store.destruct_user
   (self : Store) (c : schema.Constructor) (t : Term) :
   Result ((core.result.Result (Option (alloc.vec.Vec Term)) CheckError) ×
@@ -17409,7 +17866,7 @@ def Store.destruct_user
     ok (r1, self)
 
 /-- [pathos_compiled_checker::Hit]
-    Source: 'src/lib.rs', lines 210:0-214:1 -/
+    Source: 'src/lib.rs', lines 226:0-230:1 -/
 @[discriminant isize]
 inductive Hit where
 | Done : Option (alloc.vec.Vec Term) → Hit
@@ -17417,7 +17874,7 @@ inductive Hit where
 | Binary : num.Integer → num.Integer → Hit
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::destruct_literal]:
-    Source: 'src/lib.rs', lines 789:4-809:5 -/
+    Source: 'src/lib.rs', lines 811:4-831:5 -/
 def Store.destruct_literal
   (e : Embedding) (literal : lit.Lit) : Result Hit := do
   let which ←
@@ -17480,16 +17937,19 @@ def Store.destruct_literal
   else ok (Hit.Done none)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::raw]:
-    Source: 'src/lib.rs', lines 498:4-500:5
+    Source: 'src/lib.rs', lines 517:4-522:5
     Visibility: public -/
 def Store.raw
   (self : Store) (literal : lit.Lit) :
   Result ((core.result.Result Term CheckError) × Store)
   := do
-  Store.intern self (TermData.Native literal)
+  let i ← lit.Lit.bits literal
+  if i > self.limits.bits
+  then ok (core.result.Result.Err CheckError.Limit, self)
+  else Store.intern self (TermData.Native literal)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::destruct_full]:
-    Source: 'src/lib.rs', lines 756:4-787:5 -/
+    Source: 'src/lib.rs', lines 778:4-809:5 -/
 def Store.destruct_full
   (self : Store) (c : schema.Constructor) (t : Term) :
   Result ((core.result.Result (Option (alloc.vec.Vec Term)) CheckError) ×
@@ -18190,7 +18650,7 @@ def Store.destruct_full
       ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::may_destruct]:
-    Source: 'src/lib.rs', lines 693:4-722:5 -/
+    Source: 'src/lib.rs', lines 715:4-744:5 -/
 def Store.may_destruct
   (self : Store) (c : schema.Constructor) (t : Term) : Result Bool := do
   let s := alloc.vec.Vec.deref self.nodes
@@ -18311,7 +18771,7 @@ def Store.may_destruct
         ok (i1 = i2)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::destruct]:
-    Source: 'src/lib.rs', lines 682:4-687:5
+    Source: 'src/lib.rs', lines 704:4-709:5
     Visibility: public -/
 def Store.destruct
   (self : Store) (c : schema.Constructor) (t : Term) :
@@ -18324,7 +18784,7 @@ def Store.destruct
   else ok (core.result.Result.Ok none, self)
 
 /-- [pathos_compiled_checker::native::is_prefix]: loop 0:
-    Source: 'src/native.rs', lines 430:4-435:5 -/
+    Source: 'src/native.rs', lines 434:4-439:5 -/
 @[rust_loop]
 def native.is_prefix_loop
   (x : Slice Std.U32) (y : Slice Std.U32) («prefix» : Bool) (i : Std.Usize) :
@@ -18344,7 +18804,7 @@ def native.is_prefix_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::native::is_prefix]:
-    Source: 'src/native.rs', lines 424:0-437:1 -/
+    Source: 'src/native.rs', lines 428:0-441:1 -/
 def native.is_prefix
   (x : Slice Std.U32) (y : Slice Std.U32) : Result Bool := do
   let i := Slice.len x
@@ -18354,7 +18814,7 @@ def native.is_prefix
   else native.is_prefix_loop x y true 0#usize
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_string]:
-    Source: 'src/native.rs', lines 383:4-391:5 -/
+    Source: 'src/native.rs', lines 387:4-395:5 -/
 def native.Store.native_string
   (self : Store) (x : Term) :
   Result (core.result.Result eostring.EoString CheckError)
@@ -18398,7 +18858,7 @@ def native.Store.native_bool
   Store.raw self (lit.Lit.Boolean b)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_string_prefix_eq]:
-    Source: 'src/native.rs', lines 404:4-412:5 -/
+    Source: 'src/native.rs', lines 408:4-416:5 -/
 def native.Store.native_string_prefix_eq
   (self : Store) (x : Term) (y : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18445,7 +18905,7 @@ def native.Store.native_string_prefix_eq
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_string_valid]: loop 0:
-    Source: 'src/native.rs', lines 396:8-401:9 -/
+    Source: 'src/native.rs', lines 400:8-405:9 -/
 @[rust_loop]
 def native.Store.native_string_valid_loop
   (codes : Slice Std.U32) (valid : Bool) (i : Std.Usize) : Result Bool := do
@@ -18462,7 +18922,7 @@ def native.Store.native_string_valid_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_string_valid]:
-    Source: 'src/native.rs', lines 392:4-403:5 -/
+    Source: 'src/native.rs', lines 396:4-407:5 -/
 def native.Store.native_string_valid
   (self : Store) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18481,12 +18941,12 @@ def native.Store.native_string_valid
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::MAX_NAME_DIGITS]
-    Source: 'src/native.rs', lines 442:0-442:46 -/
+    Source: 'src/native.rs', lines 446:0-446:46 -/
 @[global_simps, irreducible]
 def native.MAX_NAME_DIGITS : Result Std.Usize := core.num.Usize.MAX - 8#usize
 
 /-- [pathos_compiled_checker::native::decimal_digits]: loop 0:
-    Source: 'src/native.rs', lines 474:4-484:5 -/
+    Source: 'src/native.rs', lines 478:4-488:5 -/
 @[rust_loop]
 def native.decimal_digits_loop
   (ten : num.Integer) (digits : alloc.vec.Vec Std.U32) (m : num.Integer) :
@@ -18508,7 +18968,7 @@ def native.decimal_digits_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::native::decimal_digits]:
-    Source: 'src/native.rs', lines 470:0-485:1 -/
+    Source: 'src/native.rs', lines 474:0-489:1 -/
 def native.decimal_digits
   (m : num.Integer) :
   Result (core.result.Result (alloc.vec.Vec Std.U32) CheckError)
@@ -18518,7 +18978,7 @@ def native.decimal_digits
   native.decimal_digits_loop ten (alloc.vec.Vec.new Std.U32) m1
 
 /-- [pathos_compiled_checker::native::constant_name]: loop 0:
-    Source: 'src/native.rs', lines 462:4-465:5 -/
+    Source: 'src/native.rs', lines 466:4-469:5 -/
 @[rust_loop]
 def native.constant_name_loop
   (digits : alloc.vec.Vec Std.U32) (codes : alloc.vec.Vec Std.U32)
@@ -18537,7 +18997,7 @@ def native.constant_name_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::native::constant_name]:
-    Source: 'src/native.rs', lines 449:0-467:1 -/
+    Source: 'src/native.rs', lines 453:0-471:1 -/
 def native.constant_name
   (uninterpreted : Bool) (n : num.Integer) :
   Result (core.result.Result eostring.EoString CheckError)
@@ -18630,7 +19090,7 @@ def native.NativeOp.Insts.CoreCmpPartialEqNativeOp.eq
   ok (self1 = other1)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_const_id]:
-    Source: 'src/native.rs', lines 375:4-382:5 -/
+    Source: 'src/native.rs', lines 379:4-386:5 -/
 def native.Store.native_const_id
   (self : Store) (op : native.NativeOp) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18663,7 +19123,7 @@ def native.Store.native_const_id
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_pow2]:
-    Source: 'src/native.rs', lines 365:4-374:5 -/
+    Source: 'src/native.rs', lines 368:4-378:5 -/
 def native.Store.native_pow2
   (self : Store) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18680,10 +19140,15 @@ def native.Store.native_pow2
       let b ← num.Integer.fits_u32 val
       if b
       then
-        let i1 ← num.Integer.Insts.CoreConvertFromU32.from 2#u32
-        let i2 ← num.Integer.to_u32 val
-        let i3 ← num.Integer.pow i1 i2
-        Store.raw self (lit.Lit.Numeral i3)
+        let i1 ← num.Integer.to_u32 val
+        let i2 ← lift (core.convert.num.FromU64U32.from i1)
+        let i3 ← i2 + 1#u64
+        if i3 > self.limits.bits
+        then ok (core.result.Result.Err CheckError.Limit, self)
+        else
+          let i4 ← num.Integer.Insts.CoreConvertFromU32.from 2#u32
+          let i5 ← num.Integer.pow i4 i1
+          Store.raw self (lit.Lit.Numeral i5)
       else ok (core.result.Result.Err CheckError.Limit, self)
   | core.ops.control_flow.ControlFlow.Break residual =>
     let r1 ←
@@ -18692,7 +19157,7 @@ def native.Store.native_pow2
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_streq]:
-    Source: 'src/native.rs', lines 360:4-364:5 -/
+    Source: 'src/native.rs', lines 363:4-367:5 -/
 def native.Store.native_streq
   (self : Store) (x : Term) (y : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18719,7 +19184,7 @@ def native.Store.native_streq
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_to_real]:
-    Source: 'src/native.rs', lines 353:4-356:5 -/
+    Source: 'src/native.rs', lines 356:4-359:5 -/
 def native.Store.native_to_real
   (self : Store) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18737,7 +19202,7 @@ def native.Store.native_to_real
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::raw_rat]:
-    Source: 'src/lib.rs', lines 996:4-1004:5 -/
+    Source: 'src/lib.rs', lines 1018:4-1026:5 -/
 def Store.raw_rat
   (self : Store) (t : Term) :
   Result (core.result.Result num.Rational CheckError)
@@ -18774,7 +19239,7 @@ def Store.raw_rat
       num.Rational (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_to_int]:
-    Source: 'src/native.rs', lines 349:4-352:5 -/
+    Source: 'src/native.rs', lines 352:4-355:5 -/
 def native.Store.native_to_int
   (self : Store) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18792,7 +19257,7 @@ def native.Store.native_to_int
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_mk_rational]:
-    Source: 'src/native.rs', lines 341:4-348:5 -/
+    Source: 'src/native.rs', lines 344:4-351:5 -/
 def native.Store.native_mk_rational
   (self : Store) (n : Term) (d : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18821,7 +19286,7 @@ def native.Store.native_mk_rational
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_rat_unary]:
-    Source: 'src/native.rs', lines 333:4-340:5 -/
+    Source: 'src/native.rs', lines 336:4-343:5 -/
 def native.Store.native_rat_unary
   (self : Store) (op : native.NativeOp) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18848,7 +19313,7 @@ def native.Store.native_rat_unary
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_rat_binary]:
-    Source: 'src/native.rs', lines 317:4-332:5 -/
+    Source: 'src/native.rs', lines 320:4-335:5 -/
 def native.Store.native_rat_binary
   (self : Store) (op : native.NativeOp) (x : Term) (y : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19310,7 +19775,7 @@ def native.Store.native_rat_binary
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_rat_compare]:
-    Source: 'src/native.rs', lines 308:4-316:5 -/
+    Source: 'src/native.rs', lines 311:4-319:5 -/
 def native.Store.native_rat_compare
   (self : Store) (op : native.NativeOp) (x : Term) (y : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19603,7 +20068,7 @@ def native.Store.native_rat_compare
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_int_unary]:
-    Source: 'src/native.rs', lines 300:4-307:5 -/
+    Source: 'src/native.rs', lines 303:4-310:5 -/
 def native.Store.native_int_unary
   (self : Store) (op : native.NativeOp) (x : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19631,7 +20096,7 @@ def native.Store.native_int_unary
     ok (r1, self)
 
 /-- [pathos_compiled_checker::native::{pathos_compiled_checker::Store}::native_int_binary]:
-    Source: 'src/native.rs', lines 264:4-299:5 -/
+    Source: 'src/native.rs', lines 264:4-302:5 -/
 def native.Store.native_int_binary
   (self : Store) (op : native.NativeOp) (x : Term) (y : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19840,9 +20305,16 @@ def native.Store.native_int_binary
           let b ← num.Integer.fits_u32 val1
           if b
           then
-            let i1 ← num.Integer.to_u32 val1
-            let n ← num.Integer.pow val i1
-            Store.raw self (lit.Lit.Numeral n)
+            let i1 ← num.Integer.bits val
+            let i2 ← num.Integer.to_u32 val1
+            let i3 ← lit.pow_bits_at_least i1 i2
+            let i4 ←
+              lift (core.convert.num.FromU128U64.from self.limits.bits)
+            if i3 > i4
+            then ok (core.result.Result.Err CheckError.Limit, self)
+            else
+              let n ← num.Integer.pow val i2
+              Store.raw self (lit.Lit.Numeral n)
           else ok (core.result.Result.Err CheckError.Limit, self)
       | native.NativeOp.BinaryAnd =>
         let n ← num.Integer.bitwise_and val val1
@@ -20783,7 +21255,7 @@ def native.Store.native_pattern_succ
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::tick]:
-    Source: 'src/lib.rs', lines 1128:4-1134:5 -/
+    Source: 'src/lib.rs', lines 1150:4-1156:5 -/
 def Store.tick
   (self : Store) : Result ((core.result.Result Unit CheckError) × Store) := do
   if self.calls >= self.limits.calls
@@ -20793,7 +21265,7 @@ def Store.tick
     ok (core.result.Result.Ok (), { self with calls := i })
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_node]:
-    Source: 'src/lib.rs', lines 561:4-566:5 -/
+    Source: 'src/lib.rs', lines 583:4-588:5 -/
 def Store.is_node
   (self : Store) (t : Term) (c : Option schema.Constructor) :
   Result (core.result.Result Bool CheckError)
@@ -20944,7 +21416,7 @@ def table.TermCounts.new (n : Std.Usize) : Result table.TermCounts := do
     }
 
 /-- [pathos_compiled_checker::first_occurrences]: loop 0:
-    Source: 'src/lib.rs', lines 1516:4-1522:5 -/
+    Source: 'src/lib.rs', lines 1544:4-1550:5 -/
 @[rust_loop]
 def first_occurrences_loop
   (xs : Slice Term) (seen : table.TermCounts) (out : alloc.vec.Vec Term)
@@ -20971,14 +21443,14 @@ def first_occurrences_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::first_occurrences]:
-    Source: 'src/lib.rs', lines 1512:0-1524:1 -/
+    Source: 'src/lib.rs', lines 1540:0-1552:1 -/
 def first_occurrences (xs : Slice Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
   let seen ← table.TermCounts.new i
   first_occurrences_loop xs seen (alloc.vec.Vec.new Term) 0#usize
 
 /-- [pathos_compiled_checker::without]: loop 0:
-    Source: 'src/lib.rs', lines 1503:4-1508:5 -/
+    Source: 'src/lib.rs', lines 1531:4-1536:5 -/
 @[rust_loop]
 def without_loop
   (xs : Slice Term) (x : Term) (out : alloc.vec.Vec Term) (i : Std.Usize) :
@@ -20999,14 +21471,14 @@ def without_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::without]:
-    Source: 'src/lib.rs', lines 1500:0-1510:1 -/
+    Source: 'src/lib.rs', lines 1528:0-1538:1 -/
 def without (xs : Slice Term) (x : Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
   let out := alloc.vec.Vec.with_capacity Term i
   without_loop xs x out 0#usize
 
 /-- [pathos_compiled_checker::without_first]: loop 0:
-    Source: 'src/lib.rs', lines 1489:4-1496:5 -/
+    Source: 'src/lib.rs', lines 1517:4-1524:5 -/
 @[rust_loop]
 def without_first_loop
   (xs : Slice Term) (x : Term) (out : alloc.vec.Vec Term) (erased : Bool)
@@ -21037,7 +21509,7 @@ def without_first_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::without_first]:
-    Source: 'src/lib.rs', lines 1485:0-1498:1 -/
+    Source: 'src/lib.rs', lines 1513:0-1526:1 -/
 def without_first
   (xs : Slice Term) (x : Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
@@ -21045,7 +21517,7 @@ def without_first
   without_first_loop xs x out false 0#usize
 
 /-- [pathos_compiled_checker::reversed]: loop 0:
-    Source: 'src/lib.rs', lines 1478:4-1481:5 -/
+    Source: 'src/lib.rs', lines 1506:4-1509:5 -/
 @[rust_loop]
 def reversed_loop
   (xs : Slice Term) (out : alloc.vec.Vec Term) (i : Std.Usize) :
@@ -21061,7 +21533,7 @@ def reversed_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::reversed]:
-    Source: 'src/lib.rs', lines 1475:0-1483:1 -/
+    Source: 'src/lib.rs', lines 1503:0-1511:1 -/
 def reversed (xs : Slice Term) : Result (alloc.vec.Vec Term) := do
   let i := Slice.len xs
   let out := alloc.vec.Vec.with_capacity Term i
@@ -21069,7 +21541,7 @@ def reversed (xs : Slice Term) : Result (alloc.vec.Vec Term) := do
   reversed_loop xs out i1
 
 /-- [pathos_compiled_checker::position]: loop 0:
-    Source: 'src/lib.rs', lines 1466:4-1471:5 -/
+    Source: 'src/lib.rs', lines 1494:4-1499:5 -/
 @[rust_loop]
 def position_loop
   (xs : Slice Term) (x : Term) (found : Option Std.Usize) (i : Std.Usize) :
@@ -21087,13 +21559,13 @@ def position_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::position]:
-    Source: 'src/lib.rs', lines 1463:0-1473:1 -/
+    Source: 'src/lib.rs', lines 1491:0-1501:1 -/
 def position (xs : Slice Term) (x : Term) : Result (Option Std.Usize) := do
   let i := Slice.len xs
   position_loop xs x none i
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::object_index]:
-    Source: 'src/lib.rs', lines 1005:4-1013:5 -/
+    Source: 'src/lib.rs', lines 1027:4-1035:5 -/
 def Store.object_index
   (self : Store) (t : Term) :
   Result (core.result.Result (Option Std.U32) CheckError)
@@ -21127,7 +21599,7 @@ def Store.object_index
       (Option Std.U32) (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::numeral]:
-    Source: 'src/lib.rs', lines 525:4-527:5
+    Source: 'src/lib.rs', lines 547:4-549:5
     Visibility: public -/
 def Store.numeral
   (self : Store) (n : num.Integer) :
@@ -21136,7 +21608,7 @@ def Store.numeral
   Store.literal self (lit.Lit.Numeral n)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_type]:
-    Source: 'src/lib.rs', lines 451:4-461:5 -/
+    Source: 'src/lib.rs', lines 467:4-477:5 -/
 def Store.cache_type
   (self : Store) (which : cache.TypeCacheKind) (term : Term) (result : Term) :
   Result ((core.result.Result Unit CheckError) × Store)
@@ -21163,7 +21635,7 @@ def Store.cache_type
     ok (r1, self)
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cached_type]:
-    Source: 'src/lib.rs', lines 443:4-450:5 -/
+    Source: 'src/lib.rs', lines 459:4-466:5 -/
 def Store.cached_type
   (self : Store) (which : cache.TypeCacheKind) (term : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21205,7 +21677,7 @@ def table.TermCounts.count
     self.counts place
 
 /-- [pathos_compiled_checker::multiset]: loop 0:
-    Source: 'src/lib.rs', lines 1529:4-1532:5 -/
+    Source: 'src/lib.rs', lines 1557:4-1560:5 -/
 @[rust_loop]
 def multiset_loop
   (ys : Slice Term) (counts : table.TermCounts) (i : Std.Usize) :
@@ -21222,14 +21694,14 @@ def multiset_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset]:
-    Source: 'src/lib.rs', lines 1526:0-1534:1 -/
+    Source: 'src/lib.rs', lines 1554:0-1562:1 -/
 def multiset (ys : Slice Term) : Result table.TermCounts := do
   let i := Slice.len ys
   let counts ← table.TermCounts.new i
   multiset_loop ys counts 0#usize
 
 /-- [pathos_compiled_checker::multiset_select]: loop 0:
-    Source: 'src/lib.rs', lines 1568:4-1581:5 -/
+    Source: 'src/lib.rs', lines 1596:4-1609:5 -/
 @[rust_loop]
 def multiset_select_loop
   (xs : Slice Term) (paired : Bool) (counts : table.TermCounts)
@@ -21258,7 +21730,7 @@ def multiset_select_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset_select]:
-    Source: 'src/lib.rs', lines 1564:0-1583:1 -/
+    Source: 'src/lib.rs', lines 1592:0-1611:1 -/
 def multiset_select
   (xs : Slice Term) (ys : Slice Term) (paired : Bool) :
   Result (alloc.vec.Vec Term)
@@ -21267,7 +21739,7 @@ def multiset_select
   multiset_select_loop xs paired counts (alloc.vec.Vec.new Term) 0#usize
 
 /-- [pathos_compiled_checker::take_one]:
-    Source: 'src/lib.rs', lines 1536:0-1545:1 -/
+    Source: 'src/lib.rs', lines 1564:0-1573:1 -/
 def take_one
   (counts : table.TermCounts) (t : Term) :
   Result (Bool × table.TermCounts)
@@ -22565,7 +23037,7 @@ def table.TermCounts.all_zero (self : table.TermCounts) : Result Bool := do
   table.TermCounts.all_zero_loop self true 0#usize
 
 /-- [pathos_compiled_checker::multiset_inclusion]: loop 0:
-    Source: 'src/lib.rs', lines 1553:4-1559:5 -/
+    Source: 'src/lib.rs', lines 1581:4-1587:5 -/
 @[rust_loop]
 def multiset_inclusion_loop
   (xs : Slice Term) (counts : table.TermCounts) (foreign : Bool)
@@ -22590,7 +23062,7 @@ def multiset_inclusion_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::multiset_inclusion]:
-    Source: 'src/lib.rs', lines 1549:0-1561:1 -/
+    Source: 'src/lib.rs', lines 1577:0-1589:1 -/
 def multiset_inclusion
   (xs : Slice Term) (ys : Slice Term) : Result (Bool × Bool) := do
   let counts ← multiset ys
@@ -23277,9 +23749,10 @@ def Limits.Insts.CoreFmtDebug.fmt
   := do
   let dyn := Dyn.mk _ core.fmt.DebugU32 self.terms
   let dyn1 := Dyn.mk _ core.fmt.DebugU64 self.calls
-  let dyn2 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) self.depth
-  core.fmt.Formatter.debug_struct_field3_finish f (toStr "Limits") (toStr
-    "terms") dyn (toStr "calls") dyn1 (toStr "depth") dyn2
+  let dyn2 := Dyn.mk _ core.fmt.DebugU32 self.depth
+  let dyn3 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU64) self.bits
+  core.fmt.Formatter.debug_struct_field4_finish f (toStr "Limits") (toStr
+    "terms") dyn (toStr "calls") dyn1 (toStr "depth") dyn2 (toStr "bits") dyn3
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::fmt::Debug for pathos_compiled_checker::Limits}]
     Source: 'src/lib.rs', lines 175:22-175:27 -/
@@ -23289,7 +23762,7 @@ def Limits.Insts.CoreFmtDebug : core.fmt.Debug Limits := {
 }
 
 /-- [pathos_compiled_checker::CHECKER_STACK_SIZE]
-    Source: 'src/lib.rs', lines 186:0-186:68 -/
+    Source: 'src/lib.rs', lines 192:0-192:68 -/
 @[global_simps, irreducible]
 def CHECKER_STACK_SIZE : Result Std.Usize := do
   let i ← 4#usize * 1024#usize
@@ -23297,7 +23770,7 @@ def CHECKER_STACK_SIZE : Result Std.Usize := do
   i1 * 1024#usize
 
 /-- [pathos_compiled_checker::DEFAULT_DEPTH]
-    Source: 'src/lib.rs', lines 194:0-194:69 -/
+    Source: 'src/lib.rs', lines 200:0-200:69 -/
 @[global_simps, irreducible]
 def DEFAULT_DEPTH : Result Std.U32 := do
   let i ← 16#usize * 1024#usize
@@ -23305,22 +23778,28 @@ def DEFAULT_DEPTH : Result Std.U32 := do
   let i2 ← i1 / i
   ok (UScalar.cast .U32 i2)
 
+/-- [pathos_compiled_checker::DEFAULT_BITS]
+    Source: 'src/lib.rs', lines 209:0-209:34 -/
+@[global_simps, irreducible]
+def DEFAULT_BITS : Result Std.U64 := 1#u64 <<< 16#i32
+
 /-- [pathos_compiled_checker::{impl core::default::Default for pathos_compiled_checker::Limits}::default]:
-    Source: 'src/lib.rs', lines 197:4-206:5
+    Source: 'src/lib.rs', lines 212:4-222:5
     Visibility: public -/
 def Limits.Insts.CoreDefaultDefault.default : Result Limits := do
   let i ← DEFAULT_DEPTH
-  ok { terms := 10000000#u32, calls := 10000000#u64, depth := i }
+  let i1 ← DEFAULT_BITS
+  ok { terms := 10000000#u32, calls := 10000000#u64, depth := i, bits := i1 }
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::default::Default for pathos_compiled_checker::Limits}]
-    Source: 'src/lib.rs', lines 196:0-207:1 -/
+    Source: 'src/lib.rs', lines 211:0-223:1 -/
 @[reducible]
 def Limits.Insts.CoreDefaultDefault : core.default.Default Limits := {
   default := Limits.Insts.CoreDefaultDefault.default
 }
 
 /-- [pathos_compiled_checker::Verdict]
-    Source: 'src/lib.rs', lines 219:0-223:1
+    Source: 'src/lib.rs', lines 235:0-239:1
     Visibility: public -/
 @[discriminant isize]
 inductive Verdict where
@@ -23329,27 +23808,27 @@ inductive Verdict where
 | Incomplete : Verdict
 
 /-- [pathos_compiled_checker::{impl core::clone::Clone for pathos_compiled_checker::Verdict}::clone]:
-    Source: 'src/lib.rs', lines 218:15-218:20
+    Source: 'src/lib.rs', lines 234:15-234:20
     Visibility: public -/
 def Verdict.Insts.CoreCloneClone.clone (self : Verdict) : Result Verdict := do
   ok self
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::clone::Clone for pathos_compiled_checker::Verdict}]
-    Source: 'src/lib.rs', lines 218:15-218:20 -/
+    Source: 'src/lib.rs', lines 234:15-234:20 -/
 @[reducible]
 def Verdict.Insts.CoreCloneClone : core.clone.Clone Verdict := {
   clone := Verdict.Insts.CoreCloneClone.clone
 }
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::marker::Copy for pathos_compiled_checker::Verdict}]
-    Source: 'src/lib.rs', lines 218:9-218:13 -/
+    Source: 'src/lib.rs', lines 234:9-234:13 -/
 @[reducible]
 def Verdict.Insts.CoreMarkerCopy : core.marker.Copy Verdict := {
   cloneInst := Verdict.Insts.CoreCloneClone
 }
 
 /-- [pathos_compiled_checker::{impl core::fmt::Debug for pathos_compiled_checker::Verdict}::fmt]:
-    Source: 'src/lib.rs', lines 218:22-218:27
+    Source: 'src/lib.rs', lines 234:22-234:27
     Visibility: public -/
 def Verdict.Insts.CoreFmtDebug.fmt
   (self : Verdict) (f : core.fmt.Formatter) :
@@ -23361,21 +23840,21 @@ def Verdict.Insts.CoreFmtDebug.fmt
   | Verdict.Incomplete => core.fmt.Formatter.write_str f (toStr "Incomplete")
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::fmt::Debug for pathos_compiled_checker::Verdict}]
-    Source: 'src/lib.rs', lines 218:22-218:27 -/
+    Source: 'src/lib.rs', lines 234:22-234:27 -/
 @[reducible]
 def Verdict.Insts.CoreFmtDebug : core.fmt.Debug Verdict := {
   fmt := Verdict.Insts.CoreFmtDebug.fmt
 }
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::marker::StructuralPartialEq for pathos_compiled_checker::Verdict}]
-    Source: 'src/lib.rs', lines 218:29-218:38 -/
+    Source: 'src/lib.rs', lines 234:29-234:38 -/
 @[reducible]
 def Verdict.Insts.CoreMarkerStructuralPartialEq :
   core.marker.StructuralPartialEq Verdict := {
 }
 
 /-- [pathos_compiled_checker::{impl core::cmp::PartialEq<pathos_compiled_checker::Verdict> for pathos_compiled_checker::Verdict}::eq]:
-    Source: 'src/lib.rs', lines 218:29-218:38
+    Source: 'src/lib.rs', lines 234:29-234:38
     Visibility: public -/
 def Verdict.Insts.CoreCmpPartialEqVerdict.eq
   (self : Verdict) (other : Verdict) : Result Bool := do
@@ -23384,7 +23863,7 @@ def Verdict.Insts.CoreCmpPartialEqVerdict.eq
   ok (self1 = other1)
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::cmp::PartialEq<pathos_compiled_checker::Verdict> for pathos_compiled_checker::Verdict}]
-    Source: 'src/lib.rs', lines 218:29-218:38 -/
+    Source: 'src/lib.rs', lines 234:29-234:38 -/
 @[reducible]
 impl_def Verdict.Insts.CoreCmpPartialEqVerdict : core.cmp.PartialEq Verdict
   Verdict := {
@@ -23394,7 +23873,7 @@ impl_def Verdict.Insts.CoreCmpPartialEqVerdict : core.cmp.PartialEq Verdict
 }
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::cmp::Eq for pathos_compiled_checker::Verdict}]
-    Source: 'src/lib.rs', lines 218:40-218:42 -/
+    Source: 'src/lib.rs', lines 234:40-234:42 -/
 @[reducible]
 impl_def Verdict.Insts.CoreCmpEq : core.cmp.Eq Verdict := {
   partialEqInst := Verdict.Insts.CoreCmpPartialEqVerdict
@@ -23409,7 +23888,7 @@ impl_def Verdict.Insts.CoreCmpEq : core.cmp.Eq Verdict := {
 def schema.CONSTRUCTOR_COUNT : Std.Usize := 1081#usize
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::new]:
-    Source: 'src/lib.rs', lines 278:4-296:5
+    Source: 'src/lib.rs', lines 294:4-312:5
     Visibility: public -/
 def Store.new (limits : Limits) : Result Store := do
   let hash ← Store.data_hash TermData.Stuck
@@ -23444,41 +23923,41 @@ def Store.new (limits : Limits) : Result Store := do
     } 0#u32 hash
 
 /-- [pathos_compiled_checker::{impl core::default::Default for pathos_compiled_checker::Store}::default]:
-    Source: 'src/lib.rs', lines 273:4-275:5
+    Source: 'src/lib.rs', lines 289:4-291:5
     Visibility: public -/
 def Store.Insts.CoreDefaultDefault.default : Result Store := do
   let l ← Limits.Insts.CoreDefaultDefault.default
   Store.new l
 
 /-- Trait implementation: [pathos_compiled_checker::{impl core::default::Default for pathos_compiled_checker::Store}]
-    Source: 'src/lib.rs', lines 272:0-276:1 -/
+    Source: 'src/lib.rs', lines 288:0-292:1 -/
 @[reducible]
 def Store.Insts.CoreDefaultDefault : core.default.Default Store := {
   default := Store.Insts.CoreDefaultDefault.default
 }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::set_caching]:
-    Source: 'src/lib.rs', lines 434:4-436:5
+    Source: 'src/lib.rs', lines 450:4-452:5
     Visibility: public -/
 def Store.set_caching (self : Store) (enabled : Bool) : Result Store := do
   let c ← cache.Caches.set_enabled self.caches enabled
   ok { self with caches := c }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::clear_caches]:
-    Source: 'src/lib.rs', lines 437:4-439:5
+    Source: 'src/lib.rs', lines 453:4-455:5
     Visibility: public -/
 def Store.clear_caches (self : Store) : Result Store := do
   let c ← cache.Caches.clear self.caches
   ok { self with caches := c }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::cache_stats]:
-    Source: 'src/lib.rs', lines 440:4-442:5
+    Source: 'src/lib.rs', lines 456:4-458:5
     Visibility: public -/
 def Store.cache_stats (self : Store) : Result cache.CacheStats := do
   cache.Caches.impl.stats self.caches
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::is_native_true]:
-    Source: 'src/lib.rs', lines 541:4-546:5 -/
+    Source: 'src/lib.rs', lines 563:4-568:5 -/
 def Store.is_native_true
   (self : Store) (t : Term) : Result (core.result.Result Bool CheckError) := do
   let r ← Store.boolean_value self t true
@@ -23496,7 +23975,7 @@ def Store.is_native_true
       Bool (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_jump]:
-    Source: 'src/lib.rs', lines 904:4-912:5 -/
+    Source: 'src/lib.rs', lines 926:4-934:5 -/
 def Store.state_jump
   (self : Store) (t : Term) : Result (Option (Std.U32 × Term)) := do
   let i ← lift (UScalar.cast .Usize t)
@@ -23512,7 +23991,7 @@ def Store.state_jump
   else ok none
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_jump_depth]:
-    Source: 'src/lib.rs', lines 914:4-919:5 -/
+    Source: 'src/lib.rs', lines 936:4-941:5 -/
 def Store.state_jump_depth (self : Store) (t : Term) : Result Std.U32 := do
   let o ← Store.state_jump self t
   match o with
@@ -23521,7 +24000,7 @@ def Store.state_jump_depth (self : Store) (t : Term) : Result Std.U32 := do
               ok d
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_tail]:
-    Source: 'src/lib.rs', lines 895:4-902:5 -/
+    Source: 'src/lib.rs', lines 917:4-924:5 -/
 def Store.state_tail
   (self : Store) (cons : schema.Constructor) (t : Term) :
   Result (core.result.Result (Option Term) CheckError)
@@ -23555,7 +24034,7 @@ def Store.state_tail
       (Option Term) (core.convert.FromSame CheckError) residual
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_ancestor]: loop 0:
-    Source: 'src/lib.rs', lines 1:0-986:5 -/
+    Source: 'src/lib.rs', lines 1:0-1008:5 -/
 @[rust_loop]
 def Store.state_ancestor_loop
   (x : Term) (self : Store) (cons : schema.Constructor) (target : Std.U32) :
@@ -23586,7 +24065,7 @@ def Store.state_ancestor_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_ancestor]:
-    Source: 'src/lib.rs', lines 967:4-986:5 -/
+    Source: 'src/lib.rs', lines 989:4-1008:5 -/
 @[reducible]
 def Store.state_ancestor
   (self : Store) (cons : schema.Constructor) (t : Term) (target : Std.U32) :
@@ -23595,7 +24074,7 @@ def Store.state_ancestor
   Store.state_ancestor_loop t self cons target
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::set_state_jump]:
-    Source: 'src/lib.rs', lines 920:4-926:5 -/
+    Source: 'src/lib.rs', lines 942:4-948:5 -/
 def Store.set_state_jump
   (self : Store) (t : Term) (entry : (Std.U32 × Term)) : Result Store := do
   let i ← lift (UScalar.cast .Usize t)
@@ -23615,7 +24094,7 @@ def Store.set_state_jump
   ok { self with state_jumps := v1 }
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]: loop 1:
-    Source: 'src/lib.rs', lines 949:8-962:9 -/
+    Source: 'src/lib.rs', lines 971:8-984:9 -/
 @[rust_loop]
 def Store.state_depth_loop0_loop0
   (pending : table.PairStack) (self : Store) (base : Std.U32) :
@@ -23651,7 +24130,7 @@ def Store.state_depth_loop0_loop0
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]: loop 2:
-    Source: 'src/lib.rs', lines 949:8-962:9 -/
+    Source: 'src/lib.rs', lines 971:8-984:9 -/
 @[rust_loop]
 def Store.state_depth_loop0_loop1
   (pending : table.PairStack) (self : Store) (base : Std.U32) :
@@ -23687,7 +24166,7 @@ def Store.state_depth_loop0_loop1
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]: loop 0:
-    Source: 'src/lib.rs', lines 1:0-964:5 -/
+    Source: 'src/lib.rs', lines 1:0-986:5 -/
 @[rust_loop]
 def Store.state_depth_loop0
   (x : Term) (self : Store) (cons : schema.Constructor)
@@ -23720,7 +24199,7 @@ def Store.state_depth_loop0
 partial_fixpoint
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_depth]:
-    Source: 'src/lib.rs', lines 930:4-964:5 -/
+    Source: 'src/lib.rs', lines 952:4-986:5 -/
 def Store.state_depth
   (self : Store) (cons : schema.Constructor) (t : Term) :
   Result ((core.result.Result Std.U32 CheckError) × Store)
@@ -23729,7 +24208,7 @@ def Store.state_depth
   Store.state_depth_loop0 t self cons pending
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::charge]:
-    Source: 'src/lib.rs', lines 883:4-893:5 -/
+    Source: 'src/lib.rs', lines 905:4-915:5 -/
 def Store.charge
   (self : Store) (count : Std.U64) :
   Result ((core.result.Result Unit CheckError) × Store)
@@ -23742,7 +24221,7 @@ def Store.charge
   else ok (core.result.Result.Ok (), { self with calls := sum })
 
 /-- [pathos_compiled_checker::{pathos_compiled_checker::Store}::state_nth]:
-    Source: 'src/lib.rs', lines 839:4-880:5 -/
+    Source: 'src/lib.rs', lines 861:4-902:5 -/
 def Store.state_nth
   (self : Store) (cons : schema.Constructor) (state : Term) (index : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24279,7 +24758,7 @@ def num.Integer.one_extend
   num.Integer.bitwise_or self i1
 
 /-- [pathos_compiled_checker::num::int_floor_div]:
-    Source: 'src/num.rs', lines 830:0-845:1 -/
+    Source: 'src/num.rs', lines 862:0-877:1 -/
 def num.int_floor_div
   (x : num.Integer) (y : num.Integer) :
   Result (num.Integer × num.Integer)
@@ -24323,7 +24802,7 @@ def num.Integer.floor_div_remainder
   ok i
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::cmp::Ord for pathos_compiled_checker::num::Integer}]
-    Source: 'src/num.rs', lines 853:0-857:1 -/
+    Source: 'src/num.rs', lines 885:0-889:1 -/
 @[reducible]
 impl_def num.Integer.Insts.CoreCmpOrd : core.cmp.Ord num.Integer := {
   eqInst := num.Integer.Insts.CoreCmpEq
@@ -24333,7 +24812,7 @@ impl_def num.Integer.Insts.CoreCmpOrd : core.cmp.Ord num.Integer := {
 }
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::convert::From<u32> for pathos_compiled_checker::num::Integer}]
-    Source: 'src/num.rs', lines 895:0-906:1 -/
+    Source: 'src/num.rs', lines 927:0-938:1 -/
 @[reducible]
 def num.Integer.Insts.CoreConvertFromU32 : core.convert.From num.Integer
   Std.U32 := {
@@ -24341,7 +24820,7 @@ def num.Integer.Insts.CoreConvertFromU32 : core.convert.From num.Integer
 }
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::convert::From<u64> for pathos_compiled_checker::num::Integer}]
-    Source: 'src/num.rs', lines 908:0-912:1 -/
+    Source: 'src/num.rs', lines 940:0-944:1 -/
 @[reducible]
 def num.Integer.Insts.CoreConvertFromU64 : core.convert.From num.Integer
   Std.U64 := {
@@ -24349,7 +24828,7 @@ def num.Integer.Insts.CoreConvertFromU64 : core.convert.From num.Integer
 }
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::convert::From<usize> for pathos_compiled_checker::num::Integer}]
-    Source: 'src/num.rs', lines 914:0-918:1 -/
+    Source: 'src/num.rs', lines 946:0-950:1 -/
 @[reducible]
 def num.Integer.Insts.CoreConvertFromUsize : core.convert.From num.Integer
   Std.Usize := {
@@ -24357,28 +24836,28 @@ def num.Integer.Insts.CoreConvertFromUsize : core.convert.From num.Integer
 }
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::clone::Clone for pathos_compiled_checker::num::Rational}]
-    Source: 'src/num.rs', lines 921:9-921:14 -/
+    Source: 'src/num.rs', lines 953:9-953:14 -/
 @[reducible]
 def num.Rational.Insts.CoreCloneClone : core.clone.Clone num.Rational := {
   clone := num.Rational.Insts.CoreCloneClone.clone
 }
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::marker::StructuralPartialEq for pathos_compiled_checker::num::Rational}]
-    Source: 'src/num.rs', lines 921:16-921:25 -/
+    Source: 'src/num.rs', lines 953:16-953:25 -/
 @[reducible]
 def num.Rational.Insts.CoreMarkerStructuralPartialEq :
   core.marker.StructuralPartialEq num.Rational := {
 }
 
 /-- [pathos_compiled_checker::num::{impl core::cmp::Eq for pathos_compiled_checker::num::Rational}::assert_fields_are_eq]:
-    Source: 'src/num.rs', lines 921:27-921:29
+    Source: 'src/num.rs', lines 953:27-953:29
     Visibility: public -/
 def num.Rational.Insts.CoreCmpEq.assert_fields_are_eq
   (self : num.Rational) : Result Unit := do
   ok ()
 
 /-- Trait implementation: [pathos_compiled_checker::num::{impl core::cmp::Eq for pathos_compiled_checker::num::Rational}]
-    Source: 'src/num.rs', lines 921:27-921:29 -/
+    Source: 'src/num.rs', lines 953:27-953:29 -/
 @[reducible]
 def num.Rational.Insts.CoreCmpEq : core.cmp.Eq num.Rational := {
   partialEqInst := num.Rational.Insts.CoreCmpPartialEqRational
@@ -24386,7 +24865,7 @@ def num.Rational.Insts.CoreCmpEq : core.cmp.Eq num.Rational := {
 }
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::sgn]:
-    Source: 'src/num.rs', lines 1086:4-1088:5
+    Source: 'src/num.rs', lines 1126:4-1128:5
     Visibility: public -/
 def num.Rational.sgn (self : num.Rational) : Result Std.I32 := do
   let i ← num.Integer.sgn self.numer
@@ -24394,7 +24873,7 @@ def num.Rational.sgn (self : num.Rational) : Result Std.I32 := do
   i * i1
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::floor]:
-    Source: 'src/num.rs', lines 1090:4-1093:5
+    Source: 'src/num.rs', lines 1130:4-1133:5
     Visibility: public -/
 def num.Rational.floor (self : num.Rational) : Result num.Integer := do
   let r ← num.rat_of self.numer self.denom
@@ -24402,14 +24881,14 @@ def num.Rational.floor (self : num.Rational) : Result num.Integer := do
   ok i
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::neg]:
-    Source: 'src/num.rs', lines 1095:4-1097:5
+    Source: 'src/num.rs', lines 1135:4-1137:5
     Visibility: public -/
 def num.Rational.neg (self : num.Rational) : Result num.Rational := do
   let i ← num.Integer.neg self.numer
   num.rat_of i self.denom
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::add]:
-    Source: 'src/num.rs', lines 1099:4-1106:5
+    Source: 'src/num.rs', lines 1139:4-1146:5
     Visibility: public -/
 def num.Rational.add
   (self : num.Rational) (y : num.Rational) : Result num.Rational := do
@@ -24422,7 +24901,7 @@ def num.Rational.add
   num.rat_of i2 i3
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::mul]:
-    Source: 'src/num.rs', lines 1108:4-1110:5
+    Source: 'src/num.rs', lines 1148:4-1150:5
     Visibility: public -/
 def num.Rational.mul
   (self : num.Rational) (y : num.Rational) : Result num.Rational := do
@@ -24431,7 +24910,7 @@ def num.Rational.mul
   num.rat_of i i1
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::div]:
-    Source: 'src/num.rs', lines 1113:4-1115:5
+    Source: 'src/num.rs', lines 1153:4-1155:5
     Visibility: public -/
 def num.Rational.div
   (self : num.Rational) (y : num.Rational) : Result num.Rational := do
@@ -24440,7 +24919,7 @@ def num.Rational.div
   num.rat_of i i1
 
 /-- [pathos_compiled_checker::num::{pathos_compiled_checker::num::Rational}::pow]:
-    Source: 'src/num.rs', lines 1117:4-1119:5
+    Source: 'src/num.rs', lines 1157:4-1159:5
     Visibility: public -/
 def num.Rational.pow
   (self : num.Rational) (exp : Std.U32) : Result num.Rational := do

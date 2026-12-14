@@ -77,6 +77,18 @@ theorem Store.builtin_boolean_other (s : Store) (op : kind.EvalOp) (args : Slice
   unfold Store.builtin_boolean
   cases op <;> simp_all [boolOp]
 
+/-- The operators whose results can be far longer than their arguments,
+which `result_past_bits` checks before evaluating. -/
+def growOp : kind.EvalOp → Bool
+  | kind.EvalOp.Pow | kind.EvalOp.Mul | kind.EvalOp.Add | kind.EvalOp.Concat
+  | kind.EvalOp.ToBin => true
+  | _ => false
+
+theorem lit.Lit.result_past_bits_other (op : kind.EvalOp) (args : Slice lit.Lit) (limit : Std.U64)
+    (h : growOp op = false) : lit.Lit.result_past_bits op args limit = ok false := by
+  unfold lit.Lit.result_past_bits
+  cases op <;> simp_all [growOp, core.slice.Slice.is_empty]
+
 /-- The rest of `builtin_literal`, after `builtin_boolean` answers nothing,
 for an operator other than `eo::extract` and `eo::concat`, the two whose
 limits it checks before evaluating: the literals, evaluated. -/
@@ -99,7 +111,7 @@ noncomputable def Store.builtinLiteralRest (s : Store) (op : kind.EvalOp) (args 
 `eo::concat`: `builtin_boolean`, then, if it answers nothing, the
 literals, evaluated. -/
 theorem Store.builtin_literal_split (s : Store) (op : kind.EvalOp) (args : Slice Term)
-    (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) :
+    (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) (h4 : growOp op = false) :
     Store.builtin_literal s op args = (do
       let (o, s1) ← Store.builtin_boolean s op args
       match o with
@@ -110,7 +122,8 @@ theorem Store.builtin_literal_split (s : Store) (op : kind.EvalOp) (args : Slice
   have e2 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Concat = ok false := by
     cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
   unfold Store.builtin_literal Store.builtinLiteralRest
-  simp only [e1, e2, Std.bind_ok, Bool.false_eq_true, ite_false]
+  simp only [e1, e2, lit.Lit.result_past_bits_other _ _ _ h4, Std.bind_ok, Bool.false_eq_true,
+    ite_false]
   congr 1
   funext p
   obtain ⟨o, s1⟩ := p
@@ -120,7 +133,8 @@ theorem Store.builtin_literal_split (s : Store) (op : kind.EvalOp) (args : Slice
 `eo::concat`, the two whose limits it checks before evaluating, and other
 than the Boolean ones `builtin_boolean` computes: the literals, evaluated. -/
 theorem Store.builtin_literal_plain (s : Store) (op : kind.EvalOp) (args : Slice Term)
-    (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) (h3 : boolOp op = false) :
+    (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) (h3 : boolOp op = false)
+    (h4 : growOp op = false) :
     Store.builtin_literal s op args = (do
       let o ← Store.literals s args
       match o with
@@ -134,8 +148,39 @@ theorem Store.builtin_literal_plain (s : Store) (op : kind.EvalOp) (args : Slice
           let t ← Store.stuck s
           ok (core.result.Result.Ok t, s)
         | some literal => Store.literal s literal) := by
-  rw [Store.builtin_literal_split s op args h1 h2, Store.builtin_boolean_other s op args h3]
+  rw [Store.builtin_literal_split s op args h1 h2 h4, Store.builtin_boolean_other s op args h3]
   simp only [Std.bind_ok]
+  rfl
+
+/-- `builtin_literal` for `eo::add`, `eo::mul`, `eo::pow` and `eo::to_bin`,
+whose results can be far longer than their arguments: the literals, then
+`result_past_bits`, which refuses a result surely past `limits.bits`, then
+the literals, evaluated. -/
+theorem Store.builtin_literal_grow (s : Store) (op : kind.EvalOp) (args : Slice Term)
+    (h1 : op ≠ kind.EvalOp.Extract) (h2 : op ≠ kind.EvalOp.Concat) (h3 : boolOp op = false) :
+    Store.builtin_literal s op args = (do
+      let o ← Store.literals s args
+      match o with
+      | none =>
+        let t ← Store.stuck s
+        ok (core.result.Result.Ok t, s)
+      | some lits =>
+        let b ← lit.Lit.result_past_bits op (alloc.vec.Vec.deref lits) s.limits.bits
+        if b then ok (core.result.Result.Err CheckError.Limit, s)
+        else
+          let o1 ← lit.Lit.evaluate op (alloc.vec.Vec.deref lits)
+          match o1 with
+          | none =>
+            let t ← Store.stuck s
+            ok (core.result.Result.Ok t, s)
+          | some literal => Store.literal s literal) := by
+  have e1 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Extract = ok false := by
+    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
+  have e2 : kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq op kind.EvalOp.Concat = ok false := by
+    cases op <;> simp_all [kind.EvalOp.Insts.CoreCmpPartialEqEvalOp.eq, kind.EvalOp.read_discriminant]
+  unfold Store.builtin_literal
+  rw [Store.builtin_boolean_other s op args h3]
+  simp only [e1, e2, Std.bind_ok, Bool.false_eq_true, ite_false]
   rfl
 
 /-- `literal_of` on a handle: its literal, if it is one. -/
@@ -391,7 +436,7 @@ theorem Store.builtin_spec_len (s : Store) (args : Slice Term) {a : Term} {x : E
       rw [this]; exact hinv.rep_stuck
     simp only [hx, decide_false, Bool.false_eq_true, ite_false, kind.EvalOp.is_list_op,
       Std.bind_ok]
-    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun) (by rfl)]
+    rw [Store.builtin_literal_plain _ _ _ (by nofun) (by nofun) (by rfl) (by rfl)]
     step with Store.literals_one s args hargs ha.lt as ⟨o, ho⟩
     cases o with
     | none =>
@@ -661,9 +706,7 @@ theorem Store.literal_binary_spec (s : Store) (w n : Int) (hok : Tree.okBv w n) 
       match r with
       | core.result.Result.Ok t => s'.Rep t (Eo.Term.Binary w n)
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.literal
-  simp only [Std.bind_ok]
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Literal (lit.Lit.Binary _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.literal_inv s (lit.Lit.Binary _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -839,7 +882,7 @@ theorem Store.builtin_spec_and (s : Store) (args : Slice Term) {a b : Term} {x y
       rw [this]; exact hinv.rep_stuck
     simp only [hx, hy, decide_false, Bool.or_false, Bool.false_eq_true, ite_false,
       kind.EvalOp.is_list_op, Std.bind_ok]
-    rw [Store.builtin_literal_split _ _ _ (by nofun) (by nofun)]
+    rw [Store.builtin_literal_split _ _ _ (by nofun) (by nofun) (by rfl)]
     step with Store.builtin_boolean_two s hinv h64 kind.EvalOp.And args hargs as ⟨o, s1, hbo⟩
     cases o
     case some r =>

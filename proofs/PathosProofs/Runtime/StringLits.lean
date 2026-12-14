@@ -39,8 +39,7 @@ theorem Store.raw_str_spec (s : Store) (str : List Nat) (hok : Tree.okStr str) (
       match r with
       | core.result.Result.Ok t => Represents.rep s' t str
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.raw
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Native (lit.Lit.Str _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.raw_inv s (lit.Lit.Str _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
@@ -141,9 +140,7 @@ theorem Store.literal_string_spec (s : Store) (str : List Nat) (hok : Tree.okStr
       match r with
       | core.result.Result.Ok t => s'.Rep t (Eo.Term.String str)
       | core.result.Result.Err _ => True ⦄div := by
-  unfold Store.literal
-  simp only [Std.bind_ok]
-  apply WP.dspec_mono (Store.intern_inv s (TermData.Literal (lit.Lit.Str _)) hinv trivial h64)
+  apply WP.dspec_mono (Store.literal_inv s (lit.Lit.Str _) hinv trivial h64)
   rintro ⟨r, s'⟩ ⟨hinv', hext, hres⟩
   simp only [WP.uncurry'_pair] at hres ⊢
   refine ⟨hinv', hext.grows, ?_⟩
