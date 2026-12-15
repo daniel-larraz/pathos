@@ -423,6 +423,216 @@ fn overloads_compute_their_own_parameterized_nil() {
     assert_eq!(r.result, Ok(false));
 }
 
+/// The premises of a `:premise-list` rule are a list also if there is one,
+/// and the operator is marked `:right-assoc-non-singleton-nil` (Ethos #328,
+/// premise-list-non-singleton.eo): one premise `a` is `(_ and a true)`, so
+/// a premise `(and a b)` is not taken to be the two premises `a` and `b`.
+#[test]
+fn a_premise_list_of_one_premise_is_not_collapsed() {
+    let sig = "(declare-const and (-> Bool Bool Bool) :right-assoc-non-singleton-nil true)
+(declare-rule and-intro ((F Bool)) :premise-list F and :conclusion F)
+(declare-rule first ((F Bool) (Fs Bool :list)) :premise-list (_ and F Fs) and :conclusion F)
+(declare-const a Bool)
+(declare-const b Bool)
+(assume p0 a)
+(assume p2 (and a b))
+(step s0 true :rule and-intro :premises ())
+(step s1 (_ and a true) :rule and-intro :premises (p0))
+(step s2 (_ and (and a b) true) :rule and-intro :premises (p2))
+(step s3 (and a b) :rule first :premises (p2))
+";
+    assert_eq!(run(sig).result, Ok(false));
+    let r = run(&format!("{sig}(step s4 a :rule and-intro :premises (p0))"));
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:12.42: Unexpected conclusion for rule and-intro:\n    Proves: (_ (_ and a) \
+         true)\n  Expected: a\n"
+    );
+}
+
+/// The lists built for `:arg-list`, `:binder` and `:let-binder`
+/// applications are not collapsed either (Ethos #328,
+/// arg-list-non-singleton.eo and binder-non-singleton.eo); what the user
+/// writes is: `(and a)` is `a`.
+#[test]
+fn argument_and_binder_lists_of_one_element_are_not_collapsed() {
+    let sig = "(declare-const and (-> Bool Bool Bool) :right-assoc-non-singleton-nil true)
+(declare-const f (-> Bool Bool) :arg-list and)
+(declare-const a Bool)
+(declare-const b Bool)
+(declare-const Int Type)
+(declare-const @List Type)
+(declare-const @nil @List)
+(declare-parameterized-const @cons ((T Type :implicit)) (-> T @List @List) :right-assoc-non-singleton-nil @nil)
+(declare-parameterized-const @pair ((U Type :implicit) (T Type :implicit)) (-> U T @List))
+(declare-const forall (-> @List Bool Bool) :binder @cons)
+(declare-const let (-> @List Bool Bool) :let-binder (@pair @cons))
+(declare-const P (-> Int Bool))
+(define t1 () (f a) :is_eq (_ f (_ and a true)))
+(define t2 () (f a b) :is_eq (_ f (and a b)))
+(define t3 () (forall ((x Int)) (P x)) :is_eq (forall (_ @cons (eo::var \"x\" Int) @nil) (P (eo::var \"x\" Int))))
+(define t4 () (let ((y a)) y) :is_eq (let (_ @cons (@pair (eo::var \"y\" Bool) a) @nil) (eo::var \"y\" Bool)))
+(define t5 () (and a) :is_eq a)
+";
+    assert_eq!(run(sig).result, Ok(false));
+    let r = run(&format!("{sig}(define t6 () (f a) :is_eq (_ f a))"));
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:18.34: Terms are not equal:\nExpression: (_ f (_ (_ and a) true))\nTarget \
+         expression: (_ f a)\n\n"
+    );
+}
+
+/// The operator of a `:premise-list` may be overloaded after the rule is
+/// declared: the premises are still built with it (Ethos #328,
+/// premise-list-overload-after.eo).
+#[test]
+fn a_premise_list_operator_may_be_overloaded_afterwards() {
+    let r = run("(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const and (-> Bool Bool Bool) :right-assoc-non-singleton-nil true)
+(declare-rule r ((F Bool)) :premise-list F and :conclusion F)
+(declare-const a Bool)
+(define a-list () (_ and a true))
+(declare-const and (-> Int Int Int) :right-assoc-nil 0)
+(assume p0 a)
+(step s0 true :rule r :premises ())
+(step s1 a-list :rule r :premises (p0))");
+    assert_eq!(r.result, Ok(false));
+}
+
+/// The operator of a `:premise-list` must have a ground nil terminator and
+/// take formulas as its elements (Ethos #328): `:right-assoc` operators
+/// and nils with parameters are refused where the rule is declared.
+#[test]
+fn a_premise_list_operator_needs_a_ground_nil_and_formulas() {
+    let cases = [
+        (
+            "(declare-const and (-> Bool Bool Bool) :right-assoc)
+(declare-rule r ((F Bool)) :premise-list F and :conclusion F)",
+            "Error: t.eo:2.44: Expected an n-ary operator with a ground nil terminator for \
+             :premise-list, got and\n",
+        ),
+        (
+            "(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const plus (-> Int Int Int) :right-assoc-nil 0)
+(declare-rule r ((F Int)) :premise-list F plus :conclusion true)",
+            "Error: t.eo:4.43: Expected an operator that takes formulas as its elements for \
+             :premise-list, got plus\n",
+        ),
+        (
+            "(declare-const List (-> Type Type))
+(declare-parameterized-const nil ((T Type)) (List T))
+(declare-parameterized-const cons ((T Type :implicit)) (-> T (List T) (List T)) :right-assoc-nil (nil T))
+(declare-rule r ((F (List Bool))) :premise-list F cons :conclusion true)",
+            "Error: t.eo:4.51: Expected an n-ary operator with a ground nil terminator for \
+             :premise-list, got cons\n",
+        ),
+    ];
+    for (input, err) in cases {
+        assert_eq!(run(input).result.unwrap_err(), err, "{input}");
+    }
+}
+
+/// The operators given to `:premise-list`, `:chainable`, `:pairwise`,
+/// `:arg-list`, `:binder` and `:let-binder` must be symbols that are not
+/// overloaded where they are given (Ethos #328), the overload declared
+/// first included, so `eo::as` and `as` cannot choose one.
+#[test]
+fn list_operators_must_be_symbols_that_are_not_overloaded() {
+    let cases = [
+        (
+            "(declare-const Int Type)
+(declare-consts <numeral> Int)
+(declare-const and (-> Bool Bool Bool) :right-assoc-nil true)
+(declare-const and (-> Int Int Int) :right-assoc-nil 0)
+(declare-rule r ((F Bool)) :premise-list F (eo::as and (-> Bool Bool Bool)) :conclusion F)",
+            "Error: t.eo:5.75: Expected a symbol that is not overloaded for :premise-list, got \
+             and\n",
+        ),
+        (
+            "(declare-const and (-> Bool Bool Bool) :right-assoc-nil true)
+(declare-const and (-> Bool Bool) )
+(declare-parameterized-const = ((T Type :implicit)) (-> T T Bool) :chainable and)",
+            "Error: t.eo:3.78: Expected a symbol that is not overloaded for :chainable, got and\n",
+        ),
+        (
+            "(declare-const Int Type)
+(declare-const @List Type)
+(declare-const @nil @List)
+(declare-const @pair (-> Int Int Int))
+(declare-const @cons (-> Int @List @List) :right-assoc-nil @nil)
+(declare-const @cons (-> Bool @List @List) :right-assoc-nil @nil)
+(declare-const let (-> @List Bool Bool) :let-binder (@pair @cons))",
+            "Error: t.eo:7.65: Expected a symbol that is not overloaded for :let-binder, got \
+             @cons\n",
+        ),
+        (
+            "(declare-const Int Type)
+(declare-const @List Type)
+(declare-const @nil @List)
+(declare-const @cons (-> Int @List @List) :right-assoc-nil @nil)
+(declare-const @cons (-> Bool @List @List) :right-assoc-nil @nil)
+(declare-const forall (-> @List Bool Bool) :binder (as @cons @List))",
+            "Error: t.eo:6.67: Expected a symbol that is not overloaded for :binder, got (as @cons \
+             @List)\n",
+        ),
+    ];
+    for (input, err) in cases {
+        assert_eq!(run(input).result.unwrap_err(), err, "{input}");
+    }
+}
+
+/// `define` cannot bind a name that is already bound (Ethos #328,
+/// overload-define-fail.eo): a second name for an operator could change how
+/// the operator itself is parsed.
+#[test]
+fn define_cannot_overload_a_name() {
+    let r = run("(declare-const Int Type)
+(declare-const f (-> Int Int))
+(define f () Int)");
+    assert_eq!(
+        r.result.unwrap_err(),
+        "Error: t.eo:3.9: Cannot define f, since the symbol is already bound\n"
+    );
+}
+
+/// The proof of a step whose name is reused is marked as overloaded; once
+/// no name is bound to it, at the end of its scope, a proof of the same
+/// formula is not (Ethos #328, which erases the attributes of the terms it
+/// deletes; overload-reuse-step-name.eo). While another name is bound to
+/// it, it stays marked, as in Ethos.
+#[test]
+fn a_reused_step_name_does_not_outlive_its_scope() {
+    let sig = "(declare-const or (-> Bool Bool Bool) :right-assoc-nil false)
+(declare-const => (-> Bool Bool Bool) :right-assoc)
+(declare-const a Bool)
+(declare-const b Bool)
+(declare-rule or-intro ((F Bool) (G Bool)) :premises (F) :args (G) :conclusion (or F G))
+(declare-rule scope ((F Bool) (G Bool)) :assumption F :premises (G) :conclusion (=> F G))
+(assume q a)
+";
+    let scope = "(assume-push @a a)
+(step @p (or a a) :rule or-intro :premises (@a) :args (a))
+(step @p (or a b) :rule or-intro :premises (@a) :args (b))
+(step-pop @r (=> a a) :rule scope :premises (@a))
+";
+    let step = "(step @s (or a b) :rule or-intro :premises (q) :args (b))\n";
+    let r = run(&format!("{sig}{scope}{step}(define x () (@s a))"));
+    assert_eq!(r.result, Ok(false));
+    assert!(r.warnings.is_empty(), "{:?}", r.warnings);
+    let r = run(&format!("{sig}{step}{scope}(define x () (@s a))"));
+    assert_eq!(r.result, Ok(false));
+    assert_eq!(
+        r.warnings,
+        [
+            "No overload found when constructing application [(eo::pf (_ (_ or a) (_ (_ or b) \
+          false))), a]"
+        ]
+    );
+}
+
 #[test]
 fn deep_terms_do_not_overflow_the_stack() {
     // 200,000 nested applications: parsed, typed and printed iteratively.

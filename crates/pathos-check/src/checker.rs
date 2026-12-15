@@ -436,6 +436,14 @@ impl Checker {
         ov.push(e);
     }
 
+    /// Takes back the mark that [`Checker::add_overload`] put on `t`.
+    pub fn forget_overload(&mut self, t: Term) {
+        if let Some(ai) = self.app.get_mut(&t) {
+            ai.overloaded = false;
+            ai.overload_name.clear();
+        }
+    }
+
     /// The name under whose overloads applications of `t` are resolved, if
     /// `t` was ever bound as an overload ([`Checker::add_overload`]).
     pub fn overload_name(&self, t: Term) -> Option<&str> {
@@ -443,6 +451,12 @@ impl Checker {
             Some(ai) if ai.overloaded => Some(&ai.overload_name),
             _ => None,
         }
+    }
+
+    /// Whether `t` is one of the terms that an overloaded name is bound to,
+    /// the first one included (`State::isOverloaded`).
+    pub fn is_overloaded(&self, t: Term) -> bool {
+        self.overloads.values().any(|ov| ov.contains(&t))
     }
 
     /// The terms `name` is bound to, oldest first, if there are several.

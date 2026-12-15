@@ -74,12 +74,31 @@ impl Checker {
 
     /// `(eo::List::cons args...)`, or `eo::List::nil` without `args`.
     pub fn mk_list(&mut self, args: &[Term]) -> Term {
-        if args.is_empty() {
-            return self.list_nil;
-        }
-        let mut largs = vec![self.list_cons];
-        largs.extend_from_slice(args);
-        self.mk_expr(Kind::APPLY, &largs)
+        self.mk_op_list(self.list_cons, args)
+    }
+
+    /// The list of `args` built with `op`, an operator with a nil
+    /// terminator (`State::mkList(op, args)`, cvc5/ethos#328): the nil
+    /// without `args`, and otherwise as the application `(op args...)`,
+    /// except that a list of one element is not collapsed if `op` is marked
+    /// e.g. `:right-assoc-non-singleton-nil`. This is how the lists that
+    /// the checker builds itself are made: the premises of a
+    /// `:premise-list` rule, and the lists of `:arg-list`, `:binder` and
+    /// `:let-binder` applications. `op`'s own attribute is used, even if
+    /// its name has been overloaded since. For any other `op`, the
+    /// application `(op args...)`.
+    pub fn mk_op_list(&mut self, op: Term, args: &[Term]) -> Term {
+        let mut children = vec![op];
+        children.extend_from_slice(args);
+        let (attr, cons) = match self.app_info(op) {
+            Some(ai) if ai.attr.is_list_nil() => (ai.attr, ai.cons),
+            _ => return self.mk_expr(Kind::APPLY, &children),
+        };
+        let nil = self.compute_constructor_term(attr, cons, &children);
+        // Without arguments, the nil, which Ethos gives as its null
+        // expression if it could not be computed.
+        self.mk_apply_attr(attr, cons, &children, nil, true)
+            .unwrap_or_else(|| self.store.mk_null())
     }
 
     /// The variable `(eo::var "name" type)`. Its name is `name` read as a
@@ -100,9 +119,7 @@ impl Checker {
     /// binder's list constructor.
     pub fn mk_binder_list(&mut self, binder: Term, vs: &[Term]) -> Option<Term> {
         let cons = self.attribute_term(binder)?;
-        let mut vlist = vec![cons];
-        vlist.extend_from_slice(vs);
-        Some(self.mk_expr(Kind::APPLY, &vlist))
+        Some(self.mk_op_list(cons, vs))
     }
 
     /// The list of bindings of a let-binder application.
@@ -116,11 +133,11 @@ impl Checker {
         let &[pair_cons, list_cons, ..] = self.store.children(cons) else {
             return None;
         };
-        let mut vlist = vec![list_cons];
+        let mut vs = Vec::with_capacity(lls.len());
         for &(v, t) in lls {
-            vlist.push(self.mk_expr(Kind::APPLY, &[pair_cons, v, t]));
+            vs.push(self.mk_expr(Kind::APPLY, &[pair_cons, v, t]));
         }
-        Some(self.mk_expr(Kind::APPLY, &vlist))
+        Some(self.mk_op_list(list_cons, &vs))
     }
 
     /// The type of a symbol that must be written `(as <symbol> <type>)`:
@@ -299,7 +316,7 @@ impl Checker {
             // The constructor term may depend on the arguments: applying
             // bvor to `a` of type (BitVec 4) gives the nil terminator #b0000.
             let cons_term = self.compute_constructor_term(attr, cons, children);
-            if let Some(ret) = self.mk_apply_attr(attr, cons, children, cons_term) {
+            if let Some(ret) = self.mk_apply_attr(attr, cons, children, cons_term, false) {
                 return Some(ret);
             }
         }
@@ -364,13 +381,16 @@ impl Checker {
 
     /// Builds `(children[0] children[1..])` as the head's attribute asks.
     /// Returns `None` when the attribute does not change how the
-    /// application is built.
+    /// application is built. With `is_list`, a list is built
+    /// ([`Checker::mk_op_list`]), which is not collapsed if it has one
+    /// element.
     fn mk_apply_attr(
         &mut self,
         attr: Attr,
         attr_cons: Option<Term>,
         vchildren: &[Term],
         cons_term: Option<Term>,
+        is_list: bool,
     ) -> Option<Term> {
         let hd = vchildren[0];
         let nchild = vchildren.len();
@@ -439,9 +459,10 @@ impl Checker {
                     }
                     i += 1;
                 }
-                if is_ns_nil && nlist_terms < 2 {
-                    // A list of one element stands for the element. The
-                    // arguments may be ground, so this may evaluate at once.
+                if is_ns_nil && nlist_terms < 2 && !is_list {
+                    // A list of one element stands for the element, in what
+                    // the user writes. The arguments may be ground, so this
+                    // may evaluate at once.
                     return Some(self.mk_expr(
                         Kind::Eval(pathos_term::EvalOp::ListSingletonElim),
                         &[hd, curr],
@@ -473,13 +494,14 @@ impl Checker {
                 Some(self.mk_expr(Kind::APPLY, &cchildren))
             }
             Attr::ArgList => {
-                // A single argument marked :list is the argument list.
+                // A single argument marked :list is the argument list. The
+                // operator need not have a nil terminator, so mk_op_list
+                // does not ensure this.
                 let arg_list = if nchild == 2 && self.attribute_kind(vchildren[1]) == Attr::List {
                     vchildren[1]
                 } else {
-                    let mut cchildren = vec![cons_term.unwrap_or(self.store.mk_null())];
-                    cchildren.extend_from_slice(&vchildren[1..]);
-                    self.mk_expr(Kind::APPLY, &cchildren)
+                    let op = cons_term.unwrap_or(self.store.mk_null());
+                    self.mk_op_list(op, &vchildren[1..])
                 };
                 Some(self.store.mk_apply(hd, arg_list))
             }
@@ -549,7 +571,7 @@ impl Checker {
                 // the head, not with the operator the caller resolved, whose
                 // type may be unrelated (cvc5/ethos#307)
                 let cons_term = self.compute_constructor_term(attr, cons, &vchildren);
-                x = self.mk_apply_attr(attr, cons, &vchildren, cons_term);
+                x = self.mk_apply_attr(attr, cons, &vchildren, cons_term, false);
             }
             let x = match x {
                 Some(x) => x,

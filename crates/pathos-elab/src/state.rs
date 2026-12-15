@@ -183,14 +183,36 @@ impl State {
             // has its name: then the previous binding comes back.
             if self.overloaded_decls.last() == Some(&name) {
                 self.overloaded_decls.pop();
+                let popped = self.sym_table.get(&name).copied();
                 if let Some(prev) = self.ck.pop_overload(&name) {
                     self.sym_table.insert(name, prev);
+                }
+                if let Some(e) = popped {
+                    self.forget_unbound_overload(e);
                 }
                 continue;
             }
             self.sym_table.remove(&name);
         }
         Ok(())
+    }
+
+    /// After the scope of the overload `e` ends: if `e` is a proof, of a
+    /// step whose name was reused, that no name is bound to any more, it is
+    /// no longer marked as overloaded. Ethos deletes such a term, and since
+    /// cvc5/ethos#328 erases its attributes with it (it kept them before,
+    /// for whichever term was allocated in its place); pathos keeps every
+    /// term, so it forgets the mark here, and a proof of the same formula
+    /// made later is not taken to be overloaded. A symbol keeps the mark,
+    /// as in Ethos while the symbol is in use.
+    fn forget_unbound_overload(&mut self, e: Term) {
+        if self.ck.store.kind(e).is_symbol() || self.ck.overload_name(e).is_none() {
+            return;
+        }
+        if self.sym_table.values().any(|&t| t == e) || self.ck.is_overloaded(e) {
+            return;
+        }
+        self.ck.forget_overload(e);
     }
 
     pub fn push_assumption_scope(&mut self) {

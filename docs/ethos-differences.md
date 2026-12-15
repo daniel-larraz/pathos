@@ -11,8 +11,10 @@ first is behaviour of Ethos that looks like a bug and that pathos
 reproduces, so as to stay comparable with the reference. The second is
 where pathos does not behave like Ethos.
 
-The reference is Ethos `4ee814e0` (cvc5/ethos main, 2026-12-09, version
-0.3.0; #323, faster compiled checkers, after #319, #321, #322 and #324,
+The reference is Ethos `01cb82e7` (cvc5/ethos main, 2026-12-14, version
+0.3.0; #329, rust-meta's runtime, after #328, the lists the checker
+builds, #327, ethos-eoc, #326, the platforms, and #325, ethos-eoc,
+after `4ee814e0`, #323, faster compiled checkers, after #319, #321, #322 and #324,
 after #320, rust-meta's runtime, after `60552d6d`, #315, a tighter parser,
 with #316 and #317, rust-meta's runtime and caches, and #318, lean-meta,
 after `4387d4c6`, #313, reference checking of `let`, and #314, rust-meta,
@@ -49,22 +51,57 @@ or the name of a defined function given to another symbol, is an error).
 "Probed" means the behaviour was compared with the reference binary on a small
 input; the others follow from reading the C++.
 
-## Ethos main since the reference
+## Since `4ee814e0`: cvc5/ethos#328
 
-Nothing is outstanding: the reference is `4ee814e0` (2026-12-09), Ethos
-main, at which the compiled checkers are also generated. The last changes
-pathos had to follow were #319, #321 and #322 (above), the three of the
-six commits past `60552d6d` that change the checker (#320 and #323 change
-only rust-meta, #324 only the version that `--show-config` prints, where
-`pathos-eo` prints its own); the comparisons `scripts/drift` makes
-(`tests`, `cli`, `bignum`, `fuzz`) agree everywhere at `4ee814e0`. #322 also fixed `Expr::hasVariable`, which tested whether the
-whole term was ground where it meant the subterm being visited; that only
-cost time, and pathos's `Checker::has_variable` never had it. No cvc5 proof
-of the corpora is named `*.eo` or has a `reference` command, so none of
-the three changes what `pathos` reads in them: #321 and #322 change the
-front end that `pathos` shares with `pathos-eo` in reference files only,
-and `pathos` cannot set `reference-define-fun` (it has no such option,
-and refuses `set-option` in a proof).
+The reference moved from `4ee814e0` to `01cb82e7` (2026-12-14), five
+commits on, at which the compiled checkers are also generated. Of the
+five, only #328 changes the checker (`src/`) and `tests/`; #325, #327 and
+#329 change ethos-eoc and rust-meta, #326 the platforms Ethos supports.
+pathos follows #328:
+
+- **Lists the checker builds are not collapsed.** The premises of a
+  `:premise-list` rule and the lists of `:arg-list`, `:binder` and
+  `:let-binder` applications are built as lists of the operator
+  (`State::mkList(op, args)`, `Checker::mk_op_list`), also when they have
+  one element and the operator is marked
+  `:right-assoc-non-singleton-nil` or `:left-assoc-non-singleton-nil`: one
+  premise `F1` is `(and F1 true)`, so that one premise `(and F1 F2)` is no
+  longer the two premises `F1` and `F2`. No premises is the nil, as
+  before. What the user writes is unchanged (`(and a)` is `a`), and a
+  single `:list` argument of an `:arg-list` operator is still the list
+  itself. The operator's own attribute is used even if its name has been
+  overloaded since.
+- **Errors where the rule or constant is declared.** The operator of
+  `:premise-list` must have a ground nil terminator (`Expected an n-ary
+  operator with a ground nil terminator for :premise-list, got <op>`; a
+  `:right-assoc` operator, or a nil with parameters) and take formulas as
+  its elements (`Expected an operator that takes formulas as its elements
+  for :premise-list, got <op>`, when the list of `true` does not type
+  check). The operators given to `:premise-list`, `:chainable`,
+  `:pairwise`, `:arg-list`, `:binder` and `:let-binder` (both of its
+  pair) must be symbols that are not overloaded at that point, the first
+  declaration of an overloaded name included (`Expected a symbol that is
+  not overloaded for <keyword>, got <op>`), so `as` and `eo::as` cannot
+  pick one; the name may be overloaded afterwards. `define` of a name that
+  is already bound is an error (`Cannot define <name>, since the symbol is
+  already bound`); `define-fun`, `define-const` and `eo::define` are not
+  affected.
+- **The attributes of a deleted term are erased.** Ethos erased them only
+  for symbols, so that the proof of a step whose name was reused, marked
+  as overloaded, passed the mark on to whatever term was allocated in its
+  place after the scope ended. pathos never deletes a term and never had
+  that bug; it now takes the mark off such a proof when its scope ends and
+  no name is bound to it any more, as Ethos's deletion does (see "Not
+  observed, but possible" below).
+
+None of this changes what `pathos` reads in the CPC: its `and` is
+`:right-assoc-nil`, `@list` and `@tlist` are `:right-assoc-nil`, none of
+the operators it gives these attributes is overloaded, and its signature
+defines no name twice (Ethos accepts `Cpc.eo` unchanged, and ethos-eoc's
+Lean for it is the same). On the 400 proofs of the corpus, `pathos`
+prints the same as before #328 was followed. A cvc5 proof that `define`d
+a name already bound, or reused a step name, would now be treated as
+Ethos treats it; cvc5 writes neither.
 
 ## Reported to Ethos
 
@@ -250,6 +287,15 @@ builds them.
   again keeps its old number in pathos and gets a new, larger one in Ethos.
   A program whose result depends on `eo::cmp` of such a term could behave
   differently. All 630 harness cases agree.
+- **The overload mark of a proof.** The proof bound by a `step` whose
+  name was reused is marked as overloaded, and an application of that
+  proof as a function warns `No overload found when constructing
+  application`. Ethos erases the mark when it deletes the term (since
+  #328), that is, when nothing refers to it any more. pathos never deletes
+  terms, so it takes the mark off when the scope of the overload ends and
+  no name in the symbol table or in another overload is bound to the
+  proof. Where Ethos keeps the term alive for another reason (a cache, say)
+  and the same proof is built again, Ethos would still warn and pathos not.
 - **Order by address.** Ethos orders some maps by the address of a term;
   pathos orders them by creation (design decision 7). The order shows in the
   `Context [...]` line of type errors and in the order of warnings about

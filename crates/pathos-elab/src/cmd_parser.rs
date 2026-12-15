@@ -702,7 +702,9 @@ impl Parser<'_> {
         } else if keyword == "premise-list" {
             // :premise-list <pattern> <cons>: the pattern is the one premise
             let pat = self.parse_expr()?;
-            pl_cons = Some(self.parse_expr()?);
+            let op = self.parse_expr()?;
+            self.ensure_premise_list_op(op)?;
+            pl_cons = Some(op);
             premises.push(pat);
             keyword = self.parse_keyword()?;
         }
@@ -796,12 +798,44 @@ impl Parser<'_> {
         self.parse_attribute_list(AttrCtx::ProofRule, Some(rule), &mut attrs, None)
     }
 
+    /// An error unless `op` can be the operator of a `:premise-list`
+    /// (cvc5/ethos#328): a symbol that is not overloaded here, with a
+    /// ground nil terminator, that takes formulas as its elements.
+    fn ensure_premise_list_op(&mut self, op: Term) -> Result<()> {
+        self.ensure_not_overloaded(":premise-list", op)?;
+        let ck = &self.st.ck;
+        let ground_nil = ck.attribute_kind(op).is_list_nil()
+            && ck.attribute_term(op).is_some_and(|t| ck.store.is_ground(t));
+        if !ground_nil {
+            return Err(self.lex.parse_error(format!(
+                "Expected an n-ary operator with a ground nil terminator for :premise-list, got {}",
+                ck.show(op)
+            )));
+        }
+        let tt = self.st.ck.mk_true();
+        let pl = self.st.ck.mk_op_list(op, &[tt]);
+        if self.st.ck.get_type(pl, None).is_none() {
+            return Err(self.lex.parse_error(format!(
+                "Expected an operator that takes formulas as its elements for :premise-list, got {}",
+                self.st.ck.show(op)
+            )));
+        }
+        Ok(())
+    }
+
     /// `(define <symbol> (<param>*) <term> <attr>*)`,
     /// `(define-fun <symbol> (<sorted_var>*) <type> <term>)` and
     /// `(define-const <symbol> <type> <term>)`.
     fn cmd_define(&mut self, tok: Token) -> Result<()> {
         self.st.push_scope();
         let name = self.parse_symbol()?;
+        if tok == Token::Define && self.st.get_var(&name).is_some() {
+            // A second name for an operator could change how the operator
+            // itself is parsed (cvc5/ethos#328).
+            return Err(self.lex.parse_error(format!(
+                "Cannot define {name}, since the symbol is already bound"
+            )));
+        }
         let mut pattr_map: Vec<(Term, AttrMap)> = Vec::new();
         // In a reference file, define-fun and define-const are by default
         // assertions about the symbol. With --reference-define-fun=macro

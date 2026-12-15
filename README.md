@@ -69,7 +69,7 @@ how a proof is checked.
 `pathos-eo` checks proofs against any Eunoia signature by interpreting it,
 as the `ethos` checker does. It takes the same inputs and options, and
 gives the same verdicts and the same error messages, with the same
-positions; it is checked against Ethos `4ee814e0` (`main` on 2026-12-09)
+positions; it is checked against Ethos `01cb82e7` (`main` on 2026-12-14)
 by differential testing on the six platforms Ethos's CI covers (Linux,
 macOS and Windows, each on x86-64 and arm64). It is not part of the
 verified pipeline, and pathos no longer aims to replace Ethos with it; it

@@ -935,17 +935,27 @@ impl Parser<'_> {
                     Attr::RightAssocNil
                     | Attr::LeftAssocNil
                     | Attr::RightAssocNsNil
-                    | Attr::LeftAssocNsNil
-                    | Attr::Chainable
-                    | Attr::Pairwise
-                    | Attr::Binder
-                    | Attr::ArgList => {
+                    | Attr::LeftAssocNsNil => {
+                        // a nil terminator follows
                         handled = true;
                         val = Some(self.parse_expr()?);
                     }
-                    Attr::LetBinder => {
+                    Attr::Chainable | Attr::Pairwise | Attr::Binder | Attr::ArgList => {
+                        // an operator follows
                         handled = true;
-                        val = Some(self.parse_expr_pair()?);
+                        let op = self.parse_expr()?;
+                        self.ensure_not_overloaded(&key, op)?;
+                        val = Some(op);
+                    }
+                    Attr::LetBinder => {
+                        // a pair of operators follows
+                        handled = true;
+                        let pair = self.parse_expr_pair()?;
+                        for i in 0..2 {
+                            let op = self.st.ck.store.child(pair, i);
+                            self.ensure_not_overloaded(&key, op)?;
+                        }
+                        val = Some(pair);
                     }
                     _ => {}
                 },
@@ -1262,6 +1272,20 @@ impl Parser<'_> {
             return Err(self.lex.parse_error(format!(
                 "The symbol {name} has the name of a definition, which is not supported when \
                  definitions are expanded."
+            )));
+        }
+        Ok(())
+    }
+
+    /// An error unless `op`, the operator given to the attribute `key` (e.g.
+    /// `:binder`), is a symbol that is not overloaded at this point
+    /// (`ensureNotOverloaded`, cvc5/ethos#328). The name may be overloaded
+    /// afterwards.
+    pub(crate) fn ensure_not_overloaded(&mut self, key: &str, op: Term) -> Result<()> {
+        if !self.st.ck.store.kind(op).is_symbol() || self.st.ck.is_overloaded(op) {
+            return Err(self.lex.parse_error(format!(
+                "Expected a symbol that is not overloaded for {key}, got {}",
+                self.st.ck.show(op)
             )));
         }
         Ok(())
