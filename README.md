@@ -70,8 +70,8 @@ how a proof is checked.
 as the `ethos` checker does. It takes the same inputs and options, and
 gives the same verdicts and the same error messages, with the same
 positions; it is checked against Ethos `01cb82e7` (`main` on 2026-12-14)
-by differential testing on the six platforms Ethos's CI covers (Linux,
-macOS and Windows, each on x86-64 and arm64). It is not part of the
+by differential testing on the five platforms Ethos's CI covers (Linux
+and Windows, each on x86-64 and arm64, and macOS on arm64). It is not part of the
 verified pipeline, and pathos no longer aims to replace Ethos with it; it
 stays as a secondary tool, and the comparisons with Ethos are also what
 tests the front end `pathos` shares with it. (Until 2026-11-16 `pathos`
@@ -164,7 +164,7 @@ cvc5 build and up to 24 GB of memory, so they run locally.
 `scripts/compare-logos` compares `pathos`'s verdicts with logos's on the
 harness's cvc5 proofs, also locally.
 
-CI's release binaries for the six platforms (the `pathos-<platform>`
+CI's release binaries for the five platforms (the `pathos-<platform>`
 artifacts of the runs on `main`, with the licence notices) hold `pathos`
 and `pathos-eo` (`scripts/package`).
 

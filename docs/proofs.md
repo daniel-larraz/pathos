@@ -530,7 +530,7 @@ conditions:
 - **`Platform64`**, a hypothesis of every theorem that reaches `intern`:
   `usize` has at least 40 bits. The table doubles with `len * 2`; with up
   to 2^32 terms that is 2^35 slots, more than a 32-bit `usize` counts.
-  True of the six platforms pathos is built for.
+  True of the five platforms pathos is built for.
 - **Overflow checks.** Aeneas's Lean fails on arithmetic overflow; a
   release build without overflow checks wraps. `Cargo.toml` now builds the
   checker crate with `overflow-checks = true` in release, which costs
