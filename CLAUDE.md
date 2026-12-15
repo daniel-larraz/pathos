@@ -32,7 +32,7 @@ building on it. Restructure when the code calls for it.
   release builds; `scripts/generate-cpc --check --from-note` for both
   generated checkers; and `scripts/difftest tests`, `scripts/difftest fuzz`,
   `scripts/difftest bignum` and `scripts/difftest tests --cli
-  --stats-option-sets`, on Linux and on each of the six platforms.
+  --stats-option-sets`, on Linux and on each of the five platforms.
   Keep it green: format with `cargo fmt`, and treat Clippy warnings as errors.
 - The Proofs workflow (`.github/workflows/proofs.yml`, nightly and on
   demand) builds the Lean proofs, CpcMini's and the full CPC's, audits

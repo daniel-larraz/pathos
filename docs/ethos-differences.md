@@ -185,7 +185,6 @@ through, in release builds, measured by `scripts/platform-probe` in CI
 | --- | --- | --- | --- |
 | Linux x86-64 | Ethos 4,800; pathos 47,100 | 12,500; 159,700 | 232; over 20,000 |
 | Linux arm64 | 10,240; 45,600 | 23,600; 159,700 | 464; over 20,000 |
-| macOS x86-64 | 6,300; 48,600 | 15,600; 153,600 | 236; over 20,000 |
 | macOS arm64 | 6,300; 44,000 | 15,600; 159,700 | 236; over 20,000 |
 | Windows x86-64 | 1,100; 38,400 | 2,900; 112,600 | 56; over 20,000 |
 | Windows arm64 | 780; 41,500 | 1,900; 143,400 | 56; over 20,000 |
@@ -210,8 +209,9 @@ more than a few levels.
 
 ### By platform
 
-Ethos is built for Linux, macOS and Windows, each on x86-64 and arm64, and
-it does not behave the same on all six. Where its behaviour is defined,
+Ethos is built for Linux and Windows, each on x86-64 and arm64, and for
+macOS on arm64 (macOS on Intel is not supported since cvc5/ethos#326, nor
+by pathos), and it does not behave the same on all five. Where its behaviour is defined,
 pathos does on each platform what Ethos does there. CI compares the two on
 every one of them (the `tests`, `cli`, `bignum` and `fuzz` gates and
 `scripts/platform-probe`; see [history/evidence.md](history/evidence.md), "Platforms").

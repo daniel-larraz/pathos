@@ -8,7 +8,7 @@
 #                  command-line cases and the regressions under the --stats
 #                  options, using the harness pinned in difftest.env
 #
-#   - platforms:   on each of the six platforms Ethos's own CI builds on
+#   - platforms:   on each of the five platforms Ethos's own CI builds on
 #                  (the same runners, GMP installed the same way but on
 #                  macOS, where it is Homebrew's current one): build
 #                  and test pathos, build the reference Ethos there, and
@@ -244,7 +244,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [linux-x86_64, linux-arm64, macOS-x86_64, macOS-arm64, windows-x86_64, windows-arm64]
+        name: [linux-x86_64, linux-arm64, macOS-arm64, windows-x86_64, windows-arm64]
         include:
           # The runners and the shells are those of the `build` job of
           # Ethos's .github/workflows/main.yml at REFERENCE_REV, and GMP is
@@ -258,10 +258,9 @@ jobs:
             os: ubuntu-22.04-arm
             shell: bash
             rustflags: -C target-feature=+crt-static
-          - name: macOS-x86_64
-            os: macos-15-intel
-            shell: bash
-            rustflags: ""
+          # macOS on Intel (x86_64) is not supported, as in Ethos since
+          # cvc5/ethos#326: Apple dropped Intel starting with macOS 27, and
+          # Homebrew no longer builds bottles for it.
           - name: macOS-arm64
             os: macos-15
             shell: bash

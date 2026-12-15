@@ -81,7 +81,7 @@ Built and audited on 2026-12-14: 71,529 theorems of the CPC's library and
    `pathos-eo`), and `crates/pathos/src/adapter.rs`, which converts what
    they read into the checker's terms and commands. Tested, not verified:
    the shared front end is compared with Ethos by the difftest harness on
-   every push, on six platforms (`tests`, `cli`, `bignum`, `fuzz`;
+   every push, on five platforms (`tests`, `cli`, `bignum`, `fuzz`;
    [ethos-differences.md](ethos-differences.md) lists where it differs);
    `pathos`'s verdicts were compared with logos's on 441 cvc5 proofs
    (`scripts/compare-logos`; [pathos-cpc.md](pathos-cpc.md),

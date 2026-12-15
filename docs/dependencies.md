@@ -39,7 +39,7 @@ case of any gate but `bignum`, which is there for it, does. What can go
 wrong in that code is a wrong product, not a memory error; the large-number
 cases compare the products with Ethos. These counts are for x86-64 Linux
 and Windows. On arm64 the door is the same and behind it are 10 or 11 lines
-of `wide` alone; on x86-64 macOS there are 19.
+of `wide` alone.
 
 ## Direct dependencies
 
@@ -204,7 +204,7 @@ ordinary bounds-checked slices.
 
 ### On the other platforms
 
-CI runs `scripts/unsafe-reach` on each of the six platforms Ethos is built
+CI runs `scripts/unsafe-reach` on each of the five platforms Ethos is built
 for (job `platforms`, step "List the dependency code in the binaries"),
 on the statically linked release build of that platform. It runs when
 what it measures may have changed (`Cargo.lock`, a `Cargo.toml`, the
@@ -215,7 +215,7 @@ therefore from each platform. Evidence 2 and 3 (which function, and the
 instrumented run) were done on x86-64 Linux only; elsewhere, that the
 lines sit behind the FFT follows from the source, and that the FFT runs
 and multiplies correctly is what the `bignum` gate shows on each platform
-(7 cases, all the same as Ethos, on all six). The numbers are from run
+(7 cases, all the same as Ethos, on all five). The numbers are from run
 43634777751 (commit `3579f6b`); `pathos` and `pathos-eoc` give the same
 lines everywhere.
 
@@ -225,19 +225,14 @@ lines everywhere.
 | --- | --- | --- | --- | --- | --- |
 | Linux x86-64 (`x86_64-unknown-linux-gnu`) | 4 | 4 | 6 | 3 | 17 |
 | Windows x86-64 (`x86_64-pc-windows-msvc`) | 4 | 4 | 6 | 3 | 17 |
-| macOS x86-64 (`x86_64-apple-darwin`) | 4 | 4 | 7 | 4 | 19 |
 | Linux arm64 (`aarch64-unknown-linux-gnu`) | 0 | none in the binary | not built | 10 | 10 |
 | Windows arm64 (`aarch64-pc-windows-msvc`) | 0 | none in the binary | not built | 10 | 10 |
 | macOS arm64 (`aarch64-apple-darwin`) | 0 | none in the binary | not built | 11 | 11 |
 
 `hashbrown`, `foldhash`, `either`, `libm` and `ryu` contribute no code on
-any of the six, and `itertools` no `unsafe` line.
+any of the five, and `itertools` no `unsafe` line.
 
-**x86-64.** Windows has exactly the lines of Linux. macOS has two more,
-because Apple's x86-64 target assumes SSE4.1 where the other two assume
-only SSE2: `safe_arch` `sse4_1.rs:72` (`blend_varying_m128d`, the SSE4.1
-select that `wide` uses in place of an and/or sequence) and `wide`
-`simd.rs:393` (`splat`). Which kernels run is decided at run time as on
+**x86-64.** Windows has exactly the lines of Linux. Which kernels run is decided at run time as on
 Linux: the AVX2 ones on a CPU with AVX2 and FMA, the baseline ones
 otherwise. GitHub's x86-64 runners have AVX2, so there, as on the
 development machine, `bignum` runs the AVX2 kernels and the baseline
@@ -299,8 +294,6 @@ instructions for it in the binaries.
 | `wide` `simd.rs:386`, `:402` (lines with code) | `new` and `to_array`: transmute between `[f64; N]` and the vector | Same size, every bit pattern valid; `transmute` refuses to compile otherwise. |
 | `wide` `simd.rs:101` (no code), `:110` (line with code) | `From<&[f64]>`: a zeroed vector, then `copy_nonoverlapping` of the slice into it | `assert!(value.len() <= N)` at `simd.rs:91` comes first, so the copy fits; source and destination are a shared and a fresh local value, so they do not overlap; all zeros is a valid vector. |
 | `safe_arch` `sse2.rs:77`, `:584`, `:703`, `:1825`, `:2808`, `:3048` (lines with code) | Add, compare (two), multiply, subtract and xor of two doubles: one SSE2 intrinsic each | SSE2 is part of every x86-64 CPU, and the crate compiles these wrappers only for targets that have it. Values in, values out. |
-| `safe_arch` `sse4_1.rs:72` (line with code on macOS only) | Select by mask: `_mm_blendv_pd` | The wrapper exists only when the target has SSE4.1, which Apple's x86-64 target does: every Intel Mac has it. Values in, values out. |
-| `wide` `simd.rs:393` (line with code on macOS only) | `splat`: transmute from `[f64; N]` to the vector | As `new`. |
 
 This table is for x86-64. The `unsafe` lines of `wide` that are in the
 arm64 binaries, where it uses NEON, are in the table under
