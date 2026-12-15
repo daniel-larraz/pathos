@@ -29,7 +29,7 @@ The crate is `generated/cpc-checker`, written by
 | --- | --- | --- |
 | The runtime that the generated code rests on: terms and their table, constructors, native operations, the operators on literals, the caches | `lib.rs`, `native.rs`, `lit.rs`, `kind.rs`, `bitvec.rs`, `eostring.rs`, `table.rs`, `cache.rs`, `schema.rs` | Definitions |
 | The generated functions, with the list operators and the entry points of checking among them | `generated_part0.rs` to `generated_part12.rs` | Definitions |
-| Numbers, over `malachite` | `num.rs` | Declarations without a body (axioms): 46 functions and the two types when this was measured |
+| Numbers: since cvc5/ethos#329 the runtime's own, on lists of 32-bit limbs; before, a thin layer over `malachite` | `num.rs` | Definitions; before, declarations without a body (axioms): 46 functions and the two types when this was measured |
 | What works on text: names of constructors, reading of constants and numerals, printing, and the thread the checker runs on | `front.rs`, `names.rs` | Declarations without a body for the four functions the rest called then; none since (below) |
 
 ### What the translation leaves without a body
@@ -44,16 +44,19 @@ trust. What the proofs assume is listed in `proofs/axioms-allowed.txt`
 and enforced by `scripts/proofs-axioms`, which sorts every axiom a
 theorem uses into **assumptions** (propositions, and Lean's three
 axioms: the trust) and **declarations** (types and functions, which add
-none). At the current pins `check_proof_correct` for CPC uses 33 of each,
-66 axioms in `#print axioms`. The 33 declarations are `num.rs`'s types
-`Integer` and `Rational` and those of its functions that the proved code
-reaches (fewer than the 46 below, which were all those any part called).
-The 33 assumptions are Lean's three and 30 of
+none). At the current pins `check_proof_correct` for CPC uses Lean's
+three axioms and no declaration: since cvc5/ethos#329 (pathos `d1aaaf9`,
+2026-12-14) `num.rs` is translated with its bodies, and
+`proofs/PathosProofs/Num/` proves what was assumed. Until then it used 33
+of each, 66 axioms in `#print axioms`. The 33 declarations were `num.rs`'s
+types `Integer` and `Rational` and those of its functions that the proved
+code reached (fewer than the 46 below, which were all those any part
+called). The 33 assumptions were Lean's three and 30 of
 `proofs/PathosProofs/Trusted.lean`: what those functions compute on ℤ and
 ℚ, and that `Integer` and `Rational` are ℤ and ℚ. Nothing of `front.rs` is
 trusted any more ([proofs.md](proofs.md), "What is trusted").
 
-- **Numbers** (`num.rs`). The types `Integer` and `Rational`, and
+- **Numbers** (`num.rs`, until cvc5/ethos#329). The types `Integer` and `Rational`, and
   - of `Integer`: `zero`, `one`, `add`, `mul`, `neg`, `pow`, `sgn`,
     `fits_u32`, `to_u32`, `euclidean_qr`, `floor_div_quotient`,
     `floor_div_remainder`, `mod_by_pow2`, `multiply_by_pow2`,
