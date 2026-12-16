@@ -3951,25 +3951,36 @@ def __seq_eval.case_7 : Term -> Option (Term)
   | _ => none
 
 def __seq_eval.case_8 : Term -> Option (Term)
-  | (Term.Apply (Term.Apply (Term.UOp UserOp.str_prefixof) t) s) => some ((__seq_is_prefix (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t) (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) s)))
+  | (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_update) t) n) s) => some (
+    let _v0 := (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t)
+    let _v1 := (__str_value_len t)
+    let _v2 := (__eo_mk_uop1 UserOp1.seq_empty (__eo_typeof _v0))
+    let _v3 := (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) s)
+    let _v4 := (__eo_add _v1 (__eo_neg n))
+    let _v5 := (__eo_is_neg n)
+    (__eo_requires (__is_seq_const t) (Term.Boolean true) (__eo_requires (__is_seq_const s) (Term.Boolean true) (__eo_ite (__eo_or _v5 (__eo_not (__eo_gt _v1 n))) t (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) (__eo_list_concat (Term.UOp UserOp.str_concat) (__eo_ite _v5 _v2 (__seq_subsequence_rec (Term.Numeral 0) n _v0)) (__eo_list_concat (Term.UOp UserOp.str_concat) (__eo_ite (__eo_is_neg _v4) (__eo_mk_uop1 UserOp1.seq_empty (__eo_typeof _v3)) (__seq_subsequence_rec (Term.Numeral 0) _v4 _v3)) (__eo_ite (__eo_is_neg _v1) _v2 (__seq_subsequence_rec (__eo_add n (__str_value_len s)) _v1 _v0)))))))))
   | _ => none
 
 def __seq_eval.case_9 : Term -> Option (Term)
-  | (Term.Apply (Term.Apply (Term.UOp UserOp.str_suffixof) t) s) => some ((__eo_requires (__is_seq_const t) (Term.Boolean true) (__eo_requires (__is_seq_const s) (Term.Boolean true) (__seq_is_prefix (__eo_list_rev (Term.UOp UserOp.str_concat) (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t)) (__eo_list_rev (Term.UOp UserOp.str_concat) (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) s))))))
+  | (Term.Apply (Term.Apply (Term.UOp UserOp.str_prefixof) t) s) => some ((__seq_is_prefix (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t) (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) s)))
   | _ => none
 
 def __seq_eval.case_10 : Term -> Option (Term)
+  | (Term.Apply (Term.Apply (Term.UOp UserOp.str_suffixof) t) s) => some ((__eo_requires (__is_seq_const t) (Term.Boolean true) (__eo_requires (__is_seq_const s) (Term.Boolean true) (__seq_is_prefix (__eo_list_rev (Term.UOp UserOp.str_concat) (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t)) (__eo_list_rev (Term.UOp UserOp.str_concat) (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) s))))))
+  | _ => none
+
+def __seq_eval.case_11 : Term -> Option (Term)
   | (Term.Apply (Term.Apply (Term.UOp UserOp.str_at) t) n) => some (
     let _v0 := (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t)
     let _v1 := (__eo_add n (Term.Numeral 1))
     (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) (__eo_ite (__eo_is_neg _v1) (__eo_mk_uop1 UserOp1.seq_empty (__eo_typeof _v0)) (__seq_subsequence_rec n _v1 _v0))))
   | _ => none
 
-def __seq_eval.case_11 : Term -> Option (Term)
+def __seq_eval.case_12 : Term -> Option (Term)
   | (Term.Apply (Term.UOp UserOp.str_rev) t) => some ((__eo_requires (__is_seq_const t) (Term.Boolean true) (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) (__eo_list_rev (Term.UOp UserOp.str_concat) (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t)))))
   | _ => none
 
-def __seq_eval.case_12 : Term -> Option (Term)
+def __seq_eval.case_13 : Term -> Option (Term)
   | t => some (t)
 
 def __eo_prog_seq_eval_op.case_0 : Term -> Option (Term)
