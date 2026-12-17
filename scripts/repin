@@ -49,12 +49,11 @@ if any of these changed. If logos at the new revision builds with another Lean, 
 Aeneas (its verification/lean-toolchain and lake-manifest.json), the re-pin
 is not mechanical and this stops, red, with that reason.
 
-The comments beside the pins (which pull requests a revision has) are
-prose, and are not rewritten. `report` (and so `run`) lists, for each pin
-that moved, the comment beside it (the block of comment lines right above
-its line, past the assignments next to it) and every other comment line of
-the files with pins that names an old revision, as file:line and text, for
-a person to fix before merging; `comments` prints only that list.
+The comments beside the pins say what each pin is for, not which revision
+it is at (git log has that), and are not rewritten. `report` (and so `run`)
+lists every comment line of the files with pins that names an old revision,
+as file:line and text, for a person to fix before merging; `comments`
+prints only that list. Usually it is empty.
 
 `run` (the default) then
 
@@ -80,7 +79,7 @@ step's log in the work directory.
 
 `plan` resolves the revisions and says, as JSON, whether anything would
 move; it changes nothing. `report` compares the tree with --before (default
-HEAD): the pins that moved and the comments beside them, the programs of
+HEAD): the pins that moved and the comments naming an old one, the programs of
 each checker (proofs.tsv) before and after, those added and removed, how
 logos declares each removed program at the new revision, and the programs
 without a generated proof. A removed program counts as removed upstream
@@ -258,59 +257,22 @@ def untouchable_state(read=tree_reader):
     return state
 
 
-# --- the comments beside the pins ---------------------------------------------
+# --- the comments that name an old revision ----------------------------------
 
-# Where each pin's line is: (file, regex of the line). The lake manifests
-# have no comments, and the notes (GENERATED.md) are written by the
+# The files with pins. Their comments say what each pin is for, not which
+# revision it is at or what that revision has (git log has that), so a
+# re-pin leaves them right unless one names an old revision. The lake
+# manifests have no comments, and the notes (GENERATED.md) are written by the
 # generators.
-PIN_LINES = {
-    "proofs/pins.env LOGOS_PROOFS_REV": ("proofs/pins.env", r"^LOGOS_PROOFS_REV="),
-    "proofs/lakefile.toml": ("proofs/lakefile.toml", r'^name = "LogosVerification"$'),
-    "proofs-cpc/lakefile.toml": ("proofs-cpc/lakefile.toml", r'^name = "LogosVerification"$'),
-    "scripts/generate-cpc default_rev": ("scripts/generate-cpc", r"^default_rev="),
-    "scripts/generate-cpc mini_default_rev": ("scripts/generate-cpc", r"^mini_default_rev="),
-    "scripts/generate-cpc mini_logos_rev": ("scripts/generate-cpc", r"^mini_logos_rev="),
-    "difftest.env LOGOS_REV": ("difftest.env", r"^LOGOS_REV="),
-}
-COMMENT_FILES = sorted({f for f, _ in PIN_LINES.values()})
-
-
-def comment_block(lines, i):
-    """The comment lines beside line `i` (0-based): a comment at its end,
-    and the block of comment lines right above it, past the assignments and
-    TOML lines (`[[require]]`, `key = ...`) next to it. [(i, text)]."""
-    out = []
-    if "#" in lines[i] and not lines[i].lstrip().startswith("#"):
-        out.append((i, lines[i]))
-    j = i - 1
-    while j >= 0 and re.match(r"^(\w+=\S*|\[\[\w+\]\]|\w+ = .*)$", lines[j]):
-        j -= 1
-    block = []
-    while j >= 0 and lines[j].lstrip().startswith("#"):
-        block.append((j, lines[j]))
-        j -= 1
-    return sorted(block) + out
+COMMENT_FILES = ["difftest.env", "proofs-cpc/lakefile.toml", "proofs/lakefile.toml",
+                 "proofs/pins.env", "scripts/generate-cpc"]
 
 
 def pin_comments(moved, read=tree_reader):
-    """For the pins that moved ({place: (old, new)}): the comments beside
-    each, and every other comment line of the files with pins that names an
-    old revision (its first 7 hex digits). [{file, line, text, why}]."""
-    found = {}
-    for place in moved:
-        if place not in PIN_LINES:
-            continue
-        f, pat = PIN_LINES[place]
-        text = read(f)
-        if text is None:
-            continue
-        lines = text.splitlines()
-        hit = next((i for i, l in enumerate(lines) if re.match(pat, l)), None)
-        if hit is None:
-            continue
-        for i, l in comment_block(lines, hit):
-            found.setdefault((f, i + 1), {"file": f, "line": i + 1, "text": l.rstrip(), "why": []})["why"].append(
-                f"beside {place}")
+    """For the pins that moved ({place: (old, new)}): every comment line of
+    the files with pins that names an old revision (its first 7 hex digits).
+    [{file, line, text, why}]."""
+    found = []
     olds = sorted({old[:7] for old, new in moved.values() if old and old != new})
     for f in COMMENT_FILES:
         text = read(f)
@@ -322,9 +284,8 @@ def pin_comments(moved, read=tree_reader):
             comment = l[l.index("#"):]
             names = [o for o in olds if re.search(rf"(?<![0-9a-f]){o}", comment)]
             if names:
-                found.setdefault((f, i + 1), {"file": f, "line": i + 1, "text": l.rstrip(), "why": []})["why"].append(
-                    "names " + ", ".join(names))
-    return [found[k] for k in sorted(found)]
+                found.append({"file": f, "line": i + 1, "text": l.rstrip(), "why": ["names " + ", ".join(names)]})
+    return found
 
 
 def sub_once(path, pattern, repl, flags=0):
@@ -677,8 +638,8 @@ def markdown(summary):
 
 
 def before_merging(r):
-    """What a person must do before merging: the comments beside the pins
-    that moved (Daniel, 2026-12-05)."""
+    """What a person must do before merging: the comments that name an old
+    revision (Daniel, 2026-12-05; only those since 2026-12-16)."""
     o = []
     comments = r.get("pin_comments") or []
     if not comments:
@@ -686,8 +647,7 @@ def before_merging(r):
     o.append("**Before merging**, by hand (the dry run does not rewrite comments):")
     o.append("")
     if comments:
-        o.append(f"- [ ] the comments beside the pins that moved ({len(comments)} lines; they still describe "
-                 "the old revisions where they name them):")
+        o.append(f"- [ ] the comments that name an old revision ({len(comments)} lines):")
         o.append("")
         o.append("```")
         width = max(len(f"{c['file']}:{c['line']}") for c in comments)

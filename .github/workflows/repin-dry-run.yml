@@ -506,7 +506,7 @@ jobs:
             echo "status $s; $(jq -r '[.report.calculi // {} | to_entries[] | "\(.key) \(.value.programs_before) -> \(.value.programs_after) programs, \(.value.proved_after) with a generated proof"] | join("; ")' target/repin/summary.json)."
             echo "The generator's Ethos: $(jq -r .plan.ethos.why target/repin/summary.json)."
             jq -r '(.report.problems // [])[] | "- " + .' target/repin/summary.json
-            echo "Left for a person before merging: the $(jq -r '.report.pin_comments // [] | length' target/repin/summary.json) comment lines beside the pins that moved."
+            echo "Left for a person before merging: the $(jq -r '.report.pin_comments // [] | length' target/repin/summary.json) comment lines that name an old revision."
             echo
             echo "Repin-Logos: $LOGOS"
             echo "Repin-Ethos: $ETHOS"
@@ -656,7 +656,7 @@ jobs:
           fetch-depth: 2
 
       # The programs before and after, from the commit and its parent; the
-      # pins that moved and the comments beside them.
+      # pins that moved and the comments that name an old one.
       - name: The re-pin's report
         run: |
           scripts/repin report --before HEAD~1 --json target/repin/report.json \
