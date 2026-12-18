@@ -89,6 +89,9 @@ jobs:
       # Proofs workflow's parallel build, from scratch (scripts/proofs-plan:
       # the generated proofs' imports), and that the heartbeats' allowlist
       # reads (scripts/proofs-heartbeats). No Lean is needed.
+      - name: The comments beside the pins name no commit
+        run: scripts/repin comments --hashes
+
       - name: The proofs' pins, the overflow checks and the translations
         run: |
           scripts/proofs-build --no-build

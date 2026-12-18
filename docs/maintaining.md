@@ -206,6 +206,7 @@ scripts/repin --tools DIR                  # to logos main and the Ethos it pins
 scripts/repin --logos-rev R --ethos-rev E --tools DIR
 scripts/repin plan                         # what would move; changes nothing
 scripts/repin comments --before main       # the comments that name an old revision
+scripts/repin comments --hashes            # any comment beside a pin that names a commit (CI)
 scripts/repin superseded --base B          # whether main re-pinned since commit B
 ```
 
