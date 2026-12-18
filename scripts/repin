@@ -51,9 +51,11 @@ is not mechanical and this stops, red, with that reason.
 
 The comments beside the pins say what each pin is for, not which revision
 it is at (git log has that), and are not rewritten. `report` (and so `run`)
-lists every comment line of the files with pins that names an old revision,
-as file:line and text, for a person to fix before merging; `comments`
-prints only that list. Usually it is empty.
+lists every comment line of the files with pins that names an old revision
+no longer pinned anywhere, as file:line and text, for a person to fix
+before merging; `comments` prints only that list. `comments --hashes`
+lists every comment line of those files that names any commit, and fails
+if there is one: CI runs it, so the list above stays empty.
 
 `run` (the default) then
 
@@ -268,24 +270,48 @@ COMMENT_FILES = ["difftest.env", "proofs-cpc/lakefile.toml", "proofs/lakefile.to
                  "proofs/pins.env", "scripts/generate-cpc"]
 
 
-def pin_comments(moved, read=tree_reader):
-    """For the pins that moved ({place: (old, new)}): every comment line of
-    the files with pins that names an old revision (its first 7 hex digits).
-    [{file, line, text, why}]."""
-    found = []
-    olds = sorted({old[:7] for old, new in moved.values() if old and old != new})
+HASH_RE = re.compile(r"(?<![0-9A-Za-z])(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?![0-9A-Za-z])")
+
+
+def comment_lines(read=tree_reader):
+    """The comment lines of the files with pins: [(file, line, text, comment)]."""
+    out = []
     for f in COMMENT_FILES:
         text = read(f)
         if text is None:
             continue
         for i, l in enumerate(text.splitlines()):
-            if "#" not in l:
-                continue
-            comment = l[l.index("#"):]
-            names = [o for o in olds if re.search(rf"(?<![0-9a-f]){o}", comment)]
-            if names:
-                found.append({"file": f, "line": i + 1, "text": l.rstrip(), "why": ["names " + ", ".join(names)]})
+            if "#" in l:
+                out.append((f, i + 1, l.rstrip(), l[l.index("#"):]))
+    return out
+
+
+def pinned_text(read=tree_reader):
+    """The lines of the files with pins that are not comments, as one string:
+    where a revision still pinned somewhere is named."""
+    return "\n".join(l.split("#", 1)[0] for f in COMMENT_FILES for l in (read(f) or "").splitlines())
+
+
+def pin_comments(moved, read=tree_reader):
+    """For the pins that moved ({place: (old, new)}): every comment line of
+    the files with pins that names an old revision (its first 7 hex digits)
+    no longer pinned anywhere. [{file, line, text, why}]."""
+    pinned = pinned_text(read)
+    olds = sorted({old[:7] for old, new in moved.values() if old and old != new and old[:7] not in pinned})
+    found = []
+    for f, n, text, comment in comment_lines(read):
+        names = [o for o in olds if re.search(rf"(?<![0-9a-f]){o}", comment)]
+        if names:
+            found.append({"file": f, "line": n, "text": text, "why": ["names " + ", ".join(names)]})
     return found
+
+
+def hashes_in_comments(read=tree_reader):
+    """Every comment line of the files with pins that names a commit: the
+    comments say what a pin is for, and git log which revision has what, so
+    that a re-pin leaves them right. [{file, line, text, why}]."""
+    return [{"file": f, "line": n, "text": text, "why": ["names " + ", ".join(HASH_RE.findall(comment))]}
+            for f, n, text, comment in comment_lines(read) if HASH_RE.search(comment)]
 
 
 def sub_once(path, pattern, repl, flags=0):
@@ -963,6 +989,8 @@ def main():
         ap.add_argument("--force", action="store_true")
     if cmd in ("report", "comments"):
         ap.add_argument("--before", default="HEAD")
+    if cmd == "comments":
+        ap.add_argument("--hashes", action="store_true")
     if cmd == "report":
         ap.add_argument("--logos", default=None)
         ap.add_argument("--work", default=str(ROOT / "target/repin"))
@@ -1000,9 +1028,10 @@ def main():
         print(text)
         return 0
     if cmd == "comments":
-        for c in pin_comments(moved_pins(a.before)):
+        found = hashes_in_comments() if a.hashes else pin_comments(moved_pins(a.before))
+        for c in found:
             print(f"{c['file']}:{c['line']}: {c['text']}    [{'; '.join(c['why'])}]")
-        return 0
+        return 1 if a.hashes and found else 0
     if cmd == "report":
         work = Path(a.work).resolve()
         work.mkdir(parents=True, exist_ok=True)

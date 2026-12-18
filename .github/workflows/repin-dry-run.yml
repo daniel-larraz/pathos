@@ -801,8 +801,8 @@ jobs:
             echo
             echo "Opened by .github/workflows/repin-dry-run.yml. Of difftest.env it moves only"
             echo "LOGOS_REV (not REFERENCE_REV or HARNESS_COMMIT), and never Lean, Mathlib or Aeneas."
-            echo "\"Before merging\" above lists what a person must still do: the comments beside"
-            echo "the pins that moved, which still describe the old revisions."
+            echo "\"Before merging\", if above, lists the comments that still name an old"
+            echo "revision, for a person to fix."
           } > target/repin/pr.md
           title="$(git log -1 --format=%s "$ATTEMPT" | sed 's/ (dry run)$//')"
           pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head "$PR_BRANCH" --state open --json number --jq '.[0].number // ""')"

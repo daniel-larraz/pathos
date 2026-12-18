@@ -85,62 +85,11 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=../difftest.env
 source "$root/difftest.env"
 
-# The commit of Ethos the checker is generated from: a commit of
-# cvc5/ethos's main, with the trace of the generated code that
-# scripts/proofgen reads (cvc5/ethos#289), strict constructors (#290), and
-# the desugared eo::is_var that matches any variable (#299), as logos pins,
-# the errors for eo::extract of a string longer than 2^32 - 1 characters
-# (#296) and for eo::concat past that width or length (#297), the desugared
-# list operators of two lists that require both to end in the same nil
-# (#298), `as` on unambiguous datatype constructors (#278), no duplicate
-# datatype names (#301), the runtime's eo::cons adding one application
-# to the list instead of building the whole list again (#303), and the
-# translation side conditions generated from plugins/model_smt/
-# translation_checks.eo instead of hand-written masks (#302), which logos
-# pins since cvc5/logos#542, and the runtime's eo::list_concat consing the
-# first list's elements onto the second list instead of building both again
-# (#304, which changes the runtime only, so the Lean is still logos's), and
-# lean_meta's template of logos's parser writing string literals as code
-# points (#308), which logos pins since cvc5/logos#553; cvc5/ethos's main
-# at 97ce8fce goes on with #307, #309 and #311, which do not change what
-# rust-meta writes, then with #313 (reference checking of let; the
-# signature is read the same) and #314 (4387d4c6): a program's cases are
-# tried in groups of eight rather than four, so that the largest mutual
-# blocks have fewer group functions; then #316 (d45c397a): the runtime's
-# eo::list_diff and eo::list_inter keep of the second list only the
-# elements that pair off with one of the first, instead of copying and
-# counting all of it, and the runtime keeps, for each list it has walked to
-# its nil, where it ends, so that eo::cons and eo::list_concat on a list
-# built onto an earlier one do not walk the earlier one again (the runtime
-# only, so the Lean is still logos's); then #317 (e7a95531): `driver.py
-# rust` takes --no-cache and --cache, which choose which programs are
-# cached (without them it writes the same as before; the CPC checker uses
-# them, below); then #315 (a tighter parser; the signature is read the
-# same) and #318 (60552d6d): lean-meta's cases of a program over the rules
-# test the rule first, then match the other arguments, so that no case's
-# match takes cases over CRule (CpcCases only: the crate and logos's Lean
-# are the same); then #320 (8df3dbe0): the runtime's eo::list_setof
-# returns its argument when no element repeats, as Ethos does, instead of
-# building the same list again (the runtime only, so the Lean is still
-# logos's); then #319 (an error for a proof file named *.eo; rust-meta
-# writes the same) and the faster compiled checkers (f9f16331): a cheap
-# test before destructuring, a test at the start of a case whose pattern's
-# head cannot match, the cache's keys in one arena with the hash in the slots,
-# the two booleans made once, and literals boxed in TermData (the runtime
-# and the code rust-meta writes; the Lean of logos is the same), merged as
-# #323 (4ee814e0, on main past #321 and #322, which change only src/ and
-# leave what rust-meta writes the same as at f9f16331); then #326 (macOS on
-# Intel no longer supported) and #325 (e13c7a42): ethos-eoc writes only the
-# SMT-LIB theories a calculus uses, which logos pins since cvc5/logos#566
-# (CpcMini's Lean, and so its crate, lose Map, Set and RegLan; the CPC's Lean
-# and crate stay the same); then #327 (ethos-eoc for further signatures, and
-# the docs) and #328 (5998e6c0: the policies of premise lists with a nil
-# that is not a single term; src/ and tests/, the checking itself, which the
-# harness follows only when REFERENCE_REV moves), neither of which changes
-# what rust-meta writes, and #329 (01cb82e7): the runtime's own integers and
-# rationals, bounded by Limits::bits, which pathos proves (Malachite only as
-# an option); then #330 (lean_meta's parser table as data; what rust-meta
-# writes is the same), which logos pins since cvc5/logos#571.
+# The commit of Ethos the checker is generated from: the one logos pins
+# (install/get-eo-compiler.sh), or a later commit of cvc5/ethos main. The
+# re-pin dry run (scripts/repin) moves it with logos. What each Ethos change
+# did to what rust-meta writes is in Ethos's git log and in the re-pin's
+# pull request.
 default_rev=ea487f3da6424b92acd068e5611fc6e10c732962
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
@@ -414,7 +363,7 @@ else
   cmd_translation=Cpc.CmdTranslation
 fi
 # The cases call the checks' programs: they import them (Ethos's template of
-# the cases does not, as of cvc5/ethos d0302c13).
+# the cases does not import them).
 grep -q '^import all \$EO_CALC\$\.SmtModel$' "$work/case_defs.lean" ||
   fail "the cases ($work/case_defs.lean) do not import \$EO_CALC\$.SmtModel, after which the checks are imported"
 sed -i 's/^import all \$EO_CALC\$\.SmtModel$/&\npublic import $CMD_TRANSLATION$\nimport all $CMD_TRANSLATION$/' "$work/case_defs.lean"
