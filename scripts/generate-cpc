@@ -139,13 +139,14 @@ source "$root/difftest.env"
 # harness follows only when REFERENCE_REV moves), neither of which changes
 # what rust-meta writes, and #329 (01cb82e7): the runtime's own integers and
 # rationals, bounded by Limits::bits, which pathos proves (Malachite only as
-# an option); logos pins 01cb82e7 since cvc5/logos#569.
-default_rev=01cb82e794792c544ce6307be79c5a5064db7578
+# an option); then #330 (lean_meta's parser table as data; what rust-meta
+# writes is the same), which logos pins since cvc5/logos#571.
+default_rev=ea487f3da6424b92acd068e5611fc6e10c732962
 
 # The same for --mini, and the logos revision whose CpcMini the proofs are
 # about. proofs/ pins the same logos revision.
-mini_default_rev=01cb82e794792c544ce6307be79c5a5064db7578
-mini_logos_rev=3113af975d4dd0bef38cb925ea81b8a5d8b15433
+mini_default_rev=ea487f3da6424b92acd068e5611fc6e10c732962
+mini_logos_rev=0da292a9ae331fabc740e39e9d805ddea9ec515d
 
 # The programs whose results the CPC checker does not cache although
 # rust-meta would (its list walks with one recursive call, whose arguments
