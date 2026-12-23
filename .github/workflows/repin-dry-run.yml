@@ -506,7 +506,10 @@ jobs:
             echo "status $s; $(jq -r '[.report.calculi // {} | to_entries[] | "\(.key) \(.value.programs_before) -> \(.value.programs_after) programs, \(.value.proved_after) with a generated proof"] | join("; ")' target/repin/summary.json)."
             echo "The generator's Ethos: $(jq -r .plan.ethos.why target/repin/summary.json)."
             jq -r '(.report.problems // [])[] | "- " + .' target/repin/summary.json
-            echo "Left for a person before merging: the $(jq -r '.report.pin_comments // [] | length' target/repin/summary.json) comment lines that name an old revision."
+            n="$(jq -r '.report.pin_comments // [] | length' target/repin/summary.json)"
+            if [ "$n" != 0 ]; then
+              echo "Left for a person before merging: the $n comment lines that name an old revision."
+            fi
             echo
             echo "Repin-Logos: $LOGOS"
             echo "Repin-Ethos: $ETHOS"
