@@ -95,7 +95,8 @@ deriving instance DecidableEq for schema.Constructor
 /-- A constructor's code is its number among the constructors. -/
 theorem schema.Constructor.code_spec (c : schema.Constructor) :
     ∃ n : Std.U32, c.code = ok n ∧ n.val = c.ctorIdx := by
-  cases c <;> exact ⟨_, rfl, rfl⟩
+  -- `rfl` at `code`'s type: cheaper than a bare `rfl` (`arity_ok`).
+  cases c <;> exact ⟨_, (rfl : schema.Constructor.code _ = _), rfl⟩
 
 theorem schema.Constructor.code_inj {c d : schema.Constructor} {n : Std.U32}
     (hc : c.code = ok n) (hd : d.code = ok n) : c = d := by

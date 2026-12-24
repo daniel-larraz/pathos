@@ -343,7 +343,10 @@ theorem Store.check_handles_loop_spec (s : Store) (args : Slice Term) (i : Std.U
       exfalso; scalar_tac
 
 theorem schema.Constructor.arity_ok (c : schema.Constructor) : ∃ n, c.arity = ok n := by
-  cases c <;> exact ⟨_, rfl⟩
+  -- A case per constructor, whose heartbeats grow with the square of their
+  -- number: `rfl` at the function's type takes about 60% of a bare `⟨_, rfl⟩`
+  -- (117,000 of the default 200,000 for the CPC's 1096, against 190,000).
+  cases c <;> exact ⟨_, (rfl : schema.Constructor.arity _ = _)⟩
 
 /-- `stuck_or_foreign` on a handle of the store: whether its data is the
 stuck term. -/
@@ -425,7 +428,7 @@ theorem Embedding.eq_var_var :
   simp [Embedding.Insts.CoreCmpPartialEqEmbedding.eq, Embedding.read_discriminant]
 
 theorem schema.Constructor.is_user_ok (c : schema.Constructor) : ∃ b, c.is_user = ok b := by
-  cases c <;> exact ⟨_, rfl⟩
+  cases c <;> exact ⟨_, (rfl : schema.Constructor.is_user _ = _)⟩
 
 /-- The node of `c` with the arguments as its fields, interned. -/
 theorem Store.intern_node_spec (s : Store) (c : schema.Constructor) (args : Slice Term)
@@ -619,9 +622,19 @@ theorem Store.destruct_eq_full (s : Store) (c : schema.Constructor) (t : Term) :
     obtain ⟨hlt, hget⟩ := List.getElem?_eq_some_iff.mp heq
     have hlt' : t.val < s.nodes.length := hlt
     have hdat : s.nodes.val[t.val]! = td := by rw [getElem!_eq _ _ hlt, hget]
-    obtain ⟨e, he⟩ : ∃ e, c.embedding = ok e := by cases c <;> exact ⟨_, rfl⟩
     unfold Store.destruct_full
-    simp only [he, Std.bind_ok]
+    -- Both sides go on with `c.embedding`: by cases on its result rather
+    -- than on `c` (`∃ e, c.embedding = ok e` by a case per constructor, whose
+    -- heartbeats grow with the square of their number, outgrew Lean's
+    -- default limit with the CPC's 1096). Should it fail, both fail.
+    cases c.embedding
+    case div => simp
+    case vis i k =>
+      cases i
+      obtain rfl : k = PEmpty.elim := funext fun x => nomatch x
+      simp [← Result.fail_eq_vis]
+    rename_i e
+    simp only [Std.bind_ok]
     cases e
     case UOp =>
       unfold Store.destruct_user
