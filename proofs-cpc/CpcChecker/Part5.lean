@@ -29,5681 +29,8 @@ noncomputable section
 
 namespace pathos_compiled_checker
 
-/-- [pathos_compiled_checker::generated::part5::more_171_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 5:0-19:1 -/
-def generated.part5.more_171_eo__24str_5fre_5fconsume
-  (s : Store) (v90 : Term) (v72 : Term) (a1 : Term) (a0 : Term) (v71 : Term)
-  (v70 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.constant s schema.Constructor.eo_str_2eto_5fre
-  match r with
-  | core.result.Result.Ok v =>
-    let es ← eostring.EoString.from_code_points (alloc.vec.Vec.new Std.U32)
-    let (r1, s2) ← Store.literal s1 (lit.Lit.Str es)
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s3) ← Store.apply s2 v v1
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let s4 ← lift (Array.to_slice (Array.make 2#usize [ v90, v2 ]))
-        let (r3, s5) ← Store.builtin_core s3 kind.EvalOp.Eq s4
-        match r3 with
-        | core.result.Result.Ok v3 =>
-          let s6 ← lift (Array.to_slice (Array.make 1#usize [ v3 ]))
-          let (r4, s7) ← Store.builtin_core s5 kind.EvalOp.Not s6
-          match r4 with
-          | core.result.Result.Ok v4 =>
-            let s8 ← lift (Array.to_slice (Array.make 2#usize [ v72, v4 ]))
-            let (r5, s9) ← Store.builtin_core s7 kind.EvalOp.And s8
-            match r5 with
-            | core.result.Result.Ok v5 =>
-              let (r6, s10) ←
-                generated.part4.if_137_eo__24str_5fre_5fconsume s9 v5 a1 a0
-              match r6 with
-              | core.result.Result.Ok v6 =>
-                let (r7, s11) ← generated.part4.eo__24re_5fflatten s10 v71 v6
-                match r7 with
-                | core.result.Result.Ok v7 =>
-                  let (r8, s12) ←
-                    Store.constant s11 schema.Constructor.eo_str_2eto_5fre
-                  match r8 with
-                  | core.result.Result.Ok v8 =>
-                    let (r9, s13) ← Store.literal s12 (lit.Lit.Str es)
-                    match r9 with
-                    | core.result.Result.Ok v9 =>
-                      let (r10, s14) ← Store.apply s13 v8 v9
-                      match r10 with
-                      | core.result.Result.Ok v10 =>
-                        let (r11, s15) ←
-                          generated.part4.eo__24re_5frev_5fmap_5frev s14 v7 v10
-                        match r11 with
-                        | core.result.Result.Ok v11 =>
-                          generated.part4.more_172_eo__24str_5fre_5fconsume s15
-                            a0 a1 v70 v11
-                        | core.result.Result.Err _ => ok (r11, s15)
-                      | core.result.Result.Err _ => ok (r10, s14)
-                    | core.result.Result.Err _ => ok (r9, s13)
-                  | core.result.Result.Err _ => ok (r8, s12)
-                | core.result.Result.Err _ => ok (r7, s11)
-              | core.result.Result.Err _ => ok (r6, s10)
-            | core.result.Result.Err _ => ok (r5, s9)
-          | core.result.Result.Err _ => ok (r4, s7)
-        | core.result.Result.Err _ => ok (r3, s5)
-      | core.result.Result.Err _ => ok (r2, s3)
-    | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err _ => ok (r, s1)
-
-/-- [pathos_compiled_checker::generated::part5::more_170_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 20:0-34:1 -/
-def generated.part5.more_170_eo__24str_5fre_5fconsume
-  (s : Store) (v78 : Term) (a1 : Term) (a0 : Term) (v77 : Term) (v72 : Term)
-  (v71 : Term) (v70 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← generated.part4.eo__24re_5fflatten s v78 a1
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_str_2eto_5fre
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let es ← eostring.EoString.from_code_points (alloc.vec.Vec.new Std.U32)
-      let (r2, s3) ← Store.literal s2 (lit.Lit.Str es)
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let (r3, s4) ← Store.apply s3 v1 v2
-        match r3 with
-        | core.result.Result.Ok v3 =>
-          let (r4, s5) ← generated.part4.eo__24re_5frev_5fmap_5frev s4 v v3
-          match r4 with
-          | core.result.Result.Ok v4 =>
-            let (r5, s6) ←
-              Store.constant s5 schema.Constructor.eo_str_2e_2b_2b
-            match r5 with
-            | core.result.Result.Ok v5 =>
-              let (r6, s7) ←
-                Store.constant s6 schema.Constructor.eo_str_2e_2b_2b
-              match r6 with
-              | core.result.Result.Ok v6 =>
-                let s8 ←
-                  lift (Array.to_slice (Array.make 2#usize [ v6, a0 ]))
-                let (r7, s9) ←
-                  generated.part0.Store.builtin_list s7
-                    kind.EvalOp.ListSingletonIntro s8
-                match r7 with
-                | core.result.Result.Ok v7 =>
-                  let (r8, s10) ← generated.part3.eo__24str_5fflatten s9 v7
-                  match r8 with
-                  | core.result.Result.Ok v8 =>
-                    let s11 ←
-                      lift (Array.to_slice (Array.make 2#usize [ v5, v8 ]))
-                    let (r9, s12) ←
-                      generated.part0.Store.builtin_list s10
-                        kind.EvalOp.ListRev s11
-                    match r9 with
-                    | core.result.Result.Ok v9 =>
-                      let (r10, s13) ←
-                        generated.part4.eo__24str_5fre_5fconsume_5frec s12 v77
-                          v4 v9
-                      match r10 with
-                      | core.result.Result.Ok v10 =>
-                        let (r11, s14) ←
-                          generated.part4.eo__24str_5fmembership_5fre s13 v10
-                        match r11 with
-                        | core.result.Result.Ok v11 =>
-                          generated.part5.more_171_eo__24str_5fre_5fconsume s14
-                            v11 v72 a1 a0 v71 v70
-                        | core.result.Result.Err _ => ok (r11, s14)
-                      | core.result.Result.Err _ => ok (r10, s13)
-                    | core.result.Result.Err _ => ok (r9, s12)
-                  | core.result.Result.Err _ => ok (r8, s10)
-                | core.result.Result.Err _ => ok (r7, s9)
-              | core.result.Result.Err _ => ok (r6, s7)
-            | core.result.Result.Err _ => ok (r5, s6)
-          | core.result.Result.Err _ => ok (r4, s5)
-        | core.result.Result.Err _ => ok (r3, s4)
-      | core.result.Result.Err _ => ok (r2, s3)
-    | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err _ => ok (r, s1)
-
-/-- [pathos_compiled_checker::generated::part5::more_169_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 35:0-49:1 -/
-def generated.part5.more_169_eo__24str_5fre_5fconsume
-  (s : Store) (v43 : Term) (v21 : Term) (a0 : Term) (a1 : Term) (v20 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let s1 ← lift (Array.to_slice (Array.make 1#usize [ v43 ]))
-  let (r, s2) ← Store.builtin_core s kind.EvalOp.Not s1
-  match r with
-  | core.result.Result.Ok v =>
-    let s3 ← lift (Array.to_slice (Array.make 2#usize [ v21, v ]))
-    let (r1, s4) ← Store.builtin_core s2 kind.EvalOp.And s3
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s5) ←
-        generated.part4.if_135_eo__24str_5fre_5fconsume s4 v1 a0 a1
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let s6 ← lift (Array.to_slice (Array.make 2#usize [ v20, v2 ]))
-        let (r3, s7) ←
-          generated.part0.Store.builtin_list s5 kind.EvalOp.ListRev s6
-        match r3 with
-        | core.result.Result.Ok v3 =>
-          let (r4, s8) ← Store.literal s7 (lit.Lit.Boolean true)
-          match r4 with
-          | core.result.Result.Ok v4 =>
-            let (r5, s9) ← Store.literal s8 (lit.Lit.Boolean false)
-            match r5 with
-            | core.result.Result.Ok v5 =>
-              let (r6, s10) ←
-                Store.constant s9 schema.Constructor.eo_str_2e_2b_2b
-              match r6 with
-              | core.result.Result.Ok v6 =>
-                let (r7, s11) ←
-                  Store.constant s10 schema.Constructor.eo_str_2e_2b_2b
-                match r7 with
-                | core.result.Result.Ok v7 =>
-                  let s12 ←
-                    lift (Array.to_slice (Array.make 2#usize [ v7, a0 ]))
-                  let (r8, s13) ←
-                    generated.part0.Store.builtin_list s11
-                      kind.EvalOp.ListSingletonIntro s12
-                  match r8 with
-                  | core.result.Result.Ok v8 =>
-                    let (r9, s14) ←
-                      generated.part3.eo__24str_5fflatten s13 v8
-                    match r9 with
-                    | core.result.Result.Ok v9 =>
-                      let s15 ←
-                        lift (Array.to_slice (Array.make 2#usize [ v6, v9 ]))
-                      let (r10, s16) ←
-                        generated.part0.Store.builtin_list s14
-                          kind.EvalOp.ListRev s15
-                      match r10 with
-                      | core.result.Result.Ok v10 =>
-                        let (r11, s17) ←
-                          Store.literal s16 (lit.Lit.Boolean true)
-                        match r11 with
-                        | core.result.Result.Ok v11 =>
-                          generated.part5.more_170_eo__24str_5fre_5fconsume s17
-                            v11 a1 a0 v10 v5 v4 v3
-                        | core.result.Result.Err _ => ok (r11, s17)
-                      | core.result.Result.Err _ => ok (r10, s16)
-                    | core.result.Result.Err _ => ok (r9, s14)
-                  | core.result.Result.Err _ => ok (r8, s13)
-                | core.result.Result.Err _ => ok (r7, s11)
-              | core.result.Result.Err _ => ok (r6, s10)
-            | core.result.Result.Err _ => ok (r5, s9)
-          | core.result.Result.Err _ => ok (r4, s8)
-        | core.result.Result.Err _ => ok (r3, s7)
-      | core.result.Result.Err _ => ok (r2, s5)
-    | core.result.Result.Err _ => ok (r1, s4)
-  | core.result.Result.Err _ => ok (r, s2)
-
-/-- [pathos_compiled_checker::generated::part5::more_168_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 50:0-64:1 -/
-def generated.part5.more_168_eo__24str_5fre_5fconsume
-  (s : Store) (v28 : Term) (v31 : Term) (a0 : Term) (v26 : Term) (v21 : Term)
-  (a1 : Term) (v20 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← generated.part4.eo__24re_5frev_5fmap_5frev s v28 v31
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s3) ← Store.constant s2 schema.Constructor.eo_str_2e_2b_2b
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let s4 ← lift (Array.to_slice (Array.make 2#usize [ v2, a0 ]))
-        let (r3, s5) ←
-          generated.part0.Store.builtin_list s3 kind.EvalOp.ListSingletonIntro
-            s4
-        match r3 with
-        | core.result.Result.Ok v3 =>
-          let (r4, s6) ← generated.part3.eo__24str_5fflatten s5 v3
-          match r4 with
-          | core.result.Result.Ok v4 =>
-            let s7 ← lift (Array.to_slice (Array.make 2#usize [ v1, v4 ]))
-            let (r5, s8) ←
-              generated.part0.Store.builtin_list s6 kind.EvalOp.ListRev s7
-            match r5 with
-            | core.result.Result.Ok v5 =>
-              let (r6, s9) ←
-                generated.part4.eo__24str_5fre_5fconsume_5frec s8 v26 v v5
-              match r6 with
-              | core.result.Result.Ok v6 =>
-                let (r7, s10) ←
-                  generated.part4.eo__24str_5fmembership_5fre s9 v6
-                match r7 with
-                | core.result.Result.Ok v7 =>
-                  let (r8, s11) ←
-                    Store.constant s10 schema.Constructor.eo_str_2eto_5fre
-                  match r8 with
-                  | core.result.Result.Ok v8 =>
-                    let es ←
-                      eostring.EoString.from_code_points (alloc.vec.Vec.new
-                        Std.U32)
-                    let (r9, s12) ← Store.literal s11 (lit.Lit.Str es)
-                    match r9 with
-                    | core.result.Result.Ok v9 =>
-                      let (r10, s13) ← Store.apply s12 v8 v9
-                      match r10 with
-                      | core.result.Result.Ok v10 =>
-                        let s14 ←
-                          lift (Array.to_slice
-                            (Array.make 2#usize [ v7, v10 ]))
-                        let (r11, s15) ←
-                          Store.builtin_core s13 kind.EvalOp.Eq s14
-                        match r11 with
-                        | core.result.Result.Ok v11 =>
-                          generated.part5.more_169_eo__24str_5fre_5fconsume s15
-                            v11 v21 a0 a1 v20
-                        | core.result.Result.Err _ => ok (r11, s15)
-                      | core.result.Result.Err _ => ok (r10, s13)
-                    | core.result.Result.Err _ => ok (r9, s12)
-                  | core.result.Result.Err _ => ok (r8, s11)
-                | core.result.Result.Err _ => ok (r7, s10)
-              | core.result.Result.Err _ => ok (r6, s9)
-            | core.result.Result.Err _ => ok (r5, s8)
-          | core.result.Result.Err _ => ok (r4, s6)
-        | core.result.Result.Err _ => ok (r3, s5)
-      | core.result.Result.Err _ => ok (r2, s3)
-    | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err _ => ok (r, s1)
-
-/-- [pathos_compiled_checker::generated::part5::if_175_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 65:0-89:1 -/
-def generated.part5.if_175_eo__24str_5fre_5fconsume
-  (s : Store) (condition : Term) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean false)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_str_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean false)
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ←
-              Store.constant s2 schema.Constructor.eo_str_2e_2b_2b
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s4) ←
-                Store.constant s3 schema.Constructor.eo_str_2e_2b_2b
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let s5 ←
-                  lift (Array.to_slice (Array.make 2#usize [ v4, a0 ]))
-                let (r5, s6) ←
-                  generated.part0.Store.builtin_list s4
-                    kind.EvalOp.ListSingletonIntro s5
-                match r5 with
-                | core.result.Result.Ok v5 =>
-                  let (r6, s7) ← generated.part3.eo__24str_5fflatten s6 v5
-                  match r6 with
-                  | core.result.Result.Ok v6 =>
-                    let s8 ←
-                      lift (Array.to_slice (Array.make 2#usize [ v3, v6 ]))
-                    let (r7, s9) ←
-                      generated.part0.Store.builtin_list s7 kind.EvalOp.ListRev
-                        s8
-                    match r7 with
-                    | core.result.Result.Ok v7 =>
-                      let (r8, s10) ← Store.literal s9 (lit.Lit.Boolean true)
-                      match r8 with
-                      | core.result.Result.Ok v8 =>
-                        let (r9, s11) ←
-                          generated.part4.eo__24re_5fflatten s10 v8 a1
-                        match r9 with
-                        | core.result.Result.Ok v9 =>
-                          let (r10, s12) ←
-                            Store.constant s11
-                              schema.Constructor.eo_str_2eto_5fre
-                          match r10 with
-                          | core.result.Result.Ok v10 =>
-                            let es ←
-                              eostring.EoString.from_code_points
-                                (alloc.vec.Vec.new Std.U32)
-                            let (r11, s13) ←
-                              Store.literal s12 (lit.Lit.Str es)
-                            match r11 with
-                            | core.result.Result.Ok v11 =>
-                              let (r12, s14) ← Store.apply s13 v10 v11
-                              match r12 with
-                              | core.result.Result.Ok v12 =>
-                                generated.part5.more_168_eo__24str_5fre_5fconsume
-                                  s14 v9 v12 a0 v7 v2 a1 v1
-                              | core.result.Result.Err _ => ok (r12, s14)
-                            | core.result.Result.Err _ => ok (r11, s13)
-                          | core.result.Result.Err _ => ok (r10, s12)
-                        | core.result.Result.Err _ => ok (r9, s11)
-                      | core.result.Result.Err _ => ok (r8, s10)
-                    | core.result.Result.Err _ => ok (r7, s9)
-                  | core.result.Result.Err _ => ok (r6, s7)
-                | core.result.Result.Err _ => ok (r5, s6)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_176_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 90:0-100:1 -/
-def generated.part5.more_176_eo__24str_5fre_5fconsume
-  (s : Store) (a0 : Term) (v11 : Term) (v4 : Term) (v10 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.constant s schema.Constructor.eo_str_2e_2b_2b
-  match r with
-  | core.result.Result.Ok v =>
-    let s2 ← lift (Array.to_slice (Array.make 2#usize [ v, a0 ]))
-    let (r1, s3) ←
-      generated.part0.Store.builtin_list s1 kind.EvalOp.ListSingletonIntro s2
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s4) ← generated.part3.eo__24str_5fflatten s3 v1
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let s5 ← lift (Array.to_slice (Array.make 2#usize [ v11, v2 ]))
-        let (r3, s6) ←
-          generated.part0.Store.builtin_list s4 kind.EvalOp.ListRev s5
-        match r3 with
-        | core.result.Result.Ok v3 =>
-          let (r4, s7) ←
-            generated.part4.eo__24str_5fre_5fconsume_5frec s6 v4 v10 v3
-          match r4 with
-          | core.result.Result.Ok v5 =>
-            let (r5, s8) ← Store.literal s7 (lit.Lit.Boolean false)
-            match r5 with
-            | core.result.Result.Ok v6 =>
-              let s9 ← lift (Array.to_slice (Array.make 2#usize [ v5, v6 ]))
-              let (r6, s10) ← Store.builtin_core s8 kind.EvalOp.Eq s9
-              match r6 with
-              | core.result.Result.Ok v7 =>
-                let (r7, s11) ←
-                  generated.part5.if_175_eo__24str_5fre_5fconsume s10 v7 a0 a1
-                match r7 with
-                | core.result.Result.Ok v8 =>
-                  ok (core.result.Result.Ok (some v8), s11)
-                | core.result.Result.Err e =>
-                  ok (core.result.Result.Err e, s11)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s10)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 101:0-115:1 -/
-def generated.part5.case_1_eo__24str_5fre_5fconsume
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.constant s schema.Constructor.eo_str_2e_2b_2b
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let s3 ← lift (Array.to_slice (Array.make 2#usize [ v1, a0 ]))
-      let (r2, s4) ←
-        generated.part0.Store.builtin_list s2 kind.EvalOp.ListSingletonIntro s3
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let (r3, s5) ← generated.part3.eo__24str_5fflatten s4 v2
-        match r3 with
-        | core.result.Result.Ok v3 =>
-          let s6 ← lift (Array.to_slice (Array.make 2#usize [ v, v3 ]))
-          let (r4, s7) ←
-            generated.part0.Store.builtin_list s5 kind.EvalOp.ListRev s6
-          match r4 with
-          | core.result.Result.Ok v4 =>
-            let (r5, s8) ← Store.literal s7 (lit.Lit.Boolean true)
-            match r5 with
-            | core.result.Result.Ok v5 =>
-              let (r6, s9) ← generated.part4.eo__24re_5fflatten s8 v5 a1
-              match r6 with
-              | core.result.Result.Ok v6 =>
-                let (r7, s10) ←
-                  Store.constant s9 schema.Constructor.eo_str_2eto_5fre
-                match r7 with
-                | core.result.Result.Ok v7 =>
-                  let es ←
-                    eostring.EoString.from_code_points (alloc.vec.Vec.new
-                      Std.U32)
-                  let (r8, s11) ← Store.literal s10 (lit.Lit.Str es)
-                  match r8 with
-                  | core.result.Result.Ok v8 =>
-                    let (r9, s12) ← Store.apply s11 v7 v8
-                    match r9 with
-                    | core.result.Result.Ok v9 =>
-                      let (r10, s13) ←
-                        generated.part4.eo__24re_5frev_5fmap_5frev s12 v6 v9
-                      match r10 with
-                      | core.result.Result.Ok v10 =>
-                        let (r11, s14) ←
-                          Store.constant s13 schema.Constructor.eo_str_2e_2b_2b
-                        match r11 with
-                        | core.result.Result.Ok v11 =>
-                          generated.part5.more_176_eo__24str_5fre_5fconsume s14
-                            a0 v11 v4 v10 a1
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s14)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s13)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s12)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s11)
-                | core.result.Result.Err e =>
-                  ok (core.result.Result.Err e, s10)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s9)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 116:0-124:1 -/
-def generated.part5.body_eo__24str_5fre_5fconsume
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let (r2, s1) ←
-            generated.part4.case_0_eo__24str_5fre_5fconsume s a0 a1
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            match v2 with
-            | none =>
-              let (r3, s2) ←
-                generated.part5.case_1_eo__24str_5fre_5fconsume s1 a0 a1
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                match v3 with
-                | none =>
-                  let t ← Store.stuck s2
-                  ok (core.result.Result.Ok t, s2)
-                | some found => ok (core.result.Result.Ok found, s2)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | some found => ok (core.result.Result.Ok found, s1)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fre_5fconsume]:
-    Source: 'src/generated_part5.rs', lines 126:0-131:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fre_5fconsume
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let (result, s2) ← generated.part5.body_eo__24str_5fre_5fconsume s1 a0 a1
-    let s3 ← Store.leave s2
-    ok (result, s3)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconsume]:
-    Source: 'src/generated_part5.rs', lines 132:0-155:1 -/
-def generated.part5.case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconsume
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo__3d
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo__3d
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 v5
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let r4 ← Store.unapply s1 v8
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      match v10 with
-                      | none => ok (core.result.Result.Ok none, s1)
-                      | some p3 =>
-                        let (v11, v12) := p3
-                        let (r5, s2) ←
-                          Store.constant s1 schema.Constructor.eo_str_2ein_5fre
-                        match r5 with
-                        | core.result.Result.Ok v13 =>
-                          let b2 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v11 v13
-                          if b2
-                          then ok (core.result.Result.Ok none, s2)
-                          else
-                            let (r6, s3) ←
-                              generated.part5.eo__24str_5fre_5fconsume s2 v12
-                                v9
-                            match r6 with
-                            | core.result.Result.Ok v14 =>
-                              let (r7, s4) ←
-                                generated.part4.requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconsume
-                                  s3 v14 v2 v12 v9
-                              match r7 with
-                              | core.result.Result.Ok v15 =>
-                                ok (core.result.Result.Ok (some v15), s4)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s4)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s3)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s2)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s1)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2din_2dre_2dconsume]:
-    Source: 'src/generated_part5.rs', lines 156:0-161:1 -/
-def generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dconsume
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let (r1, s1) ←
-        generated.part5.case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconsume s a0
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        match v1 with
-        | none => let t ← Store.stuck s1
-                  ok (core.result.Result.Ok t, s1)
-        | some found => ok (core.result.Result.Ok found, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2din_2dre_2dconsume]:
-    Source: 'src/generated_part5.rs', lines 163:0-168:1
-    Visibility: public -/
-def generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dconsume
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let (result, s2) ←
-      generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dconsume s1 a0
-    let s3 ← Store.leave s2
-    ok (result, s3)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_112_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 169:0-186:1 -/
-def generated.part5.case_112_eo__24eo_5fcmd_5fstep_5fproven
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    Store.head_is s a1 0#u32
-      schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5fconsume
-  if b
-  then
-    let (r, s1) ←
-      Store.constant s
-        schema.Constructor.eo__24emb_5fr_2estr_5fin_5fre_5fconsume
-    match r with
-    | core.result.Result.Ok v =>
-      let b1 ←
-        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
-          v
-      if b1
-      then ok (core.result.Result.Ok none, s1)
-      else
-        let (r1, s2) ←
-          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          match v1 with
-          | none => ok (core.result.Result.Ok none, s2)
-          | some fields =>
-            let v2 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields 0#usize
-            let v3 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields 1#usize
-            let (r2, s3) ←
-              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              let b2 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v3 v4
-              if b2
-              then ok (core.result.Result.Ok none, s3)
-              else
-                let (r3, s4) ←
-                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
-                match r3 with
-                | core.result.Result.Ok v5 =>
-                  let b3 ←
-                    core.cmp.PartialEq.ne.trait_default
-                      Term.Insts.CoreCmpPartialEqTerm a3 v5
-                  if b3
-                  then ok (core.result.Result.Ok none, s4)
-                  else
-                    let (r4, s5) ←
-                      generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dconsume
-                        s4 v2
-                    match r4 with
-                    | core.result.Result.Ok v6 =>
-                      ok (core.result.Result.Ok (some v6), s5)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s5)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fre_2dloop_2delim]:
-    Source: 'src/generated_part5.rs', lines 187:0-197:1 -/
-def generated.part5.requires_0_eo__24eo_5fprog_5fre_2dloop_2delim
-  (s : Store) (v26 : Term) (v2 : Term) (v11 : Term) (v12 : Term) (v9 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v26 v2
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v26
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo__3d
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s2 ← lift (Array.to_slice (Array.make 2#usize [ v11, v12 ]))
-          let (r2, s3) ←
-            Store.construct s1 schema.Constructor.eo_re_2eloop s2
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s4) ← Store.apply s3 v3 v9
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s5) ← Store.apply s4 v1 v4
-              match r4 with
-              | core.result.Result.Ok v5 =>
-                let (r5, s6) ← Store.apply s5 v5 v2
-                match r5 with
-                | core.result.Result.Ok _ => ok (r5, s6)
-                | core.result.Result.Err _ => ok (r5, s6)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s4)
-          | core.result.Result.Err _ => ok (r2, s3)
-        | core.result.Result.Err _ => ok (r1, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fmk_5fre_5floop_5felim_5frec]:
-    Source: 'src/generated_part5.rs', lines 198:0-216:1 -/
-def generated.part5.case_0_eo__24str_5fmk_5fre_5floop_5felim_5frec
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    Store.head_is s a0 1#u32 schema.Constructor.eo__40_40TypedList_2enil
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let (r1, s1) ←
-          Store.constant s schema.Constructor.eo__40_40TypedList_2enil
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v1 v3
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let (r2, s2) ← Store.constant s1 schema.Constructor.eo_Int
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              let b2 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v2 v4
-              if b2
-              then ok (core.result.Result.Ok none, s2)
-              else
-                let (r3, s3) ←
-                  Store.constant s2 schema.Constructor.eo_re_2eunion
-                match r3 with
-                | core.result.Result.Ok v5 =>
-                  let (r4, s4) ←
-                    Store.constant s3 schema.Constructor.eo_re_2e_2b_2b
-                  match r4 with
-                  | core.result.Result.Ok v6 =>
-                    let s5 ←
-                      lift (Array.to_slice (Array.make 2#usize [ v6, a2 ]))
-                    let (r5, s6) ←
-                      generated.part0.Store.builtin_list s4
-                        kind.EvalOp.ListSingletonElim s5
-                    match r5 with
-                    | core.result.Result.Ok v7 =>
-                      let (r6, s7) ← Store.apply s6 v5 v7
-                      match r6 with
-                      | core.result.Result.Ok v8 =>
-                        let (r7, s8) ←
-                          Store.constant s7 schema.Constructor.eo_re_2enone
-                        match r7 with
-                        | core.result.Result.Ok v9 =>
-                          let (r8, s9) ← Store.apply s8 v8 v9
-                          match r8 with
-                          | core.result.Result.Ok v10 =>
-                            ok (core.result.Result.Ok (some v10), s9)
-                          | core.result.Result.Err e =>
-                            ok (core.result.Result.Err e, s9)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s8)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s7)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s6)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s4)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-mutual
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fmk_5fre_5floop_5felim_5frec]:
-    Source: 'src/generated_part5.rs', lines 218:0-230:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fmk_5fre_5floop_5felim_5frec
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1107#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24str_5fmk_5fre_5floop_5felim_5frec s3 a0 a1
-            a2
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1107#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmk_5fre_5floop_5felim_5frec]:
-    Source: 'src/generated_part5.rs', lines 231:0-241:1 -/
-def generated.part5.body_eo__24str_5fmk_5fre_5floop_5felim_5frec
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let r2 ← Store.is_stuck s a2
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            if v2
-            then let t ← Store.stuck s
-                 ok (core.result.Result.Ok t, s)
-            else
-              let (r3, s1) ←
-                generated.part5.case_0_eo__24str_5fmk_5fre_5floop_5felim_5frec
-                  s a0 a1 a2
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                match v3 with
-                | none =>
-                  let (r4, s2) ←
-                    generated.part5.case_1_eo__24str_5fmk_5fre_5floop_5felim_5frec
-                      s1 a0 a1 a2
-                  match r4 with
-                  | core.result.Result.Ok v4 =>
-                    match v4 with
-                    | none =>
-                      let t ← Store.stuck s2
-                      ok (core.result.Result.Ok t, s2)
-                    | some found => ok (core.result.Result.Ok found, s2)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s2)
-                | some found => ok (core.result.Result.Ok found, s1)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fmk_5fre_5floop_5felim_5frec]:
-    Source: 'src/generated_part5.rs', lines 242:0-263:1 -/
-def generated.part5.case_1_eo__24str_5fmk_5fre_5floop_5felim_5frec
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    Store.head_is s a0 2#u32 schema.Constructor.eo__40_40TypedList_2econs
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ←
-              Store.constant s schema.Constructor.eo__40_40TypedList_2econs
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
-                let (r3, s2) ← Store.literal s1 (lit.Lit.Numeral i)
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  let b2 ←
-                    core.cmp.PartialEq.ne.trait_default
-                      Term.Insts.CoreCmpPartialEqTerm v5 v7
-                  if b2
-                  then ok (core.result.Result.Ok none, s2)
-                  else
-                    let (r4, s3) ←
-                      Store.constant s2 schema.Constructor.eo_re_2eunion
-                    match r4 with
-                    | core.result.Result.Ok v8 =>
-                      let (r5, s4) ←
-                        Store.constant s3 schema.Constructor.eo_re_2e_2b_2b
-                      match r5 with
-                      | core.result.Result.Ok v9 =>
-                        let s5 ←
-                          lift (Array.to_slice (Array.make 2#usize [ v9, a2 ]))
-                        let (r6, s6) ←
-                          generated.part0.Store.builtin_list s4
-                            kind.EvalOp.ListSingletonElim s5
-                        match r6 with
-                        | core.result.Result.Ok v10 =>
-                          let (r7, s7) ← Store.apply s6 v8 v10
-                          match r7 with
-                          | core.result.Result.Ok v11 =>
-                            let (r8, s8) ←
-                              Store.constant s7
-                                schema.Constructor.eo_re_2e_2b_2b
-                            match r8 with
-                            | core.result.Result.Ok v12 =>
-                              let (r9, s9) ← Store.apply s8 v12 a1
-                              match r9 with
-                              | core.result.Result.Ok v13 =>
-                                generated.part5.more_0_eo__24str_5fmk_5fre_5floop_5felim_5frec
-                                  s9 v13 a2 v2 a1 v11
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s9)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s8)
-                          | core.result.Result.Err e =>
-                            ok (core.result.Result.Err e, s7)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s6)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s4)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s3)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::more_0_eo__24str_5fmk_5fre_5floop_5felim_5frec]:
-    Source: 'src/generated_part5.rs', lines 264:0-269:1 -/
-def generated.part5.more_0_eo__24str_5fmk_5fre_5floop_5felim_5frec
-  (s : Store) (v13 : Term) (a2 : Term) (v2 : Term) (a1 : Term) (v11 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.apply s v13 a2
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ←
-      generated.part5.eo__24str_5fmk_5fre_5floop_5felim_5frec s1 v2 a1 v
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s3) ← Store.apply s2 v11 v1
-      match r2 with
-      | core.result.Result.Ok v3 => ok (core.result.Result.Ok (some v3), s3)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-end
-
-/-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fre_2dloop_2delim]:
-    Source: 'src/generated_part5.rs', lines 270:0-286:1 -/
-def generated.part5.requires_1_eo__24eo_5fprog_5fre_2dloop_2delim
-  (s : Store) (v15 : Term) (v16 : Term) (v11 : Term) (v12 : Term) (v9 : Term)
-  (v2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v15 v16
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v15
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2eunion
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ←
-            Store.constant s1 schema.Constructor.eo__40_40TypedList_2econs
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
-            let (r3, s3) ← Store.literal s2 (lit.Lit.Numeral i)
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let s4 ← lift (Array.to_slice (Array.make 1#usize [ v11 ]))
-              let (r4, s5) ← Store.builtin_core s3 kind.EvalOp.Neg s4
-              match r4 with
-              | core.result.Result.Ok v5 =>
-                let s6 ←
-                  lift (Array.to_slice (Array.make 2#usize [ v5, v12 ]))
-                let (r5, s7) ← Store.builtin_core s5 kind.EvalOp.Add s6
-                match r5 with
-                | core.result.Result.Ok v6 =>
-                  let s8 ←
-                    lift (Array.to_slice (Array.make 3#usize [ v3, v4, v6 ]))
-                  let (r6, s9) ←
-                    generated.part0.Store.builtin_list s7
-                      kind.EvalOp.ListRepeat s8
-                  match r6 with
-                  | core.result.Result.Ok v7 =>
-                    let (r7, s10) ←
-                      Store.constant s9 schema.Constructor.eo_re_2e_2b_2b
-                    match r7 with
-                    | core.result.Result.Ok v8 =>
-                      let s11 ←
-                        lift (Array.to_slice
-                          (Array.make 3#usize [ v8, v9, v11 ]))
-                      let (r8, s12) ←
-                        generated.part0.Store.builtin_list s10
-                          kind.EvalOp.ListRepeat s11
-                      match r8 with
-                      | core.result.Result.Ok v10 =>
-                        let (r9, s13) ←
-                          generated.part5.eo__24str_5fmk_5fre_5floop_5felim_5frec
-                            s12 v7 v9 v10
-                        match r9 with
-                        | core.result.Result.Ok v13 =>
-                          let s14 ←
-                            lift (Array.to_slice
-                              (Array.make 2#usize [ v1, v13 ]))
-                          let (r10, s15) ←
-                            generated.part0.Store.builtin_list s13
-                              kind.EvalOp.ListSingletonElim s14
-                          match r10 with
-                          | core.result.Result.Ok v14 =>
-                            let (r11, s16) ←
-                              generated.part5.requires_0_eo__24eo_5fprog_5fre_2dloop_2delim
-                                s15 v14 v2 v11 v12 v9
-                            match r11 with
-                            | core.result.Result.Ok _ => ok (r11, s16)
-                            | core.result.Result.Err _ => ok (r11, s16)
-                          | core.result.Result.Err _ => ok (r10, s15)
-                        | core.result.Result.Err _ => ok (r9, s13)
-                      | core.result.Result.Err _ => ok (r8, s12)
-                    | core.result.Result.Err _ => ok (r7, s10)
-                  | core.result.Result.Err _ => ok (r6, s9)
-                | core.result.Result.Err _ => ok (r5, s7)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fre_2dloop_2delim]:
-    Source: 'src/generated_part5.rs', lines 287:0-313:1 -/
-def generated.part5.case_0_eo__24eo_5fprog_5fre_2dloop_2delim
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo__3d
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo__3d
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 v5
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let (r4, s2) ←
-                      Store.destruct s1 schema.Constructor.eo_re_2eloop v8
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      match v10 with
-                      | none => ok (core.result.Result.Ok none, s2)
-                      | some fields =>
-                        let v11 ←
-                          alloc.vec.Vec.index
-                            (core.slice.index.SliceIndexUsizeSlice Term) fields
-                            0#usize
-                        let v12 ←
-                          alloc.vec.Vec.index
-                            (core.slice.index.SliceIndexUsizeSlice Term) fields
-                            1#usize
-                        let s3 ←
-                          lift (Array.to_slice (Array.make 1#usize [ v11 ]))
-                        let (r5, s4) ←
-                          Store.builtin_core s2 kind.EvalOp.Neg s3
-                        match r5 with
-                        | core.result.Result.Ok v13 =>
-                          let s5 ←
-                            lift (Array.to_slice
-                              (Array.make 2#usize [ v13, v12 ]))
-                          let (r6, s6) ←
-                            Store.builtin_core s4 kind.EvalOp.Add s5
-                          match r6 with
-                          | core.result.Result.Ok v14 =>
-                            let s7 ←
-                              lift (Array.to_slice
-                                (Array.make 1#usize [ v14 ]))
-                            let (r7, s8) ←
-                              Store.builtin_core s6 kind.EvalOp.IsNeg s7
-                            match r7 with
-                            | core.result.Result.Ok v15 =>
-                              let (r8, s9) ←
-                                Store.literal s8 (lit.Lit.Boolean false)
-                              match r8 with
-                              | core.result.Result.Ok v16 =>
-                                let (r9, s10) ←
-                                  generated.part5.requires_1_eo__24eo_5fprog_5fre_2dloop_2delim
-                                    s9 v15 v16 v11 v12 v9 v2
-                                match r9 with
-                                | core.result.Result.Ok v17 =>
-                                  ok (core.result.Result.Ok (some v17), s10)
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s10)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s9)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s8)
-                          | core.result.Result.Err e =>
-                            ok (core.result.Result.Err e, s6)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s4)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fre_2dloop_2delim]:
-    Source: 'src/generated_part5.rs', lines 314:0-319:1 -/
-def generated.part5.body_eo__24eo_5fprog_5fre_2dloop_2delim
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let (r1, s1) ←
-        generated.part5.case_0_eo__24eo_5fprog_5fre_2dloop_2delim s a0
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        match v1 with
-        | none => let t ← Store.stuck s1
-                  ok (core.result.Result.Ok t, s1)
-        | some found => ok (core.result.Result.Ok found, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fre_2dloop_2delim]:
-    Source: 'src/generated_part5.rs', lines 321:0-326:1
-    Visibility: public -/
-def generated.part5.eo__24eo_5fprog_5fre_2dloop_2delim
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let (result, s2) ←
-      generated.part5.body_eo__24eo_5fprog_5fre_2dloop_2delim s1 a0
-    let s3 ← Store.leave s2
-    ok (result, s3)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_113_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 327:0-344:1 -/
-def generated.part5.case_113_eo__24eo_5fcmd_5fstep_5fproven
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    Store.head_is s a1 0#u32
-      schema.Constructor.eo__24emb_5fr_2ere_5floop_5felim
-  if b
-  then
-    let (r, s1) ←
-      Store.constant s schema.Constructor.eo__24emb_5fr_2ere_5floop_5felim
-    match r with
-    | core.result.Result.Ok v =>
-      let b1 ←
-        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
-          v
-      if b1
-      then ok (core.result.Result.Ok none, s1)
-      else
-        let (r1, s2) ←
-          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          match v1 with
-          | none => ok (core.result.Result.Ok none, s2)
-          | some fields =>
-            let v2 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields 0#usize
-            let v3 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields 1#usize
-            let (r2, s3) ←
-              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              let b2 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v3 v4
-              if b2
-              then ok (core.result.Result.Ok none, s3)
-              else
-                let (r3, s4) ←
-                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
-                match r3 with
-                | core.result.Result.Ok v5 =>
-                  let b3 ←
-                    core.cmp.PartialEq.ne.trait_default
-                      Term.Insts.CoreCmpPartialEqTerm a3 v5
-                  if b3
-                  then ok (core.result.Result.Ok none, s4)
-                  else
-                    let (r4, s5) ←
-                      generated.part5.eo__24eo_5fprog_5fre_2dloop_2delim s4 v2
-                    match r4 with
-                    | core.result.Result.Ok v6 =>
-                      ok (core.result.Result.Ok (some v6), s5)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s5)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 345:0-356:1 -/
-def generated.part5.requires_0_eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (v2 : Term) (v50 : Term) (v12 : Term) (v9 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v2 v50
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v2
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo__3d
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.constant s1 schema.Constructor.eo__3d
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s3) ← Store.apply s2 v3 v12
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s4) ← Store.apply s3 v4 v9
-              match r4 with
-              | core.result.Result.Ok v5 =>
-                let (r5, s5) ← Store.apply s4 v1 v5
-                match r5 with
-                | core.result.Result.Ok v6 =>
-                  let (r6, s6) ← Store.apply s5 v6 v2
-                  match r6 with
-                  | core.result.Result.Ok _ => ok (r6, s6)
-                  | core.result.Result.Err _ => ok (r6, s6)
-                | core.result.Result.Err _ => ok (r5, s5)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 357:0-367:1 -/
-def generated.part5.more_2_eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (v43 : Term) (v42 : Term) (v41 : Term) (v9 : Term) (v40 : Term)
-  (v30 : Term) (v2 : Term) (v12 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.constant s schema.Constructor.eo_Char
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.apply s1 v43 v
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let s3 ← lift (Array.to_slice (Array.make 2#usize [ v42, v1 ]))
-      let (r2, s4) ← Store.construct s2 schema.Constructor.eo__24emb_5fVar s3
-      match r2 with
-      | core.result.Result.Ok v3 =>
-        let (r3, s5) ← Store.apply s4 v41 v3
-        match r3 with
-        | core.result.Result.Ok v4 =>
-          let (r4, s6) ← Store.apply s5 v4 v9
-          match r4 with
-          | core.result.Result.Ok v5 =>
-            let (r5, s7) ← Store.apply s6 v40 v5
-            match r5 with
-            | core.result.Result.Ok v6 =>
-              let (r6, s8) ← Store.apply s7 v30 v6
-              match r6 with
-              | core.result.Result.Ok v7 =>
-                let (r7, s9) ←
-                  generated.part5.requires_0_eo__24eo_5fprog_5fre_2deq_2delim
-                    s8 v2 v7 v12 v9
-                match r7 with
-                | core.result.Result.Ok _ => ok (r7, s9)
-                | core.result.Result.Err _ => ok (r7, s9)
-              | core.result.Result.Err _ => ok (r6, s8)
-            | core.result.Result.Err _ => ok (r5, s7)
-          | core.result.Result.Err _ => ok (r4, s6)
-        | core.result.Result.Err _ => ok (r3, s5)
-      | core.result.Result.Err _ => ok (r2, s4)
-    | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err _ => ok (r, s1)
-
-/-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 368:0-382:1 -/
-def generated.part5.more_1_eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (v12 : Term) (v31 : Term) (v9 : Term) (v30 : Term) (v2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.constant s schema.Constructor.eo_str_2ein_5fre
-  match r with
-  | core.result.Result.Ok v =>
-    let y ←
-      lift (Std.Array.to_slice
-        (Array.make 10#usize [
-           64#u32, 118#u32, 97#u32, 114#u32, 46#u32, 114#u32, 101#u32, 95#u32,
-           101#u32, 113#u32
-           ] : Array Std.U32 10#usize))
-    let ret := alloc.slice.Slice.into_vec y
-    let es ← eostring.EoString.from_code_points ret
-    let (r1, s2) ← Store.literal s1 (lit.Lit.Str es)
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s3) ← Store.constant s2 schema.Constructor.eo_Seq
-      match r2 with
-      | core.result.Result.Ok v3 =>
-        let (r3, s4) ← Store.constant s3 schema.Constructor.eo_Char
-        match r3 with
-        | core.result.Result.Ok v4 =>
-          let (r4, s5) ← Store.apply s4 v3 v4
-          match r4 with
-          | core.result.Result.Ok v5 =>
-            let s6 ← lift (Array.to_slice (Array.make 2#usize [ v1, v5 ]))
-            let (r5, s7) ←
-              Store.construct s5 schema.Constructor.eo__24emb_5fVar s6
-            match r5 with
-            | core.result.Result.Ok v6 =>
-              let (r6, s8) ← Store.apply s7 v v6
-              match r6 with
-              | core.result.Result.Ok v7 =>
-                let (r7, s9) ← Store.apply s8 v7 v12
-                match r7 with
-                | core.result.Result.Ok v8 =>
-                  let (r8, s10) ← Store.apply s9 v31 v8
-                  match r8 with
-                  | core.result.Result.Ok v10 =>
-                    let (r9, s11) ←
-                      Store.constant s10 schema.Constructor.eo_str_2ein_5fre
-                    match r9 with
-                    | core.result.Result.Ok v11 =>
-                      let y1 ←
-                        lift (Std.Array.to_slice
-                          (Array.make 10#usize [
-                             64#u32, 118#u32, 97#u32, 114#u32, 46#u32, 114#u32,
-                             101#u32, 95#u32, 101#u32, 113#u32
-                             ] : Array Std.U32 10#usize))
-                      let ret1 := alloc.slice.Slice.into_vec y1
-                      let es1 ← eostring.EoString.from_code_points ret1
-                      let (r10, s12) ← Store.literal s11 (lit.Lit.Str es1)
-                      match r10 with
-                      | core.result.Result.Ok v13 =>
-                        let (r11, s13) ←
-                          Store.constant s12 schema.Constructor.eo_Seq
-                        match r11 with
-                        | core.result.Result.Ok v14 =>
-                          generated.part5.more_2_eo__24eo_5fprog_5fre_2deq_2delim
-                            s13 v14 v13 v11 v9 v10 v30 v2 v12
-                        | core.result.Result.Err _ => ok (r11, s13)
-                      | core.result.Result.Err _ => ok (r10, s12)
-                    | core.result.Result.Err _ => ok (r9, s11)
-                  | core.result.Result.Err _ => ok (r8, s10)
-                | core.result.Result.Err _ => ok (r7, s9)
-              | core.result.Result.Err _ => ok (r6, s8)
-            | core.result.Result.Err _ => ok (r5, s7)
-          | core.result.Result.Err _ => ok (r4, s5)
-        | core.result.Result.Err _ => ok (r3, s4)
-      | core.result.Result.Err _ => ok (r2, s3)
-    | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err _ => ok (r, s1)
-
-/-- [pathos_compiled_checker::generated::part5::requires_3_eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 383:0-400:1 -/
-def generated.part5.requires_3_eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (v18 : Term) (v19 : Term) (v12 : Term) (v9 : Term) (v2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v18 v19
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v18
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_forall
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ←
-            Store.constant s1 schema.Constructor.eo__24eo_5fList_5fcons
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let y ←
-              lift (Std.Array.to_slice
-                (Array.make 10#usize [
-                   64#u32, 118#u32, 97#u32, 114#u32, 46#u32, 114#u32, 101#u32,
-                   95#u32, 101#u32, 113#u32
-                   ] : Array Std.U32 10#usize))
-            let ret := alloc.slice.Slice.into_vec y
-            let es ← eostring.EoString.from_code_points ret
-            let (r3, s3) ← Store.literal s2 (lit.Lit.Str es)
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s4) ← Store.constant s3 schema.Constructor.eo_Seq
-              match r4 with
-              | core.result.Result.Ok v5 =>
-                let (r5, s5) ← Store.constant s4 schema.Constructor.eo_Char
-                match r5 with
-                | core.result.Result.Ok v6 =>
-                  let (r6, s6) ← Store.apply s5 v5 v6
-                  match r6 with
-                  | core.result.Result.Ok v7 =>
-                    let s7 ←
-                      lift (Array.to_slice (Array.make 2#usize [ v4, v7 ]))
-                    let (r7, s8) ←
-                      Store.construct s6 schema.Constructor.eo__24emb_5fVar s7
-                    match r7 with
-                    | core.result.Result.Ok v8 =>
-                      let (r8, s9) ← Store.apply s8 v3 v8
-                      match r8 with
-                      | core.result.Result.Ok v10 =>
-                        let (r9, s10) ←
-                          Store.constant s9
-                            schema.Constructor.eo__24eo_5fList_5fnil
-                        match r9 with
-                        | core.result.Result.Ok v11 =>
-                          let (r10, s11) ← Store.apply s10 v10 v11
-                          match r10 with
-                          | core.result.Result.Ok v13 =>
-                            let (r11, s12) ← Store.apply s11 v1 v13
-                            match r11 with
-                            | core.result.Result.Ok v14 =>
-                              let (r12, s13) ←
-                                Store.constant s12 schema.Constructor.eo__3d
-                              match r12 with
-                              | core.result.Result.Ok v15 =>
-                                generated.part5.more_1_eo__24eo_5fprog_5fre_2deq_2delim
-                                  s13 v12 v15 v9 v14 v2
-                              | core.result.Result.Err _ => ok (r12, s13)
-                            | core.result.Result.Err _ => ok (r11, s12)
-                          | core.result.Result.Err _ => ok (r10, s11)
-                        | core.result.Result.Err _ => ok (r9, s10)
-                      | core.result.Result.Err _ => ok (r8, s9)
-                    | core.result.Result.Err _ => ok (r7, s8)
-                  | core.result.Result.Err _ => ok (r6, s6)
-                | core.result.Result.Err _ => ok (r5, s5)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_4_eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 401:0-406:1 -/
-def generated.part5.more_4_eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (v16 : Term) (v17 : Term) (v12 : Term) (v9 : Term) (v2 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← generated.part1.eo__24is_5fclosed_5frec s v16 v17
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.literal s1 (lit.Lit.Boolean true)
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s3) ←
-        generated.part5.requires_3_eo__24eo_5fprog_5fre_2deq_2delim s2 v v1 v12
-          v9 v2
-      match r2 with
-      | core.result.Result.Ok v3 => ok (core.result.Result.Ok (some v3), s3)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 407:0-432:1 -/
-def generated.part5.case_0_eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo__3d
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo__3d
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 v5
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let r4 ← Store.unapply s1 v8
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      match v10 with
-                      | none => ok (core.result.Result.Ok none, s1)
-                      | some p3 =>
-                        let (v11, v12) := p3
-                        let (r5, s2) ←
-                          Store.constant s1 schema.Constructor.eo__3d
-                        match r5 with
-                        | core.result.Result.Ok v13 =>
-                          let b2 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v11 v13
-                          if b2
-                          then ok (core.result.Result.Ok none, s2)
-                          else
-                            let (r6, s3) ←
-                              Store.constant s2 schema.Constructor.eo__3d
-                            match r6 with
-                            | core.result.Result.Ok v14 =>
-                              let (r7, s4) ← Store.apply s3 v14 v12
-                              match r7 with
-                              | core.result.Result.Ok v15 =>
-                                let (r8, s5) ← Store.apply s4 v15 v9
-                                match r8 with
-                                | core.result.Result.Ok v16 =>
-                                  let (r9, s6) ←
-                                    Store.constant s5
-                                      schema.Constructor.eo__24eo_5fList_5fnil
-                                  match r9 with
-                                  | core.result.Result.Ok v17 =>
-                                    generated.part5.more_4_eo__24eo_5fprog_5fre_2deq_2delim
-                                      s6 v16 v17 v12 v9 v2
-                                  | core.result.Result.Err e =>
-                                    ok (core.result.Result.Err e, s6)
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s5)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s4)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s3)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s2)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s1)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 433:0-438:1 -/
-def generated.part5.body_eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let (r1, s1) ←
-        generated.part5.case_0_eo__24eo_5fprog_5fre_2deq_2delim s a0
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        match v1 with
-        | none => let t ← Store.stuck s1
-                  ok (core.result.Result.Ok t, s1)
-        | some found => ok (core.result.Result.Ok found, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fre_2deq_2delim]:
-    Source: 'src/generated_part5.rs', lines 440:0-445:1
-    Visibility: public -/
-def generated.part5.eo__24eo_5fprog_5fre_2deq_2delim
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let (result, s2) ←
-      generated.part5.body_eo__24eo_5fprog_5fre_2deq_2delim s1 a0
-    let s3 ← Store.leave s2
-    ok (result, s3)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_114_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 446:0-463:1 -/
-def generated.part5.case_114_eo__24eo_5fcmd_5fstep_5fproven
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    Store.head_is s a1 0#u32 schema.Constructor.eo__24emb_5fr_2ere_5feq_5felim
-  if b
-  then
-    let (r, s1) ←
-      Store.constant s schema.Constructor.eo__24emb_5fr_2ere_5feq_5felim
-    match r with
-    | core.result.Result.Ok v =>
-      let b1 ←
-        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
-          v
-      if b1
-      then ok (core.result.Result.Ok none, s1)
-      else
-        let (r1, s2) ←
-          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          match v1 with
-          | none => ok (core.result.Result.Ok none, s2)
-          | some fields =>
-            let v2 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields 0#usize
-            let v3 ←
-              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
-                fields 1#usize
-            let (r2, s3) ←
-              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              let b2 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v3 v4
-              if b2
-              then ok (core.result.Result.Ok none, s3)
-              else
-                let (r3, s4) ←
-                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
-                match r3 with
-                | core.result.Result.Ok v5 =>
-                  let b3 ←
-                    core.cmp.PartialEq.ne.trait_default
-                      Term.Insts.CoreCmpPartialEqTerm a3 v5
-                  if b3
-                  then ok (core.result.Result.Ok none, s4)
-                  else
-                    let (r4, s5) ←
-                      generated.part5.eo__24eo_5fprog_5fre_2deq_2delim s4 v2
-                    match r4 with
-                    | core.result.Result.Ok v6 =>
-                      ok (core.result.Result.Ok (some v6), s5)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s5)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 464:0-473:1 -/
-def generated.part5.requires_0_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (v4 : Term) (v5 : Term) (v2 : Term) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v4 v5
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v4
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_str_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s2 ← lift (Array.to_slice (Array.make 2#usize [ v1, v2 ]))
-          let (r2, s3) ←
-            generated.part0.Store.builtin_list s1
-              kind.EvalOp.ListSingletonIntro s2
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s4) ← generated.part3.eo__24str_5fflatten s3 v3
-            match r3 with
-            | core.result.Result.Ok v6 =>
-              let (r4, s5) ←
-                generated.part4.eo__24str_5feval_5fstr_5fin_5fre_5frec s4 v6 a0
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s5)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s4)
-          | core.result.Result.Err _ => ok (r2, s3)
-        | core.result.Result.Err _ => ok (r1, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 474:0-487:1 -/
-def generated.part5.case_0_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a1 1#u32 schema.Constructor.eo_str_2eto_5fre
-  if b
-  then
-    let r ← Store.unapply s a1
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_str_2eto_5fre
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v1 v3
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let s2 ← lift (Array.to_slice (Array.make 1#usize [ v2 ]))
-            let (r2, s3) ← Store.builtin_core s1 kind.EvalOp.IsStr s2
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              let (r3, s4) ← Store.literal s3 (lit.Lit.Boolean true)
-              match r3 with
-              | core.result.Result.Ok v5 =>
-                let (r4, s5) ←
-                  generated.part5.requires_0_eo__24str_5fre_5fincludes_5fbase_5frec
-                    s4 v4 v5 v2 a0
-                match r4 with
-                | core.result.Result.Ok v6 =>
-                  ok (core.result.Result.Ok (some v6), s5)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 488:0-499:1 -/
-def generated.part5.case_1_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 1#u32 schema.Constructor.eo_str_2eto_5fre
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, _) := p
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_str_2eto_5fre
-        match r1 with
-        | core.result.Result.Ok v2 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v1 v2
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean false)
-            match r2 with
-            | core.result.Result.Ok v3 =>
-              ok (core.result.Result.Ok (some v3), s2)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 500:0-515:1 -/
-def generated.part5.if_1_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (condition : Term) (v2 : Term) (v12 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v2 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v12 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.ToInt s3
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let s5 ← lift (Array.to_slice (Array.make 2#usize [ v1, v3 ]))
-            let (r3, s6) ← Store.builtin_core s4 kind.EvalOp.Gt s5
-            match r3 with
-            | core.result.Result.Ok _ => ok (r3, s6)
-            | core.result.Result.Err _ => ok (r3, s6)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::if_2_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 516:0-531:1 -/
-def generated.part5.if_2_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (condition : Term) (v12 : Term) (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v12 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v5 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.ToInt s3
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let s5 ← lift (Array.to_slice (Array.make 2#usize [ v1, v2 ]))
-            let (r3, s6) ← Store.builtin_core s4 kind.EvalOp.Gt s5
-            match r3 with
-            | core.result.Result.Ok _ => ok (r3, s6)
-            | core.result.Result.Err _ => ok (r3, s6)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::if_3_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 532:0-547:1 -/
-def generated.part5.if_3_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (condition : Term) (v2 : Term) (v9 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v2 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v9 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.ToInt s3
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let s5 ← lift (Array.to_slice (Array.make 2#usize [ v1, v3 ]))
-            let (r3, s6) ← Store.builtin_core s4 kind.EvalOp.Gt s5
-            match r3 with
-            | core.result.Result.Ok _ => ok (r3, s6)
-            | core.result.Result.Err _ => ok (r3, s6)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::if_4_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 548:0-563:1 -/
-def generated.part5.if_4_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (condition : Term) (v9 : Term) (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v9 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v5 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.ToInt s3
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let s5 ← lift (Array.to_slice (Array.make 2#usize [ v1, v2 ]))
-            let (r3, s6) ← Store.builtin_core s4 kind.EvalOp.Gt s5
-            match r3 with
-            | core.result.Result.Ok _ => ok (r3, s6)
-            | core.result.Result.Err _ => ok (r3, s6)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_5_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 564:0-573:1 -/
-def generated.part5.more_5_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (v45 : Term) (v2 : Term) (v9 : Term) (v42 : Term) (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ←
-    generated.part5.if_3_eo__24str_5fre_5fincludes_5fbase_5frec s v45 v2 v9
-  match r with
-  | core.result.Result.Ok v =>
-    let s2 ← lift (Array.to_slice (Array.make 2#usize [ v42, v ]))
-    let (r1, s3) ← Store.builtin_core s1 kind.EvalOp.And s2
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let s4 ← lift (Array.to_slice (Array.make 1#usize [ v9 ]))
-      let (r2, s5) ← Store.builtin_core s3 kind.EvalOp.ToInt s4
-      match r2 with
-      | core.result.Result.Ok v3 =>
-        let s6 ← lift (Array.to_slice (Array.make 1#usize [ v5 ]))
-        let (r3, s7) ← Store.builtin_core s5 kind.EvalOp.ToInt s6
-        match r3 with
-        | core.result.Result.Ok v4 =>
-          let s8 ← lift (Array.to_slice (Array.make 2#usize [ v3, v4 ]))
-          let (r4, s9) ← Store.builtin_core s7 kind.EvalOp.Eq s8
-          match r4 with
-          | core.result.Result.Ok v6 =>
-            let (r5, s10) ←
-              generated.part5.if_4_eo__24str_5fre_5fincludes_5fbase_5frec s9 v6
-                v9 v5
-            match r5 with
-            | core.result.Result.Ok v7 =>
-              let s11 ← lift (Array.to_slice (Array.make 2#usize [ v1, v7 ]))
-              let (r6, s12) ← Store.builtin_core s10 kind.EvalOp.And s11
-              match r6 with
-              | core.result.Result.Ok _ => ok (r6, s12)
-              | core.result.Result.Err _ => ok (r6, s12)
-            | core.result.Result.Err _ => ok (r5, s10)
-          | core.result.Result.Err _ => ok (r4, s9)
-        | core.result.Result.Err _ => ok (r3, s7)
-      | core.result.Result.Err _ => ok (r2, s5)
-    | core.result.Result.Err _ => ok (r1, s3)
-  | core.result.Result.Err _ => ok (r, s1)
-
-/-- [pathos_compiled_checker::generated::part5::requires_6_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 574:0-591:1 -/
-def generated.part5.requires_6_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (v24 : Term) (v25 : Term) (v2 : Term) (v12 : Term) (v5 : Term)
-  (v9 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v24 v25
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v24
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v2 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v12 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.ToInt s3
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let s5 ← lift (Array.to_slice (Array.make 2#usize [ v1, v3 ]))
-            let (r3, s6) ← Store.builtin_core s4 kind.EvalOp.Eq s5
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s7) ←
-                generated.part5.if_1_eo__24str_5fre_5fincludes_5fbase_5frec s6
-                  v4 v2 v12
-              match r4 with
-              | core.result.Result.Ok v6 =>
-                let s8 ← lift (Array.to_slice (Array.make 1#usize [ v12 ]))
-                let (r5, s9) ← Store.builtin_core s7 kind.EvalOp.ToInt s8
-                match r5 with
-                | core.result.Result.Ok v7 =>
-                  let s10 ← lift (Array.to_slice (Array.make 1#usize [ v5 ]))
-                  let (r6, s11) ← Store.builtin_core s9 kind.EvalOp.ToInt s10
-                  match r6 with
-                  | core.result.Result.Ok v8 =>
-                    let s12 ←
-                      lift (Array.to_slice (Array.make 2#usize [ v7, v8 ]))
-                    let (r7, s13) ← Store.builtin_core s11 kind.EvalOp.Eq s12
-                    match r7 with
-                    | core.result.Result.Ok v10 =>
-                      let (r8, s14) ←
-                        generated.part5.if_2_eo__24str_5fre_5fincludes_5fbase_5frec
-                          s13 v10 v12 v5
-                      match r8 with
-                      | core.result.Result.Ok v11 =>
-                        let s15 ←
-                          lift (Array.to_slice
-                            (Array.make 2#usize [ v6, v11 ]))
-                        let (r9, s16) ←
-                          Store.builtin_core s14 kind.EvalOp.And s15
-                        match r9 with
-                        | core.result.Result.Ok v13 =>
-                          let s17 ←
-                            lift (Array.to_slice (Array.make 1#usize [ v2 ]))
-                          let (r10, s18) ←
-                            Store.builtin_core s16 kind.EvalOp.ToInt s17
-                          match r10 with
-                          | core.result.Result.Ok v14 =>
-                            let s19 ←
-                              lift (Array.to_slice (Array.make 1#usize [ v9 ]))
-                            let (r11, s20) ←
-                              Store.builtin_core s18 kind.EvalOp.ToInt s19
-                            match r11 with
-                            | core.result.Result.Ok v15 =>
-                              let s21 ←
-                                lift (Array.to_slice
-                                  (Array.make 2#usize [ v14, v15 ]))
-                              let (r12, s22) ←
-                                Store.builtin_core s20 kind.EvalOp.Eq s21
-                              match r12 with
-                              | core.result.Result.Ok v16 =>
-                                generated.part5.more_5_eo__24str_5fre_5fincludes_5fbase_5frec
-                                  s22 v16 v2 v9 v13 v5
-                              | core.result.Result.Err _ => ok (r12, s22)
-                            | core.result.Result.Err _ => ok (r11, s20)
-                          | core.result.Result.Err _ => ok (r10, s18)
-                        | core.result.Result.Err _ => ok (r9, s16)
-                      | core.result.Result.Err _ => ok (r8, s14)
-                    | core.result.Result.Err _ => ok (r7, s13)
-                  | core.result.Result.Err _ => ok (r6, s11)
-                | core.result.Result.Err _ => ok (r5, s9)
-              | core.result.Result.Err _ => ok (r4, s7)
-            | core.result.Result.Err _ => ok (r3, s6)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::requires_7_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 592:0-601:1 -/
-def generated.part5.requires_7_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (v21 : Term) (v22 : Term) (v9 : Term) (v2 : Term) (v12 : Term)
-  (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v21 v22
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v21
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v9 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.IsNeg s3
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s5) ← Store.literal s4 (lit.Lit.Boolean false)
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s6) ←
-                generated.part5.requires_6_eo__24str_5fre_5fincludes_5fbase_5frec
-                  s5 v3 v4 v2 v12 v5 v9
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s6)
-              | core.result.Result.Err _ => ok (r4, s6)
-            | core.result.Result.Err _ => ok (r3, s5)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::requires_8_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 602:0-611:1 -/
-def generated.part5.requires_8_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (v18 : Term) (v19 : Term) (v12 : Term) (v9 : Term) (v2 : Term)
-  (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v18 v19
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v18
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v12 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.IsNeg s3
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s5) ← Store.literal s4 (lit.Lit.Boolean false)
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s6) ←
-                generated.part5.requires_7_eo__24str_5fre_5fincludes_5fbase_5frec
-                  s5 v3 v4 v9 v2 v12 v5
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s6)
-              | core.result.Result.Err _ => ok (r4, s6)
-            | core.result.Result.Err _ => ok (r3, s5)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::requires_9_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 612:0-621:1 -/
-def generated.part5.requires_9_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (v15 : Term) (v16 : Term) (v2 : Term) (v12 : Term) (v9 : Term)
-  (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v15 v16
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v15
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v2 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.ToInt s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let s3 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
-          let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.IsNeg s3
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s5) ← Store.literal s4 (lit.Lit.Boolean false)
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s6) ←
-                generated.part5.requires_8_eo__24str_5fre_5fincludes_5fbase_5frec
-                  s5 v3 v4 v12 v9 v2 v5
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s6)
-              | core.result.Result.Err _ => ok (r4, s6)
-            | core.result.Result.Err _ => ok (r3, s5)
-          | core.result.Result.Err _ => ok (r2, s4)
-        | core.result.Result.Err _ => ok (r1, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_2_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 622:0-647:1 -/
-def generated.part5.case_2_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2erange
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2erange
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 a1
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let r4 ← Store.unapply s1 v8
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      match v10 with
-                      | none => ok (core.result.Result.Ok none, s1)
-                      | some p3 =>
-                        let (v11, v12) := p3
-                        let (r5, s2) ←
-                          Store.constant s1 schema.Constructor.eo_re_2erange
-                        match r5 with
-                        | core.result.Result.Ok v13 =>
-                          let b2 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v11 v13
-                          if b2
-                          then ok (core.result.Result.Ok none, s2)
-                          else
-                            let s3 ←
-                              lift (Array.to_slice (Array.make 1#usize [ v5 ]))
-                            let (r6, s4) ←
-                              Store.builtin_core s2 kind.EvalOp.ToInt s3
-                            match r6 with
-                            | core.result.Result.Ok v14 =>
-                              let s5 ←
-                                lift (Array.to_slice
-                                  (Array.make 1#usize [ v14 ]))
-                              let (r7, s6) ←
-                                Store.builtin_core s4 kind.EvalOp.IsNeg s5
-                              match r7 with
-                              | core.result.Result.Ok v15 =>
-                                let (r8, s7) ←
-                                  Store.literal s6 (lit.Lit.Boolean false)
-                                match r8 with
-                                | core.result.Result.Ok v16 =>
-                                  let (r9, s8) ←
-                                    generated.part5.requires_9_eo__24str_5fre_5fincludes_5fbase_5frec
-                                      s7 v15 v16 v2 v12 v9 v5
-                                  match r9 with
-                                  | core.result.Result.Ok v17 =>
-                                    ok (core.result.Result.Ok (some v17), s8)
-                                  | core.result.Result.Err e =>
-                                    ok (core.result.Result.Err e, s8)
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s7)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s6)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s4)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s2)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s1)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::if_10_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 648:0-661:1 -/
-def generated.part5.if_10_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (condition : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean false)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_0_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 662:0-667:1 -/
-def generated.part5.more_0_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (v14 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let es ← eostring.EoString.from_code_points (alloc.vec.Vec.new Std.U32)
-  let (r, s1) ← Store.literal s (lit.Lit.Str es)
-  match r with
-  | core.result.Result.Ok v =>
-    let b ←
-      core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v14 v
-    if b
-    then ok (core.result.Result.Ok none, s1)
-    else
-      let (r1, s2) ← Store.literal s1 (lit.Lit.Boolean true)
-      match r1 with
-      | core.result.Result.Ok v1 => ok (core.result.Result.Ok (some v1), s2)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 668:0-693:1 -/
-def generated.part5.case_0_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 1#u32 schema.Constructor.eo_re_2e_2a
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2a
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v1 v3
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let r2 ← Store.unapply s1 v2
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              match v4 with
-              | none => ok (core.result.Result.Ok none, s1)
-              | some p1 =>
-                let (v5, v6) := p1
-                let r3 ← Store.unapply s1 v5
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let (r4, s2) ←
-                      Store.constant s1 schema.Constructor.eo_re_2e_2b_2b
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      let b2 ←
-                        core.cmp.PartialEq.ne.trait_default
-                          Term.Insts.CoreCmpPartialEqTerm v8 v10
-                      if b2
-                      then ok (core.result.Result.Ok none, s2)
-                      else
-                        let (r5, s3) ←
-                          Store.constant s2 schema.Constructor.eo_re_2eallchar
-                        match r5 with
-                        | core.result.Result.Ok v11 =>
-                          let b3 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v9 v11
-                          if b3
-                          then ok (core.result.Result.Ok none, s3)
-                          else
-                            let r6 ← Store.unapply s3 v6
-                            match r6 with
-                            | core.result.Result.Ok v12 =>
-                              match v12 with
-                              | none => ok (core.result.Result.Ok none, s3)
-                              | some p3 =>
-                                let (v13, v14) := p3
-                                let (r7, s4) ←
-                                  Store.constant s3
-                                    schema.Constructor.eo_str_2eto_5fre
-                                match r7 with
-                                | core.result.Result.Ok v15 =>
-                                  let b4 ←
-                                    core.cmp.PartialEq.ne.trait_default
-                                      Term.Insts.CoreCmpPartialEqTerm v13 v15
-                                  if b4
-                                  then ok (core.result.Result.Ok none, s4)
-                                  else
-                                    generated.part5.more_0_eo__24str_5fre_5fincludes_5flhs_5fstar
-                                      s4 v14
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s4)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s3)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s3)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_3_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 694:0-697:1 -/
-def generated.part5.case_3_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.literal s (lit.Lit.Boolean false)
-  match r with
-  | core.result.Result.Ok v => ok (core.result.Result.Ok (some v), s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fre_5fincludes_5frhs_5finter]:
-    Source: 'src/generated_part5.rs', lines 698:0-701:1 -/
-def generated.part5.case_1_eo__24str_5fre_5fincludes_5frhs_5finter
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.literal s (lit.Lit.Boolean false)
-  match r with
-  | core.result.Result.Ok v => ok (core.result.Result.Ok (some v), s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fre_5fincludes_5flhs_5funion]:
-    Source: 'src/generated_part5.rs', lines 702:0-705:1 -/
-def generated.part5.case_1_eo__24str_5fre_5fincludes_5flhs_5funion
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.literal s (lit.Lit.Boolean false)
-  match r with
-  | core.result.Result.Ok v => ok (core.result.Result.Ok (some v), s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::more_0_eo__24re_5fis_5funbound_5fwildcard]:
-    Source: 'src/generated_part5.rs', lines 706:0-717:1 -/
-def generated.part5.more_0_eo__24re_5fis_5funbound_5fwildcard
-  (s : Store) (v16 : Term) (v18 : Term) (v13 : Term) :
-  Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
-    × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v16 v18
-  if b
-  then ok (core.result.Result.Ok none, s)
-  else
-    let r ← Store.unapply s v13
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v20, v21) := p
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_str_2eto_5fre
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v20 v1
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let es ←
-              eostring.EoString.from_code_points (alloc.vec.Vec.new Std.U32)
-            let (r2, s2) ← Store.literal s1 (lit.Lit.Str es)
-            match r2 with
-            | core.result.Result.Ok v2 =>
-              let b2 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v21 v2
-              if b2
-              then ok (core.result.Result.Ok none, s2)
-              else
-                let (r3, s3) ← Store.literal s2 (lit.Lit.Boolean true)
-                match r3 with
-                | core.result.Result.Ok v3 =>
-                  ok (core.result.Result.Ok (some (Next.Done v3)), s3)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24re_5fis_5funbound_5fwildcard]:
-    Source: 'src/generated_part5.rs', lines 718:0-745:1 -/
-def generated.part5.case_0_eo__24re_5fis_5funbound_5fwildcard
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
-    × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, _) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v2 =>
-          match v2 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v3 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v3
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 v5
-                match r3 with
-                | core.result.Result.Ok v6 =>
-                  match v6 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let (r4, s2) ←
-                      Store.constant s1 schema.Constructor.eo_re_2e_2a
-                    match r4 with
-                    | core.result.Result.Ok v7 =>
-                      let b2 ←
-                        core.cmp.PartialEq.ne.trait_default
-                          Term.Insts.CoreCmpPartialEqTerm v8 v7
-                      if b2
-                      then ok (core.result.Result.Ok none, s2)
-                      else
-                        let r5 ← Store.unapply s2 v9
-                        match r5 with
-                        | core.result.Result.Ok v10 =>
-                          match v10 with
-                          | none => ok (core.result.Result.Ok none, s2)
-                          | some p3 =>
-                            let (v12, v13) := p3
-                            let r6 ← Store.unapply s2 v12
-                            match r6 with
-                            | core.result.Result.Ok v11 =>
-                              match v11 with
-                              | none => ok (core.result.Result.Ok none, s2)
-                              | some p4 =>
-                                let (v15, v16) := p4
-                                let (r7, s3) ←
-                                  Store.constant s2
-                                    schema.Constructor.eo_re_2e_2b_2b
-                                match r7 with
-                                | core.result.Result.Ok v14 =>
-                                  let b3 ←
-                                    core.cmp.PartialEq.ne.trait_default
-                                      Term.Insts.CoreCmpPartialEqTerm v15 v14
-                                  if b3
-                                  then ok (core.result.Result.Ok none, s3)
-                                  else
-                                    let (r8, s4) ←
-                                      Store.constant s3
-                                        schema.Constructor.eo_re_2eallchar
-                                    match r8 with
-                                    | core.result.Result.Ok v17 =>
-                                      generated.part5.more_0_eo__24re_5fis_5funbound_5fwildcard
-                                        s4 v16 v17 v13
-                                    | core.result.Result.Err e =>
-                                      ok (core.result.Result.Err e, s4)
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s3)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s2)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s2)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24re_5fis_5funbound_5fwildcard]:
-    Source: 'src/generated_part5.rs', lines 746:0-761:1 -/
-def generated.part5.case_1_eo__24re_5fis_5funbound_5fwildcard
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
-    × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let (r3, s2) ←
-                  Store.constant s1 schema.Constructor.eo_re_2eallchar
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  let b2 ←
-                    core.cmp.PartialEq.ne.trait_default
-                      Term.Insts.CoreCmpPartialEqTerm v5 v7
-                  if b2
-                  then ok (core.result.Result.Ok none, s2)
-                  else
-                    ok (core.result.Result.Ok (some (Next.Again
-                      (Array.make 1#usize [ v2 ]))), s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_2_eo__24re_5fis_5funbound_5fwildcard]:
-    Source: 'src/generated_part5.rs', lines 762:0-765:1 -/
-def generated.part5.case_2_eo__24re_5fis_5funbound_5fwildcard
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
-    × Store)
-  := do
-  let (r, s1) ← Store.literal s (lit.Lit.Boolean false)
-  match r with
-  | core.result.Result.Ok v =>
-    ok (core.result.Result.Ok (some (Next.Done v)), s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::step_eo__24re_5fis_5funbound_5fwildcard]:
-    Source: 'src/generated_part5.rs', lines 766:0-774:1 -/
-def generated.part5.step_eo__24re_5fis_5funbound_5fwildcard
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result (Next (Array Term 1#usize)) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.tick s
-  match r with
-  | core.result.Result.Ok _ =>
-    let r1 ← Store.is_stuck s1 a0
-    match r1 with
-    | core.result.Result.Ok v =>
-      if v
-      then
-        let t ← Store.stuck s1
-        ok (core.result.Result.Ok (Next.Done t), s1)
-      else
-        let (r2, s2) ←
-          generated.part5.case_0_eo__24re_5fis_5funbound_5fwildcard s1 a0
-        match r2 with
-        | core.result.Result.Ok v1 =>
-          match v1 with
-          | none =>
-            let (r3, s3) ←
-              generated.part5.case_1_eo__24re_5fis_5funbound_5fwildcard s2 a0
-            match r3 with
-            | core.result.Result.Ok v2 =>
-              match v2 with
-              | none =>
-                let (r4, s4) ←
-                  generated.part5.case_2_eo__24re_5fis_5funbound_5fwildcard s3
-                    a0
-                match r4 with
-                | core.result.Result.Ok v3 =>
-                  match v3 with
-                  | none =>
-                    let t ← Store.stuck s4
-                    ok (core.result.Result.Ok (Next.Done t), s4)
-                  | some found => ok (core.result.Result.Ok found, s4)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-              | some found => ok (core.result.Result.Ok found, s3)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-          | some found => ok (core.result.Result.Ok found, s2)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24re_5fis_5funbound_5fwildcard]: loop 0:
-    Source: 'src/generated_part5.rs', lines 776:0-785:1 -/
-@[rust_loop]
-def generated.part5.body_eo__24re_5fis_5funbound_5fwildcard_loop
-  (a0 : Term) (s : Store) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← generated.part5.step_eo__24re_5fis_5funbound_5fwildcard s a0
-  match r with
-  | core.result.Result.Ok n =>
-    match n with
-    | Next.Done value => ok (core.result.Result.Ok value, s1)
-    | Next.Again next =>
-      let a01 ← Array.index_usize next 0#usize
-      generated.part5.body_eo__24re_5fis_5funbound_5fwildcard_loop a01 s1
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24re_5fis_5funbound_5fwildcard]:
-    Source: 'src/generated_part5.rs', lines 775:0-785:1 -/
-@[reducible]
-def generated.part5.body_eo__24re_5fis_5funbound_5fwildcard
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  generated.part5.body_eo__24re_5fis_5funbound_5fwildcard_loop a0 s
-
-/-- [pathos_compiled_checker::generated::part5::eo__24re_5fis_5funbound_5fwildcard]:
-    Source: 'src/generated_part5.rs', lines 787:0-799:1
-    Visibility: public -/
-def generated.part5.eo__24re_5fis_5funbound_5fwildcard
-  (s : Store) (a0 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1000#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24re_5fis_5funbound_5fwildcard s3 a0
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1000#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::if_8_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 800:0-813:1 -/
-def generated.part5.if_8_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean false)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_7_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 814:0-828:1 -/
-def generated.part5.more_7_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (v13 : Term) (v14 : Term) (v12 : Term) (v5 : Term) (v2 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.apply s v13 v14
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_str_2eto_5fre
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let es ← eostring.EoString.from_code_points (alloc.vec.Vec.new Std.U32)
-      let (r2, s3) ← Store.literal s2 (lit.Lit.Str es)
-      match r2 with
-      | core.result.Result.Ok v3 =>
-        let (r3, s4) ← Store.apply s3 v1 v3
-        match r3 with
-        | core.result.Result.Ok v4 =>
-          let (r4, s5) ← Store.apply s4 v v4
-          match r4 with
-          | core.result.Result.Ok v6 =>
-            let (r5, s6) ← Store.apply s5 v12 v6
-            match r5 with
-            | core.result.Result.Ok v7 =>
-              let s7 ← lift (Array.to_slice (Array.make 2#usize [ v5, v7 ]))
-              let (r6, s8) ← Store.builtin_core s6 kind.EvalOp.Eq s7
-              match r6 with
-              | core.result.Result.Ok v8 =>
-                let (r7, s9) ←
-                  Store.constant s8 schema.Constructor.eo_str_2eto_5fre
-                match r7 with
-                | core.result.Result.Ok v9 =>
-                  let (r8, s10) ← Store.literal s9 (lit.Lit.Str es)
-                  match r8 with
-                  | core.result.Result.Ok v10 =>
-                    let (r9, s11) ← Store.apply s10 v9 v10
-                    match r9 with
-                    | core.result.Result.Ok v11 =>
-                      let s12 ←
-                        lift (Array.to_slice (Array.make 2#usize [ v2, v11 ]))
-                      let (r10, s13) ←
-                        Store.builtin_core s11 kind.EvalOp.Eq s12
-                      match r10 with
-                      | core.result.Result.Ok v15 =>
-                        let s14 ←
-                          lift (Array.to_slice
-                            (Array.make 2#usize [ v8, v15 ]))
-                        let (r11, s15) ←
-                          Store.builtin_core s13 kind.EvalOp.And s14
-                        match r11 with
-                        | core.result.Result.Ok v16 =>
-                          ok (core.result.Result.Ok (some v16), s15)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s15)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s13)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s11)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s10)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s9)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::case_5_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 829:0-852:1 -/
-def generated.part5.case_5_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 a1
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let (r4, s2) ←
-                      Store.constant s1 schema.Constructor.eo_str_2eto_5fre
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      let b2 ←
-                        core.cmp.PartialEq.ne.trait_default
-                          Term.Insts.CoreCmpPartialEqTerm v8 v10
-                      if b2
-                      then ok (core.result.Result.Ok none, s2)
-                      else
-                        let es ←
-                          eostring.EoString.from_code_points (alloc.vec.Vec.new
-                            Std.U32)
-                        let (r5, s3) ← Store.literal s2 (lit.Lit.Str es)
-                        match r5 with
-                        | core.result.Result.Ok v11 =>
-                          let b3 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v9 v11
-                          if b3
-                          then ok (core.result.Result.Ok none, s3)
-                          else
-                            let (r6, s4) ←
-                              Store.constant s3 schema.Constructor.eo_re_2e_2a
-                            match r6 with
-                            | core.result.Result.Ok v12 =>
-                              let (r7, s5) ←
-                                Store.constant s4
-                                  schema.Constructor.eo_re_2e_2b_2b
-                              match r7 with
-                              | core.result.Result.Ok v13 =>
-                                let (r8, s6) ←
-                                  Store.constant s5
-                                    schema.Constructor.eo_re_2eallchar
-                                match r8 with
-                                | core.result.Result.Ok v14 =>
-                                  generated.part5.more_7_eo__24str_5fre_5fincludes_5frec
-                                    s6 v13 v14 v12 v5 v2
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s6)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s5)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s4)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s3)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-
-/-- [pathos_compiled_checker::generated::part5::case_6_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 853:0-856:1 -/
-def generated.part5.case_6_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ← Store.literal s (lit.Lit.Boolean false)
-  match r with
-  | core.result.Result.Ok v => ok (core.result.Result.Ok (some v), s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-mutual
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 858:0-870:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1118#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24str_5fre_5fincludes_5fbase_5frec s3 a0 a1
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1118#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 871:0-881:1 -/
-def generated.part5.body_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let (r2, s1) ←
-            generated.part5.case_0_eo__24str_5fre_5fincludes_5fbase_5frec s a0
-              a1
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            match v2 with
-            | none =>
-              let (r3, s2) ←
-                generated.part5.case_1_eo__24str_5fre_5fincludes_5fbase_5frec
-                  s1 a0 a1
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                match v3 with
-                | none =>
-                  let (r4, s3) ←
-                    generated.part5.case_2_eo__24str_5fre_5fincludes_5fbase_5frec
-                      s2 a0 a1
-                  match r4 with
-                  | core.result.Result.Ok v4 =>
-                    match v4 with
-                    | none =>
-                      let (r5, s4) ←
-                        generated.part5.case_3_eo__24str_5fre_5fincludes_5fbase_5frec
-                          s3 a0 a1
-                      match r5 with
-                      | core.result.Result.Ok v5 =>
-                        match v5 with
-                        | none =>
-                          let t ← Store.stuck s4
-                          ok (core.result.Result.Ok t, s4)
-                        | some found => ok (core.result.Result.Ok found, s4)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s4)
-                    | some found => ok (core.result.Result.Ok found, s3)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s3)
-                | some found => ok (core.result.Result.Ok found, s2)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | some found => ok (core.result.Result.Ok found, s1)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_3_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 882:0-888:1 -/
-def generated.part5.case_3_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ←
-    generated.part5.eo__24str_5fre_5fincludes_5flhs_5funion s a0 a1
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.literal s1 (lit.Lit.Boolean true)
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let s3 ← lift (Array.to_slice (Array.make 2#usize [ v, v1 ]))
-      let (r2, s4) ← Store.builtin_core s2 kind.EvalOp.Eq s3
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let (r3, s5) ←
-          generated.part5.if_12_eo__24str_5fre_5fincludes_5fbase_5frec s4 v2 a0
-            a1
-        match r3 with
-        | core.result.Result.Ok v3 => ok (core.result.Result.Ok (some v3), s5)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_11_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 889:0-905:1 -/
-def generated.part5.if_11_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (condition : Term) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5flhs_5fstar s a0 a1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean true)
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let s3 ← lift (Array.to_slice (Array.make 2#usize [ v1, v2 ]))
-            let (r3, s4) ← Store.builtin_core s2 kind.EvalOp.Eq s3
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s5) ←
-                generated.part5.if_10_eo__24str_5fre_5fincludes_5fbase_5frec s4
-                  v3
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s5)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s4)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_12_eo__24str_5fre_5fincludes_5fbase_5frec]:
-    Source: 'src/generated_part5.rs', lines 906:0-922:1 -/
-def generated.part5.if_12_eo__24str_5fre_5fincludes_5fbase_5frec
-  (s : Store) (condition : Term) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5frhs_5finter s a0 a1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean true)
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let s3 ← lift (Array.to_slice (Array.make 2#usize [ v1, v2 ]))
-            let (r3, s4) ← Store.builtin_core s2 kind.EvalOp.Eq s3
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s5) ←
-                generated.part5.if_11_eo__24str_5fre_5fincludes_5fbase_5frec s4
-                  v3 a0 a1
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s5)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s4)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 924:0-936:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-    let (r1, s3) ← Store.cached_program s1 1119#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24str_5fre_5fincludes_5fconcat s3 a0 a1 a2
-            a3
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ←
-            lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-          let (r2, s7) ← Store.cache_program s5 1119#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 937:0-948:1 -/
-def generated.part5.body_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let r2 ← Store.is_stuck s a2
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            if v2
-            then let t ← Store.stuck s
-                 ok (core.result.Result.Ok t, s)
-            else
-              let r3 ← Store.is_stuck s a3
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                if v3
-                then let t ← Store.stuck s
-                     ok (core.result.Result.Ok t, s)
-                else
-                  let (r4, s1) ←
-                    generated.part5.case_0_eo__24str_5fre_5fincludes_5fconcat s
-                      a0 a1 a2 a3
-                  match r4 with
-                  | core.result.Result.Ok v4 =>
-                    match v4 with
-                    | none =>
-                      let t ← Store.stuck s1
-                      ok (core.result.Result.Ok t, s1)
-                    | some found => ok (core.result.Result.Ok found, s1)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s1)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 949:0-955:1 -/
-def generated.part5.case_0_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let s1 ← lift (Array.to_slice (Array.make 2#usize [ a0, a2 ]))
-  let (r, s2) ← Store.builtin_core s kind.EvalOp.Eq s1
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s3) ←
-      generated.part5.if_0_eo__24str_5fre_5fincludes_5fconcat s2 v a0 a2
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s4) ←
-        generated.part5.if_2_eo__24str_5fre_5fincludes_5fconcat s3 v1 a1 a3
-      match r2 with
-      | core.result.Result.Ok v2 =>
-        let (r3, s5) ←
-          generated.part5.if_10_eo__24str_5fre_5fincludes_5fconcat s4 v2 a0 a1
-            a3 a2
-        match r3 with
-        | core.result.Result.Ok v3 => ok (core.result.Result.Ok (some v3), s5)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 956:0-969:1 -/
-def generated.part5.if_0_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a0 : Term) (a2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5fbase_5frec s a0 a2
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 970:0-983:1 -/
-def generated.part5.if_1_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a1 : Term) (a3 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5frec s a1 a3
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_2_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 984:0-998:1 -/
-def generated.part5.if_2_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a1 : Term) (a3 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let s1 ← lift (Array.to_slice (Array.make 2#usize [ a1, a3 ]))
-        let (r1, s2) ← Store.builtin_core s kind.EvalOp.Eq s1
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s3) ←
-            generated.part5.if_1_eo__24str_5fre_5fincludes_5fconcat s2 v1 a1 a3
-          match r2 with
-          | core.result.Result.Ok _ => ok (r2, s3)
-          | core.result.Result.Err _ => ok (r2, s3)
-        | core.result.Result.Err _ => ok (r1, s2)
-      else
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean false)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_3_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 999:0-1015:1 -/
-def generated.part5.if_3_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a0 : Term) (a1 : Term) (a3 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.apply s1 v1 a0
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.apply s2 v2 a1
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s4) ←
-                generated.part5.eo__24str_5fre_5fincludes_5frec s3 v3 a3
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s4)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_4_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 1016:0-1033:1 -/
-def generated.part5.if_4_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a0 : Term) (a1 : Term) (a3 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.apply s1 v1 a0
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.apply s2 v2 a1
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let s4 ← lift (Array.to_slice (Array.make 2#usize [ v3, a3 ]))
-              let (r4, s5) ← Store.builtin_core s3 kind.EvalOp.Eq s4
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let (r5, s6) ←
-                  generated.part5.if_3_eo__24str_5fre_5fincludes_5fconcat s5 v4
-                    a0 a1 a3
-                match r5 with
-                | core.result.Result.Ok _ => ok (r5, s6)
-                | core.result.Result.Err _ => ok (r5, s6)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_5_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 1034:0-1051:1 -/
-def generated.part5.if_5_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a0 : Term) (a1 : Term) (a3 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.apply s1 v1 a0
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.apply s2 v2 a1
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let s4 ← lift (Array.to_slice (Array.make 2#usize [ v3, a3 ]))
-              let (r4, s5) ← Store.builtin_core s3 kind.EvalOp.Eq s4
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let (r5, s6) ←
-                  generated.part5.if_4_eo__24str_5fre_5fincludes_5fconcat s5 v4
-                    a0 a1 a3
-                match r5 with
-                | core.result.Result.Ok _ => ok (r5, s6)
-                | core.result.Result.Err _ => ok (r5, s6)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean false)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_6_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 1052:0-1068:1 -/
-def generated.part5.if_6_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a2 : Term) (a3 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.apply s1 v1 a2
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.apply s2 v2 a3
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s4) ←
-                generated.part5.eo__24str_5fre_5fincludes_5frec s3 a1 v3
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s4)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_7_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 1069:0-1086:1 -/
-def generated.part5.if_7_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a2 : Term) (a3 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.apply s1 v1 a2
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.apply s2 v2 a3
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let s4 ← lift (Array.to_slice (Array.make 2#usize [ a1, v3 ]))
-              let (r4, s5) ← Store.builtin_core s3 kind.EvalOp.Eq s4
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let (r5, s6) ←
-                  generated.part5.if_6_eo__24str_5fre_5fincludes_5fconcat s5 v4
-                    a2 a3 a1
-                match r5 with
-                | core.result.Result.Ok _ => ok (r5, s6)
-                | core.result.Result.Err _ => ok (r5, s6)
-              | core.result.Result.Err _ => ok (r4, s5)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean false)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_9_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 1087:0-1111:1 -/
-def generated.part5.if_9_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a0 : Term) (a2 : Term) (a3 : Term)
-  (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2a
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.constant s1 schema.Constructor.eo_re_2e_2b_2b
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ←
-              Store.constant s2 schema.Constructor.eo_re_2eallchar
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s4) ← Store.apply s3 v2 v3
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let (r5, s5) ←
-                  Store.constant s4 schema.Constructor.eo_str_2eto_5fre
-                match r5 with
-                | core.result.Result.Ok v5 =>
-                  let es ←
-                    eostring.EoString.from_code_points (alloc.vec.Vec.new
-                      Std.U32)
-                  let (r6, s6) ← Store.literal s5 (lit.Lit.Str es)
-                  match r6 with
-                  | core.result.Result.Ok v6 =>
-                    let (r7, s7) ← Store.apply s6 v5 v6
-                    match r7 with
-                    | core.result.Result.Ok v7 =>
-                      let (r8, s8) ← Store.apply s7 v4 v7
-                      match r8 with
-                      | core.result.Result.Ok v8 =>
-                        let (r9, s9) ← Store.apply s8 v1 v8
-                        match r9 with
-                        | core.result.Result.Ok v9 =>
-                          let s10 ←
-                            lift (Array.to_slice
-                              (Array.make 2#usize [ a0, v9 ]))
-                          let (r10, s11) ←
-                            Store.builtin_core s9 kind.EvalOp.Eq s10
-                          match r10 with
-                          | core.result.Result.Ok v10 =>
-                            let (r11, s12) ←
-                              generated.part5.if_7_eo__24str_5fre_5fincludes_5fconcat
-                                s11 v10 a2 a3 a1
-                            match r11 with
-                            | core.result.Result.Ok v11 =>
-                              let (r12, s13) ←
-                                generated.part5.if_8_eo__24str_5fre_5fincludes_5fconcat
-                                  s12 v11
-                              match r12 with
-                              | core.result.Result.Ok _ => ok (r12, s13)
-                              | core.result.Result.Err _ => ok (r12, s13)
-                            | core.result.Result.Err _ => ok (r11, s12)
-                          | core.result.Result.Err _ => ok (r10, s11)
-                        | core.result.Result.Err _ => ok (r9, s9)
-                      | core.result.Result.Err _ => ok (r8, s8)
-                    | core.result.Result.Err _ => ok (r7, s7)
-                  | core.result.Result.Err _ => ok (r6, s6)
-                | core.result.Result.Err _ => ok (r5, s5)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_10_eo__24str_5fre_5fincludes_5fconcat]:
-    Source: 'src/generated_part5.rs', lines 1112:0-1130:1 -/
-def generated.part5.if_10_eo__24str_5fre_5fincludes_5fconcat
-  (s : Store) (condition : Term) (a0 : Term) (a1 : Term) (a3 : Term)
-  (a2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.apply s1 v1 a0
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.apply s2 v2 a1
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s4) ←
-                generated.part5.eo__24re_5fis_5funbound_5fwildcard s3 v3
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let (r5, s5) ←
-                  generated.part5.if_5_eo__24str_5fre_5fincludes_5fconcat s4 v4
-                    a0 a1 a3
-                match r5 with
-                | core.result.Result.Ok v5 =>
-                  let (r6, s6) ←
-                    generated.part5.if_9_eo__24str_5fre_5fincludes_5fconcat s5
-                      v5 a0 a2 a3 a1
-                  match r6 with
-                  | core.result.Result.Ok _ => ok (r6, s6)
-                  | core.result.Result.Err _ => ok (r6, s6)
-                | core.result.Result.Err _ => ok (r5, s5)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 1132:0-1144:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1120#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24str_5fre_5fincludes_5flhs_5fstar s3 a0 a1
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1120#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 1145:0-1155:1 -/
-def generated.part5.body_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let (r2, s1) ←
-            generated.part5.case_0_eo__24str_5fre_5fincludes_5flhs_5fstar s a0
-              a1
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            match v2 with
-            | none =>
-              let (r3, s2) ←
-                generated.part5.case_1_eo__24str_5fre_5fincludes_5flhs_5fstar
-                  s1 a0 a1
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                match v3 with
-                | none =>
-                  let (r4, s3) ←
-                    generated.part5.case_2_eo__24str_5fre_5fincludes_5flhs_5fstar
-                      s2 a0 a1
-                  match r4 with
-                  | core.result.Result.Ok v4 =>
-                    match v4 with
-                    | none =>
-                      let (r5, s4) ←
-                        generated.part5.case_3_eo__24str_5fre_5fincludes_5flhs_5fstar
-                          s3 a0 a1
-                      match r5 with
-                      | core.result.Result.Ok v5 =>
-                        match v5 with
-                        | none =>
-                          let t ← Store.stuck s4
-                          ok (core.result.Result.Ok t, s4)
-                        | some found => ok (core.result.Result.Ok found, s4)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s4)
-                    | some found => ok (core.result.Result.Ok found, s3)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s3)
-                | some found => ok (core.result.Result.Ok found, s2)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | some found => ok (core.result.Result.Ok found, s1)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 1156:0-1173:1 -/
-def generated.part5.case_1_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 1#u32 schema.Constructor.eo_re_2e_2a
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2a
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v1 v3
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let r2 ← Store.unapply s1 a1
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              match v4 with
-              | none => ok (core.result.Result.Ok none, s1)
-              | some p1 =>
-                let (v5, v6) := p1
-                let (r3, s2) ←
-                  Store.constant s1 schema.Constructor.eo_re_2e_2a
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  let b2 ←
-                    core.cmp.PartialEq.ne.trait_default
-                      Term.Insts.CoreCmpPartialEqTerm v5 v7
-                  if b2
-                  then ok (core.result.Result.Ok none, s2)
-                  else
-                    let s3 ←
-                      lift (Array.to_slice (Array.make 2#usize [ v2, v6 ]))
-                    let (r4, s4) ← Store.builtin_core s2 kind.EvalOp.Eq s3
-                    match r4 with
-                    | core.result.Result.Ok v8 =>
-                      let (r5, s5) ←
-                        generated.part5.if_1_eo__24str_5fre_5fincludes_5flhs_5fstar
-                          s4 v8 v2 v6
-                      match r5 with
-                      | core.result.Result.Ok v9 =>
-                        ok (core.result.Result.Ok (some v9), s5)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s5)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s4)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_2_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 1174:0-1186:1 -/
-def generated.part5.case_2_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 1#u32 schema.Constructor.eo_re_2e_2a
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2a
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v1 v3
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let s2 ← lift (Array.to_slice (Array.make 2#usize [ v2, a1 ]))
-            let (r2, s3) ← Store.builtin_core s1 kind.EvalOp.Eq s2
-            match r2 with
-            | core.result.Result.Ok v4 =>
-              let (r3, s4) ←
-                generated.part5.if_2_eo__24str_5fre_5fincludes_5flhs_5fstar s3
-                  v4 v2 a1
-              match r3 with
-              | core.result.Result.Ok v5 =>
-                ok (core.result.Result.Ok (some v5), s4)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 1187:0-1200:1 -/
-def generated.part5.if_1_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (condition : Term) (v2 : Term) (v6 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5frec s v2 v6
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_2_eo__24str_5fre_5fincludes_5flhs_5fstar]:
-    Source: 'src/generated_part5.rs', lines 1201:0-1214:1 -/
-def generated.part5.if_2_eo__24str_5fre_5fincludes_5flhs_5fstar
-  (s : Store) (condition : Term) (v2 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5frec s v2 a1
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fre_5fincludes_5flhs_5funion]:
-    Source: 'src/generated_part5.rs', lines 1216:0-1228:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fre_5fincludes_5flhs_5funion
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1121#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24str_5fre_5fincludes_5flhs_5funion s3 a0 a1
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1121#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fre_5fincludes_5flhs_5funion]:
-    Source: 'src/generated_part5.rs', lines 1229:0-1237:1 -/
-def generated.part5.body_eo__24str_5fre_5fincludes_5flhs_5funion
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let (r2, s1) ←
-            generated.part5.case_0_eo__24str_5fre_5fincludes_5flhs_5funion s a0
-              a1
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            match v2 with
-            | none =>
-              let (r3, s2) ←
-                generated.part5.case_1_eo__24str_5fre_5fincludes_5flhs_5funion
-                  s1 a0 a1
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                match v3 with
-                | none =>
-                  let t ← Store.stuck s2
-                  ok (core.result.Result.Ok t, s2)
-                | some found => ok (core.result.Result.Ok found, s2)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | some found => ok (core.result.Result.Ok found, s1)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fre_5fincludes_5flhs_5funion]:
-    Source: 'src/generated_part5.rs', lines 1238:0-1254:1 -/
-def generated.part5.case_0_eo__24str_5fre_5fincludes_5flhs_5funion
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2eunion
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2eunion
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let s2 ←
-                  lift (Array.to_slice (Array.make 2#usize [ v5, a1 ]))
-                let (r3, s3) ← Store.builtin_core s1 kind.EvalOp.Eq s2
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  let (r4, s4) ←
-                    generated.part5.if_0_eo__24str_5fre_5fincludes_5flhs_5funion
-                      s3 v7 v5 a1
-                  match r4 with
-                  | core.result.Result.Ok v8 =>
-                    let (r5, s5) ←
-                      generated.part5.if_1_eo__24str_5fre_5fincludes_5flhs_5funion
-                        s4 v8 v2 a1
-                    match r5 with
-                    | core.result.Result.Ok v9 =>
-                      ok (core.result.Result.Ok (some v9), s5)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s5)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s4)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fre_5fincludes_5flhs_5funion]:
-    Source: 'src/generated_part5.rs', lines 1255:0-1268:1 -/
-def generated.part5.if_0_eo__24str_5fre_5fincludes_5flhs_5funion
-  (s : Store) (condition : Term) (v5 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5frec s v5 a1
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5fre_5fincludes_5flhs_5funion]:
-    Source: 'src/generated_part5.rs', lines 1269:0-1282:1 -/
-def generated.part5.if_1_eo__24str_5fre_5fincludes_5flhs_5funion
-  (s : Store) (condition : Term) (v2 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5flhs_5funion s v2 a1
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1284:0-1296:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1122#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24str_5fre_5fincludes_5frec s3 a0 a1
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1122#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1297:0-1310:1 -/
-def generated.part5.body_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let (r2, s1) ←
-            generated.part5.case_0_eo__24str_5fre_5fincludes_5frec s a0 a1
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            match v2 with
-            | none =>
-              let (r3, s2) ←
-                generated.part5.case_1_eo__24str_5fre_5fincludes_5frec s1 a0 a1
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                match v3 with
-                | none =>
-                  let (r4, s3) ←
-                    generated.part5.case_2_eo__24str_5fre_5fincludes_5frec s2
-                      a0 a1
-                  match r4 with
-                  | core.result.Result.Ok v4 =>
-                    match v4 with
-                    | none =>
-                      let (r5, s4) ←
-                        generated.part5.case_3_eo__24str_5fre_5fincludes_5frec
-                          s3 a0 a1
-                      match r5 with
-                      | core.result.Result.Ok v5 =>
-                        match v5 with
-                        | none =>
-                          let (r6, s5) ←
-                            generated.part5.case_4_eo__24str_5fre_5fincludes_5frec
-                              s4 a0 a1
-                          match r6 with
-                          | core.result.Result.Ok v6 =>
-                            match v6 with
-                            | none =>
-                              let (r7, s6) ←
-                                generated.part5.case_5_eo__24str_5fre_5fincludes_5frec
-                                  s5 a0 a1
-                              match r7 with
-                              | core.result.Result.Ok v7 =>
-                                match v7 with
-                                | none =>
-                                  let (r8, s7) ←
-                                    generated.part5.case_6_eo__24str_5fre_5fincludes_5frec
-                                      s6 a0 a1
-                                  match r8 with
-                                  | core.result.Result.Ok v8 =>
-                                    match v8 with
-                                    | none =>
-                                      let t ← Store.stuck s7
-                                      ok (core.result.Result.Ok t, s7)
-                                    | some found =>
-                                      ok (core.result.Result.Ok found, s7)
-                                  | core.result.Result.Err e =>
-                                    ok (core.result.Result.Err e, s7)
-                                | some found =>
-                                  ok (core.result.Result.Ok found, s6)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s6)
-                            | some found =>
-                              ok (core.result.Result.Ok found, s5)
-                          | core.result.Result.Err e =>
-                            ok (core.result.Result.Err e, s5)
-                        | some found => ok (core.result.Result.Ok found, s4)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s4)
-                    | some found => ok (core.result.Result.Ok found, s3)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s3)
-                | some found => ok (core.result.Result.Ok found, s2)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | some found => ok (core.result.Result.Ok found, s1)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1311:0-1338:1 -/
-def generated.part5.case_0_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 v2
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let (r4, s2) ←
-                      Store.constant s1 schema.Constructor.eo_str_2eto_5fre
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      let b2 ←
-                        core.cmp.PartialEq.ne.trait_default
-                          Term.Insts.CoreCmpPartialEqTerm v8 v10
-                      if b2
-                      then ok (core.result.Result.Ok none, s2)
-                      else
-                        let es ←
-                          eostring.EoString.from_code_points (alloc.vec.Vec.new
-                            Std.U32)
-                        let (r5, s3) ← Store.literal s2 (lit.Lit.Str es)
-                        match r5 with
-                        | core.result.Result.Ok v11 =>
-                          let b3 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v9 v11
-                          if b3
-                          then ok (core.result.Result.Ok none, s3)
-                          else
-                            let r6 ← Store.unapply s3 a1
-                            match r6 with
-                            | core.result.Result.Ok v12 =>
-                              match v12 with
-                              | none => ok (core.result.Result.Ok none, s3)
-                              | some p3 =>
-                                let (v13, v14) := p3
-                                let r7 ← Store.unapply s3 v13
-                                match r7 with
-                                | core.result.Result.Ok v15 =>
-                                  match v15 with
-                                  | none => ok (core.result.Result.Ok none, s3)
-                                  | some p4 =>
-                                    let (v16, v17) := p4
-                                    let (r8, s4) ←
-                                      Store.constant s3
-                                        schema.Constructor.eo_re_2e_2b_2b
-                                    match r8 with
-                                    | core.result.Result.Ok v18 =>
-                                      generated.part5.more_1_eo__24str_5fre_5fincludes_5frec
-                                        s4 v16 v18 v14 v5 v17
-                                    | core.result.Result.Err e =>
-                                      ok (core.result.Result.Err e, s4)
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s3)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s3)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s3)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1339:0-1361:1 -/
-def generated.part5.case_1_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 v2
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let (r4, s2) ←
-                      Store.constant s1 schema.Constructor.eo_str_2eto_5fre
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      let b2 ←
-                        core.cmp.PartialEq.ne.trait_default
-                          Term.Insts.CoreCmpPartialEqTerm v8 v10
-                      if b2
-                      then ok (core.result.Result.Ok none, s2)
-                      else
-                        let es ←
-                          eostring.EoString.from_code_points (alloc.vec.Vec.new
-                            Std.U32)
-                        let (r5, s3) ← Store.literal s2 (lit.Lit.Str es)
-                        match r5 with
-                        | core.result.Result.Ok v11 =>
-                          let b3 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v9 v11
-                          if b3
-                          then ok (core.result.Result.Ok none, s3)
-                          else
-                            let s4 ←
-                              lift (Array.to_slice
-                                (Array.make 2#usize [ v5, a1 ]))
-                            let (r6, s5) ←
-                              Store.builtin_core s3 kind.EvalOp.Eq s4
-                            match r6 with
-                            | core.result.Result.Ok v12 =>
-                              let (r7, s6) ←
-                                generated.part5.if_2_eo__24str_5fre_5fincludes_5frec
-                                  s5 v12 v5 a1
-                              match r7 with
-                              | core.result.Result.Ok v13 =>
-                                ok (core.result.Result.Ok (some v13), s6)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s6)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s5)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s3)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_2_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1362:0-1389:1 -/
-def generated.part5.case_2_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 a1
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let r4 ← Store.unapply s1 v8
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      match v10 with
-                      | none => ok (core.result.Result.Ok none, s1)
-                      | some p3 =>
-                        let (v11, v12) := p3
-                        let (r5, s2) ←
-                          Store.constant s1 schema.Constructor.eo_re_2e_2b_2b
-                        match r5 with
-                        | core.result.Result.Ok v13 =>
-                          let b2 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v11 v13
-                          if b2
-                          then ok (core.result.Result.Ok none, s2)
-                          else
-                            let r6 ← Store.unapply s2 v9
-                            match r6 with
-                            | core.result.Result.Ok v14 =>
-                              match v14 with
-                              | none => ok (core.result.Result.Ok none, s2)
-                              | some p4 =>
-                                let (v15, v16) := p4
-                                let (r7, s3) ←
-                                  Store.constant s2
-                                    schema.Constructor.eo_str_2eto_5fre
-                                match r7 with
-                                | core.result.Result.Ok v17 =>
-                                  let b3 ←
-                                    core.cmp.PartialEq.ne.trait_default
-                                      Term.Insts.CoreCmpPartialEqTerm v15 v17
-                                  if b3
-                                  then ok (core.result.Result.Ok none, s3)
-                                  else
-                                    let es ←
-                                      eostring.EoString.from_code_points
-                                        (alloc.vec.Vec.new Std.U32)
-                                    let (r8, s4) ←
-                                      Store.literal s3 (lit.Lit.Str es)
-                                    match r8 with
-                                    | core.result.Result.Ok v18 =>
-                                      generated.part5.more_5_eo__24str_5fre_5fincludes_5frec
-                                        s4 v16 v18 v5 v2 v12
-                                    | core.result.Result.Err e =>
-                                      ok (core.result.Result.Err e, s4)
-                                | core.result.Result.Err e =>
-                                  ok (core.result.Result.Err e, s3)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s2)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s2)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s1)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_3_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1390:0-1412:1 -/
-def generated.part5.case_3_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a1 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a1
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 v2
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let (r4, s2) ←
-                      Store.constant s1 schema.Constructor.eo_str_2eto_5fre
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      let b2 ←
-                        core.cmp.PartialEq.ne.trait_default
-                          Term.Insts.CoreCmpPartialEqTerm v8 v10
-                      if b2
-                      then ok (core.result.Result.Ok none, s2)
-                      else
-                        let es ←
-                          eostring.EoString.from_code_points (alloc.vec.Vec.new
-                            Std.U32)
-                        let (r5, s3) ← Store.literal s2 (lit.Lit.Str es)
-                        match r5 with
-                        | core.result.Result.Ok v11 =>
-                          let b3 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v9 v11
-                          if b3
-                          then ok (core.result.Result.Ok none, s3)
-                          else
-                            let s4 ←
-                              lift (Array.to_slice
-                                (Array.make 2#usize [ a0, v5 ]))
-                            let (r6, s5) ←
-                              Store.builtin_core s3 kind.EvalOp.Eq s4
-                            match r6 with
-                            | core.result.Result.Ok v12 =>
-                              let (r7, s6) ←
-                                generated.part5.if_6_eo__24str_5fre_5fincludes_5frec
-                                  s5 v12 a0 v5
-                              match r7 with
-                              | core.result.Result.Ok v13 =>
-                                ok (core.result.Result.Ok (some v13), s6)
-                              | core.result.Result.Err e =>
-                                ok (core.result.Result.Err e, s6)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s5)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s3)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s2)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_4_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1413:0-1435:1 -/
-def generated.part5.case_4_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_re_2e_2b_2b
-  if b
-  then
-    let r ← Store.unapply s a0
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let r3 ← Store.unapply s1 a1
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  match v7 with
-                  | none => ok (core.result.Result.Ok none, s1)
-                  | some p2 =>
-                    let (v8, v9) := p2
-                    let r4 ← Store.unapply s1 v8
-                    match r4 with
-                    | core.result.Result.Ok v10 =>
-                      match v10 with
-                      | none => ok (core.result.Result.Ok none, s1)
-                      | some p3 =>
-                        let (v11, v12) := p3
-                        let (r5, s2) ←
-                          Store.constant s1 schema.Constructor.eo_re_2e_2b_2b
-                        match r5 with
-                        | core.result.Result.Ok v13 =>
-                          let b2 ←
-                            core.cmp.PartialEq.ne.trait_default
-                              Term.Insts.CoreCmpPartialEqTerm v11 v13
-                          if b2
-                          then ok (core.result.Result.Ok none, s2)
-                          else
-                            let (r6, s3) ←
-                              generated.part5.eo__24str_5fre_5fincludes_5fconcat
-                                s2 v5 v2 v12 v9
-                            match r6 with
-                            | core.result.Result.Ok v14 =>
-                              ok (core.result.Result.Ok (some v14), s3)
-                            | core.result.Result.Err e =>
-                              ok (core.result.Result.Err e, s3)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s2)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s1)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1436:0-1449:1 -/
-def generated.part5.if_0_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (condition : Term) (v5 : Term) (v17 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5fbase_5frec s v5 v17
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::more_1_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1450:0-1462:1 -/
-def generated.part5.more_1_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (v16 : Term) (v18 : Term) (v14 : Term) (v5 : Term) (v17 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v16 v18
-  if b
-  then ok (core.result.Result.Ok none, s)
-  else
-    let r ← Store.unapply s v14
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v20, v21) := p
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_str_2eto_5fre
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let b1 ←
-            core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-              v20 v1
-          if b1
-          then ok (core.result.Result.Ok none, s1)
-          else
-            let es ←
-              eostring.EoString.from_code_points (alloc.vec.Vec.new Std.U32)
-            let (r2, s2) ← Store.literal s1 (lit.Lit.Str es)
-            match r2 with
-            | core.result.Result.Ok v2 =>
-              let b2 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v21 v2
-              if b2
-              then ok (core.result.Result.Ok none, s2)
-              else
-                let s3 ←
-                  lift (Array.to_slice (Array.make 2#usize [ v5, v17 ]))
-                let (r3, s4) ← Store.builtin_core s2 kind.EvalOp.Eq s3
-                match r3 with
-                | core.result.Result.Ok v3 =>
-                  let (r4, s5) ←
-                    generated.part5.if_0_eo__24str_5fre_5fincludes_5frec s4 v3
-                      v5 v17
-                  match r4 with
-                  | core.result.Result.Ok v4 =>
-                    ok (core.result.Result.Ok (some v4), s5)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s5)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_2_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1463:0-1476:1 -/
-def generated.part5.if_2_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (condition : Term) (v5 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5fbase_5frec s v5 a1
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_3_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1477:0-1493:1 -/
-def generated.part5.if_3_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (condition : Term) (v5 : Term) (v2 : Term) (v12 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.apply s1 v1 v5
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s3) ← Store.apply s2 v3 v2
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s4) ←
-                generated.part5.eo__24str_5fre_5fincludes_5fbase_5frec s3 v4
-                  v12
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s4)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_4_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1494:0-1510:1 -/
-def generated.part5.if_4_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (condition : Term) (v5 : Term) (v2 : Term) (v12 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo_str_2eto_5fre
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let es ←
-            eostring.EoString.from_code_points (alloc.vec.Vec.new Std.U32)
-          let (r2, s2) ← Store.literal s1 (lit.Lit.Str es)
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let (r3, s3) ← Store.apply s2 v1 v3
-            match r3 with
-            | core.result.Result.Ok v4 =>
-              let (r4, s4) ←
-                generated.part5.eo__24str_5fre_5fincludes_5fconcat s3 v5 v2 v12
-                  v4
-              match r4 with
-              | core.result.Result.Ok _ => ok (r4, s4)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::more_5_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1511:0-1520:1 -/
-def generated.part5.more_5_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (v16 : Term) (v18 : Term) (v5 : Term) (v2 : Term) (v12 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v16 v18
-  if b
-  then ok (core.result.Result.Ok none, s)
-  else
-    let (r, s1) ← Store.constant s schema.Constructor.eo_re_2e_2b_2b
-    match r with
-    | core.result.Result.Ok v =>
-      let (r1, s2) ← Store.apply s1 v v5
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        let (r2, s3) ← Store.apply s2 v1 v2
-        match r2 with
-        | core.result.Result.Ok v3 =>
-          let s4 ← lift (Array.to_slice (Array.make 2#usize [ v3, v12 ]))
-          let (r3, s5) ← Store.builtin_core s3 kind.EvalOp.Eq s4
-          match r3 with
-          | core.result.Result.Ok v4 =>
-            let (r4, s6) ←
-              generated.part5.if_3_eo__24str_5fre_5fincludes_5frec s5 v4 v5 v2
-                v12
-            match r4 with
-            | core.result.Result.Ok v6 =>
-              let (r5, s7) ←
-                generated.part5.if_4_eo__24str_5fre_5fincludes_5frec s6 v6 v5
-                  v2 v12
-              match r5 with
-              | core.result.Result.Ok v7 =>
-                ok (core.result.Result.Ok (some v7), s7)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_6_eo__24str_5fre_5fincludes_5frec]:
-    Source: 'src/generated_part5.rs', lines 1521:0-1534:1 -/
-def generated.part5.if_6_eo__24str_5fre_5fincludes_5frec
-  (s : Store) (condition : Term) (a0 : Term) (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5fbase_5frec s a0 v5
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::eo__24str_5fre_5fincludes_5frhs_5finter]:
-    Source: 'src/generated_part5.rs', lines 1536:0-1548:1
-    Visibility: public -/
-def generated.part5.eo__24str_5fre_5fincludes_5frhs_5finter
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.enter s
-  match r with
-  | core.result.Result.Ok _ =>
-    let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1123#u32 s2
-    match r1 with
-    | core.result.Result.Ok o =>
-      match o with
-      | none =>
-        let (result, s4) ←
-          generated.part5.body_eo__24str_5fre_5fincludes_5frhs_5finter s3 a0 a1
-        let s5 ← Store.leave s4
-        match result with
-        | core.result.Result.Ok value =>
-          let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1123#u32 s6 value
-          match r2 with
-          | core.result.Result.Ok _ => ok (result, s7)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
-        | core.result.Result.Err _ => ok (result, s5)
-      | some value =>
-        let s4 ← Store.leave s3
-        ok (core.result.Result.Ok value, s4)
-    | core.result.Result.Err error =>
-      let s4 ← Store.leave s3
-      ok (core.result.Result.Err error, s4)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fre_5fincludes_5frhs_5finter]:
-    Source: 'src/generated_part5.rs', lines 1549:0-1557:1 -/
-def generated.part5.body_eo__24str_5fre_5fincludes_5frhs_5finter
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.is_stuck s a0
-  match r with
-  | core.result.Result.Ok v =>
-    if v
-    then let t ← Store.stuck s
-         ok (core.result.Result.Ok t, s)
-    else
-      let r1 ← Store.is_stuck s a1
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        if v1
-        then let t ← Store.stuck s
-             ok (core.result.Result.Ok t, s)
-        else
-          let (r2, s1) ←
-            generated.part5.case_0_eo__24str_5fre_5fincludes_5frhs_5finter s a0
-              a1
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            match v2 with
-            | none =>
-              let (r3, s2) ←
-                generated.part5.case_1_eo__24str_5fre_5fincludes_5frhs_5finter
-                  s1 a0 a1
-              match r3 with
-              | core.result.Result.Ok v3 =>
-                match v3 with
-                | none =>
-                  let t ← Store.stuck s2
-                  ok (core.result.Result.Ok t, s2)
-                | some found => ok (core.result.Result.Ok found, s2)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-            | some found => ok (core.result.Result.Ok found, s1)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fre_5fincludes_5frhs_5finter]:
-    Source: 'src/generated_part5.rs', lines 1558:0-1574:1 -/
-def generated.part5.case_0_eo__24str_5fre_5fincludes_5frhs_5finter
-  (s : Store) (a0 : Term) (a1 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let b ← Store.head_is s a1 2#u32 schema.Constructor.eo_re_2einter
-  if b
-  then
-    let r ← Store.unapply s a1
-    match r with
-    | core.result.Result.Ok v =>
-      match v with
-      | none => ok (core.result.Result.Ok none, s)
-      | some p =>
-        let (v1, v2) := p
-        let r1 ← Store.unapply s v1
-        match r1 with
-        | core.result.Result.Ok v3 =>
-          match v3 with
-          | none => ok (core.result.Result.Ok none, s)
-          | some p1 =>
-            let (v4, v5) := p1
-            let (r2, s1) ← Store.constant s schema.Constructor.eo_re_2einter
-            match r2 with
-            | core.result.Result.Ok v6 =>
-              let b1 ←
-                core.cmp.PartialEq.ne.trait_default
-                  Term.Insts.CoreCmpPartialEqTerm v4 v6
-              if b1
-              then ok (core.result.Result.Ok none, s1)
-              else
-                let s2 ←
-                  lift (Array.to_slice (Array.make 2#usize [ a0, v5 ]))
-                let (r3, s3) ← Store.builtin_core s1 kind.EvalOp.Eq s2
-                match r3 with
-                | core.result.Result.Ok v7 =>
-                  let (r4, s4) ←
-                    generated.part5.if_0_eo__24str_5fre_5fincludes_5frhs_5finter
-                      s3 v7 a0 v5
-                  match r4 with
-                  | core.result.Result.Ok v8 =>
-                    let (r5, s5) ←
-                      generated.part5.if_1_eo__24str_5fre_5fincludes_5frhs_5finter
-                        s4 v8 a0 v2
-                    match r5 with
-                    | core.result.Result.Ok v9 =>
-                      ok (core.result.Result.Ok (some v9), s5)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s5)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s4)
-                | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-  else ok (core.result.Result.Ok none, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fre_5fincludes_5frhs_5finter]:
-    Source: 'src/generated_part5.rs', lines 1575:0-1588:1 -/
-def generated.part5.if_0_eo__24str_5fre_5fincludes_5frhs_5finter
-  (s : Store) (condition : Term) (a0 : Term) (v5 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5frec s a0 v5
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-/-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5fre_5fincludes_5frhs_5finter]:
-    Source: 'src/generated_part5.rs', lines 1589:0-1602:1 -/
-def generated.part5.if_1_eo__24str_5fre_5fincludes_5frhs_5finter
-  (s : Store) (condition : Term) (a0 : Term) (v2 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ←
-          generated.part5.eo__24str_5fre_5fincludes_5frhs_5finter s a0 v2
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-partial_fixpoint
-
-end
-
-/-- [pathos_compiled_checker::generated::part5::if_0_eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1603:0-1620:1 -/
-def generated.part5.if_0_eo__24eo_5fprog_5fre_2dinter_2dinclusion
-  (s : Store) (condition : Term) (v23 : Term) (v12 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let r ← Store.boolean_value s condition false
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => let t ← Store.stuck s
-              ok (core.result.Result.Ok t, s)
-    | some b =>
-      if b
-      then
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok _ => ok (r1, s1)
-        | core.result.Result.Err _ => ok (r1, s1)
-      else
-        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← generated.part4.eo__24re_5fflatten s1 v1 v23
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.literal s2 (lit.Lit.Boolean true)
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s4) ← generated.part4.eo__24re_5fflatten s3 v3 v12
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let (r5, s5) ←
-                  generated.part5.eo__24str_5fre_5fincludes_5frec s4 v2 v4
-                match r5 with
-                | core.result.Result.Ok _ => ok (r5, s5)
-                | core.result.Result.Err _ => ok (r5, s5)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1621:0-1624:1 -/
-def generated.part5.more_1_eo__24eo_5fprog_5fre_2dinter_2dinclusion
-  (s : Store) (v50 : Term) (v51 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let (r, s1) ← Store.apply s v50 v51
-  match r with
-  | core.result.Result.Ok _ => ok (r, s1)
-  | core.result.Result.Err _ => ok (r, s1)
-
-/-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1625:0-1642:1 -/
-def generated.part5.requires_2_eo__24eo_5fprog_5fre_2dinter_2dinclusion
-  (s : Store) (v38 : Term) (v39 : Term) (v12 : Term) (v23 : Term) :
-  Result ((core.result.Result Term CheckError) × Store)
-  := do
-  let b ←
-    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v38 v39
-  if b
-  then let t ← Store.stuck s
-       ok (core.result.Result.Ok t, s)
-  else
-    let r ← Store.is_stuck s v38
-    match r with
-    | core.result.Result.Ok v =>
-      if v
-      then let t ← Store.stuck s
-           ok (core.result.Result.Ok t, s)
-      else
-        let (r1, s1) ← Store.constant s schema.Constructor.eo__3d
-        match r1 with
-        | core.result.Result.Ok v1 =>
-          let (r2, s2) ← Store.constant s1 schema.Constructor.eo_re_2einter
-          match r2 with
-          | core.result.Result.Ok v2 =>
-            let (r3, s3) ← Store.apply s2 v2 v12
-            match r3 with
-            | core.result.Result.Ok v3 =>
-              let (r4, s4) ←
-                Store.constant s3 schema.Constructor.eo_re_2einter
-              match r4 with
-              | core.result.Result.Ok v4 =>
-                let (r5, s5) ←
-                  Store.constant s4 schema.Constructor.eo_re_2ecomp
-                match r5 with
-                | core.result.Result.Ok v5 =>
-                  let (r6, s6) ← Store.apply s5 v5 v23
-                  match r6 with
-                  | core.result.Result.Ok v6 =>
-                    let (r7, s7) ← Store.apply s6 v4 v6
-                    match r7 with
-                    | core.result.Result.Ok v7 =>
-                      let (r8, s8) ←
-                        Store.constant s7 schema.Constructor.eo_re_2eall
-                      match r8 with
-                      | core.result.Result.Ok v8 =>
-                        let (r9, s9) ← Store.apply s8 v7 v8
-                        match r9 with
-                        | core.result.Result.Ok v9 =>
-                          let (r10, s10) ← Store.apply s9 v3 v9
-                          match r10 with
-                          | core.result.Result.Ok v10 =>
-                            let (r11, s11) ← Store.apply s10 v1 v10
-                            match r11 with
-                            | core.result.Result.Ok v11 =>
-                              let (r12, s12) ←
-                                Store.constant s11
-                                  schema.Constructor.eo_re_2enone
-                              match r12 with
-                              | core.result.Result.Ok v13 =>
-                                generated.part5.more_1_eo__24eo_5fprog_5fre_2dinter_2dinclusion
-                                  s12 v11 v13
-                              | core.result.Result.Err _ => ok (r12, s12)
-                            | core.result.Result.Err _ => ok (r11, s11)
-                          | core.result.Result.Err _ => ok (r10, s10)
-                        | core.result.Result.Err _ => ok (r9, s9)
-                      | core.result.Result.Err _ => ok (r8, s8)
-                    | core.result.Result.Err _ => ok (r7, s7)
-                  | core.result.Result.Err _ => ok (r6, s6)
-                | core.result.Result.Err _ => ok (r5, s5)
-              | core.result.Result.Err _ => ok (r4, s4)
-            | core.result.Result.Err _ => ok (r3, s3)
-          | core.result.Result.Err _ => ok (r2, s2)
-        | core.result.Result.Err _ => ok (r1, s1)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
-/-- [pathos_compiled_checker::generated::part5::more_4_eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1643:0-1648:1 -/
-def generated.part5.more_4_eo__24eo_5fprog_5fre_2dinter_2dinclusion
-  (s : Store) (v31 : Term) (v23 : Term) (v12 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let (r, s1) ←
-    generated.part5.if_0_eo__24eo_5fprog_5fre_2dinter_2dinclusion s v31 v23 v12
-  match r with
-  | core.result.Result.Ok v =>
-    let (r1, s2) ← Store.literal s1 (lit.Lit.Boolean true)
-    match r1 with
-    | core.result.Result.Ok v1 =>
-      let (r2, s3) ←
-        generated.part5.requires_2_eo__24eo_5fprog_5fre_2dinter_2dinclusion s2
-          v v1 v12 v23
-      match r2 with
-      | core.result.Result.Ok v2 => ok (core.result.Result.Ok (some v2), s3)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-
-/-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1649:0-1665:1 -/
-def generated.part5.more_3_eo__24eo_5fprog_5fre_2dinter_2dinclusion
-  (s : Store) (v19 : Term) (v16 : Term) (v2 : Term) (v12 : Term) :
-  Result ((core.result.Result (Option Term) CheckError) × Store)
-  := do
-  let r ← Store.unapply s v19
-  match r with
-  | core.result.Result.Ok v =>
-    match v with
-    | none => ok (core.result.Result.Ok none, s)
-    | some p =>
-      let (v22, v23) := p
-      let (r1, s1) ← Store.constant s schema.Constructor.eo_re_2ecomp
-      match r1 with
-      | core.result.Result.Ok v1 =>
-        let b ←
-          core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm
-            v22 v1
-        if b
-        then ok (core.result.Result.Ok none, s1)
-        else
-          let (r2, s2) ← Store.constant s1 schema.Constructor.eo_re_2eall
-          match r2 with
-          | core.result.Result.Ok v3 =>
-            let b1 ←
-              core.cmp.PartialEq.ne.trait_default
-                Term.Insts.CoreCmpPartialEqTerm v16 v3
-            if b1
-            then ok (core.result.Result.Ok none, s2)
-            else
-              let (r3, s3) ←
-                Store.constant s2 schema.Constructor.eo_re_2enone
-              match r3 with
-              | core.result.Result.Ok v4 =>
-                let b2 ←
-                  core.cmp.PartialEq.ne.trait_default
-                    Term.Insts.CoreCmpPartialEqTerm v2 v4
-                if b2
-                then ok (core.result.Result.Ok none, s3)
-                else
-                  let (r4, s4) ← Store.literal s3 (lit.Lit.Boolean true)
-                  match r4 with
-                  | core.result.Result.Ok v5 =>
-                    let (r5, s5) ←
-                      generated.part4.eo__24re_5fflatten s4 v5 v23
-                    match r5 with
-                    | core.result.Result.Ok v6 =>
-                      let (r6, s6) ← Store.literal s5 (lit.Lit.Boolean true)
-                      match r6 with
-                      | core.result.Result.Ok v7 =>
-                        let (r7, s7) ←
-                          generated.part4.eo__24re_5fflatten s6 v7 v12
-                        match r7 with
-                        | core.result.Result.Ok v8 =>
-                          let s8 ←
-                            lift (Array.to_slice
-                              (Array.make 2#usize [ v6, v8 ]))
-                          let (r8, s9) ←
-                            Store.builtin_core s7 kind.EvalOp.Eq s8
-                          match r8 with
-                          | core.result.Result.Ok v9 =>
-                            generated.part5.more_4_eo__24eo_5fprog_5fre_2dinter_2dinclusion
-                              s9 v9 v23 v12
-                          | core.result.Result.Err e =>
-                            ok (core.result.Result.Err e, s9)
-                        | core.result.Result.Err e =>
-                          ok (core.result.Result.Err e, s7)
-                      | core.result.Result.Err e =>
-                        ok (core.result.Result.Err e, s6)
-                    | core.result.Result.Err e =>
-                      ok (core.result.Result.Err e, s5)
-                  | core.result.Result.Err e =>
-                    ok (core.result.Result.Err e, s4)
-              | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
-          | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
-      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
-  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
-
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1666:0-1695:1 -/
+    Source: 'src/generated_part5.rs', lines 5:0-34:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fre_2dinter_2dinclusion
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -5784,7 +111,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fre_2dinter_2dinclusion
                                       if b3
                                       then ok (core.result.Result.Ok none, s3)
                                       else
-                                        generated.part5.more_3_eo__24eo_5fprog_5fre_2dinter_2dinclusion
+                                        generated.part4.more_3_eo__24eo_5fprog_5fre_2dinter_2dinclusion
                                           s3 v19 v16 v2 v12
                                     | core.result.Result.Err e =>
                                       ok (core.result.Result.Err e, s3)
@@ -5803,7 +130,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fre_2dinter_2dinclusion
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1696:0-1701:1 -/
+    Source: 'src/generated_part5.rs', lines 35:0-40:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fre_2dinter_2dinclusion
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -5827,7 +154,7 @@ def generated.part5.body_eo__24eo_5fprog_5fre_2dinter_2dinclusion
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fre_2dinter_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1703:0-1708:1
+    Source: 'src/generated_part5.rs', lines 42:0-47:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fre_2dinter_2dinclusion
   (s : Store) (a0 : Term) :
@@ -5843,7 +170,7 @@ def generated.part5.eo__24eo_5fprog_5fre_2dinter_2dinclusion
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_115_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 1709:0-1726:1 -/
+    Source: 'src/generated_part5.rs', lines 48:0-65:1 -/
 def generated.part5.case_115_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -5912,7 +239,7 @@ def generated.part5.case_115_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1727:0-1744:1 -/
+    Source: 'src/generated_part5.rs', lines 66:0-83:1 -/
 def generated.part5.if_0_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (condition : Term) (v12 : Term) (v23 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -5944,7 +271,7 @@ def generated.part5.if_0_eo__24eo_5fprog_5fre_2dunion_2dinclusion
               match r4 with
               | core.result.Result.Ok v4 =>
                 let (r5, s5) ←
-                  generated.part5.eo__24str_5fre_5fincludes_5frec s4 v2 v4
+                  generated.part4.eo__24str_5fre_5fincludes_5frec s4 v2 v4
                 match r5 with
                 | core.result.Result.Ok _ => ok (r5, s5)
                 | core.result.Result.Err _ => ok (r5, s5)
@@ -5955,7 +282,7 @@ def generated.part5.if_0_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1745:0-1750:1 -/
+    Source: 'src/generated_part5.rs', lines 84:0-89:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (v55 : Term) (v54 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -5974,7 +301,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1751:0-1768:1 -/
+    Source: 'src/generated_part5.rs', lines 90:0-107:1 -/
 def generated.part5.requires_2_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (v42 : Term) (v43 : Term) (v12 : Term) (v23 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -6050,7 +377,7 @@ def generated.part5.requires_2_eo__24eo_5fprog_5fre_2dunion_2dinclusion
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_4_eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1769:0-1777:1 -/
+    Source: 'src/generated_part5.rs', lines 108:0-116:1 -/
 def generated.part5.more_4_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (v23 : Term) (v32 : Term) (v12 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -6087,7 +414,7 @@ def generated.part5.more_4_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1778:0-1796:1 -/
+    Source: 'src/generated_part5.rs', lines 117:0-135:1 -/
 def generated.part5.more_3_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (v19 : Term) (v16 : Term) (v2 : Term) (v12 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -6168,7 +495,7 @@ def generated.part5.more_3_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1797:0-1826:1 -/
+    Source: 'src/generated_part5.rs', lines 136:0-165:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -6268,7 +595,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1827:0-1832:1 -/
+    Source: 'src/generated_part5.rs', lines 166:0-171:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -6292,7 +619,7 @@ def generated.part5.body_eo__24eo_5fprog_5fre_2dunion_2dinclusion
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fre_2dunion_2dinclusion]:
-    Source: 'src/generated_part5.rs', lines 1834:0-1839:1
+    Source: 'src/generated_part5.rs', lines 173:0-178:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fre_2dunion_2dinclusion
   (s : Store) (a0 : Term) :
@@ -6308,7 +635,7 @@ def generated.part5.eo__24eo_5fprog_5fre_2dunion_2dinclusion
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_116_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 1840:0-1857:1 -/
+    Source: 'src/generated_part5.rs', lines 179:0-196:1 -/
 def generated.part5.case_116_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -6377,7 +704,7 @@ def generated.part5.case_116_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar]:
-    Source: 'src/generated_part5.rs', lines 1858:0-1874:1 -/
+    Source: 'src/generated_part5.rs', lines 197:0-213:1 -/
 def
   generated.part5.requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   (s : Store) (v32 : Term) (v2 : Term) (v19 : Term) (v16 : Term) (v23 : Term) :
@@ -6446,7 +773,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar]:
-    Source: 'src/generated_part5.rs', lines 1875:0-1880:1 -/
+    Source: 'src/generated_part5.rs', lines 214:0-219:1 -/
 def
   generated.part5.case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -6470,7 +797,7 @@ def
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar]:
-    Source: 'src/generated_part5.rs', lines 1882:0-1894:1
+    Source: 'src/generated_part5.rs', lines 221:0-233:1
     Visibility: public -/
 def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -6480,7 +807,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1108#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1123#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -6492,7 +819,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1108#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1123#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -6507,7 +834,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar]:
-    Source: 'src/generated_part5.rs', lines 1895:0-1903:1 -/
+    Source: 'src/generated_part5.rs', lines 234:0-242:1 -/
 def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -6551,7 +878,7 @@ def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar]:
-    Source: 'src/generated_part5.rs', lines 1904:0-1924:1 -/
+    Source: 'src/generated_part5.rs', lines 243:0-263:1 -/
 def
   generated.part5.case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fconcat_5fstar_5fchar
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -6631,7 +958,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar]:
-    Source: 'src/generated_part5.rs', lines 1925:0-1937:1 -/
+    Source: 'src/generated_part5.rs', lines 264:0-276:1 -/
 def
   generated.part5.requires_1_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   (s : Store) (v25 : Term) (v26 : Term) (v19 : Term) (v16 : Term) (v23 : Term)
@@ -6686,7 +1013,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar]:
-    Source: 'src/generated_part5.rs', lines 1938:0-1948:1 -/
+    Source: 'src/generated_part5.rs', lines 277:0-287:1 -/
 def
   generated.part5.more_2_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   (s : Store) (v9 : Term) (v19 : Term) (v16 : Term) (v2 : Term) :
@@ -6728,7 +1055,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar]:
-    Source: 'src/generated_part5.rs', lines 1949:0-1978:1 -/
+    Source: 'src/generated_part5.rs', lines 288:0-317:1 -/
 def
   generated.part5.case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   (s : Store) (a0 : Term) :
@@ -6829,7 +1156,7 @@ def
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar]:
-    Source: 'src/generated_part5.rs', lines 1979:0-1984:1 -/
+    Source: 'src/generated_part5.rs', lines 318:0-323:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -6854,7 +1181,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar]:
-    Source: 'src/generated_part5.rs', lines 1986:0-1991:1
+    Source: 'src/generated_part5.rs', lines 325:0-330:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   (s : Store) (a0 : Term) :
@@ -6871,7 +1198,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dconcat_2dstar_2dchar
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_117_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 1992:0-2009:1 -/
+    Source: 'src/generated_part5.rs', lines 331:0-348:1 -/
 def generated.part5.case_117_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -6940,7 +1267,7 @@ def generated.part5.case_117_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma]:
-    Source: 'src/generated_part5.rs', lines 2010:0-2021:1 -/
+    Source: 'src/generated_part5.rs', lines 349:0-360:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
   (s : Store) (v16 : Term) (v2 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -6986,7 +1313,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]:
-    Source: 'src/generated_part5.rs', lines 2022:0-2043:1 -/
+    Source: 'src/generated_part5.rs', lines 361:0-382:1 -/
 def generated.part5.if_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   (s : Store) (condition : Term) (a0 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -7044,7 +1371,7 @@ def generated.part5.if_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]:
-    Source: 'src/generated_part5.rs', lines 2044:0-2057:1 -/
+    Source: 'src/generated_part5.rs', lines 383:0-396:1 -/
 def generated.part5.case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 4#usize))) CheckError)
@@ -7093,7 +1420,7 @@ def generated.part5.case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]:
-    Source: 'src/generated_part5.rs', lines 2058:0-2075:1 -/
+    Source: 'src/generated_part5.rs', lines 397:0-414:1 -/
 def generated.part5.case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 4#usize))) CheckError)
@@ -7157,7 +1484,7 @@ def generated.part5.case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]:
-    Source: 'src/generated_part5.rs', lines 2076:0-2097:1 -/
+    Source: 'src/generated_part5.rs', lines 415:0-436:1 -/
 def generated.part5.case_2_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 4#usize))) CheckError)
@@ -7235,7 +1562,7 @@ def generated.part5.case_2_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]:
-    Source: 'src/generated_part5.rs', lines 2098:0-2112:1 -/
+    Source: 'src/generated_part5.rs', lines 437:0-451:1 -/
 def generated.part5.step_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Next (Array Term 4#usize)) CheckError) × Store)
@@ -7315,7 +1642,7 @@ def generated.part5.step_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]: loop 0:
-    Source: 'src/generated_part5.rs', lines 2114:0-2126:1 -/
+    Source: 'src/generated_part5.rs', lines 453:0-465:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec_loop
   (a3 : Term) (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -7339,7 +1666,7 @@ def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]:
-    Source: 'src/generated_part5.rs', lines 2113:0-2126:1 -/
+    Source: 'src/generated_part5.rs', lines 452:0-465:1 -/
 @[reducible]
 def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -7349,7 +1676,7 @@ def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
     a0 a1 a2
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec]:
-    Source: 'src/generated_part5.rs', lines 2128:0-2140:1
+    Source: 'src/generated_part5.rs', lines 467:0-479:1
     Visibility: public -/
 def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -7359,7 +1686,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-    let (r1, s3) ← Store.cached_program s1 1109#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1124#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -7372,7 +1699,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-          let (r2, s7) ← Store.cache_program s5 1109#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1124#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -7386,7 +1713,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma]:
-    Source: 'src/generated_part5.rs', lines 2141:0-2166:1 -/
+    Source: 'src/generated_part5.rs', lines 480:0-505:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7481,7 +1808,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma]:
-    Source: 'src/generated_part5.rs', lines 2167:0-2172:1 -/
+    Source: 'src/generated_part5.rs', lines 506:0-511:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -7505,7 +1832,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2din_2dre_2dsigma]:
-    Source: 'src/generated_part5.rs', lines 2174:0-2179:1
+    Source: 'src/generated_part5.rs', lines 513:0-518:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
   (s : Store) (a0 : Term) :
@@ -7521,7 +1848,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dsigma
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_118_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 2180:0-2197:1 -/
+    Source: 'src/generated_part5.rs', lines 519:0-536:1 -/
 def generated.part5.case_118_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7589,7 +1916,7 @@ def generated.part5.case_118_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar]:
-    Source: 'src/generated_part5.rs', lines 2198:0-2211:1 -/
+    Source: 'src/generated_part5.rs', lines 537:0-550:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   (s : Store) (v19 : Term) (v2 : Term) (v12 : Term) (v16 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -7643,7 +1970,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec]:
-    Source: 'src/generated_part5.rs', lines 2212:0-2226:1 -/
+    Source: 'src/generated_part5.rs', lines 551:0-565:1 -/
 def
   generated.part5.requires_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   (s : Store) (v6 : Term) (v7 : Term) (a0 : Term) (a2 : Term) :
@@ -7702,7 +2029,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec]:
-    Source: 'src/generated_part5.rs', lines 2227:0-2243:1 -/
+    Source: 'src/generated_part5.rs', lines 566:0-582:1 -/
 def generated.part5.case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -7769,7 +2096,7 @@ def generated.part5.case_0_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec]:
-    Source: 'src/generated_part5.rs', lines 2244:0-2261:1 -/
+    Source: 'src/generated_part5.rs', lines 583:0-600:1 -/
 def generated.part5.case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -7833,7 +2160,7 @@ def generated.part5.case_1_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec]:
-    Source: 'src/generated_part5.rs', lines 2262:0-2273:1 -/
+    Source: 'src/generated_part5.rs', lines 601:0-612:1 -/
 def generated.part5.step_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Next (Array Term 3#usize)) CheckError) × Store)
@@ -7892,7 +2219,7 @@ def generated.part5.step_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec]: loop 0:
-    Source: 'src/generated_part5.rs', lines 2275:0-2286:1 -/
+    Source: 'src/generated_part5.rs', lines 614:0-625:1 -/
 @[rust_loop]
 def
   generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec_loop
@@ -7916,7 +2243,7 @@ def
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec]:
-    Source: 'src/generated_part5.rs', lines 2274:0-2286:1 -/
+    Source: 'src/generated_part5.rs', lines 613:0-625:1 -/
 @[reducible]
 def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -7926,7 +2253,7 @@ def generated.part5.body_eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
     a2 s a0 a1
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec]:
-    Source: 'src/generated_part5.rs', lines 2288:0-2300:1
+    Source: 'src/generated_part5.rs', lines 627:0-639:1
     Visibility: public -/
 def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -7936,7 +2263,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1110#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1125#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -7948,7 +2275,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1110#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1125#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -7962,7 +2289,7 @@ def generated.part5.eo__24str_5fmk_5fstr_5fin_5fre_5fsigma_5fstar_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar]:
-    Source: 'src/generated_part5.rs', lines 2301:0-2305:1 -/
+    Source: 'src/generated_part5.rs', lines 640:0-644:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   (s : Store) (v12 : Term) (v16 : Term) (v18 : Term) (v2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -7981,7 +2308,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar]:
-    Source: 'src/generated_part5.rs', lines 2306:0-2333:1 -/
+    Source: 'src/generated_part5.rs', lines 645:0-672:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8080,7 +2407,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar]:
-    Source: 'src/generated_part5.rs', lines 2334:0-2339:1 -/
+    Source: 'src/generated_part5.rs', lines 673:0-678:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8105,7 +2432,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar]:
-    Source: 'src/generated_part5.rs', lines 2341:0-2346:1
+    Source: 'src/generated_part5.rs', lines 680:0-685:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   (s : Store) (a0 : Term) :
@@ -8121,7 +2448,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2din_2dre_2dsigma_2dstar
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_119_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 2347:0-2364:1 -/
+    Source: 'src/generated_part5.rs', lines 686:0-703:1 -/
 def generated.part5.case_119_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8190,25 +2517,25 @@ def generated.part5.case_119_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::cases_0_14_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 2365:0-2375:1 -/
+    Source: 'src/generated_part5.rs', lines 704:0-714:1 -/
 def generated.part5.cases_0_14_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
   := do
   let (r, s1) ←
-    generated.part5.case_112_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3
+    generated.part4.case_112_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3
   match r with
   | core.result.Result.Ok v =>
     match v with
     | none =>
       let (r1, s2) ←
-        generated.part5.case_113_eo__24eo_5fcmd_5fstep_5fproven s1 a0 a1 a2 a3
+        generated.part4.case_113_eo__24eo_5fcmd_5fstep_5fproven s1 a0 a1 a2 a3
       match r1 with
       | core.result.Result.Ok v1 =>
         match v1 with
         | none =>
           let (r2, s3) ←
-            generated.part5.case_114_eo__24eo_5fcmd_5fstep_5fproven s2 a0 a1 a2
+            generated.part4.case_114_eo__24eo_5fcmd_5fstep_5fproven s2 a0 a1 a2
               a3
           match r2 with
           | core.result.Result.Ok v2 =>
@@ -8267,7 +2594,7 @@ def generated.part5.cases_0_14_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset]:
-    Source: 'src/generated_part5.rs', lines 2376:0-2388:1 -/
+    Source: 'src/generated_part5.rs', lines 715:0-727:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   (s : Store) (v22 : Term) (v23 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8317,7 +2644,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2389:0-2403:1 -/
+    Source: 'src/generated_part5.rs', lines 728:0-742:1 -/
 def generated.part5.if_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (condition : Term) (v5 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8348,7 +2675,7 @@ def generated.part5.if_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2404:0-2423:1 -/
+    Source: 'src/generated_part5.rs', lines 743:0-762:1 -/
 def generated.part5.case_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -8437,7 +2764,7 @@ def generated.part5.case_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2424:0-2438:1 -/
+    Source: 'src/generated_part5.rs', lines 763:0-777:1 -/
 def generated.part5.if_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (condition : Term) (a0 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8468,7 +2795,7 @@ def generated.part5.if_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone]:
-    Source: 'src/generated_part5.rs', lines 2439:0-2442:1 -/
+    Source: 'src/generated_part5.rs', lines 778:0-781:1 -/
 def generated.part5.case_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8481,7 +2808,7 @@ def generated.part5.case_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone]:
-    Source: 'src/generated_part5.rs', lines 2444:0-2456:1
+    Source: 'src/generated_part5.rs', lines 783:0-795:1
     Visibility: public -/
 def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -8491,7 +2818,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1101#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1116#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -8503,7 +2830,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1101#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1116#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -8518,7 +2845,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone]:
-    Source: 'src/generated_part5.rs', lines 2457:0-2465:1 -/
+    Source: 'src/generated_part5.rs', lines 796:0-804:1 -/
 def generated.part5.body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8562,7 +2889,7 @@ def generated.part5.body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone]:
-    Source: 'src/generated_part5.rs', lines 2466:0-2486:1 -/
+    Source: 'src/generated_part5.rs', lines 805:0-825:1 -/
 def generated.part5.case_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -8595,7 +2922,7 @@ def generated.part5.case_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
               if b1
               then ok (core.result.Result.Ok none, s1)
               else
-                let (r3, s2) ← generated.part4.eo__24str_5fvalue_5flen s1 v5
+                let (r3, s2) ← generated.part3.eo__24str_5fvalue_5flen s1 v5
                 match r3 with
                 | core.result.Result.Ok v7 =>
                   let i ← num.Integer.Insts.CoreConvertFromU32.from 1#u32
@@ -8648,7 +2975,7 @@ def generated.part5.case_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone]:
-    Source: 'src/generated_part5.rs', lines 2487:0-2500:1 -/
+    Source: 'src/generated_part5.rs', lines 826:0-839:1 -/
 def generated.part5.if_0_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_5fdone
   (s : Store) (condition : Term) (a0 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8679,7 +3006,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::if_2_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2501:0-2520:1 -/
+    Source: 'src/generated_part5.rs', lines 840:0-859:1 -/
 def generated.part5.if_2_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (condition : Term) (a1 : Term) (a2 : Term) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8744,7 +3071,7 @@ def generated.part5.if_2_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2521:0-2525:1 -/
+    Source: 'src/generated_part5.rs', lines 860:0-864:1 -/
 def generated.part5.case_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -8763,7 +3090,7 @@ def generated.part5.case_1_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2526:0-2537:1 -/
+    Source: 'src/generated_part5.rs', lines 865:0-876:1 -/
 def generated.part5.step_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Next (Array Term 3#usize)) CheckError) × Store)
@@ -8822,7 +3149,7 @@ def generated.part5.step_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]: loop 0:
-    Source: 'src/generated_part5.rs', lines 2539:0-2550:1 -/
+    Source: 'src/generated_part5.rs', lines 878:0-889:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_loop
   (a2 : Term) (s : Store) (a0 : Term) (a1 : Term) :
@@ -8844,7 +3171,7 @@ def generated.part5.body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2538:0-2550:1 -/
+    Source: 'src/generated_part5.rs', lines 877:0-889:1 -/
 @[reducible]
 def generated.part5.body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -8854,7 +3181,7 @@ def generated.part5.body_eo__24str_5fis_5fmultiset_5fsubset_5fstrict
     a1
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5fis_5fmultiset_5fsubset_5fstrict]:
-    Source: 'src/generated_part5.rs', lines 2552:0-2564:1
+    Source: 'src/generated_part5.rs', lines 891:0-903:1
     Visibility: public -/
 def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -8864,7 +3191,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1100#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1115#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -8876,7 +3203,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1100#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1115#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -8890,7 +3217,7 @@ def generated.part5.eo__24str_5fis_5fmultiset_5fsubset_5fstrict
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2565:0-2581:1 -/
+    Source: 'src/generated_part5.rs', lines 904:0-920:1 -/
 def generated.part5.case_1_eo__24str_5fmultiset_5foverapprox
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
@@ -8939,7 +3266,7 @@ def generated.part5.case_1_eo__24str_5fmultiset_5foverapprox
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fmultiset_5foverapprox_5fword]:
-    Source: 'src/generated_part5.rs', lines 2582:0-2602:1 -/
+    Source: 'src/generated_part5.rs', lines 921:0-941:1 -/
 def generated.part5.if_0_eo__24str_5fmultiset_5foverapprox_5fword
   (s : Store) (condition : Term) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -8996,7 +3323,7 @@ def generated.part5.if_0_eo__24str_5fmultiset_5foverapprox_5fword
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5fmultiset_5foverapprox_5fword]:
-    Source: 'src/generated_part5.rs', lines 2603:0-2607:1 -/
+    Source: 'src/generated_part5.rs', lines 942:0-946:1 -/
 def generated.part5.case_1_eo__24str_5fmultiset_5foverapprox_5fword
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9014,7 +3341,7 @@ def generated.part5.case_1_eo__24str_5fmultiset_5foverapprox_5fword
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5fmultiset_5foverapprox_5fword]:
-    Source: 'src/generated_part5.rs', lines 2609:0-2621:1
+    Source: 'src/generated_part5.rs', lines 948:0-960:1
     Visibility: public -/
 def generated.part5.eo__24str_5fmultiset_5foverapprox_5fword
   (s : Store) (a0 : Term) :
@@ -9024,7 +3351,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox_5fword
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1112#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1127#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -9035,7 +3362,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox_5fword
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1112#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1127#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -9050,7 +3377,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox_5fword
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmultiset_5foverapprox_5fword]:
-    Source: 'src/generated_part5.rs', lines 2622:0-2628:1 -/
+    Source: 'src/generated_part5.rs', lines 961:0-967:1 -/
 def generated.part5.body_eo__24str_5fmultiset_5foverapprox_5fword
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9084,7 +3411,7 @@ def generated.part5.body_eo__24str_5fmultiset_5foverapprox_5fword
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fmultiset_5foverapprox_5fword]:
-    Source: 'src/generated_part5.rs', lines 2629:0-2646:1 -/
+    Source: 'src/generated_part5.rs', lines 968:0-985:1 -/
 def generated.part5.case_0_eo__24str_5fmultiset_5foverapprox_5fword
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9149,7 +3476,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2647:0-2668:1 -/
+    Source: 'src/generated_part5.rs', lines 986:0-1007:1 -/
 def generated.part5.if_0_eo__24str_5fmultiset_5foverapprox
   (s : Store) (condition : Term) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9213,7 +3540,7 @@ def generated.part5.if_0_eo__24str_5fmultiset_5foverapprox
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2669:0-2685:1 -/
+    Source: 'src/generated_part5.rs', lines 1008:0-1024:1 -/
 def generated.part5.if_1_eo__24str_5fmultiset_5foverapprox
   (s : Store) (condition : Term) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9254,7 +3581,7 @@ def generated.part5.if_1_eo__24str_5fmultiset_5foverapprox
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_3_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2686:0-2690:1 -/
+    Source: 'src/generated_part5.rs', lines 1025:0-1029:1 -/
 def generated.part5.case_3_eo__24str_5fmultiset_5foverapprox
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
@@ -9274,7 +3601,7 @@ def generated.part5.case_3_eo__24str_5fmultiset_5foverapprox
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2692:0-2704:1
+    Source: 'src/generated_part5.rs', lines 1031:0-1043:1
     Visibility: public -/
 def generated.part5.eo__24str_5fmultiset_5foverapprox
   (s : Store) (a0 : Term) :
@@ -9284,7 +3611,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1111#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1126#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -9295,7 +3622,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1111#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1126#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -9310,7 +3637,7 @@ def generated.part5.eo__24str_5fmultiset_5foverapprox
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmultiset_5foverapprox]: loop 0:
-    Source: 'src/generated_part5.rs', lines 2706:0-2715:1 -/
+    Source: 'src/generated_part5.rs', lines 1045:0-1054:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24str_5fmultiset_5foverapprox_loop
   (a0 : Term) (s : Store) :
@@ -9328,7 +3655,7 @@ def generated.part5.body_eo__24str_5fmultiset_5foverapprox_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2705:0-2715:1 -/
+    Source: 'src/generated_part5.rs', lines 1044:0-1054:1 -/
 @[reducible]
 def generated.part5.body_eo__24str_5fmultiset_5foverapprox
   (s : Store) (a0 : Term) :
@@ -9338,7 +3665,7 @@ def generated.part5.body_eo__24str_5fmultiset_5foverapprox
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2716:0-2725:1 -/
+    Source: 'src/generated_part5.rs', lines 1055:0-1064:1 -/
 def generated.part5.step_eo__24str_5fmultiset_5foverapprox
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Next (Array Term 1#usize)) CheckError) × Store)
@@ -9396,7 +3723,7 @@ def generated.part5.step_eo__24str_5fmultiset_5foverapprox
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2726:0-2743:1 -/
+    Source: 'src/generated_part5.rs', lines 1065:0-1082:1 -/
 def generated.part5.case_0_eo__24str_5fmultiset_5foverapprox
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
@@ -9465,7 +3792,7 @@ def generated.part5.case_0_eo__24str_5fmultiset_5foverapprox
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24str_5fmultiset_5foverapprox]:
-    Source: 'src/generated_part5.rs', lines 2744:0-2764:1 -/
+    Source: 'src/generated_part5.rs', lines 1083:0-1103:1 -/
 def generated.part5.case_2_eo__24str_5fmultiset_5foverapprox
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 1#usize))) CheckError)
@@ -9547,7 +3874,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset]:
-    Source: 'src/generated_part5.rs', lines 2765:0-2775:1 -/
+    Source: 'src/generated_part5.rs', lines 1104:0-1114:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   (s : Store) (v16 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9592,7 +3919,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset]:
-    Source: 'src/generated_part5.rs', lines 2776:0-2801:1 -/
+    Source: 'src/generated_part5.rs', lines 1115:0-1140:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9690,7 +4017,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset]:
-    Source: 'src/generated_part5.rs', lines 2802:0-2807:1 -/
+    Source: 'src/generated_part5.rs', lines 1141:0-1146:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9715,7 +4042,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset]:
-    Source: 'src/generated_part5.rs', lines 2809:0-2814:1
+    Source: 'src/generated_part5.rs', lines 1148:0-1153:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   (s : Store) (a0 : Term) :
@@ -9732,7 +4059,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2dctn_2dmultiset_2dsubset
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_120_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 2815:0-2832:1 -/
+    Source: 'src/generated_part5.rs', lines 1154:0-1171:1 -/
 def generated.part5.case_120_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -9801,7 +4128,7 @@ def generated.part5.case_120_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2833:0-2839:1 -/
+    Source: 'src/generated_part5.rs', lines 1172:0-1178:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v109 : Term) (v104 : Term) (v99 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9824,7 +4151,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2840:0-2854:1 -/
+    Source: 'src/generated_part5.rs', lines 1179:0-1193:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v97 : Term) (v9 : Term) (v86 : Term) (v19 : Term) (v33 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -9882,7 +4209,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2855:0-2872:1 -/
+    Source: 'src/generated_part5.rs', lines 1194:0-1211:1 -/
 def generated.part5.requires_2_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v84 : Term) (v85 : Term) (v19 : Term) (v26 : Term) (v33 : Term)
   (v30 : Term) (v9 : Term) :
@@ -9958,7 +4285,7 @@ def generated.part5.requires_2_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_3_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2873:0-2889:1 -/
+    Source: 'src/generated_part5.rs', lines 1212:0-1228:1 -/
 def generated.part5.requires_3_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v74 : Term) (v75 : Term) (v9 : Term) (v26 : Term) (v19 : Term)
   (v33 : Term) (v30 : Term) :
@@ -9977,7 +4304,7 @@ def generated.part5.requires_3_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v9
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v9
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -10039,7 +4366,7 @@ def generated.part5.requires_3_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2890:0-2906:1 -/
+    Source: 'src/generated_part5.rs', lines 1229:0-1245:1 -/
 def generated.part5.requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v64 : Term) (v65 : Term) (v26 : Term) (v9 : Term) (v19 : Term)
   (v33 : Term) (v30 : Term) :
@@ -10058,7 +4385,7 @@ def generated.part5.requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v26
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v26
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -10120,7 +4447,7 @@ def generated.part5.requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_7_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2907:0-2918:1 -/
+    Source: 'src/generated_part5.rs', lines 1246:0-1257:1 -/
 def generated.part5.more_7_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v60 : Term) (v61 : Term) (v33 : Term) (v58 : Term) (v9 : Term)
   (v51 : Term) (v30 : Term) (v26 : Term) (v19 : Term) :
@@ -10175,7 +4502,7 @@ def generated.part5.more_7_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_6_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2919:0-2945:1 -/
+    Source: 'src/generated_part5.rs', lines 1258:0-1284:1 -/
 def generated.part5.more_6_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v40 : Term) (v19 : Term) (v9 : Term) (v37 : Term) (v33 : Term)
   (v30 : Term) (v26 : Term) :
@@ -10273,7 +4600,7 @@ def generated.part5.more_6_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_5_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2946:0-2972:1 -/
+    Source: 'src/generated_part5.rs', lines 1285:0-1311:1 -/
 def generated.part5.more_5_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (v16 : Term) (v2 : Term) (v19 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10367,7 +4694,7 @@ def generated.part5.more_5_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 2973:0-3002:1 -/
+    Source: 'src/generated_part5.rs', lines 1312:0-1341:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10468,7 +4795,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3003:0-3008:1 -/
+    Source: 'src/generated_part5.rs', lines 1342:0-1347:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -10493,7 +4820,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3010:0-3015:1
+    Source: 'src/generated_part5.rs', lines 1349:0-1354:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   (s : Store) (a0 : Term) :
@@ -10509,7 +4836,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dsplit_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_121_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 3016:0-3033:1 -/
+    Source: 'src/generated_part5.rs', lines 1355:0-1372:1 -/
 def generated.part5.case_121_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -10578,7 +4905,7 @@ def generated.part5.case_121_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3034:0-3048:1 -/
+    Source: 'src/generated_part5.rs', lines 1373:0-1387:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v139 : Term) (v26 : Term) (v40 : Term) (v47 : Term) (v54 : Term)
   (v30 : Term) (v138 : Term) :
@@ -10635,7 +4962,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3049:0-3063:1 -/
+    Source: 'src/generated_part5.rs', lines 1388:0-1402:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v40 : Term) (v47 : Term) (v54 : Term) (v30 : Term) (v127 : Term)
   (v116 : Term) (v26 : Term) :
@@ -10695,7 +5022,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3064:0-3081:1 -/
+    Source: 'src/generated_part5.rs', lines 1403:0-1420:1 -/
 def
   generated.part5.requires_2_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v114 : Term) (v115 : Term) (v19 : Term) (v26 : Term)
@@ -10773,7 +5100,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3082:0-3087:1 -/
+    Source: 'src/generated_part5.rs', lines 1421:0-1426:1 -/
 def generated.part5.more_3_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v102 : Term) (v113 : Term) (v19 : Term) (v26 : Term)
   (v33 : Term) (v30 : Term) (v40 : Term) (v47 : Term) (v54 : Term) :
@@ -10796,7 +5123,7 @@ def generated.part5.more_3_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err _ => ok (r, s2)
 
 /-- [pathos_compiled_checker::generated::part5::requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3088:0-3105:1 -/
+    Source: 'src/generated_part5.rs', lines 1427:0-1444:1 -/
 def
   generated.part5.requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v100 : Term) (v101 : Term) (v33 : Term) (v54 : Term)
@@ -10817,7 +5144,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v33
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v33
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -10893,7 +5220,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_5_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3106:0-3122:1 -/
+    Source: 'src/generated_part5.rs', lines 1445:0-1461:1 -/
 def
   generated.part5.requires_5_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v90 : Term) (v91 : Term) (v19 : Term) (v40 : Term) (v33 : Term)
@@ -10913,7 +5240,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v19
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v19
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -10975,7 +5302,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_6_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3123:0-3132:1 -/
+    Source: 'src/generated_part5.rs', lines 1462:0-1471:1 -/
 def
   generated.part5.requires_6_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v87 : Term) (v88 : Term) (v54 : Term) (v19 : Term) (v40 : Term)
@@ -10995,7 +5322,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v54
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v54
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
@@ -11017,7 +5344,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_7_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3133:0-3142:1 -/
+    Source: 'src/generated_part5.rs', lines 1472:0-1481:1 -/
 def
   generated.part5.requires_7_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v84 : Term) (v85 : Term) (v40 : Term) (v54 : Term) (v19 : Term)
@@ -11037,7 +5364,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v40
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v40
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
@@ -11059,7 +5386,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_11_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3143:0-3158:1 -/
+    Source: 'src/generated_part5.rs', lines 1482:0-1497:1 -/
 def generated.part5.more_11_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v72 : Term) (v54 : Term) (v30 : Term) (v40 : Term) (v19 : Term)
   (v33 : Term) (v26 : Term) (v47 : Term) :
@@ -11124,7 +5451,7 @@ def generated.part5.more_11_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_10_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3159:0-3181:1 -/
+    Source: 'src/generated_part5.rs', lines 1498:0-1520:1 -/
 def generated.part5.more_10_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v60 : Term) (v62 : Term) (v61 : Term) (v26 : Term) (v58 : Term)
   (v40 : Term) (v47 : Term) (v54 : Term) (v30 : Term) (v19 : Term) (v33 : Term)
@@ -11216,7 +5543,7 @@ def generated.part5.more_10_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
       | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_9_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3182:0-3208:1 -/
+    Source: 'src/generated_part5.rs', lines 1521:0-1547:1 -/
 def generated.part5.more_9_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v37 : Term) (v30 : Term) (v2 : Term) (v26 : Term) (v40 : Term)
   (v19 : Term) (v33 : Term) :
@@ -11313,7 +5640,7 @@ def generated.part5.more_9_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_8_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3209:0-3235:1 -/
+    Source: 'src/generated_part5.rs', lines 1548:0-1574:1 -/
 def generated.part5.more_8_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (v16 : Term) (v9 : Term) (v2 : Term) (v19 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11408,7 +5735,7 @@ def generated.part5.more_8_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3236:0-3265:1 -/
+    Source: 'src/generated_part5.rs', lines 1575:0-1604:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11509,7 +5836,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3266:0-3271:1 -/
+    Source: 'src/generated_part5.rs', lines 1605:0-1610:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -11534,7 +5861,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn]:
-    Source: 'src/generated_part5.rs', lines 3273:0-3278:1
+    Source: 'src/generated_part5.rs', lines 1612:0-1617:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   (s : Store) (a0 : Term) :
@@ -11551,7 +5878,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dctn
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_122_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 3279:0-3296:1 -/
+    Source: 'src/generated_part5.rs', lines 1618:0-1635:1 -/
 def generated.part5.case_122_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -11620,7 +5947,7 @@ def generated.part5.case_122_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3297:0-3306:1 -/
+    Source: 'src/generated_part5.rs', lines 1636:0-1645:1 -/
 def
   generated.part5.more_1_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v113 : Term) (v43 : Term) (v26 : Term) (v112 : Term)
@@ -11658,7 +5985,7 @@ def
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3307:0-3321:1 -/
+    Source: 'src/generated_part5.rs', lines 1646:0-1660:1 -/
 def
   generated.part5.more_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v101 : Term) (v43 : Term) (v26 : Term) (v100 : Term)
@@ -11721,7 +6048,7 @@ def
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3322:0-3339:1 -/
+    Source: 'src/generated_part5.rs', lines 1661:0-1678:1 -/
 def
   generated.part5.requires_2_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v88 : Term) (v89 : Term) (v22 : Term) (v29 : Term) (v26 : Term)
@@ -11801,7 +6128,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3340:0-3345:1 -/
+    Source: 'src/generated_part5.rs', lines 1679:0-1684:1 -/
 def
   generated.part5.more_3_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v76 : Term) (v87 : Term) (v22 : Term) (v29 : Term) (v26 : Term)
@@ -11825,7 +6152,7 @@ def
   | core.result.Result.Err _ => ok (r, s2)
 
 /-- [pathos_compiled_checker::generated::part5::requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3346:0-3363:1 -/
+    Source: 'src/generated_part5.rs', lines 1685:0-1702:1 -/
 def
   generated.part5.requires_4_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v74 : Term) (v75 : Term) (v29 : Term) (v43 : Term) (v22 : Term)
@@ -11845,7 +6172,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v29
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v29
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -11921,7 +6248,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_5_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3364:0-3373:1 -/
+    Source: 'src/generated_part5.rs', lines 1703:0-1712:1 -/
 def
   generated.part5.requires_5_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v71 : Term) (v72 : Term) (v43 : Term) (v29 : Term) (v22 : Term)
@@ -11941,7 +6268,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v43
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v43
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
@@ -11963,7 +6290,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_9_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3374:0-3378:1 -/
+    Source: 'src/generated_part5.rs', lines 1713:0-1717:1 -/
 def
   generated.part5.more_9_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v71 : Term) (v43 : Term) (v29 : Term) (v22 : Term) (v26 : Term)
@@ -11982,7 +6309,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_8_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3379:0-3397:1 -/
+    Source: 'src/generated_part5.rs', lines 1718:0-1736:1 -/
 def
   generated.part5.more_8_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v60 : Term) (v61 : Term) (v36 : Term) (v58 : Term) (v43 : Term)
@@ -12066,7 +6393,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_7_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3398:0-3422:1 -/
+    Source: 'src/generated_part5.rs', lines 1737:0-1761:1 -/
 def
   generated.part5.more_7_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v42 : Term) (v44 : Term) (v40 : Term) (v26 : Term) (v9 : Term)
@@ -12160,7 +6487,7 @@ def
       | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_6_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3423:0-3449:1 -/
+    Source: 'src/generated_part5.rs', lines 1762:0-1788:1 -/
 def
   generated.part5.more_6_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (v21 : Term) (v23 : Term) (v19 : Term) (v12 : Term) (v9 : Term)
@@ -12258,7 +6585,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3450:0-3481:1 -/
+    Source: 'src/generated_part5.rs', lines 1789:0-1820:1 -/
 def
   generated.part5.case_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (a0 : Term) :
@@ -12363,7 +6690,7 @@ def
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3482:0-3487:1 -/
+    Source: 'src/generated_part5.rs', lines 1821:0-1826:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -12388,7 +6715,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof]:
-    Source: 'src/generated_part5.rs', lines 3489:0-3494:1
+    Source: 'src/generated_part5.rs', lines 1828:0-1833:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   (s : Store) (a0 : Term) :
@@ -12405,7 +6732,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dindexof
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_123_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 3495:0-3512:1 -/
+    Source: 'src/generated_part5.rs', lines 1834:0-1851:1 -/
 def generated.part5.case_123_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -12474,7 +6801,7 @@ def generated.part5.case_123_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3513:0-3526:1 -/
+    Source: 'src/generated_part5.rs', lines 1852:0-1865:1 -/
 def
   generated.part5.more_2_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v175 : Term) (v178 : Term) (v173 : Term) (v171 : Term)
@@ -12529,7 +6856,7 @@ def
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3527:0-3541:1 -/
+    Source: 'src/generated_part5.rs', lines 1866:0-1880:1 -/
 def
   generated.part5.more_1_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v22 : Term) (v29 : Term) (v43 : Term) (v50 : Term) (v57 : Term)
@@ -12591,7 +6918,7 @@ def
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3542:0-3556:1 -/
+    Source: 'src/generated_part5.rs', lines 1881:0-1895:1 -/
 def
   generated.part5.more_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v43 : Term) (v50 : Term) (v57 : Term) (v33 : Term) (v154 : Term)
@@ -12650,7 +6977,7 @@ def
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_3_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3557:0-3574:1 -/
+    Source: 'src/generated_part5.rs', lines 1896:0-1913:1 -/
 def
   generated.part5.requires_3_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v141 : Term) (v142 : Term) (v22 : Term) (v29 : Term)
@@ -12729,7 +7056,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_4_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3575:0-3580:1 -/
+    Source: 'src/generated_part5.rs', lines 1914:0-1919:1 -/
 def
   generated.part5.more_4_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v129 : Term) (v140 : Term) (v22 : Term) (v29 : Term)
@@ -12754,7 +7081,7 @@ def
   | core.result.Result.Err _ => ok (r, s2)
 
 /-- [pathos_compiled_checker::generated::part5::requires_5_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3581:0-3598:1 -/
+    Source: 'src/generated_part5.rs', lines 1920:0-1937:1 -/
 def
   generated.part5.requires_5_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v127 : Term) (v128 : Term) (v36 : Term) (v57 : Term)
@@ -12776,7 +7103,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v36
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v36
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -12852,7 +7179,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_6_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3599:0-3615:1 -/
+    Source: 'src/generated_part5.rs', lines 1938:0-1954:1 -/
 def
   generated.part5.requires_6_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v117 : Term) (v118 : Term) (v22 : Term) (v43 : Term)
@@ -12874,7 +7201,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v22
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v22
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -12936,7 +7263,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_7_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3616:0-3625:1 -/
+    Source: 'src/generated_part5.rs', lines 1955:0-1964:1 -/
 def
   generated.part5.requires_7_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v114 : Term) (v115 : Term) (v57 : Term) (v22 : Term)
@@ -12958,7 +7285,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v57
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v57
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
@@ -12980,7 +7307,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_8_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3626:0-3635:1 -/
+    Source: 'src/generated_part5.rs', lines 1965:0-1974:1 -/
 def
   generated.part5.requires_8_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v111 : Term) (v112 : Term) (v43 : Term) (v57 : Term)
@@ -13002,7 +7329,7 @@ def
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v43
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v43
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
@@ -13024,7 +7351,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_14_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3636:0-3641:1 -/
+    Source: 'src/generated_part5.rs', lines 1975:0-1980:1 -/
 def
   generated.part5.more_14_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v33 : Term) (v43 : Term) (v57 : Term) (v22 : Term) (v36 : Term)
@@ -13047,7 +7374,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_13_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3642:0-3662:1 -/
+    Source: 'src/generated_part5.rs', lines 1981:0-2001:1 -/
 def
   generated.part5.more_13_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v98 : Term) (v57 : Term) (v99 : Term) (v33 : Term) (v75 : Term)
@@ -13136,7 +7463,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_12_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3663:0-3687:1 -/
+    Source: 'src/generated_part5.rs', lines 2002:0-2026:1 -/
 def
   generated.part5.more_12_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v81 : Term) (v29 : Term) (v78 : Term) (v43 : Term) (v50 : Term)
@@ -13233,7 +7560,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_11_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3688:0-3712:1 -/
+    Source: 'src/generated_part5.rs', lines 2027:0-2051:1 -/
 def
   generated.part5.more_11_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v63 : Term) (v64 : Term) (v22 : Term) (v61 : Term) (v29 : Term)
@@ -13328,7 +7655,7 @@ def
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_10_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3713:0-3739:1 -/
+    Source: 'src/generated_part5.rs', lines 2052:0-2078:1 -/
 def
   generated.part5.more_10_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v42 : Term) (v44 : Term) (v40 : Term) (v33 : Term) (v2 : Term)
@@ -13426,7 +7753,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_9_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3740:0-3766:1 -/
+    Source: 'src/generated_part5.rs', lines 2079:0-2105:1 -/
 def
   generated.part5.more_9_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (v21 : Term) (v23 : Term) (v19 : Term) (v12 : Term) (v2 : Term)
@@ -13524,7 +7851,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3767:0-3798:1 -/
+    Source: 'src/generated_part5.rs', lines 2106:0-2137:1 -/
 def
   generated.part5.case_0_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (a0 : Term) :
@@ -13629,7 +7956,7 @@ def
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3799:0-3804:1 -/
+    Source: 'src/generated_part5.rs', lines 2138:0-2143:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -13654,7 +7981,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace]:
-    Source: 'src/generated_part5.rs', lines 3806:0-3811:1
+    Source: 'src/generated_part5.rs', lines 2145:0-2150:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   (s : Store) (a0 : Term) :
@@ -13671,7 +7998,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2doverlap_2dendpoints_2dreplace
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_124_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 3812:0-3829:1 -/
+    Source: 'src/generated_part5.rs', lines 2151:0-2168:1 -/
 def generated.part5.case_124_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13740,7 +8067,7 @@ def generated.part5.case_124_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24str_5ffirst_5fmatch_5frec_5fsmallest]:
-    Source: 'src/generated_part5.rs', lines 3830:0-3835:1 -/
+    Source: 'src/generated_part5.rs', lines 2169:0-2174:1 -/
 def generated.part5.requires_1_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   (s : Store) (v1 : Term) (v2 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -13761,7 +8088,7 @@ def generated.part5.requires_1_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5ffirst_5fmatch_5frec_5fsmallest]:
-    Source: 'src/generated_part5.rs', lines 3836:0-3843:1 -/
+    Source: 'src/generated_part5.rs', lines 2175:0-2182:1 -/
 def generated.part5.case_1_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13795,7 +8122,7 @@ def generated.part5.case_1_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5ffirst_5fmatch_5frec_5fsmallest]:
-    Source: 'src/generated_part5.rs', lines 3845:0-3857:1
+    Source: 'src/generated_part5.rs', lines 2184:0-2196:1
     Visibility: public -/
 def generated.part5.eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -13805,7 +8132,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1093#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1108#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -13817,7 +8144,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec_5fsmallest
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1093#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1108#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -13832,7 +8159,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec_5fsmallest
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5ffirst_5fmatch_5frec_5fsmallest]:
-    Source: 'src/generated_part5.rs', lines 3858:0-3868:1 -/
+    Source: 'src/generated_part5.rs', lines 2197:0-2207:1 -/
 def generated.part5.body_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -13885,7 +8212,7 @@ def generated.part5.body_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5ffirst_5fmatch_5frec_5fsmallest]:
-    Source: 'src/generated_part5.rs', lines 3869:0-3884:1 -/
+    Source: 'src/generated_part5.rs', lines 2208:0-2223:1 -/
 def generated.part5.case_0_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -13936,7 +8263,7 @@ def generated.part5.case_0_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5ffirst_5fmatch_5frec_5fsmallest]:
-    Source: 'src/generated_part5.rs', lines 3885:0-3900:1 -/
+    Source: 'src/generated_part5.rs', lines 2224:0-2239:1 -/
 def generated.part5.if_0_eo__24str_5ffirst_5fmatch_5frec_5fsmallest
   (s : Store) (condition : Term) (a2 : Term) (v5 : Term) (a1 : Term)
   (v2 : Term) :
@@ -13978,7 +8305,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5ffirst_5fmatch_5frec]:
-    Source: 'src/generated_part5.rs', lines 3901:0-3924:1 -/
+    Source: 'src/generated_part5.rs', lines 2240:0-2263:1 -/
 def generated.part5.if_1_eo__24str_5ffirst_5fmatch_5frec
   (s : Store) (condition : Term) (a3 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14054,7 +8381,7 @@ def generated.part5.if_1_eo__24str_5ffirst_5fmatch_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5ffirst_5fmatch_5frec]:
-    Source: 'src/generated_part5.rs', lines 3925:0-3932:1 -/
+    Source: 'src/generated_part5.rs', lines 2264:0-2271:1 -/
 def generated.part5.case_1_eo__24str_5ffirst_5fmatch_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14088,7 +8415,7 @@ def generated.part5.case_1_eo__24str_5ffirst_5fmatch_5frec
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5ffirst_5fmatch_5frec]:
-    Source: 'src/generated_part5.rs', lines 3934:0-3946:1
+    Source: 'src/generated_part5.rs', lines 2273:0-2285:1
     Visibility: public -/
 def generated.part5.eo__24str_5ffirst_5fmatch_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -14098,7 +8425,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-    let (r1, s3) ← Store.cached_program s1 1092#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1107#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -14110,7 +8437,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 4#usize [ a0, a1, a2, a3 ]))
-          let (r2, s7) ← Store.cache_program s5 1092#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1107#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -14125,7 +8452,7 @@ def generated.part5.eo__24str_5ffirst_5fmatch_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5ffirst_5fmatch_5frec]:
-    Source: 'src/generated_part5.rs', lines 3947:0-3959:1 -/
+    Source: 'src/generated_part5.rs', lines 2286:0-2298:1 -/
 def generated.part5.body_eo__24str_5ffirst_5fmatch_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14187,7 +8514,7 @@ def generated.part5.body_eo__24str_5ffirst_5fmatch_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5ffirst_5fmatch_5frec]:
-    Source: 'src/generated_part5.rs', lines 3960:0-3978:1 -/
+    Source: 'src/generated_part5.rs', lines 2299:0-2317:1 -/
 def generated.part5.case_0_eo__24str_5ffirst_5fmatch_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14256,7 +8583,7 @@ def generated.part5.case_0_eo__24str_5ffirst_5fmatch_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5ffirst_5fmatch_5frec]:
-    Source: 'src/generated_part5.rs', lines 3979:0-4002:1 -/
+    Source: 'src/generated_part5.rs', lines 2318:0-2341:1 -/
 def generated.part5.if_0_eo__24str_5ffirst_5fmatch_5frec
   (s : Store) (condition : Term) (a3 : Term) (v5 : Term) (v2 : Term)
   (a1 : Term) (a2 : Term) :
@@ -14335,7 +8662,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4003:0-4010:1 -/
+    Source: 'src/generated_part5.rs', lines 2342:0-2349:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (v36 : Term) (v37 : Term) (v35 : Term) (v32 : Term) (v30 : Term)
   (v12 : Term) :
@@ -14365,7 +8692,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4011:0-4028:1 -/
+    Source: 'src/generated_part5.rs', lines 2350:0-2367:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (v24 : Term) (v25 : Term) (v15 : Term) (v9 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14451,7 +8778,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4029:0-4036:1 -/
+    Source: 'src/generated_part5.rs', lines 2368:0-2375:1 -/
 def generated.part5.more_2_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (v62 : Term) (v63 : Term) (v61 : Term) (v58 : Term) (v56 : Term)
   (v12 : Term) :
@@ -14481,7 +8808,7 @@ def generated.part5.more_2_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_3_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4037:0-4054:1 -/
+    Source: 'src/generated_part5.rs', lines 2376:0-2393:1 -/
 def generated.part5.requires_3_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (v50 : Term) (v51 : Term) (v15 : Term) (v9 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14567,7 +8894,7 @@ def generated.part5.requires_3_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_4_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4055:0-4074:1 -/
+    Source: 'src/generated_part5.rs', lines 2394:0-2413:1 -/
 def generated.part5.if_4_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (condition : Term) (v15 : Term) (v9 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14626,7 +8953,7 @@ def generated.part5.if_4_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_5_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4075:0-4096:1 -/
+    Source: 'src/generated_part5.rs', lines 2414:0-2435:1 -/
 def generated.part5.if_5_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (condition : Term) (v15 : Term) (v9 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14698,7 +9025,7 @@ def generated.part5.if_5_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_6_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4097:0-4109:1 -/
+    Source: 'src/generated_part5.rs', lines 2436:0-2448:1 -/
 def generated.part5.requires_6_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (v73 : Term) (v2 : Term) (v15 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14748,7 +9075,7 @@ def generated.part5.requires_6_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_7_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4110:0-4115:1 -/
+    Source: 'src/generated_part5.rs', lines 2449:0-2454:1 -/
 def generated.part5.more_7_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (v18 : Term) (v19 : Term) (v15 : Term) (v9 : Term) (v12 : Term)
   (v2 : Term) :
@@ -14773,7 +9100,7 @@ def generated.part5.more_7_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4116:0-4143:1 -/
+    Source: 'src/generated_part5.rs', lines 2455:0-2482:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14879,7 +9206,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4144:0-4149:1 -/
+    Source: 'src/generated_part5.rs', lines 2483:0-2488:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -14903,7 +9230,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4151:0-4156:1
+    Source: 'src/generated_part5.rs', lines 2490:0-2495:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   (s : Store) (a0 : Term) :
@@ -14919,7 +9246,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2dindexof_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_125_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 4157:0-4174:1 -/
+    Source: 'src/generated_part5.rs', lines 2496:0-2513:1 -/
 def generated.part5.case_125_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -14988,7 +9315,7 @@ def generated.part5.case_125_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4175:0-4180:1 -/
+    Source: 'src/generated_part5.rs', lines 2514:0-2519:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   (s : Store) (v23 : Term) (v30 : Term) (v21 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15009,7 +9336,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4181:0-4198:1 -/
+    Source: 'src/generated_part5.rs', lines 2520:0-2537:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   (s : Store) (v17 : Term) (v18 : Term) (v15 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15090,7 +9417,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4199:0-4211:1 -/
+    Source: 'src/generated_part5.rs', lines 2538:0-2550:1 -/
 def generated.part5.requires_2_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   (s : Store) (v35 : Term) (v2 : Term) (v15 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15140,7 +9467,7 @@ def generated.part5.requires_2_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5feval_5freplace_5fre]:
-    Source: 'src/generated_part5.rs', lines 4212:0-4229:1 -/
+    Source: 'src/generated_part5.rs', lines 2551:0-2568:1 -/
 def generated.part5.case_0_eo__24str_5feval_5freplace_5fre
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15201,7 +9528,7 @@ def generated.part5.case_0_eo__24str_5feval_5freplace_5fre
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24str_5feval_5freplace_5fre]:
-    Source: 'src/generated_part5.rs', lines 4230:0-4240:1 -/
+    Source: 'src/generated_part5.rs', lines 2569:0-2579:1 -/
 def generated.part5.more_0_eo__24str_5feval_5freplace_5fre
   (s : Store) (a0 : Term) (v2 : Term) (v14 : Term) (v12 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15246,7 +9573,7 @@ def generated.part5.more_0_eo__24str_5feval_5freplace_5fre
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5feval_5freplace_5fre]:
-    Source: 'src/generated_part5.rs', lines 4241:0-4262:1 -/
+    Source: 'src/generated_part5.rs', lines 2580:0-2601:1 -/
 def generated.part5.case_1_eo__24str_5feval_5freplace_5fre
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15336,7 +9663,7 @@ def generated.part5.case_1_eo__24str_5feval_5freplace_5fre
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5feval_5freplace_5fre]:
-    Source: 'src/generated_part5.rs', lines 4263:0-4275:1 -/
+    Source: 'src/generated_part5.rs', lines 2602:0-2614:1 -/
 def generated.part5.body_eo__24str_5feval_5freplace_5fre
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15397,7 +9724,7 @@ def generated.part5.body_eo__24str_5feval_5freplace_5fre
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5feval_5freplace_5fre]:
-    Source: 'src/generated_part5.rs', lines 4277:0-4282:1
+    Source: 'src/generated_part5.rs', lines 2616:0-2621:1
     Visibility: public -/
 def generated.part5.eo__24str_5feval_5freplace_5fre
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -15413,7 +9740,7 @@ def generated.part5.eo__24str_5feval_5freplace_5fre
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4283:0-4287:1 -/
+    Source: 'src/generated_part5.rs', lines 2622:0-2626:1 -/
 def generated.part5.more_3_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   (s : Store) (v15 : Term) (v12 : Term) (v9 : Term) (v34 : Term) (v2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15431,7 +9758,7 @@ def generated.part5.more_3_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4288:0-4315:1 -/
+    Source: 'src/generated_part5.rs', lines 2627:0-2654:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15531,7 +9858,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4316:0-4321:1 -/
+    Source: 'src/generated_part5.rs', lines 2655:0-2660:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15555,7 +9882,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval]:
-    Source: 'src/generated_part5.rs', lines 4323:0-4328:1
+    Source: 'src/generated_part5.rs', lines 2662:0-2667:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   (s : Store) (a0 : Term) :
@@ -15571,7 +9898,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2dreplace_2dre_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_126_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 4329:0-4346:1 -/
+    Source: 'src/generated_part5.rs', lines 2668:0-2685:1 -/
 def generated.part5.case_126_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -15640,7 +9967,7 @@ def generated.part5.case_126_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval]:
-    Source: 'src/generated_part5.rs', lines 4347:0-4359:1 -/
+    Source: 'src/generated_part5.rs', lines 2686:0-2698:1 -/
 def
   generated.part5.requires_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   (s : Store) (v38 : Term) (v2 : Term) (v15 : Term) (v12 : Term) (v9 : Term) :
@@ -15691,7 +10018,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4360:0-4376:1 -/
+    Source: 'src/generated_part5.rs', lines 2699:0-2715:1 -/
 def generated.part5.if_0_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (condition : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15733,7 +10060,7 @@ def generated.part5.if_0_eo__24str_5feval_5freplace_5fre_5fall_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4377:0-4384:1 -/
+    Source: 'src/generated_part5.rs', lines 2716:0-2723:1 -/
 def generated.part5.case_0_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 5#usize))) CheckError)
@@ -15767,7 +10094,7 @@ def generated.part5.case_0_eo__24str_5feval_5freplace_5fre_5fall_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4385:0-4402:1 -/
+    Source: 'src/generated_part5.rs', lines 2724:0-2741:1 -/
 def generated.part5.if_1_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (condition : Term) (v5 : Term) (v2 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15814,7 +10141,7 @@ def generated.part5.if_1_eo__24str_5feval_5freplace_5fre_5fall_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_2_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4403:0-4420:1 -/
+    Source: 'src/generated_part5.rs', lines 2742:0-2759:1 -/
 def generated.part5.if_2_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (condition : Term) (v5 : Term) (v2 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15861,7 +10188,7 @@ def generated.part5.if_2_eo__24str_5feval_5freplace_5fre_5fall_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_4_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4421:0-4424:1 -/
+    Source: 'src/generated_part5.rs', lines 2760:0-2763:1 -/
 def generated.part5.more_4_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (v35 : Term) (v63 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -15872,7 +10199,7 @@ def generated.part5.more_4_eo__24str_5feval_5freplace_5fre_5fall_5frec
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4425:0-4440:1 -/
+    Source: 'src/generated_part5.rs', lines 2764:0-2779:1 -/
 def generated.part5.case_2_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 5#usize))) CheckError)
@@ -15928,7 +10255,7 @@ def generated.part5.case_2_eo__24str_5feval_5freplace_5fre_5fall_5frec
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4442:0-4454:1
+    Source: 'src/generated_part5.rs', lines 2781:0-2793:1
     Visibility: public -/
 def generated.part5.eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -15939,7 +10266,7 @@ def generated.part5.eo__24str_5feval_5freplace_5fre_5fall_5frec
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 1090#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1105#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -15952,7 +10279,7 @@ def generated.part5.eo__24str_5feval_5freplace_5fre_5fall_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 1090#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1105#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -15967,7 +10294,7 @@ def generated.part5.eo__24str_5feval_5freplace_5fre_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5feval_5freplace_5fre_5fall_5frec]: loop 0:
-    Source: 'src/generated_part5.rs', lines 4456:0-4469:1 -/
+    Source: 'src/generated_part5.rs', lines 2795:0-2808:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24str_5feval_5freplace_5fre_5fall_5frec_loop
   (a4 : Term) (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -15992,7 +10319,7 @@ def generated.part5.body_eo__24str_5feval_5freplace_5fre_5fall_5frec_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4455:0-4469:1 -/
+    Source: 'src/generated_part5.rs', lines 2794:0-2808:1 -/
 @[reducible]
 def generated.part5.body_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -16003,7 +10330,7 @@ def generated.part5.body_eo__24str_5feval_5freplace_5fre_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4470:0-4486:1 -/
+    Source: 'src/generated_part5.rs', lines 2809:0-2825:1 -/
 def generated.part5.step_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Next (Array Term 5#usize)) CheckError) × Store)
@@ -16096,7 +10423,7 @@ def generated.part5.step_eo__24str_5feval_5freplace_5fre_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4487:0-4508:1 -/
+    Source: 'src/generated_part5.rs', lines 2826:0-2847:1 -/
 def generated.part5.case_1_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 5#usize))) CheckError)
@@ -16183,7 +10510,7 @@ def generated.part5.case_1_eo__24str_5feval_5freplace_5fre_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4509:0-4523:1 -/
+    Source: 'src/generated_part5.rs', lines 2848:0-2862:1 -/
 def generated.part5.more_3_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (v44 : Term) (v45 : Term) (v43 : Term) (v41 : Term) (v5 : Term)
   (v2 : Term) (a2 : Term) (v38 : Term) (a3 : Term) (v37 : Term) (v35 : Term) :
@@ -16253,7 +10580,7 @@ def generated.part5.more_3_eo__24str_5feval_5freplace_5fre_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_5_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4524:0-4550:1 -/
+    Source: 'src/generated_part5.rs', lines 2863:0-2889:1 -/
 def generated.part5.if_5_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (condition : Term) (a1 : Term) (v5 : Term) (v2 : Term)
   (a2 : Term) (a3 : Term) :
@@ -16349,7 +10676,7 @@ def generated.part5.if_5_eo__24str_5feval_5freplace_5fre_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_6_eo__24str_5feval_5freplace_5fre_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 4551:0-4565:1 -/
+    Source: 'src/generated_part5.rs', lines 2890:0-2904:1 -/
 def generated.part5.more_6_eo__24str_5feval_5freplace_5fre_5fall_5frec
   (s : Store) (v13 : Term) (v12 : Term) (v10 : Term) (v5 : Term) (v2 : Term)
   (a2 : Term) (a1 : Term) (a3 : Term) :
@@ -16428,7 +10755,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval]:
-    Source: 'src/generated_part5.rs', lines 4566:0-4577:1 -/
+    Source: 'src/generated_part5.rs', lines 2905:0-2916:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   (s : Store) (v27 : Term) (v30 : Term) (v26 : Term) (v25 : Term) (v22 : Term)
   (v23 : Term) (v9 : Term) (v19 : Term) (v2 : Term) (v15 : Term) (v12 : Term) :
@@ -16481,7 +10808,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval]:
-    Source: 'src/generated_part5.rs', lines 4578:0-4595:1 -/
+    Source: 'src/generated_part5.rs', lines 2917:0-2934:1 -/
 def
   generated.part5.requires_2_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   (s : Store) (v17 : Term) (v18 : Term) (v15 : Term) (v12 : Term) (v9 : Term)
@@ -16566,7 +10893,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval]:
-    Source: 'src/generated_part5.rs', lines 4596:0-4623:1 -/
+    Source: 'src/generated_part5.rs', lines 2935:0-2962:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -16665,7 +10992,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval]:
-    Source: 'src/generated_part5.rs', lines 4624:0-4629:1 -/
+    Source: 'src/generated_part5.rs', lines 2963:0-2968:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -16690,7 +11017,7 @@ def generated.part5.body_eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval]:
-    Source: 'src/generated_part5.rs', lines 4631:0-4636:1
+    Source: 'src/generated_part5.rs', lines 2970:0-2975:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   (s : Store) (a0 : Term) :
@@ -16707,7 +11034,7 @@ def generated.part5.eo__24eo_5fprog_5fstr_2dreplace_2dre_2dall_2deval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_127_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 4637:0-4654:1 -/
+    Source: 'src/generated_part5.rs', lines 2976:0-2993:1 -/
 def generated.part5.case_127_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -16776,7 +11103,7 @@ def generated.part5.case_127_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::cases_0_15_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 4655:0-4665:1 -/
+    Source: 'src/generated_part5.rs', lines 2994:0-3004:1 -/
 def generated.part5.cases_0_15_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -16853,7 +11180,7 @@ def generated.part5.cases_0_15_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::cases_1_1_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 4666:0-4676:1 -/
+    Source: 'src/generated_part5.rs', lines 3005:0-3015:1 -/
 def generated.part5.cases_1_1_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -16930,7 +11257,7 @@ def generated.part5.cases_1_1_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fseq_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 4677:0-4685:1 -/
+    Source: 'src/generated_part5.rs', lines 3016:0-3024:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fseq_2deval_2dop
   (s : Store) (v7 : Term) (v2 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -16963,7 +11290,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fseq_2deval_2dop
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24seq_5felement_5fof_5funit]:
-    Source: 'src/generated_part5.rs', lines 4686:0-4696:1 -/
+    Source: 'src/generated_part5.rs', lines 3025:0-3035:1 -/
 def generated.part5.case_0_eo__24seq_5felement_5fof_5funit
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -16992,7 +11319,7 @@ def generated.part5.case_0_eo__24seq_5felement_5fof_5funit
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5felement_5fof_5funit]:
-    Source: 'src/generated_part5.rs', lines 4697:0-4702:1 -/
+    Source: 'src/generated_part5.rs', lines 3036:0-3041:1 -/
 def generated.part5.body_eo__24seq_5felement_5fof_5funit
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -17016,7 +11343,7 @@ def generated.part5.body_eo__24seq_5felement_5fof_5funit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24seq_5felement_5fof_5funit]:
-    Source: 'src/generated_part5.rs', lines 4704:0-4709:1
+    Source: 'src/generated_part5.rs', lines 3043:0-3048:1
     Visibility: public -/
 def generated.part5.eo__24seq_5felement_5fof_5funit
   (s : Store) (a0 : Term) :
@@ -17032,7 +11359,7 @@ def generated.part5.eo__24seq_5felement_5fof_5funit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 4710:0-4720:1 -/
+    Source: 'src/generated_part5.rs', lines 3049:0-3059:1 -/
 def generated.part5.requires_0_eo__24seq_5feval
   (s : Store) (v7 : Term) (v8 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -17080,7 +11407,7 @@ def generated.part5.requires_0_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 4721:0-4737:1 -/
+    Source: 'src/generated_part5.rs', lines 3060:0-3076:1 -/
 def generated.part5.case_0_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -17111,7 +11438,7 @@ def generated.part5.case_0_eo__24seq_5feval
               if b1
               then ok (core.result.Result.Ok none, s1)
               else
-                let (r3, s2) ← generated.part4.eo__24is_5fseq_5fconst s1 v5
+                let (r3, s2) ← generated.part3.eo__24is_5fseq_5fconst s1 v5
                 match r3 with
                 | core.result.Result.Ok v7 =>
                   let (r4, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -17134,7 +11461,7 @@ def generated.part5.case_0_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 4738:0-4751:1 -/
+    Source: 'src/generated_part5.rs', lines 3077:0-3090:1 -/
 def generated.part5.case_1_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -17168,7 +11495,7 @@ def generated.part5.case_1_eo__24seq_5feval
                   kind.EvalOp.ListSingletonIntro s3
               match r3 with
               | core.result.Result.Ok v5 =>
-                let (r4, s5) ← generated.part4.eo__24str_5fvalue_5flen s4 v5
+                let (r4, s5) ← generated.part3.eo__24str_5fvalue_5flen s4 v5
                 match r4 with
                 | core.result.Result.Ok v6 =>
                   ok (core.result.Result.Ok (some v6), s5)
@@ -17180,7 +11507,7 @@ def generated.part5.case_1_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 4752:0-4755:1 -/
+    Source: 'src/generated_part5.rs', lines 3091:0-3094:1 -/
 def generated.part5.more_1_eo__24seq_5feval
   (s : Store) (v7 : Term) (v14 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -17193,7 +11520,7 @@ def generated.part5.more_1_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4756:0-4770:1 -/
+    Source: 'src/generated_part5.rs', lines 3095:0-3109:1 -/
 def generated.part5.case_0_eo__24seq_5fsubsequence_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -17245,7 +11572,7 @@ def generated.part5.case_0_eo__24seq_5fsubsequence_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4771:0-4777:1 -/
+    Source: 'src/generated_part5.rs', lines 3110:0-3116:1 -/
 def generated.part5.case_1_eo__24seq_5fsubsequence_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -17274,7 +11601,7 @@ def generated.part5.case_1_eo__24seq_5fsubsequence_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_3_eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4778:0-4800:1 -/
+    Source: 'src/generated_part5.rs', lines 3117:0-3139:1 -/
 def generated.part5.case_3_eo__24seq_5fsubsequence_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -17370,7 +11697,7 @@ def generated.part5.case_3_eo__24seq_5fsubsequence_5frec
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4802:0-4814:1
+    Source: 'src/generated_part5.rs', lines 3141:0-3153:1
     Visibility: public -/
 def generated.part5.eo__24seq_5fsubsequence_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -17380,7 +11707,7 @@ def generated.part5.eo__24seq_5fsubsequence_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1018#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1033#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -17391,7 +11718,7 @@ def generated.part5.eo__24seq_5fsubsequence_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1018#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1033#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -17406,7 +11733,7 @@ def generated.part5.eo__24seq_5fsubsequence_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5fsubsequence_5frec]: loop 0:
-    Source: 'src/generated_part5.rs', lines 4816:0-4827:1 -/
+    Source: 'src/generated_part5.rs', lines 3155:0-3166:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24seq_5fsubsequence_5frec_loop
   (a2 : Term) (s : Store) (a0 : Term) (a1 : Term) :
@@ -17426,7 +11753,7 @@ def generated.part5.body_eo__24seq_5fsubsequence_5frec_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4815:0-4827:1 -/
+    Source: 'src/generated_part5.rs', lines 3154:0-3166:1 -/
 @[reducible]
 def generated.part5.body_eo__24seq_5fsubsequence_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -17436,7 +11763,7 @@ def generated.part5.body_eo__24seq_5fsubsequence_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4828:0-4841:1 -/
+    Source: 'src/generated_part5.rs', lines 3167:0-3180:1 -/
 def generated.part5.step_eo__24seq_5fsubsequence_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Next (Array Term 3#usize)) CheckError) × Store)
@@ -17517,7 +11844,7 @@ def generated.part5.step_eo__24seq_5fsubsequence_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4842:0-4862:1 -/
+    Source: 'src/generated_part5.rs', lines 3181:0-3201:1 -/
 def generated.part5.case_2_eo__24seq_5fsubsequence_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -17605,7 +11932,7 @@ def generated.part5.case_2_eo__24seq_5fsubsequence_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24seq_5fsubsequence_5frec]:
-    Source: 'src/generated_part5.rs', lines 4863:0-4871:1 -/
+    Source: 'src/generated_part5.rs', lines 3202:0-3210:1 -/
 def generated.part5.more_0_eo__24seq_5fsubsequence_5frec
   (s : Store) (v12 : Term) (v14 : Term) (a1 : Term) (v3 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -17646,7 +11973,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::if_2_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 4872:0-4891:1 -/
+    Source: 'src/generated_part5.rs', lines 3211:0-3230:1 -/
 def generated.part5.if_2_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -17706,7 +12033,7 @@ def generated.part5.if_2_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_3_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 4892:0-4913:1 -/
+    Source: 'src/generated_part5.rs', lines 3231:0-3252:1 -/
 def generated.part5.case_3_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -17791,7 +12118,7 @@ def generated.part5.case_3_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24seq_5ffind]:
-    Source: 'src/generated_part5.rs', lines 4914:0-4917:1 -/
+    Source: 'src/generated_part5.rs', lines 3253:0-3256:1 -/
 def generated.part5.case_0_eo__24seq_5ffind
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -17803,7 +12130,7 @@ def generated.part5.case_0_eo__24seq_5ffind
   else ok (core.result.Result.Ok (some a2), s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24seq_5ffind]:
-    Source: 'src/generated_part5.rs', lines 4918:0-4930:1 -/
+    Source: 'src/generated_part5.rs', lines 3257:0-3269:1 -/
 def generated.part5.case_1_eo__24seq_5ffind
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -17845,7 +12172,7 @@ def generated.part5.case_1_eo__24seq_5ffind
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 4931:0-4935:1 -/
+    Source: 'src/generated_part5.rs', lines 3270:0-3274:1 -/
 def generated.part5.case_0_eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -17863,7 +12190,7 @@ def generated.part5.case_0_eo__24seq_5fis_5fprefix
     | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 4936:0-4958:1 -/
+    Source: 'src/generated_part5.rs', lines 3275:0-3297:1 -/
 def generated.part5.case_1_eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -17939,7 +12266,7 @@ def generated.part5.case_1_eo__24seq_5fis_5fprefix
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 4959:0-4973:1 -/
+    Source: 'src/generated_part5.rs', lines 3298:0-3312:1 -/
 def generated.part5.if_0_eo__24seq_5fis_5fprefix
   (s : Store) (condition : Term) (v9 : Term) (v20 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -17970,7 +12297,7 @@ def generated.part5.if_0_eo__24seq_5fis_5fprefix
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 4974:0-4980:1 -/
+    Source: 'src/generated_part5.rs', lines 3313:0-3319:1 -/
 def generated.part5.requires_1_eo__24seq_5fis_5fprefix
   (s : Store) (v26 : Term) (v27 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -17995,7 +12322,7 @@ def generated.part5.requires_1_eo__24seq_5fis_5fprefix
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 4981:0-4989:1 -/
+    Source: 'src/generated_part5.rs', lines 3320:0-3328:1 -/
 def generated.part5.more_2_eo__24seq_5fis_5fprefix
   (s : Store) (v19 : Term) (v9 : Term) (v20 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -18032,7 +12359,7 @@ def generated.part5.more_2_eo__24seq_5fis_5fprefix
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 4990:0-5019:1 -/
+    Source: 'src/generated_part5.rs', lines 3329:0-3358:1 -/
 def generated.part5.case_2_eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -18134,7 +12461,7 @@ def generated.part5.case_2_eo__24seq_5fis_5fprefix
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_3_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 5020:0-5032:1 -/
+    Source: 'src/generated_part5.rs', lines 3359:0-3371:1 -/
 def generated.part5.case_3_eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -18175,7 +12502,7 @@ def generated.part5.case_3_eo__24seq_5fis_5fprefix
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_4_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 5033:0-5061:1 -/
+    Source: 'src/generated_part5.rs', lines 3372:0-3400:1 -/
 def generated.part5.case_4_eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -18277,7 +12604,7 @@ def generated.part5.case_4_eo__24seq_5fis_5fprefix
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 5062:0-5074:1 -/
+    Source: 'src/generated_part5.rs', lines 3401:0-3413:1 -/
 def generated.part5.step_eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Next (Array Term 2#usize)) CheckError) × Store)
@@ -18354,7 +12681,7 @@ def generated.part5.step_eo__24seq_5fis_5fprefix
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5fis_5fprefix]: loop 0:
-    Source: 'src/generated_part5.rs', lines 5076:0-5086:1 -/
+    Source: 'src/generated_part5.rs', lines 3415:0-3425:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24seq_5fis_5fprefix_loop
   (a1 : Term) (s : Store) (a0 : Term) :
@@ -18373,7 +12700,7 @@ def generated.part5.body_eo__24seq_5fis_5fprefix_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 5075:0-5086:1 -/
+    Source: 'src/generated_part5.rs', lines 3414:0-3425:1 -/
 @[reducible]
 def generated.part5.body_eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -18382,7 +12709,7 @@ def generated.part5.body_eo__24seq_5fis_5fprefix
   generated.part5.body_eo__24seq_5fis_5fprefix_loop a1 s a0
 
 /-- [pathos_compiled_checker::generated::part5::eo__24seq_5fis_5fprefix]:
-    Source: 'src/generated_part5.rs', lines 5088:0-5100:1
+    Source: 'src/generated_part5.rs', lines 3427:0-3439:1
     Visibility: public -/
 def generated.part5.eo__24seq_5fis_5fprefix
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -18392,7 +12719,7 @@ def generated.part5.eo__24seq_5fis_5fprefix
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 1017#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1032#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -18403,7 +12730,7 @@ def generated.part5.eo__24seq_5fis_5fprefix
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 1017#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1032#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -18419,7 +12746,7 @@ def generated.part5.eo__24seq_5fis_5fprefix
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24seq_5ffind]:
-    Source: 'src/generated_part5.rs', lines 5102:0-5114:1
+    Source: 'src/generated_part5.rs', lines 3441:0-3453:1
     Visibility: public -/
 def generated.part5.eo__24seq_5ffind
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -18429,7 +12756,7 @@ def generated.part5.eo__24seq_5ffind
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 1015#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1030#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -18439,7 +12766,7 @@ def generated.part5.eo__24seq_5ffind
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 1015#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1030#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -18454,7 +12781,7 @@ def generated.part5.eo__24seq_5ffind
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5ffind]:
-    Source: 'src/generated_part5.rs', lines 5115:0-5126:1 -/
+    Source: 'src/generated_part5.rs', lines 3454:0-3465:1 -/
 def generated.part5.body_eo__24seq_5ffind
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18514,7 +12841,7 @@ def generated.part5.body_eo__24seq_5ffind
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24seq_5ffind]:
-    Source: 'src/generated_part5.rs', lines 5127:0-5145:1 -/
+    Source: 'src/generated_part5.rs', lines 3466:0-3484:1 -/
 def generated.part5.case_2_eo__24seq_5ffind
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -18581,7 +12908,7 @@ def generated.part5.case_2_eo__24seq_5ffind
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24seq_5ffind]:
-    Source: 'src/generated_part5.rs', lines 5146:0-5160:1 -/
+    Source: 'src/generated_part5.rs', lines 3485:0-3499:1 -/
 def generated.part5.if_0_eo__24seq_5ffind
   (s : Store) (condition : Term) (a2 : Term) (v2 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18616,7 +12943,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::requires_3_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5161:0-5174:1 -/
+    Source: 'src/generated_part5.rs', lines 3500:0-3513:1 -/
 def generated.part5.requires_3_eo__24seq_5feval
   (s : Store) (v9 : Term) (v10 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18683,7 +13010,7 @@ def generated.part5.requires_3_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_4_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5175:0-5183:1 -/
+    Source: 'src/generated_part5.rs', lines 3514:0-3522:1 -/
 def generated.part5.requires_4_eo__24seq_5feval
   (s : Store) (v7 : Term) (v8 : Term) (v2 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18701,7 +13028,7 @@ def generated.part5.requires_4_eo__24seq_5feval
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24is_5fseq_5fconst s v2
+        let (r1, s1) ← generated.part3.eo__24is_5fseq_5fconst s v2
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean true)
@@ -18717,7 +13044,7 @@ def generated.part5.requires_4_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_4_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5184:0-5200:1 -/
+    Source: 'src/generated_part5.rs', lines 3523:0-3539:1 -/
 def generated.part5.case_4_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -18749,7 +13076,7 @@ def generated.part5.case_4_eo__24seq_5feval
               if b1
               then ok (core.result.Result.Ok none, s1)
               else
-                let (r3, s2) ← generated.part4.eo__24is_5fseq_5fconst s1 v5
+                let (r3, s2) ← generated.part3.eo__24is_5fseq_5fconst s1 v5
                 match r3 with
                 | core.result.Result.Ok v7 =>
                   let (r4, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -18772,7 +13099,7 @@ def generated.part5.case_4_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_5_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5201:0-5226:1 -/
+    Source: 'src/generated_part5.rs', lines 3540:0-3565:1 -/
 def generated.part5.if_5_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18869,7 +13196,7 @@ def generated.part5.if_5_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_6_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5227:0-5254:1 -/
+    Source: 'src/generated_part5.rs', lines 3566:0-3593:1 -/
 def generated.part5.if_6_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -18932,7 +13259,7 @@ def generated.part5.if_6_eo__24seq_5feval
                   match r6 with
                   | core.result.Result.Ok v7 =>
                     let (r7, s9) ←
-                      generated.part4.eo__24str_5fvalue_5flen s8 v5
+                      generated.part3.eo__24str_5fvalue_5flen s8 v5
                     match r7 with
                     | core.result.Result.Ok v9 =>
                       let s10 ←
@@ -18942,7 +13269,7 @@ def generated.part5.if_6_eo__24seq_5feval
                       match r8 with
                       | core.result.Result.Ok v10 =>
                         let (r9, s12) ←
-                          generated.part4.eo__24str_5fvalue_5flen s11 v8
+                          generated.part3.eo__24str_5fvalue_5flen s11 v8
                         match r9 with
                         | core.result.Result.Ok v11 =>
                           let (r10, s13) ←
@@ -18978,7 +13305,7 @@ def generated.part5.if_6_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_7_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5255:0-5264:1 -/
+    Source: 'src/generated_part5.rs', lines 3594:0-3603:1 -/
 def generated.part5.more_7_eo__24seq_5feval
   (s : Store) (v46 : Term) (v2 : Term) (v8 : Term) (v5 : Term) (v45 : Term)
   (v22 : Term) (v44 : Term) (v21 : Term) :
@@ -18989,7 +13316,7 @@ def generated.part5.more_7_eo__24seq_5feval
     generated.part0.Store.builtin_list s kind.EvalOp.ListSingletonIntro s1
   match r with
   | core.result.Result.Ok v =>
-    let (r1, s3) ← generated.part4.eo__24str_5fvalue_5flen s2 v8
+    let (r1, s3) ← generated.part3.eo__24str_5fvalue_5flen s2 v8
     match r1 with
     | core.result.Result.Ok v1 =>
       let s4 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
@@ -19026,7 +13353,7 @@ def generated.part5.more_7_eo__24seq_5feval
   | core.result.Result.Err _ => ok (r, s2)
 
 /-- [pathos_compiled_checker::generated::part5::if_8_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5265:0-5288:1 -/
+    Source: 'src/generated_part5.rs', lines 3604:0-3627:1 -/
 def generated.part5.if_8_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19113,7 +13440,7 @@ def generated.part5.if_8_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_9_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5289:0-5302:1 -/
+    Source: 'src/generated_part5.rs', lines 3628:0-3641:1 -/
 def generated.part5.requires_9_eo__24seq_5feval
   (s : Store) (v12 : Term) (v13 : Term) (v8 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19178,7 +13505,7 @@ def generated.part5.requires_9_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_10_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5303:0-5311:1 -/
+    Source: 'src/generated_part5.rs', lines 3642:0-3650:1 -/
 def generated.part5.requires_10_eo__24seq_5feval
   (s : Store) (v10 : Term) (v11 : Term) (v5 : Term) (v8 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19196,7 +13523,7 @@ def generated.part5.requires_10_eo__24seq_5feval
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24is_5fseq_5fconst s v5
+        let (r1, s1) ← generated.part3.eo__24is_5fseq_5fconst s v5
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean true)
@@ -19212,7 +13539,7 @@ def generated.part5.requires_10_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_5_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5312:0-5331:1 -/
+    Source: 'src/generated_part5.rs', lines 3651:0-3670:1 -/
 def generated.part5.case_5_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -19252,7 +13579,7 @@ def generated.part5.case_5_eo__24seq_5feval
                   then ok (core.result.Result.Ok none, s1)
                   else
                     let (r4, s2) ←
-                      generated.part4.eo__24is_5fseq_5fconst s1 v8
+                      generated.part3.eo__24is_5fseq_5fconst s1 v8
                     match r4 with
                     | core.result.Result.Ok v10 =>
                       let (r5, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -19277,7 +13604,7 @@ def generated.part5.case_5_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24seq_5feval_5freplace_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 5332:0-5346:1 -/
+    Source: 'src/generated_part5.rs', lines 3671:0-3685:1 -/
 def generated.part5.case_0_eo__24seq_5feval_5freplace_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 5#usize))) CheckError)
@@ -19329,7 +13656,7 @@ def generated.part5.case_0_eo__24seq_5feval_5freplace_5fall_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24seq_5feval_5freplace_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 5347:0-5362:1 -/
+    Source: 'src/generated_part5.rs', lines 3686:0-3701:1 -/
 def generated.part5.case_2_eo__24seq_5feval_5freplace_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 5#usize))) CheckError)
@@ -19385,7 +13712,7 @@ def generated.part5.case_2_eo__24seq_5feval_5freplace_5fall_5frec
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24seq_5feval_5freplace_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 5364:0-5376:1
+    Source: 'src/generated_part5.rs', lines 3703:0-3715:1
     Visibility: public -/
 def generated.part5.eo__24seq_5feval_5freplace_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -19396,7 +13723,7 @@ def generated.part5.eo__24seq_5feval_5freplace_5fall_5frec
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 1014#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1029#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -19409,7 +13736,7 @@ def generated.part5.eo__24seq_5feval_5freplace_5fall_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 1014#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1029#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -19424,7 +13751,7 @@ def generated.part5.eo__24seq_5feval_5freplace_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5feval_5freplace_5fall_5frec]: loop 0:
-    Source: 'src/generated_part5.rs', lines 5378:0-5391:1 -/
+    Source: 'src/generated_part5.rs', lines 3717:0-3730:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24seq_5feval_5freplace_5fall_5frec_loop
   (a4 : Term) (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
@@ -19449,7 +13776,7 @@ def generated.part5.body_eo__24seq_5feval_5freplace_5fall_5frec_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5feval_5freplace_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 5377:0-5391:1 -/
+    Source: 'src/generated_part5.rs', lines 3716:0-3730:1 -/
 @[reducible]
 def generated.part5.body_eo__24seq_5feval_5freplace_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -19460,7 +13787,7 @@ def generated.part5.body_eo__24seq_5feval_5freplace_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24seq_5feval_5freplace_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 5392:0-5408:1 -/
+    Source: 'src/generated_part5.rs', lines 3731:0-3747:1 -/
 def generated.part5.step_eo__24seq_5feval_5freplace_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Next (Array Term 5#usize)) CheckError) × Store)
@@ -19553,7 +13880,7 @@ def generated.part5.step_eo__24seq_5feval_5freplace_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24seq_5feval_5freplace_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 5409:0-5429:1 -/
+    Source: 'src/generated_part5.rs', lines 3748:0-3768:1 -/
 def generated.part5.case_1_eo__24seq_5feval_5freplace_5fall_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 5#usize))) CheckError)
@@ -19635,7 +13962,7 @@ def generated.part5.case_1_eo__24seq_5feval_5freplace_5fall_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24seq_5feval_5freplace_5fall_5frec]:
-    Source: 'src/generated_part5.rs', lines 5430:0-5450:1 -/
+    Source: 'src/generated_part5.rs', lines 3769:0-3789:1 -/
 def generated.part5.if_0_eo__24seq_5feval_5freplace_5fall_5frec
   (s : Store) (condition : Term) (a4 : Term) (v2 : Term) (a1 : Term)
   (a2 : Term) (v5 : Term) :
@@ -19708,7 +14035,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::if_11_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5451:0-5473:1 -/
+    Source: 'src/generated_part5.rs', lines 3790:0-3812:1 -/
 def generated.part5.if_11_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19762,7 +14089,7 @@ def generated.part5.if_11_eo__24seq_5feval
                       match r8 with
                       | core.result.Result.Ok v11 =>
                         let (r9, s12) ←
-                          generated.part4.eo__24str_5fvalue_5flen s11 v5
+                          generated.part3.eo__24str_5fvalue_5flen s11 v5
                         match r9 with
                         | core.result.Result.Ok v12 =>
                           let (r10, s13) ←
@@ -19792,7 +14119,7 @@ def generated.part5.if_11_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_12_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5474:0-5483:1 -/
+    Source: 'src/generated_part5.rs', lines 3813:0-3822:1 -/
 def generated.part5.requires_12_eo__24seq_5feval
   (s : Store) (v10 : Term) (v11 : Term) (v5 : Term) (v8 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19810,7 +14137,7 @@ def generated.part5.requires_12_eo__24seq_5feval
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v5
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v5
         match r1 with
         | core.result.Result.Ok v1 =>
           let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
@@ -19832,7 +14159,7 @@ def generated.part5.requires_12_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_6_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5484:0-5503:1 -/
+    Source: 'src/generated_part5.rs', lines 3823:0-3842:1 -/
 def generated.part5.case_6_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -19872,7 +14199,7 @@ def generated.part5.case_6_eo__24seq_5feval
                   then ok (core.result.Result.Ok none, s1)
                   else
                     let (r4, s2) ←
-                      generated.part4.eo__24is_5fseq_5fconst s1 v8
+                      generated.part3.eo__24is_5fseq_5fconst s1 v8
                     match r4 with
                     | core.result.Result.Ok v10 =>
                       let (r5, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -19897,7 +14224,7 @@ def generated.part5.case_6_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_13_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5504:0-5523:1 -/
+    Source: 'src/generated_part5.rs', lines 3843:0-3862:1 -/
 def generated.part5.if_13_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19933,7 +14260,7 @@ def generated.part5.if_13_eo__24seq_5feval
           | core.result.Result.Err _ => ok (r2, s3)
         | core.result.Result.Err _ => ok (r1, s1)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v8
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v8
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.constant s1 schema.Constructor.eo_str_2e_2b_2b
@@ -19956,7 +14283,7 @@ def generated.part5.if_13_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_14_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5524:0-5542:1 -/
+    Source: 'src/generated_part5.rs', lines 3863:0-3881:1 -/
 def generated.part5.if_14_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v2 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -19977,7 +14304,7 @@ def generated.part5.if_14_eo__24seq_5feval
         | core.result.Result.Ok _ => ok (r1, s1)
         | core.result.Result.Err _ => ok (r1, s1)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v8
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v8
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 1#usize [ v1 ]))
@@ -20010,7 +14337,7 @@ def generated.part5.if_14_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_15_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5543:0-5558:1 -/
+    Source: 'src/generated_part5.rs', lines 3882:0-3897:1 -/
 def generated.part5.if_15_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v2 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20031,7 +14358,7 @@ def generated.part5.if_15_eo__24seq_5feval
         | core.result.Result.Ok _ => ok (r1, s1)
         | core.result.Result.Err _ => ok (r1, s1)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v8
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v8
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 2#usize [ v2, v1 ]))
@@ -20048,7 +14375,7 @@ def generated.part5.if_15_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_16_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5559:0-5566:1 -/
+    Source: 'src/generated_part5.rs', lines 3898:0-3905:1 -/
 def generated.part5.requires_16_eo__24seq_5feval
   (s : Store) (v12 : Term) (v13 : Term) (v2 : Term) (v8 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20079,7 +14406,7 @@ def generated.part5.requires_16_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_17_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5567:0-5575:1 -/
+    Source: 'src/generated_part5.rs', lines 3906:0-3914:1 -/
 def generated.part5.requires_17_eo__24seq_5feval
   (s : Store) (v10 : Term) (v11 : Term) (v5 : Term) (v2 : Term) (v8 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20097,7 +14424,7 @@ def generated.part5.requires_17_eo__24seq_5feval
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24is_5fseq_5fconst s v5
+        let (r1, s1) ← generated.part3.eo__24is_5fseq_5fconst s v5
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean true)
@@ -20113,7 +14440,7 @@ def generated.part5.requires_17_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_7_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5576:0-5595:1 -/
+    Source: 'src/generated_part5.rs', lines 3915:0-3934:1 -/
 def generated.part5.case_7_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -20153,7 +14480,7 @@ def generated.part5.case_7_eo__24seq_5feval
                   then ok (core.result.Result.Ok none, s1)
                   else
                     let (r4, s2) ←
-                      generated.part4.eo__24is_5fseq_5fconst s1 v8
+                      generated.part3.eo__24is_5fseq_5fconst s1 v8
                     match r4 with
                     | core.result.Result.Ok v10 =>
                       let (r5, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -20178,7 +14505,7 @@ def generated.part5.case_7_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_18_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5596:0-5615:1 -/
+    Source: 'src/generated_part5.rs', lines 3935:0-3954:1 -/
 def generated.part5.if_18_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20238,7 +14565,7 @@ def generated.part5.if_18_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_19_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5616:0-5638:1 -/
+    Source: 'src/generated_part5.rs', lines 3955:0-3977:1 -/
 def generated.part5.if_19_eo__24seq_5feval
   (s : Store) (condition : Term) (v2 : Term) (v8 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20278,7 +14605,7 @@ def generated.part5.if_19_eo__24seq_5feval
         let (r1, s1) ← Store.literal s (lit.Lit.Numeral i)
         match r1 with
         | core.result.Result.Ok v1 =>
-          let (r2, s2) ← generated.part4.eo__24str_5fvalue_5flen s1 v8
+          let (r2, s2) ← generated.part3.eo__24str_5fvalue_5flen s1 v8
           match r2 with
           | core.result.Result.Ok v3 =>
             let s3 ← lift (Array.to_slice (Array.make 1#usize [ v5 ]))
@@ -20314,7 +14641,7 @@ def generated.part5.if_19_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_20_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5639:0-5660:1 -/
+    Source: 'src/generated_part5.rs', lines 3978:0-3999:1 -/
 def generated.part5.if_20_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v2 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20350,14 +14677,14 @@ def generated.part5.if_20_eo__24seq_5feval
           | core.result.Result.Err _ => ok (r2, s3)
         | core.result.Result.Err _ => ok (r1, s1)
       else
-        let (r1, s1) ← generated.part4.eo__24str_5fvalue_5flen s v2
+        let (r1, s1) ← generated.part3.eo__24str_5fvalue_5flen s v2
         match r1 with
         | core.result.Result.Ok v1 =>
           let s2 ← lift (Array.to_slice (Array.make 2#usize [ v5, v1 ]))
           let (r2, s3) ← Store.builtin_core s1 kind.EvalOp.Add s2
           match r2 with
           | core.result.Result.Ok v3 =>
-            let (r3, s4) ← generated.part4.eo__24str_5fvalue_5flen s3 v8
+            let (r3, s4) ← generated.part3.eo__24str_5fvalue_5flen s3 v8
             match r3 with
             | core.result.Result.Ok v4 =>
               let (r4, s5) ←
@@ -20384,7 +14711,7 @@ def generated.part5.if_20_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_21_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5661:0-5667:1 -/
+    Source: 'src/generated_part5.rs', lines 4000:0-4006:1 -/
 def generated.part5.more_21_eo__24seq_5feval
   (s : Store) (v49 : Term) (v8 : Term) (v2 : Term) (v5 : Term) (v31 : Term)
   (v47 : Term) (v20 : Term) (v30 : Term) (v19 : Term) :
@@ -20415,7 +14742,7 @@ def generated.part5.more_21_eo__24seq_5feval
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::if_22_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5668:0-5691:1 -/
+    Source: 'src/generated_part5.rs', lines 4007:0-4030:1 -/
 def generated.part5.if_22_eo__24seq_5feval
   (s : Store) (condition : Term) (v8 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20449,7 +14776,7 @@ def generated.part5.if_22_eo__24seq_5feval
                 match r5 with
                 | core.result.Result.Ok v7 =>
                   let (r6, s7) ←
-                    generated.part4.eo__24str_5fvalue_5flen s6 v8
+                    generated.part3.eo__24str_5fvalue_5flen s6 v8
                   match r6 with
                   | core.result.Result.Ok v9 =>
                     let s8 ←
@@ -20475,7 +14802,7 @@ def generated.part5.if_22_eo__24seq_5feval
                           match r10 with
                           | core.result.Result.Ok v13 =>
                             let (r11, s15) ←
-                              generated.part4.eo__24str_5fvalue_5flen s14 v8
+                              generated.part3.eo__24str_5fvalue_5flen s14 v8
                             match r11 with
                             | core.result.Result.Ok v14 =>
                               let s16 ←
@@ -20502,7 +14829,7 @@ def generated.part5.if_22_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_23_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5692:0-5703:1 -/
+    Source: 'src/generated_part5.rs', lines 4031:0-4042:1 -/
 def generated.part5.requires_23_eo__24seq_5feval
   (s : Store) (v12 : Term) (v13 : Term) (v5 : Term) (v8 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20524,7 +14851,7 @@ def generated.part5.requires_23_eo__24seq_5feval
         let (r1, s2) ← Store.builtin_core s kind.EvalOp.IsNeg s1
         match r1 with
         | core.result.Result.Ok v1 =>
-          let (r2, s3) ← generated.part4.eo__24str_5fvalue_5flen s2 v8
+          let (r2, s3) ← generated.part3.eo__24str_5fvalue_5flen s2 v8
           match r2 with
           | core.result.Result.Ok v3 =>
             let s4 ← lift (Array.to_slice (Array.make 2#usize [ v3, v5 ]))
@@ -20553,7 +14880,7 @@ def generated.part5.requires_23_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_24_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5704:0-5712:1 -/
+    Source: 'src/generated_part5.rs', lines 4043:0-4051:1 -/
 def generated.part5.requires_24_eo__24seq_5feval
   (s : Store) (v10 : Term) (v11 : Term) (v2 : Term) (v5 : Term) (v8 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20571,7 +14898,7 @@ def generated.part5.requires_24_eo__24seq_5feval
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24is_5fseq_5fconst s v2
+        let (r1, s1) ← generated.part3.eo__24is_5fseq_5fconst s v2
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean true)
@@ -20587,7 +14914,7 @@ def generated.part5.requires_24_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_8_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5713:0-5732:1 -/
+    Source: 'src/generated_part5.rs', lines 4052:0-4071:1 -/
 def generated.part5.case_8_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -20627,7 +14954,7 @@ def generated.part5.case_8_eo__24seq_5feval
                   then ok (core.result.Result.Ok none, s1)
                   else
                     let (r4, s2) ←
-                      generated.part4.eo__24is_5fseq_5fconst s1 v8
+                      generated.part3.eo__24is_5fseq_5fconst s1 v8
                     match r4 with
                     | core.result.Result.Ok v10 =>
                       let (r5, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -20652,7 +14979,7 @@ def generated.part5.case_8_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_9_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5733:0-5751:1 -/
+    Source: 'src/generated_part5.rs', lines 4072:0-4090:1 -/
 def generated.part5.case_9_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -20726,7 +15053,7 @@ def generated.part5.case_9_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_25_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5752:0-5766:1 -/
+    Source: 'src/generated_part5.rs', lines 4091:0-4105:1 -/
 def generated.part5.requires_25_eo__24seq_5feval
   (s : Store) (v9 : Term) (v10 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20799,7 +15126,7 @@ def generated.part5.requires_25_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_26_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5767:0-5775:1 -/
+    Source: 'src/generated_part5.rs', lines 4106:0-4114:1 -/
 def generated.part5.requires_26_eo__24seq_5feval
   (s : Store) (v7 : Term) (v8 : Term) (v2 : Term) (v5 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20817,7 +15144,7 @@ def generated.part5.requires_26_eo__24seq_5feval
       then let t ← Store.stuck s
            ok (core.result.Result.Ok t, s)
       else
-        let (r1, s1) ← generated.part4.eo__24is_5fseq_5fconst s v2
+        let (r1, s1) ← generated.part3.eo__24is_5fseq_5fconst s v2
         match r1 with
         | core.result.Result.Ok v1 =>
           let (r2, s2) ← Store.literal s1 (lit.Lit.Boolean true)
@@ -20833,7 +15160,7 @@ def generated.part5.requires_26_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_10_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5776:0-5792:1 -/
+    Source: 'src/generated_part5.rs', lines 4115:0-4131:1 -/
 def generated.part5.case_10_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -20865,7 +15192,7 @@ def generated.part5.case_10_eo__24seq_5feval
               if b1
               then ok (core.result.Result.Ok none, s1)
               else
-                let (r3, s2) ← generated.part4.eo__24is_5fseq_5fconst s1 v5
+                let (r3, s2) ← generated.part3.eo__24is_5fseq_5fconst s1 v5
                 match r3 with
                 | core.result.Result.Ok v7 =>
                   let (r4, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -20888,7 +15215,7 @@ def generated.part5.case_10_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_27_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5793:0-5813:1 -/
+    Source: 'src/generated_part5.rs', lines 4132:0-4152:1 -/
 def generated.part5.if_27_eo__24seq_5feval
   (s : Store) (condition : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -20954,7 +15281,7 @@ def generated.part5.if_27_eo__24seq_5feval
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_11_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5814:0-5833:1 -/
+    Source: 'src/generated_part5.rs', lines 4153:0-4172:1 -/
 def generated.part5.case_11_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21034,7 +15361,7 @@ def generated.part5.case_11_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_28_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5834:0-5845:1 -/
+    Source: 'src/generated_part5.rs', lines 4173:0-4184:1 -/
 def generated.part5.requires_28_eo__24seq_5feval
   (s : Store) (v4 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -21090,7 +15417,7 @@ def generated.part5.requires_28_eo__24seq_5feval
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_12_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5846:0-5859:1 -/
+    Source: 'src/generated_part5.rs', lines 4185:0-4198:1 -/
 def generated.part5.case_12_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21114,7 +15441,7 @@ def generated.part5.case_12_eo__24seq_5feval
           if b1
           then ok (core.result.Result.Ok none, s1)
           else
-            let (r2, s2) ← generated.part4.eo__24is_5fseq_5fconst s1 v2
+            let (r2, s2) ← generated.part3.eo__24is_5fseq_5fconst s1 v2
             match r2 with
             | core.result.Result.Ok v4 =>
               let (r3, s3) ← Store.literal s2 (lit.Lit.Boolean true)
@@ -21133,7 +15460,7 @@ def generated.part5.case_12_eo__24seq_5feval
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_13_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5860:0-5862:1 -/
+    Source: 'src/generated_part5.rs', lines 4199:0-4201:1 -/
 def generated.part5.case_13_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21141,7 +15468,7 @@ def generated.part5.case_13_eo__24seq_5feval
   ok (core.result.Result.Ok (some a0), s)
 
 /-- [pathos_compiled_checker::generated::part5::cases_0_1_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5863:0-5871:1 -/
+    Source: 'src/generated_part5.rs', lines 4202:0-4210:1 -/
 def generated.part5.cases_0_1_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21194,7 +15521,7 @@ def generated.part5.cases_0_1_eo__24seq_5feval
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5873:0-5885:1
+    Source: 'src/generated_part5.rs', lines 4212:0-4224:1
     Visibility: public -/
 def generated.part5.eo__24seq_5feval
   (s : Store) (a0 : Term) :
@@ -21204,7 +15531,7 @@ def generated.part5.eo__24seq_5feval
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1013#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1028#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -21214,7 +15541,7 @@ def generated.part5.eo__24seq_5feval
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1013#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1028#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -21229,7 +15556,7 @@ def generated.part5.eo__24seq_5feval
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5886:0-5892:1 -/
+    Source: 'src/generated_part5.rs', lines 4225:0-4231:1 -/
 def generated.part5.body_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -21260,7 +15587,7 @@ def generated.part5.body_eo__24seq_5feval
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5893:0-5914:1 -/
+    Source: 'src/generated_part5.rs', lines 4232:0-4253:1 -/
 def generated.part5.case_2_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21359,7 +15686,7 @@ def generated.part5.case_2_eo__24seq_5feval
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::cases_0_0_eo__24seq_5feval]:
-    Source: 'src/generated_part5.rs', lines 5915:0-5925:1 -/
+    Source: 'src/generated_part5.rs', lines 4254:0-4264:1 -/
 def generated.part5.cases_0_0_eo__24seq_5feval
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21429,7 +15756,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fseq_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 5926:0-5941:1 -/
+    Source: 'src/generated_part5.rs', lines 4265:0-4280:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fseq_2deval_2dop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21478,7 +15805,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fseq_2deval_2dop
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fseq_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 5942:0-5947:1 -/
+    Source: 'src/generated_part5.rs', lines 4281:0-4286:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fseq_2deval_2dop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -21502,7 +15829,7 @@ def generated.part5.body_eo__24eo_5fprog_5fseq_2deval_2dop
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fseq_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 5949:0-5954:1
+    Source: 'src/generated_part5.rs', lines 4288:0-4293:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fseq_2deval_2dop
   (s : Store) (a0 : Term) :
@@ -21518,7 +15845,7 @@ def generated.part5.eo__24eo_5fprog_5fseq_2deval_2dop
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_128_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 5955:0-5972:1 -/
+    Source: 'src/generated_part5.rs', lines 4294:0-4311:1 -/
 def generated.part5.case_128_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21584,7 +15911,7 @@ def generated.part5.case_128_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fsets_5fsingleton_5finj]:
-    Source: 'src/generated_part5.rs', lines 5973:0-5977:1 -/
+    Source: 'src/generated_part5.rs', lines 4312:0-4316:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fsets_5fsingleton_5finj
   (s : Store) (v17 : Term) (v11 : Term) (v15 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21599,7 +15926,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fsets_5fsingleton_5finj
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fsets_5fsingleton_5finj]:
-    Source: 'src/generated_part5.rs', lines 5978:0-6003:1 -/
+    Source: 'src/generated_part5.rs', lines 4317:0-4342:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fsets_5fsingleton_5finj
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21693,7 +16020,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fsets_5fsingleton_5finj
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fsets_5fsingleton_5finj]:
-    Source: 'src/generated_part5.rs', lines 6004:0-6007:1 -/
+    Source: 'src/generated_part5.rs', lines 4343:0-4346:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fsets_5fsingleton_5finj
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -21709,7 +16036,7 @@ def generated.part5.body_eo__24eo_5fprog_5fsets_5fsingleton_5finj
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fsets_5fsingleton_5finj]:
-    Source: 'src/generated_part5.rs', lines 6009:0-6014:1
+    Source: 'src/generated_part5.rs', lines 4348:0-4353:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fsets_5fsingleton_5finj
   (s : Store) (a0 : Term) :
@@ -21725,7 +16052,7 @@ def generated.part5.eo__24eo_5fprog_5fsets_5fsingleton_5finj
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_129_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6015:0-6034:1 -/
+    Source: 'src/generated_part5.rs', lines 4354:0-4373:1 -/
 def generated.part5.case_129_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21808,7 +16135,7 @@ def generated.part5.case_129_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fsets_5fext]:
-    Source: 'src/generated_part5.rs', lines 6035:0-6038:1 -/
+    Source: 'src/generated_part5.rs', lines 4374:0-4377:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fsets_5fext
   (s : Store) (v13 : Term) (v28 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21819,7 +16146,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fsets_5fext
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fsets_5fext]:
-    Source: 'src/generated_part5.rs', lines 6039:0-6053:1 -/
+    Source: 'src/generated_part5.rs', lines 4378:0-4392:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fsets_5fext
   (s : Store) (v16 : Term) (v11 : Term) (v8 : Term) (v15 : Term) (v14 : Term)
   (v13 : Term) :
@@ -21883,7 +16210,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fsets_5fext
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fsets_5fext]:
-    Source: 'src/generated_part5.rs', lines 6054:0-6077:1 -/
+    Source: 'src/generated_part5.rs', lines 4393:0-4416:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fsets_5fext
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -21975,7 +16302,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fsets_5fext
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fsets_5fext]:
-    Source: 'src/generated_part5.rs', lines 6078:0-6081:1 -/
+    Source: 'src/generated_part5.rs', lines 4417:0-4420:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fsets_5fext
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -21990,7 +16317,7 @@ def generated.part5.body_eo__24eo_5fprog_5fsets_5fext
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fsets_5fext]:
-    Source: 'src/generated_part5.rs', lines 6083:0-6088:1
+    Source: 'src/generated_part5.rs', lines 4422:0-4427:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fsets_5fext
   (s : Store) (a0 : Term) :
@@ -22006,7 +16333,7 @@ def generated.part5.eo__24eo_5fprog_5fsets_5fext
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_130_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6089:0-6108:1 -/
+    Source: 'src/generated_part5.rs', lines 4428:0-4447:1 -/
 def generated.part5.case_130_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22086,7 +16413,7 @@ def generated.part5.case_130_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fsets_5fchoose_5fmember]:
-    Source: 'src/generated_part5.rs', lines 6109:0-6119:1 -/
+    Source: 'src/generated_part5.rs', lines 4448:0-4458:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fsets_5fchoose_5fmember
   (s : Store) (v2 : Term) (v12 : Term) (v11 : Term) (v10 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22126,7 +16453,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fsets_5fchoose_5fmember
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fsets_5fchoose_5fmember]:
-    Source: 'src/generated_part5.rs', lines 6120:0-6139:1 -/
+    Source: 'src/generated_part5.rs', lines 4459:0-4478:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fsets_5fchoose_5fmember
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22205,7 +16532,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fsets_5fchoose_5fmember
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fsets_5fchoose_5fmember]:
-    Source: 'src/generated_part5.rs', lines 6140:0-6145:1 -/
+    Source: 'src/generated_part5.rs', lines 4479:0-4484:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fsets_5fchoose_5fmember
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -22229,7 +16556,7 @@ def generated.part5.body_eo__24eo_5fprog_5fsets_5fchoose_5fmember
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fsets_5fchoose_5fmember]:
-    Source: 'src/generated_part5.rs', lines 6147:0-6152:1
+    Source: 'src/generated_part5.rs', lines 4486:0-4491:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fsets_5fchoose_5fmember
   (s : Store) (a0 : Term) :
@@ -22245,7 +16572,7 @@ def generated.part5.eo__24eo_5fprog_5fsets_5fchoose_5fmember
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_131_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6153:0-6170:1 -/
+    Source: 'src/generated_part5.rs', lines 4492:0-4509:1 -/
 def generated.part5.case_131_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22314,7 +16641,7 @@ def generated.part5.case_131_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fsets_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 6171:0-6179:1 -/
+    Source: 'src/generated_part5.rs', lines 4510:0-4518:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fsets_2deval_2dop
   (s : Store) (v12 : Term) (v13 : Term) (v5 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -22347,7 +16674,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fsets_2deval_2dop
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24set_5funion_5fto_5flist]:
-    Source: 'src/generated_part5.rs', lines 6180:0-6193:1 -/
+    Source: 'src/generated_part5.rs', lines 4519:0-4532:1 -/
 def generated.part5.case_1_eo__24set_5funion_5fto_5flist
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22392,7 +16719,7 @@ def generated.part5.case_1_eo__24set_5funion_5fto_5flist
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24set_5funion_5fto_5flist]:
-    Source: 'src/generated_part5.rs', lines 6194:0-6210:1 -/
+    Source: 'src/generated_part5.rs', lines 4533:0-4549:1 -/
 def generated.part5.case_2_eo__24set_5funion_5fto_5flist
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22454,7 +16781,7 @@ def generated.part5.case_2_eo__24set_5funion_5fto_5flist
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24set_5funion_5fto_5flist]:
-    Source: 'src/generated_part5.rs', lines 6212:0-6224:1
+    Source: 'src/generated_part5.rs', lines 4551:0-4563:1
     Visibility: public -/
 def generated.part5.eo__24set_5funion_5fto_5flist
   (s : Store) (a0 : Term) :
@@ -22464,7 +16791,7 @@ def generated.part5.eo__24set_5funion_5fto_5flist
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 1020#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1035#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -22475,7 +16802,7 @@ def generated.part5.eo__24set_5funion_5fto_5flist
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 1020#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1035#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -22490,7 +16817,7 @@ def generated.part5.eo__24set_5funion_5fto_5flist
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24set_5funion_5fto_5flist]:
-    Source: 'src/generated_part5.rs', lines 6225:0-6232:1 -/
+    Source: 'src/generated_part5.rs', lines 4564:0-4571:1 -/
 def generated.part5.body_eo__24set_5funion_5fto_5flist
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -22532,7 +16859,7 @@ def generated.part5.body_eo__24set_5funion_5fto_5flist
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24set_5funion_5fto_5flist]:
-    Source: 'src/generated_part5.rs', lines 6233:0-6255:1 -/
+    Source: 'src/generated_part5.rs', lines 4572:0-4594:1 -/
 def generated.part5.case_0_eo__24set_5funion_5fto_5flist
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22617,7 +16944,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eval_5fsets_5fop]:
-    Source: 'src/generated_part5.rs', lines 6256:0-6273:1 -/
+    Source: 'src/generated_part5.rs', lines 4595:0-4612:1 -/
 def generated.part5.case_0_eo__24eval_5fsets_5fop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22683,7 +17010,7 @@ def generated.part5.case_0_eo__24eval_5fsets_5fop
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24eval_5fsets_5finter]:
-    Source: 'src/generated_part5.rs', lines 6274:0-6286:1 -/
+    Source: 'src/generated_part5.rs', lines 4613:0-4625:1 -/
 def generated.part5.case_1_eo__24eval_5fsets_5finter
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22726,7 +17053,7 @@ def generated.part5.case_1_eo__24eval_5fsets_5finter
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eval_5fsets_5finter]:
-    Source: 'src/generated_part5.rs', lines 6288:0-6300:1
+    Source: 'src/generated_part5.rs', lines 4627:0-4639:1
     Visibility: public -/
 def generated.part5.eo__24eval_5fsets_5finter
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -22736,7 +17063,7 @@ def generated.part5.eo__24eval_5fsets_5finter
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 907#u32 s2
+    let (r1, s3) ← Store.cached_program s1 922#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -22747,7 +17074,7 @@ def generated.part5.eo__24eval_5fsets_5finter
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 907#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 922#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -22762,7 +17089,7 @@ def generated.part5.eo__24eval_5fsets_5finter
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eval_5fsets_5finter]:
-    Source: 'src/generated_part5.rs', lines 6301:0-6309:1 -/
+    Source: 'src/generated_part5.rs', lines 4640:0-4648:1 -/
 def generated.part5.body_eo__24eval_5fsets_5finter
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -22804,7 +17131,7 @@ def generated.part5.body_eo__24eval_5fsets_5finter
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eval_5fsets_5finter]:
-    Source: 'src/generated_part5.rs', lines 6310:0-6327:1 -/
+    Source: 'src/generated_part5.rs', lines 4649:0-4666:1 -/
 def generated.part5.case_0_eo__24eval_5fsets_5finter
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -22874,7 +17201,7 @@ def generated.part5.case_0_eo__24eval_5fsets_5finter
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eval_5fsets_5finter]:
-    Source: 'src/generated_part5.rs', lines 6328:0-6334:1 -/
+    Source: 'src/generated_part5.rs', lines 4667:0-4673:1 -/
 def generated.part5.requires_0_eo__24eval_5fsets_5finter
   (s : Store) (v11 : Term) (v12 : Term) (v2 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -22900,7 +17227,7 @@ def generated.part5.requires_0_eo__24eval_5fsets_5finter
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24eval_5fsets_5finter]:
-    Source: 'src/generated_part5.rs', lines 6335:0-6354:1 -/
+    Source: 'src/generated_part5.rs', lines 4674:0-4693:1 -/
 def generated.part5.if_1_eo__24eval_5fsets_5finter
   (s : Store) (condition : Term) (v5 : Term) (a1 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -22958,7 +17285,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24eval_5fsets_5fop]:
-    Source: 'src/generated_part5.rs', lines 6355:0-6371:1 -/
+    Source: 'src/generated_part5.rs', lines 4694:0-4710:1 -/
 def generated.part5.case_1_eo__24eval_5fsets_5fop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23013,7 +17340,7 @@ def generated.part5.case_1_eo__24eval_5fsets_5fop
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24eval_5fsets_5fminus]:
-    Source: 'src/generated_part5.rs', lines 6372:0-6384:1 -/
+    Source: 'src/generated_part5.rs', lines 4711:0-4723:1 -/
 def generated.part5.case_1_eo__24eval_5fsets_5fminus
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23056,7 +17383,7 @@ def generated.part5.case_1_eo__24eval_5fsets_5fminus
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eval_5fsets_5fminus]:
-    Source: 'src/generated_part5.rs', lines 6386:0-6398:1
+    Source: 'src/generated_part5.rs', lines 4725:0-4737:1
     Visibility: public -/
 def generated.part5.eo__24eval_5fsets_5fminus
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -23066,7 +17393,7 @@ def generated.part5.eo__24eval_5fsets_5fminus
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 908#u32 s2
+    let (r1, s3) ← Store.cached_program s1 923#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -23077,7 +17404,7 @@ def generated.part5.eo__24eval_5fsets_5fminus
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 908#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 923#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -23092,7 +17419,7 @@ def generated.part5.eo__24eval_5fsets_5fminus
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eval_5fsets_5fminus]:
-    Source: 'src/generated_part5.rs', lines 6399:0-6407:1 -/
+    Source: 'src/generated_part5.rs', lines 4738:0-4746:1 -/
 def generated.part5.body_eo__24eval_5fsets_5fminus
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23134,7 +17461,7 @@ def generated.part5.body_eo__24eval_5fsets_5fminus
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eval_5fsets_5fminus]:
-    Source: 'src/generated_part5.rs', lines 6408:0-6425:1 -/
+    Source: 'src/generated_part5.rs', lines 4747:0-4764:1 -/
 def generated.part5.case_0_eo__24eval_5fsets_5fminus
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23204,7 +17531,7 @@ def generated.part5.case_0_eo__24eval_5fsets_5fminus
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eval_5fsets_5fminus]:
-    Source: 'src/generated_part5.rs', lines 6426:0-6435:1 -/
+    Source: 'src/generated_part5.rs', lines 4765:0-4774:1 -/
 def generated.part5.requires_0_eo__24eval_5fsets_5fminus
   (s : Store) (v11 : Term) (v12 : Term) (v5 : Term) (v2 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23243,7 +17570,7 @@ def generated.part5.requires_0_eo__24eval_5fsets_5fminus
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24eval_5fsets_5fminus]:
-    Source: 'src/generated_part5.rs', lines 6436:0-6452:1 -/
+    Source: 'src/generated_part5.rs', lines 4775:0-4791:1 -/
 def generated.part5.if_1_eo__24eval_5fsets_5fminus
   (s : Store) (condition : Term) (v5 : Term) (a1 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23288,7 +17615,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24eval_5fsets_5fop]:
-    Source: 'src/generated_part5.rs', lines 6453:0-6469:1 -/
+    Source: 'src/generated_part5.rs', lines 4792:0-4808:1 -/
 def generated.part5.case_2_eo__24eval_5fsets_5fop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23343,7 +17670,7 @@ def generated.part5.case_2_eo__24eval_5fsets_5fop
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eval_5fsets_5fop]:
-    Source: 'src/generated_part5.rs', lines 6470:0-6477:1 -/
+    Source: 'src/generated_part5.rs', lines 4809:0-4816:1 -/
 def generated.part5.body_eo__24eval_5fsets_5fop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23382,7 +17709,7 @@ def generated.part5.body_eo__24eval_5fsets_5fop
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eval_5fsets_5fop]:
-    Source: 'src/generated_part5.rs', lines 6479:0-6484:1
+    Source: 'src/generated_part5.rs', lines 4818:0-4823:1
     Visibility: public -/
 def generated.part5.eo__24eval_5fsets_5fop
   (s : Store) (a0 : Term) :
@@ -23397,7 +17724,7 @@ def generated.part5.eo__24eval_5fsets_5fop
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fsets_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 6485:0-6506:1 -/
+    Source: 'src/generated_part5.rs', lines 4824:0-4845:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fsets_2deval_2dop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23492,7 +17819,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fsets_2deval_2dop
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fsets_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 6507:0-6512:1 -/
+    Source: 'src/generated_part5.rs', lines 4846:0-4851:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fsets_2deval_2dop
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23516,7 +17843,7 @@ def generated.part5.body_eo__24eo_5fprog_5fsets_2deval_2dop
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fsets_2deval_2dop]:
-    Source: 'src/generated_part5.rs', lines 6514:0-6519:1
+    Source: 'src/generated_part5.rs', lines 4853:0-4858:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fsets_2deval_2dop
   (s : Store) (a0 : Term) :
@@ -23532,7 +17859,7 @@ def generated.part5.eo__24eo_5fprog_5fsets_2deval_2dop
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_132_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6520:0-6537:1 -/
+    Source: 'src/generated_part5.rs', lines 4859:0-4876:1 -/
 def generated.part5.case_132_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23599,7 +17926,7 @@ def generated.part5.case_132_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24eo_5fprog_5fubv_5fto_5fint_5frange]:
-    Source: 'src/generated_part5.rs', lines 6538:0-6554:1 -/
+    Source: 'src/generated_part5.rs', lines 4877:0-4893:1 -/
 def generated.part5.if_0_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   (s : Store) (condition : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23640,7 +17967,7 @@ def generated.part5.if_0_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24eo_5fprog_5fubv_5fto_5fint_5frange]:
-    Source: 'src/generated_part5.rs', lines 6555:0-6574:1 -/
+    Source: 'src/generated_part5.rs', lines 4894:0-4913:1 -/
 def generated.part5.if_1_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   (s : Store) (condition : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23693,7 +18020,7 @@ def generated.part5.if_1_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fubv_5fto_5fint_5frange]:
-    Source: 'src/generated_part5.rs', lines 6575:0-6578:1 -/
+    Source: 'src/generated_part5.rs', lines 4914:0-4917:1 -/
 def generated.part5.more_3_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   (s : Store) (v11 : Term) (v37 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23704,7 +18031,7 @@ def generated.part5.more_3_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fubv_5fto_5fint_5frange]:
-    Source: 'src/generated_part5.rs', lines 6579:0-6593:1 -/
+    Source: 'src/generated_part5.rs', lines 4918:0-4932:1 -/
 def generated.part5.more_2_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   (s : Store) (v2 : Term) (v12 : Term) (v11 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23769,7 +18096,7 @@ def generated.part5.more_2_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fubv_5fto_5fint_5frange]:
-    Source: 'src/generated_part5.rs', lines 6594:0-6613:1 -/
+    Source: 'src/generated_part5.rs', lines 4933:0-4952:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23845,7 +18172,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fubv_5fto_5fint_5frange]:
-    Source: 'src/generated_part5.rs', lines 6614:0-6619:1 -/
+    Source: 'src/generated_part5.rs', lines 4953:0-4958:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -23869,7 +18196,7 @@ def generated.part5.body_eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fubv_5fto_5fint_5frange]:
-    Source: 'src/generated_part5.rs', lines 6621:0-6626:1
+    Source: 'src/generated_part5.rs', lines 4960:0-4965:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   (s : Store) (a0 : Term) :
@@ -23885,7 +18212,7 @@ def generated.part5.eo__24eo_5fprog_5fubv_5fto_5fint_5frange
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_133_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6627:0-6644:1 -/
+    Source: 'src/generated_part5.rs', lines 4966:0-4983:1 -/
 def generated.part5.case_133_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -23954,7 +18281,7 @@ def generated.part5.case_133_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fubv_2dto_2dint_2delim]:
-    Source: 'src/generated_part5.rs', lines 6645:0-6657:1 -/
+    Source: 'src/generated_part5.rs', lines 4984:0-4996:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   (s : Store) (v14 : Term) (v15 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24009,7 +18336,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fubv_2dto_2dint_2delim]:
-    Source: 'src/generated_part5.rs', lines 6658:0-6668:1 -/
+    Source: 'src/generated_part5.rs', lines 4997:0-5007:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   (s : Store) (v26 : Term) (v2 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24051,7 +18378,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fubv_2dto_2dint_2delim]:
-    Source: 'src/generated_part5.rs', lines 6669:0-6676:1 -/
+    Source: 'src/generated_part5.rs', lines 5008:0-5015:1 -/
 def generated.part5.more_2_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   (s : Store) (v14 : Term) (v15 : Term) (v9 : Term) (v11 : Term) (v2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24088,7 +18415,7 @@ def generated.part5.more_2_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fubv_2dto_2dint_2delim]:
-    Source: 'src/generated_part5.rs', lines 6677:0-6700:1 -/
+    Source: 'src/generated_part5.rs', lines 5016:0-5039:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24180,7 +18507,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fubv_2dto_2dint_2delim]:
-    Source: 'src/generated_part5.rs', lines 6701:0-6706:1 -/
+    Source: 'src/generated_part5.rs', lines 5040:0-5045:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24204,7 +18531,7 @@ def generated.part5.body_eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fubv_2dto_2dint_2delim]:
-    Source: 'src/generated_part5.rs', lines 6708:0-6713:1
+    Source: 'src/generated_part5.rs', lines 5047:0-5052:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   (s : Store) (a0 : Term) :
@@ -24220,7 +18547,7 @@ def generated.part5.eo__24eo_5fprog_5fubv_2dto_2dint_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_134_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6714:0-6731:1 -/
+    Source: 'src/generated_part5.rs', lines 5053:0-5070:1 -/
 def generated.part5.case_134_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24288,7 +18615,7 @@ def generated.part5.case_134_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24eo_5fprog_5fint_2dto_2dbv_2delim]:
-    Source: 'src/generated_part5.rs', lines 6732:0-6746:1 -/
+    Source: 'src/generated_part5.rs', lines 5071:0-5085:1 -/
 def generated.part5.if_0_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   (s : Store) (condition : Term) (v11 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24321,7 +18648,7 @@ def generated.part5.if_0_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24eo_5fprog_5fint_2dto_2dbv_2delim]:
-    Source: 'src/generated_part5.rs', lines 6747:0-6762:1 -/
+    Source: 'src/generated_part5.rs', lines 5086:0-5101:1 -/
 def generated.part5.if_1_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   (s : Store) (condition : Term) (v11 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24358,7 +18685,7 @@ def generated.part5.if_1_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5fint_2dto_2dbv_2delim]:
-    Source: 'src/generated_part5.rs', lines 6763:0-6773:1 -/
+    Source: 'src/generated_part5.rs', lines 5102:0-5112:1 -/
 def generated.part5.requires_2_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   (s : Store) (v26 : Term) (v2 : Term) (v11 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24401,7 +18728,7 @@ def generated.part5.requires_2_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fint_2dto_2dbv_2delim]:
-    Source: 'src/generated_part5.rs', lines 6774:0-6779:1 -/
+    Source: 'src/generated_part5.rs', lines 5113:0-5118:1 -/
 def generated.part5.more_3_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   (s : Store) (v9 : Term) (v15 : Term) (v24 : Term) (v12 : Term) (v2 : Term)
   (v11 : Term) :
@@ -24426,7 +18753,7 @@ def generated.part5.more_3_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fint_2dto_2dbv_2delim]:
-    Source: 'src/generated_part5.rs', lines 6780:0-6806:1 -/
+    Source: 'src/generated_part5.rs', lines 5119:0-5145:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24533,7 +18860,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fint_2dto_2dbv_2delim]:
-    Source: 'src/generated_part5.rs', lines 6807:0-6812:1 -/
+    Source: 'src/generated_part5.rs', lines 5146:0-5151:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24557,7 +18884,7 @@ def generated.part5.body_eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fint_2dto_2dbv_2delim]:
-    Source: 'src/generated_part5.rs', lines 6814:0-6819:1
+    Source: 'src/generated_part5.rs', lines 5153:0-5158:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   (s : Store) (a0 : Term) :
@@ -24573,7 +18900,7 @@ def generated.part5.eo__24eo_5fprog_5fint_2dto_2dbv_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_135_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6820:0-6837:1 -/
+    Source: 'src/generated_part5.rs', lines 5159:0-5176:1 -/
 def generated.part5.case_135_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24641,7 +18968,7 @@ def generated.part5.case_135_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::cases_0_16_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 6838:0-6848:1 -/
+    Source: 'src/generated_part5.rs', lines 5177:0-5187:1 -/
 def generated.part5.cases_0_16_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24718,7 +19045,7 @@ def generated.part5.cases_0_16_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::if_3_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6849:0-6866:1 -/
+    Source: 'src/generated_part5.rs', lines 5188:0-5205:1 -/
 def generated.part5.if_3_eo__24substitute_5fsimul_5frec
   (s : Store) (condition : Term) (v1 : Term) (v2 : Term) (a2 : Term)
   (a3 : Term) :
@@ -24771,7 +19098,7 @@ def generated.part5.if_3_eo__24substitute_5fsimul_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_4_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6867:0-6884:1 -/
+    Source: 'src/generated_part5.rs', lines 5206:0-5223:1 -/
 def generated.part5.if_4_eo__24substitute_5fsimul_5frec
   (s : Store) (condition : Term) (v1 : Term) (v2 : Term) (a2 : Term)
   (a3 : Term) :
@@ -24825,7 +19152,7 @@ def generated.part5.if_4_eo__24substitute_5fsimul_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6885:0-6897:1 -/
+    Source: 'src/generated_part5.rs', lines 5224:0-5236:1 -/
 def generated.part5.case_2_eo__24substitute_5fsimul_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24874,7 +19201,7 @@ def generated.part5.case_2_eo__24substitute_5fsimul_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_5_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6898:0-6903:1 -/
+    Source: 'src/generated_part5.rs', lines 5237:0-5242:1 -/
 def generated.part5.requires_5_eo__24substitute_5fsimul_5frec
   (s : Store) (v1 : Term) (v2 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -24895,7 +19222,7 @@ def generated.part5.requires_5_eo__24substitute_5fsimul_5frec
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_3_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6904:0-6910:1 -/
+    Source: 'src/generated_part5.rs', lines 5243:0-5249:1 -/
 def generated.part5.case_3_eo__24substitute_5fsimul_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -24921,7 +19248,7 @@ def generated.part5.case_3_eo__24substitute_5fsimul_5frec
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6912:0-6924:1
+    Source: 'src/generated_part5.rs', lines 5251:0-5263:1
     Visibility: public -/
 def generated.part5.eo__24substitute_5fsimul_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -24932,7 +19259,7 @@ def generated.part5.eo__24substitute_5fsimul_5frec
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 1130#u32 s2
+    let (r1, s3) ← Store.cached_program s1 1146#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -24944,7 +19271,7 @@ def generated.part5.eo__24substitute_5fsimul_5frec
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 1130#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 1146#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -24959,7 +19286,7 @@ def generated.part5.eo__24substitute_5fsimul_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6925:0-6941:1 -/
+    Source: 'src/generated_part5.rs', lines 5264:0-5280:1 -/
 def generated.part5.body_eo__24substitute_5fsimul_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -25054,7 +19381,7 @@ def generated.part5.body_eo__24substitute_5fsimul_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6942:0-6964:1 -/
+    Source: 'src/generated_part5.rs', lines 5281:0-5303:1 -/
 def generated.part5.case_0_eo__24substitute_5fsimul_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25145,7 +19472,7 @@ def generated.part5.case_0_eo__24substitute_5fsimul_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6965:0-6973:1 -/
+    Source: 'src/generated_part5.rs', lines 5304:0-5312:1 -/
 def generated.part5.case_1_eo__24substitute_5fsimul_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25176,7 +19503,7 @@ def generated.part5.case_1_eo__24substitute_5fsimul_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 6974:0-7003:1 -/
+    Source: 'src/generated_part5.rs', lines 5313:0-5342:1 -/
 def generated.part5.if_0_eo__24substitute_5fsimul_5frec
   (s : Store) (condition : Term) (v11 : Term) (v8 : Term) (a0 : Term)
   (a2 : Term) (a3 : Term) (a4 : Term) (v4 : Term) (v2 : Term) :
@@ -25283,7 +19610,7 @@ def generated.part5.if_0_eo__24substitute_5fsimul_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 7004:0-7010:1 -/
+    Source: 'src/generated_part5.rs', lines 5343:0-5349:1 -/
 def generated.part5.requires_1_eo__24substitute_5fsimul_5frec
   (s : Store) (v17 : Term) (v18 : Term) (a0 : Term) (v11 : Term) (v8 : Term)
   (a2 : Term) (a3 : Term) (a4 : Term) (v4 : Term) (v2 : Term) :
@@ -25312,7 +19639,7 @@ def generated.part5.requires_1_eo__24substitute_5fsimul_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24substitute_5fsimul_5frec]:
-    Source: 'src/generated_part5.rs', lines 7011:0-7014:1 -/
+    Source: 'src/generated_part5.rs', lines 5350:0-5353:1 -/
 def generated.part5.more_2_eo__24substitute_5fsimul_5frec
   (s : Store) (v17 : Term) (v18 : Term) (a0 : Term) (v11 : Term) (v8 : Term)
   (a2 : Term) (a3 : Term) (a4 : Term) (v4 : Term) (v2 : Term) :
@@ -25329,7 +19656,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5finstantiate]:
-    Source: 'src/generated_part5.rs', lines 7015:0-7023:1 -/
+    Source: 'src/generated_part5.rs', lines 5354:0-5362:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5finstantiate
   (s : Store) (v9 : Term) (v10 : Term) (v4 : Term) (v7 : Term) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -25364,7 +19691,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5finstantiate
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24is_5finstantiation]:
-    Source: 'src/generated_part5.rs', lines 7024:0-7034:1 -/
+    Source: 'src/generated_part5.rs', lines 5363:0-5373:1 -/
 def generated.part5.case_0_eo__24is_5finstantiation
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25403,7 +19730,7 @@ def generated.part5.case_0_eo__24is_5finstantiation
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24is_5finstantiation]:
-    Source: 'src/generated_part5.rs', lines 7036:0-7048:1
+    Source: 'src/generated_part5.rs', lines 5375:0-5387:1
     Visibility: public -/
 def generated.part5.eo__24is_5finstantiation
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -25413,7 +19740,7 @@ def generated.part5.eo__24is_5finstantiation
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 936#u32 s2
+    let (r1, s3) ← Store.cached_program s1 951#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -25424,7 +19751,7 @@ def generated.part5.eo__24is_5finstantiation
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 936#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 951#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -25439,7 +19766,7 @@ def generated.part5.eo__24is_5finstantiation
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24is_5finstantiation]:
-    Source: 'src/generated_part5.rs', lines 7049:0-7057:1 -/
+    Source: 'src/generated_part5.rs', lines 5388:0-5396:1 -/
 def generated.part5.body_eo__24is_5finstantiation
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -25481,7 +19808,7 @@ def generated.part5.body_eo__24is_5finstantiation
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24is_5finstantiation]:
-    Source: 'src/generated_part5.rs', lines 7058:0-7086:1 -/
+    Source: 'src/generated_part5.rs', lines 5397:0-5425:1 -/
 def generated.part5.case_1_eo__24is_5finstantiation
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25581,7 +19908,7 @@ def generated.part5.case_1_eo__24is_5finstantiation
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24is_5finstantiation]:
-    Source: 'src/generated_part5.rs', lines 7087:0-7093:1 -/
+    Source: 'src/generated_part5.rs', lines 5426:0-5432:1 -/
 def generated.part5.requires_0_eo__24is_5finstantiation
   (s : Store) (v17 : Term) (v9 : Term) (v2 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -25609,7 +19936,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5finstantiate]:
-    Source: 'src/generated_part5.rs', lines 7094:0-7111:1 -/
+    Source: 'src/generated_part5.rs', lines 5433:0-5450:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5finstantiate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25671,7 +19998,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5finstantiate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5finstantiate]:
-    Source: 'src/generated_part5.rs', lines 7112:0-7117:1 -/
+    Source: 'src/generated_part5.rs', lines 5451:0-5456:1 -/
 def generated.part5.body_eo__24eo_5fprog_5finstantiate
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -25695,7 +20022,7 @@ def generated.part5.body_eo__24eo_5fprog_5finstantiate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5finstantiate]:
-    Source: 'src/generated_part5.rs', lines 7119:0-7124:1
+    Source: 'src/generated_part5.rs', lines 5458:0-5463:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5finstantiate
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -25711,7 +20038,7 @@ def generated.part5.eo__24eo_5fprog_5finstantiate
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_136_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 7125:0-7149:1 -/
+    Source: 'src/generated_part5.rs', lines 5464:0-5488:1 -/
 def generated.part5.case_136_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25813,7 +20140,7 @@ def generated.part5.case_136_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fskolems]:
-    Source: 'src/generated_part5.rs', lines 7150:0-7158:1 -/
+    Source: 'src/generated_part5.rs', lines 5489:0-5497:1 -/
 def generated.part5.case_1_eo__24mk_5fskolems
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -25841,7 +20168,7 @@ def generated.part5.case_1_eo__24mk_5fskolems
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fskolems]:
-    Source: 'src/generated_part5.rs', lines 7160:0-7172:1
+    Source: 'src/generated_part5.rs', lines 5499:0-5511:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fskolems
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -25851,7 +20178,7 @@ def generated.part5.eo__24mk_5fskolems
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 979#u32 s2
+    let (r1, s3) ← Store.cached_program s1 994#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -25862,7 +20189,7 @@ def generated.part5.eo__24mk_5fskolems
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 979#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 994#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -25877,7 +20204,7 @@ def generated.part5.eo__24mk_5fskolems
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fskolems]:
-    Source: 'src/generated_part5.rs', lines 7173:0-7183:1 -/
+    Source: 'src/generated_part5.rs', lines 5512:0-5522:1 -/
 def generated.part5.body_eo__24mk_5fskolems
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -25928,7 +20255,7 @@ def generated.part5.body_eo__24mk_5fskolems
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fskolems]:
-    Source: 'src/generated_part5.rs', lines 7184:0-7204:1 -/
+    Source: 'src/generated_part5.rs', lines 5523:0-5543:1 -/
 def generated.part5.case_0_eo__24mk_5fskolems
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26014,7 +20341,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fskolemize]:
-    Source: 'src/generated_part5.rs', lines 7205:0-7220:1 -/
+    Source: 'src/generated_part5.rs', lines 5544:0-5559:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fskolemize
   (s : Store) (v20 : Term) (v11 : Term) (v8 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -26081,7 +20408,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fskolemize
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fskolemize]:
-    Source: 'src/generated_part5.rs', lines 7221:0-7229:1 -/
+    Source: 'src/generated_part5.rs', lines 5560:0-5568:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5fskolemize
   (s : Store) (v17 : Term) (v18 : Term) (v11 : Term) (v8 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -26119,7 +20446,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5fskolemize
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fskolemize]:
-    Source: 'src/generated_part5.rs', lines 7230:0-7235:1 -/
+    Source: 'src/generated_part5.rs', lines 5569:0-5574:1 -/
 def generated.part5.more_2_eo__24eo_5fprog_5fskolemize
   (s : Store) (v15 : Term) (v16 : Term) (v11 : Term) (v8 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26139,7 +20466,7 @@ def generated.part5.more_2_eo__24eo_5fprog_5fskolemize
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fskolemize]:
-    Source: 'src/generated_part5.rs', lines 7236:0-7259:1 -/
+    Source: 'src/generated_part5.rs', lines 5575:0-5598:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fskolemize
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26228,7 +20555,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fskolemize
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fskolemize]:
-    Source: 'src/generated_part5.rs', lines 7260:0-7263:1 -/
+    Source: 'src/generated_part5.rs', lines 5599:0-5602:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fskolemize
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -26243,7 +20570,7 @@ def generated.part5.body_eo__24eo_5fprog_5fskolemize
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fskolemize]:
-    Source: 'src/generated_part5.rs', lines 7265:0-7270:1
+    Source: 'src/generated_part5.rs', lines 5604:0-5609:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fskolemize
   (s : Store) (a0 : Term) :
@@ -26258,7 +20585,7 @@ def generated.part5.eo__24eo_5fprog_5fskolemize
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_137_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 7271:0-7290:1 -/
+    Source: 'src/generated_part5.rs', lines 5610:0-5629:1 -/
 def generated.part5.case_137_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26338,7 +20665,7 @@ def generated.part5.case_137_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fskolem_5fintro]:
-    Source: 'src/generated_part5.rs', lines 7291:0-7306:1 -/
+    Source: 'src/generated_part5.rs', lines 5630:0-5645:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fskolem_5fintro
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26391,7 +20718,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fskolem_5fintro
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fskolem_5fintro]:
-    Source: 'src/generated_part5.rs', lines 7307:0-7312:1 -/
+    Source: 'src/generated_part5.rs', lines 5646:0-5651:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fskolem_5fintro
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -26415,7 +20742,7 @@ def generated.part5.body_eo__24eo_5fprog_5fskolem_5fintro
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fskolem_5fintro]:
-    Source: 'src/generated_part5.rs', lines 7314:0-7319:1
+    Source: 'src/generated_part5.rs', lines 5653:0-5658:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fskolem_5fintro
   (s : Store) (a0 : Term) :
@@ -26431,7 +20758,7 @@ def generated.part5.eo__24eo_5fprog_5fskolem_5fintro
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_138_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 7320:0-7337:1 -/
+    Source: 'src/generated_part5.rs', lines 5659:0-5676:1 -/
 def generated.part5.case_138_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26497,7 +20824,7 @@ def generated.part5.case_138_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5falpha_5fequiv]:
-    Source: 'src/generated_part5.rs', lines 7338:0-7349:1 -/
+    Source: 'src/generated_part5.rs', lines 5677:0-5688:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5falpha_5fequiv
   (s : Store) (v18 : Term) (v19 : Term) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -26545,7 +20872,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5falpha_5fequiv
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5falpha_5fequiv]:
-    Source: 'src/generated_part5.rs', lines 7350:0-7359:1 -/
+    Source: 'src/generated_part5.rs', lines 5689:0-5698:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5falpha_5fequiv
   (s : Store) (v15 : Term) (v16 : Term) (a0 : Term) (a2 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -26587,7 +20914,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5falpha_5fequiv
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24eo_5fprog_5falpha_5fequiv]:
-    Source: 'src/generated_part5.rs', lines 7360:0-7369:1 -/
+    Source: 'src/generated_part5.rs', lines 5699:0-5708:1 -/
 def generated.part5.requires_2_eo__24eo_5fprog_5falpha_5fequiv
   (s : Store) (v12 : Term) (v13 : Term) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -26629,7 +20956,7 @@ def generated.part5.requires_2_eo__24eo_5fprog_5falpha_5fequiv
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5falpha_5fequiv]:
-    Source: 'src/generated_part5.rs', lines 7370:0-7375:1 -/
+    Source: 'src/generated_part5.rs', lines 5709:0-5714:1 -/
 def generated.part5.more_3_eo__24eo_5fprog_5falpha_5fequiv
   (s : Store) (v10 : Term) (v11 : Term) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26651,7 +20978,7 @@ def generated.part5.more_3_eo__24eo_5fprog_5falpha_5fequiv
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24is_5frenaming_5frec]:
-    Source: 'src/generated_part5.rs', lines 7376:0-7386:1 -/
+    Source: 'src/generated_part5.rs', lines 5715:0-5725:1 -/
 def generated.part5.case_0_eo__24is_5frenaming_5frec
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -26689,7 +21016,7 @@ def generated.part5.case_0_eo__24is_5frenaming_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24is_5frenaming_5frec]:
-    Source: 'src/generated_part5.rs', lines 7387:0-7419:1 -/
+    Source: 'src/generated_part5.rs', lines 5726:0-5758:1 -/
 def generated.part5.case_1_eo__24is_5frenaming_5frec
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 2#usize))) CheckError)
@@ -26802,7 +21129,7 @@ def generated.part5.case_1_eo__24is_5frenaming_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24is_5frenaming_5frec]:
-    Source: 'src/generated_part5.rs', lines 7420:0-7429:1 -/
+    Source: 'src/generated_part5.rs', lines 5759:0-5768:1 -/
 def generated.part5.step_eo__24is_5frenaming_5frec
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Next (Array Term 2#usize)) CheckError) × Store)
@@ -26849,7 +21176,7 @@ def generated.part5.step_eo__24is_5frenaming_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24is_5frenaming_5frec]: loop 0:
-    Source: 'src/generated_part5.rs', lines 7431:0-7441:1 -/
+    Source: 'src/generated_part5.rs', lines 5770:0-5780:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24is_5frenaming_5frec_loop
   (a1 : Term) (s : Store) (a0 : Term) :
@@ -26868,7 +21195,7 @@ def generated.part5.body_eo__24is_5frenaming_5frec_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24is_5frenaming_5frec]:
-    Source: 'src/generated_part5.rs', lines 7430:0-7441:1 -/
+    Source: 'src/generated_part5.rs', lines 5769:0-5780:1 -/
 @[reducible]
 def generated.part5.body_eo__24is_5frenaming_5frec
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -26877,7 +21204,7 @@ def generated.part5.body_eo__24is_5frenaming_5frec
   generated.part5.body_eo__24is_5frenaming_5frec_loop a1 s a0
 
 /-- [pathos_compiled_checker::generated::part5::eo__24is_5frenaming_5frec]:
-    Source: 'src/generated_part5.rs', lines 7443:0-7455:1
+    Source: 'src/generated_part5.rs', lines 5782:0-5794:1
     Visibility: public -/
 def generated.part5.eo__24is_5frenaming_5frec
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -26887,7 +21214,7 @@ def generated.part5.eo__24is_5frenaming_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 942#u32 s2
+    let (r1, s3) ← Store.cached_program s1 957#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -26898,7 +21225,7 @@ def generated.part5.eo__24is_5frenaming_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 942#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 957#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -26912,7 +21239,7 @@ def generated.part5.eo__24is_5frenaming_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24is_5fvar_5flist]:
-    Source: 'src/generated_part5.rs', lines 7456:0-7464:1 -/
+    Source: 'src/generated_part5.rs', lines 5795:0-5803:1 -/
 def generated.part5.case_1_eo__24is_5fvar_5flist
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -26939,7 +21266,7 @@ def generated.part5.case_1_eo__24is_5fvar_5flist
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24is_5fvar_5flist]:
-    Source: 'src/generated_part5.rs', lines 7466:0-7478:1
+    Source: 'src/generated_part5.rs', lines 5805:0-5817:1
     Visibility: public -/
 def generated.part5.eo__24is_5fvar_5flist
   (s : Store) (a0 : Term) :
@@ -26949,7 +21276,7 @@ def generated.part5.eo__24is_5fvar_5flist
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-    let (r1, s3) ← Store.cached_program s1 945#u32 s2
+    let (r1, s3) ← Store.cached_program s1 960#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -26959,7 +21286,7 @@ def generated.part5.eo__24is_5fvar_5flist
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 1#usize [ a0 ]))
-          let (r2, s7) ← Store.cache_program s5 945#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 960#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -26974,7 +21301,7 @@ def generated.part5.eo__24is_5fvar_5flist
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24is_5fvar_5flist]:
-    Source: 'src/generated_part5.rs', lines 7479:0-7485:1 -/
+    Source: 'src/generated_part5.rs', lines 5818:0-5824:1 -/
 def generated.part5.body_eo__24is_5fvar_5flist
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -27005,7 +21332,7 @@ def generated.part5.body_eo__24is_5fvar_5flist
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24is_5fvar_5flist]:
-    Source: 'src/generated_part5.rs', lines 7486:0-7501:1 -/
+    Source: 'src/generated_part5.rs', lines 5825:0-5840:1 -/
 def generated.part5.case_0_eo__24is_5fvar_5flist
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27056,7 +21383,7 @@ def generated.part5.case_0_eo__24is_5fvar_5flist
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::if_0_eo__24is_5fvar_5flist]:
-    Source: 'src/generated_part5.rs', lines 7502:0-7515:1 -/
+    Source: 'src/generated_part5.rs', lines 5841:0-5854:1 -/
 def generated.part5.if_0_eo__24is_5fvar_5flist
   (s : Store) (condition : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -27085,7 +21412,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5falpha_5fequiv]:
-    Source: 'src/generated_part5.rs', lines 7516:0-7530:1 -/
+    Source: 'src/generated_part5.rs', lines 5855:0-5869:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5falpha_5fequiv
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27166,7 +21493,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5falpha_5fequiv
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5falpha_5fequiv]:
-    Source: 'src/generated_part5.rs', lines 7531:0-7540:1 -/
+    Source: 'src/generated_part5.rs', lines 5870:0-5879:1 -/
 def generated.part5.body_eo__24eo_5fprog_5falpha_5fequiv
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -27208,7 +21535,7 @@ def generated.part5.body_eo__24eo_5fprog_5falpha_5fequiv
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5falpha_5fequiv]:
-    Source: 'src/generated_part5.rs', lines 7542:0-7547:1
+    Source: 'src/generated_part5.rs', lines 5881:0-5886:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5falpha_5fequiv
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -27224,7 +21551,7 @@ def generated.part5.eo__24eo_5fprog_5falpha_5fequiv
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_139_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 7548:0-7575:1 -/
+    Source: 'src/generated_part5.rs', lines 5887:0-5914:1 -/
 def generated.part5.case_139_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27324,7 +21651,7 @@ def generated.part5.case_139_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fquant_5fvar_5freordering]:
-    Source: 'src/generated_part5.rs', lines 7576:0-7590:1 -/
+    Source: 'src/generated_part5.rs', lines 5915:0-5929:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fquant_5fvar_5freordering
   (s : Store) (v22 : Term) (v23 : Term) (v12 : Term) (v9 : Term) (v19 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -27382,7 +21709,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fquant_5fvar_5freordering
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fquant_5fvar_5freordering]:
-    Source: 'src/generated_part5.rs', lines 7591:0-7598:1 -/
+    Source: 'src/generated_part5.rs', lines 5930:0-5937:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fquant_5fvar_5freordering
   (s : Store) (v16 : Term) (v9 : Term) (v12 : Term) (v19 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27415,7 +21742,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fquant_5fvar_5freordering
     | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_5fvar_5freordering]:
-    Source: 'src/generated_part5.rs', lines 7599:0-7628:1 -/
+    Source: 'src/generated_part5.rs', lines 5938:0-5967:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_5fvar_5freordering
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27515,7 +21842,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_5fvar_5freordering
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_5fvar_5freordering]:
-    Source: 'src/generated_part5.rs', lines 7629:0-7634:1 -/
+    Source: 'src/generated_part5.rs', lines 5968:0-5973:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_5fvar_5freordering
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -27539,7 +21866,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_5fvar_5freordering
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_5fvar_5freordering]:
-    Source: 'src/generated_part5.rs', lines 7636:0-7641:1
+    Source: 'src/generated_part5.rs', lines 5975:0-5980:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_5fvar_5freordering
   (s : Store) (a0 : Term) :
@@ -27555,7 +21882,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_5fvar_5freordering
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_140_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 7642:0-7659:1 -/
+    Source: 'src/generated_part5.rs', lines 5981:0-5998:1 -/
 def generated.part5.case_140_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27624,7 +21951,7 @@ def generated.part5.case_140_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fexists_2delim]:
-    Source: 'src/generated_part5.rs', lines 7660:0-7671:1 -/
+    Source: 'src/generated_part5.rs', lines 5999:0-6010:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fexists_2delim
   (s : Store) (v29 : Term) (v32 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27669,7 +21996,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fexists_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fexists_2delim]:
-    Source: 'src/generated_part5.rs', lines 7672:0-7690:1 -/
+    Source: 'src/generated_part5.rs', lines 6011:0-6029:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fexists_2delim
   (s : Store) (v19 : Term) (v12 : Term) (v20 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27748,7 +22075,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fexists_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fexists_2delim]:
-    Source: 'src/generated_part5.rs', lines 7691:0-7720:1 -/
+    Source: 'src/generated_part5.rs', lines 6030:0-6059:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fexists_2delim
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27847,7 +22174,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fexists_2delim
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fexists_2delim]:
-    Source: 'src/generated_part5.rs', lines 7721:0-7726:1 -/
+    Source: 'src/generated_part5.rs', lines 6060:0-6065:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fexists_2delim
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -27871,7 +22198,7 @@ def generated.part5.body_eo__24eo_5fprog_5fexists_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fexists_2delim]:
-    Source: 'src/generated_part5.rs', lines 7728:0-7733:1
+    Source: 'src/generated_part5.rs', lines 6067:0-6072:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fexists_2delim
   (s : Store) (a0 : Term) :
@@ -27887,7 +22214,7 @@ def generated.part5.eo__24eo_5fprog_5fexists_2delim
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_141_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 7734:0-7751:1 -/
+    Source: 'src/generated_part5.rs', lines 6073:0-6090:1 -/
 def generated.part5.case_141_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -27953,7 +22280,7 @@ def generated.part5.case_141_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fquant_2dunused_2dvars]:
-    Source: 'src/generated_part5.rs', lines 7752:0-7762:1 -/
+    Source: 'src/generated_part5.rs', lines 6091:0-6101:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dunused_2dvars
   (s : Store) (v23 : Term) (v24 : Term) (v11 : Term) (v12 : Term) (v9 : Term)
   (v2 : Term) :
@@ -27995,7 +22322,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dunused_2dvars
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24get_5funused_5fvars]:
-    Source: 'src/generated_part5.rs', lines 7763:0-7772:1 -/
+    Source: 'src/generated_part5.rs', lines 6102:0-6111:1 -/
 def generated.part5.requires_0_eo__24get_5funused_5fvars
   (s : Store) (v15 : Term) (v16 : Term) (v5 : Term) (v11 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -28039,7 +22366,7 @@ def generated.part5.requires_0_eo__24get_5funused_5fvars
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24get_5funused_5fvars]:
-    Source: 'src/generated_part5.rs', lines 7773:0-7795:1 -/
+    Source: 'src/generated_part5.rs', lines 6112:0-6134:1 -/
 def generated.part5.case_0_eo__24get_5funused_5fvars
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -28138,7 +22465,7 @@ def generated.part5.case_0_eo__24get_5funused_5fvars
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24get_5funused_5fvars]:
-    Source: 'src/generated_part5.rs', lines 7796:0-7807:1 -/
+    Source: 'src/generated_part5.rs', lines 6135:0-6146:1 -/
 def generated.part5.case_1_eo__24get_5funused_5fvars
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -28179,7 +22506,7 @@ def generated.part5.case_1_eo__24get_5funused_5fvars
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24get_5funused_5fvars]:
-    Source: 'src/generated_part5.rs', lines 7808:0-7816:1 -/
+    Source: 'src/generated_part5.rs', lines 6147:0-6155:1 -/
 def generated.part5.body_eo__24get_5funused_5fvars
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -28220,7 +22547,7 @@ def generated.part5.body_eo__24get_5funused_5fvars
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24get_5funused_5fvars]:
-    Source: 'src/generated_part5.rs', lines 7818:0-7823:1
+    Source: 'src/generated_part5.rs', lines 6157:0-6162:1
     Visibility: public -/
 def generated.part5.eo__24get_5funused_5fvars
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -28236,7 +22563,7 @@ def generated.part5.eo__24get_5funused_5fvars
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fquant_2dunused_2dvars]:
-    Source: 'src/generated_part5.rs', lines 7824:0-7836:1 -/
+    Source: 'src/generated_part5.rs', lines 6163:0-6175:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5fquant_2dunused_2dvars
   (s : Store) (v17 : Term) (v18 : Term) (v11 : Term) (v12 : Term) (v9 : Term)
   (v2 : Term) :
@@ -28291,7 +22618,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5fquant_2dunused_2dvars
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fquant_2dunused_2dvars]:
-    Source: 'src/generated_part5.rs', lines 7837:0-7840:1 -/
+    Source: 'src/generated_part5.rs', lines 6176:0-6179:1 -/
 def generated.part5.more_2_eo__24eo_5fprog_5fquant_2dunused_2dvars
   (s : Store) (v17 : Term) (v18 : Term) (v11 : Term) (v12 : Term) (v9 : Term)
   (v2 : Term) :
@@ -28305,7 +22632,7 @@ def generated.part5.more_2_eo__24eo_5fprog_5fquant_2dunused_2dvars
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_2dunused_2dvars]:
-    Source: 'src/generated_part5.rs', lines 7841:0-7866:1 -/
+    Source: 'src/generated_part5.rs', lines 6180:0-6205:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dunused_2dvars
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -28406,7 +22733,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dunused_2dvars
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_2dunused_2dvars]:
-    Source: 'src/generated_part5.rs', lines 7867:0-7872:1 -/
+    Source: 'src/generated_part5.rs', lines 6206:0-6211:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_2dunused_2dvars
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -28430,7 +22757,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_2dunused_2dvars
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_2dunused_2dvars]:
-    Source: 'src/generated_part5.rs', lines 7874:0-7879:1
+    Source: 'src/generated_part5.rs', lines 6213:0-6218:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_2dunused_2dvars
   (s : Store) (a0 : Term) :
@@ -28446,7 +22773,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_2dunused_2dvars
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_142_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 7880:0-7897:1 -/
+    Source: 'src/generated_part5.rs', lines 6219:0-6236:1 -/
 def generated.part5.case_142_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -28514,7 +22841,7 @@ def generated.part5.case_142_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fquant_2dmerge_2dprenex]:
-    Source: 'src/generated_part5.rs', lines 7898:0-7908:1 -/
+    Source: 'src/generated_part5.rs', lines 6237:0-6247:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   (s : Store) (v22 : Term) (v2 : Term) (v11 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -28555,7 +22882,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fquant_5fmerge_5fprenex]:
-    Source: 'src/generated_part5.rs', lines 7909:0-7920:1 -/
+    Source: 'src/generated_part5.rs', lines 6248:0-6259:1 -/
 def generated.part5.case_0_eo__24mk_5fquant_5fmerge_5fprenex
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -28599,7 +22926,7 @@ def generated.part5.case_0_eo__24mk_5fquant_5fmerge_5fprenex
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fquant_5fmerge_5fprenex]:
-    Source: 'src/generated_part5.rs', lines 7921:0-7925:1 -/
+    Source: 'src/generated_part5.rs', lines 6260:0-6264:1 -/
 def generated.part5.case_1_eo__24mk_5fquant_5fmerge_5fprenex
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -28616,7 +22943,7 @@ def generated.part5.case_1_eo__24mk_5fquant_5fmerge_5fprenex
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24mk_5fquant_5fmerge_5fprenex]:
-    Source: 'src/generated_part5.rs', lines 7926:0-7937:1 -/
+    Source: 'src/generated_part5.rs', lines 6265:0-6276:1 -/
 def generated.part5.step_eo__24mk_5fquant_5fmerge_5fprenex
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Next (Array Term 3#usize)) CheckError) × Store)
@@ -28675,7 +23002,7 @@ def generated.part5.step_eo__24mk_5fquant_5fmerge_5fprenex
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fquant_5fmerge_5fprenex]: loop 0:
-    Source: 'src/generated_part5.rs', lines 7939:0-7950:1 -/
+    Source: 'src/generated_part5.rs', lines 6278:0-6289:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24mk_5fquant_5fmerge_5fprenex_loop
   (a2 : Term) (s : Store) (a0 : Term) (a1 : Term) :
@@ -28697,7 +23024,7 @@ def generated.part5.body_eo__24mk_5fquant_5fmerge_5fprenex_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fquant_5fmerge_5fprenex]:
-    Source: 'src/generated_part5.rs', lines 7938:0-7950:1 -/
+    Source: 'src/generated_part5.rs', lines 6277:0-6289:1 -/
 @[reducible]
 def generated.part5.body_eo__24mk_5fquant_5fmerge_5fprenex
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -28706,7 +23033,7 @@ def generated.part5.body_eo__24mk_5fquant_5fmerge_5fprenex
   generated.part5.body_eo__24mk_5fquant_5fmerge_5fprenex_loop a2 s a0 a1
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fquant_5fmerge_5fprenex]:
-    Source: 'src/generated_part5.rs', lines 7952:0-7964:1
+    Source: 'src/generated_part5.rs', lines 6291:0-6303:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fquant_5fmerge_5fprenex
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -28716,7 +23043,7 @@ def generated.part5.eo__24mk_5fquant_5fmerge_5fprenex
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 971#u32 s2
+    let (r1, s3) ← Store.cached_program s1 986#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -28727,7 +23054,7 @@ def generated.part5.eo__24mk_5fquant_5fmerge_5fprenex
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 971#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 986#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -28741,7 +23068,7 @@ def generated.part5.eo__24mk_5fquant_5fmerge_5fprenex
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fquant_2dmerge_2dprenex]:
-    Source: 'src/generated_part5.rs', lines 7965:0-7975:1 -/
+    Source: 'src/generated_part5.rs', lines 6304:0-6314:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   (s : Store) (v17 : Term) (v18 : Term) (v11 : Term) (v12 : Term) (v9 : Term)
   (v2 : Term) :
@@ -28787,7 +23114,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fquant_2dmerge_2dprenex]:
-    Source: 'src/generated_part5.rs', lines 7976:0-7979:1 -/
+    Source: 'src/generated_part5.rs', lines 6315:0-6318:1 -/
 def generated.part5.more_2_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   (s : Store) (v17 : Term) (v18 : Term) (v11 : Term) (v12 : Term) (v9 : Term)
   (v2 : Term) :
@@ -28801,7 +23128,7 @@ def generated.part5.more_2_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_2dmerge_2dprenex]:
-    Source: 'src/generated_part5.rs', lines 7980:0-8005:1 -/
+    Source: 'src/generated_part5.rs', lines 6319:0-6344:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -28902,7 +23229,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_2dmerge_2dprenex]:
-    Source: 'src/generated_part5.rs', lines 8006:0-8011:1 -/
+    Source: 'src/generated_part5.rs', lines 6345:0-6350:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -28926,7 +23253,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_2dmerge_2dprenex]:
-    Source: 'src/generated_part5.rs', lines 8013:0-8018:1
+    Source: 'src/generated_part5.rs', lines 6352:0-6357:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   (s : Store) (a0 : Term) :
@@ -28942,7 +23269,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_2dmerge_2dprenex
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_143_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 8019:0-8036:1 -/
+    Source: 'src/generated_part5.rs', lines 6358:0-6375:1 -/
 def generated.part5.case_143_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29011,7 +23338,7 @@ def generated.part5.case_143_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::cases_0_17_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 8037:0-8047:1 -/
+    Source: 'src/generated_part5.rs', lines 6376:0-6386:1 -/
 def generated.part5.cases_0_17_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29088,7 +23415,7 @@ def generated.part5.cases_0_17_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fquant_2dminiscope_2dand]:
-    Source: 'src/generated_part5.rs', lines 8048:0-8059:1 -/
+    Source: 'src/generated_part5.rs', lines 6387:0-6398:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dminiscope_2dand
   (s : Store) (v14 : Term) (v2 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -29133,7 +23460,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dminiscope_2dand
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fquant_5fminiscope_5fand]:
-    Source: 'src/generated_part5.rs', lines 8060:0-8065:1 -/
+    Source: 'src/generated_part5.rs', lines 6399:0-6404:1 -/
 def generated.part5.case_1_eo__24mk_5fquant_5fminiscope_5fand
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29155,7 +23482,7 @@ def generated.part5.case_1_eo__24mk_5fquant_5fminiscope_5fand
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fquant_5fminiscope_5fand]:
-    Source: 'src/generated_part5.rs', lines 8067:0-8079:1
+    Source: 'src/generated_part5.rs', lines 6406:0-6418:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fquant_5fminiscope_5fand
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -29165,7 +23492,7 @@ def generated.part5.eo__24mk_5fquant_5fminiscope_5fand
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 972#u32 s2
+    let (r1, s3) ← Store.cached_program s1 987#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -29176,7 +23503,7 @@ def generated.part5.eo__24mk_5fquant_5fminiscope_5fand
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 972#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 987#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -29191,7 +23518,7 @@ def generated.part5.eo__24mk_5fquant_5fminiscope_5fand
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fquant_5fminiscope_5fand]:
-    Source: 'src/generated_part5.rs', lines 8080:0-8088:1 -/
+    Source: 'src/generated_part5.rs', lines 6419:0-6427:1 -/
 def generated.part5.body_eo__24mk_5fquant_5fminiscope_5fand
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -29234,7 +23561,7 @@ def generated.part5.body_eo__24mk_5fquant_5fminiscope_5fand
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fquant_5fminiscope_5fand]:
-    Source: 'src/generated_part5.rs', lines 8089:0-8109:1 -/
+    Source: 'src/generated_part5.rs', lines 6428:0-6448:1 -/
 def generated.part5.case_0_eo__24mk_5fquant_5fminiscope_5fand
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29312,7 +23639,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dand]:
-    Source: 'src/generated_part5.rs', lines 8110:0-8133:1 -/
+    Source: 'src/generated_part5.rs', lines 6449:0-6472:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dand
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29393,7 +23720,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dand
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_2dminiscope_2dand]:
-    Source: 'src/generated_part5.rs', lines 8134:0-8139:1 -/
+    Source: 'src/generated_part5.rs', lines 6473:0-6478:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_2dminiscope_2dand
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -29417,7 +23744,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_2dminiscope_2dand
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_2dminiscope_2dand]:
-    Source: 'src/generated_part5.rs', lines 8141:0-8146:1
+    Source: 'src/generated_part5.rs', lines 6480:0-6485:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_2dminiscope_2dand
   (s : Store) (a0 : Term) :
@@ -29433,7 +23760,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_2dminiscope_2dand
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_144_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 8147:0-8164:1 -/
+    Source: 'src/generated_part5.rs', lines 6486:0-6503:1 -/
 def generated.part5.case_144_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29502,7 +23829,7 @@ def generated.part5.case_144_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fquant_2dminiscope_2dor]:
-    Source: 'src/generated_part5.rs', lines 8165:0-8176:1 -/
+    Source: 'src/generated_part5.rs', lines 6504:0-6515:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dminiscope_2dor
   (s : Store) (v14 : Term) (v15 : Term) (v12 : Term) (v9 : Term) (v2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -29547,7 +23874,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dminiscope_2dor
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_3_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8177:0-8189:1 -/
+    Source: 'src/generated_part5.rs', lines 6516:0-6528:1 -/
 def generated.part5.case_3_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29593,7 +23920,7 @@ def generated.part5.case_3_eo__24is_5fquant_5fminiscope_5for
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_4_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8190:0-8193:1 -/
+    Source: 'src/generated_part5.rs', lines 6529:0-6532:1 -/
 def generated.part5.case_4_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29606,7 +23933,7 @@ def generated.part5.case_4_eo__24is_5fquant_5fminiscope_5for
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8195:0-8207:1
+    Source: 'src/generated_part5.rs', lines 6534:0-6546:1
     Visibility: public -/
 def generated.part5.eo__24is_5fquant_5fminiscope_5for
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -29616,7 +23943,7 @@ def generated.part5.eo__24is_5fquant_5fminiscope_5for
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 941#u32 s2
+    let (r1, s3) ← Store.cached_program s1 956#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -29627,7 +23954,7 @@ def generated.part5.eo__24is_5fquant_5fminiscope_5for
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 941#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 956#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -29642,7 +23969,7 @@ def generated.part5.eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8208:0-8221:1 -/
+    Source: 'src/generated_part5.rs', lines 6547:0-6560:1 -/
 def generated.part5.body_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -29727,7 +24054,7 @@ def generated.part5.body_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8222:0-8247:1 -/
+    Source: 'src/generated_part5.rs', lines 6561:0-6586:1 -/
 def generated.part5.case_0_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29822,7 +24149,7 @@ def generated.part5.case_0_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8248:0-8277:1 -/
+    Source: 'src/generated_part5.rs', lines 6587:0-6616:1 -/
 def generated.part5.case_1_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -29923,7 +24250,7 @@ def generated.part5.case_1_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8278:0-8307:1 -/
+    Source: 'src/generated_part5.rs', lines 6617:0-6646:1 -/
 def generated.part5.case_2_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -30025,7 +24352,7 @@ def generated.part5.case_2_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8308:0-8314:1 -/
+    Source: 'src/generated_part5.rs', lines 6647:0-6653:1 -/
 def generated.part5.requires_0_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (v15 : Term) (v16 : Term) (a0 : Term) (v2 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -30052,7 +24379,7 @@ def generated.part5.requires_0_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8315:0-8318:1 -/
+    Source: 'src/generated_part5.rs', lines 6654:0-6657:1 -/
 def generated.part5.more_1_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (v15 : Term) (v16 : Term) (a0 : Term) (v2 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -30066,7 +24393,7 @@ def generated.part5.more_1_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8319:0-8325:1 -/
+    Source: 'src/generated_part5.rs', lines 6658:0-6664:1 -/
 def generated.part5.requires_2_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (v23 : Term) (v24 : Term) (a0 : Term) (v2 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -30093,7 +24420,7 @@ def generated.part5.requires_2_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8326:0-8335:1 -/
+    Source: 'src/generated_part5.rs', lines 6665:0-6674:1 -/
 def generated.part5.more_3_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (v19 : Term) (v16 : Term) (v5 : Term) (a0 : Term) (v2 : Term)
   (v9 : Term) :
@@ -30139,7 +24466,7 @@ def generated.part5.more_3_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_4_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8336:0-8351:1 -/
+    Source: 'src/generated_part5.rs', lines 6675:0-6690:1 -/
 def generated.part5.requires_4_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (v40 : Term) (v41 : Term) (v12 : Term) (v9 : Term) (v30 : Term)
   (v16 : Term) (v2 : Term) :
@@ -30204,7 +24531,7 @@ def generated.part5.requires_4_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_6_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8352:0-8360:1 -/
+    Source: 'src/generated_part5.rs', lines 6691:0-6699:1 -/
 def generated.part5.more_6_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (v36 : Term) (v16 : Term) (v12 : Term) (v9 : Term) (v30 : Term)
   (v2 : Term) :
@@ -30243,7 +24570,7 @@ def generated.part5.more_6_eo__24is_5fquant_5fminiscope_5for
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_5_eo__24is_5fquant_5fminiscope_5for]:
-    Source: 'src/generated_part5.rs', lines 8361:0-8383:1 -/
+    Source: 'src/generated_part5.rs', lines 6700:0-6722:1 -/
 def generated.part5.more_5_eo__24is_5fquant_5fminiscope_5for
   (s : Store) (v19 : Term) (v5 : Term) (v12 : Term) (v16 : Term) (v9 : Term)
   (v2 : Term) :
@@ -30336,7 +24663,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dor]:
-    Source: 'src/generated_part5.rs', lines 8384:0-8408:1 -/
+    Source: 'src/generated_part5.rs', lines 6723:0-6747:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dor
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -30423,7 +24750,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dor
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_2dminiscope_2dor]:
-    Source: 'src/generated_part5.rs', lines 8409:0-8414:1 -/
+    Source: 'src/generated_part5.rs', lines 6748:0-6753:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_2dminiscope_2dor
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -30447,7 +24774,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_2dminiscope_2dor
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_2dminiscope_2dor]:
-    Source: 'src/generated_part5.rs', lines 8416:0-8421:1
+    Source: 'src/generated_part5.rs', lines 6755:0-6760:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_2dminiscope_2dor
   (s : Store) (a0 : Term) :
@@ -30463,7 +24790,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_2dminiscope_2dor
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_145_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 8422:0-8439:1 -/
+    Source: 'src/generated_part5.rs', lines 6761:0-6778:1 -/
 def generated.part5.case_145_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -30532,7 +24859,7 @@ def generated.part5.case_145_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5fquant_2dminiscope_2dite]:
-    Source: 'src/generated_part5.rs', lines 8440:0-8450:1 -/
+    Source: 'src/generated_part5.rs', lines 6779:0-6789:1 -/
 def generated.part5.more_0_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   (s : Store) (v62 : Term) (v12 : Term) (v19 : Term) (v61 : Term) (v16 : Term)
   (v59 : Term) :
@@ -30572,7 +24899,7 @@ def generated.part5.more_0_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fquant_2dminiscope_2dite]:
-    Source: 'src/generated_part5.rs', lines 8451:0-8468:1 -/
+    Source: 'src/generated_part5.rs', lines 6790:0-6807:1 -/
 def generated.part5.requires_1_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   (s : Store) (v49 : Term) (v50 : Term) (v12 : Term) (v22 : Term) (v19 : Term)
   (v16 : Term) :
@@ -30646,7 +24973,7 @@ def generated.part5.requires_1_eo__24eo_5fprog_5fquant_2dminiscope_2dite
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_3_eo__24eo_5fprog_5fquant_2dminiscope_2dite]:
-    Source: 'src/generated_part5.rs', lines 8469:0-8486:1 -/
+    Source: 'src/generated_part5.rs', lines 6808:0-6825:1 -/
 def generated.part5.more_3_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   (s : Store) (v36 : Term) (v19 : Term) (v26 : Term) (v12 : Term) (v16 : Term)
   (v22 : Term) :
@@ -30725,7 +25052,7 @@ def generated.part5.more_3_eo__24eo_5fprog_5fquant_2dminiscope_2dite
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fquant_2dminiscope_2dite]:
-    Source: 'src/generated_part5.rs', lines 8487:0-8511:1 -/
+    Source: 'src/generated_part5.rs', lines 6826:0-6850:1 -/
 def generated.part5.more_2_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   (s : Store) (v21 : Term) (v23 : Term) (v2 : Term) (v22 : Term) (v12 : Term)
   (v19 : Term) (v16 : Term) :
@@ -30816,7 +25143,7 @@ def generated.part5.more_2_eo__24eo_5fprog_5fquant_2dminiscope_2dite
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dite]:
-    Source: 'src/generated_part5.rs', lines 8512:0-8543:1 -/
+    Source: 'src/generated_part5.rs', lines 6851:0-6882:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -30919,7 +25246,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_2dminiscope_2dite]:
-    Source: 'src/generated_part5.rs', lines 8544:0-8549:1 -/
+    Source: 'src/generated_part5.rs', lines 6883:0-6888:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -30943,7 +25270,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_2dminiscope_2dite
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_2dminiscope_2dite]:
-    Source: 'src/generated_part5.rs', lines 8551:0-8556:1
+    Source: 'src/generated_part5.rs', lines 6890:0-6895:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_2dminiscope_2dite
   (s : Store) (a0 : Term) :
@@ -30959,7 +25286,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_2dminiscope_2dite
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_146_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 8557:0-8574:1 -/
+    Source: 'src/generated_part5.rs', lines 6896:0-6913:1 -/
 def generated.part5.case_146_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31028,7 +25355,7 @@ def generated.part5.case_146_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq]:
-    Source: 'src/generated_part5.rs', lines 8575:0-8590:1 -/
+    Source: 'src/generated_part5.rs', lines 6914:0-6929:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   (s : Store) (v22 : Term) (v2 : Term) (v19 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -31091,7 +25418,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8591:0-8608:1 -/
+    Source: 'src/generated_part5.rs', lines 6930:0-6947:1 -/
 def generated.part5.requires_0_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (v16 : Term) (v17 : Term) (a0 : Term) (v6 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -31170,7 +25497,7 @@ def generated.part5.requires_0_eo__24mk_5fquant_5fvar_5felim_5feq
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8609:0-8615:1 -/
+    Source: 'src/generated_part5.rs', lines 6948:0-6954:1 -/
 def generated.part5.more_1_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (v6 : Term) (v14 : Term) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31197,7 +25524,7 @@ def generated.part5.more_1_eo__24mk_5fquant_5fvar_5felim_5feq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8616:0-8639:1 -/
+    Source: 'src/generated_part5.rs', lines 6955:0-6978:1 -/
 def generated.part5.case_0_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31286,7 +25613,7 @@ def generated.part5.case_0_eo__24mk_5fquant_5fvar_5felim_5feq
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_2_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8640:0-8643:1 -/
+    Source: 'src/generated_part5.rs', lines 6979:0-6982:1 -/
 def generated.part5.more_2_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (v25 : Term) (v27 : Term) (v31 : Term) (v35 : Term) (v36 : Term)
   :
@@ -31299,7 +25626,7 @@ def generated.part5.more_2_eo__24mk_5fquant_5fvar_5felim_5feq
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_3_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8644:0-8661:1 -/
+    Source: 'src/generated_part5.rs', lines 6983:0-7000:1 -/
 def generated.part5.requires_3_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (v23 : Term) (v24 : Term) (v2 : Term) (a0 : Term) (v13 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -31381,7 +25708,7 @@ def generated.part5.requires_3_eo__24mk_5fquant_5fvar_5felim_5feq
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_4_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8662:0-8672:1 -/
+    Source: 'src/generated_part5.rs', lines 7001:0-7011:1 -/
 def generated.part5.more_4_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (a0 : Term) (v13 : Term) (v2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31427,7 +25754,7 @@ def generated.part5.more_4_eo__24mk_5fquant_5fvar_5felim_5feq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8673:0-8700:1 -/
+    Source: 'src/generated_part5.rs', lines 7012:0-7039:1 -/
 def generated.part5.case_1_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31522,7 +25849,7 @@ def generated.part5.case_1_eo__24mk_5fquant_5fvar_5felim_5feq
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8701:0-8709:1 -/
+    Source: 'src/generated_part5.rs', lines 7040:0-7048:1 -/
 def generated.part5.body_eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -31564,7 +25891,7 @@ def generated.part5.body_eo__24mk_5fquant_5fvar_5felim_5feq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fquant_5fvar_5felim_5feq]:
-    Source: 'src/generated_part5.rs', lines 8711:0-8716:1
+    Source: 'src/generated_part5.rs', lines 7050:0-7055:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fquant_5fvar_5felim_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -31580,7 +25907,7 @@ def generated.part5.eo__24mk_5fquant_5fvar_5felim_5feq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq]:
-    Source: 'src/generated_part5.rs', lines 8717:0-8723:1 -/
+    Source: 'src/generated_part5.rs', lines 7056:0-7062:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   (s : Store) (v16 : Term) (v19 : Term) (v9 : Term) (v2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31607,7 +25934,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq]:
-    Source: 'src/generated_part5.rs', lines 8724:0-8753:1 -/
+    Source: 'src/generated_part5.rs', lines 7063:0-7092:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31707,7 +26034,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq]:
-    Source: 'src/generated_part5.rs', lines 8754:0-8759:1 -/
+    Source: 'src/generated_part5.rs', lines 7093:0-7098:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -31731,7 +26058,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_2dvar_2delim_2deq]:
-    Source: 'src/generated_part5.rs', lines 8761:0-8766:1
+    Source: 'src/generated_part5.rs', lines 7100:0-7105:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   (s : Store) (a0 : Term) :
@@ -31747,7 +26074,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_2dvar_2delim_2deq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_147_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 8767:0-8784:1 -/
+    Source: 'src/generated_part5.rs', lines 7106:0-7123:1 -/
 def generated.part5.case_147_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -31816,7 +26143,7 @@ def generated.part5.case_147_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fquant_2ddt_2dsplit]:
-    Source: 'src/generated_part5.rs', lines 8785:0-8799:1 -/
+    Source: 'src/generated_part5.rs', lines 7124:0-7138:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2ddt_2dsplit
   (s : Store) (v23 : Term) (v24 : Term) (v19 : Term) (v16 : Term) (v9 : Term)
   (v2 : Term) :
@@ -31875,7 +26202,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fquant_2ddt_2dsplit
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_5_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8800:0-8817:1 -/
+    Source: 'src/generated_part5.rs', lines 7139:0-7156:1 -/
 def generated.part5.requires_5_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (v9 : Term) (v10 : Term) (a0 : Term) (a1 : Term) (a3 : Term)
   (v3 : Term) :
@@ -31958,7 +26285,7 @@ def generated.part5.requires_5_eo__24is_5fquant_5fdt_5fsplit_5fconj
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8818:0-8838:1 -/
+    Source: 'src/generated_part5.rs', lines 7157:0-7177:1 -/
 def generated.part5.case_2_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32038,7 +26365,7 @@ def generated.part5.case_2_eo__24is_5fquant_5fdt_5fsplit_5fconj
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_6_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8839:0-8856:1 -/
+    Source: 'src/generated_part5.rs', lines 7178:0-7195:1 -/
 def generated.part5.requires_6_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (v1 : Term) (v2 : Term) (a0 : Term) (a1 : Term) (a3 : Term)
   (a4 : Term) :
@@ -32121,7 +26448,7 @@ def generated.part5.requires_6_eo__24is_5fquant_5fdt_5fsplit_5fconj
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_3_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8857:0-8867:1 -/
+    Source: 'src/generated_part5.rs', lines 7196:0-7206:1 -/
 def generated.part5.case_3_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32159,7 +26486,7 @@ def generated.part5.case_3_eo__24is_5fquant_5fdt_5fsplit_5fconj
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8869:0-8881:1
+    Source: 'src/generated_part5.rs', lines 7208:0-7220:1
     Visibility: public -/
 def generated.part5.eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -32170,7 +26497,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit_5fconj
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 940#u32 s2
+    let (r1, s3) ← Store.cached_program s1 955#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -32183,7 +26510,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit_5fconj
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 940#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 955#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -32198,7 +26525,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8882:0-8898:1 -/
+    Source: 'src/generated_part5.rs', lines 7221:0-7237:1 -/
 def generated.part5.body_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -32293,7 +26620,7 @@ def generated.part5.body_eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8899:0-8928:1 -/
+    Source: 'src/generated_part5.rs', lines 7238:0-7267:1 -/
 def generated.part5.case_0_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32395,7 +26722,7 @@ def generated.part5.case_0_eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8929:0-8954:1 -/
+    Source: 'src/generated_part5.rs', lines 7268:0-7293:1 -/
 def generated.part5.case_1_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32493,7 +26820,7 @@ def generated.part5.case_1_eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8955:0-8964:1 -/
+    Source: 'src/generated_part5.rs', lines 7294:0-7303:1 -/
 def generated.part5.requires_0_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (v22 : Term) (v23 : Term) (v16 : Term) (v9 : Term) (a0 : Term)
   (a1 : Term) (v2 : Term) (a3 : Term) :
@@ -32534,7 +26861,7 @@ def generated.part5.requires_0_eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8965:0-8972:1 -/
+    Source: 'src/generated_part5.rs', lines 7304:0-7311:1 -/
 def generated.part5.more_1_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (v19 : Term) (v5 : Term) (v16 : Term) (v9 : Term) (a0 : Term)
   (a1 : Term) (v2 : Term) (a3 : Term) :
@@ -32571,7 +26898,7 @@ def generated.part5.more_1_eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_2_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8973:0-8984:1 -/
+    Source: 'src/generated_part5.rs', lines 7312:0-7323:1 -/
 def generated.part5.requires_2_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (v23 : Term) (v24 : Term) (a1 : Term) (v13 : Term) (v10 : Term)
   (v3 : Term) (a0 : Term) (a3 : Term) :
@@ -32621,7 +26948,7 @@ def generated.part5.requires_2_eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_3_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8985:0-8998:1 -/
+    Source: 'src/generated_part5.rs', lines 7324:0-7337:1 -/
 def generated.part5.requires_3_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (v16 : Term) (v17 : Term) (v13 : Term) (a3 : Term) (a1 : Term)
   (v10 : Term) (v3 : Term) (a0 : Term) :
@@ -32683,7 +27010,7 @@ def generated.part5.requires_3_eo__24is_5fquant_5fdt_5fsplit_5fconj
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_4_eo__24is_5fquant_5fdt_5fsplit_5fconj]:
-    Source: 'src/generated_part5.rs', lines 8999:0-9003:1 -/
+    Source: 'src/generated_part5.rs', lines 7338:0-7342:1 -/
 def generated.part5.more_4_eo__24is_5fquant_5fdt_5fsplit_5fconj
   (s : Store) (v16 : Term) (v13 : Term) (a3 : Term) (a1 : Term) (v10 : Term)
   (v3 : Term) (a0 : Term) :
@@ -32706,7 +27033,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24is_5fquant_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9004:0-9014:1 -/
+    Source: 'src/generated_part5.rs', lines 7343:0-7353:1 -/
 def generated.part5.case_1_eo__24is_5fquant_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32742,7 +27069,7 @@ def generated.part5.case_1_eo__24is_5fquant_5fdt_5fsplit
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_1_eo__24is_5fquant_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9015:0-9021:1 -/
+    Source: 'src/generated_part5.rs', lines 7354:0-7360:1 -/
 def generated.part5.requires_1_eo__24is_5fquant_5fdt_5fsplit
   (s : Store) (v2 : Term) (v7 : Term) (a0 : Term) (v5 : Term) (a2 : Term)
   (a3 : Term) (a4 : Term) :
@@ -32769,7 +27096,7 @@ def generated.part5.requires_1_eo__24is_5fquant_5fdt_5fsplit
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24is_5fquant_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9022:0-9037:1 -/
+    Source: 'src/generated_part5.rs', lines 7361:0-7376:1 -/
 def generated.part5.case_2_eo__24is_5fquant_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -32822,7 +27149,7 @@ def generated.part5.case_2_eo__24is_5fquant_5fdt_5fsplit
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24is_5fquant_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9039:0-9051:1
+    Source: 'src/generated_part5.rs', lines 7378:0-7390:1
     Visibility: public -/
 def generated.part5.eo__24is_5fquant_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
@@ -32833,7 +27160,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit
   | core.result.Result.Ok _ =>
     let s2 ←
       lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-    let (r1, s3) ← Store.cached_program s1 939#u32 s2
+    let (r1, s3) ← Store.cached_program s1 954#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -32845,7 +27172,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit
         | core.result.Result.Ok value =>
           let s6 ←
             lift (Array.to_slice (Array.make 5#usize [ a0, a1, a2, a3, a4 ]))
-          let (r2, s7) ← Store.cache_program s5 939#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 954#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -32860,7 +27187,7 @@ def generated.part5.eo__24is_5fquant_5fdt_5fsplit
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24is_5fquant_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9052:0-9067:1 -/
+    Source: 'src/generated_part5.rs', lines 7391:0-7406:1 -/
 def generated.part5.body_eo__24is_5fquant_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -32944,7 +27271,7 @@ def generated.part5.body_eo__24is_5fquant_5fdt_5fsplit
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24is_5fquant_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9068:0-9092:1 -/
+    Source: 'src/generated_part5.rs', lines 7407:0-7431:1 -/
 def generated.part5.case_0_eo__24is_5fquant_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) (a4 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33033,7 +27360,7 @@ def generated.part5.case_0_eo__24is_5fquant_5fdt_5fsplit
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24is_5fquant_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9093:0-9099:1 -/
+    Source: 'src/generated_part5.rs', lines 7432:0-7438:1 -/
 def generated.part5.requires_0_eo__24is_5fquant_5fdt_5fsplit
   (s : Store) (v14 : Term) (v15 : Term) (a0 : Term) (v2 : Term) (a2 : Term)
   (a3 : Term) (v9 : Term) :
@@ -33063,7 +27390,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fquant_2ddt_2dsplit]:
-    Source: 'src/generated_part5.rs', lines 9100:0-9107:1 -/
+    Source: 'src/generated_part5.rs', lines 7439:0-7446:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fquant_2ddt_2dsplit
   (s : Store) (v19 : Term) (v16 : Term) (v9 : Term) (v2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33094,7 +27421,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fquant_2ddt_2dsplit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fquant_2ddt_2dsplit]:
-    Source: 'src/generated_part5.rs', lines 9108:0-9137:1 -/
+    Source: 'src/generated_part5.rs', lines 7447:0-7476:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fquant_2ddt_2dsplit
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33194,7 +27521,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fquant_2ddt_2dsplit
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fquant_2ddt_2dsplit]:
-    Source: 'src/generated_part5.rs', lines 9138:0-9143:1 -/
+    Source: 'src/generated_part5.rs', lines 7477:0-7482:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fquant_2ddt_2dsplit
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33218,7 +27545,7 @@ def generated.part5.body_eo__24eo_5fprog_5fquant_2ddt_2dsplit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fquant_2ddt_2dsplit]:
-    Source: 'src/generated_part5.rs', lines 9145:0-9150:1
+    Source: 'src/generated_part5.rs', lines 7484:0-7489:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fquant_2ddt_2dsplit
   (s : Store) (a0 : Term) :
@@ -33234,7 +27561,7 @@ def generated.part5.eo__24eo_5fprog_5fquant_2ddt_2dsplit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_148_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 9151:0-9168:1 -/
+    Source: 'src/generated_part5.rs', lines 7490:0-7507:1 -/
 def generated.part5.case_148_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33302,7 +27629,7 @@ def generated.part5.case_148_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9169:0-9177:1 -/
+    Source: 'src/generated_part5.rs', lines 7508:0-7516:1 -/
 def generated.part5.case_0_eo__24mk_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33329,7 +27656,7 @@ def generated.part5.case_0_eo__24mk_5fdt_5fsplit
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9179:0-9191:1
+    Source: 'src/generated_part5.rs', lines 7518:0-7530:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -33339,7 +27666,7 @@ def generated.part5.eo__24mk_5fdt_5fsplit
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 966#u32 s2
+    let (r1, s3) ← Store.cached_program s1 981#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -33350,7 +27677,7 @@ def generated.part5.eo__24mk_5fdt_5fsplit
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 966#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 981#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -33365,7 +27692,7 @@ def generated.part5.eo__24mk_5fdt_5fsplit
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9192:0-9200:1 -/
+    Source: 'src/generated_part5.rs', lines 7531:0-7539:1 -/
 def generated.part5.body_eo__24mk_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33406,7 +27733,7 @@ def generated.part5.body_eo__24mk_5fdt_5fsplit
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9201:0-9220:1 -/
+    Source: 'src/generated_part5.rs', lines 7540:0-7559:1 -/
 def generated.part5.case_1_eo__24mk_5fdt_5fsplit
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33480,7 +27807,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9221:0-9228:1 -/
+    Source: 'src/generated_part5.rs', lines 7560:0-7567:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fdt_5fsplit
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33511,7 +27838,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fdt_5fsplit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9229:0-9234:1 -/
+    Source: 'src/generated_part5.rs', lines 7568:0-7573:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fdt_5fsplit
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33534,7 +27861,7 @@ def generated.part5.body_eo__24eo_5fprog_5fdt_5fsplit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_5fsplit]:
-    Source: 'src/generated_part5.rs', lines 9236:0-9241:1
+    Source: 'src/generated_part5.rs', lines 7575:0-7580:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fdt_5fsplit
   (s : Store) (a0 : Term) :
@@ -33550,7 +27877,7 @@ def generated.part5.eo__24eo_5fprog_5fdt_5fsplit
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_149_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 9242:0-9259:1 -/
+    Source: 'src/generated_part5.rs', lines 7581:0-7598:1 -/
 def generated.part5.case_149_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33616,7 +27943,7 @@ def generated.part5.case_149_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9260:0-9271:1 -/
+    Source: 'src/generated_part5.rs', lines 7599:0-7610:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fdt_5finst
   (s : Store) (v14 : Term) (v9 : Term) (v5 : Term) (v12 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33661,7 +27988,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fdt_5finst
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5finst_5ftuple_5frec]:
-    Source: 'src/generated_part5.rs', lines 9272:0-9280:1 -/
+    Source: 'src/generated_part5.rs', lines 7611:0-7619:1 -/
 def generated.part5.case_0_eo__24mk_5fdt_5finst_5ftuple_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33688,7 +28015,7 @@ def generated.part5.case_0_eo__24mk_5fdt_5finst_5ftuple_5frec
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5finst_5ftuple_5frec]:
-    Source: 'src/generated_part5.rs', lines 9282:0-9294:1
+    Source: 'src/generated_part5.rs', lines 7621:0-7633:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fdt_5finst_5ftuple_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -33698,7 +28025,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5ftuple_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 965#u32 s2
+    let (r1, s3) ← Store.cached_program s1 980#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -33709,7 +28036,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5ftuple_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 965#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 980#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -33724,7 +28051,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5ftuple_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5finst_5ftuple_5frec]:
-    Source: 'src/generated_part5.rs', lines 9295:0-9305:1 -/
+    Source: 'src/generated_part5.rs', lines 7634:0-7644:1 -/
 def generated.part5.body_eo__24mk_5fdt_5finst_5ftuple_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33777,7 +28104,7 @@ def generated.part5.body_eo__24mk_5fdt_5finst_5ftuple_5frec
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5finst_5ftuple_5frec]:
-    Source: 'src/generated_part5.rs', lines 9306:0-9327:1 -/
+    Source: 'src/generated_part5.rs', lines 7645:0-7666:1 -/
 def generated.part5.case_1_eo__24mk_5fdt_5finst_5ftuple_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33867,7 +28194,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5finst_5ftuple]:
-    Source: 'src/generated_part5.rs', lines 9328:0-9346:1 -/
+    Source: 'src/generated_part5.rs', lines 7667:0-7685:1 -/
 def generated.part5.case_0_eo__24mk_5fdt_5finst_5ftuple
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33932,7 +28259,7 @@ def generated.part5.case_0_eo__24mk_5fdt_5finst_5ftuple
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5finst_5ftuple]:
-    Source: 'src/generated_part5.rs', lines 9347:0-9355:1 -/
+    Source: 'src/generated_part5.rs', lines 7686:0-7694:1 -/
 def generated.part5.case_1_eo__24mk_5fdt_5finst_5ftuple
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -33957,7 +28284,7 @@ def generated.part5.case_1_eo__24mk_5fdt_5finst_5ftuple
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5finst_5ftuple]:
-    Source: 'src/generated_part5.rs', lines 9356:0-9364:1 -/
+    Source: 'src/generated_part5.rs', lines 7695:0-7703:1 -/
 def generated.part5.body_eo__24mk_5fdt_5finst_5ftuple
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -33998,7 +28325,7 @@ def generated.part5.body_eo__24mk_5fdt_5finst_5ftuple
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5finst_5ftuple]:
-    Source: 'src/generated_part5.rs', lines 9366:0-9371:1
+    Source: 'src/generated_part5.rs', lines 7705:0-7710:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fdt_5finst_5ftuple
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -34014,7 +28341,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5ftuple
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5finst_5fprem]:
-    Source: 'src/generated_part5.rs', lines 9372:0-9378:1 -/
+    Source: 'src/generated_part5.rs', lines 7711:0-7717:1 -/
 def generated.part5.case_0_eo__24mk_5fdt_5finst_5fprem
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34038,7 +28365,7 @@ def generated.part5.case_0_eo__24mk_5fdt_5finst_5fprem
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9379:0-9399:1 -/
+    Source: 'src/generated_part5.rs', lines 7718:0-7738:1 -/
 def generated.part5.case_0_eo__24mk_5fdt_5finst
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34116,7 +28443,7 @@ def generated.part5.case_0_eo__24mk_5fdt_5finst
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9400:0-9410:1 -/
+    Source: 'src/generated_part5.rs', lines 7739:0-7749:1 -/
 def generated.part5.case_1_eo__24mk_5fdt_5finst
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34153,7 +28480,7 @@ def generated.part5.case_1_eo__24mk_5fdt_5finst
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5finst_5frec]:
-    Source: 'src/generated_part5.rs', lines 9411:0-9418:1 -/
+    Source: 'src/generated_part5.rs', lines 7750:0-7757:1 -/
 def generated.part5.case_0_eo__24mk_5fdt_5finst_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -34175,7 +28502,7 @@ def generated.part5.case_0_eo__24mk_5fdt_5finst_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5finst_5frec]:
-    Source: 'src/generated_part5.rs', lines 9419:0-9434:1 -/
+    Source: 'src/generated_part5.rs', lines 7758:0-7773:1 -/
 def generated.part5.case_1_eo__24mk_5fdt_5finst_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option (Next (Array Term 3#usize))) CheckError)
@@ -34225,7 +28552,7 @@ def generated.part5.case_1_eo__24mk_5fdt_5finst_5frec
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::step_eo__24mk_5fdt_5finst_5frec]:
-    Source: 'src/generated_part5.rs', lines 9435:0-9446:1 -/
+    Source: 'src/generated_part5.rs', lines 7774:0-7785:1 -/
 def generated.part5.step_eo__24mk_5fdt_5finst_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Next (Array Term 3#usize)) CheckError) × Store)
@@ -34283,7 +28610,7 @@ def generated.part5.step_eo__24mk_5fdt_5finst_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5finst_5frec]: loop 0:
-    Source: 'src/generated_part5.rs', lines 9448:0-9459:1 -/
+    Source: 'src/generated_part5.rs', lines 7787:0-7798:1 -/
 @[rust_loop]
 def generated.part5.body_eo__24mk_5fdt_5finst_5frec_loop
   (a2 : Term) (s : Store) (a0 : Term) (a1 : Term) :
@@ -34303,7 +28630,7 @@ def generated.part5.body_eo__24mk_5fdt_5finst_5frec_loop
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5finst_5frec]:
-    Source: 'src/generated_part5.rs', lines 9447:0-9459:1 -/
+    Source: 'src/generated_part5.rs', lines 7786:0-7798:1 -/
 @[reducible]
 def generated.part5.body_eo__24mk_5fdt_5finst_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -34312,7 +28639,7 @@ def generated.part5.body_eo__24mk_5fdt_5finst_5frec
   generated.part5.body_eo__24mk_5fdt_5finst_5frec_loop a2 s a0 a1
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5finst_5frec]:
-    Source: 'src/generated_part5.rs', lines 9461:0-9473:1
+    Source: 'src/generated_part5.rs', lines 7800:0-7812:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fdt_5finst_5frec
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -34322,7 +28649,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5frec
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-    let (r1, s3) ← Store.cached_program s1 963#u32 s2
+    let (r1, s3) ← Store.cached_program s1 978#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -34333,7 +28660,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5frec
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
-          let (r2, s7) ← Store.cache_program s5 963#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 978#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -34347,7 +28674,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5frec
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24mk_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9474:0-9484:1 -/
+    Source: 'src/generated_part5.rs', lines 7813:0-7823:1 -/
 def generated.part5.case_2_eo__24mk_5fdt_5finst
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34394,7 +28721,7 @@ def generated.part5.case_2_eo__24mk_5fdt_5finst
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9485:0-9496:1 -/
+    Source: 'src/generated_part5.rs', lines 7824:0-7835:1 -/
 def generated.part5.body_eo__24mk_5fdt_5finst
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34453,7 +28780,7 @@ def generated.part5.body_eo__24mk_5fdt_5finst
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9498:0-9503:1
+    Source: 'src/generated_part5.rs', lines 7837:0-7842:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fdt_5finst
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
@@ -34468,7 +28795,7 @@ def generated.part5.eo__24mk_5fdt_5finst
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5finst_5fprem]:
-    Source: 'src/generated_part5.rs', lines 9504:0-9516:1 -/
+    Source: 'src/generated_part5.rs', lines 7843:0-7855:1 -/
 def generated.part5.case_1_eo__24mk_5fdt_5finst_5fprem
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34508,7 +28835,7 @@ def generated.part5.case_1_eo__24mk_5fdt_5finst_5fprem
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5finst_5fprem]:
-    Source: 'src/generated_part5.rs', lines 9517:0-9525:1 -/
+    Source: 'src/generated_part5.rs', lines 7856:0-7864:1 -/
 def generated.part5.body_eo__24mk_5fdt_5finst_5fprem
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34549,7 +28876,7 @@ def generated.part5.body_eo__24mk_5fdt_5finst_5fprem
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5finst_5fprem]:
-    Source: 'src/generated_part5.rs', lines 9527:0-9532:1
+    Source: 'src/generated_part5.rs', lines 7866:0-7871:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fdt_5finst_5fprem
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -34565,7 +28892,7 @@ def generated.part5.eo__24mk_5fdt_5finst_5fprem
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9533:0-9556:1 -/
+    Source: 'src/generated_part5.rs', lines 7872:0-7895:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fdt_5finst
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34646,7 +28973,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fdt_5finst
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9557:0-9562:1 -/
+    Source: 'src/generated_part5.rs', lines 7896:0-7901:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fdt_5finst
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34669,7 +28996,7 @@ def generated.part5.body_eo__24eo_5fprog_5fdt_5finst
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_5finst]:
-    Source: 'src/generated_part5.rs', lines 9564:0-9569:1
+    Source: 'src/generated_part5.rs', lines 7903:0-7908:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fdt_5finst
   (s : Store) (a0 : Term) :
@@ -34684,7 +29011,7 @@ def generated.part5.eo__24eo_5fprog_5fdt_5finst
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_150_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 9570:0-9587:1 -/
+    Source: 'src/generated_part5.rs', lines 7909:0-7926:1 -/
 def generated.part5.case_150_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34750,7 +29077,7 @@ def generated.part5.case_150_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dselector]:
-    Source: 'src/generated_part5.rs', lines 9588:0-9597:1 -/
+    Source: 'src/generated_part5.rs', lines 7927:0-7936:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   (s : Store) (v16 : Term) (v2 : Term) (v8 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34787,7 +29114,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dselector]:
-    Source: 'src/generated_part5.rs', lines 9598:0-9601:1 -/
+    Source: 'src/generated_part5.rs', lines 7937:0-7940:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   (s : Store) (v16 : Term) (v2 : Term) (v8 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34800,7 +29127,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dselector]:
-    Source: 'src/generated_part5.rs', lines 9602:0-9625:1 -/
+    Source: 'src/generated_part5.rs', lines 7941:0-7964:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -34897,7 +29224,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dcollapse_2dselector]:
-    Source: 'src/generated_part5.rs', lines 9626:0-9631:1 -/
+    Source: 'src/generated_part5.rs', lines 7965:0-7970:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -34921,7 +29248,7 @@ def generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dcollapse_2dselector]:
-    Source: 'src/generated_part5.rs', lines 9633:0-9638:1
+    Source: 'src/generated_part5.rs', lines 7972:0-7977:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   (s : Store) (a0 : Term) :
@@ -34937,7 +29264,7 @@ def generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dselector
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_151_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 9639:0-9656:1 -/
+    Source: 'src/generated_part5.rs', lines 7978:0-7995:1 -/
 def generated.part5.case_151_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35006,7 +29333,7 @@ def generated.part5.case_151_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::cases_0_18_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 9657:0-9667:1 -/
+    Source: 'src/generated_part5.rs', lines 7996:0-8006:1 -/
 def generated.part5.cases_0_18_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35083,7 +29410,7 @@ def generated.part5.cases_0_18_eo__24eo_5fcmd_5fstep_5fproven
   | core.result.Result.Err _ => ok (r, s1)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester]:
-    Source: 'src/generated_part5.rs', lines 9668:0-9678:1 -/
+    Source: 'src/generated_part5.rs', lines 8007:0-8017:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   (s : Store) (v20 : Term) (v2 : Term) (v11 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35125,7 +29452,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dtester]:
-    Source: 'src/generated_part5.rs', lines 9679:0-9685:1 -/
+    Source: 'src/generated_part5.rs', lines 8018:0-8024:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   (s : Store) (v15 : Term) (v17 : Term) (v11 : Term) (v12 : Term) (v14 : Term)
   (v9 : Term) (v2 : Term) :
@@ -35152,7 +29479,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester]:
-    Source: 'src/generated_part5.rs', lines 9686:0-9712:1 -/
+    Source: 'src/generated_part5.rs', lines 8025:0-8051:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35252,7 +29579,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dcollapse_2dtester]:
-    Source: 'src/generated_part5.rs', lines 9713:0-9718:1 -/
+    Source: 'src/generated_part5.rs', lines 8052:0-8057:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35276,7 +29603,7 @@ def generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dcollapse_2dtester]:
-    Source: 'src/generated_part5.rs', lines 9720:0-9725:1
+    Source: 'src/generated_part5.rs', lines 8059:0-8064:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   (s : Store) (a0 : Term) :
@@ -35292,7 +29619,7 @@ def generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dtester
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_152_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 9726:0-9743:1 -/
+    Source: 'src/generated_part5.rs', lines 8065:0-8082:1 -/
 def generated.part5.case_152_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35361,7 +29688,7 @@ def generated.part5.case_152_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton]:
-    Source: 'src/generated_part5.rs', lines 9744:0-9755:1 -/
+    Source: 'src/generated_part5.rs', lines 8083:0-8094:1 -/
 def
   generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   (s : Store) (v16 : Term) (v17 : Term) (v11 : Term) (v9 : Term) :
@@ -35408,7 +29735,7 @@ def
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton]:
-    Source: 'src/generated_part5.rs', lines 9756:0-9760:1 -/
+    Source: 'src/generated_part5.rs', lines 8095:0-8099:1 -/
 def generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   (s : Store) (v16 : Term) (v11 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35426,7 +29753,7 @@ def generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton]:
-    Source: 'src/generated_part5.rs', lines 9761:0-9787:1 -/
+    Source: 'src/generated_part5.rs', lines 8100:0-8126:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35528,7 +29855,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton]:
-    Source: 'src/generated_part5.rs', lines 9788:0-9793:1 -/
+    Source: 'src/generated_part5.rs', lines 8127:0-8132:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35553,7 +29880,7 @@ def generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton]:
-    Source: 'src/generated_part5.rs', lines 9795:0-9800:1
+    Source: 'src/generated_part5.rs', lines 8134:0-8139:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   (s : Store) (a0 : Term) :
@@ -35570,7 +29897,7 @@ def generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dtester_2dsingleton
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 /-- [pathos_compiled_checker::generated::part5::case_153_eo__24eo_5fcmd_5fstep_5fproven]:
-    Source: 'src/generated_part5.rs', lines 9801:0-9818:1 -/
+    Source: 'src/generated_part5.rs', lines 8140:0-8157:1 -/
 def generated.part5.case_153_eo__24eo_5fcmd_5fstep_5fproven
   (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35639,7 +29966,7 @@ def generated.part5.case_153_eo__24eo_5fcmd_5fstep_5fproven
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_2dcons_2deq]:
-    Source: 'src/generated_part5.rs', lines 9819:0-9830:1 -/
+    Source: 'src/generated_part5.rs', lines 8158:0-8169:1 -/
 def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcons_2deq
   (s : Store) (v16 : Term) (v2 : Term) (v12 : Term) (v9 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35684,7 +30011,7 @@ def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcons_2deq
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_1_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9831:0-9845:1 -/
+    Source: 'src/generated_part5.rs', lines 8170:0-8184:1 -/
 def generated.part5.if_1_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (condition : Term) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35715,7 +30042,7 @@ def generated.part5.if_1_eo__24mk_5fdt_5fcons_5feq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::if_2_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9846:0-9861:1 -/
+    Source: 'src/generated_part5.rs', lines 8185:0-8200:1 -/
 def generated.part5.if_2_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (condition : Term) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35751,7 +30078,7 @@ def generated.part5.if_2_eo__24mk_5fdt_5fcons_5feq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::requires_3_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9862:0-9868:1 -/
+    Source: 'src/generated_part5.rs', lines 8201:0-8207:1 -/
 def generated.part5.requires_3_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (v9 : Term) (v10 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35776,7 +30103,7 @@ def generated.part5.requires_3_eo__24mk_5fdt_5fcons_5feq
     | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::case_2_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9869:0-9877:1 -/
+    Source: 'src/generated_part5.rs', lines 8208:0-8216:1 -/
 def generated.part5.case_2_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35814,7 +30141,7 @@ def generated.part5.case_2_eo__24mk_5fdt_5fcons_5feq
 mutual
 
 /-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9879:0-9891:1
+    Source: 'src/generated_part5.rs', lines 8218:0-8230:1
     Visibility: public -/
 def generated.part5.eo__24mk_5fdt_5fcons_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
@@ -35824,7 +30151,7 @@ def generated.part5.eo__24mk_5fdt_5fcons_5feq
   match r with
   | core.result.Result.Ok _ =>
     let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-    let (r1, s3) ← Store.cached_program s1 960#u32 s2
+    let (r1, s3) ← Store.cached_program s1 975#u32 s2
     match r1 with
     | core.result.Result.Ok o =>
       match o with
@@ -35835,7 +30162,7 @@ def generated.part5.eo__24mk_5fdt_5fcons_5feq
         match result with
         | core.result.Result.Ok value =>
           let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
-          let (r2, s7) ← Store.cache_program s5 960#u32 s6 value
+          let (r2, s7) ← Store.cache_program s5 975#u32 s6 value
           match r2 with
           | core.result.Result.Ok _ => ok (result, s7)
           | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
@@ -35850,7 +30177,7 @@ def generated.part5.eo__24mk_5fdt_5fcons_5feq
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9892:0-9901:1 -/
+    Source: 'src/generated_part5.rs', lines 8231:0-8240:1 -/
 def generated.part5.body_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -35901,7 +30228,7 @@ def generated.part5.body_eo__24mk_5fdt_5fcons_5feq
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9902:0-9927:1 -/
+    Source: 'src/generated_part5.rs', lines 8241:0-8266:1 -/
 def generated.part5.case_0_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -35992,7 +30319,7 @@ def generated.part5.case_0_eo__24mk_5fdt_5fcons_5feq
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9928:0-9946:1 -/
+    Source: 'src/generated_part5.rs', lines 8267:0-8285:1 -/
 def generated.part5.case_1_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (a0 : Term) (a1 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -36069,7 +30396,7 @@ def generated.part5.case_1_eo__24mk_5fdt_5fcons_5feq
 partial_fixpoint
 
 /-- [pathos_compiled_checker::generated::part5::more_0_eo__24mk_5fdt_5fcons_5feq]:
-    Source: 'src/generated_part5.rs', lines 9947:0-9952:1 -/
+    Source: 'src/generated_part5.rs', lines 8286:0-8291:1 -/
 def generated.part5.more_0_eo__24mk_5fdt_5fcons_5feq
   (s : Store) (v14 : Term) (v17 : Term) (v2 : Term) (v9 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -36091,7 +30418,7 @@ partial_fixpoint
 end
 
 /-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dcons_2deq]:
-    Source: 'src/generated_part5.rs', lines 9953:0-9978:1 -/
+    Source: 'src/generated_part5.rs', lines 8292:0-8317:1 -/
 def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcons_2deq
   (s : Store) (a0 : Term) :
   Result ((core.result.Result (Option Term) CheckError) × Store)
@@ -36188,7 +30515,7 @@ def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcons_2deq
   else ok (core.result.Result.Ok none, s)
 
 /-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dcons_2deq]:
-    Source: 'src/generated_part5.rs', lines 9979:0-9984:1 -/
+    Source: 'src/generated_part5.rs', lines 8318:0-8323:1 -/
 def generated.part5.body_eo__24eo_5fprog_5fdt_2dcons_2deq
   (s : Store) (a0 : Term) :
   Result ((core.result.Result Term CheckError) × Store)
@@ -36212,7 +30539,7 @@ def generated.part5.body_eo__24eo_5fprog_5fdt_2dcons_2deq
   | core.result.Result.Err e => ok (core.result.Result.Err e, s)
 
 /-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dcons_2deq]:
-    Source: 'src/generated_part5.rs', lines 9986:0-9991:1
+    Source: 'src/generated_part5.rs', lines 8325:0-8330:1
     Visibility: public -/
 def generated.part5.eo__24eo_5fprog_5fdt_2dcons_2deq
   (s : Store) (a0 : Term) :
@@ -36225,6 +30552,6181 @@ def generated.part5.eo__24eo_5fprog_5fdt_2dcons_2deq
       generated.part5.body_eo__24eo_5fprog_5fdt_2dcons_2deq s1 a0
     let s3 ← Store.leave s2
     ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_154_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 8331:0-8348:1 -/
+def generated.part5.case_154_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32 schema.Constructor.eo__24emb_5fr_2edt_5fcons_5feq
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s schema.Constructor.eo__24emb_5fr_2edt_5fcons_5feq
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5fdt_2dcons_2deq s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::if_0_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash]:
+    Source: 'src/generated_part5.rs', lines 8349:0-8363:1 -/
+def generated.part5.if_0_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+  (s : Store) (condition : Term) (v12 : Term) (v9 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.boolean_value s condition false
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => let t ← Store.stuck s
+              ok (core.result.Result.Ok t, s)
+    | some b =>
+      if b
+      then
+        let (r1, s1) ← Store.literal s (lit.Lit.Boolean false)
+        match r1 with
+        | core.result.Result.Ok _ => ok (r1, s1)
+        | core.result.Result.Err _ => ok (r1, s1)
+      else
+        let (r1, s1) ← generated.part0.eo__24eo_5ftypeof s v12
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          let (r2, s2) ←
+            generated.part0.eo__24are_5fdistinct_5fterms_5ftype s1 v12 v9 v1
+          match r2 with
+          | core.result.Result.Ok _ => ok (r2, s2)
+          | core.result.Result.Err _ => ok (r2, s2)
+        | core.result.Result.Err _ => ok (r1, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::requires_1_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash]:
+    Source: 'src/generated_part5.rs', lines 8364:0-8376:1 -/
+def generated.part5.requires_1_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+  (s : Store) (v19 : Term) (v20 : Term) (v12 : Term) (v9 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v19 v20
+  if b
+  then let t ← Store.stuck s
+       ok (core.result.Result.Ok t, s)
+  else
+    let r ← Store.is_stuck s v19
+    match r with
+    | core.result.Result.Ok v =>
+      if v
+      then let t ← Store.stuck s
+           ok (core.result.Result.Ok t, s)
+      else
+        let (r1, s1) ← Store.constant s schema.Constructor.eo__3d
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          let (r2, s2) ← Store.constant s1 schema.Constructor.eo__3d
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            let (r3, s3) ← Store.apply s2 v2 v12
+            match r3 with
+            | core.result.Result.Ok v3 =>
+              let (r4, s4) ← Store.apply s3 v3 v9
+              match r4 with
+              | core.result.Result.Ok v4 =>
+                let (r5, s5) ← Store.apply s4 v1 v4
+                match r5 with
+                | core.result.Result.Ok v5 =>
+                  let (r6, s6) ← Store.literal s5 (lit.Lit.Boolean false)
+                  match r6 with
+                  | core.result.Result.Ok v6 =>
+                    let (r7, s7) ← Store.apply s6 v5 v6
+                    match r7 with
+                    | core.result.Result.Ok _ => ok (r7, s7)
+                    | core.result.Result.Err _ => ok (r7, s7)
+                  | core.result.Result.Err _ => ok (r6, s6)
+                | core.result.Result.Err _ => ok (r5, s5)
+              | core.result.Result.Err _ => ok (r4, s4)
+            | core.result.Result.Err _ => ok (r3, s3)
+          | core.result.Result.Err _ => ok (r2, s2)
+        | core.result.Result.Err _ => ok (r1, s1)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_2_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash]:
+    Source: 'src/generated_part5.rs', lines 8377:0-8381:1 -/
+def generated.part5.more_2_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+  (s : Store) (v19 : Term) (v12 : Term) (v9 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.literal s (lit.Lit.Boolean true)
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ←
+      generated.part5.requires_1_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash s1
+        v19 v v12 v9
+    match r1 with
+    | core.result.Result.Ok v1 => ok (core.result.Result.Ok (some v1), s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash]:
+    Source: 'src/generated_part5.rs', lines 8382:0-8407:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo__3d
+  if b
+  then
+    let r ← Store.unapply s a0
+    match r with
+    | core.result.Result.Ok v =>
+      match v with
+      | none => ok (core.result.Result.Ok none, s)
+      | some p =>
+        let (v1, v2) := p
+        let r1 ← Store.unapply s v1
+        match r1 with
+        | core.result.Result.Ok v3 =>
+          match v3 with
+          | none => ok (core.result.Result.Ok none, s)
+          | some p1 =>
+            let (v4, v5) := p1
+            let (r2, s1) ← Store.constant s schema.Constructor.eo__3d
+            match r2 with
+            | core.result.Result.Ok v6 =>
+              let b1 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v4 v6
+              if b1
+              then ok (core.result.Result.Ok none, s1)
+              else
+                let r3 ← Store.unapply s1 v5
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  match v7 with
+                  | none => ok (core.result.Result.Ok none, s1)
+                  | some p2 =>
+                    let (v8, v9) := p2
+                    let r4 ← Store.unapply s1 v8
+                    match r4 with
+                    | core.result.Result.Ok v10 =>
+                      match v10 with
+                      | none => ok (core.result.Result.Ok none, s1)
+                      | some p3 =>
+                        let (v11, v12) := p3
+                        let (r5, s2) ←
+                          Store.constant s1 schema.Constructor.eo__3d
+                        match r5 with
+                        | core.result.Result.Ok v13 =>
+                          let b2 ←
+                            core.cmp.PartialEq.ne.trait_default
+                              Term.Insts.CoreCmpPartialEqTerm v11 v13
+                          if b2
+                          then ok (core.result.Result.Ok none, s2)
+                          else
+                            let (r6, s3) ←
+                              Store.literal s2 (lit.Lit.Boolean false)
+                            match r6 with
+                            | core.result.Result.Ok v14 =>
+                              let b3 ←
+                                core.cmp.PartialEq.ne.trait_default
+                                  Term.Insts.CoreCmpPartialEqTerm v2 v14
+                              if b3
+                              then ok (core.result.Result.Ok none, s3)
+                              else
+                                let s4 ←
+                                  lift (Array.to_slice
+                                    (Array.make 2#usize [ v12, v9 ]))
+                                let (r7, s5) ←
+                                  Store.builtin_core s3 kind.EvalOp.Eq s4
+                                match r7 with
+                                | core.result.Result.Ok v15 =>
+                                  let (r8, s6) ←
+                                    generated.part5.if_0_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+                                      s5 v15 v12 v9
+                                  match r8 with
+                                  | core.result.Result.Ok v16 =>
+                                    generated.part5.more_2_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+                                      s6 v16 v12 v9
+                                  | core.result.Result.Err e =>
+                                    ok (core.result.Result.Err e, s6)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s5)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s3)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s2)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s1)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash]:
+    Source: 'src/generated_part5.rs', lines 8408:0-8413:1 -/
+def generated.part5.body_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash]:
+    Source: 'src/generated_part5.rs', lines 8415:0-8420:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_155_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 8421:0-8438:1 -/
+def generated.part5.case_155_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2edt_5fcons_5feq_5fclash
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2edt_5fcons_5feq_5fclash
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5fdt_2dcons_2deq_2dclash
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_2dcycle]:
+    Source: 'src/generated_part5.rs', lines 8439:0-8451:1 -/
+def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcycle
+  (s : Store) (v17 : Term) (v18 : Term) (v12 : Term) (v9 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v17 v18
+  if b
+  then let t ← Store.stuck s
+       ok (core.result.Result.Ok t, s)
+  else
+    let r ← Store.is_stuck s v17
+    match r with
+    | core.result.Result.Ok v =>
+      if v
+      then let t ← Store.stuck s
+           ok (core.result.Result.Ok t, s)
+      else
+        let (r1, s1) ← Store.constant s schema.Constructor.eo__3d
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          let (r2, s2) ← Store.constant s1 schema.Constructor.eo__3d
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            let (r3, s3) ← Store.apply s2 v2 v12
+            match r3 with
+            | core.result.Result.Ok v3 =>
+              let (r4, s4) ← Store.apply s3 v3 v9
+              match r4 with
+              | core.result.Result.Ok v4 =>
+                let (r5, s5) ← Store.apply s4 v1 v4
+                match r5 with
+                | core.result.Result.Ok v5 =>
+                  let (r6, s6) ← Store.literal s5 (lit.Lit.Boolean false)
+                  match r6 with
+                  | core.result.Result.Ok v6 =>
+                    let (r7, s7) ← Store.apply s6 v5 v6
+                    match r7 with
+                    | core.result.Result.Ok _ => ok (r7, s7)
+                    | core.result.Result.Err _ => ok (r7, s7)
+                  | core.result.Result.Err _ => ok (r6, s6)
+                | core.result.Result.Err _ => ok (r5, s5)
+              | core.result.Result.Err _ => ok (r4, s4)
+            | core.result.Result.Err _ => ok (r3, s3)
+          | core.result.Result.Err _ => ok (r2, s2)
+        | core.result.Result.Err _ => ok (r1, s1)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5fdt_2dcycle]:
+    Source: 'src/generated_part5.rs', lines 8452:0-8457:1 -/
+def generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcycle
+  (s : Store) (v9 : Term) (v12 : Term) (v15 : Term) (v16 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← generated.part1.eo__24dt_5ffind_5fcycle s v9 v12 v15 v16
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.literal s1 (lit.Lit.Boolean true)
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ←
+        generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcycle s2 v v1 v12 v9
+      match r2 with
+      | core.result.Result.Ok v2 => ok (core.result.Result.Ok (some v2), s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dcycle]:
+    Source: 'src/generated_part5.rs', lines 8458:0-8483:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcycle
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo__3d
+  if b
+  then
+    let r ← Store.unapply s a0
+    match r with
+    | core.result.Result.Ok v =>
+      match v with
+      | none => ok (core.result.Result.Ok none, s)
+      | some p =>
+        let (v1, v2) := p
+        let r1 ← Store.unapply s v1
+        match r1 with
+        | core.result.Result.Ok v3 =>
+          match v3 with
+          | none => ok (core.result.Result.Ok none, s)
+          | some p1 =>
+            let (v4, v5) := p1
+            let (r2, s1) ← Store.constant s schema.Constructor.eo__3d
+            match r2 with
+            | core.result.Result.Ok v6 =>
+              let b1 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v4 v6
+              if b1
+              then ok (core.result.Result.Ok none, s1)
+              else
+                let r3 ← Store.unapply s1 v5
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  match v7 with
+                  | none => ok (core.result.Result.Ok none, s1)
+                  | some p2 =>
+                    let (v8, v9) := p2
+                    let r4 ← Store.unapply s1 v8
+                    match r4 with
+                    | core.result.Result.Ok v10 =>
+                      match v10 with
+                      | none => ok (core.result.Result.Ok none, s1)
+                      | some p3 =>
+                        let (v11, v12) := p3
+                        let (r5, s2) ←
+                          Store.constant s1 schema.Constructor.eo__3d
+                        match r5 with
+                        | core.result.Result.Ok v13 =>
+                          let b2 ←
+                            core.cmp.PartialEq.ne.trait_default
+                              Term.Insts.CoreCmpPartialEqTerm v11 v13
+                          if b2
+                          then ok (core.result.Result.Ok none, s2)
+                          else
+                            let (r6, s3) ←
+                              Store.literal s2 (lit.Lit.Boolean false)
+                            match r6 with
+                            | core.result.Result.Ok v14 =>
+                              let b3 ←
+                                core.cmp.PartialEq.ne.trait_default
+                                  Term.Insts.CoreCmpPartialEqTerm v2 v14
+                              if b3
+                              then ok (core.result.Result.Ok none, s3)
+                              else
+                                let (r7, s4) ←
+                                  generated.part1.eo__24is_5fcons_5fapp s3 v9
+                                match r7 with
+                                | core.result.Result.Ok v15 =>
+                                  let (r8, s5) ←
+                                    Store.literal s4 (lit.Lit.Boolean false)
+                                  match r8 with
+                                  | core.result.Result.Ok v16 =>
+                                    generated.part5.more_1_eo__24eo_5fprog_5fdt_2dcycle
+                                      s5 v9 v12 v15 v16
+                                  | core.result.Result.Err e =>
+                                    ok (core.result.Result.Err e, s5)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s4)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s3)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s2)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s1)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dcycle]:
+    Source: 'src/generated_part5.rs', lines 8484:0-8489:1 -/
+def generated.part5.body_eo__24eo_5fprog_5fdt_2dcycle
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ← generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcycle s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dcycle]:
+    Source: 'src/generated_part5.rs', lines 8491:0-8496:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5fdt_2dcycle
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5fdt_2dcycle s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_156_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 8497:0-8514:1 -/
+def generated.part5.case_156_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32 schema.Constructor.eo__24emb_5fr_2edt_5fcycle
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s schema.Constructor.eo__24emb_5fr_2edt_5fcycle
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5fdt_2dcycle s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater]:
+    Source: 'src/generated_part5.rs', lines 8515:0-8523:1 -/
+def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater
+  (s : Store) (v7 : Term) (v2 : Term) (v5 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v7 v2
+  if b
+  then let t ← Store.stuck s
+       ok (core.result.Result.Ok t, s)
+  else
+    let r ← Store.is_stuck s v7
+    match r with
+    | core.result.Result.Ok v =>
+      if v
+      then let t ← Store.stuck s
+           ok (core.result.Result.Ok t, s)
+      else
+        let (r1, s1) ← Store.constant s schema.Constructor.eo__3d
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          let (r2, s2) ← Store.apply s1 v1 v5
+          match r2 with
+          | core.result.Result.Ok v3 =>
+            let (r3, s3) ← Store.apply s2 v3 v2
+            match r3 with
+            | core.result.Result.Ok _ => ok (r3, s3)
+            | core.result.Result.Err _ => ok (r3, s3)
+          | core.result.Result.Err _ => ok (r2, s2)
+        | core.result.Result.Err _ => ok (r1, s1)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8524:0-8527:1 -/
+def generated.part5.more_0_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+  (s : Store) (v5 : Term) (v2 : Term) (v24 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ←
+    generated.part1.eo__24dt_5fcollapse_5fupdater_5frhs s v5 v2 v24
+  match r with
+  | core.result.Result.Ok _ => ok (r, s1)
+  | core.result.Result.Err _ => ok (r, s1)
+
+/-- [pathos_compiled_checker::generated::part5::if_1_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8528:0-8551:1 -/
+def generated.part5.if_1_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+  (s : Store) (condition : Term) (v5 : Term) (v7 : Term) (v2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.boolean_value s condition false
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => let t ← Store.stuck s
+              ok (core.result.Result.Ok t, s)
+    | some b =>
+      if b
+      then ok (core.result.Result.Ok v5, s)
+      else
+        let (r1, s1) ←
+          Store.constant s schema.Constructor.eo__24eo_5fList_5fcons
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          let (r2, s2) ← generated.part0.eo__24eo_5ftypeof s1 v5
+          match r2 with
+          | core.result.Result.Ok v3 =>
+            let (r3, s3) ←
+              generated.part1.eo__24dt_5fget_5fselectors_5fof_5fapp s2 v3 v5
+            match r3 with
+            | core.result.Result.Ok v4 =>
+              let s4 ← lift (Array.to_slice (Array.make 2#usize [ v1, v4 ]))
+              let (r4, s5) ←
+                generated.part0.Store.builtin_list s3 kind.EvalOp.ListLength s4
+              match r4 with
+              | core.result.Result.Ok v6 =>
+                let (r5, s6) ←
+                  Store.constant s5 schema.Constructor.eo__24eo_5fList_5fcons
+                match r5 with
+                | core.result.Result.Ok v8 =>
+                  let (r6, s7) ← generated.part0.eo__24eo_5ftypeof s6 v5
+                  match r6 with
+                  | core.result.Result.Ok v9 =>
+                    let (r7, s8) ←
+                      generated.part1.eo__24dt_5fget_5fselectors_5fof_5fapp s7
+                        v9 v5
+                    match r7 with
+                    | core.result.Result.Ok v10 =>
+                      let s9 ←
+                        lift (Array.to_slice
+                          (Array.make 3#usize [ v8, v10, v7 ]))
+                      let (r8, s10) ←
+                        generated.part0.Store.builtin_list s8
+                          kind.EvalOp.ListFind s9
+                      match r8 with
+                      | core.result.Result.Ok v11 =>
+                        let s11 ←
+                          lift (Array.to_slice (Array.make 1#usize [ v11 ]))
+                        let (r9, s12) ←
+                          Store.builtin_core s10 kind.EvalOp.Neg s11
+                        match r9 with
+                        | core.result.Result.Ok v12 =>
+                          let s13 ←
+                            lift (Array.to_slice
+                              (Array.make 2#usize [ v6, v12 ]))
+                          let (r10, s14) ←
+                            Store.builtin_core s12 kind.EvalOp.Add s13
+                          match r10 with
+                          | core.result.Result.Ok v13 =>
+                            let i ←
+                              num.Integer.Insts.CoreConvertFromU32.from 1#u32
+                            let i1 ← num.Integer.neg i
+                            let (r11, s15) ←
+                              Store.literal s14 (lit.Lit.Numeral i1)
+                            match r11 with
+                            | core.result.Result.Ok v14 =>
+                              let s16 ←
+                                lift (Array.to_slice
+                                  (Array.make 2#usize [ v13, v14 ]))
+                              let (r12, s17) ←
+                                Store.builtin_core s15 kind.EvalOp.Add s16
+                              match r12 with
+                              | core.result.Result.Ok v15 =>
+                                generated.part5.more_0_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+                                  s17 v5 v2 v15
+                              | core.result.Result.Err _ => ok (r12, s17)
+                            | core.result.Result.Err _ => ok (r11, s15)
+                          | core.result.Result.Err _ => ok (r10, s14)
+                        | core.result.Result.Err _ => ok (r9, s12)
+                      | core.result.Result.Err _ => ok (r8, s10)
+                    | core.result.Result.Err _ => ok (r7, s8)
+                  | core.result.Result.Err _ => ok (r6, s7)
+                | core.result.Result.Err _ => ok (r5, s6)
+              | core.result.Result.Err _ => ok (r4, s5)
+            | core.result.Result.Err _ => ok (r3, s3)
+          | core.result.Result.Err _ => ok (r2, s2)
+        | core.result.Result.Err _ => ok (r1, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8552:0-8570:1 -/
+def generated.part5.case_0_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ← Store.destruct s schema.Constructor.eo_update v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let (r3, s2) ←
+                Store.constant s1 schema.Constructor.eo__24eo_5fList_5fcons
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let (r4, s3) ← generated.part0.eo__24eo_5ftypeof s2 v5
+                match r4 with
+                | core.result.Result.Ok v9 =>
+                  let (r5, s4) ←
+                    generated.part1.eo__24dt_5fget_5fselectors_5fof_5fapp s3 v9
+                      v5
+                  match r5 with
+                  | core.result.Result.Ok v10 =>
+                    let s5 ←
+                      lift (Array.to_slice
+                        (Array.make 3#usize [ v8, v10, v7 ]))
+                    let (r6, s6) ←
+                      generated.part0.Store.builtin_list s4
+                        kind.EvalOp.ListFind s5
+                    match r6 with
+                    | core.result.Result.Ok v11 =>
+                      let s7 ←
+                        lift (Array.to_slice (Array.make 1#usize [ v11 ]))
+                      let (r7, s8) ←
+                        Store.builtin_core s6 kind.EvalOp.IsNeg s7
+                      match r7 with
+                      | core.result.Result.Ok v12 =>
+                        let (r8, s9) ←
+                          generated.part5.if_1_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+                            s8 v12 v5 v7 v2
+                        match r8 with
+                        | core.result.Result.Ok v13 =>
+                          ok (core.result.Result.Ok (some v13), s9)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s9)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s8)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s6)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s4)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24tuple_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8571:0-8589:1 -/
+def generated.part5.case_0_eo__24tuple_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_tuple
+  if b
+  then
+    let r ← Store.unapply s a0
+    match r with
+    | core.result.Result.Ok v =>
+      match v with
+      | none => ok (core.result.Result.Ok none, s)
+      | some p =>
+        let (v1, v2) := p
+        let r1 ← Store.unapply s v1
+        match r1 with
+        | core.result.Result.Ok v3 =>
+          match v3 with
+          | none => ok (core.result.Result.Ok none, s)
+          | some p1 =>
+            let (v4, _) := p1
+            let (r2, s1) ← Store.constant s schema.Constructor.eo_tuple
+            match r2 with
+            | core.result.Result.Ok v5 =>
+              let b1 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v4 v5
+              if b1
+              then ok (core.result.Result.Ok none, s1)
+              else
+                let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+                let (r3, s2) ← Store.literal s1 (lit.Lit.Numeral i)
+                match r3 with
+                | core.result.Result.Ok v6 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a2 v6
+                  if b2
+                  then ok (core.result.Result.Ok none, s2)
+                  else
+                    let (r4, s3) ←
+                      Store.constant s2 schema.Constructor.eo_tuple
+                    match r4 with
+                    | core.result.Result.Ok v7 =>
+                      let (r5, s4) ← Store.apply s3 v7 a1
+                      match r5 with
+                      | core.result.Result.Ok v8 =>
+                        let (r6, s5) ← Store.apply s4 v8 v2
+                        match r6 with
+                        | core.result.Result.Ok v9 =>
+                          ok (core.result.Result.Ok (some v9), s5)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s5)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s4)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s3)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_2_eo__24tuple_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8590:0-8598:1 -/
+def generated.part5.case_2_eo__24tuple_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ← Store.head_is s a0 0#u32 schema.Constructor.eo_tuple_2eunit
+  if b
+  then
+    let (r, s1) ← Store.constant s schema.Constructor.eo_tuple_2eunit
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a0
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ← Store.constant s1 schema.Constructor.eo_tuple_2eunit
+        match r1 with
+        | core.result.Result.Ok v1 => ok (core.result.Result.Ok (some v1), s2)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+mutual
+
+/-- [pathos_compiled_checker::generated::part5::eo__24tuple_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8600:0-8612:1
+    Visibility: public -/
+def generated.part5.eo__24tuple_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let s2 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
+    let (r1, s3) ← Store.cached_program s1 1150#u32 s2
+    match r1 with
+    | core.result.Result.Ok o =>
+      match o with
+      | none =>
+        let (result, s4) ←
+          generated.part5.body_eo__24tuple_5fcollapse_5fupdater_5frhs s3 a0 a1
+            a2
+        let s5 ← Store.leave s4
+        match result with
+        | core.result.Result.Ok value =>
+          let s6 ← lift (Array.to_slice (Array.make 3#usize [ a0, a1, a2 ]))
+          let (r2, s7) ← Store.cache_program s5 1150#u32 s6 value
+          match r2 with
+          | core.result.Result.Ok _ => ok (result, s7)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+        | core.result.Result.Err _ => ok (result, s5)
+      | some value =>
+        let s4 ← Store.leave s3
+        ok (core.result.Result.Ok value, s4)
+    | core.result.Result.Err error =>
+      let s4 ← Store.leave s3
+      ok (core.result.Result.Err error, s4)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+partial_fixpoint
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24tuple_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8613:0-8624:1 -/
+def generated.part5.body_eo__24tuple_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let r2 ← Store.is_stuck s a2
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            if v2
+            then let t ← Store.stuck s
+                 ok (core.result.Result.Ok t, s)
+            else
+              let (r3, s1) ←
+                generated.part5.case_0_eo__24tuple_5fcollapse_5fupdater_5frhs s
+                  a0 a1 a2
+              match r3 with
+              | core.result.Result.Ok v3 =>
+                match v3 with
+                | none =>
+                  let (r4, s2) ←
+                    generated.part5.case_1_eo__24tuple_5fcollapse_5fupdater_5frhs
+                      s1 a0 a1 a2
+                  match r4 with
+                  | core.result.Result.Ok v4 =>
+                    match v4 with
+                    | none =>
+                      let (r5, s3) ←
+                        generated.part5.case_2_eo__24tuple_5fcollapse_5fupdater_5frhs
+                          s2 a0 a1 a2
+                      match r5 with
+                      | core.result.Result.Ok v5 =>
+                        match v5 with
+                        | none =>
+                          let t ← Store.stuck s3
+                          ok (core.result.Result.Ok t, s3)
+                        | some found => ok (core.result.Result.Ok found, s3)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s3)
+                    | some found => ok (core.result.Result.Ok found, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s2)
+                | some found => ok (core.result.Result.Ok found, s1)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+partial_fixpoint
+
+/-- [pathos_compiled_checker::generated::part5::case_1_eo__24tuple_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8625:0-8644:1 -/
+def generated.part5.case_1_eo__24tuple_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo_tuple
+  if b
+  then
+    let r ← Store.unapply s a0
+    match r with
+    | core.result.Result.Ok v =>
+      match v with
+      | none => ok (core.result.Result.Ok none, s)
+      | some p =>
+        let (v1, v2) := p
+        let r1 ← Store.unapply s v1
+        match r1 with
+        | core.result.Result.Ok v3 =>
+          match v3 with
+          | none => ok (core.result.Result.Ok none, s)
+          | some p1 =>
+            let (v4, v5) := p1
+            let (r2, s1) ← Store.constant s schema.Constructor.eo_tuple
+            match r2 with
+            | core.result.Result.Ok v6 =>
+              let b1 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v4 v6
+              if b1
+              then ok (core.result.Result.Ok none, s1)
+              else
+                let (r3, s2) ← Store.constant s1 schema.Constructor.eo_tuple
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let (r4, s3) ← Store.apply s2 v7 v5
+                  match r4 with
+                  | core.result.Result.Ok v8 =>
+                    let i ← num.Integer.Insts.CoreConvertFromU32.from 1#u32
+                    let i1 ← num.Integer.neg i
+                    let (r5, s4) ← Store.literal s3 (lit.Lit.Numeral i1)
+                    match r5 with
+                    | core.result.Result.Ok v9 =>
+                      let s5 ←
+                        lift (Array.to_slice (Array.make 2#usize [ a2, v9 ]))
+                      let (r6, s6) ← Store.builtin_core s4 kind.EvalOp.Add s5
+                      match r6 with
+                      | core.result.Result.Ok v10 =>
+                        let (r7, s7) ←
+                          generated.part5.eo__24tuple_5fcollapse_5fupdater_5frhs
+                            s6 v2 a1 v10
+                        match r7 with
+                        | core.result.Result.Ok v11 =>
+                          let (r8, s8) ← Store.apply s7 v8 v11
+                          match r8 with
+                          | core.result.Result.Ok v12 =>
+                            ok (core.result.Result.Ok (some v12), s8)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s8)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s7)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s4)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s3)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  else ok (core.result.Result.Ok none, s)
+partial_fixpoint
+
+end
+
+/-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8645:0-8658:1 -/
+def generated.part5.case_1_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ←
+            Store.destruct s schema.Constructor.eo_tuple_2eupdate v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let (r3, s2) ←
+                generated.part5.eo__24tuple_5fcollapse_5fupdater_5frhs s1 v5 v2
+                  v7
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                ok (core.result.Result.Ok (some v8), s2)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8659:0-8665:1 -/
+def generated.part5.body_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none =>
+          let (r2, s2) ←
+            generated.part5.case_1_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs s1
+              a0
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s2
+                      ok (core.result.Result.Ok t, s2)
+            | some found => ok (core.result.Result.Ok found, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5fcollapse_5fupdater_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8667:0-8672:1
+    Visibility: public -/
+def generated.part5.eo__24mk_5fdt_5fcollapse_5fupdater_5frhs
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24mk_5fdt_5fcollapse_5fupdater_5frhs s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater]:
+    Source: 'src/generated_part5.rs', lines 8673:0-8688:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo__3d
+  if b
+  then
+    let r ← Store.unapply s a0
+    match r with
+    | core.result.Result.Ok v =>
+      match v with
+      | none => ok (core.result.Result.Ok none, s)
+      | some p =>
+        let (v1, v2) := p
+        let r1 ← Store.unapply s v1
+        match r1 with
+        | core.result.Result.Ok v3 =>
+          match v3 with
+          | none => ok (core.result.Result.Ok none, s)
+          | some p1 =>
+            let (v4, v5) := p1
+            let (r2, s1) ← Store.constant s schema.Constructor.eo__3d
+            match r2 with
+            | core.result.Result.Ok v6 =>
+              let b1 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v4 v6
+              if b1
+              then ok (core.result.Result.Ok none, s1)
+              else
+                let (r3, s2) ←
+                  generated.part5.eo__24mk_5fdt_5fcollapse_5fupdater_5frhs s1
+                    v5
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let (r4, s3) ←
+                    generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater
+                      s2 v7 v2 v5
+                  match r4 with
+                  | core.result.Result.Ok v8 =>
+                    ok (core.result.Result.Ok (some v8), s3)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s3)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater]:
+    Source: 'src/generated_part5.rs', lines 8689:0-8694:1 -/
+def generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dcollapse_2dupdater]:
+    Source: 'src/generated_part5.rs', lines 8696:0-8701:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dupdater
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5fdt_2dcollapse_2dupdater s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_157_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 8702:0-8719:1 -/
+def generated.part5.case_157_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2edt_5fcollapse_5fupdater
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2edt_5fcollapse_5fupdater
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5fdt_2dcollapse_2dupdater
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24eo_5fprog_5fdt_2dupdater_2delim]:
+    Source: 'src/generated_part5.rs', lines 8720:0-8730:1 -/
+def generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dupdater_2delim
+  (s : Store) (v15 : Term) (v16 : Term) (v11 : Term) (v12 : Term) (v9 : Term)
+  (v2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v15 v16
+  if b
+  then let t ← Store.stuck s
+       ok (core.result.Result.Ok t, s)
+  else
+    let r ← Store.is_stuck s v15
+    match r with
+    | core.result.Result.Ok v =>
+      if v
+      then let t ← Store.stuck s
+           ok (core.result.Result.Ok t, s)
+      else
+        let (r1, s1) ← Store.constant s schema.Constructor.eo__3d
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          let (r2, s2) ← Store.apply s1 v11 v12
+          match r2 with
+          | core.result.Result.Ok v3 =>
+            let (r3, s3) ← Store.apply s2 v3 v9
+            match r3 with
+            | core.result.Result.Ok v4 =>
+              let (r4, s4) ← Store.apply s3 v1 v4
+              match r4 with
+              | core.result.Result.Ok v5 =>
+                let (r5, s5) ← Store.apply s4 v5 v2
+                match r5 with
+                | core.result.Result.Ok _ => ok (r5, s5)
+                | core.result.Result.Err _ => ok (r5, s5)
+              | core.result.Result.Err _ => ok (r4, s4)
+            | core.result.Result.Err _ => ok (r3, s3)
+          | core.result.Result.Err _ => ok (r2, s2)
+        | core.result.Result.Err _ => ok (r1, s1)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24mk_5fdt_5fupdater_5felim_5fconc]:
+    Source: 'src/generated_part5.rs', lines 8731:0-8737:1 -/
+def generated.part5.requires_0_eo__24mk_5fdt_5fupdater_5felim_5fconc
+  (s : Store) (v15 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v15 a1
+  if b
+  then let t ← Store.stuck s
+       ok (core.result.Result.Ok t, s)
+  else
+    let r ← Store.is_stuck s v15
+    match r with
+    | core.result.Result.Ok v =>
+      if v
+      then let t ← Store.stuck s
+           ok (core.result.Result.Ok t, s)
+      else
+        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
+        match r1 with
+        | core.result.Result.Ok _ => ok (r1, s1)
+        | core.result.Result.Err _ => ok (r1, s1)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::requires_0_eo__24mk_5fdt_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8738:0-8755:1 -/
+def generated.part5.requires_0_eo__24mk_5fdt_5fupdater_5felim_5frhs
+  (s : Store) (v10 : Term) (v11 : Term) (v7 : Term) (v5 : Term) (v2 : Term)
+  (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v10 v11
+  if b
+  then let t ← Store.stuck s
+       ok (core.result.Result.Ok t, s)
+  else
+    let r ← Store.is_stuck s v10
+    match r with
+    | core.result.Result.Ok v =>
+      if v
+      then let t ← Store.stuck s
+           ok (core.result.Result.Ok t, s)
+      else
+        let s1 ← lift (Array.to_slice (Array.make 1#usize [ v7 ]))
+        let (r1, s2) ← Store.construct s schema.Constructor.eo_update s1
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          let (r2, s3) ← Store.apply s2 v1 v5
+          match r2 with
+          | core.result.Result.Ok v3 =>
+            let (r3, s4) ← Store.apply s3 v3 v2
+            match r3 with
+            | core.result.Result.Ok v4 =>
+              let (r4, s5) ←
+                Store.constant s4 schema.Constructor.eo__24eo_5fList_5fcons
+              match r4 with
+              | core.result.Result.Ok v6 =>
+                let (r5, s6) ← generated.part0.eo__24eo_5ftypeof s5 v5
+                match r5 with
+                | core.result.Result.Ok v8 =>
+                  let (r6, s7) ←
+                    generated.part1.eo__24eo_5fdt_5fconstructors s6 v8
+                  match r6 with
+                  | core.result.Result.Ok v9 =>
+                    let (r7, s8) ←
+                      Store.constant s7
+                        schema.Constructor.eo__24eo_5fList_5fcons
+                    match r7 with
+                    | core.result.Result.Ok v12 =>
+                      let (r8, s9) ← generated.part0.eo__24eo_5ftypeof s8 v5
+                      match r8 with
+                      | core.result.Result.Ok v13 =>
+                        let (r9, s10) ←
+                          generated.part1.eo__24dt_5fget_5fconstructors s9 v13
+                        match r9 with
+                        | core.result.Result.Ok v14 =>
+                          let s11 ←
+                            lift (Array.to_slice
+                              (Array.make 3#usize [ v12, v14, a1 ]))
+                          let (r10, s12) ←
+                            generated.part0.Store.builtin_list s10
+                              kind.EvalOp.ListFind s11
+                          match r10 with
+                          | core.result.Result.Ok v15 =>
+                            let (r11, s13) ←
+                              generated.part1.eo__24assoc_5fnil_5fnth s12 v6 v9
+                                v15
+                            match r11 with
+                            | core.result.Result.Ok v16 =>
+                              let (r12, s14) ←
+                                generated.part1.eo__24dt_5fupdater_5felim_5frhs
+                                  s13 v4 a2 v16
+                              match r12 with
+                              | core.result.Result.Ok _ => ok (r12, s14)
+                              | core.result.Result.Err _ => ok (r12, s14)
+                            | core.result.Result.Err _ => ok (r11, s13)
+                          | core.result.Result.Err _ => ok (r10, s12)
+                        | core.result.Result.Err _ => ok (r9, s10)
+                      | core.result.Result.Err _ => ok (r8, s9)
+                    | core.result.Result.Err _ => ok (r7, s8)
+                  | core.result.Result.Err _ => ok (r6, s7)
+                | core.result.Result.Err _ => ok (r5, s6)
+              | core.result.Result.Err _ => ok (r4, s5)
+            | core.result.Result.Err _ => ok (r3, s4)
+          | core.result.Result.Err _ => ok (r2, s3)
+        | core.result.Result.Err _ => ok (r1, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8756:0-8773:1 -/
+def generated.part5.case_0_eo__24mk_5fdt_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ← Store.destruct s schema.Constructor.eo_update v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let (r3, s2) ←
+                Store.constant s1 schema.Constructor.eo__24eo_5fList_5fcons
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let s3 ←
+                  lift (Array.to_slice (Array.make 3#usize [ v8, a2, v7 ]))
+                let (r4, s4) ←
+                  generated.part0.Store.builtin_list s2 kind.EvalOp.ListFind s3
+                match r4 with
+                | core.result.Result.Ok v9 =>
+                  let s5 ← lift (Array.to_slice (Array.make 1#usize [ v9 ]))
+                  let (r5, s6) ← Store.builtin_core s4 kind.EvalOp.IsNeg s5
+                  match r5 with
+                  | core.result.Result.Ok v10 =>
+                    let (r6, s7) ← Store.literal s6 (lit.Lit.Boolean false)
+                    match r6 with
+                    | core.result.Result.Ok v11 =>
+                      let (r7, s8) ←
+                        generated.part5.requires_0_eo__24mk_5fdt_5fupdater_5felim_5frhs
+                          s7 v10 v11 v7 v5 v2 a1 a2
+                      match r7 with
+                      | core.result.Result.Ok v12 =>
+                        ok (core.result.Result.Ok (some v12), s8)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s8)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s7)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s6)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_2_eo__24tuple_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8774:0-8789:1 -/
+def generated.part5.case_2_eo__24tuple_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, _) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v2 =>
+        match v2 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, _) := p1
+          let (r2, s1) ←
+            Store.destruct s schema.Constructor.eo_tuple_2eupdate v4
+          match r2 with
+          | core.result.Result.Ok v3 =>
+            match v3 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let _ ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let (r3, s2) ←
+                Store.constant s1 schema.Constructor.eo__24eo_5fList_5fnil
+              match r3 with
+              | core.result.Result.Ok v5 =>
+                let b ←
+                  core.cmp.PartialEq.ne.trait_default
+                    Term.Insts.CoreCmpPartialEqTerm a1 v5
+                if b
+                then ok (core.result.Result.Ok none, s2)
+                else
+                  let (r4, s3) ←
+                    Store.constant s2 schema.Constructor.eo_tuple_2eunit
+                  match r4 with
+                  | core.result.Result.Ok v6 =>
+                    ok (core.result.Result.Ok (some v6), s3)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s3)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+mutual
+
+/-- [pathos_compiled_checker::generated::part5::eo__24tuple_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8791:0-8803:1
+    Visibility: public -/
+def generated.part5.eo__24tuple_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let s2 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
+    let (r1, s3) ← Store.cached_program s1 1152#u32 s2
+    match r1 with
+    | core.result.Result.Ok o =>
+      match o with
+      | none =>
+        let (result, s4) ←
+          generated.part5.body_eo__24tuple_5fupdater_5felim_5frhs s3 a0 a1
+        let s5 ← Store.leave s4
+        match result with
+        | core.result.Result.Ok value =>
+          let s6 ← lift (Array.to_slice (Array.make 2#usize [ a0, a1 ]))
+          let (r2, s7) ← Store.cache_program s5 1152#u32 s6 value
+          match r2 with
+          | core.result.Result.Ok _ => ok (result, s7)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+        | core.result.Result.Err _ => ok (result, s5)
+      | some value =>
+        let s4 ← Store.leave s3
+        ok (core.result.Result.Ok value, s4)
+    | core.result.Result.Err error =>
+      let s4 ← Store.leave s3
+      ok (core.result.Result.Err error, s4)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+partial_fixpoint
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24tuple_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8804:0-8813:1 -/
+def generated.part5.body_eo__24tuple_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24tuple_5fupdater_5felim_5frhs s a0 a1
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none =>
+              let (r3, s2) ←
+                generated.part5.case_1_eo__24tuple_5fupdater_5felim_5frhs s1 a0
+                  a1
+              match r3 with
+              | core.result.Result.Ok v3 =>
+                match v3 with
+                | none =>
+                  let (r4, s3) ←
+                    generated.part5.case_2_eo__24tuple_5fupdater_5felim_5frhs
+                      s2 a0 a1
+                  match r4 with
+                  | core.result.Result.Ok v4 =>
+                    match v4 with
+                    | none =>
+                      let t ← Store.stuck s3
+                      ok (core.result.Result.Ok t, s3)
+                    | some found => ok (core.result.Result.Ok found, s3)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s3)
+                | some found => ok (core.result.Result.Ok found, s2)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+partial_fixpoint
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24tuple_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8814:0-8842:1 -/
+def generated.part5.case_0_eo__24tuple_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ←
+            Store.destruct s schema.Constructor.eo_tuple_2eupdate v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let r3 ← Store.unapply s1 a1
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                match v8 with
+                | none => ok (core.result.Result.Ok none, s1)
+                | some p2 =>
+                  let (v9, v10) := p2
+                  let r4 ← Store.unapply s1 v9
+                  match r4 with
+                  | core.result.Result.Ok v11 =>
+                    match v11 with
+                    | none => ok (core.result.Result.Ok none, s1)
+                    | some p3 =>
+                      let (v12, v13) := p3
+                      let (r5, s2) ←
+                        Store.constant s1
+                          schema.Constructor.eo__24eo_5fList_5fcons
+                      match r5 with
+                      | core.result.Result.Ok v14 =>
+                        let b ←
+                          core.cmp.PartialEq.ne.trait_default
+                            Term.Insts.CoreCmpPartialEqTerm v12 v14
+                        if b
+                        then ok (core.result.Result.Ok none, s2)
+                        else
+                          let (r6, s3) ←
+                            Store.destruct s2
+                              schema.Constructor.eo_tuple_2eselect v13
+                          match r6 with
+                          | core.result.Result.Ok v15 =>
+                            match v15 with
+                            | none => ok (core.result.Result.Ok none, s3)
+                            | some fields1 =>
+                              let v16 ←
+                                alloc.vec.Vec.index
+                                  (core.slice.index.SliceIndexUsizeSlice Term)
+                                  fields1 0#usize
+                              let b1 ←
+                                core.cmp.PartialEq.ne.trait_default
+                                  Term.Insts.CoreCmpPartialEqTerm v16 v7
+                              if b1
+                              then ok (core.result.Result.Ok none, s3)
+                              else
+                                let (r7, s4) ←
+                                  Store.constant s3 schema.Constructor.eo_tuple
+                                match r7 with
+                                | core.result.Result.Ok v17 =>
+                                  let (r8, s5) ← Store.apply s4 v17 v2
+                                  match r8 with
+                                  | core.result.Result.Ok v18 =>
+                                    let s6 ←
+                                      lift (Array.to_slice
+                                        (Array.make 1#usize [ v7 ]))
+                                    let (r9, s7) ←
+                                      Store.construct s5
+                                        schema.Constructor.eo_tuple_2eupdate s6
+                                    match r9 with
+                                    | core.result.Result.Ok v19 =>
+                                      generated.part5.more_0_eo__24tuple_5fupdater_5felim_5frhs
+                                        s7 v19 v5 v2 v10 v18
+                                    | core.result.Result.Err e =>
+                                      ok (core.result.Result.Err e, s7)
+                                  | core.result.Result.Err e =>
+                                    ok (core.result.Result.Err e, s5)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s4)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s3)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s1)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+partial_fixpoint
+
+/-- [pathos_compiled_checker::generated::part5::case_1_eo__24tuple_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8843:0-8868:1 -/
+def generated.part5.case_1_eo__24tuple_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ←
+            Store.destruct s schema.Constructor.eo_tuple_2eupdate v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let r3 ← Store.unapply s1 a1
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                match v8 with
+                | none => ok (core.result.Result.Ok none, s1)
+                | some p2 =>
+                  let (v9, v10) := p2
+                  let r4 ← Store.unapply s1 v9
+                  match r4 with
+                  | core.result.Result.Ok v11 =>
+                    match v11 with
+                    | none => ok (core.result.Result.Ok none, s1)
+                    | some p3 =>
+                      let (v12, v13) := p3
+                      let (r5, s2) ←
+                        Store.constant s1
+                          schema.Constructor.eo__24eo_5fList_5fcons
+                      match r5 with
+                      | core.result.Result.Ok v14 =>
+                        let b ←
+                          core.cmp.PartialEq.ne.trait_default
+                            Term.Insts.CoreCmpPartialEqTerm v12 v14
+                        if b
+                        then ok (core.result.Result.Ok none, s2)
+                        else
+                          let (r6, s3) ←
+                            Store.constant s2 schema.Constructor.eo_tuple
+                          match r6 with
+                          | core.result.Result.Ok v15 =>
+                            let (r7, s4) ← Store.apply s3 v13 v5
+                            match r7 with
+                            | core.result.Result.Ok v16 =>
+                              let (r8, s5) ← Store.apply s4 v15 v16
+                              match r8 with
+                              | core.result.Result.Ok v17 =>
+                                let s6 ←
+                                  lift (Array.to_slice
+                                    (Array.make 1#usize [ v7 ]))
+                                let (r9, s7) ←
+                                  Store.construct s5
+                                    schema.Constructor.eo_tuple_2eupdate s6
+                                match r9 with
+                                | core.result.Result.Ok v18 =>
+                                  let (r10, s8) ← Store.apply s7 v18 v5
+                                  match r10 with
+                                  | core.result.Result.Ok v19 =>
+                                    generated.part5.more_1_eo__24tuple_5fupdater_5felim_5frhs
+                                      s8 v19 v2 v10 v17
+                                  | core.result.Result.Err e =>
+                                    ok (core.result.Result.Err e, s8)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s7)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s5)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s4)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s3)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s1)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+partial_fixpoint
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24tuple_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8869:0-8875:1 -/
+def generated.part5.more_0_eo__24tuple_5fupdater_5felim_5frhs
+  (s : Store) (v19 : Term) (v5 : Term) (v2 : Term) (v10 : Term) (v18 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.apply s v19 v5
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.apply s1 v v2
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ←
+        generated.part5.eo__24tuple_5fupdater_5felim_5frhs s2 v1 v10
+      match r2 with
+      | core.result.Result.Ok v3 =>
+        let (r3, s4) ← Store.apply s3 v18 v3
+        match r3 with
+        | core.result.Result.Ok v4 => ok (core.result.Result.Ok (some v4), s4)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+partial_fixpoint
+
+/-- [pathos_compiled_checker::generated::part5::more_1_eo__24tuple_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8876:0-8881:1 -/
+def generated.part5.more_1_eo__24tuple_5fupdater_5felim_5frhs
+  (s : Store) (v19 : Term) (v2 : Term) (v10 : Term) (v17 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.apply s v19 v2
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ←
+      generated.part5.eo__24tuple_5fupdater_5felim_5frhs s1 v v10
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v17 v1
+      match r2 with
+      | core.result.Result.Ok v3 => ok (core.result.Result.Ok (some v3), s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+partial_fixpoint
+
+end
+
+/-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8882:0-8900:1 -/
+def generated.part5.case_1_eo__24mk_5fdt_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ←
+            Store.destruct s schema.Constructor.eo_tuple_2eupdate v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let (r3, s2) ← Store.constant s1 schema.Constructor.eo_tuple
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let b ←
+                  core.cmp.PartialEq.ne.trait_default
+                    Term.Insts.CoreCmpPartialEqTerm a1 v8
+                if b
+                then ok (core.result.Result.Ok none, s2)
+                else
+                  let s3 ← lift (Array.to_slice (Array.make 1#usize [ v7 ]))
+                  let (r4, s4) ←
+                    Store.construct s2 schema.Constructor.eo_tuple_2eupdate s3
+                  match r4 with
+                  | core.result.Result.Ok v9 =>
+                    let (r5, s5) ← Store.apply s4 v9 v5
+                    match r5 with
+                    | core.result.Result.Ok v10 =>
+                      let (r6, s6) ← Store.apply s5 v10 v2
+                      match r6 with
+                      | core.result.Result.Ok v11 =>
+                        let (r7, s7) ←
+                          generated.part5.eo__24tuple_5fupdater_5felim_5frhs s6
+                            v11 a2
+                        match r7 with
+                        | core.result.Result.Ok v12 =>
+                          ok (core.result.Result.Ok (some v12), s7)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s7)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s4)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8901:0-8911:1 -/
+def generated.part5.body_eo__24mk_5fdt_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let r2 ← Store.is_stuck s a2
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            if v2
+            then let t ← Store.stuck s
+                 ok (core.result.Result.Ok t, s)
+            else
+              let (r3, s1) ←
+                generated.part5.case_0_eo__24mk_5fdt_5fupdater_5felim_5frhs s
+                  a0 a1 a2
+              match r3 with
+              | core.result.Result.Ok v3 =>
+                match v3 with
+                | none =>
+                  let (r4, s2) ←
+                    generated.part5.case_1_eo__24mk_5fdt_5fupdater_5felim_5frhs
+                      s1 a0 a1 a2
+                  match r4 with
+                  | core.result.Result.Ok v4 =>
+                    match v4 with
+                    | none =>
+                      let t ← Store.stuck s2
+                      ok (core.result.Result.Ok t, s2)
+                    | some found => ok (core.result.Result.Ok found, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s2)
+                | some found => ok (core.result.Result.Ok found, s1)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5fupdater_5felim_5frhs]:
+    Source: 'src/generated_part5.rs', lines 8913:0-8918:1
+    Visibility: public -/
+def generated.part5.eo__24mk_5fdt_5fupdater_5felim_5frhs
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24mk_5fdt_5fupdater_5felim_5frhs s1 a0 a1 a2
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24mk_5fdt_5fupdater_5felim_5fconc]:
+    Source: 'src/generated_part5.rs', lines 8919:0-8940:1 -/
+def generated.part5.case_0_eo__24mk_5fdt_5fupdater_5felim_5fconc
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ←
+            Store.destruct s schema.Constructor.eo_tuple_2eupdate v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let s2 ← lift (Array.to_slice (Array.make 1#usize [ v7 ]))
+              let (r3, s3) ←
+                Store.construct s1 schema.Constructor.eo_tuple_2eupdate s2
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let (r4, s4) ← Store.apply s3 v8 v5
+                match r4 with
+                | core.result.Result.Ok v9 =>
+                  let (r5, s5) ← Store.apply s4 v9 v2
+                  match r5 with
+                  | core.result.Result.Ok v10 =>
+                    let (r6, s6) ←
+                      Store.constant s5 schema.Constructor.eo_tuple
+                    match r6 with
+                    | core.result.Result.Ok v11 =>
+                      let (r7, s7) ← generated.part0.eo__24eo_5ftypeof s6 v5
+                      match r7 with
+                      | core.result.Result.Ok v12 =>
+                        let (r8, s8) ←
+                          Store.constant s7 schema.Constructor.eo_tuple
+                        match r8 with
+                        | core.result.Result.Ok v13 =>
+                          let (r9, s9) ←
+                            generated.part1.eo__24dt_5fget_5fselectors s8 v12
+                              v13
+                          match r9 with
+                          | core.result.Result.Ok v14 =>
+                            let (r10, s10) ←
+                              generated.part5.eo__24mk_5fdt_5fupdater_5felim_5frhs
+                                s9 v10 v11 v14
+                            match r10 with
+                            | core.result.Result.Ok v15 =>
+                              let (r11, s11) ←
+                                generated.part5.requires_0_eo__24mk_5fdt_5fupdater_5felim_5fconc
+                                  s10 v15 a1
+                              match r11 with
+                              | core.result.Result.Ok v16 =>
+                                ok (core.result.Result.Ok (some v16), s11)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s11)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s10)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s9)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s8)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s7)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s6)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::requires_1_eo__24mk_5fdt_5fupdater_5felim_5fconc]:
+    Source: 'src/generated_part5.rs', lines 8941:0-8947:1 -/
+def generated.part5.requires_1_eo__24mk_5fdt_5fupdater_5felim_5fconc
+  (s : Store) (v28 : Term) (v13 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v28 v13
+  if b
+  then let t ← Store.stuck s
+       ok (core.result.Result.Ok t, s)
+  else
+    let r ← Store.is_stuck s v28
+    match r with
+    | core.result.Result.Ok v =>
+      if v
+      then let t ← Store.stuck s
+           ok (core.result.Result.Ok t, s)
+      else
+        let (r1, s1) ← Store.literal s (lit.Lit.Boolean true)
+        match r1 with
+        | core.result.Result.Ok _ => ok (r1, s1)
+        | core.result.Result.Err _ => ok (r1, s1)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_2_eo__24mk_5fdt_5fupdater_5felim_5fconc]:
+    Source: 'src/generated_part5.rs', lines 8948:0-8957:1 -/
+def generated.part5.more_2_eo__24mk_5fdt_5fupdater_5felim_5fconc
+  (s : Store) (v7 : Term) (v5 : Term) (v2 : Term) (v22 : Term) (v13 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let s1 ← lift (Array.to_slice (Array.make 1#usize [ v7 ]))
+  let (r, s2) ← Store.construct s schema.Constructor.eo_update s1
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s3) ← Store.apply s2 v v5
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s4) ← Store.apply s3 v1 v2
+      match r2 with
+      | core.result.Result.Ok v3 =>
+        let (r3, s5) ← generated.part0.eo__24eo_5ftypeof s4 v5
+        match r3 with
+        | core.result.Result.Ok v4 =>
+          let (r4, s6) ← generated.part1.eo__24dt_5fget_5fselectors s5 v4 v22
+          match r4 with
+          | core.result.Result.Ok v6 =>
+            let (r5, s7) ←
+              generated.part5.eo__24mk_5fdt_5fupdater_5felim_5frhs s6 v3 v22 v6
+            match r5 with
+            | core.result.Result.Ok v8 =>
+              let (r6, s8) ←
+                generated.part5.requires_1_eo__24mk_5fdt_5fupdater_5felim_5fconc
+                  s7 v8 v13
+              match r6 with
+              | core.result.Result.Ok v9 =>
+                ok (core.result.Result.Ok (some v9), s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+
+/-- [pathos_compiled_checker::generated::part5::case_1_eo__24mk_5fdt_5fupdater_5felim_5fconc]:
+    Source: 'src/generated_part5.rs', lines 8958:0-8990:1 -/
+def generated.part5.case_1_eo__24mk_5fdt_5fupdater_5felim_5fconc
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let r ← Store.unapply s a0
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s)
+    | some p =>
+      let (v1, v2) := p
+      let r1 ← Store.unapply s v1
+      match r1 with
+      | core.result.Result.Ok v3 =>
+        match v3 with
+        | none => ok (core.result.Result.Ok none, s)
+        | some p1 =>
+          let (v4, v5) := p1
+          let (r2, s1) ← Store.destruct s schema.Constructor.eo_update v4
+          match r2 with
+          | core.result.Result.Ok v6 =>
+            match v6 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some fields =>
+              let v7 ←
+                alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                  Term) fields 0#usize
+              let r3 ← Store.unapply s1 a1
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                match v8 with
+                | none => ok (core.result.Result.Ok none, s1)
+                | some p2 =>
+                  let (v9, v10) := p2
+                  let r4 ← Store.unapply s1 v9
+                  match r4 with
+                  | core.result.Result.Ok v11 =>
+                    match v11 with
+                    | none => ok (core.result.Result.Ok none, s1)
+                    | some p3 =>
+                      let (v12, v13) := p3
+                      let r5 ← Store.unapply s1 v12
+                      match r5 with
+                      | core.result.Result.Ok v14 =>
+                        match v14 with
+                        | none => ok (core.result.Result.Ok none, s1)
+                        | some p4 =>
+                          let (v15, v16) := p4
+                          let (r6, s2) ←
+                            Store.constant s1 schema.Constructor.eo_ite
+                          match r6 with
+                          | core.result.Result.Ok v17 =>
+                            let b ←
+                              core.cmp.PartialEq.ne.trait_default
+                                Term.Insts.CoreCmpPartialEqTerm v15 v17
+                            if b
+                            then ok (core.result.Result.Ok none, s2)
+                            else
+                              let r7 ← Store.unapply s2 v16
+                              match r7 with
+                              | core.result.Result.Ok v18 =>
+                                match v18 with
+                                | none => ok (core.result.Result.Ok none, s2)
+                                | some p5 =>
+                                  let (v19, v20) := p5
+                                  let (r8, s3) ←
+                                    Store.destruct s2 schema.Constructor.eo_is
+                                      v19
+                                  match r8 with
+                                  | core.result.Result.Ok v21 =>
+                                    match v21 with
+                                    | none =>
+                                      ok (core.result.Result.Ok none, s3)
+                                    | some fields1 =>
+                                      let v22 ←
+                                        alloc.vec.Vec.index
+                                          (core.slice.index.SliceIndexUsizeSlice
+                                          Term) fields1 0#usize
+                                      let b1 ←
+                                        core.cmp.PartialEq.ne.trait_default
+                                          Term.Insts.CoreCmpPartialEqTerm v20
+                                          v5
+                                      if b1
+                                      then ok (core.result.Result.Ok none, s3)
+                                      else
+                                        let b2 ←
+                                          core.cmp.PartialEq.ne.trait_default
+                                            Term.Insts.CoreCmpPartialEqTerm v10
+                                            v5
+                                        if b2
+                                        then
+                                          ok (core.result.Result.Ok none, s3)
+                                        else
+                                          generated.part5.more_2_eo__24mk_5fdt_5fupdater_5felim_5fconc
+                                            s3 v7 v5 v2 v22 v13
+                                  | core.result.Result.Err e =>
+                                    ok (core.result.Result.Err e, s3)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s2)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s2)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s1)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s1)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24mk_5fdt_5fupdater_5felim_5fconc]:
+    Source: 'src/generated_part5.rs', lines 8991:0-8999:1 -/
+def generated.part5.body_eo__24mk_5fdt_5fupdater_5felim_5fconc
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24mk_5fdt_5fupdater_5felim_5fconc s a0
+              a1
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none =>
+              let (r3, s2) ←
+                generated.part5.case_1_eo__24mk_5fdt_5fupdater_5felim_5fconc s1
+                  a0 a1
+              match r3 with
+              | core.result.Result.Ok v3 =>
+                match v3 with
+                | none =>
+                  let t ← Store.stuck s2
+                  ok (core.result.Result.Ok t, s2)
+                | some found => ok (core.result.Result.Ok found, s2)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24mk_5fdt_5fupdater_5felim_5fconc]:
+    Source: 'src/generated_part5.rs', lines 9001:0-9006:1
+    Visibility: public -/
+def generated.part5.eo__24mk_5fdt_5fupdater_5felim_5fconc
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24mk_5fdt_5fupdater_5felim_5fconc s1 a0 a1
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5fdt_2dupdater_2delim]:
+    Source: 'src/generated_part5.rs', lines 9007:0-9031:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5fdt_2dupdater_2delim
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ← Store.head_is s a0 2#u32 schema.Constructor.eo__3d
+  if b
+  then
+    let r ← Store.unapply s a0
+    match r with
+    | core.result.Result.Ok v =>
+      match v with
+      | none => ok (core.result.Result.Ok none, s)
+      | some p =>
+        let (v1, v2) := p
+        let r1 ← Store.unapply s v1
+        match r1 with
+        | core.result.Result.Ok v3 =>
+          match v3 with
+          | none => ok (core.result.Result.Ok none, s)
+          | some p1 =>
+            let (v4, v5) := p1
+            let (r2, s1) ← Store.constant s schema.Constructor.eo__3d
+            match r2 with
+            | core.result.Result.Ok v6 =>
+              let b1 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v4 v6
+              if b1
+              then ok (core.result.Result.Ok none, s1)
+              else
+                let r3 ← Store.unapply s1 v5
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  match v7 with
+                  | none => ok (core.result.Result.Ok none, s1)
+                  | some p2 =>
+                    let (v8, v9) := p2
+                    let r4 ← Store.unapply s1 v8
+                    match r4 with
+                    | core.result.Result.Ok v10 =>
+                      match v10 with
+                      | none => ok (core.result.Result.Ok none, s1)
+                      | some p3 =>
+                        let (v11, v12) := p3
+                        let (r5, s2) ← Store.apply s1 v11 v12
+                        match r5 with
+                        | core.result.Result.Ok v13 =>
+                          let (r6, s3) ← Store.apply s2 v13 v9
+                          match r6 with
+                          | core.result.Result.Ok v14 =>
+                            let (r7, s4) ←
+                              generated.part5.eo__24mk_5fdt_5fupdater_5felim_5fconc
+                                s3 v14 v2
+                            match r7 with
+                            | core.result.Result.Ok v15 =>
+                              let (r8, s5) ←
+                                Store.literal s4 (lit.Lit.Boolean true)
+                              match r8 with
+                              | core.result.Result.Ok v16 =>
+                                let (r9, s6) ←
+                                  generated.part5.requires_0_eo__24eo_5fprog_5fdt_2dupdater_2delim
+                                    s5 v15 v16 v11 v12 v9 v2
+                                match r9 with
+                                | core.result.Result.Ok v17 =>
+                                  ok (core.result.Result.Ok (some v17), s6)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s6)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s5)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s4)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s3)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s2)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s1)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5fdt_2dupdater_2delim]:
+    Source: 'src/generated_part5.rs', lines 9032:0-9037:1 -/
+def generated.part5.body_eo__24eo_5fprog_5fdt_2dupdater_2delim
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5fdt_2dupdater_2delim s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5fdt_2dupdater_2delim]:
+    Source: 'src/generated_part5.rs', lines 9039:0-9044:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5fdt_2dupdater_2delim
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5fdt_2dupdater_2delim s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_158_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9045:0-9062:1 -/
+def generated.part5.case_158_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2edt_5fupdater_5felim
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s schema.Constructor.eo__24emb_5fr_2edt_5fupdater_5felim
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5fdt_2dupdater_2delim s4
+                        v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal]:
+    Source: 'src/generated_part5.rs', lines 9063:0-9075:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo__2f_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+        let i1 ← num.Integer.Insts.CoreConvertFromU32.from 1#u32
+        let o ← num.Rational.from_integers i i1
+        match o with
+        | none => ok (core.result.Result.Err CheckError.InvalidNative, s3)
+        | some q =>
+          let (r3, s4) ← Store.literal s3 (lit.Lit.Rational q)
+          match r3 with
+          | core.result.Result.Ok v3 =>
+            let (r4, s5) ← Store.apply s4 v2 v3
+            match r4 with
+            | core.result.Result.Ok v4 =>
+              let (r5, s6) ← Store.apply s5 v v4
+              match r5 with
+              | core.result.Result.Ok v5 =>
+                let o1 ← num.Rational.from_integers i i1
+                match o1 with
+                | none =>
+                  ok (core.result.Result.Err CheckError.InvalidNative, s6)
+                | some q1 =>
+                  let (r6, s7) ← Store.literal s6 (lit.Lit.Rational q1)
+                  match r6 with
+                  | core.result.Result.Ok v6 =>
+                    let (r7, s8) ← Store.apply s7 v5 v6
+                    match r7 with
+                    | core.result.Result.Ok v7 =>
+                      ok (core.result.Result.Ok (some v7), s8)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s8)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s7)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal]:
+    Source: 'src/generated_part5.rs', lines 9076:0-9081:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal]:
+    Source: 'src/generated_part5.rs', lines 9083:0-9088:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal
+        s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_159_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9089:0-9106:1 -/
+def generated.part5.case_159_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fdiv_5ftotal_5fzero_5freal
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fdiv_5ftotal_5fzero_5freal
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dreal
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::cases_0_19_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9107:0-9117:1 -/
+def generated.part5.cases_0_19_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ←
+    generated.part5.case_152_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none =>
+      let (r1, s2) ←
+        generated.part5.case_153_eo__24eo_5fcmd_5fstep_5fproven s1 a0 a1 a2 a3
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none =>
+          let (r2, s3) ←
+            generated.part5.case_154_eo__24eo_5fcmd_5fstep_5fproven s2 a0 a1 a2
+              a3
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none =>
+              let (r3, s4) ←
+                generated.part5.case_155_eo__24eo_5fcmd_5fstep_5fproven s3 a0
+                  a1 a2 a3
+              match r3 with
+              | core.result.Result.Ok v3 =>
+                match v3 with
+                | none =>
+                  let (r4, s5) ←
+                    generated.part5.case_156_eo__24eo_5fcmd_5fstep_5fproven s4
+                      a0 a1 a2 a3
+                  match r4 with
+                  | core.result.Result.Ok v4 =>
+                    match v4 with
+                    | none =>
+                      let (r5, s6) ←
+                        generated.part5.case_157_eo__24eo_5fcmd_5fstep_5fproven
+                          s5 a0 a1 a2 a3
+                      match r5 with
+                      | core.result.Result.Ok v5 =>
+                        match v5 with
+                        | none =>
+                          let (r6, s7) ←
+                            generated.part5.case_158_eo__24eo_5fcmd_5fstep_5fproven
+                              s6 a0 a1 a2 a3
+                          match r6 with
+                          | core.result.Result.Ok v6 =>
+                            match v6 with
+                            | none =>
+                              let (r7, s8) ←
+                                generated.part5.case_159_eo__24eo_5fcmd_5fstep_5fproven
+                                  s7 a0 a1 a2 a3
+                              match r7 with
+                              | core.result.Result.Ok v7 =>
+                                match v7 with
+                                | none => ok (core.result.Result.Ok none, s8)
+                                | some _ => ok (r7, s8)
+                              | core.result.Result.Err _ => ok (r7, s8)
+                            | some _ => ok (r6, s7)
+                          | core.result.Result.Err _ => ok (r6, s7)
+                        | some _ => ok (r5, s6)
+                      | core.result.Result.Err _ => ok (r5, s6)
+                    | some _ => ok (r4, s5)
+                  | core.result.Result.Err _ => ok (r4, s5)
+                | some _ => ok (r3, s4)
+              | core.result.Result.Err _ => ok (r3, s4)
+            | some _ => ok (r2, s3)
+          | core.result.Result.Err _ => ok (r2, s3)
+        | some _ => ok (r1, s2)
+      | core.result.Result.Err _ => ok (r1, s2)
+    | some _ => ok (r, s1)
+  | core.result.Result.Err _ => ok (r, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint]:
+    Source: 'src/generated_part5.rs', lines 9118:0-9129:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo__2f_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+        let (r3, s4) ← Store.literal s3 (lit.Lit.Numeral i)
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v2 v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let i1 ← num.Integer.Insts.CoreConvertFromU32.from 1#u32
+              let o ← num.Rational.from_integers i i1
+              match o with
+              | none =>
+                ok (core.result.Result.Err CheckError.InvalidNative, s6)
+              | some q =>
+                let (r6, s7) ← Store.literal s6 (lit.Lit.Rational q)
+                match r6 with
+                | core.result.Result.Ok v6 =>
+                  let (r7, s8) ← Store.apply s7 v5 v6
+                  match r7 with
+                  | core.result.Result.Ok v7 =>
+                    ok (core.result.Result.Ok (some v7), s8)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint]:
+    Source: 'src/generated_part5.rs', lines 9130:0-9135:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint]:
+    Source: 'src/generated_part5.rs', lines 9137:0-9142:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint
+        s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_160_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9143:0-9160:1 -/
+def generated.part5.case_160_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fdiv_5ftotal_5fzero_5fint
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fdiv_5ftotal_5fzero_5fint
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2ddiv_2dtotal_2dzero_2dint
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9161:0-9174:1 -/
+def generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal
+  (s : Store) (v4 : Term) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.literal s (lit.Lit.Boolean false)
+  match r with
+  | core.result.Result.Ok v =>
+    let b ←
+      core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v4 v
+    if b
+    then ok (core.result.Result.Ok none, s1)
+    else
+      let (r1, s2) ← Store.constant s1 schema.Constructor.eo__3d
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        let (r2, s3) ← Store.constant s2 schema.Constructor.eo_div
+        match r2 with
+        | core.result.Result.Ok v2 =>
+          let (r3, s4) ← Store.apply s3 v2 a0
+          match r3 with
+          | core.result.Result.Ok v3 =>
+            let (r4, s5) ← Store.apply s4 v3 a1
+            match r4 with
+            | core.result.Result.Ok v5 =>
+              let (r5, s6) ← Store.apply s5 v1 v5
+              match r5 with
+              | core.result.Result.Ok v6 =>
+                let (r6, s7) ←
+                  Store.constant s6 schema.Constructor.eo_div_5ftotal
+                match r6 with
+                | core.result.Result.Ok v7 =>
+                  let (r7, s8) ← Store.apply s7 v7 a0
+                  match r7 with
+                  | core.result.Result.Ok v8 =>
+                    let (r8, s9) ← Store.apply s8 v8 a1
+                    match r8 with
+                    | core.result.Result.Ok v9 =>
+                      let (r9, s10) ← Store.apply s9 v6 v9
+                      match r9 with
+                      | core.result.Result.Ok v10 =>
+                        ok (core.result.Result.Ok (some v10), s10)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s10)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s9)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9175:0-9200:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.destruct s schema.Constructor.eo__24eo_5fpf a2
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s1)
+    | some fields =>
+      let v1 ←
+        alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term) fields
+          0#usize
+      let r1 ← Store.unapply s1 v1
+      match r1 with
+      | core.result.Result.Ok v2 =>
+        match v2 with
+        | none => ok (core.result.Result.Ok none, s1)
+        | some p =>
+          let (v3, v4) := p
+          let r2 ← Store.unapply s1 v3
+          match r2 with
+          | core.result.Result.Ok v5 =>
+            match v5 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some p1 =>
+              let (v6, v7) := p1
+              let (r3, s2) ← Store.constant s1 schema.Constructor.eo__3d
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let b ←
+                  core.cmp.PartialEq.ne.trait_default
+                    Term.Insts.CoreCmpPartialEqTerm v6 v8
+                if b
+                then ok (core.result.Result.Ok none, s2)
+                else
+                  let r4 ← Store.unapply s2 v7
+                  match r4 with
+                  | core.result.Result.Ok v9 =>
+                    match v9 with
+                    | none => ok (core.result.Result.Ok none, s2)
+                    | some p2 =>
+                      let (v10, v11) := p2
+                      let r5 ← Store.unapply s2 v10
+                      match r5 with
+                      | core.result.Result.Ok v12 =>
+                        match v12 with
+                        | none => ok (core.result.Result.Ok none, s2)
+                        | some p3 =>
+                          let (v13, v14) := p3
+                          let (r6, s3) ←
+                            Store.constant s2 schema.Constructor.eo__3d
+                          match r6 with
+                          | core.result.Result.Ok v15 =>
+                            let b1 ←
+                              core.cmp.PartialEq.ne.trait_default
+                                Term.Insts.CoreCmpPartialEqTerm v13 v15
+                            if b1
+                            then ok (core.result.Result.Ok none, s3)
+                            else
+                              let b2 ←
+                                core.cmp.PartialEq.ne.trait_default
+                                  Term.Insts.CoreCmpPartialEqTerm v14 a1
+                              if b2
+                              then ok (core.result.Result.Ok none, s3)
+                              else
+                                let i ←
+                                  num.Integer.Insts.CoreConvertFromU32.from
+                                    0#u32
+                                let (r7, s4) ←
+                                  Store.literal s3 (lit.Lit.Numeral i)
+                                match r7 with
+                                | core.result.Result.Ok v16 =>
+                                  let b3 ←
+                                    core.cmp.PartialEq.ne.trait_default
+                                      Term.Insts.CoreCmpPartialEqTerm v11 v16
+                                  if b3
+                                  then ok (core.result.Result.Ok none, s4)
+                                  else
+                                    generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal
+                                      s4 v4 a0 a1
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s4)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s3)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s2)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9201:0-9208:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal
+              s a0 a1 a2
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9210:0-9215:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal s1 a0 a1
+        a2
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_161_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9216:0-9245:1 -/
+def generated.part5.case_161_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.destruct s4
+                        schema.Constructor.eo__24emb_5findl_2econs a3
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      match v8 with
+                      | none => ok (core.result.Result.Ok none, s5)
+                      | some fields2 =>
+                        let v9 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 0#usize
+                        let v10 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 1#usize
+                        let (r5, s6) ←
+                          Store.constant s5
+                            schema.Constructor.eo__24emb_5findl_2enil
+                        match r5 with
+                        | core.result.Result.Ok v11 =>
+                          let b3 ←
+                            core.cmp.PartialEq.ne.trait_default
+                              Term.Insts.CoreCmpPartialEqTerm v10 v11
+                          if b3
+                          then ok (core.result.Result.Ok none, s6)
+                          else
+                            let (r6, s7) ←
+                              generated.part1.eo__24eo_5fstate_5fproven_5fnth
+                                s6 a0 v9
+                            match r6 with
+                            | core.result.Result.Ok v12 =>
+                              let s8 ←
+                                lift (Array.to_slice
+                                  (Array.make 1#usize [ v12 ]))
+                              let (r7, s9) ←
+                                Store.construct s7
+                                  schema.Constructor.eo__24eo_5fpf s8
+                              match r7 with
+                              | core.result.Result.Ok v13 =>
+                                let (r8, s10) ←
+                                  generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal
+                                    s9 v2 v5 v13
+                                match r8 with
+                                | core.result.Result.Ok v14 =>
+                                  ok (core.result.Result.Ok (some v14), s10)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s10)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s9)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s7)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done]:
+    Source: 'src/generated_part5.rs', lines 9246:0-9255:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_div_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let i ← num.Integer.Insts.CoreConvertFromU32.from 1#u32
+        let (r3, s4) ← Store.literal s3 (lit.Lit.Numeral i)
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v2 v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.apply s6 v5 a0
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                ok (core.result.Result.Ok (some v6), s7)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done]:
+    Source: 'src/generated_part5.rs', lines 9256:0-9261:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done]:
+    Source: 'src/generated_part5.rs', lines 9263:0-9268:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done s1
+        a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_162_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9269:0-9286:1 -/
+def generated.part5.case_162_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fone
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fone
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2done
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero]:
+    Source: 'src/generated_part5.rs', lines 9287:0-9297:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_div_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+        let (r3, s4) ← Store.literal s3 (lit.Lit.Numeral i)
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v2 v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.literal s6 (lit.Lit.Numeral i)
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v5 v6
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  ok (core.result.Result.Ok (some v7), s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero]:
+    Source: 'src/generated_part5.rs', lines 9298:0-9303:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero]:
+    Source: 'src/generated_part5.rs', lines 9305:0-9310:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero
+        s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_163_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9311:0-9328:1 -/
+def generated.part5.case_163_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum]:
+    Source: 'src/generated_part5.rs', lines 9329:0-9339:1 -/
+def
+  generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_div_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+      let (r2, s3) ← Store.literal s2 (lit.Lit.Numeral i)
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v1 v2
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v3 a0
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.literal s6 (lit.Lit.Numeral i)
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v5 v6
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  ok (core.result.Result.Ok (some v7), s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum]:
+    Source: 'src/generated_part5.rs', lines 9340:0-9345:1 -/
+def
+  generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum]:
+    Source: 'src/generated_part5.rs', lines 9347:0-9352:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum
+        s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_164_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9353:0-9370:1 -/
+def generated.part5.case_164_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero_5fnum
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero_5fnum
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dzero_2dnum
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9371:0-9376:1 -/
+def generated.part5.more_1_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+  (s : Store) (v25 : Term) (v27 : Term) (v23 : Term) (v22 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.apply s v25 v27
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.apply s1 v23 v
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v22 v1
+      match r2 with
+      | core.result.Result.Ok v2 => ok (core.result.Result.Ok (some v2), s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9377:0-9391:1 -/
+def generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+  (s : Store) (v4 : Term) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.literal s (lit.Lit.Boolean true)
+  match r with
+  | core.result.Result.Ok v =>
+    let b ←
+      core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v4 v
+    if b
+    then ok (core.result.Result.Ok none, s1)
+    else
+      let (r1, s2) ← Store.constant s1 schema.Constructor.eo__3d
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        let (r2, s3) ← Store.constant s2 schema.Constructor.eo_div_5ftotal
+        match r2 with
+        | core.result.Result.Ok v2 =>
+          let (r3, s4) ← Store.apply s3 v2 a0
+          match r3 with
+          | core.result.Result.Ok v3 =>
+            let (r4, s5) ← Store.apply s4 v3 a1
+            match r4 with
+            | core.result.Result.Ok v5 =>
+              let (r5, s6) ← Store.apply s5 v1 v5
+              match r5 with
+              | core.result.Result.Ok v6 =>
+                let (r6, s7) ←
+                  Store.constant s6 schema.Constructor.eo__24eoo_5f_2d_2e2
+                match r6 with
+                | core.result.Result.Ok v7 =>
+                  let (r7, s8) ←
+                    Store.constant s7 schema.Constructor.eo_div_5ftotal
+                  match r7 with
+                  | core.result.Result.Ok v8 =>
+                    let (r8, s9) ← Store.apply s8 v8 a0
+                    match r8 with
+                    | core.result.Result.Ok v9 =>
+                      let (r9, s10) ←
+                        Store.constant s9
+                          schema.Constructor.eo__24eoo_5f_2d_2e2
+                      match r9 with
+                      | core.result.Result.Ok v10 =>
+                        let (r10, s11) ← Store.apply s10 v10 a1
+                        match r10 with
+                        | core.result.Result.Ok v11 =>
+                          generated.part5.more_1_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+                            s11 v9 v11 v7 v6
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s11)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s10)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s9)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9392:0-9417:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.destruct s schema.Constructor.eo__24eo_5fpf a2
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s1)
+    | some fields =>
+      let v1 ←
+        alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term) fields
+          0#usize
+      let r1 ← Store.unapply s1 v1
+      match r1 with
+      | core.result.Result.Ok v2 =>
+        match v2 with
+        | none => ok (core.result.Result.Ok none, s1)
+        | some p =>
+          let (v3, v4) := p
+          let r2 ← Store.unapply s1 v3
+          match r2 with
+          | core.result.Result.Ok v5 =>
+            match v5 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some p1 =>
+              let (v6, v7) := p1
+              let (r3, s2) ← Store.constant s1 schema.Constructor.eo__3d
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let b ←
+                  core.cmp.PartialEq.ne.trait_default
+                    Term.Insts.CoreCmpPartialEqTerm v6 v8
+                if b
+                then ok (core.result.Result.Ok none, s2)
+                else
+                  let r4 ← Store.unapply s2 v7
+                  match r4 with
+                  | core.result.Result.Ok v9 =>
+                    match v9 with
+                    | none => ok (core.result.Result.Ok none, s2)
+                    | some p2 =>
+                      let (v10, v11) := p2
+                      let r5 ← Store.unapply s2 v10
+                      match r5 with
+                      | core.result.Result.Ok v12 =>
+                        match v12 with
+                        | none => ok (core.result.Result.Ok none, s2)
+                        | some p3 =>
+                          let (v13, v14) := p3
+                          let (r6, s3) ←
+                            Store.constant s2 schema.Constructor.eo__3c
+                          match r6 with
+                          | core.result.Result.Ok v15 =>
+                            let b1 ←
+                              core.cmp.PartialEq.ne.trait_default
+                                Term.Insts.CoreCmpPartialEqTerm v13 v15
+                            if b1
+                            then ok (core.result.Result.Ok none, s3)
+                            else
+                              let b2 ←
+                                core.cmp.PartialEq.ne.trait_default
+                                  Term.Insts.CoreCmpPartialEqTerm v14 a1
+                              if b2
+                              then ok (core.result.Result.Ok none, s3)
+                              else
+                                let i ←
+                                  num.Integer.Insts.CoreConvertFromU32.from
+                                    0#u32
+                                let (r7, s4) ←
+                                  Store.literal s3 (lit.Lit.Numeral i)
+                                match r7 with
+                                | core.result.Result.Ok v16 =>
+                                  let b3 ←
+                                    core.cmp.PartialEq.ne.trait_default
+                                      Term.Insts.CoreCmpPartialEqTerm v11 v16
+                                  if b3
+                                  then ok (core.result.Result.Ok none, s4)
+                                  else
+                                    generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+                                      s4 v4 a0 a1
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s4)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s3)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s2)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9418:0-9425:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+              s a0 a1 a2
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9427:0-9432:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg s1
+        a0 a1 a2
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_165_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9433:0-9462:1 -/
+def generated.part5.case_165_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fneg
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fneg
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.destruct s4
+                        schema.Constructor.eo__24emb_5findl_2econs a3
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      match v8 with
+                      | none => ok (core.result.Result.Ok none, s5)
+                      | some fields2 =>
+                        let v9 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 0#usize
+                        let v10 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 1#usize
+                        let (r5, s6) ←
+                          Store.constant s5
+                            schema.Constructor.eo__24emb_5findl_2enil
+                        match r5 with
+                        | core.result.Result.Ok v11 =>
+                          let b3 ←
+                            core.cmp.PartialEq.ne.trait_default
+                              Term.Insts.CoreCmpPartialEqTerm v10 v11
+                          if b3
+                          then ok (core.result.Result.Ok none, s6)
+                          else
+                            let (r6, s7) ←
+                              generated.part1.eo__24eo_5fstate_5fproven_5fnth
+                                s6 a0 v9
+                            match r6 with
+                            | core.result.Result.Ok v12 =>
+                              let s8 ←
+                                lift (Array.to_slice
+                                  (Array.make 1#usize [ v12 ]))
+                              let (r7, s9) ←
+                                Store.construct s7
+                                  schema.Constructor.eo__24eo_5fpf s8
+                              match r7 with
+                              | core.result.Result.Ok v13 =>
+                                let (r8, s10) ←
+                                  generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dneg
+                                    s9 v2 v5 v13
+                                match r8 with
+                                | core.result.Result.Ok v14 =>
+                                  ok (core.result.Result.Ok (some v14), s10)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s10)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s9)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s7)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9463:0-9476:1 -/
+def generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal
+  (s : Store) (v4 : Term) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.literal s (lit.Lit.Boolean false)
+  match r with
+  | core.result.Result.Ok v =>
+    let b ←
+      core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v4 v
+    if b
+    then ok (core.result.Result.Ok none, s1)
+    else
+      let (r1, s2) ← Store.constant s1 schema.Constructor.eo__3d
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        let (r2, s3) ← Store.constant s2 schema.Constructor.eo_mod
+        match r2 with
+        | core.result.Result.Ok v2 =>
+          let (r3, s4) ← Store.apply s3 v2 a0
+          match r3 with
+          | core.result.Result.Ok v3 =>
+            let (r4, s5) ← Store.apply s4 v3 a1
+            match r4 with
+            | core.result.Result.Ok v5 =>
+              let (r5, s6) ← Store.apply s5 v1 v5
+              match r5 with
+              | core.result.Result.Ok v6 =>
+                let (r6, s7) ←
+                  Store.constant s6 schema.Constructor.eo_mod_5ftotal
+                match r6 with
+                | core.result.Result.Ok v7 =>
+                  let (r7, s8) ← Store.apply s7 v7 a0
+                  match r7 with
+                  | core.result.Result.Ok v8 =>
+                    let (r8, s9) ← Store.apply s8 v8 a1
+                    match r8 with
+                    | core.result.Result.Ok v9 =>
+                      let (r9, s10) ← Store.apply s9 v6 v9
+                      match r9 with
+                      | core.result.Result.Ok v10 =>
+                        ok (core.result.Result.Ok (some v10), s10)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s10)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s9)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9477:0-9502:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.destruct s schema.Constructor.eo__24eo_5fpf a2
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s1)
+    | some fields =>
+      let v1 ←
+        alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term) fields
+          0#usize
+      let r1 ← Store.unapply s1 v1
+      match r1 with
+      | core.result.Result.Ok v2 =>
+        match v2 with
+        | none => ok (core.result.Result.Ok none, s1)
+        | some p =>
+          let (v3, v4) := p
+          let r2 ← Store.unapply s1 v3
+          match r2 with
+          | core.result.Result.Ok v5 =>
+            match v5 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some p1 =>
+              let (v6, v7) := p1
+              let (r3, s2) ← Store.constant s1 schema.Constructor.eo__3d
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let b ←
+                  core.cmp.PartialEq.ne.trait_default
+                    Term.Insts.CoreCmpPartialEqTerm v6 v8
+                if b
+                then ok (core.result.Result.Ok none, s2)
+                else
+                  let r4 ← Store.unapply s2 v7
+                  match r4 with
+                  | core.result.Result.Ok v9 =>
+                    match v9 with
+                    | none => ok (core.result.Result.Ok none, s2)
+                    | some p2 =>
+                      let (v10, v11) := p2
+                      let r5 ← Store.unapply s2 v10
+                      match r5 with
+                      | core.result.Result.Ok v12 =>
+                        match v12 with
+                        | none => ok (core.result.Result.Ok none, s2)
+                        | some p3 =>
+                          let (v13, v14) := p3
+                          let (r6, s3) ←
+                            Store.constant s2 schema.Constructor.eo__3d
+                          match r6 with
+                          | core.result.Result.Ok v15 =>
+                            let b1 ←
+                              core.cmp.PartialEq.ne.trait_default
+                                Term.Insts.CoreCmpPartialEqTerm v13 v15
+                            if b1
+                            then ok (core.result.Result.Ok none, s3)
+                            else
+                              let b2 ←
+                                core.cmp.PartialEq.ne.trait_default
+                                  Term.Insts.CoreCmpPartialEqTerm v14 a1
+                              if b2
+                              then ok (core.result.Result.Ok none, s3)
+                              else
+                                let i ←
+                                  num.Integer.Insts.CoreConvertFromU32.from
+                                    0#u32
+                                let (r7, s4) ←
+                                  Store.literal s3 (lit.Lit.Numeral i)
+                                match r7 with
+                                | core.result.Result.Ok v16 =>
+                                  let b3 ←
+                                    core.cmp.PartialEq.ne.trait_default
+                                      Term.Insts.CoreCmpPartialEqTerm v11 v16
+                                  if b3
+                                  then ok (core.result.Result.Ok none, s4)
+                                  else
+                                    generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal
+                                      s4 v4 a0 a1
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s4)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s3)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s2)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9503:0-9510:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal
+              s a0 a1 a2
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal]:
+    Source: 'src/generated_part5.rs', lines 9512:0-9517:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal s1 a0 a1
+        a2
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_166_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9518:0-9547:1 -/
+def generated.part5.case_166_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.destruct s4
+                        schema.Constructor.eo__24emb_5findl_2econs a3
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      match v8 with
+                      | none => ok (core.result.Result.Ok none, s5)
+                      | some fields2 =>
+                        let v9 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 0#usize
+                        let v10 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 1#usize
+                        let (r5, s6) ←
+                          Store.constant s5
+                            schema.Constructor.eo__24emb_5findl_2enil
+                        match r5 with
+                        | core.result.Result.Ok v11 =>
+                          let b3 ←
+                            core.cmp.PartialEq.ne.trait_default
+                              Term.Insts.CoreCmpPartialEqTerm v10 v11
+                          if b3
+                          then ok (core.result.Result.Ok none, s6)
+                          else
+                            let (r6, s7) ←
+                              generated.part1.eo__24eo_5fstate_5fproven_5fnth
+                                s6 a0 v9
+                            match r6 with
+                            | core.result.Result.Ok v12 =>
+                              let s8 ←
+                                lift (Array.to_slice
+                                  (Array.make 1#usize [ v12 ]))
+                              let (r7, s9) ←
+                                Store.construct s7
+                                  schema.Constructor.eo__24eo_5fpf s8
+                              match r7 with
+                              | core.result.Result.Ok v13 =>
+                                let (r8, s10) ←
+                                  generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal
+                                    s9 v2 v5 v13
+                                match r8 with
+                                | core.result.Result.Ok v14 =>
+                                  ok (core.result.Result.Ok (some v14), s10)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s10)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s9)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s7)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done]:
+    Source: 'src/generated_part5.rs', lines 9548:0-9558:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_mod_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let i ← num.Integer.Insts.CoreConvertFromU32.from 1#u32
+        let (r3, s4) ← Store.literal s3 (lit.Lit.Numeral i)
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v2 v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let i1 ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+              let (r6, s7) ← Store.literal s6 (lit.Lit.Numeral i1)
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v5 v6
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  ok (core.result.Result.Ok (some v7), s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done]:
+    Source: 'src/generated_part5.rs', lines 9559:0-9564:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done]:
+    Source: 'src/generated_part5.rs', lines 9566:0-9571:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done s1
+        a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_167_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9572:0-9589:1 -/
+def generated.part5.case_167_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fone
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fone
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2done
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::cases_0_20_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9590:0-9600:1 -/
+def generated.part5.cases_0_20_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ←
+    generated.part5.case_160_eo__24eo_5fcmd_5fstep_5fproven s a0 a1 a2 a3
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none =>
+      let (r1, s2) ←
+        generated.part5.case_161_eo__24eo_5fcmd_5fstep_5fproven s1 a0 a1 a2 a3
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none =>
+          let (r2, s3) ←
+            generated.part5.case_162_eo__24eo_5fcmd_5fstep_5fproven s2 a0 a1 a2
+              a3
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none =>
+              let (r3, s4) ←
+                generated.part5.case_163_eo__24eo_5fcmd_5fstep_5fproven s3 a0
+                  a1 a2 a3
+              match r3 with
+              | core.result.Result.Ok v3 =>
+                match v3 with
+                | none =>
+                  let (r4, s5) ←
+                    generated.part5.case_164_eo__24eo_5fcmd_5fstep_5fproven s4
+                      a0 a1 a2 a3
+                  match r4 with
+                  | core.result.Result.Ok v4 =>
+                    match v4 with
+                    | none =>
+                      let (r5, s6) ←
+                        generated.part5.case_165_eo__24eo_5fcmd_5fstep_5fproven
+                          s5 a0 a1 a2 a3
+                      match r5 with
+                      | core.result.Result.Ok v5 =>
+                        match v5 with
+                        | none =>
+                          let (r6, s7) ←
+                            generated.part5.case_166_eo__24eo_5fcmd_5fstep_5fproven
+                              s6 a0 a1 a2 a3
+                          match r6 with
+                          | core.result.Result.Ok v6 =>
+                            match v6 with
+                            | none =>
+                              let (r7, s8) ←
+                                generated.part5.case_167_eo__24eo_5fcmd_5fstep_5fproven
+                                  s7 a0 a1 a2 a3
+                              match r7 with
+                              | core.result.Result.Ok v7 =>
+                                match v7 with
+                                | none => ok (core.result.Result.Ok none, s8)
+                                | some _ => ok (r7, s8)
+                              | core.result.Result.Err _ => ok (r7, s8)
+                            | some _ => ok (r6, s7)
+                          | core.result.Result.Err _ => ok (r6, s7)
+                        | some _ => ok (r5, s6)
+                      | core.result.Result.Err _ => ok (r5, s6)
+                    | some _ => ok (r4, s5)
+                  | core.result.Result.Err _ => ok (r4, s5)
+                | some _ => ok (r3, s4)
+              | core.result.Result.Err _ => ok (r3, s4)
+            | some _ => ok (r2, s3)
+          | core.result.Result.Err _ => ok (r2, s3)
+        | some _ => ok (r1, s2)
+      | core.result.Result.Err _ => ok (r1, s2)
+    | some _ => ok (r, s1)
+  | core.result.Result.Err _ => ok (r, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero]:
+    Source: 'src/generated_part5.rs', lines 9601:0-9610:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_mod_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+        let (r3, s4) ← Store.literal s3 (lit.Lit.Numeral i)
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v2 v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.apply s6 v5 a0
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                ok (core.result.Result.Ok (some v6), s7)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero]:
+    Source: 'src/generated_part5.rs', lines 9611:0-9616:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero]:
+    Source: 'src/generated_part5.rs', lines 9618:0-9623:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero
+        s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_168_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9624:0-9641:1 -/
+def generated.part5.case_168_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum]:
+    Source: 'src/generated_part5.rs', lines 9642:0-9652:1 -/
+def
+  generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_mod_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+      let (r2, s3) ← Store.literal s2 (lit.Lit.Numeral i)
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v1 v2
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v3 a0
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.literal s6 (lit.Lit.Numeral i)
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v5 v6
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  ok (core.result.Result.Ok (some v7), s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum]:
+    Source: 'src/generated_part5.rs', lines 9653:0-9658:1 -/
+def
+  generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let (r1, s1) ←
+        generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum
+          s a0
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        match v1 with
+        | none => let t ← Store.stuck s1
+                  ok (core.result.Result.Ok t, s1)
+        | some found => ok (core.result.Result.Ok found, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum]:
+    Source: 'src/generated_part5.rs', lines 9660:0-9665:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum
+  (s : Store) (a0 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum
+        s1 a0
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_169_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9666:0-9683:1 -/
+def generated.part5.case_169_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero_5fnum
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero_5fnum
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.constant s2 schema.Constructor.eo__24emb_5fal_2enil
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              let b2 ←
+                core.cmp.PartialEq.ne.trait_default
+                  Term.Insts.CoreCmpPartialEqTerm v3 v4
+              if b2
+              then ok (core.result.Result.Ok none, s3)
+              else
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5findl_2enil
+                match r3 with
+                | core.result.Result.Ok v5 =>
+                  let b3 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm a3 v5
+                  if b3
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dzero_2dnum
+                        s4 v2
+                    match r4 with
+                    | core.result.Result.Ok v6 =>
+                      ok (core.result.Result.Ok (some v6), s5)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_1_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9684:0-9687:1 -/
+def generated.part5.more_1_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+  (s : Store) (v22 : Term) (v27 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.apply s v22 v27
+  match r with
+  | core.result.Result.Ok v => ok (core.result.Result.Ok (some v), s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9688:0-9702:1 -/
+def generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+  (s : Store) (v4 : Term) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.literal s (lit.Lit.Boolean true)
+  match r with
+  | core.result.Result.Ok v =>
+    let b ←
+      core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm v4 v
+    if b
+    then ok (core.result.Result.Ok none, s1)
+    else
+      let (r1, s2) ← Store.constant s1 schema.Constructor.eo__3d
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        let (r2, s3) ← Store.constant s2 schema.Constructor.eo_mod_5ftotal
+        match r2 with
+        | core.result.Result.Ok v2 =>
+          let (r3, s4) ← Store.apply s3 v2 a0
+          match r3 with
+          | core.result.Result.Ok v3 =>
+            let (r4, s5) ← Store.apply s4 v3 a1
+            match r4 with
+            | core.result.Result.Ok v5 =>
+              let (r5, s6) ← Store.apply s5 v1 v5
+              match r5 with
+              | core.result.Result.Ok v6 =>
+                let (r6, s7) ←
+                  Store.constant s6 schema.Constructor.eo_mod_5ftotal
+                match r6 with
+                | core.result.Result.Ok v7 =>
+                  let (r7, s8) ← Store.apply s7 v7 a0
+                  match r7 with
+                  | core.result.Result.Ok v8 =>
+                    let (r8, s9) ←
+                      Store.constant s8 schema.Constructor.eo__24eoo_5f_2d_2e2
+                    match r8 with
+                    | core.result.Result.Ok v9 =>
+                      let (r9, s10) ← Store.apply s9 v9 a1
+                      match r9 with
+                      | core.result.Result.Ok v10 =>
+                        let (r10, s11) ← Store.apply s10 v8 v10
+                        match r10 with
+                        | core.result.Result.Ok v11 =>
+                          generated.part5.more_1_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+                            s11 v6 v11
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s11)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s10)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s9)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s8)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9703:0-9728:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.destruct s schema.Constructor.eo__24eo_5fpf a2
+  match r with
+  | core.result.Result.Ok v =>
+    match v with
+    | none => ok (core.result.Result.Ok none, s1)
+    | some fields =>
+      let v1 ←
+        alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term) fields
+          0#usize
+      let r1 ← Store.unapply s1 v1
+      match r1 with
+      | core.result.Result.Ok v2 =>
+        match v2 with
+        | none => ok (core.result.Result.Ok none, s1)
+        | some p =>
+          let (v3, v4) := p
+          let r2 ← Store.unapply s1 v3
+          match r2 with
+          | core.result.Result.Ok v5 =>
+            match v5 with
+            | none => ok (core.result.Result.Ok none, s1)
+            | some p1 =>
+              let (v6, v7) := p1
+              let (r3, s2) ← Store.constant s1 schema.Constructor.eo__3d
+              match r3 with
+              | core.result.Result.Ok v8 =>
+                let b ←
+                  core.cmp.PartialEq.ne.trait_default
+                    Term.Insts.CoreCmpPartialEqTerm v6 v8
+                if b
+                then ok (core.result.Result.Ok none, s2)
+                else
+                  let r4 ← Store.unapply s2 v7
+                  match r4 with
+                  | core.result.Result.Ok v9 =>
+                    match v9 with
+                    | none => ok (core.result.Result.Ok none, s2)
+                    | some p2 =>
+                      let (v10, v11) := p2
+                      let r5 ← Store.unapply s2 v10
+                      match r5 with
+                      | core.result.Result.Ok v12 =>
+                        match v12 with
+                        | none => ok (core.result.Result.Ok none, s2)
+                        | some p3 =>
+                          let (v13, v14) := p3
+                          let (r6, s3) ←
+                            Store.constant s2 schema.Constructor.eo__3c
+                          match r6 with
+                          | core.result.Result.Ok v15 =>
+                            let b1 ←
+                              core.cmp.PartialEq.ne.trait_default
+                                Term.Insts.CoreCmpPartialEqTerm v13 v15
+                            if b1
+                            then ok (core.result.Result.Ok none, s3)
+                            else
+                              let b2 ←
+                                core.cmp.PartialEq.ne.trait_default
+                                  Term.Insts.CoreCmpPartialEqTerm v14 a1
+                              if b2
+                              then ok (core.result.Result.Ok none, s3)
+                              else
+                                let i ←
+                                  num.Integer.Insts.CoreConvertFromU32.from
+                                    0#u32
+                                let (r7, s4) ←
+                                  Store.literal s3 (lit.Lit.Numeral i)
+                                match r7 with
+                                | core.result.Result.Ok v16 =>
+                                  let b3 ←
+                                    core.cmp.PartialEq.ne.trait_default
+                                      Term.Insts.CoreCmpPartialEqTerm v11 v16
+                                  if b3
+                                  then ok (core.result.Result.Ok none, s4)
+                                  else
+                                    generated.part5.more_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+                                      s4 v4 a0 a1
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s4)
+                          | core.result.Result.Err e =>
+                            ok (core.result.Result.Err e, s3)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s2)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s2)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9729:0-9736:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+              s a0 a1 a2
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg]:
+    Source: 'src/generated_part5.rs', lines 9738:0-9743:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg s1
+        a0 a1 a2
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_170_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9744:0-9773:1 -/
+def generated.part5.case_170_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fneg
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fneg
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.destruct s4
+                        schema.Constructor.eo__24emb_5findl_2econs a3
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      match v8 with
+                      | none => ok (core.result.Result.Ok none, s5)
+                      | some fields2 =>
+                        let v9 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 0#usize
+                        let v10 ←
+                          alloc.vec.Vec.index
+                            (core.slice.index.SliceIndexUsizeSlice Term)
+                            fields2 1#usize
+                        let (r5, s6) ←
+                          Store.constant s5
+                            schema.Constructor.eo__24emb_5findl_2enil
+                        match r5 with
+                        | core.result.Result.Ok v11 =>
+                          let b3 ←
+                            core.cmp.PartialEq.ne.trait_default
+                              Term.Insts.CoreCmpPartialEqTerm v10 v11
+                          if b3
+                          then ok (core.result.Result.Ok none, s6)
+                          else
+                            let (r6, s7) ←
+                              generated.part1.eo__24eo_5fstate_5fproven_5fnth
+                                s6 a0 v9
+                            match r6 with
+                            | core.result.Result.Ok v12 =>
+                              let s8 ←
+                                lift (Array.to_slice
+                                  (Array.make 1#usize [ v12 ]))
+                              let (r7, s9) ←
+                                Store.construct s7
+                                  schema.Constructor.eo__24eo_5fpf s8
+                              match r7 with
+                              | core.result.Result.Ok v13 =>
+                                let (r8, s10) ←
+                                  generated.part5.eo__24eo_5fprog_5farith_2dint_2dmod_2dtotal_2dneg
+                                    s9 v2 v5 v13
+                                match r8 with
+                                | core.result.Result.Ok v14 =>
+                                  ok (core.result.Result.Ok (some v14), s10)
+                                | core.result.Result.Err e =>
+                                  ok (core.result.Result.Err e, s10)
+                              | core.result.Result.Err e =>
+                                ok (core.result.Result.Err e, s9)
+                            | core.result.Result.Err e =>
+                              ok (core.result.Result.Err e, s7)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod]:
+    Source: 'src/generated_part5.rs', lines 9774:0-9786:1 -/
+def
+  generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo_div_5ftotal
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.constant s2 schema.Constructor.eo_mod_5ftotal
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v2 a0
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v3 a1
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.apply s5 v1 v4
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.apply s6 v5 a1
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v v6
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+                  let (r8, s9) ← Store.literal s8 (lit.Lit.Numeral i)
+                  match r8 with
+                  | core.result.Result.Ok v8 =>
+                    let (r9, s10) ← Store.apply s9 v7 v8
+                    match r9 with
+                    | core.result.Result.Ok v9 =>
+                      ok (core.result.Result.Ok (some v9), s10)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s10)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s9)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod]:
+    Source: 'src/generated_part5.rs', lines 9787:0-9794:1 -/
+def
+  generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod
+              s a0 a1
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod]:
+    Source: 'src/generated_part5.rs', lines 9796:0-9801:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod
+        s1 a0 a1
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_171_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9802:0-9824:1 -/
+def generated.part5.case_171_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fover_5fmod
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fover_5fmod
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.constant s4
+                        schema.Constructor.eo__24emb_5findl_2enil
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      let b3 ←
+                        core.cmp.PartialEq.ne.trait_default
+                          Term.Insts.CoreCmpPartialEqTerm a3 v8
+                      if b3
+                      then ok (core.result.Result.Ok none, s5)
+                      else
+                        let (r5, s6) ←
+                          generated.part5.eo__24eo_5fprog_5farith_2dint_2ddiv_2dtotal_2dover_2dmod
+                            s5 v2 v5
+                        match r5 with
+                        | core.result.Result.Ok v9 =>
+                          ok (core.result.Result.Ok (some v9), s6)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2delim_2dgt]:
+    Source: 'src/generated_part5.rs', lines 9825:0-9838:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2delim_2dgt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo__3e
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v2 a1
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.constant s5 schema.Constructor.eo_not
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.constant s6 schema.Constructor.eo__3e_3d
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v6 a1
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  let (r8, s9) ← Store.apply s8 v7 a0
+                  match r8 with
+                  | core.result.Result.Ok v8 =>
+                    let (r9, s10) ← Store.apply s9 v5 v8
+                    match r9 with
+                    | core.result.Result.Ok v9 =>
+                      let (r10, s11) ← Store.apply s10 v4 v9
+                      match r10 with
+                      | core.result.Result.Ok v10 =>
+                        ok (core.result.Result.Ok (some v10), s11)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s11)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s10)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s9)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2delim_2dgt]:
+    Source: 'src/generated_part5.rs', lines 9839:0-9846:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2delim_2dgt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2delim_2dgt s a0 a1
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2delim_2dgt]:
+    Source: 'src/generated_part5.rs', lines 9848:0-9853:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2delim_2dgt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2delim_2dgt s1 a0 a1
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_172_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9854:0-9876:1 -/
+def generated.part5.case_172_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5felim_5fgt
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s schema.Constructor.eo__24emb_5fr_2earith_5felim_5fgt
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.constant s4
+                        schema.Constructor.eo__24emb_5findl_2enil
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      let b3 ←
+                        core.cmp.PartialEq.ne.trait_default
+                          Term.Insts.CoreCmpPartialEqTerm a3 v8
+                      if b3
+                      then ok (core.result.Result.Ok none, s5)
+                      else
+                        let (r5, s6) ←
+                          generated.part5.eo__24eo_5fprog_5farith_2delim_2dgt
+                            s5 v2 v5
+                        match r5 with
+                        | core.result.Result.Ok v9 =>
+                          ok (core.result.Result.Ok (some v9), s6)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2delim_2dlt]:
+    Source: 'src/generated_part5.rs', lines 9877:0-9890:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2delim_2dlt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo__3c
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v2 a1
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.constant s5 schema.Constructor.eo_not
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.constant s6 schema.Constructor.eo__3e_3d
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.apply s7 v6 a0
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  let (r8, s9) ← Store.apply s8 v7 a1
+                  match r8 with
+                  | core.result.Result.Ok v8 =>
+                    let (r9, s10) ← Store.apply s9 v5 v8
+                    match r9 with
+                    | core.result.Result.Ok v9 =>
+                      let (r10, s11) ← Store.apply s10 v4 v9
+                      match r10 with
+                      | core.result.Result.Ok v10 =>
+                        ok (core.result.Result.Ok (some v10), s11)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s11)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s10)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s9)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2delim_2dlt]:
+    Source: 'src/generated_part5.rs', lines 9891:0-9898:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2delim_2dlt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2delim_2dlt s a0 a1
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2delim_2dlt]:
+    Source: 'src/generated_part5.rs', lines 9900:0-9905:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2delim_2dlt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2delim_2dlt s1 a0 a1
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_173_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9906:0-9928:1 -/
+def generated.part5.case_173_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5felim_5flt
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s schema.Constructor.eo__24emb_5fr_2earith_5felim_5flt
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.constant s4
+                        schema.Constructor.eo__24emb_5findl_2enil
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      let b3 ←
+                        core.cmp.PartialEq.ne.trait_default
+                          Term.Insts.CoreCmpPartialEqTerm a3 v8
+                      if b3
+                      then ok (core.result.Result.Ok none, s5)
+                      else
+                        let (r5, s6) ←
+                          generated.part5.eo__24eo_5fprog_5farith_2delim_2dlt
+                            s5 v2 v5
+                        match r5 with
+                        | core.result.Result.Ok v9 =>
+                          ok (core.result.Result.Ok (some v9), s6)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5farith_2delim_2dint_2dgt]:
+    Source: 'src/generated_part5.rs', lines 9929:0-9936:1 -/
+def generated.part5.more_0_eo__24eo_5fprog_5farith_2delim_2dint_2dgt
+  (s : Store) (v11 : Term) (v8 : Term) (v6 : Term) (v4 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+  let (r, s1) ← Store.literal s (lit.Lit.Numeral i)
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.apply s1 v11 v
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v8 v1
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v6 v2
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v4 v3
+          match r4 with
+          | core.result.Result.Ok v5 =>
+            ok (core.result.Result.Ok (some v5), s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_0_eo__24eo_5fprog_5farith_2delim_2dint_2dgt]:
+    Source: 'src/generated_part5.rs', lines 9937:0-9951:1 -/
+def generated.part5.case_0_eo__24eo_5fprog_5farith_2delim_2dint_2dgt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let (r, s1) ← Store.constant s schema.Constructor.eo__3d
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.constant s1 schema.Constructor.eo__3e
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v1 a0
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v2 a1
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v v3
+          match r4 with
+          | core.result.Result.Ok v4 =>
+            let (r5, s6) ← Store.constant s5 schema.Constructor.eo__3e_3d
+            match r5 with
+            | core.result.Result.Ok v5 =>
+              let (r6, s7) ← Store.apply s6 v5 a0
+              match r6 with
+              | core.result.Result.Ok v6 =>
+                let (r7, s8) ← Store.constant s7 schema.Constructor.eo__2b
+                match r7 with
+                | core.result.Result.Ok v7 =>
+                  let (r8, s9) ← Store.apply s8 v7 a1
+                  match r8 with
+                  | core.result.Result.Ok v8 =>
+                    let (r9, s10) ←
+                      Store.constant s9 schema.Constructor.eo__2b
+                    match r9 with
+                    | core.result.Result.Ok v9 =>
+                      let i ← num.Integer.Insts.CoreConvertFromU32.from 1#u32
+                      let (r10, s11) ← Store.literal s10 (lit.Lit.Numeral i)
+                      match r10 with
+                      | core.result.Result.Ok v10 =>
+                        let (r11, s12) ← Store.apply s11 v9 v10
+                        match r11 with
+                        | core.result.Result.Ok v11 =>
+                          generated.part5.more_0_eo__24eo_5fprog_5farith_2delim_2dint_2dgt
+                            s12 v11 v8 v6 v4
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s12)
+                      | core.result.Result.Err e =>
+                        ok (core.result.Result.Err e, s11)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s10)
+                  | core.result.Result.Err e =>
+                    ok (core.result.Result.Err e, s9)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s8)
+              | core.result.Result.Err e => ok (core.result.Result.Err e, s7)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s6)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::body_eo__24eo_5fprog_5farith_2delim_2dint_2dgt]:
+    Source: 'src/generated_part5.rs', lines 9952:0-9959:1 -/
+def generated.part5.body_eo__24eo_5fprog_5farith_2delim_2dint_2dgt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let r ← Store.is_stuck s a0
+  match r with
+  | core.result.Result.Ok v =>
+    if v
+    then let t ← Store.stuck s
+         ok (core.result.Result.Ok t, s)
+    else
+      let r1 ← Store.is_stuck s a1
+      match r1 with
+      | core.result.Result.Ok v1 =>
+        if v1
+        then let t ← Store.stuck s
+             ok (core.result.Result.Ok t, s)
+        else
+          let (r2, s1) ←
+            generated.part5.case_0_eo__24eo_5fprog_5farith_2delim_2dint_2dgt s
+              a0 a1
+          match r2 with
+          | core.result.Result.Ok v2 =>
+            match v2 with
+            | none => let t ← Store.stuck s1
+                      ok (core.result.Result.Ok t, s1)
+            | some found => ok (core.result.Result.Ok found, s1)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s)
+
+/-- [pathos_compiled_checker::generated::part5::eo__24eo_5fprog_5farith_2delim_2dint_2dgt]:
+    Source: 'src/generated_part5.rs', lines 9961:0-9966:1
+    Visibility: public -/
+def generated.part5.eo__24eo_5fprog_5farith_2delim_2dint_2dgt
+  (s : Store) (a0 : Term) (a1 : Term) :
+  Result ((core.result.Result Term CheckError) × Store)
+  := do
+  let (r, s1) ← Store.enter s
+  match r with
+  | core.result.Result.Ok _ =>
+    let (result, s2) ←
+      generated.part5.body_eo__24eo_5fprog_5farith_2delim_2dint_2dgt s1 a0 a1
+    let s3 ← Store.leave s2
+    ok (result, s3)
+  | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+
+/-- [pathos_compiled_checker::generated::part5::case_174_eo__24eo_5fcmd_5fstep_5fproven]:
+    Source: 'src/generated_part5.rs', lines 9967:0-9989:1 -/
+def generated.part5.case_174_eo__24eo_5fcmd_5fstep_5fproven
+  (s : Store) (a0 : Term) (a1 : Term) (a2 : Term) (a3 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let b ←
+    Store.head_is s a1 0#u32
+      schema.Constructor.eo__24emb_5fr_2earith_5felim_5fint_5fgt
+  if b
+  then
+    let (r, s1) ←
+      Store.constant s
+        schema.Constructor.eo__24emb_5fr_2earith_5felim_5fint_5fgt
+    match r with
+    | core.result.Result.Ok v =>
+      let b1 ←
+        core.cmp.PartialEq.ne.trait_default Term.Insts.CoreCmpPartialEqTerm a1
+          v
+      if b1
+      then ok (core.result.Result.Ok none, s1)
+      else
+        let (r1, s2) ←
+          Store.destruct s1 schema.Constructor.eo__24emb_5fal_2econs a2
+        match r1 with
+        | core.result.Result.Ok v1 =>
+          match v1 with
+          | none => ok (core.result.Result.Ok none, s2)
+          | some fields =>
+            let v2 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 0#usize
+            let v3 ←
+              alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Term)
+                fields 1#usize
+            let (r2, s3) ←
+              Store.destruct s2 schema.Constructor.eo__24emb_5fal_2econs v3
+            match r2 with
+            | core.result.Result.Ok v4 =>
+              match v4 with
+              | none => ok (core.result.Result.Ok none, s3)
+              | some fields1 =>
+                let v5 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 0#usize
+                let v6 ←
+                  alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+                    Term) fields1 1#usize
+                let (r3, s4) ←
+                  Store.constant s3 schema.Constructor.eo__24emb_5fal_2enil
+                match r3 with
+                | core.result.Result.Ok v7 =>
+                  let b2 ←
+                    core.cmp.PartialEq.ne.trait_default
+                      Term.Insts.CoreCmpPartialEqTerm v6 v7
+                  if b2
+                  then ok (core.result.Result.Ok none, s4)
+                  else
+                    let (r4, s5) ←
+                      Store.constant s4
+                        schema.Constructor.eo__24emb_5findl_2enil
+                    match r4 with
+                    | core.result.Result.Ok v8 =>
+                      let b3 ←
+                        core.cmp.PartialEq.ne.trait_default
+                          Term.Insts.CoreCmpPartialEqTerm a3 v8
+                      if b3
+                      then ok (core.result.Result.Ok none, s5)
+                      else
+                        let (r5, s6) ←
+                          generated.part5.eo__24eo_5fprog_5farith_2delim_2dint_2dgt
+                            s5 v2 v5
+                        match r5 with
+                        | core.result.Result.Ok v9 =>
+                          ok (core.result.Result.Ok (some v9), s6)
+                        | core.result.Result.Err e =>
+                          ok (core.result.Result.Err e, s6)
+                    | core.result.Result.Err e =>
+                      ok (core.result.Result.Err e, s5)
+                | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+            | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
+  else ok (core.result.Result.Ok none, s)
+
+/-- [pathos_compiled_checker::generated::part5::more_0_eo__24eo_5fprog_5farith_2delim_2dint_2dlt]:
+    Source: 'src/generated_part5.rs', lines 9990:0-9997:1 -/
+def generated.part5.more_0_eo__24eo_5fprog_5farith_2delim_2dint_2dlt
+  (s : Store) (v11 : Term) (v8 : Term) (v6 : Term) (v4 : Term) :
+  Result ((core.result.Result (Option Term) CheckError) × Store)
+  := do
+  let i ← num.Integer.Insts.CoreConvertFromU32.from 0#u32
+  let (r, s1) ← Store.literal s (lit.Lit.Numeral i)
+  match r with
+  | core.result.Result.Ok v =>
+    let (r1, s2) ← Store.apply s1 v11 v
+    match r1 with
+    | core.result.Result.Ok v1 =>
+      let (r2, s3) ← Store.apply s2 v8 v1
+      match r2 with
+      | core.result.Result.Ok v2 =>
+        let (r3, s4) ← Store.apply s3 v6 v2
+        match r3 with
+        | core.result.Result.Ok v3 =>
+          let (r4, s5) ← Store.apply s4 v4 v3
+          match r4 with
+          | core.result.Result.Ok v5 =>
+            ok (core.result.Result.Ok (some v5), s5)
+          | core.result.Result.Err e => ok (core.result.Result.Err e, s5)
+        | core.result.Result.Err e => ok (core.result.Result.Err e, s4)
+      | core.result.Result.Err e => ok (core.result.Result.Err e, s3)
+    | core.result.Result.Err e => ok (core.result.Result.Err e, s2)
   | core.result.Result.Err e => ok (core.result.Result.Err e, s1)
 
 end pathos_compiled_checker

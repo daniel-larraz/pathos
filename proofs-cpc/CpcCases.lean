@@ -3384,6 +3384,10 @@ def __str_is_compatible.case_1 : Term -> Term -> Option (Term)
 def __str_is_compatible.case_2 : Term -> Term -> Option (Term)
   | c1, c2 => some ((__eo_or (__str_is_empty c1) (__str_is_empty c2)))
 
+def __str_tail.case_0 : Term -> Option (Term)
+  | (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) c) s) => some (s)
+  | _ => none
+
 def __str_overlap_rec.case_0 : Term -> Term -> Option (Term)
   | (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) s) s1), t => some ((__eo_ite (__str_is_compatible (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) s) s1) t) (Term.Numeral 0) (__eo_add (Term.Numeral 1) (__str_overlap_rec s1 t))))
   | _, _ => none
@@ -3498,7 +3502,7 @@ def __eo_prog_concat_csplit.case_0 : Term -> Proof -> Proof -> Option (Term)
     let _v4 := (__eo_mk_apply (Term.UOp UserOp.str_concat) _v1)
     let _v5 := (Term.Apply (Term.UOp UserOp._at_purify) (Term.Apply (Term.Apply _v3 (Term.Numeral 0)) _v2))
     let _v6 := (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t)
-    (__eo_requires (__eo_list_nth (Term.UOp UserOp.str_concat) (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v6) _v6) (Term.Numeral 0)) u (__eo_requires (__eo_is_eq (__eo_len _v1) (Term.Numeral 1)) (Term.Boolean true) (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) u) (__eo_ite rev (__eo_mk_apply (Term.Apply (Term.UOp UserOp.str_concat) _v5) (__eo_mk_apply _v4 (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v5)))) (__eo_mk_apply _v4 (__eo_mk_apply (Term.Apply (Term.UOp UserOp.str_concat) (Term.Apply (Term.UOp UserOp._at_purify) (Term.Apply (Term.Apply _v3 (Term.Numeral 1)) _v2))) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v1)))))))))
+    (__eo_requires (__eo_list_nth (Term.UOp UserOp.str_concat) (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v6) _v6) (Term.Numeral 0)) u (__eo_requires (__eo_is_eq (__str_value_len _v1) (Term.Numeral 1)) (Term.Boolean true) (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) u) (__eo_ite rev (__eo_mk_apply (Term.Apply (Term.UOp UserOp.str_concat) _v5) (__eo_mk_apply _v4 (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v5)))) (__eo_mk_apply _v4 (__eo_mk_apply (Term.Apply (Term.UOp UserOp.str_concat) (Term.Apply (Term.UOp UserOp._at_purify) (Term.Apply (Term.Apply _v3 (Term.Numeral 1)) _v2))) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v1)))))))))
   | _, _, _ => none
 
 def __eo_prog_concat_split.case_0 : Term -> Proof -> Proof -> Option (Term)
@@ -3533,20 +3537,21 @@ def __eo_prog_concat_cprop.case_0 : Term -> Proof -> Proof -> Option (Term)
   | rev, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) t) s)), (Proof.pf (Term.Apply (Term.UOp UserOp.not) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) tc)) (Term.Numeral 0)))) => some (
     let _v0 := (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) t)
     let _v1 := (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v0) _v0)
-    let _v2 := (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) (__eo_list_nth (Term.UOp UserOp.str_concat) _v1 (Term.Numeral 1))))
-    let _v3 := (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) s)
-    let _v4 := (__eo_list_nth (Term.UOp UserOp.str_concat) (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v3) _v3) (Term.Numeral 0))
-    let _v5 := (__eo_len _v4)
-    let _v6 := (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) (__eo_ite rev (__eo_extract _v4 (Term.Numeral 0) (__eo_add _v5 (Term.Numeral (-2 : native_Int)))) (__eo_extract _v4 (Term.Numeral 1) _v5))))
-    let _v7 := (__eo_add (Term.Numeral 1) (__str_overlap_rec (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v6) _v6) (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v2) _v2)))
-    let _v8 := (__eo_mk_apply (Term.UOp UserOp.str_substr) _v4)
+    let _v2 := (__eo_list_nth (Term.UOp UserOp.str_concat) _v1 (Term.Numeral 1))
+    let _v3 := (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) _v2))
+    let _v4 := (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) s)
+    let _v5 := (__eo_list_nth (Term.UOp UserOp.str_concat) (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v4) _v4) (Term.Numeral 0))
+    let _v6 := (__str_flatten (__eo_list_singleton_intro (Term.UOp UserOp.str_concat) _v5))
+    let _v7 := (__eo_add (Term.Numeral 1) (__str_overlap_rec (__str_tail (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v6) _v6)) (__eo_ite rev (__eo_list_rev (Term.UOp UserOp.str_concat) _v3) _v3)))
+    let _v8 := (__eo_mk_apply (Term.UOp UserOp.str_substr) _v5)
     let _v9 := (__eo_mk_apply (__eo_mk_apply _v8 (Term.Numeral 0)) _v7)
     let _v10 := (__eo_mk_apply (Term.UOp UserOp.str_len) _v9)
     let _v11 := (Term.Apply (Term.UOp UserOp.neg) (Term.Apply (Term.UOp UserOp.str_len) tc))
     let _v12 := (Term.Apply (Term.UOp UserOp.str_substr) tc)
-    let _v13 := (__eo_mk_apply (__eo_mk_apply _v8 (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.neg) (__eo_mk_apply (Term.UOp UserOp.str_len) _v4)) _v7)) _v7)
+    let _v13 := (__eo_mk_apply (__eo_mk_apply _v8 (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.neg) (__eo_mk_apply (Term.UOp UserOp.str_len) _v5)) _v7)) _v7)
     let _v14 := (__eo_mk_apply (Term.UOp UserOp._at_purify) (__eo_mk_apply (Term.Apply _v12 (Term.Numeral 0)) (__eo_mk_apply _v11 (__eo_mk_apply (Term.UOp UserOp.str_len) _v13))))
-    (__eo_requires (__eo_list_nth (Term.UOp UserOp.str_concat) _v1 (Term.Numeral 0)) tc (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) tc) (__eo_ite rev (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v14) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v13) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v14)))) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v9) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) (__eo_mk_apply (Term.UOp UserOp._at_purify) (__eo_mk_apply (__eo_mk_apply _v12 _v10) (__eo_mk_apply _v11 _v10)))) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v9))))))))
+    let _v15 := (__str_value_len _v5)
+    (__eo_requires (__eo_gt _v15 (Term.Numeral 0)) (Term.Boolean true) (__eo_requires (__eo_or (__eo_is_eq _v15 (Term.Numeral 1)) (__eo_is_z (__str_value_len _v2))) (Term.Boolean true) (__eo_requires (__eo_list_nth (Term.UOp UserOp.str_concat) _v1 (Term.Numeral 0)) tc (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) tc) (__eo_ite rev (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v14) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v13) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v14)))) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v9) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) (__eo_mk_apply (Term.UOp UserOp._at_purify) (__eo_mk_apply (__eo_mk_apply _v12 _v10) (__eo_mk_apply _v11 _v10)))) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v9))))))))))
   | _, _, _ => none
 
 def __eo_prog_string_decompose.case_0 : Term -> Proof -> Proof -> Option (Term)
@@ -4456,6 +4461,9 @@ def __eo_prog_arith_int_div_total_one.case_0 : Term -> Option (Term)
 def __eo_prog_arith_int_div_total_zero.case_0 : Term -> Option (Term)
   | t1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.div_total) t1) (Term.Numeral 0))) (Term.Numeral 0)))
 
+def __eo_prog_arith_int_div_total_zero_num.case_0 : Term -> Option (Term)
+  | t1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.div_total) (Term.Numeral 0)) t1)) (Term.Numeral 0)))
+
 def __eo_prog_arith_int_div_total_neg.case_0 : Term -> Term -> Proof -> Option (Term)
   | t1, s1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.lt) __eo_lv_s1_2) (Term.Numeral 0))) (Term.Boolean true))) => if s1 = __eo_lv_s1_2 then some (
     let _v0 := (Term.Apply (Term.UOp UserOp.div_total) t1)
@@ -4471,6 +4479,9 @@ def __eo_prog_arith_int_mod_total_one.case_0 : Term -> Option (Term)
 
 def __eo_prog_arith_int_mod_total_zero.case_0 : Term -> Option (Term)
   | t1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.mod_total) t1) (Term.Numeral 0))) t1))
+
+def __eo_prog_arith_int_mod_total_zero_num.case_0 : Term -> Option (Term)
+  | t1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.mod_total) (Term.Numeral 0)) t1)) (Term.Numeral 0)))
 
 def __eo_prog_arith_int_mod_total_neg.case_0 : Term -> Term -> Proof -> Option (Term)
   | t1, s1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.lt) __eo_lv_s1_2) (Term.Numeral 0))) (Term.Boolean true))) => if s1 = __eo_lv_s1_2 then some (
@@ -4539,6 +4550,18 @@ def __eo_prog_arith_mod_over_mod.case_0 : Term -> Term -> Term -> Term -> Proof 
 def __eo_prog_arith_mod_over_mod_mult.case_0 : Term -> Term -> Term -> Term -> Proof -> Option (Term)
   | c1, ts1, r1, ss1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) __eo_lv_c1_2) (Term.Numeral 0))) (Term.Boolean false))) => if c1 = __eo_lv_c1_2 then some ((__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.mod_total) (__eo_list_concat (Term.UOp UserOp.mult) ts1 (Term.Apply (Term.Apply (Term.UOp UserOp.mult) (Term.Apply (Term.Apply (Term.UOp UserOp.mod_total) r1) c1)) ss1))) c1)) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.mod_total) (__eo_list_singleton_elim (Term.UOp UserOp.mult) (__eo_list_concat (Term.UOp UserOp.mult) ts1 (Term.Apply (Term.Apply (Term.UOp UserOp.mult) r1) ss1)))) c1))) else none
   | _, _, _, _, _ => none
+
+def __eo_prog_arith_mod_two_square_1.case_0 : Term -> Term -> Term -> Option (Term)
+  | xs1, x1, ys1 => some (
+    let _v0 := (Term.Apply (Term.UOp UserOp.mult) x1)
+    let _v1 := (Term.Apply _v0 ys1)
+    (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.mod_total) (__eo_list_concat (Term.UOp UserOp.mult) xs1 (Term.Apply _v0 _v1))) (Term.Numeral 2))) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.mod_total) (__eo_list_singleton_elim (Term.UOp UserOp.mult) (__eo_list_concat (Term.UOp UserOp.mult) xs1 _v1))) (Term.Numeral 2))))
+
+def __eo_prog_arith_mod_two_square.case_0 : Term -> Term -> Term -> Term -> Term -> Option (Term)
+  | ts1, xs1, x1, ys1, ss1 => some (
+    let _v0 := (Term.Apply (Term.UOp UserOp.mult) x1)
+    let _v1 := (Term.Apply _v0 ys1)
+    (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.mod_total) (__eo_list_concat (Term.UOp UserOp.plus) ts1 (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.plus) (__eo_list_concat (Term.UOp UserOp.mult) xs1 (Term.Apply _v0 _v1))) ss1))) (Term.Numeral 2))) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.mod_total) (__eo_list_singleton_elim (Term.UOp UserOp.plus) (__eo_list_concat (Term.UOp UserOp.plus) ts1 (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.plus) (__eo_list_singleton_elim (Term.UOp UserOp.mult) (__eo_list_concat (Term.UOp UserOp.mult) xs1 _v1))) ss1)))) (Term.Numeral 2))))
 
 def __eo_prog_arith_int_eq_conflict.case_0 : Term -> Term -> Proof -> Option (Term)
   | t1, c1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.to_real) (Term.Apply (Term.UOp UserOp.to_int) __eo_lv_c1_2))) __eo_lv_c1_3)) (Term.Boolean false))) => if c1 = __eo_lv_c1_2 then if c1 = __eo_lv_c1_3 then some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.to_real) t1)) c1)) (Term.Boolean false))) else none else none
@@ -5689,6 +5712,14 @@ def __eo_prog_str_concat_unify_base_rev.case_0 : Term -> Term -> Term -> Term ->
     (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) s1) (__eo_mk_apply _v0 (__eo_list_concat (Term.UOp UserOp.str_concat) t2 (__eo_mk_apply (Term.Apply (Term.UOp UserOp.str_concat) s1) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof t1))))))) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__seq_empty (Term.Apply (Term.UOp UserOp.Seq) _at_T0))) (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) (Term.Apply _v0 t2)))))
   | _, _, _, _ => none
 
+def __eo_prog_str_prefixof_concat_clash.case_0 : Term -> Term -> Term -> Term -> Term -> Proof -> Proof -> Option (Term)
+  | xs1, c1, ys1, d1, zs1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_c1_2)) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_d1_2))), (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) __eo_lv_c1_3) __eo_lv_d1_3)) (Term.Boolean false))) => if c1 = __eo_lv_c1_2 then if d1 = __eo_lv_d1_2 then if c1 = __eo_lv_c1_3 then if d1 = __eo_lv_d1_3 then some ((__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_prefixof) (__eo_list_concat (Term.UOp UserOp.str_concat) xs1 (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) c1) ys1))) (__eo_list_concat (Term.UOp UserOp.str_concat) xs1 (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) d1) zs1)))) (Term.Boolean false))) else none else none else none else none
+  | _, _, _, _, _, _, _ => none
+
+def __eo_prog_str_suffixof_concat_clash.case_0 : Term -> Term -> Term -> Term -> Term -> Proof -> Proof -> Option (Term)
+  | xs1, c1, ys1, d1, zs1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_c1_2)) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_d1_2))), (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) __eo_lv_c1_3) __eo_lv_d1_3)) (Term.Boolean false))) => if c1 = __eo_lv_c1_2 then if d1 = __eo_lv_d1_2 then if c1 = __eo_lv_c1_3 then if d1 = __eo_lv_d1_3 then some ((__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_suffixof) (__eo_list_concat (Term.UOp UserOp.str_concat) ys1 (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) c1) xs1))) (__eo_list_concat (Term.UOp UserOp.str_concat) zs1 (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) d1) xs1)))) (Term.Boolean false))) else none else none else none else none
+  | _, _, _, _, _, _, _ => none
+
 def __eo_prog_str_prefixof_elim.case_0 : Term -> Term -> Option (Term)
   | s1, t1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_prefixof) s1) t1)) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) s1) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_substr) t1) (Term.Numeral 0)) (Term.Apply (Term.UOp UserOp.str_len) s1)))))
 
@@ -5849,6 +5880,19 @@ def __eo_prog_str_replace_strip_char_pre.case_0 : Term -> Term -> Term -> Term -
     (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace) (Term.Apply _v1 _v0)) s1) r1)) (__eo_mk_apply _v1 (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) (__eo_mk_apply (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_replace) (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) _v0)) s1) r1)) (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof c1)))))) else none else none else none else none else none
   | _, _, _, _, _, _, _ => none
 
+def __eo_prog_str_replace_strip_char_post.case_0 : Term -> Term -> Term -> Term -> Proof -> Proof -> Option (Term)
+  | t1, c1, s1, r1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_c1_2)) (Term.Numeral 1))), (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_suffixof) __eo_lv_s1_2) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) __eo_lv_t1_2) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) __eo_lv_c1_3) (Term.String []))))) (Term.Boolean false))) => if c1 = __eo_lv_c1_2 then if s1 = __eo_lv_s1_2 then if t1 = __eo_lv_t1_2 then if c1 = __eo_lv_c1_3 then some (
+    let _v0 := (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) c1) (Term.String []))
+    (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) t1) _v0)) s1) r1)) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace) t1) s1) r1)) _v0))) else none else none else none else none
+  | _, _, _, _, _, _ => none
+
+def __eo_prog_str_replace_strip_prefix.case_0 : Term -> Term -> Term -> Term -> Proof -> Option (Term)
+  | p1, t1, s1, r1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) __eo_lv_p1_2) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_substr) __eo_lv_s1_2) (Term.Numeral 0)) (Term.Numeral 1)))) (Term.Boolean false))) => if p1 = __eo_lv_p1_2 then if s1 = __eo_lv_s1_2 then some (
+    let _v0 := (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof p1))
+    let _v1 := (Term.Apply (Term.UOp UserOp.str_concat) p1)
+    (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_replace) (__eo_mk_apply _v1 (__eo_mk_apply (Term.Apply (Term.UOp UserOp.str_concat) t1) _v0))) s1) r1)) (__eo_mk_apply _v1 (__eo_mk_apply (Term.Apply (Term.UOp UserOp.str_concat) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace) t1) s1) r1)) _v0)))) else none else none
+  | _, _, _, _, _ => none
+
 def __eo_prog_str_replace_no_contains.case_0 : Term -> Term -> Term -> Proof -> Option (Term)
   | t1, s1, r1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) __eo_lv_t1_2) __eo_lv_s1_2)) (Term.Boolean false))) => if t1 = __eo_lv_t1_2 then if s1 = __eo_lv_s1_2 then some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace) t1) s1) r1)) t1)) else none else none
   | _, _, _, _ => none
@@ -5881,12 +5925,13 @@ def __eo_prog_str_replace_substr_idx_single.case_0 : Term -> Term -> Term -> Ter
     (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply _v1 (Term.Apply _v0 j1)) z1)) (Term.Apply (Term.Apply _v1 (Term.Apply _v0 (Term.Apply (Term.Apply (Term.UOp UserOp.plus) (Term.Apply (Term.UOp UserOp.str_len) x1)) (Term.Apply (Term.Apply (Term.UOp UserOp.plus) (Term.Numeral 1)) (Term.Numeral 0))))) z1))) else none else none
   | _, _, _, _, _, _ => none
 
-def __eo_prog_str_replace_one_pre.case_0 : Term -> Term -> Term -> Term -> Term -> Proof -> Option (Term)
-  | t1, s1, r1, ts1, ss1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_s1_2)) (Term.Numeral 1))) => if s1 = __eo_lv_s1_2 then some (
+def __eo_prog_str_replace_one_pre.case_0 : Term -> Term -> Term -> Term -> Term -> Term -> Proof -> Proof -> Option (Term)
+  | t1, s1, r1, ts1, ss1, u1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.leq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_s1_2)) (Term.Numeral 1))) (Term.Boolean true))), (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) __eo_lv_t1_2) __eo_lv_u1_2)) (Term.Boolean true))) => if s1 = __eo_lv_s1_2 then if t1 = __eo_lv_t1_2 then if u1 = __eo_lv_u1_2 then some (
     let _v0 := (Term.Apply (Term.UOp UserOp.str_concat) t1)
     let _v1 := (__eo_mk_apply (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_replace) (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) (__eo_list_concat (Term.UOp UserOp.str_concat) ts1 (Term.Apply _v0 ss1)))) s1) r1)
-    (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_replace) (__eo_list_concat (Term.UOp UserOp.str_concat) ts1 (__eo_mk_apply _v0 (__eo_list_concat (Term.UOp UserOp.str_concat) ss1 (__eo_mk_apply _v0 (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof ts1))))))) s1) r1)) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v1) (__eo_mk_apply _v0 (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v1)))))) else none
-  | _, _, _, _, _, _ => none
+    let _v2 := (Term.Apply (Term.UOp UserOp.str_concat) u1)
+    (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_mk_apply (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_replace) (__eo_list_concat (Term.UOp UserOp.str_concat) ts1 (__eo_mk_apply _v0 (__eo_list_concat (Term.UOp UserOp.str_concat) ss1 (__eo_mk_apply _v2 (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof ts1))))))) s1) r1)) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_concat) _v1) (__eo_mk_apply _v2 (__eo_nil (Term.UOp UserOp.str_concat) (__eo_typeof _v1)))))) else none else none else none
+  | _, _, _, _, _, _, _, _ => none
 
 def __eo_prog_str_replace_find_pre.case_0 : Term -> Term -> Term -> Term -> Option (Term)
   | t1, r1, ts1, ss1 => some (
@@ -5915,6 +5960,10 @@ def __eo_prog_str_replace_all_id.case_0 : Term -> Term -> Option (Term)
 def __eo_prog_str_replace_all_self.case_0 : Term -> Term -> Proof -> Option (Term)
   | t1, s1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_t1_2)) (Term.Numeral 0))) (Term.Boolean false))) => if t1 = __eo_lv_t1_2 then some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_all) t1) t1) s1)) s1)) else none
   | _, _, _ => none
+
+def __eo_prog_str_replace_re_empty_match.case_0 : Term -> Term -> Term -> Proof -> Option (Term)
+  | t1, r1, s1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_in_re) (Term.String [])) __eo_lv_r1_2)) (Term.Boolean true))) => if r1 = __eo_lv_r1_2 then some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_re) t1) r1) s1)) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) s1) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) t1) (Term.String []))))) else none
+  | _, _, _, _ => none
 
 def __eo_prog_str_replace_re_none.case_0 : Term -> Term -> Option (Term)
   | t1, r1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_re) t1) (Term.UOp UserOp.re_none)) r1)) t1))
@@ -6096,6 +6145,24 @@ def __eo_prog_str_leq_concat_base_2.case_0 : Term -> Term -> Term -> Proof -> Pr
     (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply _v0 (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) s1) s2))) (Term.Apply _v0 s1))) else none else none else none else none
   | _, _, _, _, _ => none
 
+def __eo_prog_str_leq_concat_unify.case_0 : Term -> Term -> Term -> Term -> Term -> Option (Term)
+  | s1, t1, t2, r1, r2 => some (
+    let _v0 := (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) r1) r2)
+    let _v1 := (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) t1) t2)
+    let _v2 := (Term.Apply (Term.UOp UserOp.str_concat) s1)
+    (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_leq) (Term.Apply _v2 _v1)) (Term.Apply _v2 _v0))) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.str_leq) (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) _v1)) (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) _v0))))
+
+def __eo_prog_str_leq_concat_unify_base_1.case_0 : Term -> Term -> Term -> Option (Term)
+  | s1, t1, t2 => some (
+    let _v0 := (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) t1) t2)
+    (__eo_mk_apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_leq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) s1) _v0)) s1)) (__eo_mk_apply (__eo_mk_apply (Term.UOp UserOp.eq) (__eo_list_singleton_elim (Term.UOp UserOp.str_concat) _v0)) (Term.String []))))
+
+def __eo_prog_str_leq_concat_unify_base_2.case_0 : Term -> Term -> Term -> Option (Term)
+  | s1, t1, t2 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_leq) s1) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) s1) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) t1) t2)))) (Term.Boolean true)))
+
+def __eo_prog_str_leq_total.case_0 : Term -> Term -> Option (Term)
+  | s1, t1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_leq) s1) t1)) (Term.Apply (Term.Apply (Term.UOp UserOp.or) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) s1) t1)) (Term.Apply (Term.Apply (Term.UOp UserOp.or) (Term.Apply (Term.UOp UserOp.not) (Term.Apply (Term.Apply (Term.UOp UserOp.str_leq) t1) s1))) (Term.Boolean false)))))
+
 def __eo_prog_str_lt_elim.case_0 : Term -> Term -> Option (Term)
   | s1, t1 => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_lt) s1) t1)) (Term.Apply (Term.Apply (Term.UOp UserOp.and) (Term.Apply (Term.UOp UserOp.not) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) s1) t1))) (Term.Apply (Term.Apply (Term.UOp UserOp.and) (Term.Apply (Term.Apply (Term.UOp UserOp.str_leq) s1) t1)) (Term.Boolean true)))))
 
@@ -6154,6 +6221,14 @@ def __eo_prog_str_contains_repl_tgt.case_0 : Term -> Term -> Term -> Option (Ter
   | x1, y1, z1 => some (
     let _v0 := (Term.Apply (Term.UOp UserOp.str_contains) x1)
     (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace) x1) y1) z1)) z1)) (Term.Apply (Term.Apply (Term.UOp UserOp.or) (Term.Apply _v0 y1)) (Term.Apply (Term.Apply (Term.UOp UserOp.or) (Term.Apply _v0 z1)) (Term.Boolean false)))))
+
+def __eo_prog_str_contains_repl_all_char.case_0 : Term -> Term -> Term -> Proof -> Option (Term)
+  | x1, y1, z1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_y1_2)) (Term.Numeral 1))) => if y1 = __eo_lv_y1_2 then some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_all) x1) y1) z1)) y1)) (Term.Apply (Term.Apply (Term.UOp UserOp.and) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) x1) y1)) (Term.Apply (Term.Apply (Term.UOp UserOp.and) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) z1) y1)) (Term.Boolean true))))) else none
+  | _, _, _, _ => none
+
+def __eo_prog_str_contains_repl_all_char_false.case_0 : Term -> Term -> Term -> Proof -> Proof -> Option (Term)
+  | x1, y1, z1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_y1_2)) (Term.Numeral 1))), (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) __eo_lv_z1_2) __eo_lv_y1_3)) (Term.Boolean false))) => if y1 = __eo_lv_y1_2 then if z1 = __eo_lv_z1_2 then if y1 = __eo_lv_y1_3 then some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace_all) x1) y1) z1)) y1)) (Term.Boolean false))) else none else none else none
+  | _, _, _, _, _ => none
 
 def __eo_prog_str_repl_repl_len_id.case_0 : Term -> Term -> Proof -> Option (Term)
   | x1, y1, (Proof.pf (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.geq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_y1_2)) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_x1_2))) (Term.Boolean true))) => if y1 = __eo_lv_y1_2 then if x1 = __eo_lv_x1_2 then some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_replace) x1) y1) x1)) x1)) else none else none
@@ -6753,9 +6828,9 @@ def __run_evaluate.case_37 : Term -> Option (Term)
   | (Term.Apply (Term.Apply (Term.Apply (Term.UOp UserOp.str_indexof) sx) sy) n) => some (
     let _v0 := (__run_evaluate sx)
     let _v1 := (__eo_len _v0)
-    let _v2 := (__eo_find (__eo_to_str (__eo_extract _v0 n _v1)) (__eo_to_str (__run_evaluate sy)))
-    let _v3 := (__run_evaluate n)
-    (__eo_ite (__eo_is_neg _v3) (Term.Numeral (-1 : native_Int)) (__eo_ite (__eo_gt _v3 _v1) (Term.Numeral (-1 : native_Int)) (__eo_ite (__eo_is_neg _v2) _v2 (__eo_add n _v2)))))
+    let _v2 := (__run_evaluate n)
+    let _v3 := (__eo_find (__eo_to_str (__eo_extract _v0 _v2 _v1)) (__eo_to_str (__run_evaluate sy)))
+    (__eo_ite (__eo_is_neg _v2) (Term.Numeral (-1 : native_Int)) (__eo_ite (__eo_gt _v2 _v1) (Term.Numeral (-1 : native_Int)) (__eo_ite (__eo_is_neg _v3) _v3 (__eo_add _v2 _v3)))))
   | _ => none
 
 def __run_evaluate.case_38 : Term -> Option (Term)
@@ -6769,7 +6844,7 @@ def __run_evaluate.case_39 : Term -> Option (Term)
   | (Term.Apply (Term.UOp UserOp.str_from_code) n) => some (
     let _v0 := (__run_evaluate n)
     let _v1 := (__eo_is_z _v0)
-    (__eo_ite _v1 (__eo_ite (__eo_ite _v1 (__eo_ite (__eo_ite (__eo_eq (Term.Numeral native_z_max_code_point) _v0) (Term.Boolean true) (__eo_gt (Term.Numeral native_z_max_code_point) _v0)) (__eo_not (__eo_is_neg _v0)) (Term.Boolean false)) (Term.Boolean false)) (__eo_to_str n) (Term.String [])) (Term.Apply (Term.UOp UserOp.str_from_code) n)))
+    (__eo_ite _v1 (__eo_ite (__eo_ite _v1 (__eo_ite (__eo_ite (__eo_eq (Term.Numeral native_z_max_code_point) _v0) (Term.Boolean true) (__eo_gt (Term.Numeral native_z_max_code_point) _v0)) (__eo_not (__eo_is_neg _v0)) (Term.Boolean false)) (Term.Boolean false)) (__eo_to_str _v0) (Term.String [])) (Term.Apply (Term.UOp UserOp.str_from_code) n)))
   | _ => none
 
 def __run_evaluate.case_40 : Term -> Option (Term)
@@ -13361,2454 +13436,2544 @@ def __eo_cmd_step_proven.case_163 : CState -> CRule -> CArgList -> CIndexList ->
     | _, _ => none) else none
 
 def __eo_cmd_step_proven.case_164 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_div_total_zero_num then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_arith_int_div_total_zero_num a1))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_165 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_div_total_neg then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_int_div_total_neg a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_165 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_166 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_mod_total then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_int_mod_total a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_166 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_167 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_mod_total_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_arith_int_mod_total_one a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_167 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_168 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_mod_total_zero then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_arith_int_mod_total_zero a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_168 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_169 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_mod_total_zero_num then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_arith_int_mod_total_zero_num a1))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_170 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_mod_total_neg then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_int_mod_total_neg a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_169 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_171 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_div_total_over_mod then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_int_div_total_over_mod a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_170 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_172 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_elim_gt then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_elim_gt a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_171 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_173 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_elim_lt then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_elim_lt a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_172 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_174 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_elim_int_gt then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_elim_int_gt a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_173 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_175 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_elim_int_lt then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_elim_int_lt a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_174 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_176 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_elim_leq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_elim_leq a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_175 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_177 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_leq_norm then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_leq_norm a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_176 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_178 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_geq_tighten then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_geq_tighten a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_177 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_179 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_geq_norm1_int then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_geq_norm1_int a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_178 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_180 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_geq_norm1_real then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_geq_norm1_real a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_179 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_181 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_eq_elim_real then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_eq_elim_real a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_180 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_182 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_eq_elim_int then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_eq_elim_int a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_181 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_183 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_to_int_elim_to_real then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_arith_to_int_elim_to_real a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_182 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_184 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_is_int_elim_to_real then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_arith_is_int_elim_to_real a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_183 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_185 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_div_int_to_real then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_div_int_to_real a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_184 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_186 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_div_total_int_to_real then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_div_total_int_to_real a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_185 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_187 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_mod_over_mod_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_mod_over_mod_1 a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_186 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_188 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_mod_over_mod then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_mod_over_mod a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_187 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_189 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_mod_over_mod_mult then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_mod_over_mod_mult a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_188 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_190 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_mod_two_square_1 then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_arith_mod_two_square_1 a1 a2 a3))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_191 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_mod_two_square then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), CIndexList.nil => some ((__eo_prog_arith_mod_two_square a1 a2 a3 a4 a5))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_192 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_eq_conflict then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_int_eq_conflict a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_189 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_193 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_int_geq_tighten then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_arith_int_geq_tighten a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_190 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_194 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_divisible_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_arith_divisible_elim a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_191 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_195 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_abs_eq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_abs_eq a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_192 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_196 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_abs_int_gt then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_abs_int_gt a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_193 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_197 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_abs_real_gt then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_abs_real_gt a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_194 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_198 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_geq_ite_lift then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_arith_geq_ite_lift a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_195 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_199 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_leq_ite_lift then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_arith_leq_ite_lift a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_196 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_200 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_min_lt1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_min_lt1 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_197 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_201 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_min_lt2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_min_lt2 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_198 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_202 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_max_geq1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_max_geq1 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_199 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_203 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.arith_max_geq2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_arith_max_geq2 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_200 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_204 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.array_read_over_write then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_array_read_over_write a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_201 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_205 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.array_read_over_write2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_array_read_over_write2 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_202 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_206 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.array_store_overwrite then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_array_store_overwrite a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_203 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_207 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.array_store_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_array_store_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_204 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_208 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.array_read_over_write_split then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_array_read_over_write_split a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_205 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_209 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.array_store_swap then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_array_store_swap a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_206 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_210 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_double_not_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_double_not_elim a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_207 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_211 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_not_true then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bool_not_true a1 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_208 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_212 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_not_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bool_not_false a1 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_209 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_213 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_eq_true then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_eq_true a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_210 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_214 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_eq_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_eq_false a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_211 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_215 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_eq_nrefl then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_eq_nrefl a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_212 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_216 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_impl_false1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_impl_false1 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_213 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_217 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_impl_false2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_impl_false2 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_214 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_218 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_impl_true1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_impl_true1 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_215 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_219 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_impl_true2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_impl_true2 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_216 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_220 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_impl_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_impl_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_217 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_221 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_dual_impl_eq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_dual_impl_eq a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_218 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_222 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_and_conf then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bool_and_conf a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_219 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_223 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_and_conf2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bool_and_conf2 a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_220 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_224 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_or_taut then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bool_or_taut a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_221 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_225 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_or_taut2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bool_or_taut2 a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_222 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_226 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_or_de_morgan then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_bool_or_de_morgan a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_223 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_227 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_implies_de_morgan then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_implies_de_morgan a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_224 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_228 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_and_de_morgan then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_bool_and_de_morgan a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_225 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_229 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_or_and_distrib then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), CIndexList.nil => some ((__eo_prog_bool_or_and_distrib a1 a2 a3 a4 a5))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_226 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_230 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_implies_or_distrib then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bool_implies_or_distrib a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_227 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_231 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_xor_refl then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_xor_refl a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_228 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_232 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_xor_nrefl then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_xor_nrefl a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_229 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_233 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_xor_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_xor_false a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_230 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_234 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_xor_true then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bool_xor_true a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_231 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_235 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_xor_comm then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_xor_comm a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_232 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_236 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_xor_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_xor_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_233 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_237 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_not_xor_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_not_xor_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_234 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_238 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_not_eq_elim1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_not_eq_elim1 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_235 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_239 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_not_eq_elim2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bool_not_eq_elim2 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_236 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_240 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_neg_branch then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_ite_neg_branch a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_237 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_241 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_then_true then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_then_true a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_238 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_242 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_else_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_else_false a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_239 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_243 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_then_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_then_false a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_240 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_244 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_else_true then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_else_true a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_241 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_245 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_then_lookahead_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_then_lookahead_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_242 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_246 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_else_lookahead_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_else_lookahead_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_243 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_247 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_then_lookahead_not_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_then_lookahead_not_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_244 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_248 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_else_lookahead_not_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_else_lookahead_not_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_245 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_249 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_expand then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_ite_expand a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_246 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_250 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bool_not_ite_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_bool_not_ite_elim a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_247 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_251 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_true_cond then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_true_cond a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_248 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_252 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_false_cond then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_false_cond a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_249 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_253 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_not_cond then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_ite_not_cond a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_250 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_254 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_eq_branch then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_ite_eq_branch a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_251 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_255 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_then_lookahead then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_ite_then_lookahead a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_252 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_256 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_else_lookahead then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_ite_else_lookahead a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_253 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_257 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_then_neg_lookahead then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_ite_then_neg_lookahead a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_254 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_258 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.ite_else_neg_lookahead then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_ite_else_neg_lookahead a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_255 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_259 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_concat_extract_merge then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_concat_extract_merge a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_256 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_260 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_extract then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_extract_extract a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_257 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_261 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_whole then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_extract_whole a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_258 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_262 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_concat_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_extract_concat_1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_259 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_263 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_concat_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_extract_concat_2 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_260 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_264 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_concat_3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_extract_concat_3 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_261 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_265 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_concat_4 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_extract_concat_4 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_262 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_266 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_eq_extract_elim1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 (CIndexList.cons n5 CIndexList.nil))))) => some ((__eo_prog_bv_eq_extract_elim1 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4)) (Proof.pf (__eo_state_proven_nth S n5))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_263 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_267 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_eq_extract_elim2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_eq_extract_elim2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_264 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_268 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_eq_extract_elim3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_eq_extract_elim3 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_265 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_269 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_not then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_bv_extract_not a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_266 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_270 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_sign_extend_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_extract_sign_extend_1 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_267 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_271 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_sign_extend_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 CArgList.nil)))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_extract_sign_extend_2 a1 a2 a3 a4 a5 a6 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_268 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_272 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_sign_extend_3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 CArgList.nil)))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_extract_sign_extend_3 a1 a2 a3 a4 a5 a6 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_269 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_273 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_not_xor then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_bv_not_xor a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_270 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_274 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_and_simplify_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_and_simplify_1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_271 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_275 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_and_simplify_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_and_simplify_2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_272 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_276 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_or_simplify_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_or_simplify_1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_273 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_277 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_or_simplify_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_or_simplify_2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_274 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_278 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_simplify_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_xor_simplify_1 a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_275 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_279 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_simplify_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_xor_simplify_2 a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_276 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_280 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_simplify_3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_xor_simplify_3 a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_277 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_281 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ult_add_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_ult_add_one a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_278 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_282 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_mult_slt_mult_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_mult_slt_mult_1 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_279 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_283 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_mult_slt_mult_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_mult_slt_mult_2 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_280 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_284 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_commutative_xor then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_commutative_xor a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_281 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_285 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_commutative_comp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_commutative_comp a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_282 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_286 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_zero_extend_eliminate_0 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_zero_extend_eliminate_0 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_283 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_287 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sign_extend_eliminate_0 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_sign_extend_eliminate_0 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_284 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_288 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_not_neq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_not_neq a1 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_285 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_289 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ult_ones then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_ult_ones a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_286 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_290 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_concat_merge_const then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_concat_merge_const a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_287 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_291 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_commutative_add then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_commutative_add a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_288 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_292 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sub_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_sub_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_289 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_293 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_width_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_ite_width_one a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_290 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_294 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_width_one_not then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_ite_width_one_not a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_291 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_295 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_eq_xor_solve then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_bv_eq_xor_solve a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_292 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_296 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_eq_not_solve then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_eq_not_solve a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_293 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_297 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ugt_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ugt_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_294 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_298 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_uge_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_uge_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_295 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_299 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sgt_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_sgt_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_296 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_300 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sge_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_sge_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_297 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_301 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sle_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_sle_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_298 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_302 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_redor_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_redor_eliminate a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_299 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_303 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_redand_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_redand_eliminate a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_300 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_304 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ule_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ule_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_301 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_305 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_comp_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_comp_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_302 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_306 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_rotate_left_eliminate_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_rotate_left_eliminate_1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_303 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_307 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_rotate_left_eliminate_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_rotate_left_eliminate_2 a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_304 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_308 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_rotate_right_eliminate_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_rotate_right_eliminate_1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_305 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_309 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_rotate_right_eliminate_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_rotate_right_eliminate_2 a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_306 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_310 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_nand_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_nand_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_307 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_311 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_nor_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_nor_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_308 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_312 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xnor_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_xnor_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_309 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_313 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sdiv_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_sdiv_eliminate a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_310 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_314 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_zero_extend_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_zero_extend_eliminate a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_311 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_315 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_uaddo_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_uaddo_eliminate a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_312 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_316 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_saddo_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_saddo_eliminate a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_313 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_317 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sdivo_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_sdivo_eliminate a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_314 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_318 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_smod_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_smod_eliminate a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_315 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_319 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_srem_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_srem_eliminate a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_316 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_320 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_usubo_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_usubo_eliminate a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_317 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_321 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ssubo_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_ssubo_eliminate a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_318 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_322 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_nego_eliminate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_nego_eliminate a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_319 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_323 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_equal_children then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ite_equal_children a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_320 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_324 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_const_cond_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ite_const_cond_1 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_321 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_325 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_const_cond_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ite_const_cond_2 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_322 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_326 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_const_children_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_ite_const_children_1 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_323 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_327 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_const_children_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_ite_const_children_2 a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_324 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_328 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_equal_cond_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_ite_equal_cond_1 a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_325 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_329 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_equal_cond_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_ite_equal_cond_2 a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_326 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_330 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_equal_cond_3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), CIndexList.nil => some ((__eo_prog_bv_ite_equal_cond_3 a1 a2 a3 a4 a5))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_327 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_331 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_merge_then_if then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_ite_merge_then_if a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_328 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_332 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_merge_else_if then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_ite_merge_else_if a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_329 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_333 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_merge_then_else then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_ite_merge_then_else a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_330 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_334 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ite_merge_else_else then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_bv_ite_merge_else_else a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_331 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_335 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_shl_by_const_0 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_shl_by_const_0 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_332 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_336 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_shl_by_const_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_shl_by_const_1 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_333 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_337 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_shl_by_const_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_shl_by_const_2 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_334 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_338 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_lshr_by_const_0 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_lshr_by_const_0 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_335 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_339 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_lshr_by_const_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_lshr_by_const_1 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_336 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_340 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_lshr_by_const_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_lshr_by_const_2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_337 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_341 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ashr_by_const_0 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ashr_by_const_0 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_338 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_342 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ashr_by_const_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_ashr_by_const_1 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_339 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_343 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ashr_by_const_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_ashr_by_const_2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_340 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_344 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_and_concat_pullup then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 CArgList.nil)))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_and_concat_pullup a1 a2 a3 a4 a5 a6 a7 a8 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_341 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_345 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_or_concat_pullup then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 CArgList.nil)))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_or_concat_pullup a1 a2 a3 a4 a5 a6 a7 a8 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_342 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_346 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_concat_pullup then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 CArgList.nil)))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_xor_concat_pullup a1 a2 a3 a4 a5 a6 a7 a8 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_343 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_347 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_and_concat_pullup2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 CArgList.nil)))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_and_concat_pullup2 a1 a2 a3 a4 a5 a6 a7 a8 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_344 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_348 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_or_concat_pullup2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 CArgList.nil)))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_or_concat_pullup2 a1 a2 a3 a4 a5 a6 a7 a8 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_345 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_349 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_concat_pullup2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 CArgList.nil)))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_xor_concat_pullup2 a1 a2 a3 a4 a5 a6 a7 a8 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_346 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_350 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_and_concat_pullup3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 (CArgList.cons a9 (CArgList.cons a10 CArgList.nil)))))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 (CIndexList.cons n5 CIndexList.nil))))) => some ((__eo_prog_bv_and_concat_pullup3 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4)) (Proof.pf (__eo_state_proven_nth S n5))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_347 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_351 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_or_concat_pullup3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 (CArgList.cons a9 (CArgList.cons a10 CArgList.nil)))))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 (CIndexList.cons n5 CIndexList.nil))))) => some ((__eo_prog_bv_or_concat_pullup3 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4)) (Proof.pf (__eo_state_proven_nth S n5))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_348 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_352 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_concat_pullup3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 (CArgList.cons a9 (CArgList.cons a10 CArgList.nil)))))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 (CIndexList.cons n5 CIndexList.nil))))) => some ((__eo_prog_bv_xor_concat_pullup3 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4)) (Proof.pf (__eo_state_proven_nth S n5))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_349 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_353 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_duplicate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_xor_duplicate a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_350 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_354 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_ones then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_xor_ones a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_351 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_355 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_xor_not then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_xor_not a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_352 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_356 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_not_idemp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_not_idemp a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_353 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_357 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ult_zero_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ult_zero_1 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_354 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_358 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ult_zero_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ult_zero_2 a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_355 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_359 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ult_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_ult_self a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_356 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_360 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_lt_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_lt_self a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_357 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_361 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ule_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_ule_self a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_358 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_362 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ule_zero then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ule_zero a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_359 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_363 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_zero_ule then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_zero_ule a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_360 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_364 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sle_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_bv_sle_self a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_361 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_365 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ule_max then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_ule_max a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_362 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_366 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_not_ult then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_not_ult a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_363 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_367 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_mult_pow2_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_mult_pow2_1 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_364 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_368 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_mult_pow2_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_mult_pow2_2 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_365 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_369 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_mult_pow2_2b then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_mult_pow2_2b a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_366 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_370 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_extract_mult_leading_bit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 (CArgList.cons a8 (CArgList.cons a9 CArgList.nil))))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 (CIndexList.cons n5 (CIndexList.cons n6 (CIndexList.cons n7 CIndexList.nil))))))) => some ((__eo_prog_bv_extract_mult_leading_bit a1 a2 a3 a4 a5 a6 a7 a8 a9 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4)) (Proof.pf (__eo_state_proven_nth S n5)) (Proof.pf (__eo_state_proven_nth S n6)) (Proof.pf (__eo_state_proven_nth S n7))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_367 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_371 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_udiv_pow2_not_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_udiv_pow2_not_one a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_368 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_372 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_udiv_zero then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_udiv_zero a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_369 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_373 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_udiv_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_udiv_one a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_370 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_374 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_urem_pow2_not_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_bv_urem_pow2_not_one a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_371 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_375 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_urem_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_urem_one a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_372 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_376 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_urem_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_urem_self a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_373 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_377 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_shl_zero then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_shl_zero a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_374 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_378 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_lshr_zero then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_lshr_zero a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_375 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_379 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ashr_zero then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_bv_ashr_zero a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_376 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_380 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ugt_urem then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_ugt_urem a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_377 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_381 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_ult_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_ult_one a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_378 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_382 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_merge_sign_extend_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_bv_merge_sign_extend_1 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_379 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_383 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_merge_sign_extend_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_merge_sign_extend_2 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_380 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_384 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sign_extend_eq_const_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_sign_extend_eq_const_1 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_381 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_385 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sign_extend_eq_const_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_sign_extend_eq_const_2 a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_382 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_386 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_zero_extend_ult_const_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_zero_extend_ult_const_1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_383 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_387 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_zero_extend_ult_const_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_zero_extend_ult_const_2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_384 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_388 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sign_extend_ult_const_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_sign_extend_ult_const_1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_385 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_389 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sign_extend_ult_const_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_sign_extend_ult_const_2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_386 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_390 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sign_extend_ult_const_3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_bv_sign_extend_ult_const_3 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_387 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_391 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.bv_sign_extend_ult_const_4 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_bv_sign_extend_ult_const_4 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_388 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_392 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_eq_singleton_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_eq_singleton_emp a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_389 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_393 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_member_singleton then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_sets_member_singleton a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_390 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_394 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_member_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_member_emp a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_391 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_395 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_subset_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_sets_subset_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_392 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_396 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_insert_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_sets_insert_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_393 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_397 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_union_comm then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_sets_union_comm a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_394 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_398 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_inter_comm then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_sets_inter_comm a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_395 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_399 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_inter_emp1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_inter_emp1 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_396 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_400 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_inter_emp2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_inter_emp2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_397 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_401 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_minus_emp1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_minus_emp1 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_398 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_402 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_minus_emp2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_minus_emp2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_399 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_403 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_union_emp1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_union_emp1 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_400 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_404 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_union_emp2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_sets_union_emp2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_401 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_405 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_inter_member then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_sets_inter_member a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_402 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_406 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_minus_member then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_sets_minus_member a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_403 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_407 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_union_member then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_sets_union_member a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_404 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_408 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_choose_singleton then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_sets_choose_singleton a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_405 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_409 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_minus_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_sets_minus_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_406 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_410 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_union_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_sets_union_self a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_407 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_411 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_inter_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_sets_inter_self a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_408 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_412 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_is_empty_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_sets_is_empty_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_409 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_413 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.sets_is_singleton_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_sets_is_singleton_elim a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_410 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_414 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_ctn_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_eq_ctn_false a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_411 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_415 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_ctn_full_false1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_eq_ctn_full_false1 a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_412 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_416 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_ctn_full_false2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_eq_ctn_full_false2 a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_413 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_417 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_len_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_eq_len_false a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_414 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_418 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_empty_str then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_empty_str a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_415 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_419 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_empty_range then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_empty_range a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_416 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_420 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_empty_start then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_empty_start a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_417 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_421 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_empty_start_neg then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_empty_start_neg a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_418 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_422 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_substr_start_geq_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 CArgList.nil)))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_substr_start_geq_len a1 a2 a3 a4 a5 a6 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_419 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_423 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_eq_empty then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_substr_eq_empty a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_420 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_424 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_z_eq_empty_leq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_substr_z_eq_empty_leq a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_421 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_425 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_eq_empty_leq_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_substr_eq_empty_leq_len a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_422 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_426 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_len_replace_inv then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_len_replace_inv a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_423 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_427 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_len_replace_all_inv then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_len_replace_all_inv a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_424 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_428 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_len_update_inv then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_len_update_inv a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_425 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_429 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_update_oob then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_update_oob a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_426 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_430 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_update_rev then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_update_rev a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_427 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_431 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_update_fit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_update_fit a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_428 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_432 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_update_concat_fit0 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_update_concat_fit0 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_429 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_433 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_update_concat_fit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 CArgList.nil)))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_update_concat_fit a1 a2 a3 a4 a5 a6 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_430 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_434 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_update_in_first_concat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 CArgList.nil)))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_str_update_in_first_concat a1 a2 a3 a4 a5 a6 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_431 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_435 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_len_substr_in_range then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_len_substr_in_range a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_432 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_436 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_clash then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_concat_clash a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_433 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_437 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_clash_rev then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_concat_clash_rev a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_434 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_438 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_clash2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_concat_clash2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_435 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_439 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_clash2_rev then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_concat_clash2_rev a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_436 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_440 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_unify then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), CIndexList.nil => some ((__eo_prog_str_concat_unify a1 a2 a3 a4 a5))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_437 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_441 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_unify_rev then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), CIndexList.nil => some ((__eo_prog_str_concat_unify_rev a1 a2 a3 a4 a5))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_438 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_442 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_unify_base then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_concat_unify_base a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_439 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_443 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_concat_unify_base_rev then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_concat_unify_base_rev a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_440 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_444 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_prefixof_concat_clash then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_prefixof_concat_clash a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_445 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_suffixof_concat_clash then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_suffixof_concat_clash a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_446 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_prefixof_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_prefixof_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_441 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_447 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_suffixof_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_suffixof_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_442 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_448 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_prefixof_eq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_prefixof_eq a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_443 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_449 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_suffixof_eq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_suffixof_eq a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_444 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_450 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_prefixof_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_prefixof_one a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_445 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_451 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_suffixof_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_suffixof_one a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_446 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_452 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_combine1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_substr_combine1 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_447 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_453 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_combine2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_substr_combine2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_448 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_454 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_combine3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_substr_combine3 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_449 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_455 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_combine4 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_substr_combine4 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_450 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_456 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_concat1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_substr_concat1 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_451 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_457 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_concat2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_concat2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_452 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_458 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_replace then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_substr_replace a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_453 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_459 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_full then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_full a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_454 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_460 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_full_eq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_full_eq a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_455 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_461 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_refl then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_contains_refl a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_456 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_462 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_concat_find then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_concat_find a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_457 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_463 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_concat_find_contra then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_concat_find_contra a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_458 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_464 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_split_char then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_split_char a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_459 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_465 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_leq_len_eq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_leq_len_eq a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_460 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_466 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_emp a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_461 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_467 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_cnst_split_leq_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_contains_cnst_split_leq_one a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_462 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_468 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_strip_from_int_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_strip_from_int_pre a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_463 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_469 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_strip_from_int_post then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_strip_from_int_post a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_464 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_470 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_strip_from_int_post_char then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_contains_strip_from_int_post_char a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_465 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_471 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_strip_char_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_contains_strip_char_pre a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_466 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_472 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_strip_char_post then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_contains_strip_char_post a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_467 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_473 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_char then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_char a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_468 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_474 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_at_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_at_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_469 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_475 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_replace_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_470 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_476 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_id then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_replace_id a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_471 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_477 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_prefix then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_replace_prefix a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_472 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_478 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_prefix_concat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_replace_prefix_concat a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_473 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_479 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_strip_char_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_replace_strip_char_pre a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_474 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_480 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_strip_char_post then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_replace_strip_char_post a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_481 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_strip_prefix then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_strip_prefix a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_482 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_no_contains then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_no_contains a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_475 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_483 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_find_base then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_replace_find_base a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_476 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_484 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_find_first_concat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 CArgList.nil)))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_replace_find_first_concat a1 a2 a3 a4 a5 a6 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_477 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_485 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_empty then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_empty a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_478 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_486 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_substr_idx then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 (CArgList.cons a7 CArgList.nil))))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_substr_idx a1 a2 a3 a4 a5 a6 a7 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_479 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_487 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_substr_idx_single then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_substr_idx_single a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_480 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_488 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_one_pre then
     (match __eo_a3, __eo_a4 with
-    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_one_pre a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 (CArgList.cons a6 CArgList.nil)))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_replace_one_pre a1 a2 a3 a4 a5 a6 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_481 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_489 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_find_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_replace_find_pre a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_482 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_490 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_all_no_contains then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_all_no_contains a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_483 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_491 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_all_find_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_replace_all_find_pre a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_484 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_492 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_all_find then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_str_replace_all_find a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_485 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_493 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_all_empty then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_all_empty a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_486 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_494 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_all_id then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_replace_all_id a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_487 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_495 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_all_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_all_self a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_488 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_496 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_re_empty_match then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_re_empty_match a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_497 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_re_none then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_replace_re_none a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_489 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_498 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_re_all_none then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_replace_re_all_none a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_490 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_499 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_len_concat_rec then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_len_concat_rec a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_491 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_500 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_len_eq_zero_concat_rec then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_len_eq_zero_concat_rec a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_492 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_501 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_len_eq_zero_base then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_len_eq_zero_base a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_493 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_502 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_indexof_self a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_494 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_503 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_no_contains then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_indexof_no_contains a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_495 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_504 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_oob then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_indexof_oob a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_496 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_505 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_oob2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_indexof_oob2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_497 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_506 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_indexof_len a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_498 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_507 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_strip_char_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_indexof_strip_char_pre a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_499 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_508 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_strip_prefix_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_indexof_strip_prefix_len a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_500 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_509 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_strip_sym_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 (CIndexList.cons n4 CIndexList.nil)))) => some ((__eo_prog_str_indexof_strip_sym_len a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3)) (Proof.pf (__eo_state_proven_nth S n4))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_501 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_510 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_contains_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_indexof_contains_pre a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_502 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_511 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_contains_concat_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_indexof_contains_concat_pre a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_503 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_512 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_prefix_concat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_indexof_prefix_concat a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_504 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_513 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_len_oob then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_indexof_len_oob a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_505 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_514 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_len_oob2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_indexof_len_oob2 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_506 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_515 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_find_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_indexof_find_emp a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_507 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_516 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_eq_irr then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_indexof_eq_irr a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_508 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_517 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_re_oob then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_indexof_re_oob a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_509 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_518 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_re_oob2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_indexof_re_oob2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_510 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_519 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_re_none then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_indexof_re_none a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_511 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_520 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_indexof_re_emp_re then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_indexof_re_emp_re a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_512 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_521 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_lower_concat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_to_lower_concat a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_513 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_522 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_upper_concat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_to_upper_concat a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_514 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_523 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_lower_upper then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_lower_upper a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_515 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_524 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_lower_idem then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_lower_idem a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_516 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_525 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_upper_lower then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_upper_lower a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_517 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_526 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_upper_idem then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_upper_idem a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_518 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_527 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_lower_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_lower_len a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_519 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_528 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_upper_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_upper_len a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_520 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_529 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_lower_from_int then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_lower_from_int a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_521 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_530 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_upper_from_int then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_to_upper_from_int a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_522 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_531 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_to_int_concat_neg_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_to_int_concat_neg_one a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_523 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_532 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_is_digit_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_is_digit_elim a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_524 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_533 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_empty then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_leq_empty a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_525 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_534 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_empty_eq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_leq_empty_eq a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_526 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_535 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_id then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_leq_id a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_527 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_536 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_concat_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_leq_concat_false a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_528 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_537 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_concat_true then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_str_leq_concat_true a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_529 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_538 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_concat_base_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_leq_concat_base_1 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_530 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_539 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_concat_base_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_leq_concat_base_2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_531 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_540 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_concat_unify then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), CIndexList.nil => some ((__eo_prog_str_leq_concat_unify a1 a2 a3 a4 a5))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_541 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_concat_unify_base_1 then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_leq_concat_unify_base_1 a1 a2 a3))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_542 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_concat_unify_base_2 then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_leq_concat_unify_base_2 a1 a2 a3))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_543 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_leq_total then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_leq_total a1 a2))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_544 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_lt_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_lt_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_532 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_545 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_from_int_no_ctn_nondigit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_from_int_no_ctn_nondigit a1 a2 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_533 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_546 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_ctn_contra then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_ctn_contra a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_534 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_547 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_ctn then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_substr_ctn a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_535 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_548 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_dual_ctn then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_replace_dual_ctn a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_536 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_549 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_dual_ctn_false then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_replace_dual_ctn_false a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_537 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_550 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_self_ctn_simp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_replace_self_ctn_simp a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_538 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_551 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_replace_emp_ctn_src then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_replace_emp_ctn_src a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_539 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_552 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_char_start_eq_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_char_start_eq_len a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_540 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_553 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_repl_char then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_contains_repl_char a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_541 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_554 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_repl_self_tgt_char then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_repl_self_tgt_char a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_542 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_555 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_repl_self_tgt_leq_one then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_repl_self_tgt_leq_one a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_543 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_556 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_repl_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_contains_repl_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_544 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_557 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_repl_tgt then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_contains_repl_tgt a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_545 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_558 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_repl_all_char then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_contains_repl_all_char a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_559 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+  fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_contains_repl_all_char_false then
+    (match __eo_a3, __eo_a4 with
+    | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_contains_repl_all_char_false a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
+    | _, _ => none) else none
+
+def __eo_cmd_step_proven.case_560 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_len_id then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_repl_repl_len_id a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_546 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_561 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_src_tgt_no_ctn then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_repl_repl_src_tgt_no_ctn a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_547 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_562 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_tgt_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_repl_repl_tgt_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_548 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_563 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_tgt_no_ctn then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_repl_repl_tgt_no_ctn a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_549 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_564 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_src_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_str_repl_repl_src_self a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_550 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_565 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_src_inv_no_ctn1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_repl_repl_src_inv_no_ctn1 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_551 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_566 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_src_inv_no_ctn2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_repl_repl_src_inv_no_ctn2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_552 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_567 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_src_inv_no_ctn3 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_repl_repl_src_inv_no_ctn3 a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_553 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_568 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_dual_self then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_repl_repl_dual_self a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_554 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_569 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_dual_ite1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_repl_repl_dual_ite1 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_555 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_570 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_dual_ite2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_repl_repl_dual_ite2 a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_556 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_571 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_repl_repl_lookahead_id_simp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_repl_repl_lookahead_id_simp a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_557 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_572 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_all_elim then
     (match __eo_a3, __eo_a4 with
     | CArgList.nil, CIndexList.nil => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.UOp UserOp.re_all)) (Term.Apply (Term.UOp UserOp.re_mult) (Term.UOp UserOp.re_allchar))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_558 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_573 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_opt_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_re_opt_elim a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_559 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_574 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_diff_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_diff_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_560 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_575 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_plus_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_re_plus_elim a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_561 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_576 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_repeat_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_repeat_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_562 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_577 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_concat_star_swap then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_re_concat_star_swap a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_563 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_578 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_concat_star_repeat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_re_concat_star_repeat a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_564 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_579 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_concat_star_nullable1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_concat_star_nullable1 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_565 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_580 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_concat_star_nullable2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_concat_star_nullable2 a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_566 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_581 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_concat_merge then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_re_concat_merge a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_567 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_582 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_union_all then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_union_all a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_568 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_583 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_union_const_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_union_const_elim a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_569 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_584 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_inter_const_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_inter_const_elim a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_570 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_585 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_inter_all then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_inter_all a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_571 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_586 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_star_none then
     (match __eo_a3, __eo_a4 with
     | CArgList.nil, CIndexList.nil => some ((Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.re_mult) (Term.UOp UserOp.re_none))) (Term.Apply (Term.UOp UserOp.str_to_re) (Term.String []))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_572 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_587 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_star_emp then
     (match __eo_a3, __eo_a4 with
     | CArgList.nil, CIndexList.nil => some (
@@ -15816,367 +15981,367 @@ def __eo_cmd_step_proven.case_572 : CState -> CRule -> CArgList -> CIndexList ->
     (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.re_mult) _v0)) _v0))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_573 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_588 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_star_star then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_re_star_star a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_574 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_589 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_range_refl then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_range_refl a1 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_575 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_590 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_range_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 (CIndexList.cons n2 (CIndexList.cons n3 CIndexList.nil))) => some ((__eo_prog_re_range_emp a1 a2 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2)) (Proof.pf (__eo_state_proven_nth S n3))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_576 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_591 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_range_non_singleton_1 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_range_non_singleton_1 a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_577 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_592 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_range_non_singleton_2 then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_range_non_singleton_2 a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_578 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_593 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_star_union_char then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_star_union_char a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_579 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_594 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_star_union_drop_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_star_union_drop_emp a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_580 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_595 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_loop_neg then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_loop_neg a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_581 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_596 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_loop_star then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_re_loop_star a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_582 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_597 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_inter_cstring then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_inter_cstring a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_583 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_598 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_inter_cstring_neg then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_inter_cstring_neg a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_584 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_599 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_inter_const_const_conflict then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_inter_const_const_conflict a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_585 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_600 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_len_include then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_len_include a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_586 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_601 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_len_include_pre then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_len_include_pre a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_587 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_602 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_substr_len_norm then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_substr_len_norm a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_588 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_603 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_len_rev then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_seq_len_rev a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_589 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_604 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_rev_rev then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_seq_rev_rev a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_590 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_605 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_rev_concat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), CIndexList.nil => some ((__eo_prog_seq_rev_concat a1 a2 a3))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_591 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_606 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_repl_self_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_eq_repl_self_emp a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_592 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_607 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_repl_no_change then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_eq_repl_no_change a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_593 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_608 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_repl_tgt_eq_len then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_eq_repl_tgt_eq_len a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_594 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_609 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_repl_len_one_emp_prefix then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_eq_repl_len_one_emp_prefix a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_595 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_610 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_repl_emp_tgt_nemp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_eq_repl_emp_tgt_nemp a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_596 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_611 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_repl_nemp_src_emp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_eq_repl_nemp_src_emp a1 a2 a3 a4 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_597 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_612 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_eq_repl_self_src then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_eq_repl_self_src a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_598 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_613 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_len_unit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_seq_len_unit a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_599 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_614 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_nth_unit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_seq_nth_unit a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_600 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_615 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_nth_concat_unit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_seq_nth_concat_unit a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_601 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_616 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_nth_concat_unit_gen then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 (CArgList.cons a5 CArgList.nil))))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_seq_nth_concat_unit_gen a1 a2 a3 a4 a5 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_602 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_617 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.seq_rev_unit then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_seq_rev_unit a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_603 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_618 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_in_empty then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_re_in_empty a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_604 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_619 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_in_sigma then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_re_in_sigma a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_605 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_620 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_in_sigma_star then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_re_in_sigma_star a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_606 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_621 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_in_cstring then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_in_cstring a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_607 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_622 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_in_comp then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_re_in_comp a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_608 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_623 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_in_re_union_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_in_re_union_elim a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_609 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_624 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_in_re_inter_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_str_in_re_inter_elim a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_610 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_625 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_in_re_range_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_str_in_re_range_elim a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_611 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_626 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_in_re_contains then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_str_in_re_contains a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_612 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_627 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_in_re_from_int_nemp_dig_range then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_str_in_re_from_int_nemp_dig_range a1 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_613 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_628 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.str_in_re_from_int_dig_range then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_str_in_re_from_int_dig_range a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_614 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_629 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.re_char_in_str_star then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_re_char_in_str_star a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_615 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_630 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.eq_refl then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_eq_refl a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_616 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_631 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.eq_symm then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_eq_symm a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_617 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_632 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.eq_cond_deq then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_eq_cond_deq a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_618 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_633 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.eq_ite_lift then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 (CArgList.cons a4 CArgList.nil)))), CIndexList.nil => some ((__eo_prog_eq_ite_lift a1 a2 a3 a4))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_619 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_634 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.distinct_binary_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_distinct_binary_elim a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_620 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_635 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_bv2nat_int2bv then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_uf_bv2nat_int2bv a1 a2 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_621 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_636 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_bv2nat_int2bv_extend then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_uf_bv2nat_int2bv_extend a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_622 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_637 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_bv2nat_int2bv_extract then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_uf_bv2nat_int2bv_extract a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_623 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_638 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_int2bv_bv2nat then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_uf_int2bv_bv2nat a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_624 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_639 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_bv2nat_geq_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 CIndexList.nil) => some ((__eo_prog_uf_bv2nat_geq_elim a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_625 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_640 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_int2bv_bvult_equiv then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_uf_int2bv_bvult_equiv a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_626 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_641 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_int2bv_bvule_equiv then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_uf_int2bv_bvule_equiv a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_627 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_642 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.uf_sbv_to_int_elim then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 (CArgList.cons a3 CArgList.nil))), (CIndexList.cons n1 (CIndexList.cons n2 CIndexList.nil)) => some ((__eo_prog_uf_sbv_to_int_elim a1 a2 a3 (Proof.pf (__eo_state_proven_nth S n1)) (Proof.pf (__eo_state_proven_nth S n2))))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_628 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_643 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.evaluate then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_evaluate a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_629 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_644 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.distinct_values then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 (CArgList.cons a2 CArgList.nil)), CIndexList.nil => some ((__eo_prog_distinct_values a1 a2))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_630 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_645 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.aci_norm then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_aci_norm a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_631 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_646 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.absorb then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_absorb a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_632 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
+def __eo_cmd_step_proven.case_647 : CState -> CRule -> CArgList -> CIndexList -> Option (Term) :=
   fun S __eo_r2 __eo_a3 __eo_a4 => if __eo_r2 = CRule.distinct_card_conflict then
     (match __eo_a3, __eo_a4 with
     | (CArgList.cons a1 CArgList.nil), CIndexList.nil => some ((__eo_prog_distinct_card_conflict a1))
     | _, _ => none) else none
 
-def __eo_cmd_step_proven.case_633 : CState -> CRule -> CArgList -> CIndexList -> Option (Term)
+def __eo_cmd_step_proven.case_648 : CState -> CRule -> CArgList -> CIndexList -> Option (Term)
   | S, r, args, premises => some (Term.Stuck)
 
 def __eo_cmd_step_pop_proven.case_0 : CState -> CRule -> CArgList -> Term -> CIndexList -> Option (Term) :=
