@@ -1909,10 +1909,12 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.arith_int_div_total => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal []
   | Eo.CRule.arith_int_div_total_one => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fone []
   | Eo.CRule.arith_int_div_total_zero => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero []
+  | Eo.CRule.arith_int_div_total_zero_num => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero_5fnum []
   | Eo.CRule.arith_int_div_total_neg => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fneg []
   | Eo.CRule.arith_int_mod_total => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal []
   | Eo.CRule.arith_int_mod_total_one => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fone []
   | Eo.CRule.arith_int_mod_total_zero => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero []
+  | Eo.CRule.arith_int_mod_total_zero_num => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero_5fnum []
   | Eo.CRule.arith_int_mod_total_neg => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fneg []
   | Eo.CRule.arith_int_div_total_over_mod => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fover_5fmod []
   | Eo.CRule.arith_elim_gt => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5felim_5fgt []
@@ -1933,6 +1935,8 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.arith_mod_over_mod_1 => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5fover_5fmod_5f1 []
   | Eo.CRule.arith_mod_over_mod => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5fover_5fmod []
   | Eo.CRule.arith_mod_over_mod_mult => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5fover_5fmod_5fmult []
+  | Eo.CRule.arith_mod_two_square_1 => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5ftwo_5fsquare_5f1 []
+  | Eo.CRule.arith_mod_two_square => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5ftwo_5fsquare []
   | Eo.CRule.arith_int_eq_conflict => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5feq_5fconflict []
   | Eo.CRule.arith_int_geq_tighten => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fgeq_5ftighten []
   | Eo.CRule.arith_divisible_elim => Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fdivisible_5felim []
@@ -2185,6 +2189,8 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.str_concat_unify_rev => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5frev []
   | Eo.CRule.str_concat_unify_base => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5fbase []
   | Eo.CRule.str_concat_unify_base_rev => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5fbase_5frev []
+  | Eo.CRule.str_prefixof_concat_clash => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5fconcat_5fclash []
+  | Eo.CRule.str_suffixof_concat_clash => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5fconcat_5fclash []
   | Eo.CRule.str_prefixof_elim => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5felim []
   | Eo.CRule.str_suffixof_elim => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5felim []
   | Eo.CRule.str_prefixof_eq => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5feq []
@@ -2219,6 +2225,8 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.str_replace_prefix => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix []
   | Eo.CRule.str_replace_prefix_concat => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat []
   | Eo.CRule.str_replace_strip_char_pre => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpre []
+  | Eo.CRule.str_replace_strip_char_post => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpost []
+  | Eo.CRule.str_replace_strip_prefix => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fprefix []
   | Eo.CRule.str_replace_no_contains => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains []
   | Eo.CRule.str_replace_find_base => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase []
   | Eo.CRule.str_replace_find_first_concat => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat []
@@ -2233,6 +2241,7 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.str_replace_all_empty => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fempty []
   | Eo.CRule.str_replace_all_id => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fid []
   | Eo.CRule.str_replace_all_self => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fself []
+  | Eo.CRule.str_replace_re_empty_match => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fempty_5fmatch []
   | Eo.CRule.str_replace_re_none => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone []
   | Eo.CRule.str_replace_re_all_none => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5fnone []
   | Eo.CRule.str_len_concat_rec => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5flen_5fconcat_5frec []
@@ -2276,6 +2285,10 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.str_leq_concat_true => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue []
   | Eo.CRule.str_leq_concat_base_1 => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f1 []
   | Eo.CRule.str_leq_concat_base_2 => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f2 []
+  | Eo.CRule.str_leq_concat_unify => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify []
+  | Eo.CRule.str_leq_concat_unify_base_1 => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify_5fbase_5f1 []
+  | Eo.CRule.str_leq_concat_unify_base_2 => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify_5fbase_5f2 []
+  | Eo.CRule.str_leq_total => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5ftotal []
   | Eo.CRule.str_lt_elim => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim []
   | Eo.CRule.str_from_int_no_ctn_nondigit => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5ffrom_5fint_5fno_5fctn_5fnondigit []
   | Eo.CRule.str_substr_ctn_contra => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn_5fcontra []
@@ -2290,6 +2303,8 @@ def enc_CRule : Eo.CRule → Tree
   | Eo.CRule.str_contains_repl_self_tgt_leq_one => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fself_5ftgt_5fleq_5fone []
   | Eo.CRule.str_contains_repl_self => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fself []
   | Eo.CRule.str_contains_repl_tgt => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5ftgt []
+  | Eo.CRule.str_contains_repl_all_char => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fall_5fchar []
+  | Eo.CRule.str_contains_repl_all_char_false => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fall_5fchar_5ffalse []
   | Eo.CRule.str_repl_repl_len_id => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5flen_5fid []
   | Eo.CRule.str_repl_repl_src_tgt_no_ctn => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5ftgt_5fno_5fctn []
   | Eo.CRule.str_repl_repl_tgt_self => Tree.node schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fself []
@@ -2548,10 +2563,12 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal [] => some Eo.CRule.arith_int_div_total
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fone [] => some Eo.CRule.arith_int_div_total_one
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero [] => some Eo.CRule.arith_int_div_total_zero
+  | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero_5fnum [] => some Eo.CRule.arith_int_div_total_zero_num
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fneg [] => some Eo.CRule.arith_int_div_total_neg
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal [] => some Eo.CRule.arith_int_mod_total
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fone [] => some Eo.CRule.arith_int_mod_total_one
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero [] => some Eo.CRule.arith_int_mod_total_zero
+  | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero_5fnum [] => some Eo.CRule.arith_int_mod_total_zero_num
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fneg [] => some Eo.CRule.arith_int_mod_total_neg
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fover_5fmod [] => some Eo.CRule.arith_int_div_total_over_mod
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5felim_5fgt [] => some Eo.CRule.arith_elim_gt
@@ -2572,6 +2589,8 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5fover_5fmod_5f1 [] => some Eo.CRule.arith_mod_over_mod_1
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5fover_5fmod [] => some Eo.CRule.arith_mod_over_mod
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5fover_5fmod_5fmult [] => some Eo.CRule.arith_mod_over_mod_mult
+  | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5ftwo_5fsquare_5f1 [] => some Eo.CRule.arith_mod_two_square_1
+  | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5ftwo_5fsquare [] => some Eo.CRule.arith_mod_two_square
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5feq_5fconflict [] => some Eo.CRule.arith_int_eq_conflict
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fgeq_5ftighten [] => some Eo.CRule.arith_int_geq_tighten
   | Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fdivisible_5felim [] => some Eo.CRule.arith_divisible_elim
@@ -2824,6 +2843,8 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5frev [] => some Eo.CRule.str_concat_unify_rev
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5fbase [] => some Eo.CRule.str_concat_unify_base
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fconcat_5funify_5fbase_5frev [] => some Eo.CRule.str_concat_unify_base_rev
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5fconcat_5fclash [] => some Eo.CRule.str_prefixof_concat_clash
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5fconcat_5fclash [] => some Eo.CRule.str_suffixof_concat_clash
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5felim [] => some Eo.CRule.str_prefixof_elim
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5felim [] => some Eo.CRule.str_suffixof_elim
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5feq [] => some Eo.CRule.str_prefixof_eq
@@ -2858,6 +2879,8 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix [] => some Eo.CRule.str_replace_prefix
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fprefix_5fconcat [] => some Eo.CRule.str_replace_prefix_concat
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpre [] => some Eo.CRule.str_replace_strip_char_pre
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpost [] => some Eo.CRule.str_replace_strip_char_post
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fprefix [] => some Eo.CRule.str_replace_strip_prefix
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains [] => some Eo.CRule.str_replace_no_contains
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5fbase [] => some Eo.CRule.str_replace_find_base
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5ffind_5ffirst_5fconcat [] => some Eo.CRule.str_replace_find_first_concat
@@ -2872,6 +2895,7 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fempty [] => some Eo.CRule.str_replace_all_empty
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fid [] => some Eo.CRule.str_replace_all_id
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fall_5fself [] => some Eo.CRule.str_replace_all_self
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fempty_5fmatch [] => some Eo.CRule.str_replace_re_empty_match
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fnone [] => some Eo.CRule.str_replace_re_none
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fall_5fnone [] => some Eo.CRule.str_replace_re_all_none
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5flen_5fconcat_5frec [] => some Eo.CRule.str_len_concat_rec
@@ -2915,6 +2939,10 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5ftrue [] => some Eo.CRule.str_leq_concat_true
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f1 [] => some Eo.CRule.str_leq_concat_base_1
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5fbase_5f2 [] => some Eo.CRule.str_leq_concat_base_2
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify [] => some Eo.CRule.str_leq_concat_unify
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify_5fbase_5f1 [] => some Eo.CRule.str_leq_concat_unify_base_1
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify_5fbase_5f2 [] => some Eo.CRule.str_leq_concat_unify_base_2
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5ftotal [] => some Eo.CRule.str_leq_total
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim [] => some Eo.CRule.str_lt_elim
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5ffrom_5fint_5fno_5fctn_5fnondigit [] => some Eo.CRule.str_from_int_no_ctn_nondigit
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fsubstr_5fctn_5fcontra [] => some Eo.CRule.str_substr_ctn_contra
@@ -2929,6 +2957,8 @@ def dec_CRule : Tree → Option Eo.CRule
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fself_5ftgt_5fleq_5fone [] => some Eo.CRule.str_contains_repl_self_tgt_leq_one
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fself [] => some Eo.CRule.str_contains_repl_self
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5ftgt [] => some Eo.CRule.str_contains_repl_tgt
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fall_5fchar [] => some Eo.CRule.str_contains_repl_all_char
+  | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fall_5fchar_5ffalse [] => some Eo.CRule.str_contains_repl_all_char_false
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5flen_5fid [] => some Eo.CRule.str_repl_repl_len_id
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5fsrc_5ftgt_5fno_5fctn [] => some Eo.CRule.str_repl_repl_src_tgt_no_ctn
   | Tree.node schema.Constructor.eo__24emb_5fr_2estr_5frepl_5frepl_5ftgt_5fself [] => some Eo.CRule.str_repl_repl_tgt_self
@@ -3188,10 +3218,12 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.arith_int_div_total => True
   | Eo.CRule.arith_int_div_total_one => True
   | Eo.CRule.arith_int_div_total_zero => True
+  | Eo.CRule.arith_int_div_total_zero_num => True
   | Eo.CRule.arith_int_div_total_neg => True
   | Eo.CRule.arith_int_mod_total => True
   | Eo.CRule.arith_int_mod_total_one => True
   | Eo.CRule.arith_int_mod_total_zero => True
+  | Eo.CRule.arith_int_mod_total_zero_num => True
   | Eo.CRule.arith_int_mod_total_neg => True
   | Eo.CRule.arith_int_div_total_over_mod => True
   | Eo.CRule.arith_elim_gt => True
@@ -3212,6 +3244,8 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.arith_mod_over_mod_1 => True
   | Eo.CRule.arith_mod_over_mod => True
   | Eo.CRule.arith_mod_over_mod_mult => True
+  | Eo.CRule.arith_mod_two_square_1 => True
+  | Eo.CRule.arith_mod_two_square => True
   | Eo.CRule.arith_int_eq_conflict => True
   | Eo.CRule.arith_int_geq_tighten => True
   | Eo.CRule.arith_divisible_elim => True
@@ -3464,6 +3498,8 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.str_concat_unify_rev => True
   | Eo.CRule.str_concat_unify_base => True
   | Eo.CRule.str_concat_unify_base_rev => True
+  | Eo.CRule.str_prefixof_concat_clash => True
+  | Eo.CRule.str_suffixof_concat_clash => True
   | Eo.CRule.str_prefixof_elim => True
   | Eo.CRule.str_suffixof_elim => True
   | Eo.CRule.str_prefixof_eq => True
@@ -3498,6 +3534,8 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.str_replace_prefix => True
   | Eo.CRule.str_replace_prefix_concat => True
   | Eo.CRule.str_replace_strip_char_pre => True
+  | Eo.CRule.str_replace_strip_char_post => True
+  | Eo.CRule.str_replace_strip_prefix => True
   | Eo.CRule.str_replace_no_contains => True
   | Eo.CRule.str_replace_find_base => True
   | Eo.CRule.str_replace_find_first_concat => True
@@ -3512,6 +3550,7 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.str_replace_all_empty => True
   | Eo.CRule.str_replace_all_id => True
   | Eo.CRule.str_replace_all_self => True
+  | Eo.CRule.str_replace_re_empty_match => True
   | Eo.CRule.str_replace_re_none => True
   | Eo.CRule.str_replace_re_all_none => True
   | Eo.CRule.str_len_concat_rec => True
@@ -3555,6 +3594,10 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.str_leq_concat_true => True
   | Eo.CRule.str_leq_concat_base_1 => True
   | Eo.CRule.str_leq_concat_base_2 => True
+  | Eo.CRule.str_leq_concat_unify => True
+  | Eo.CRule.str_leq_concat_unify_base_1 => True
+  | Eo.CRule.str_leq_concat_unify_base_2 => True
+  | Eo.CRule.str_leq_total => True
   | Eo.CRule.str_lt_elim => True
   | Eo.CRule.str_from_int_no_ctn_nondigit => True
   | Eo.CRule.str_substr_ctn_contra => True
@@ -3569,6 +3612,8 @@ def emb_CRule : Eo.CRule → Prop
   | Eo.CRule.str_contains_repl_self_tgt_leq_one => True
   | Eo.CRule.str_contains_repl_self => True
   | Eo.CRule.str_contains_repl_tgt => True
+  | Eo.CRule.str_contains_repl_all_char => True
+  | Eo.CRule.str_contains_repl_all_char_false => True
   | Eo.CRule.str_repl_repl_len_id => True
   | Eo.CRule.str_repl_repl_src_tgt_no_ctn => True
   | Eo.CRule.str_repl_repl_tgt_self => True
@@ -3991,6 +4036,8 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
     rfl
   | Eo.CRule.arith_int_div_total_zero, h => by
     rfl
+  | Eo.CRule.arith_int_div_total_zero_num, h => by
+    rfl
   | Eo.CRule.arith_int_div_total_neg, h => by
     rfl
   | Eo.CRule.arith_int_mod_total, h => by
@@ -3998,6 +4045,8 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
   | Eo.CRule.arith_int_mod_total_one, h => by
     rfl
   | Eo.CRule.arith_int_mod_total_zero, h => by
+    rfl
+  | Eo.CRule.arith_int_mod_total_zero_num, h => by
     rfl
   | Eo.CRule.arith_int_mod_total_neg, h => by
     rfl
@@ -4038,6 +4087,10 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
   | Eo.CRule.arith_mod_over_mod, h => by
     rfl
   | Eo.CRule.arith_mod_over_mod_mult, h => by
+    rfl
+  | Eo.CRule.arith_mod_two_square_1, h => by
+    rfl
+  | Eo.CRule.arith_mod_two_square, h => by
     rfl
   | Eo.CRule.arith_int_eq_conflict, h => by
     rfl
@@ -4543,6 +4596,10 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
     rfl
   | Eo.CRule.str_concat_unify_base_rev, h => by
     rfl
+  | Eo.CRule.str_prefixof_concat_clash, h => by
+    rfl
+  | Eo.CRule.str_suffixof_concat_clash, h => by
+    rfl
   | Eo.CRule.str_prefixof_elim, h => by
     rfl
   | Eo.CRule.str_suffixof_elim, h => by
@@ -4611,6 +4668,10 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
     rfl
   | Eo.CRule.str_replace_strip_char_pre, h => by
     rfl
+  | Eo.CRule.str_replace_strip_char_post, h => by
+    rfl
+  | Eo.CRule.str_replace_strip_prefix, h => by
+    rfl
   | Eo.CRule.str_replace_no_contains, h => by
     rfl
   | Eo.CRule.str_replace_find_base, h => by
@@ -4638,6 +4699,8 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
   | Eo.CRule.str_replace_all_id, h => by
     rfl
   | Eo.CRule.str_replace_all_self, h => by
+    rfl
+  | Eo.CRule.str_replace_re_empty_match, h => by
     rfl
   | Eo.CRule.str_replace_re_none, h => by
     rfl
@@ -4725,6 +4788,14 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
     rfl
   | Eo.CRule.str_leq_concat_base_2, h => by
     rfl
+  | Eo.CRule.str_leq_concat_unify, h => by
+    rfl
+  | Eo.CRule.str_leq_concat_unify_base_1, h => by
+    rfl
+  | Eo.CRule.str_leq_concat_unify_base_2, h => by
+    rfl
+  | Eo.CRule.str_leq_total, h => by
+    rfl
   | Eo.CRule.str_lt_elim, h => by
     rfl
   | Eo.CRule.str_from_int_no_ctn_nondigit, h => by
@@ -4752,6 +4823,10 @@ theorem dec_enc_CRule : (x : Eo.CRule) → emb_CRule x → dec_CRule (enc_CRule 
   | Eo.CRule.str_contains_repl_self, h => by
     rfl
   | Eo.CRule.str_contains_repl_tgt, h => by
+    rfl
+  | Eo.CRule.str_contains_repl_all_char, h => by
+    rfl
+  | Eo.CRule.str_contains_repl_all_char_false, h => by
     rfl
   | Eo.CRule.str_repl_repl_len_id, h => by
     rfl
@@ -6911,6 +6986,18 @@ theorem inv_CRule_arith_int_div_total_zero {x : Eo.CRule} {ts : List Tree}
   · change none = _ at hd
     cases hd
 
+theorem inv_CRule_arith_int_div_total_zero_num {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fzero_5fnum ts) (he : emb_CRule x) :
+    x = Eo.CRule.arith_int_div_total_zero_num ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.arith_int_div_total_zero_num)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
 theorem inv_CRule_arith_int_div_total_neg {x : Eo.CRule} {ts : List Tree}
     (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fdiv_5ftotal_5fneg ts) (he : emb_CRule x) :
     x = Eo.CRule.arith_int_div_total_neg ∧ ts = [] := by
@@ -6954,6 +7041,18 @@ theorem inv_CRule_arith_int_mod_total_zero {x : Eo.CRule} {ts : List Tree}
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
   · change (some (Eo.CRule.arith_int_mod_total_zero)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_arith_int_mod_total_zero_num {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fint_5fmod_5ftotal_5fzero_5fnum ts) (he : emb_CRule x) :
+    x = Eo.CRule.arith_int_mod_total_zero_num ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.arith_int_mod_total_zero_num)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
   · change none = _ at hd
@@ -7194,6 +7293,30 @@ theorem inv_CRule_arith_mod_over_mod_mult {x : Eo.CRule} {ts : List Tree}
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
   · change (some (Eo.CRule.arith_mod_over_mod_mult)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_arith_mod_two_square_1 {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5ftwo_5fsquare_5f1 ts) (he : emb_CRule x) :
+    x = Eo.CRule.arith_mod_two_square_1 ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.arith_mod_two_square_1)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_arith_mod_two_square {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2earith_5fmod_5ftwo_5fsquare ts) (he : emb_CRule x) :
+    x = Eo.CRule.arith_mod_two_square ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.arith_mod_two_square)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
   · change none = _ at hd
@@ -10223,6 +10346,30 @@ theorem inv_CRule_str_concat_unify_base_rev {x : Eo.CRule} {ts : List Tree}
   · change none = _ at hd
     cases hd
 
+theorem inv_CRule_str_prefixof_concat_clash {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5fconcat_5fclash ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_prefixof_concat_clash ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_prefixof_concat_clash)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_suffixof_concat_clash {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fsuffixof_5fconcat_5fclash ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_suffixof_concat_clash ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_suffixof_concat_clash)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
 theorem inv_CRule_str_prefixof_elim {x : Eo.CRule} {ts : List Tree}
     (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fprefixof_5felim ts) (he : emb_CRule x) :
     x = Eo.CRule.str_prefixof_elim ∧ ts = [] := by
@@ -10631,6 +10778,30 @@ theorem inv_CRule_str_replace_strip_char_pre {x : Eo.CRule} {ts : List Tree}
   · change none = _ at hd
     cases hd
 
+theorem inv_CRule_str_replace_strip_char_post {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fchar_5fpost ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_replace_strip_char_post ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_replace_strip_char_post)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_replace_strip_prefix {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fstrip_5fprefix ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_replace_strip_prefix ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_replace_strip_prefix)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
 theorem inv_CRule_str_replace_no_contains {x : Eo.CRule} {ts : List Tree}
     (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fno_5fcontains ts) (he : emb_CRule x) :
     x = Eo.CRule.str_replace_no_contains ∧ ts = [] := by
@@ -10794,6 +10965,18 @@ theorem inv_CRule_str_replace_all_self {x : Eo.CRule} {ts : List Tree}
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
   · change (some (Eo.CRule.str_replace_all_self)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_replace_re_empty_match {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5freplace_5fre_5fempty_5fmatch ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_replace_re_empty_match ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_replace_re_empty_match)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
   · change none = _ at hd
@@ -11315,6 +11498,54 @@ theorem inv_CRule_str_leq_concat_base_2 {x : Eo.CRule} {ts : List Tree}
   · change none = _ at hd
     cases hd
 
+theorem inv_CRule_str_leq_concat_unify {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_leq_concat_unify ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_leq_concat_unify)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_leq_concat_unify_base_1 {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify_5fbase_5f1 ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_leq_concat_unify_base_1 ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_leq_concat_unify_base_1)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_leq_concat_unify_base_2 {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5fconcat_5funify_5fbase_5f2 ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_leq_concat_unify_base_2 ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_leq_concat_unify_base_2)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_leq_total {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fleq_5ftotal ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_leq_total ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_leq_total)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
 theorem inv_CRule_str_lt_elim {x : Eo.CRule} {ts : List Tree}
     (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5flt_5felim ts) (he : emb_CRule x) :
     x = Eo.CRule.str_lt_elim ∧ ts = [] := by
@@ -11478,6 +11709,30 @@ theorem inv_CRule_str_contains_repl_tgt {x : Eo.CRule} {ts : List Tree}
   rw [h] at hd
   rcases ts with _ | ⟨_, _⟩
   · change (some (Eo.CRule.str_contains_repl_tgt)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_contains_repl_all_char {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fall_5fchar ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_contains_repl_all_char ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_contains_repl_all_char)) = _ at hd
+    cases hd
+    exact ⟨rfl, rfl⟩
+  · change none = _ at hd
+    cases hd
+
+theorem inv_CRule_str_contains_repl_all_char_false {x : Eo.CRule} {ts : List Tree}
+    (h : enc_CRule x = Tree.node schema.Constructor.eo__24emb_5fr_2estr_5fcontains_5frepl_5fall_5fchar_5ffalse ts) (he : emb_CRule x) :
+    x = Eo.CRule.str_contains_repl_all_char_false ∧ ts = [] := by
+  have hd := dec_enc_CRule x he
+  rw [h] at hd
+  rcases ts with _ | ⟨_, _⟩
+  · change (some (Eo.CRule.str_contains_repl_all_char_false)) = _ at hd
     cases hd
     exact ⟨rfl, rfl⟩
   · change none = _ at hd

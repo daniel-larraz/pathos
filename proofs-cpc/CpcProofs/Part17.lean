@@ -2,6 +2,7 @@ module
 public import CpcProofs.Head
 public import CpcProofs.Part14
 public import CpcProofs.Part15
+public import CpcProofs.Part16
 public import CpcChecker
 public import Cpc.Logos
 import all Cpc.Logos
